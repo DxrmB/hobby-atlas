@@ -2,6 +2,8 @@
 
 Fast, local-first web app for discovering, triaging, and testing **200 curated hobbies**—zero accounts, zero paywalls, zero build step, and 100% offline-capable.
 
+Photos are from Wikimedia Commons; see `credits.html` for authors and licences.
+
 ## Run Locally
 ```bash
 python3 -m http.server 8000

@@ -1,4 +1,4 @@
-import { COST_LABELS, SETTING_LABELS, escapeHtml, domainColor, formatSession } from "../utils.js";
+import { COST_LABELS, SETTING_LABELS, escapeHtml, domainColor, formatSession, coverImg } from "../utils.js";
 
 export function getTriageQueue(filteredItems, state) {
   return filteredItems.map((it) => it.hobby).filter(
@@ -46,6 +46,7 @@ export function renderTriageView(container, filteredItems, allHobbies, state) {
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="triage-stage">
         <article id="triage-card" class="triage-card" data-triage-id="${escapeHtml(current.id)}">
+          <div class="triage-photo">${coverImg(current)}</div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
             <span class="card-domain"><span class="domain-dot" style="background:${domainColor(current.domain)}"></span>${escapeHtml(current.domain)}</span>
             <div class="pill-group">

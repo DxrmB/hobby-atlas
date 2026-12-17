@@ -24,6 +24,7 @@ def build(output_path: Path = OUT):
         ROOT / "js" / "utils.js",
         ROOT / "js" / "state.js",
         ROOT / "js" / "engine.js",
+        ROOT / "js" / "credits.js",
         ROOT / "js" / "views" / "catalog.js",
         ROOT / "js" / "views" / "triage.js",
         ROOT / "js" / "views" / "quiz.js",

@@ -1,7 +1,8 @@
 import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, COMMITMENT_LABELS,
-  escapeHtml, safeUrl, domainColor, coverStyle, coverGlyph, formatSession, formatTimer, formatShortDate,
+  escapeHtml, safeUrl, domainColor, coverStyle, coverGlyph, coverImg, formatSession, formatTimer, formatShortDate,
 } from "../utils.js";
+import { IMAGE_CREDITS } from "../credits.js";
 import { QUICK_PRESETS } from "../engine.js";
 
 export function renderPresets(container, activePresetId) {
@@ -56,7 +57,7 @@ export function renderCardHtml(item, state) {
   return `
     <article class="card ${isStarred ? "shortlisted" : ""}" data-hobby-id="${escapeHtml(h.id)}">
       <div class="card-cover" style="${coverStyle(h)}">
-        <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>
+        <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>${coverImg(h)}
         <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
         <div class="cover-badges">${matchBadge}${h.cost === "free" ? costBadge : ""}</div>
       </div>
@@ -170,7 +171,13 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
 
+  const credit = IMAGE_CREDITS[hobby.id];
+  const photoHtml = credit
+    ? `<figure class="drawer-photo">${coverImg(hobby)}<figcaption>Photo: ${escapeHtml(credit.artist)} · ${escapeHtml(credit.license)} · <a href="${escapeHtml(safeUrl(credit.source))}" target="_blank" rel="noopener noreferrer">Source ↗</a></figcaption></figure>`
+    : "";
+
   bodyEl.innerHTML = `
+    ${photoHtml}
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
       <div class="spec-box"><div class="spec-k">Cost</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
