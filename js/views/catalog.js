@@ -1,0 +1,218 @@
+import {
+  DOMAIN_META, COST_LABELS, SETTING_LABELS, COMMITMENT_LABELS,
+  escapeHtml, safeUrl, domainColor, formatSession, formatTimer, formatShortDate,
+} from "../utils.js";
+import { QUICK_PRESETS } from "../engine.js";
+
+export function renderPresets(container, activePresetId) {
+  container.innerHTML = QUICK_PRESETS.map(
+    (p) => `<button class="chip ${activePresetId === p.id ? "active" : ""}" data-preset="${escapeHtml(p.id)}" title="${escapeHtml(p.desc)}">${escapeHtml(p.label)}</button>`
+  ).join("") + `<button class="btn btn-ghost btn-sm" id="reset-filters-inline">Reset</button>`;
+}
+
+export function renderTagCloud(container, allHobbies, state, activeTag) {
+  const counts = new Map();
+  for (const h of allHobbies) {
+    if (state.dismissed.includes(h.id)) continue;
+    for (const t of h.tags || []) counts.set(t, (counts.get(t) || 0) + 1);
+  }
+  const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 42);
+  container.innerHTML = top.map(
+    ([tag, count]) => `<button class="chip ${activeTag === tag ? "active" : ""}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)} <span class="tabular" style="opacity:.65">${count}</span></button>`
+  ).join("");
+}
+
+export function renderActiveFilterPills(container, filters) {
+  const pills = [];
+  if (filters.query) pills.push({ key: "query", label: `Search: "${filters.query}"` });
+  if (filters.domain !== "all") pills.push({ key: "domain", label: filters.domain });
+  if (filters.setting !== "all") pills.push({ key: "setting", label: SETTING_LABELS[filters.setting] || filters.setting });
+  if (filters.cost !== "all") pills.push({ key: "cost", label: `Cost: ${filters.cost}` });
+  if (filters.social !== "all") pills.push({ key: "social", label: `Social: ${filters.social}` });
+  if (filters.commitment !== "all") pills.push({ key: "commitment", label: COMMITMENT_LABELS[filters.commitment] || filters.commitment });
+  if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${filters.energy}` });
+  if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Mental: ${filters.mentalLoad}` });
+  if (filters.maxSetup < 999) pills.push({ key: "maxSetup", label: `Setup ≤${filters.maxSetup}m` });
+  if (filters.maxSession < 999) pills.push({ key: "maxSession", label: `Session ≤${filters.maxSession}m` });
+  if (filters.ceiling !== "all") pills.push({ key: "ceiling", label: `Ceiling: ${filters.ceiling}` });
+  if (filters.tag) pills.push({ key: "tag", label: `#${filters.tag}` });
+
+  container.innerHTML = pills.map(
+    (p) => `<button class="chip active" data-clear-filter="${escapeHtml(p.key)}" title="Remove filter">${escapeHtml(p.label)} ✕</button>`
+  ).join("");
+}
+
+export function renderCardHtml(item, state) {
+  const { hobby: h, quizMatch, affinity } = item;
+  const isStarred = state.shortlisted.includes(h.id);
+  const isTried = state.tried.includes(h.id);
+  const rating = state.ratings[h.id] || 0;
+  const domShort = DOMAIN_META[h.domain]?.short || h.domain;
+
+  const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}% match</span>` : "";
+  const costBadge = h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
+  const reasonBanner = affinity && !isStarred ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
+
+  return `
+    <article class="card ${isStarred ? "shortlisted" : ""}" data-hobby-id="${escapeHtml(h.id)}">
+      <div class="card-top">
+        <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
+        <div class="card-actions">
+          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist">★</button>
+          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried">✓</button>
+          <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+        </div>
+      </div>
+      <div class="card-heading">
+        <h3 class="card-title">${escapeHtml(h.name)}</h3>
+        <p class="card-tagline">${escapeHtml(h.tagline)}</p>
+      </div>
+      <p class="card-summary">${escapeHtml(h.summary)}</p>
+      ${reasonBanner}
+      <div class="card-meta">
+        ${matchBadge}${costBadge}
+        <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
+        <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
+        <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
+        ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
+      </div>
+    </article>`;
+}
+
+export function renderTableHtml(items, state) {
+  const rows = items.map(({ hobby: h, quizMatch }) => {
+    const isStarred = state.shortlisted.includes(h.id);
+    const isTried = state.tried.includes(h.id);
+    const domShort = DOMAIN_META[h.domain]?.short || h.domain;
+    return `
+      <tr data-hobby-id="${escapeHtml(h.id)}">
+        <td><div style="font-weight:600">${escapeHtml(h.name)}</div><div style="font-size:0.76rem;color:var(--muted)">${escapeHtml(h.tagline)}</div></td>
+        <td><span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span></td>
+        <td>${h.cost === "free" ? '<span class="badge badge-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>
+        <td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>
+        <td class="tabular">${Number(h.setupMinutes)}m</td>
+        <td class="tabular">${formatSession(h.sessionMinutes)}</td>
+        <td>${quizMatch ? `<span class="badge badge-match">${quizMatch.score}%</span>` : "—"}</td>
+        <td>
+          <div class="card-actions">
+            <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist">★</button>
+            <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Tried">✓</button>
+            <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss">✕</button>
+          </div>
+        </td>
+      </tr>`;
+  }).join("");
+
+  return `<div class="table-wrap"><table class="hobby-table"><thead><tr><th>Hobby</th><th>Domain</th><th>Cost</th><th>Setting</th><th>Setup</th><th>Session</th><th>Match</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+export function renderCatalog(gridEl, emptyEl, items, state) {
+  if (items.length === 0) {
+    gridEl.innerHTML = "";
+    gridEl.className = "hobby-grid";
+    emptyEl.classList.remove("hidden");
+    return;
+  }
+  emptyEl.classList.add("hidden");
+  if (state.viewLayout === "table") {
+    gridEl.className = "";
+    gridEl.innerHTML = renderTableHtml(items, state);
+    return;
+  }
+  gridEl.className = state.viewLayout === "compact" ? "hobby-grid compact" : "hobby-grid";
+  gridEl.innerHTML = items.map((it) => renderCardHtml(it, state)).join("");
+}
+
+export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
+  const headerEl = document.getElementById("drawer-header-content");
+  const bodyEl = document.getElementById("drawer-body");
+  const footerEl = document.getElementById("drawer-footer");
+  if (!hobby || !headerEl || !bodyEl || !footerEl) return;
+
+  const isStarred = state.shortlisted.includes(hobby.id);
+  const isTried = state.tried.includes(hobby.id);
+  const isDismissed = state.dismissed.includes(hobby.id);
+  const isCustom = hobby.id.startsWith("custom-");
+  const rating = state.ratings[hobby.id] || 0;
+  const note = state.notes[hobby.id] || "";
+  const doneSteps = new Set(state.stepsDone[hobby.id] || []);
+  const sessions = state.sessions.filter((s) => s.hobbyId === hobby.id);
+
+  headerEl.innerHTML = `
+    <div class="card-domain" style="margin-bottom:5px"><span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}</div>
+    <h2 style="margin:0;font-size:1.28rem;letter-spacing:-0.02em">${escapeHtml(hobby.name)}</h2>
+    <p style="margin:3px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>`;
+
+  const stepsHtml = (hobby.firstTenMinutes || []).map((step, idx) => {
+    const checked = doneSteps.has(idx);
+    return `<li class="step-item" style="${checked ? "opacity:0.65;text-decoration:line-through" : ""}"><input type="checkbox" data-step-idx="${idx}" ${checked ? "checked" : ""} aria-label="Step ${idx + 1}" style="width:auto;margin-top:3px;cursor:pointer" /><span><strong>Step ${idx + 1}:</strong> ${escapeHtml(step)}</span></li>`;
+  }).join("");
+
+  const gearHtml = (hobby.gear || []).map((g) => `<span class="badge">${escapeHtml(g)}</span>`).join("");
+  const resourcesHtml = (hobby.resources || []).map((r) => {
+    const href = safeUrl(r.url);
+    return href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : "";
+  }).join("");
+
+  const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
+  const relatedHobbies = (hobby.related || []).map((id) => hobbyById.get(id)).filter(Boolean);
+  const relatedHtml = relatedHobbies.length
+    ? relatedHobbies.map((rh) => `<button class="related-card" data-open-related="${escapeHtml(rh.id)}"><strong>${escapeHtml(rh.name)}</strong><span>${escapeHtml(COST_LABELS[rh.cost] || rh.cost)} · ${rh.setupMinutes}m setup</span></button>`).join("")
+    : `<span style="color:var(--muted);font-size:0.82rem">No linked hobbies yet.</span>`;
+
+  const timerActive = timerState.hobbyId === hobby.id;
+  const displaySec = timerActive ? timerState.remaining : timerState.defaultMinutes * 60;
+  const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars">★</button>`).join("");
+  const sessionHistoryHtml = sessions.length
+    ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
+    : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
+
+  bodyEl.innerHTML = `
+    <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
+    <div class="spec-grid">
+      <div class="spec-box"><div class="spec-k">Cost</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
+      <div class="spec-box"><div class="spec-k">Setup Friction</div><div class="spec-v tabular">${hobby.setupMinutes} min</div></div>
+      <div class="spec-box"><div class="spec-k">Session Length</div><div class="spec-v tabular">${formatSession(hobby.sessionMinutes)}</div></div>
+      <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
+      <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(hobby.commitment)}</div></div>
+      <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(hobby.skillCeiling)}</div></div>
+    </div>
+    <div class="drawer-section"><h3>First 10 Minutes (Action Plan)</h3><ul class="step-list">${stepsHtml}</ul></div>
+    <div class="drawer-section">
+      <h3>Try-It Focus Timer</h3>
+      <div class="timer-box">
+        <div>
+          <div id="drawer-timer-display" class="timer-display tabular">${formatTimer(displaySec)}</div>
+          <div style="font-size:0.74rem;color:var(--muted)">${timerActive && timerState.running ? "Timer running..." : "Pick a duration & try it right now"}</div>
+        </div>
+        <div class="pill-group">
+          ${[5, 10, 15, 25].map((m) => `<button class="btn btn-sm ${timerState.defaultMinutes === m && !timerActive ? "btn-primary" : ""}" data-timer-set="${m}">${m}m</button>`).join("")}
+          <button class="btn btn-sm btn-solid" data-timer-toggle="${escapeHtml(hobby.id)}">${timerActive && timerState.running ? "Pause" : "Start"}</button>
+          ${timerActive ? `<button class="btn btn-sm" data-timer-reset="1">Reset</button>` : ""}
+        </div>
+      </div>
+    </div>
+    <div class="drawer-section"><h3>Gear Needed</h3><div class="pill-group">${gearHtml}</div></div>
+    ${resourcesHtml ? `<div class="drawer-section"><h3>Direct Resources & Communities</h3><div class="pill-group">${resourcesHtml}</div></div>` : ""}
+    <div class="drawer-section">
+      <h3>Your Rating & Notes</h3>
+      <div class="rating-row">${starsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
+      <textarea id="drawer-note-input" rows="3" placeholder="Private notes (progress, scores, links, why you liked or disliked it)...">${escapeHtml(note)}</textarea>
+    </div>
+    <div class="drawer-section">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Log (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ Log Session</button></div>
+      ${sessionHistoryHtml}
+    </div>
+    <div class="drawer-section"><h3>If You Like This, Try</h3><div class="related-grid">${relatedHtml}</div></div>
+    <div class="drawer-section"><h3>Tags</h3><div class="pill-group">${(hobby.tags || []).map((t) => `<span class="badge">#${escapeHtml(t)}</span>`).join("")}</div></div>`;
+
+  footerEl.innerHTML = `
+    <div class="pill-group">
+      <button class="btn ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
+      <button class="btn ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
+    </div>
+    <div class="pill-group">
+      ${isCustom ? `<button class="btn btn-danger btn-sm" data-drawer-action="delete-custom">Delete Custom</button>` : ""}
+      <button class="btn ${isDismissed ? "" : "btn-danger"}" data-drawer-action="dismiss">${isDismissed ? "Restore" : "✕ Dismiss"}</button>
+    </div>`;
+}

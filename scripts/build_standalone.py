@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Build a single self-contained HTML file that runs even over file://."""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "hobby-atlas-standalone.html"
+
+def strip_esm(code: str) -> str:
+    code = re.sub(r"^\s*import\s+[\s\S]*?from\s+['\"][^'\"]+['\"];?\s*$", "", code, flags=re.MULTILINE)
+    code = re.sub(r"^\s*export\s+(?=(?:async\s+)?(?:const|let|var|function|class)\b)", "", code, flags=re.MULTILINE)
+    return code.strip()
+
+def build(output_path: Path = OUT):
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    css = "\n\n".join([
+        (ROOT / "styles" / "tokens.css").read_text(encoding="utf-8"),
+        (ROOT / "styles" / "layout.css").read_text(encoding="utf-8"),
+        (ROOT / "styles" / "components.css").read_text(encoding="utf-8"),
+    ])
+    data_json = (ROOT / "data" / "hobbies.json").read_text(encoding="utf-8")
+
+    js_order = [
+        ROOT / "js" / "utils.js",
+        ROOT / "js" / "state.js",
+        ROOT / "js" / "engine.js",
+        ROOT / "js" / "views" / "catalog.js",
+        ROOT / "js" / "views" / "triage.js",
+        ROOT / "js" / "views" / "quiz.js",
+        ROOT / "js" / "views" / "bench.js",
+        ROOT / "js" / "main.js",
+    ]
+    bundled_js = "\n\n".join(strip_esm(p.read_text(encoding="utf-8")) for p in js_order)
+
+    html = re.sub(r'\s*<link rel="stylesheet" href="\./styles/[^"]+" />\s*', "\n", html)
+    html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
+    html = html.replace('<link rel="manifest" href="./manifest.json" />\n', "")
+
+    inline_script = (
+        f"<script>\nwindow.__HOBBY_DATA__ = {data_json};\n</script>\n"
+        f"<script>\n(() => {{\n{bundled_js}\n}})();\n</script>"
+    )
+    html = html.replace('<script type="module" src="./js/main.js"></script>', inline_script)
+    output_path.write_text(html, encoding="utf-8")
+    print(f"Built standalone bundle: {output_path} ({len(html):,} bytes)")
+
+if __name__ == "__main__":
+    build()

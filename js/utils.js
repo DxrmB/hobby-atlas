@@ -1,0 +1,89 @@
+export const DOMAIN_META = {
+  "Logic, Math & Computing": { color: "var(--dom-logic)", short: "Logic & Code" },
+  "Puzzles & Games": { color: "var(--dom-puzzles)", short: "Puzzles & Games" },
+  "Physical & Dexterity": { color: "var(--dom-physical)", short: "Physical" },
+  "Outdoors & Nature": { color: "var(--dom-outdoors)", short: "Outdoors" },
+  "Science, Observation & Learning": { color: "var(--dom-science)", short: "Science & Learn" },
+  "Making, Fixing & Craft": { color: "var(--dom-making)", short: "Making & Craft" },
+  "Visual, Audio & Expression": { color: "var(--dom-visual)", short: "Visual & Audio" },
+  "Food, Home & Practical": { color: "var(--dom-food)", short: "Food & Practical" },
+};
+
+export const COST_LABELS = { free: "Free", low: "Low (<€30)", moderate: "Mod (€30–150)", high: "High (€150+)" };
+export const COST_ORDER = { free: 0, low: 1, moderate: 2, high: 3 };
+export const SETTING_LABELS = { "on-screen": "On-screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Hybrid" };
+export const COMMITMENT_LABELS = { zero: "Zero commitment", light: "Light routine", ongoing: "Ongoing" };
+
+export function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+export function safeUrl(url) {
+  if (!url) return "";
+  try {
+    const u = new URL(url);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : "";
+  } catch { return ""; }
+}
+
+export function domainColor(domain) { return DOMAIN_META[domain]?.color || "var(--accent)"; }
+export function formatSession(range) { return Array.isArray(range) && range.length >= 2 ? `${range[0]}–${range[1]}m` : "10–30m"; }
+export function formatTimer(totalSeconds) {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+export function todayIso() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+export function formatShortDate(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+let toastTimer = null;
+let activeUndoFn = null;
+
+export function showToast(message, onUndo = null) {
+  const toast = document.getElementById("toast");
+  const msg = document.getElementById("toast-msg");
+  const undoBtn = document.getElementById("toast-undo");
+  if (!toast || !msg || !undoBtn) return;
+  clearTimeout(toastTimer);
+  msg.textContent = message;
+  activeUndoFn = onUndo;
+  undoBtn.classList.toggle("hidden", !onUndo);
+  toast.classList.remove("hidden");
+  toastTimer = setTimeout(() => { toast.classList.add("hidden"); activeUndoFn = null; }, 4500);
+}
+
+export function triggerToastUndo() {
+  if (typeof activeUndoFn === "function") {
+    const fn = activeUndoFn;
+    activeUndoFn = null;
+    fn();
+  }
+  const toast = document.getElementById("toast");
+  if (toast) toast.classList.add("hidden");
+}
+
+export async function copyToClipboard(text) {
+  if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+  return false;
+}
+
+export function downloadTextFile(filename, content, mime = "application/json") {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
+}
