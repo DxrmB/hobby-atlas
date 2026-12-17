@@ -1,6 +1,6 @@
 import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, COMMITMENT_LABELS,
-  escapeHtml, safeUrl, domainColor, formatSession, formatTimer, formatShortDate,
+  escapeHtml, safeUrl, domainColor, coverStyle, coverGlyph, formatSession, formatTimer, formatShortDate,
 } from "../utils.js";
 import { QUICK_PRESETS } from "../engine.js";
 
@@ -55,26 +55,29 @@ export function renderCardHtml(item, state) {
 
   return `
     <article class="card ${isStarred ? "shortlisted" : ""}" data-hobby-id="${escapeHtml(h.id)}">
-      <div class="card-top">
+      <div class="card-cover" style="${coverStyle(h)}">
+        <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>
         <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
-        <div class="card-actions">
-          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist">★</button>
-          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried">✓</button>
-          <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+        <div class="cover-badges">${matchBadge}${h.cost === "free" ? costBadge : ""}</div>
+      </div>
+      <div class="card-actions">
+        <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist">★</button>
+        <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried">✓</button>
+        <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="card-heading">
+          <h3 class="card-title">${escapeHtml(h.name)}</h3>
+          <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
-      </div>
-      <div class="card-heading">
-        <h3 class="card-title">${escapeHtml(h.name)}</h3>
-        <p class="card-tagline">${escapeHtml(h.tagline)}</p>
-      </div>
-      <p class="card-summary">${escapeHtml(h.summary)}</p>
-      ${reasonBanner}
-      <div class="card-meta">
-        ${matchBadge}${costBadge}
-        <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
-        <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
-        <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
-        ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
+        ${reasonBanner}
+        <div class="card-meta">
+          ${h.cost === "free" ? "" : costBadge}
+          <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
+          <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
+          <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
+          ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
+        </div>
       </div>
     </article>`;
 }

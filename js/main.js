@@ -33,7 +33,9 @@ function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   const btn = document.getElementById("theme-toggle");
-  if (btn) btn.textContent = state.theme === "dark" ? "☀ Light" : "☾ Dark";
+  if (btn) { btn.textContent = state.theme === "dark" ? "☀" : "☾"; btn.title = state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"; btn.setAttribute("aria-label", btn.title); }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = state.theme === "dark" ? "#07080a" : "#f6f6f8";
 }
 
 function mutateState(label, mutator, { toast = null, allowUndo = true } = {}) {

@@ -32,6 +32,13 @@ export function safeUrl(url) {
 }
 
 export function domainColor(domain) { return DOMAIN_META[domain]?.color || "var(--accent)"; }
+export function coverStyle(h) {
+  let n = 7;
+  for (const ch of String(h.id)) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
+  const x = 12 + (n % 62), y = 8 + ((n >>> 6) % 46);
+  return `--c:${domainColor(h.domain)};--x:${x}%;--y:${y}%;--x2:${100 - x}%;--y2:${100 - y + 10}%`;
+}
+export function coverGlyph(h) { return escapeHtml(String(h.name || "?").trim().charAt(0).toUpperCase()); }
 export function formatSession(range) { return Array.isArray(range) && range.length >= 2 ? `${range[0]}–${range[1]}m` : "10–30m"; }
 export function formatTimer(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));

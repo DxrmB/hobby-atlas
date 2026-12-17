@@ -1,4 +1,4 @@
-import { escapeHtml, formatShortDate, COST_LABELS, domainColor } from "../utils.js";
+import { escapeHtml, formatShortDate, COST_LABELS, domainColor, coverStyle, coverGlyph } from "../utils.js";
 import { getTopRecommendations } from "../engine.js";
 
 function renderHeatmapHtml(sessions) {
@@ -38,7 +38,7 @@ export function renderBenchView(container, allHobbies, state) {
     return `<div class="hobby-grid">${items.map((h) => {
       const rating = state.ratings[h.id] || 0;
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
-      return `<article class="card" data-open-hobby="${escapeHtml(h.id)}"><div class="card-top"><span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(h.domain)}</span><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button></div><div><h3 class="card-title">${escapeHtml(h.name)}</h3><p class="card-tagline">${escapeHtml(h.tagline)}</p></div><div class="card-meta"><span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span><span class="badge tabular">${h.setupMinutes}m setup</span>${sessCount ? `<span class="badge tabular">${sessCount} session${sessCount > 1 ? "s" : ""}</span>` : ""}${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}</div></article>`;
+      return `<article class="card" data-open-hobby="${escapeHtml(h.id)}"><div class="card-cover" style="${coverStyle(h)}"><span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span><span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(h.domain)}</span></div><div class="card-body"><div class="card-heading"><h3 class="card-title">${escapeHtml(h.name)}</h3><p class="card-tagline">${escapeHtml(h.tagline)}</p></div><div class="card-meta"><span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span><span class="badge tabular">${h.setupMinutes}m setup</span>${sessCount ? `<span class="badge tabular">${sessCount} session${sessCount > 1 ? "s" : ""}</span>` : ""}${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}</div><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button></div></article>`;
     }).join("")}</div>`;
   };
 
