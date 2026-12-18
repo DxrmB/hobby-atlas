@@ -3,8 +3,8 @@
 Living plan for evolving **Hobby Atlas** from a 200-hobby curated catalog into a complete, well-connected atlas of active hobbies and passive interests.
 
 ## Current Snapshot
-- **Explore catalog** (`data/hobbies.json`): **200** rich, actionable hobbies across 8 domains (~263 KB; ~1.1 KB/hobby compact JSON).
-- **Directory reference map** (`data/directory.json`): **866** hobbies across 11 categories (only **4** linked via `atlasId` today; **862** unlinked, with **68** partial-name overlaps including **4** multi-candidate cases — ~795–805 likely net new).
+- **Explore catalog** (`data/hobbies.json`): **289** rich, actionable hobbies across 8 domains (200 original + 89 Wave 1 entries from Directory).
+- **Directory reference map** (`data/directory.json`): **866** hobbies across 11 categories (**204** linked via `atlasId` — **23.6%**; **Games & Strategy**, **Science & Curiosity**, and **Wellness & Mindfulness** are at **100%**; **662** unlinked remaining).
   - Existing Directory enrichment is sparse: all 866 have `name`/`cat`/`usd`/`tier`, **54** have `subs`, **15** have `tip`, and **15** have `channels`.
 - **Interests** (`data/interests.json`): **32** curated passive topics across 6 themes (light tracking: following, curious, dismissed, notes).
 - **App & build**: Local-first vanilla JS, offline service worker (`sw.js`), validator (`scripts/validate_catalog.py`), audit tool (`scripts/audit_directory.py`), test suite (`tests/run_tests.mjs`), and single-file bundle (`hobby-atlas-standalone.html`).

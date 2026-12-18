@@ -4,12 +4,12 @@ import {
   formatTimer, todayIso, playTimerChime, showToast, triggerToastUndo,
   copyToClipboard, downloadTextFile,
 } from "./utils.js";
-import { renderIcon, renderHobbyIconTile } from "./icons.js";
+import { renderIcon } from "./icons.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, loadState,
   saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl,
 } from "./state.js";
-import { QUICK_PRESETS, filterAndSortHobbies, pickContextHobby } from "./engine.js";
+import { QUICK_PRESETS, filterAndSortHobbies } from "./engine.js";
 import {
   renderPresets, renderDomainStrip, renderTagCloud, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderCompareModalBody,
@@ -533,7 +533,31 @@ function syncFilterInputsFromState() {
   setVal("filter-ceiling", filters.ceiling);
   setVal("filter-status", filters.status);
   setVal("sort-select", filters.sort);
-  document.querySelectorAll("[data-layout]").forEach((btn) => btn.classList.toggle("active", btn.dataset.layout === state.viewLayout));
+  document.querySelectorAll("[data-layout]").forEach((btn) => {
+    const active = btn.dataset.layout === state.viewLayout;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  const filterDefaults = createDefaultFilters();
+  const selectMap = {
+    "filter-domain": "domain",
+    "filter-setting": "setting",
+    "filter-cost": "cost",
+    "filter-gear": "gear",
+    "filter-social": "social",
+    "filter-commitment": "commitment",
+    "filter-energy": "energy",
+    "filter-mental": "mentalLoad",
+    "filter-setup": "setup",
+    "filter-session": "session",
+    "filter-learning": "learningCurve",
+    "filter-ceiling": "ceiling",
+    "filter-status": "status",
+  };
+  for (const [id, key] of Object.entries(selectMap)) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("is-active-filter", (filters[key] ?? filterDefaults[key]) !== filterDefaults[key]);
+  }
 }
 
 function captureFocusSelector() {
@@ -585,9 +609,20 @@ function renderAll() {
     renderQuizBanner();
     const filterCount = countActiveDrawerFilters(filters);
     const badgeEl = document.getElementById("filter-count-badge");
+    const badgeRailEl = document.getElementById("filter-count-badge-rail");
+    const resetFootBtn = document.getElementById("filter-reset-foot-btn");
+    const resultCountEl = document.getElementById("filter-result-count");
     if (badgeEl) {
       badgeEl.textContent = String(filterCount);
       badgeEl.classList.toggle("hidden", filterCount === 0);
+    }
+    if (badgeRailEl) {
+      badgeRailEl.textContent = String(filterCount);
+      badgeRailEl.classList.toggle("hidden", filterCount === 0);
+    }
+    if (resetFootBtn) resetFootBtn.classList.toggle("hidden", filterCount === 0);
+    if (resultCountEl) {
+      resultCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "hobby" : "hobbies"}`;
     }
     const freeBtn = document.querySelector("[data-quick-free]");
     const fastBtn = document.querySelector("[data-quick-fast]");
@@ -695,78 +730,6 @@ function bindTriageTouchGestures() {
   }, { passive: true });
 }
 
-let currentPickId = null;
-
-function rollPickForMe() {
-  const maxTime = document.getElementById("pick-time-select").value || "any";
-  const energy = document.getElementById("pick-energy-select").value || "all";
-  const setting = document.getElementById("pick-setting-select")?.value || "all";
-  const preferStack = document.getElementById("pick-prefer-stack")?.checked !== false;
-  const freeOnly = document.getElementById("pick-free-only").checked;
-
-  const { hobby: choice, source, poolSize } = pickContextHobby(allHobbies(), state, filters, {
-    maxTime, energy, setting, freeOnly, preferStack, excludeId: currentPickId,
-  });
-  const out = document.getElementById("pick-result");
-  if (!choice) {
-    currentPickId = null;
-    out.innerHTML = `<div class="empty-state">No hobbies fit these constraints. Relax time, energy, or setting above.</div>`;
-    return;
-  }
-  currentPickId = choice.id;
-  const sourceLabel = source === "stack" ? `From your stack (${poolSize})` : source === "filtered" ? `From filtered view (${poolSize})` : `From full catalog (${poolSize})`;
-
-  out.innerHTML = `
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px">
-      <div class="pill-group">
-        <span class="badge badge-match">${escapeHtml(sourceLabel)}</span>
-        ${choice.cost === "free" ? '<span class="badge badge-free">Free</span>' : `<span class="badge">${escapeHtml(COST_LABELS[choice.cost] || choice.cost)}</span>`}
-        <span class="badge">${escapeHtml(SETTING_LABELS[choice.setting] || choice.setting)}</span>
-        ${choice.setup && choice.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[choice.setup] || choice.setup)}</span>` : ""}
-        ${choice.session && choice.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[choice.session] || choice.session)}</span>` : ""}
-        ${choice.learningCurve ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[choice.learningCurve] || choice.learningCurve)} start</span>` : ""}
-      </div>
-      <div class="drawer-head-row" style="align-items:center">
-        ${renderHobbyIconTile(choice, "icon-tile-lg")}
-        <div><h3 style="margin:0;font-family:var(--font-sans);font-weight:650;font-size:1.22rem">${escapeHtml(choice.name)}</h3><p style="margin:3px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(choice.tagline)}</p></div>
-      </div>
-      <p style="margin:0;color:var(--muted);font-size:0.84rem">${escapeHtml(choice.summary)}</p>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;font-size:0.82rem"><strong style="display:block;margin-bottom:4px;color:var(--accent)">Step 1:</strong>${escapeHtml(choice.firstTenMinutes[0])}</div>
-      <div class="pill-group" style="margin-top:4px">
-        <button class="btn btn-solid btn-sm" data-pick-open="${escapeHtml(choice.id)}">Open &amp; Start Timer</button>
-        <button class="btn btn-sm" data-pick-star="${escapeHtml(choice.id)}">★ Shortlist</button>
-        <button class="btn btn-sm btn-danger" data-pick-dismiss="${escapeHtml(choice.id)}">✕ Dismiss (Re-roll)</button>
-      </div>
-    </div>`;
-}
-
-function openAddModal(existing = null) {
-  const form = document.getElementById("add-form");
-  form.reset();
-  document.getElementById("add-modal-title").textContent = existing ? `Edit: ${existing.name}` : "Add Custom Hobby";
-  document.getElementById("ch-edit-id").value = existing ? existing.id : "";
-  if (existing) {
-    document.getElementById("ch-name").value = existing.name || "";
-    document.getElementById("ch-tagline").value = existing.tagline || "";
-    document.getElementById("ch-domain").value = existing.domain || Object.keys(DOMAIN_META)[0];
-    document.getElementById("ch-setting").value = existing.setting || "on-screen";
-    document.getElementById("ch-cost").value = existing.cost || "free";
-    document.getElementById("ch-setup").value = existing.setup || "quick";
-    document.getElementById("ch-session").value = existing.session || "flexible";
-    document.getElementById("ch-learning-curve").value = existing.learningCurve || "easy";
-    document.getElementById("ch-commitment").value = existing.commitment || "zero";
-    document.getElementById("ch-social").value = existing.social || "solo";
-    document.getElementById("ch-energy").value = existing.energy || "low";
-    document.getElementById("ch-mental").value = existing.mentalLoad || "medium";
-    document.getElementById("ch-gear").value = (existing.gear || []).join(", ");
-    document.getElementById("ch-tags").value = (existing.tags || []).join(", ");
-    document.getElementById("ch-url").value = existing.resources?.[0]?.url || "";
-    document.getElementById("ch-summary").value = existing.summary || "";
-    document.getElementById("ch-step1").value = existing.firstTenMinutes?.[0] || "";
-  }
-  document.getElementById("add-modal").showModal();
-}
-
 function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null) {
   const h = getHobbyById(hobbyId);
   if (!h && !existingSession) return;
@@ -836,19 +799,17 @@ function buildSessionsCsv() {
 function getCommandItems(query) {
   const q = query.trim().toLowerCase();
   const commands = [
-    { type: "cmd", id: "pick", label: "Pick a hobby for right now", sub: "Action" },
     { type: "cmd", id: "view-explore", label: "Go to Explore Catalog", sub: "View" },
-    { type: "cmd", id: "view-triage", label: "Go to Triage Deck", sub: "View" },
-    { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
-    { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Explore Interests (Passive Topics)", sub: "View" },
+    { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
+    { type: "cmd", id: "view-triage", label: "Go to Triage Deck", sub: "View" },
+    { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "add-project", label: "Add Project / Milestone", sub: "Action" },
     { type: "cmd", id: "add-gear", label: "Add Gear / Wishlist Item", sub: "Action" },
     { type: "cmd", id: "toggle-cozy", label: `${state.cozyMode ? "Disable" : "Enable"} Streak-Free Mode`, sub: "Preference" },
     { type: "cmd", id: "set-budget", label: "Set Hobby Gear Budget", sub: "Preference" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
-    { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },
     { type: "cmd", id: "shortcuts", label: "Show Keyboard Shortcuts", sub: "Help" },
     { type: "cmd", id: "toggle-theme", label: "Toggle Light / Dark Theme", sub: "Theme" },
     { type: "cmd", id: "undo", label: "Undo Last Action", sub: "Action" },
@@ -882,7 +843,6 @@ function executeCommandItem(item) {
   if (item.type === "hobby") { openDrawer(item.id); return; }
   if (item.type === "interest") { openInterestDrawer(item.id); return; }
   switch (item.id) {
-    case "pick": rollPickForMe(); document.getElementById("pick-modal").showModal(); break;
     case "view-explore": switchView("explore"); break;
     case "view-triage": switchView("triage"); break;
     case "view-quiz": switchView("quiz"); break;
@@ -899,7 +859,6 @@ function executeCommandItem(item) {
       break;
     case "set-budget": openBudgetModal(); break;
     case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
-    case "add-custom": openAddModal(); break;
     case "shortcuts": document.getElementById("shortcuts-modal").showModal(); break;
     case "toggle-theme": toggleTheme(); break;
     case "undo": performUndo(); break;
@@ -919,12 +878,10 @@ function wireEvents() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.viewTab)));
   document.getElementById("brand-home").addEventListener("click", () => switchView("explore"));
   document.getElementById("brand-home").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchView("explore"); } });
-  document.getElementById("pick-btn").addEventListener("click", () => { rollPickForMe(); document.getElementById("pick-modal").showModal(); });
   document.getElementById("cmd-btn").addEventListener("click", () => {
     const dlg = document.getElementById("cmd-modal"), inp = document.getElementById("cmd-input");
     inp.value = ""; cmdSelectedIndex = 0; renderCommandPalette(); dlg.showModal(); inp.focus();
   });
-  document.getElementById("add-btn").addEventListener("click", () => openAddModal());
   document.getElementById("dismissed-btn").addEventListener("click", openDismissedModal);
   document.getElementById("io-btn").addEventListener("click", openIoModal);
   document.getElementById("shortcuts-btn").addEventListener("click", () => document.getElementById("shortcuts-modal").showModal());
@@ -977,6 +934,8 @@ function wireEvents() {
     setFilterDrawerOpen(!rail.classList.contains("mobile-open"));
   });
   document.getElementById("filter-close-btn").addEventListener("click", () => setFilterDrawerOpen(false));
+  document.getElementById("filter-apply-btn")?.addEventListener("click", () => setFilterDrawerOpen(false));
+  document.getElementById("filter-reset-foot-btn")?.addEventListener("click", () => { filters = createDefaultFilters(); renderAll(); });
   document.getElementById("filter-backdrop").addEventListener("click", () => setFilterDrawerOpen(false));
 
   const bindFilter = (id, key, transform = (v) => v) => {
@@ -1251,21 +1210,6 @@ function wireEvents() {
     if (act === "tried") toggleListMember("tried", openHobbyId, "Marked tried", "Unmarked tried");
     if (act === "compare") toggleCompare(openHobbyId);
     if (act === "dismiss") dismissHobby(openHobbyId);
-    if (act === "edit-custom") {
-      const h = getHobbyById(openHobbyId);
-      if (h) openAddModal(h);
-    }
-    if (act === "delete-custom") {
-      const id = openHobbyId;
-      closeDrawer();
-      mutateState("Delete custom hobby", (s) => {
-        s.custom = s.custom.filter((c) => c.id !== id);
-        s.shortlisted = s.shortlisted.filter((x) => x !== id);
-        s.tried = s.tried.filter((x) => x !== id);
-        s.dismissed = s.dismissed.filter((x) => x !== id);
-        s.compare = (s.compare || []).filter((x) => x !== id);
-      }, { toast: "Deleted custom hobby" });
-    }
   });
 
   document.getElementById("triage-root").addEventListener("click", (e) => {
@@ -1676,76 +1620,6 @@ function wireEvents() {
     });
   }
 
-  ["pick-time-select", "pick-energy-select", "pick-setting-select", "pick-prefer-stack", "pick-free-only"].forEach((id) => document.getElementById(id)?.addEventListener("change", rollPickForMe));
-  document.getElementById("pick-again-btn").addEventListener("click", rollPickForMe);
-  document.getElementById("pick-result").addEventListener("click", (e) => {
-    const openBtn = e.target.closest("[data-pick-open]");
-    if (openBtn) { document.getElementById("pick-modal").close(); openDrawer(openBtn.dataset.pickOpen); return; }
-    const starBtn = e.target.closest("[data-pick-star]");
-    if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.pickStar, "Shortlisted", "Removed from shortlist"); return; }
-    const disBtn = e.target.closest("[data-pick-dismiss]");
-    if (disBtn) { dismissHobby(disBtn.dataset.pickDismiss); rollPickForMe(); }
-  });
-
-  document.getElementById("add-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const editId = document.getElementById("ch-edit-id").value.trim();
-    const name = document.getElementById("ch-name").value.trim();
-    const tagline = document.getElementById("ch-tagline").value.trim();
-    const domain = document.getElementById("ch-domain").value;
-    const setting = document.getElementById("ch-setting").value;
-    const cost = document.getElementById("ch-cost").value;
-    const setup = document.getElementById("ch-setup").value || "quick";
-    const session = document.getElementById("ch-session").value || "flexible";
-    const learningCurve = document.getElementById("ch-learning-curve").value || "easy";
-    const commitment = document.getElementById("ch-commitment").value;
-    const social = document.getElementById("ch-social").value;
-    const energy = document.getElementById("ch-energy").value;
-    const mentalLoad = document.getElementById("ch-mental").value;
-    const gear = document.getElementById("ch-gear").value.split(",").map((g) => g.trim()).filter(Boolean);
-    const tags = document.getElementById("ch-tags").value.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean);
-    const url = safeUrl(document.getElementById("ch-url").value.trim());
-    const summary = document.getElementById("ch-summary").value.trim();
-    const step1 = document.getElementById("ch-step1").value.trim() || "Spend 5 minutes testing the basics with zero pressure.";
-    if (!name || !summary) return;
-
-    const existing = editId ? state.custom.find((c) => c.id === editId) : null;
-    const extraSteps = existing?.firstTenMinutes?.slice(1);
-    const entry = {
-      id: editId || `custom-${Date.now()}`,
-      name,
-      tagline: tagline || "Custom hobby entry",
-      domain,
-      setting,
-      social,
-      cost,
-      setup,
-      session,
-      learningCurve,
-      commitment,
-      energy,
-      mentalLoad,
-      skillCeiling: existing?.skillCeiling || "deep",
-      tags: tags.length ? tags : ["custom"],
-      summary,
-      firstTenMinutes: extraSteps && extraSteps.length ? [step1, ...extraSteps] : [step1, "Note what felt smooth vs. awkward.", "Decide whether to shortlist or dismiss."],
-      gear: gear.length ? gear : ["Existing gear"],
-      resources: url ? [{ label: "Resource Link", url }] : [],
-      related: existing?.related || [],
-    };
-    if (editId) {
-      mutateState(`Edit ${entry.name}`, (s) => {
-        const idx = s.custom.findIndex((c) => c.id === editId);
-        if (idx >= 0) s.custom[idx] = { ...s.custom[idx], ...entry };
-      }, { toast: `Updated "${entry.name}"` });
-    } else {
-      mutateState(`Add ${entry.name}`, (s) => { s.custom.unshift(entry); }, { toast: `Added "${entry.name}"` });
-    }
-    e.target.reset();
-    document.getElementById("ch-edit-id").value = "";
-    document.getElementById("add-modal").close();
-  });
-
   document.getElementById("log-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const editId = document.getElementById("log-edit-id").value.trim();
@@ -1926,13 +1800,12 @@ function wireEvents() {
 
 async function init() {
   applyTheme();
-  const domainSelects = [document.getElementById("filter-domain"), document.getElementById("ch-domain")];
-  for (const dom of Object.keys(DOMAIN_META)) {
-    domainSelects.forEach((sel) => {
-      if (!sel) return;
+  const domainSelect = document.getElementById("filter-domain");
+  if (domainSelect) {
+    for (const dom of Object.keys(DOMAIN_META)) {
       const opt = document.createElement("option");
-      opt.value = dom; opt.textContent = dom; sel.appendChild(opt);
-    });
+      opt.value = dom; opt.textContent = dom; domainSelect.appendChild(opt);
+    }
   }
   wireEvents();
   try {

@@ -245,7 +245,6 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   const isTried = state.tried.includes(hobby.id);
   const isDismissed = state.dismissed.includes(hobby.id);
   const isCompared = (state.compare || []).includes(hobby.id);
-  const isCustom = hobby.id.startsWith("custom-");
   const rating = state.ratings[hobby.id] || 0;
   const note = state.notes[hobby.id] || "";
   const doneSteps = new Set(state.stepsDone[hobby.id] || []);
@@ -441,7 +440,6 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
       <button class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
     </div>
     <div class="pill-group">
-      ${isCustom ? `<button class="btn btn-sm" data-drawer-action="edit-custom">Edit</button><button class="btn btn-danger btn-sm" data-drawer-action="delete-custom">Delete</button>` : ""}
       <button class="btn btn-sm ${isDismissed ? "" : "btn-danger"}" data-drawer-action="dismiss">${isDismissed ? "Restore" : "✕ Dismiss"}</button>
     </div>`;
 }

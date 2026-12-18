@@ -24,20 +24,18 @@
       </div>
       <nav class="mode-nav" aria-label="Primary Views">
         <button class="nav-tab active" data-view-tab="explore">Explore</button>
+        <button class="nav-tab" data-view-tab="interests">Interests</button>
         <button class="nav-tab nav-tab-quiz" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="triage">Triage</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
-        <button class="nav-tab" data-view-tab="interests">Interests</button>
       </nav>
     </div>
     <div class="topbar-right">
-      <button id="pick-btn" class="btn btn-solid btn-sm">Pick one</button>
       <button id="theme-toggle" class="btn btn-ghost btn-icon-sq" title="Toggle theme" aria-label="Toggle theme">☾</button>
       <div class="more-menu-wrap">
         <button id="more-menu-btn" class="btn btn-ghost btn-icon-sq" type="button" title="More actions" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">⋯</button>
         <div id="more-menu" class="more-menu hidden" role="menu" aria-label="More actions">
           <button id="cmd-btn" class="more-menu-item" role="menuitem" type="button"><span>Commands</span><kbd>⌘K</kbd></button>
-          <button id="add-btn" class="more-menu-item" role="menuitem" type="button"><span>+ Add Custom Hobby</span></button>
           <button id="dismissed-btn" class="more-menu-item" role="menuitem" type="button"><span>Dismissed</span><span id="dismissed-count" class="nav-pill tabular">0</span></button>
           <div class="more-menu-sep" role="separator"></div>
           <button id="io-btn" class="more-menu-item" role="menuitem" type="button"><span>Backup &amp; Export</span></button>
@@ -73,27 +71,109 @@
       <div class="explore-shell">
         <aside id="filter-rail" class="filter-rail" aria-label="Faceted Filters" aria-hidden="true">
           <div class="rail-head">
-            <h2>Filters &amp; Presets</h2>
+            <div class="rail-head-title">
+              <h2>Filters</h2>
+              <span id="filter-count-badge-rail" class="nav-pill tabular hidden">0</span>
+            </div>
             <div class="pill-group">
-              <button id="reset-all-filters" class="btn btn-ghost btn-sm">Clear all</button>
+              <button id="reset-all-filters" class="btn btn-ghost btn-sm" type="button">Clear all</button>
               <button id="filter-close-btn" class="icon-btn" type="button" aria-label="Close filters">✕</button>
             </div>
           </div>
-          <div class="filter-group"><span class="filter-label">Quick Presets</span><div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div></div>
-          <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="active">Active Stack (●)</option><option value="paused">Paused (⏸)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All Domains</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="owned">Ready with My Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-setup">Setup</label><select id="filter-setup"><option value="all">Any setup</option><option value="quick">Quick (&lt;10m)</option><option value="prep">Some prep (10–30m)</option><option value="heavy">Heavy setup (30m+)</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-session">Session</label><select id="filter-session"><option value="all">Any session</option><option value="flexible">Flexible (drop-in)</option><option value="short">Short (~30–60m)</option><option value="block">Block (1–3h)</option><option value="half-day">Half-day (3–6h+)</option><option value="full-day">Full day</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-learning">Learning Curve</label><select id="filter-learning"><option value="all">Any curve</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-commitment">Commitment</label><select id="filter-commitment"><option value="all">Any Commitment</option><option value="zero">Zero (pick up &amp; drop)</option><option value="light">Light Routine</option><option value="ongoing">Ongoing Project</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-energy">Physical Energy</label><select id="filter-energy"><option value="all">Any Energy</option><option value="low">Low (Seated / Calm)</option><option value="medium">Medium (Active)</option><option value="high">High (Workout / Sweaty)</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-mental">Mental Load</label><select id="filter-mental"><option value="all">Any Mental Load</option><option value="low">Low (Wind-down)</option><option value="medium">Medium (Engaged)</option><option value="high">High (Deep Focus)</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-social">Social Mode</label><select id="filter-social"><option value="all">Solo or Group</option><option value="solo">Solo-Friendly</option><option value="group">Social / Group</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-ceiling">Skill Ceiling</label><select id="filter-ceiling"><option value="all">Any Ceiling</option><option value="casual">Casual</option><option value="deep">Deep</option><option value="infinite">Infinite Mastery</option></select></div>
-          <div class="filter-group"><span class="filter-label">Popular Tags</span><div id="tag-cloud" class="tag-cloud"></div></div>
+
+          <div class="filter-rail-body">
+            <section class="filter-section">
+              <h3 class="filter-section-title">Quick Presets</h3>
+              <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
+            </section>
+
+            <section class="filter-section">
+              <h3 class="filter-section-title">Status &amp; Domain</h3>
+              <div class="filter-group">
+                <label class="filter-label" for="filter-status">Status</label>
+                <select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="active">Active Stack (●)</option><option value="paused">Paused (⏸)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select>
+              </div>
+              <div class="filter-group">
+                <label class="filter-label" for="filter-domain">Domain</label>
+                <select id="filter-domain"><option value="all">All Domains</option></select>
+              </div>
+            </section>
+
+            <section class="filter-section">
+              <h3 class="filter-section-title">Cost &amp; Gear</h3>
+              <div class="filter-grid-2">
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-cost">Budget</label>
+                  <select id="filter-cost"><option value="all">Any Cost</option><option value="free">Free (€0)</option><option value="low-or-free">≤ €30</option><option value="moderate-or-less">≤ €150</option><option value="low">Low (&lt;€30)</option><option value="moderate">Moderate</option><option value="high">High (€150+)</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-gear">Gear</label>
+                  <select id="filter-gear"><option value="all">Any Gear</option><option value="owned">My Gear Ready</option><option value="none">No Gear</option><option value="everyday">Everyday Items</option><option value="digital">Phone / PC</option><option value="dedicated">Starter Gear</option></select>
+                </div>
+              </div>
+            </section>
+
+            <section class="filter-section">
+              <h3 class="filter-section-title">Time &amp; Effort</h3>
+              <div class="filter-grid-2">
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-setup">Setup</label>
+                  <select id="filter-setup"><option value="all">Any</option><option value="quick">Quick (&lt;10m)</option><option value="prep">Prep (10–30m)</option><option value="heavy">Heavy (30m+)</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-session">Session</label>
+                  <select id="filter-session"><option value="all">Any</option><option value="flexible">Flexible</option><option value="short">30–60m</option><option value="block">1–3h</option><option value="half-day">Half-day</option><option value="full-day">Full day</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-learning">Learning Curve</label>
+                  <select id="filter-learning"><option value="all">Any</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-commitment">Commitment</label>
+                  <select id="filter-commitment"><option value="all">Any</option><option value="zero">Zero</option><option value="light">Light Routine</option><option value="ongoing">Ongoing</option></select>
+                </div>
+              </div>
+            </section>
+
+            <section class="filter-section">
+              <h3 class="filter-section-title">Vibe &amp; Setting</h3>
+              <div class="filter-grid-2">
+                <div class="filter-group filter-span-2">
+                  <label class="filter-label" for="filter-setting">Setting</label>
+                  <select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-energy">Physical Energy</label>
+                  <select id="filter-energy"><option value="all">Any</option><option value="low">Low (Calm)</option><option value="medium">Medium</option><option value="high">High (Active)</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-mental">Mental Load</label>
+                  <select id="filter-mental"><option value="all">Any</option><option value="low">Low (Chill)</option><option value="medium">Medium</option><option value="high">Deep Focus</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-social">Social Mode</label>
+                  <select id="filter-social"><option value="all">Any</option><option value="solo">Solo-Friendly</option><option value="group">Social / Group</option></select>
+                </div>
+                <div class="filter-group">
+                  <label class="filter-label" for="filter-ceiling">Skill Ceiling</label>
+                  <select id="filter-ceiling"><option value="all">Any</option><option value="casual">Casual</option><option value="deep">Deep</option><option value="infinite">Infinite</option></select>
+                </div>
+              </div>
+            </section>
+
+            <section class="filter-section filter-section-last">
+              <h3 class="filter-section-title">Popular Tags</h3>
+              <div id="tag-cloud" class="tag-cloud"></div>
+            </section>
+          </div>
+
+          <div class="filter-rail-foot">
+            <span id="filter-result-count" class="filter-result-count tabular">Showing hobbies</span>
+            <div class="pill-group">
+              <button id="filter-reset-foot-btn" class="btn btn-sm btn-ghost hidden" type="button">Reset</button>
+              <button id="filter-apply-btn" class="btn btn-sm btn-solid" type="button">Show Results</button>
+            </div>
+          </div>
         </aside>
 
         <div class="explore-content">
@@ -120,8 +200,8 @@
                 <option value="alpha">Sort: A → Z</option>
               </select>
               <div class="segmented" role="group" aria-label="Layout view">
-                <button class="seg-btn active" data-layout="grid">Grid</button>
-                <button class="seg-btn" data-layout="list">List</button>
+                <button type="button" class="seg-btn active" data-layout="grid" aria-pressed="true">Grid</button>
+                <button type="button" class="seg-btn" data-layout="list" aria-pressed="false">List</button>
               </div>
             </div>
           </div>
@@ -167,68 +247,10 @@
     <div id="drawer-footer" class="drawer-footer"></div>
   </aside>
 
-  <dialog id="pick-modal" class="modal">
-    <div class="modal-head"><h2>Pick One For Right Now</h2><button class="icon-btn" data-close="pick-modal" aria-label="Close">✕</button></div>
-    <div class="modal-body">
-      <div class="form-grid-2">
-        <label class="field">Time available right now<select id="pick-time-select"><option value="flexible">Drop-in (flexible)</option><option value="short" selected>Short (~30–60m)</option><option value="block">1–3 hour block</option><option value="any">Any length</option></select></label>
-        <label class="field">Current energy<select id="pick-energy-select"><option value="all">Any energy</option><option value="low">Low (chill / seated)</option><option value="medium">Medium</option><option value="high">High (active)</option></select></label>
-      </div>
-      <div class="form-grid-2">
-        <label class="field">Setting right now<select id="pick-setting-select"><option value="all">Any setting</option><option value="indoors">Indoors offline</option><option value="on-screen">On-screen</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></label>
-        <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:14px">
-          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-prefer-stack" type="checkbox" checked style="width:auto" />Prefer Active &amp; Shortlisted</label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-free-only" type="checkbox" style="width:auto" />Free only (€0)</label>
-        </div>
-      </div>
-      <div id="pick-result"></div>
-    </div>
-    <div class="modal-foot"><button id="pick-again-btn" class="btn btn-primary">Roll Another</button><button class="btn" data-close="pick-modal">Close</button></div>
-  </dialog>
-
   <dialog id="compare-modal" class="modal compare-modal">
     <div class="modal-head"><h2>Side-by-Side Comparison</h2><button class="icon-btn" data-close="compare-modal" aria-label="Close">✕</button></div>
     <div id="compare-modal-body" class="modal-body"></div>
     <div class="modal-foot"><button id="compare-modal-clear" class="btn btn-danger btn-sm">Clear All</button><button class="btn" data-close="compare-modal">Close</button></div>
-  </dialog>
-
-  <dialog id="add-modal" class="modal">
-    <div class="modal-head"><h2 id="add-modal-title">Add Custom Hobby</h2><button class="icon-btn" data-close="add-modal" aria-label="Close">✕</button></div>
-    <form id="add-form">
-      <input id="ch-edit-id" type="hidden" />
-      <div class="modal-body">
-        <label class="field">Hobby Name *<input id="ch-name" type="text" required maxlength="80" placeholder="e.g., Modded Minecraft Contraptions" /></label>
-        <label class="field">Short Tagline<input id="ch-tagline" type="text" maxlength="110" placeholder="One-sentence summary of the activity" /></label>
-        <div class="form-grid-2">
-          <label class="field">Domain<select id="ch-domain"></select></label>
-          <label class="field">Setting<select id="ch-setting"><option value="on-screen">On-Screen</option><option value="indoors">Indoors</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></label>
-        </div>
-        <div class="form-grid-2">
-          <label class="field">Cost Tier<select id="ch-cost"><option value="free">Free</option><option value="low">Low (&lt;€30)</option><option value="moderate">Moderate (€30–150)</option><option value="high">High (€150+)</option></select></label>
-          <label class="field">Setup<select id="ch-setup"><option value="quick">Quick (&lt;10m)</option><option value="prep">Some prep (10–30m)</option><option value="heavy">Heavy setup (30m+)</option></select></label>
-        </div>
-        <div class="form-grid-2">
-          <label class="field">Session<select id="ch-session"><option value="flexible">Flexible (drop-in)</option><option value="short">Short (~30–60m)</option><option value="block">Block (1–3h)</option><option value="half-day">Half-day (3–6h+)</option><option value="full-day">Full day</option></select></label>
-          <label class="field">Learning Curve<select id="ch-learning-curve"><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select></label>
-        </div>
-        <div class="form-grid-2">
-          <label class="field">Commitment<select id="ch-commitment"><option value="zero">Zero commitment</option><option value="light">Light routine</option><option value="ongoing">Ongoing</option></select></label>
-          <label class="field">Social Mode<select id="ch-social"><option value="solo">Solo</option><option value="either">Either</option><option value="group">Social / Group</option></select></label>
-        </div>
-        <div class="form-grid-2">
-          <label class="field">Physical Energy<select id="ch-energy"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
-          <label class="field">Mental Load<select id="ch-mental"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
-        </div>
-        <div class="form-grid-2">
-          <label class="field">Gear Needed (comma-separated)<input id="ch-gear" type="text" placeholder="e.g., Web browser, Notebook & pen" /></label>
-          <label class="field">Tags (comma-separated)<input id="ch-tags" type="text" placeholder="logic, offline, tactile" /></label>
-        </div>
-        <label class="field">Resource URL (optional)<input id="ch-url" type="url" placeholder="https://..." /></label>
-        <label class="field">Summary *<textarea id="ch-summary" rows="2" required maxlength="280" placeholder="What the activity involves and how a session runs"></textarea></label>
-        <label class="field">First 5-Minute Step<input id="ch-step1" type="text" placeholder="Concrete action to start immediately" /></label>
-      </div>
-      <div class="modal-foot"><button type="button" class="btn" data-close="add-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Hobby</button></div>
-    </form>
   </dialog>
 
   <dialog id="log-modal" class="modal">
