@@ -1,4 +1,4 @@
-import { escapeHtml, formatShortDate, COST_LABELS, DOMAIN_META, domainColor, coverStyle, coverGlyph, coverImg } from "../utils.js";
+import { escapeHtml, formatShortDate, COST_LABELS, DOMAIN_META, domainColor } from "../utils.js";
 import { getTopRecommendations, computeActivityStats } from "../engine.js";
 
 function renderHeatmapHtml(sessions) {
@@ -42,16 +42,10 @@ function renderDomainCoverageHtml(allHobbies, state) {
     const pct = items.length ? Math.round((triedCount / items.length) * 100) : 0;
 
     return `
-      <button type="button" class="domain-cov-card" data-bench-domain="${escapeHtml(dom)}">
-        <div class="domain-cov-top">
-          <span style="display:inline-flex;align-items:center;gap:7px"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</span>
-          <span class="tabular" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--muted)">${triedCount}/${items.length}</span>
-        </div>
-        <div class="domain-cov-track"><div class="domain-cov-fill" style="width:${pct}%;background:${meta.color}"></div></div>
-        <div class="domain-cov-meta">
-          <span>${starCount} shortlisted</span>
-          <span>${mins}m logged</span>
-        </div>
+      <button type="button" class="domain-cov-row" data-bench-domain="${escapeHtml(dom)}">
+        <span class="domain-cov-name"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</span>
+        <span class="domain-cov-track"><span class="domain-cov-fill" style="width:${pct}%;background:${meta.color}"></span></span>
+        <span class="hairline-meta tabular">${triedCount}/${items.length}${starCount ? ` · ★${starCount}` : ""}${mins ? ` · ${mins}m` : ""}</span>
       </button>`;
   }).join("");
 }
@@ -71,19 +65,24 @@ function renderInProgressHtml(allHobbies, state) {
   if (!entries.length) return "";
   return `
     <section class="bench-section">
-      <div class="section-head"><h2>In Progress (${entries.length})</h2><span style="font-size:0.78rem;color:var(--muted)">Hobbies with partial action steps completed</span></div>
-      <div class="inprogress-grid">
+      <div class="hairline-group-head">
+        <h2>In Progress (${entries.length})</h2>
+        <span class="bench-note">Pick up where you left off</span>
+      </div>
+      <div class="hairline-list">
         ${entries.map((e) => `
-          <div class="inprogress-card">
-            <div class="inprogress-top">
-              <strong style="font-size:0.9rem">${escapeHtml(e.hobby.name)}</strong>
-              <span class="badge tabular">${e.doneCount}/${e.total} steps</span>
+          <div class="hairline-row bench-row">
+            <div class="hairline-main" data-open-hobby="${escapeHtml(e.hobby.id)}" tabindex="0" role="button">
+              <div class="hairline-title-line">
+                <span class="domain-dot" style="background:${domainColor(e.hobby.domain)}"></span>
+                <span class="hairline-title">${escapeHtml(e.hobby.name)}</span>
+                <span class="badge tabular">${e.doneCount}/${e.total}</span>
+              </div>
+              <span class="hairline-sub"><strong>Next:</strong> ${escapeHtml(e.nextText)}</span>
             </div>
-            <div class="domain-cov-track"><div class="domain-cov-fill" style="width:${Math.round((e.doneCount / e.total) * 100)}%;background:${domainColor(e.hobby.domain)}"></div></div>
-            <div class="inprogress-next"><strong>Next:</strong> ${escapeHtml(e.nextText)}</div>
-            <div class="pill-group">
-              <button type="button" class="btn btn-sm btn-primary" data-complete-step="${escapeHtml(e.hobby.id)}" data-step-idx="${e.nextIdx}">✓ Done Step ${e.nextIdx + 1}</button>
-              <button type="button" class="btn btn-sm" data-open-hobby="${escapeHtml(e.hobby.id)}">Open</button>
+            <div class="hairline-right">
+              <button type="button" class="btn btn-sm btn-primary" data-complete-step="${escapeHtml(e.hobby.id)}" data-step-idx="${e.nextIdx}">✓ Step ${e.nextIdx + 1}</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-open-hobby="${escapeHtml(e.hobby.id)}">Open</button>
             </div>
           </div>`).join("")}
       </div>
@@ -98,32 +97,28 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const stats = computeActivityStats(state.sessions);
   const recs = getTopRecommendations(allHobbies, state, 6);
 
-  const renderMiniList = (items, emptyMsg) => {
-    if (!items.length) return `<p style="margin:0;color:var(--muted);font-size:0.86rem">${escapeHtml(emptyMsg)}</p>`;
-    return `<div class="hobby-grid">${items.map((h) => {
+  const renderRows = (items, emptyMsg, { showLog = true } = {}) => {
+    if (!items.length) return `<p class="bench-empty">${escapeHtml(emptyMsg)}</p>`;
+    return `<div class="hairline-list">${items.map((h) => {
       const rating = state.ratings[h.id] || 0;
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
-      const domShort = DOMAIN_META[h.domain]?.short || h.domain;
+      const meta = [COST_LABELS[h.cost] || h.cost, `${h.setupMinutes}m setup`];
+      if (sessCount) meta.push(`${sessCount} sess`);
       return `
-        <article class="card" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-          <div class="card-cover" style="${coverStyle(h)}">
-            <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>${coverImg(h)}
-            <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-heading">
-              <h3 class="card-title">${escapeHtml(h.name)}</h3>
-              <p class="card-tagline">${escapeHtml(h.tagline)}</p>
+        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+          <div class="hairline-main">
+            <div class="hairline-title-line">
+              <span class="domain-dot" style="background:${domainColor(h.domain)}"></span>
+              <span class="hairline-title">${escapeHtml(h.name)}</span>
+              ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
             </div>
-            <div class="card-meta">
-              <span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>
-              <span class="badge tabular">${h.setupMinutes}m setup</span>
-              ${sessCount ? `<span class="badge tabular">${sessCount} session${sessCount > 1 ? "s" : ""}</span>` : ""}
-              ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
-            </div>
-            <button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>
+            <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
-        </article>`;
+          <div class="hairline-right">
+            <span class="hairline-meta tabular">${escapeHtml(meta.join(" · "))}</span>
+            ${showLog ? `<button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>` : ""}
+          </div>
+        </div>`;
     }).join("")}</div>`;
   };
 
@@ -133,7 +128,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
     : state.sessions.filter((s) => s.hobbyId === sessionFilter);
 
   const sessionsFilterHtml = sessionHobbyIds.length > 1
-    ? `<select id="bench-session-filter" class="select-inline" aria-label="Filter logged sessions by hobby">
+    ? `<select id="bench-session-filter" class="select-inline select-compact" aria-label="Filter logged sessions by hobby">
         <option value="all" ${sessionFilter === "all" ? "selected" : ""}>All hobbies (${state.sessions.length})</option>
         ${sessionHobbyIds.map((id) => {
           const h = byId.get(id);
@@ -144,53 +139,101 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
     : "";
 
   const sessionsHtml = visibleSessions.length
-    ? visibleSessions.slice(0, 30).map((s) => {
+    ? `<div class="hairline-list">${visibleSessions.slice(0, 30).map((s) => {
         const h = byId.get(s.hobbyId);
-        return `<div class="session-row"><div><strong>${escapeHtml(h ? h.name : s.hobbyId)}</strong><span style="color:var(--muted);margin-left:8px">${formatShortDate(s.date)} · ${s.minutes}m</span>${s.note ? `<div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px">${escapeHtml(s.note)}</div>` : ""}</div><div class="pill-group" style="flex-shrink:0">${s.rating ? `<span class="badge" style="color:var(--star)">★ ${s.rating}/5</span>` : ""}<button class="icon-btn" data-edit-session="${escapeHtml(s.id)}" title="Edit session" aria-label="Edit session">✎</button><button class="icon-btn dismiss" data-delete-session="${escapeHtml(s.id)}" title="Delete session" aria-label="Delete session">✕</button></div></div>`;
-      }).join("")
-    : `<p style="margin:0;color:var(--muted);font-size:0.86rem">No sessions logged yet. Open any hobby and use <strong>+ Log Session</strong> or the session timer.</p>`;
+        return `<div class="hairline-row bench-row">
+          <div class="hairline-main">
+            <div class="hairline-title-line">
+              <span class="hairline-title">${escapeHtml(h ? h.name : s.hobbyId)}</span>
+              <span class="hairline-meta tabular">${formatShortDate(s.date)} · ${s.minutes}m</span>
+              ${s.rating ? `<span class="bench-stars tabular">★ ${s.rating}</span>` : ""}
+            </div>
+            ${s.note ? `<span class="hairline-sub">${escapeHtml(s.note)}</span>` : ""}
+          </div>
+          <div class="hairline-actions">
+            <button type="button" class="icon-btn" data-edit-session="${escapeHtml(s.id)}" title="Edit session" aria-label="Edit session">✎</button>
+            <button type="button" class="icon-btn dismiss" data-delete-session="${escapeHtml(s.id)}" title="Delete session" aria-label="Delete session">✕</button>
+          </div>
+        </div>`;
+      }).join("")}</div>`
+    : `<p class="bench-empty">No sessions logged yet. Open any hobby and use <strong>+ Log Session</strong> or the session timer.</p>`;
 
   const recsHtml = recs.length
-    ? `<div class="hobby-grid">${recs.map(({ hobby: h, reason }) => {
-        const domShort = DOMAIN_META[h.domain]?.short || h.domain;
-        return `
-          <article class="card" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-            <div class="card-cover" style="${coverStyle(h)}">
-              <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>${coverImg(h)}
-              <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
+    ? `<div class="hairline-list">${recs.map(({ hobby: h, reason }) => `
+        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+          <div class="hairline-main">
+            <div class="hairline-title-line">
+              <span class="domain-dot" style="background:${domainColor(h.domain)}"></span>
+              <span class="hairline-title">${escapeHtml(h.name)}</span>
+              <span class="micro-badge">${escapeHtml(reason)}</span>
             </div>
-            <div class="card-body">
-              <div class="card-heading">
-                <h3 class="card-title">${escapeHtml(h.name)}</h3>
-                <p class="card-tagline">${escapeHtml(h.tagline)}</p>
-              </div>
-              <div class="card-reason">${escapeHtml(reason)}</div>
-              <div class="card-meta">
-                <span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>
-                <span class="badge tabular">${h.setupMinutes}m setup</span>
-              </div>
-            </div>
-          </article>`;
-      }).join("")}</div>`
-    : `<p style="margin:0;color:var(--muted);font-size:0.86rem">Shortlist or rate at least one hobby to see related suggestions.</p>`;
+            <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
+          </div>
+          <div class="hairline-right">
+            <span class="hairline-meta tabular">${escapeHtml(COST_LABELS[h.cost] || h.cost)} · ${h.setupMinutes}m</span>
+          </div>
+        </div>`).join("")}</div>`
+    : `<p class="bench-empty">Shortlist or rate at least one hobby to see related suggestions.</p>`;
 
   container.innerHTML = `
     <div class="bench-wrap">
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--star)">${shortlisted.length}</div><div class="kpi-label">Shortlisted</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--ok)">${tried.length}</div><div class="kpi-label">Tried</div></div>
-        <div class="kpi-card"><div class="kpi-val">${state.sessions.length}</div><div class="kpi-label">Sessions (${stats.last7Minutes}m last 7d)</div></div>
-        <div class="kpi-card"><div class="kpi-val">${totalMinutes}m</div><div class="kpi-label">Total Time (${stats.currentStreak}d streak)</div></div>
+      <header class="view-bar">
+        <div class="view-bar-title">
+          <h1>My Bench</h1>
+          <span class="view-bar-meta tabular">${stats.currentStreak}d streak · ${stats.last7Minutes}m last 7d</span>
+        </div>
+        <div class="view-bar-actions">
+          <button type="button" class="btn btn-sm" data-export-shortlist="1">Copy Shortlist</button>
+        </div>
+      </header>
+
+      <div class="stat-strip">
+        <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--star)">${shortlisted.length}</span><span class="stat-strip-k">Shortlisted</span></div>
+        <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--ok)">${tried.length}</span><span class="stat-strip-k">Tried</span></div>
+        <div class="stat-strip-item"><span class="stat-strip-v">${state.sessions.length}</span><span class="stat-strip-k">Sessions</span></div>
+        <div class="stat-strip-item"><span class="stat-strip-v">${totalMinutes}m</span><span class="stat-strip-k">Total time</span></div>
       </div>
+
       ${renderInProgressHtml(allHobbies, state)}
+
+      <div class="bench-overview-grid">
+        <section class="bench-section">
+          <div class="hairline-group-head">
+            <h2>Domain Coverage</h2>
+            <span class="bench-note">Click to filter Explore</span>
+          </div>
+          <div class="domain-cov-list">${renderDomainCoverageHtml(allHobbies, state)}</div>
+        </section>
+        <section class="bench-section">
+          <div class="hairline-group-head">
+            <h2>12-Week Activity</h2>
+            <span class="bench-note">Best streak: ${stats.longestStreak}d</span>
+          </div>
+          ${renderHeatmapHtml(state.sessions)}
+        </section>
+      </div>
+
       <section class="bench-section">
-        <div class="section-head"><h2>Domain Coverage</h2><span style="font-size:0.78rem;color:var(--muted)">Select a domain to filter Explore</span></div>
-        <div class="domain-coverage-grid">${renderDomainCoverageHtml(allHobbies, state)}</div>
+        <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
+        ${renderRows(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore or swipe right in Triage.")}
       </section>
-      <section class="bench-section"><div class="section-head"><h2>12-Week Activity</h2><span style="font-size:0.78rem;color:var(--muted)">Best streak: ${stats.longestStreak} day${stats.longestStreak === 1 ? "" : "s"} · Hover squares to inspect minutes</span></div>${renderHeatmapHtml(state.sessions)}</section>
-      <section class="bench-section"><div class="section-head"><h2>Shortlisted (${shortlisted.length})</h2><button class="btn btn-sm" data-export-shortlist="1">Copy Shortlist Markdown</button></div>${renderMiniList(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore or swipe right in Triage.")}</section>
-      <section class="bench-section"><div class="section-head"><h2>Related Suggestions</h2><span style="font-size:0.78rem;color:var(--muted)">Based on your shortlist, ratings, and logged sessions</span></div>${recsHtml}</section>
-      <section class="bench-section"><div class="section-head"><h2>Tried (${tried.length})</h2></div>${renderMiniList(tried, "Mark hobbies with ✓ once you have tried them.")}</section>
-      <section class="bench-section"><div class="section-head"><h2>Recent Sessions</h2>${sessionsFilterHtml}</div><div style="display:flex;flex-direction:column;gap:7px">${sessionsHtml}</div></section>
+
+      <section class="bench-section">
+        <div class="hairline-group-head">
+          <h2>Related Suggestions</h2>
+          <span class="bench-note">Based on your shortlist, ratings, and sessions</span>
+        </div>
+        ${recsHtml}
+      </section>
+
+      <section class="bench-section">
+        <div class="hairline-group-head"><h2>Tried (${tried.length})</h2></div>
+        ${renderRows(tried, "Mark hobbies with ✓ once you have tried them.")}
+      </section>
+
+      <section class="bench-section">
+        <div class="hairline-group-head"><h2>Recent Sessions</h2>${sessionsFilterHtml}</div>
+        ${sessionsHtml}
+      </section>
     </div>`;
 }

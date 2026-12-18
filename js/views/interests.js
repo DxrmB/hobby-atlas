@@ -29,10 +29,9 @@ export const INTEREST_TONE_LABELS = {
 };
 
 export const INTEREST_STATUS_OPTIONS = [
-  { id: "active", label: "Active" },
+  { id: "active", label: "All" },
   { id: "following", label: "Following" },
   { id: "curious", label: "Curious" },
-  { id: "unmarked", label: "Unmarked" },
   { id: "dismissed", label: "Dismissed" },
 ];
 
@@ -44,6 +43,7 @@ export function createInterestFilters() {
     format: "all",
     status: "active",
     sort: "curated",
+    layout: "list",
   };
 }
 
@@ -119,16 +119,48 @@ export function filterInterests(data, f, state) {
 
 export function hasActiveInterestFilters(f) {
   const def = createInterestFilters();
-  return Object.keys(def).some((k) => k !== "sort" && f[k] !== def[k]);
+  return Object.keys(def).some((k) => k !== "sort" && k !== "layout" && f[k] !== def[k]);
 }
 
-function interestCoverStyle(it, themeMap) {
-  const color = themeMap.get(it.theme)?.color || "var(--accent)";
-  let n = 11;
-  for (const ch of String(it.id)) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
-  const x = 14 + (n % 60);
-  const y = 12 + ((n >>> 6) % 44);
-  return `--c:${color};--x:${x}%;--y:${y}%;--x2:${100 - x}%;--y2:${100 - y + 8}%`;
+function renderStatusActions(it, status) {
+  const isFollowing = status === "following";
+  const isCurious = status === "curious";
+  const isDismissed = status === "dismissed";
+  if (isDismissed) {
+    return `<button type="button" class="btn btn-sm btn-ghost" data-int-status="dismissed" data-int-id="${escapeHtml(it.id)}" aria-pressed="true" title="Restore topic">↺ Restore</button>`;
+  }
+  return `
+    <button type="button" class="icon-btn ${isCurious ? "starred" : ""}" data-int-status="curious" data-int-id="${escapeHtml(it.id)}" aria-pressed="${isCurious}" title="${isCurious ? "Remove Curious" : "Mark Curious"}" aria-label="${isCurious ? "Remove Curious" : "Mark Curious"}: ${escapeHtml(it.name)}">${isCurious ? "★" : "☆"}</button>
+    <button type="button" class="int-follow-btn ${isFollowing ? "active" : ""}" data-int-status="following" data-int-id="${escapeHtml(it.id)}" aria-pressed="${isFollowing}" title="${isFollowing ? "Unfollow" : "Follow"}" aria-label="${isFollowing ? "Unfollow" : "Follow"} ${escapeHtml(it.name)}">${isFollowing ? "✓" : "+"}</button>`;
+}
+
+export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false) {
+  const theme = themeMap.get(it.theme);
+  const status = getInterestStatus(it.id, state);
+  const is = getInterestState(state);
+  const hasNote = Boolean(is.notes[it.id]?.trim());
+  const fmtCount = (it.formats || []).length;
+  const hobbyCount = (it.relatedHobbies || []).length;
+  const metaParts = [];
+  if (fmtCount) metaParts.push(`${fmtCount} fmt`);
+  if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
+
+  return `
+    <div class="hairline-row int-row ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(it.name)}">
+      <div class="hairline-main">
+        <div class="hairline-title-line">
+          ${showThemeDot ? `<span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>` : ""}
+          <span class="hairline-title">${escapeHtml(it.name)}</span>
+          ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
+          ${hasNote ? '<span class="micro-dot" title="Has note" aria-label="Has note"></span>' : ""}
+        </div>
+        <span class="hairline-sub">${escapeHtml(it.tagline)}</span>
+      </div>
+      <div class="hairline-right">
+        <span class="hairline-meta tabular">${escapeHtml(metaParts.join(" · "))}</span>
+        <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
+      </div>
+    </div>`;
 }
 
 export function renderInterestCardHtml(it, themeMap, state) {
@@ -136,35 +168,27 @@ export function renderInterestCardHtml(it, themeMap, state) {
   const status = getInterestStatus(it.id, state);
   const is = getInterestState(state);
   const hasNote = Boolean(is.notes[it.id]?.trim());
-  const toneLabels = (it.tones || []).slice(0, 3).map((t) => `<span class="badge">${escapeHtml(INTEREST_TONE_LABELS[t] || t)}</span>`).join("");
-  const formatSummary = (it.formats || []).slice(0, 3).map((fm) => INTEREST_FORMAT_LABELS[fm] || fm).join(" · ");
   const hobbyCount = (it.relatedHobbies || []).length;
+  const fmtCount = (it.formats || []).length;
+  const metaParts = [];
+  if (fmtCount) metaParts.push(`${fmtCount} fmt`);
+  if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
 
   return `
     <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(it.name)}">
-      <div class="int-card-accent" style="${interestCoverStyle(it, themeMap)}"></div>
-      <div class="int-card-body">
-        <div class="int-card-meta">
-          <span class="int-theme-label">
-            <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
-            ${escapeHtml(theme?.short || it.theme)}
-          </span>
-          <div class="pill-group" style="gap:4px">
-            ${it.umbrella ? '<span class="badge int-badge-umbrella">Umbrella</span>' : ""}
-            ${hasNote ? '<span class="badge" title="Has note">Note</span>' : ""}
-          </div>
-        </div>
-        <h3 class="int-card-title">${escapeHtml(it.name)}</h3>
-        <p class="int-card-tagline">${escapeHtml(it.tagline)}</p>
-        <div class="int-card-tags">${toneLabels}</div>
-        <div class="int-card-foot">
-          <span class="int-formats">${escapeHtml(formatSummary)}${hobbyCount ? ` · ${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}` : ""}</span>
-          <div class="int-card-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">
-            <button type="button" class="btn btn-sm ${status === "following" ? "btn-solid" : ""}" data-int-status="following" data-int-id="${escapeHtml(it.id)}" aria-pressed="${status === "following"}" title="Follow topic">Follow</button>
-            <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(it.id)}" aria-pressed="${status === "curious"}" title="Save as curious">Curious</button>
-            <button type="button" class="icon-btn ${status === "dismissed" ? "" : "dismiss"}" data-int-status="dismissed" data-int-id="${escapeHtml(it.id)}" aria-pressed="${status === "dismissed"}" title="${status === "dismissed" ? "Restore topic" : "Dismiss topic"}" aria-label="${status === "dismissed" ? "Restore" : "Dismiss"} ${escapeHtml(it.name)}">${status === "dismissed" ? "↺" : "✕"}</button>
-          </div>
-        </div>
+      <div class="int-card-top">
+        <span class="int-theme-label">
+          <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
+          ${escapeHtml(theme?.short || it.theme)}
+          ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
+          ${hasNote ? '<span class="micro-dot" title="Has note"></span>' : ""}
+        </span>
+        <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
+      </div>
+      <h3 class="int-card-title">${escapeHtml(it.name)}</h3>
+      <p class="int-card-tagline">${escapeHtml(it.tagline)}</p>
+      <div class="int-card-foot">
+        <span class="hairline-meta tabular">${escapeHtml(metaParts.join(" · "))}</span>
       </div>
     </article>`;
 }
@@ -178,12 +202,40 @@ export function renderInterestsResults(root, data, f, state) {
   const emptyEl = root.querySelector("[data-int-empty]");
   const is = getInterestState(state);
   const activeCount = data.interests.length - data.interests.filter((it) => is.dismissed.includes(it.id)).length;
+  const layout = f.layout === "grid" ? "grid" : "list";
 
   if (summaryEl) {
-    summaryEl.textContent = `Showing ${items.length} of ${activeCount} active topics (${is.following.length} following · ${is.curious.length} curious)`;
+    summaryEl.textContent = `${items.length} of ${activeCount} active · ${is.following.length} following · ${is.curious.length} curious`;
   }
   if (gridEl) {
-    gridEl.innerHTML = items.map((it) => renderInterestCardHtml(it, themeMap, state)).join("");
+    if (layout === "grid") {
+      gridEl.className = "int-grid";
+      gridEl.innerHTML = items.map((it) => renderInterestCardHtml(it, themeMap, state)).join("");
+    } else if (f.sort === "curated" && f.theme === "all") {
+      gridEl.className = "int-groups";
+      const groups = new Map();
+      for (const it of items) {
+        if (!groups.has(it.theme)) groups.set(it.theme, []);
+        groups.get(it.theme).push(it);
+      }
+      gridEl.innerHTML = [...groups.entries()].map(([tid, list]) => {
+        const theme = themeMap.get(tid);
+        return `
+          <section class="int-group">
+            <div class="hairline-group-head">
+              <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
+              <h3>${escapeHtml(theme?.name || tid)}</h3>
+              <span class="hairline-group-count tabular">${list.length}</span>
+            </div>
+            <div class="hairline-list">
+              ${list.map((it) => renderInterestRowHtml(it, themeMap, state, false)).join("")}
+            </div>
+          </section>`;
+      }).join("");
+    } else {
+      gridEl.className = "hairline-list";
+      gridEl.innerHTML = items.map((it) => renderInterestRowHtml(it, themeMap, state, f.theme === "all")).join("");
+    }
   }
   if (emptyEl) {
     emptyEl.classList.toggle("hidden", items.length > 0);
@@ -198,73 +250,82 @@ export function renderInterestsView(root, data, f, state) {
   }
 
   const is = getInterestState(state);
-  const activeCount = data.interests.filter((it) => !is.dismissed.includes(it.id)).length;
+  const dismissedSet = new Set(is.dismissed);
+  const activeCount = data.interests.filter((it) => !dismissedSet.has(it.id)).length;
   const allTones = [...new Set(data.interests.flatMap((it) => it.tones || []))].sort();
   const allFormats = [...new Set(data.interests.flatMap((it) => it.formats || []))].sort();
   const activeTheme = f.theme !== "all" ? data.themes.find((t) => t.id === f.theme) : null;
+  const layout = f.layout === "grid" ? "grid" : "list";
+
+  const statusCounts = {
+    active: activeCount,
+    following: is.following.length,
+    curious: is.curious.length,
+    dismissed: is.dismissed.length,
+  };
 
   const themeChips = [
-    `<button type="button" class="domain-chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All Themes <span class="chip-count tabular">${activeCount}</span></button>`,
+    `<button type="button" class="chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All <span class="chip-count tabular">${activeCount}</span></button>`,
     ...data.themes.map((t) => {
-      const cnt = data.interests.filter((it) => it.theme === t.id && !is.dismissed.includes(it.id)).length;
+      const cnt = data.interests.filter((it) => it.theme === t.id && !dismissedSet.has(it.id)).length;
       const active = f.theme === t.id;
-      return `<button type="button" class="domain-chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)} <span class="chip-count tabular">${cnt}</span></button>`;
+      return `<button type="button" class="chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)} <span class="chip-count tabular">${cnt}</span></button>`;
     }),
   ].join("");
 
+  const statusTabs = INTEREST_STATUS_OPTIONS.map((o) => {
+    const active = f.status === o.id;
+    const cnt = statusCounts[o.id] ?? 0;
+    return `<button type="button" class="seg-btn ${active ? "active" : ""}" data-int-status-tab="${o.id}" aria-pressed="${active}">${o.label}${o.id !== "active" && cnt ? ` <span class="tabular" style="opacity:.65">${cnt}</span>` : ""}</button>`;
+  }).join("");
+
   root.innerHTML = `
     <div class="int-wrap">
-      <section class="hero int-hero">
-        <div class="hero-top">
-          <div class="hero-copy">
-            <p class="eyebrow">${data.interests.length} topics · ${data.themes.length} themes · passive curiosity</p>
-            <h1>An atlas of <span class="accent-em">curious</span> interests.</h1>
-            <p class="hero-sub">Topics to read, watch, or listen to—no gear or setup required. Follow favorites, keep quick notes, and jump straight into related active hobbies.</p>
-          </div>
-          <div class="hero-controls">
-            <div class="hero-stats" aria-label="Interest counts">
-              <div class="hero-stat"><div class="hero-stat-v tabular">${activeCount}</div><div class="hero-stat-k">Active</div></div>
-              <div class="hero-stat"><div class="hero-stat-v tabular">${is.following.length}</div><div class="hero-stat-k">Following</div></div>
-              <div class="hero-stat"><div class="hero-stat-v tabular">${is.curious.length}</div><div class="hero-stat-k">Curious</div></div>
-            </div>
-            <div class="search-wrap hero-search">
-              <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="int-search" type="search" value="${escapeHtml(f.query)}" placeholder="Search topics, rabbit holes, or formats..." autocomplete="off" />
-              <kbd class="search-hint">/</kbd>
-            </div>
-          </div>
+      <header class="view-bar">
+        <div class="view-bar-title">
+          <h1>Interests</h1>
+          <span class="view-bar-meta tabular">${activeCount} topics · ${data.themes.length} themes · passive curiosity</span>
         </div>
-        <div class="domain-strip" role="group" aria-label="Filter interests by theme">${themeChips}</div>
-        ${activeTheme ? `<p class="int-theme-desc"><strong>${escapeHtml(activeTheme.name)}:</strong> ${escapeHtml(activeTheme.description)}</p>` : ""}
-      </section>
+        <div class="view-bar-actions">
+          <div class="search-wrap view-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="int-search" type="search" value="${escapeHtml(f.query)}" placeholder="Search topics or rabbit holes…" autocomplete="off" />
+            <kbd class="search-hint">/</kbd>
+          </div>
+          <button type="button" class="btn btn-sm" data-int-random>Surprise me</button>
+        </div>
+      </header>
 
-      <section class="int-panel">
-        <div class="int-toolbar">
-          <select id="int-status" class="select-inline" aria-label="Filter by status">
-            ${INTEREST_STATUS_OPTIONS.map((o) => `<option value="${o.id}" ${f.status === o.id ? "selected" : ""}>Status: ${o.label}</option>`).join("")}
-          </select>
-          <select id="int-tone" class="select-inline" aria-label="Filter by tone">
-            <option value="all" ${f.tone === "all" ? "selected" : ""}>Any Tone</option>
+      <div class="int-strip-row" role="group" aria-label="Filter interests by theme">${themeChips}</div>
+      ${activeTheme ? `<p class="int-theme-desc">${escapeHtml(activeTheme.description)}</p>` : ""}
+
+      <div class="int-toolbar">
+        <div class="segmented" role="group" aria-label="Filter by status">${statusTabs}</div>
+        <div class="int-toolbar-right">
+          <select id="int-tone" class="select-inline select-compact" aria-label="Filter by tone">
+            <option value="all" ${f.tone === "all" ? "selected" : ""}>Tone: Any</option>
             ${allTones.map((t) => `<option value="${escapeHtml(t)}" ${f.tone === t ? "selected" : ""}>${escapeHtml(INTEREST_TONE_LABELS[t] || t)}</option>`).join("")}
           </select>
-          <select id="int-format" class="select-inline" aria-label="Filter by format">
-            <option value="all" ${f.format === "all" ? "selected" : ""}>Any Format</option>
+          <select id="int-format" class="select-inline select-compact" aria-label="Filter by format">
+            <option value="all" ${f.format === "all" ? "selected" : ""}>Format: Any</option>
             ${allFormats.map((fm) => `<option value="${escapeHtml(fm)}" ${f.format === fm ? "selected" : ""}>${escapeHtml(INTEREST_FORMAT_LABELS[fm] || fm)}</option>`).join("")}
           </select>
-          <select id="int-sort" class="select-inline" aria-label="Sort interests">
+          <select id="int-sort" class="select-inline select-compact" aria-label="Sort interests">
             <option value="curated" ${f.sort === "curated" ? "selected" : ""}>Sort: Curated</option>
-            <option value="following" ${f.sort === "following" ? "selected" : ""}>Sort: Following First</option>
+            <option value="following" ${f.sort === "following" ? "selected" : ""}>Sort: Saved first</option>
             <option value="alpha" ${f.sort === "alpha" ? "selected" : ""}>Sort: A → Z</option>
           </select>
-          <div class="pill-group" style="margin-left:auto">
-            <button type="button" class="btn btn-sm" data-int-random>Surprise me</button>
-            ${hasActiveInterestFilters(f) ? '<button type="button" class="btn btn-sm btn-ghost" data-int-reset>Clear filters</button>' : ""}
+          <div class="segmented" role="group" aria-label="Interests layout">
+            <button type="button" class="seg-btn ${layout === "list" ? "active" : ""}" data-int-layout="list" aria-pressed="${layout === "list"}">List</button>
+            <button type="button" class="seg-btn ${layout === "grid" ? "active" : ""}" data-int-layout="grid" aria-pressed="${layout === "grid"}">Grid</button>
           </div>
+          ${hasActiveInterestFilters(f) ? '<button type="button" class="btn btn-sm btn-ghost" data-int-reset>Reset</button>' : ""}
         </div>
-        <div class="dir-summary tabular" data-int-summary></div>
-        <div class="int-grid" data-int-grid aria-live="polite"></div>
-        <div class="empty-state hidden" data-int-empty>No interests match these filters. Clear a filter or switch status.</div>
-      </section>
+      </div>
+
+      <span class="sr-only" data-int-summary></span>
+      <div data-int-grid aria-live="polite"></div>
+      <div class="empty-state hidden" data-int-empty>No interests match these filters. Clear a filter or switch status.</div>
     </div>`;
 
   renderInterestsResults(root, data, f, state);
@@ -286,10 +347,10 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
       <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
       <span style="font-size:0.78rem;font-weight:600;color:var(--muted)">${escapeHtml(theme?.name || interest.theme)}</span>
-      ${interest.umbrella ? '<span class="badge int-badge-umbrella">Umbrella Guide</span>' : ""}
+      ${interest.umbrella ? '<span class="micro-badge">Hub Guide</span>' : ""}
       <span class="badge">${interest.cadence === "news-driven" ? "News-driven" : "Timeless"}</span>
     </div>
-    <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.72rem;line-height:1.12;letter-spacing:-0.015em">${escapeHtml(interest.name)}</h2>
+    <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.68rem;line-height:1.12;letter-spacing:-0.015em">${escapeHtml(interest.name)}</h2>
     <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(interest.tagline)}</p>`;
 
   const toneBadges = (interest.tones || []).map((t) => `<span class="badge">${escapeHtml(INTEREST_TONE_LABELS[t] || t)}</span>`).join("");
@@ -346,7 +407,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
 
   body.innerHTML = `
     <div class="drawer-section">
-      <div class="pill-group" style="margin-bottom:8px">${toneBadges}</div>
+      <div class="pill-group" style="margin-bottom:6px">${toneBadges}</div>
       <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.58">${escapeHtml(interest.summary)}</p>
     </div>
 
@@ -375,8 +436,8 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
 
   footer.innerHTML = `
     <div class="pill-group">
-      <button type="button" class="btn btn-sm ${status === "following" ? "btn-solid" : ""}" data-int-status="following" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "following"}">${status === "following" ? "✓ Following" : "Follow"}</button>
-      <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "curious"}">${status === "curious" ? "★ Curious" : "Mark Curious"}</button>
+      <button type="button" class="btn btn-sm ${status === "following" ? "btn-solid" : ""}" data-int-status="following" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "following"}">${status === "following" ? "✓ Following" : "+ Follow"}</button>
+      <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "curious"}">${status === "curious" ? "★ Curious" : "☆ Curious"}</button>
     </div>
     <button type="button" class="btn btn-sm ${status === "dismissed" ? "" : "btn-danger"}" data-int-status="dismissed" data-int-id="${escapeHtml(interest.id)}">${status === "dismissed" ? "Restore" : "Dismiss"}</button>`;
 }

@@ -46,28 +46,29 @@
     <div id="error-banner" class="banner hidden" role="alert"></div>
 
     <section class="view-panel" data-view-panel="explore">
-      <section class="hero">
-        <div class="hero-top">
-          <div class="hero-copy">
-            <p id="hero-eyebrow" class="eyebrow">Active hobbies · 8 domains · stored locally</p>
-            <h1>An atlas of <span class="accent-em">practical</span> hobbies.</h1>
-            <p class="hero-sub">Filter by budget, setup time, and physical or mental load. Compare candidates side by side, test one with a timer, and log sessions offline.</p>
-          </div>
-          <div class="hero-controls">
-            <div id="hero-stats" class="hero-stats" aria-label="Catalog counts">
-              <div class="hero-stat"><div id="stat-total" class="hero-stat-v">—</div><div class="hero-stat-k">Active</div></div>
-              <div class="hero-stat"><div id="stat-free" class="hero-stat-v">—</div><div class="hero-stat-k">Free (€0)</div></div>
-              <div class="hero-stat"><div id="stat-quick" class="hero-stat-v">—</div><div class="hero-stat-k">≤3m Setup</div></div>
+      <section class="hero explore-hero">
+        <div class="view-bar explore-view-bar">
+          <div class="view-bar-title">
+            <h1>Explore</h1>
+            <span id="hero-eyebrow" class="sr-only">Active hobbies · 8 domains · stored locally</span>
+            <div id="hero-stats" class="inline-stats tabular" aria-label="Catalog counts">
+              <span><strong id="stat-total">—</strong> active</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span><strong id="stat-free">—</strong> free</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span><strong id="stat-quick">—</strong> ≤3m setup</span>
             </div>
-            <div class="search-wrap hero-search">
+          </div>
+          <div class="view-bar-actions">
+            <div class="search-wrap view-search">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" placeholder="Search hobbies, gear, or tags..." autocomplete="off" />
+              <input id="search-input" type="search" placeholder="Search hobbies, gear, or tags…" autocomplete="off" />
               <kbd class="search-hint">/</kbd>
             </div>
           </div>
         </div>
-        <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
         <div id="domain-strip" class="domain-strip" aria-label="Filter by Domain"></div>
+        <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
       </section>
 
       <div class="explore-shell">
@@ -95,7 +96,7 @@
             </div>
             <div class="toolbar-controls">
               <button id="mobile-filter-btn" class="btn mobile-filter-btn">Filters</button>
-              <select id="sort-select" class="select-inline" aria-label="Sort by">
+              <select id="sort-select" class="select-inline select-compact" aria-label="Sort by">
                 <option value="recommended">Sort: Smart Rank</option>
                 <option value="match">Sort: Quiz Match %</option>
                 <option value="setup">Sort: Fastest Setup</option>

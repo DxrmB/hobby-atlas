@@ -367,7 +367,7 @@ function captureFocusSelector() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
   if (el.id) return `#${CSS.escape(el.id)}`;
-  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-saved-preset", "data-tag", "data-step-idx", "data-rate", "data-clear-filter", "data-int-theme", "data-dir-persona", "data-dir-cat", "data-dir-tier"];
+  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-saved-preset", "data-tag", "data-step-idx", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout", "data-dir-persona", "data-dir-cat", "data-dir-tier", "data-dir-layout"];
   for (const attr of attrs) {
     if (el.hasAttribute(attr)) {
       const v = el.getAttribute(attr);
@@ -1156,6 +1156,18 @@ function wireEvents() {
     });
     intRoot.addEventListener("click", (e) => {
       if (!interestsData) return;
+      const statusTab = e.target.closest("[data-int-status-tab]");
+      if (statusTab) {
+        interestFilters.status = statusTab.dataset.intStatusTab;
+        renderInterestsView(intRoot, interestsData, interestFilters, state);
+        return;
+      }
+      const layoutBtn = e.target.closest("[data-int-layout]");
+      if (layoutBtn) {
+        interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list";
+        renderInterestsView(intRoot, interestsData, interestFilters, state);
+        return;
+      }
       const statusBtn = e.target.closest("[data-int-status]");
       if (statusBtn) {
         e.stopPropagation();
@@ -1213,6 +1225,12 @@ function wireEvents() {
     });
     dirRoot.addEventListener("click", (e) => {
       if (!directoryData) return;
+      const dirLayoutBtn = e.target.closest("[data-dir-layout]");
+      if (dirLayoutBtn) {
+        directoryFilters.layout = dirLayoutBtn.dataset.dirLayout === "grid" ? "grid" : "list";
+        renderDirectoryView(dirRoot, directoryData, directoryFilters, state);
+        return;
+      }
       const personaBtn = e.target.closest("[data-dir-persona]");
       if (personaBtn) {
         const name = personaBtn.dataset.dirPersona;

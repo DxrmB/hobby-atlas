@@ -334,15 +334,81 @@ kbd {
 }
 .view-panel { display: block; }
 
-/* Editorial Hero Header (Explore) */
+/* Compact Editorial Hero & Shared View Header */
 .hero {
   position: relative;
-  padding: var(--space-6) 0 var(--space-4);
+  padding: 14px 0 12px;
   margin-bottom: var(--space-4);
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 10px;
+}
+
+.view-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+}
+
+.view-bar-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.view-bar-title h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.view-bar-meta,
+.inline-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.inline-stats strong {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.dot-sep { opacity: 0.45; }
+
+.view-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.view-search {
+  width: clamp(210px, 28vw, 340px);
+  min-width: 180px;
+  flex: 1 1 auto;
+}
+
+.view-search input[type="search"],
+.view-search input[type="text"],
+.view-search input {
+  min-height: 36px;
+  padding: 6px 38px 6px 34px;
+  font-size: 0.86rem;
 }
 
 .hero-top {
@@ -503,23 +569,23 @@ kbd {
 
 .explore-shell {
   display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
 
 .filter-rail {
   position: sticky;
-  top: calc(var(--topbar-h) + 14px);
-  max-height: calc(100vh - var(--topbar-h) - 28px);
+  top: calc(var(--topbar-h) + 12px);
+  max-height: calc(100vh - var(--topbar-h) - 24px);
   overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: var(--space-4);
+  padding: 13px 14px;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 10px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -671,7 +737,10 @@ kbd {
   .domain-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .domain-strip::-webkit-scrollbar { display: none; }
   .app-main { padding: 8px 12px 96px; }
-  .hero { padding: 16px 0 14px; }
+  .hero { padding: 12px 0 10px; }
+  .view-bar { align-items: stretch; }
+  .view-bar-actions { width: 100%; }
+  .view-search { width: 100%; min-width: 0; }
   .hero-stats { grid-template-columns: repeat(3, 1fr); }
   .hobby-grid { grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 16px 12px; }
   .btn, .icon-btn { min-height: 40px; }
@@ -752,6 +821,150 @@ select, input[type="text"], input[type="url"], input[type="number"], input[type=
 }
 select:focus, input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .select-inline { width: auto; background: var(--surface); padding: 7px 10px; min-height: 36px; }
+.select-compact { min-height: 30px; padding: 3px 8px; font-size: 0.78rem; border-radius: 6px; }
+
+/* Shared Hairline List Pattern */
+.hairline-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.hairline-group-head h2,
+.hairline-group-head h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+.hairline-group-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.hairline-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.hairline-group-head + .hairline-list { border-top: none; }
+.hairline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+.hairline-row[role="button"] { cursor: pointer; }
+.hairline-row:hover { background: var(--surface-2); }
+.hairline-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: nowrap;
+}
+.hairline-title-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+.hairline-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hairline-row:hover .hairline-title { color: var(--accent); }
+.hairline-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.hairline-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.hairline-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hairline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.micro-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.micro-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+.stat-strip-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  border-right: 1px solid var(--border);
+}
+.stat-strip-item:last-child { border-right: none; }
+.stat-strip-v {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-strip-k {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
 
 .segmented {
   display: inline-flex;
@@ -844,7 +1057,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 
 .card-cover {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   isolation: isolate;
   background:
@@ -1048,18 +1261,34 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 
 .card-body .btn-sm { align-self: flex-start; margin-top: 2px; }
 
-/* Compact layout */
+/* Compact layout (hairline-matched) */
+.hobby-grid.compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
 .hobby-grid.compact .card {
   flex-direction: row;
   align-items: center;
-  gap: 14px;
-  padding: 8px 14px 8px 8px;
-  border-radius: var(--radius-md);
+  gap: 12px;
+  padding: 7px 8px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  box-shadow: none;
 }
-.hobby-grid.compact .card:hover { transform: none; background: var(--surface-2); }
+.hobby-grid.compact .card.shortlisted {
+  box-shadow: inset 3px 0 0 var(--star);
+}
+.hobby-grid.compact .card.compared {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.hobby-grid.compact .card:hover { transform: none; background: var(--surface-2); box-shadow: none; }
 .hobby-grid.compact .card-cover {
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 34px;
   aspect-ratio: auto;
   border-radius: 6px;
   border-bottom: none;
@@ -1068,16 +1297,16 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 }
 .hobby-grid.compact .card-cover .card-domain,
 .hobby-grid.compact .cover-badges { display: none; }
-.hobby-grid.compact .cover-glyph { font-size: 3rem; right: -4px; bottom: -10px; }
+.hobby-grid.compact .cover-glyph { font-size: 2rem; right: -3px; bottom: -7px; }
 .hobby-grid.compact .card-body {
   flex: 1;
   flex-direction: row;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding: 0;
 }
-.hobby-grid.compact .card-heading { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; }
-.hobby-grid.compact .card-title { flex-shrink: 0; font-size: 1rem; }
+.hobby-grid.compact .card-heading { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.hobby-grid.compact .card-title { flex-shrink: 0; font-family: var(--font-sans); font-weight: 600; font-size: 0.9rem; }
 .hobby-grid.compact .card-tagline {
   margin: 0;
   display: block;
@@ -1208,10 +1437,9 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 .related-card span { font-size: 0.75rem; color: var(--muted); }
 
 /* Triage Deck */
-.triage-wrap { max-width: 680px; margin: 12px auto 0; display: flex; flex-direction: column; gap: 16px; }
-.triage-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.triage-header h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; margin: 0; }
-.progress-track { width: 100%; height: 6px; background: var(--surface-2); border-radius: var(--radius-pill); overflow: hidden; }
+.triage-wrap { max-width: 680px; margin: 4px auto 0; display: flex; flex-direction: column; gap: 12px; }
+.triage-bar { padding-top: 4px; }
+.progress-track { width: 100%; height: 4px; background: var(--surface-2); border-radius: var(--radius-pill); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); transition: width 250ms ease; }
 .triage-stage { perspective: 1000px; }
 .triage-card {
@@ -1220,23 +1448,49 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 26px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 11px;
   transition: transform 190ms ease, opacity 190ms ease, border-color 190ms ease;
 }
 .triage-card.anim-left { transform: translateX(-70px) rotate(-4deg); opacity: 0; border-color: var(--danger); }
 .triage-card.anim-right { transform: translateX(70px) rotate(4deg); opacity: 0; border-color: var(--star); }
 .triage-card.anim-up { transform: translateY(-45px); opacity: 0; border-color: var(--ok); }
 .triage-card.anim-down { transform: translateY(40px); opacity: 0; }
-.triage-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.85rem; letter-spacing: -0.02em; line-height: 1.12; }
-.triage-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.triage-top-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.triage-meta-inline { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.triage-heading { display: flex; flex-direction: column; gap: 2px; }
+.triage-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.72rem; letter-spacing: -0.02em; line-height: 1.12; }
+.triage-tagline { margin: 0; color: var(--text-secondary); font-size: 0.92rem; }
+.triage-summary { margin: 0; color: var(--muted); font-size: 0.87rem; line-height: 1.5; }
+.triage-steps {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+.triage-steps-k {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.triage-foot-meta { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+.triage-tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.triage-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .triage-btn {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 12px 8px; border-radius: var(--radius-lg); border: 1px solid var(--border);
-  background: var(--surface); cursor: pointer; font-weight: 600; font-size: 0.84rem;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 10px 8px; border-radius: var(--radius-lg); border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; font-weight: 600; font-size: 0.82rem;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-fast);
 }
@@ -1245,98 +1499,153 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 .triage-btn.skip:hover { border-color: var(--border-strong); color: var(--text); }
 .triage-btn.tried:hover { border-color: var(--ok); color: var(--ok); }
 .triage-btn.save:hover { border-color: var(--star); color: var(--star); }
+.triage-hint { text-align: center; margin: 0; font-size: 0.74rem; color: var(--muted); }
 
 /* Match Quiz */
-.quiz-wrap { max-width: 780px; margin: 12px auto 0; display: flex; flex-direction: column; gap: 16px; }
-.quiz-wrap h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.65rem; }
-.quiz-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
+.quiz-wrap { max-width: 1120px; margin: 4px auto 0; display: flex; flex-direction: column; gap: 14px; }
+.quiz-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 24px;
+  align-items: start;
+}
+.quiz-questions { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.quiz-step {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow-sm);
+  gap: 9px;
 }
-.quiz-q { margin: 0; font-size: 0.98rem; font-weight: 650; }
-.quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.quiz-q {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.quiz-num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.quiz-opt-note { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 400; color: var(--muted); }
+.quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 7px; }
+.quiz-options-dense { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
 .quiz-opt {
   text-align: left;
-  background: var(--bg-elevated);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 11px 13px;
+  padding: 8px 11px;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 .quiz-opt:hover { border-color: var(--border-strong); background: var(--surface-2); }
 .quiz-opt.selected { background: var(--accent-soft); border-color: var(--accent); }
-.quiz-opt strong { display: block; font-size: 0.87rem; }
-.quiz-opt span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+.quiz-opt strong { display: block; font-size: 0.82rem; }
+.quiz-opt span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+.quiz-preview {
+  position: sticky;
+  top: calc(var(--topbar-h) + 14px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.quiz-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quiz-preview-head h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; }
+.quiz-match-list { border-top: 1px solid var(--border); }
+.quiz-match-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.quiz-match-row:last-child { border-bottom: none; }
+.quiz-match-row:hover { background: var(--surface-2); }
+.quiz-match-info { min-width: 0; display: flex; flex-direction: column; }
+.quiz-match-info strong { font-size: 0.84rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quiz-match-info span { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quiz-preview-actions { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
 
 /* My Bench */
-.bench-wrap { display: flex; flex-direction: column; gap: 20px; margin-top: 8px; }
+.bench-wrap { display: flex; flex-direction: column; gap: 18px; margin-top: 4px; }
+.bench-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.bench-section { display: flex; flex-direction: column; gap: 8px; }
+.bench-note { font-size: 0.74rem; color: var(--muted); margin-left: auto; }
+.bench-empty { margin: 0; padding: 10px 2px; color: var(--muted); font-size: 0.84rem; border-bottom: 1px solid var(--border); }
+.bench-stars { font-family: var(--font-mono); font-size: 0.72rem; color: var(--star); white-space: nowrap; }
+.domain-cov-list { display: flex; flex-direction: column; gap: 5px; }
+.domain-cov-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.domain-cov-row:hover { background: var(--surface-2); }
+.domain-cov-name { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 550; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.domain-cov-track { height: 6px; border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; }
+.domain-cov-fill { height: 100%; border-radius: var(--radius-pill); transition: width 250ms ease; }
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .kpi-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 14px 16px;
   box-shadow: var(--shadow-sm);
 }
 .kpi-val {
   font-family: var(--font-display);
-  font-size: 2.05rem;
+  font-size: 1.9rem;
   font-weight: 400;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 .kpi-label {
   font-family: var(--font-mono);
-  font-size: 0.71rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  margin-top: 4px;
-}
-.bench-section {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: var(--shadow-sm);
+  margin-top: 3px;
 }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.section-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+.section-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
 
-.domain-coverage-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 10px;
-}
-.domain-cov-card {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 11px 13px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
-}
-.domain-cov-card:hover { border-color: var(--accent); background: var(--surface-2); }
-.domain-cov-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; font-weight: 600; }
-.domain-cov-track { height: 6px; border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; }
-.domain-cov-fill { height: 100%; border-radius: var(--radius-pill); transition: width 250ms ease; }
-.domain-cov-meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
-
-.heatmap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; max-width: 420px; }
+.heatmap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; max-width: 400px; }
 .heat-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; }
 .heat-cell { width: 100%; aspect-ratio: 1; min-width: 12px; border-radius: 3px; background: var(--heat-0); }
 .heat-cell[data-level="1"] { background: var(--heat-1); }
@@ -1349,7 +1658,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 9px 10px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1564,145 +1873,133 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
 .inprogress-next { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
 
 /* Directory View (866-hobby reference catalog) */
-.dir-wrap { display: flex; flex-direction: column; gap: 20px; margin-top: 8px; }
-.dir-hero { padding: 14px 0 4px; display: flex; flex-direction: column; gap: 12px; }
-.dir-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+.dir-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.dir-filter-block { display: flex; flex-direction: column; gap: 8px; }
+.dir-chips-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dir-row-label {
+  min-width: 72px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
 }
-.dir-kpis { margin-top: 6px; }
-.dir-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: var(--shadow-sm);
-}
-.dir-note { font-size: 0.8rem; color: var(--muted); }
-.dir-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dir-chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1 1 240px; }
+.dir-chips .chip { padding: 3px 9px; font-size: 0.74rem; }
 .dir-persona-panel {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-md);
-  padding: 14px 16px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  font-size: 0.86rem;
-  line-height: 1.45;
+  gap: 3px;
+  font-size: 0.81rem;
+  line-height: 1.4;
 }
+.dir-persona-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .dir-persona-panel strong {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.18rem;
+  font-size: 1.05rem;
   color: var(--accent);
 }
 .dir-persona-panel p { margin: 0; color: var(--text-secondary); }
 .dir-persona-k {
   display: inline-block;
-  min-width: 68px;
+  min-width: 54px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.67rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--muted);
 }
-.dir-persona-cats { font-size: 0.78rem; color: var(--muted); margin-top: 4px !important; }
-.dir-toolbar {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.dir-search { flex: 1 1 240px; min-width: 0; }
-.dir-cost {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 4px;
-}
-.dir-cost-k {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
+.dir-persona-cats { font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); }
+.dir-cost { padding-top: 2px; }
 .dir-bars {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  align-items: end;
+  gap: 6px;
 }
 .dir-bar {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 8px 6px 6px;
+  gap: 4px;
+  padding: 6px 9px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text-secondary);
   cursor: pointer;
+  text-align: left;
   transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 .dir-bar:hover { border-color: var(--border-strong); background: var(--surface-2); }
 .dir-bar.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.dir-bar-n { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: var(--text); }
+.dir-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+.dir-bar-l { font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dir-bar-n { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: var(--text); }
 .dir-bar.active .dir-bar-n { color: var(--accent); }
 .dir-bar-track {
   width: 100%;
-  max-width: 48px;
-  height: 46px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-radius: 3px;
+  height: 4px;
+  border-radius: var(--radius-pill);
   background: var(--surface-2);
   overflow: hidden;
 }
 .dir-bar-fill {
   display: block;
-  width: 100%;
+  height: 100%;
   background: var(--accent-raw);
-  border-radius: 3px 3px 0 0;
-  transition: height var(--transition-med);
+  border-radius: var(--radius-pill);
+  transition: width var(--transition-med);
 }
 .dir-bar.active .dir-bar-fill { background: var(--accent); }
-.dir-bar-l { font-size: 0.72rem; white-space: nowrap; }
-.dir-summary { font-size: 0.8rem; color: var(--muted); }
+.dir-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dir-toolbar-right { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-left: auto; }
+.dir-summary { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.dir-row-cat { font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); white-space: nowrap; }
+.dir-subs-inline { display: inline-flex; align-items: center; gap: 4px; }
+.dir-subs-inline a {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+.dir-subs-inline a:hover { text-decoration: underline; }
 .dir-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 9px;
 }
 .dir-card {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 13px 14px;
-  background: var(--bg);
+  gap: 6px;
+  padding: 11px 12px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 .dir-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
 .dir-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.dir-card-title { margin: 0; font-size: 0.94rem; font-weight: 600; line-height: 1.25; }
-.dir-card-cat { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--muted); }
-.dir-tip { margin: 0; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.38; }
-.dir-subs { display: flex; flex-wrap: wrap; gap: 6px; }
+.dir-card-title { margin: 0; font-size: 0.9rem; font-weight: 600; line-height: 1.25; }
+.dir-card-cat { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--muted); }
+.dir-tip { margin: 0; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dir-subs { display: flex; flex-wrap: wrap; gap: 5px; }
 .dir-subs a {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   color: var(--accent);
   text-decoration: none;
   padding: 1px 6px;
@@ -1710,137 +2007,107 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   background: var(--accent-soft);
 }
 .dir-subs a:hover { text-decoration: underline; }
-.dir-card-actions { margin-top: auto; padding-top: 4px; }
+.dir-card-actions { margin-top: auto; padding-top: 2px; }
 .dir-more { display: flex; justify-content: center; margin-top: 14px; }
 
-/* Interests */
-.int-wrap { display: flex; flex-direction: column; gap: 18px; }
-.int-hero { margin-bottom: 0; }
+/* Interests (Compact Field-Guide Index) */
+.int-wrap { display: flex; flex-direction: column; gap: 11px; margin-top: 4px; }
+.int-strip-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.int-strip-row .chip { padding: 4px 10px; font-size: 0.76rem; }
 .int-theme-desc {
-  margin: 0;
-  padding-top: 2px;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-}
-.int-theme-desc strong { color: var(--text); }
-.int-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: var(--shadow-sm);
+  margin: -2px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 .int-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  justify-content: space-between;
 }
+.int-toolbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.int-groups { display: flex; flex-direction: column; gap: 18px; margin-top: 4px; }
+.int-group { display: flex; flex-direction: column; gap: 0; }
+.int-row.is-umbrella { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }
+.int-row.is-umbrella:hover { background: var(--accent-soft); }
+.int-row.is-dismissed { opacity: 0.65; }
+.int-follow-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.int-follow-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.int-follow-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .int-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 9px;
+  margin-top: 2px;
 }
 .int-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  gap: 6px;
+  padding: 11px 12px 10px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
-.int-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-card);
-}
-.int-card.is-umbrella {
-  border-color: var(--accent-border);
-  background: var(--bg-elevated);
-}
+.int-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.int-card.is-umbrella { border-color: var(--accent-border); background: var(--bg-elevated); }
 .int-card.is-following { border-color: var(--accent); }
 .int-card.is-curious { border-color: var(--star); }
-.int-card.is-dismissed { opacity: 0.68; }
-.int-card-accent {
-  height: 6px;
-  width: 100%;
-  background:
-    radial-gradient(60% 180% at var(--x, 25%) var(--y, 50%), var(--c, var(--accent-raw)), transparent 80%),
-    linear-gradient(90deg, var(--c, var(--accent-raw)), var(--cover-base));
-  opacity: 0.85;
-}
-.int-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px 15px 13px;
-  flex: 1;
-}
-.int-card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+.int-card.is-dismissed { opacity: 0.65; }
+.int-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .int-theme-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
   color: var(--muted);
-}
-.int-badge-umbrella {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent);
+  min-width: 0;
 }
 .int-card-title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.26rem;
-  line-height: 1.16;
-  letter-spacing: -0.01em;
+  font-size: 1.08rem;
+  line-height: 1.18;
   color: var(--text);
 }
+.int-card:hover .int-card-title { color: var(--accent); }
 .int-card-tagline {
   margin: 0;
-  font-size: 0.83rem;
+  font-size: 0.79rem;
   color: var(--text-secondary);
-  line-height: 1.42;
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.int-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.int-card-foot {
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.int-formats {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-.int-card-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
+.int-card-foot { margin-top: auto; padding-top: 2px; }
 .int-rabbit-list {
   margin: 0;
   padding-left: 18px;
@@ -1851,11 +2118,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   color: var(--text-secondary);
   line-height: 1.45;
 }
-.int-picks-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.int-picks-list { display: flex; flex-direction: column; gap: 8px; }
 .int-pick-row {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1881,11 +2144,29 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   line-height: 1.4;
 }
 
+@media (max-width: 900px) {
+  .quiz-shell { grid-template-columns: 1fr; }
+  .quiz-preview { position: static; }
+  .bench-overview-grid { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-strip-item:nth-child(2) { border-right: none; }
+  .stat-strip-item:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+}
+
+@media (max-width: 760px) {
+  .int-strip-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .int-strip-row::-webkit-scrollbar { display: none; }
+  .hairline-main { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .hairline-sub { width: 100%; }
+  .dir-row-label { display: none; }
+}
+
 @media (max-width: 600px) {
   .int-grid { grid-template-columns: 1fr; }
-  .dir-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dir-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec-grid { grid-template-columns: repeat(2, 1fr); }
   .triage-controls { grid-template-columns: repeat(2, 1fr); }
+  .domain-cov-row { grid-template-columns: 102px minmax(0, 1fr) auto; }
   .related-grid, .form-grid-2 { grid-template-columns: 1fr; }
   .compare-tray { bottom: 10px; }
   .mini-timer { left: 10px; right: 10px; bottom: 10px; max-width: none; justify-content: space-between; }
@@ -1925,28 +2206,29 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
     <div id="error-banner" class="banner hidden" role="alert"></div>
 
     <section class="view-panel" data-view-panel="explore">
-      <section class="hero">
-        <div class="hero-top">
-          <div class="hero-copy">
-            <p id="hero-eyebrow" class="eyebrow">Active hobbies · 8 domains · stored locally</p>
-            <h1>An atlas of <span class="accent-em">practical</span> hobbies.</h1>
-            <p class="hero-sub">Filter by budget, setup time, and physical or mental load. Compare candidates side by side, test one with a timer, and log sessions offline.</p>
-          </div>
-          <div class="hero-controls">
-            <div id="hero-stats" class="hero-stats" aria-label="Catalog counts">
-              <div class="hero-stat"><div id="stat-total" class="hero-stat-v">—</div><div class="hero-stat-k">Active</div></div>
-              <div class="hero-stat"><div id="stat-free" class="hero-stat-v">—</div><div class="hero-stat-k">Free (€0)</div></div>
-              <div class="hero-stat"><div id="stat-quick" class="hero-stat-v">—</div><div class="hero-stat-k">≤3m Setup</div></div>
+      <section class="hero explore-hero">
+        <div class="view-bar explore-view-bar">
+          <div class="view-bar-title">
+            <h1>Explore</h1>
+            <span id="hero-eyebrow" class="sr-only">Active hobbies · 8 domains · stored locally</span>
+            <div id="hero-stats" class="inline-stats tabular" aria-label="Catalog counts">
+              <span><strong id="stat-total">—</strong> active</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span><strong id="stat-free">—</strong> free</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span><strong id="stat-quick">—</strong> ≤3m setup</span>
             </div>
-            <div class="search-wrap hero-search">
+          </div>
+          <div class="view-bar-actions">
+            <div class="search-wrap view-search">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" placeholder="Search hobbies, gear, or tags..." autocomplete="off" />
+              <input id="search-input" type="search" placeholder="Search hobbies, gear, or tags…" autocomplete="off" />
               <kbd class="search-hint">/</kbd>
             </div>
           </div>
         </div>
-        <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
         <div id="domain-strip" class="domain-strip" aria-label="Filter by Domain"></div>
+        <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
       </section>
 
       <div class="explore-shell">
@@ -1974,7 +2256,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
             </div>
             <div class="toolbar-controls">
               <button id="mobile-filter-btn" class="btn mobile-filter-btn">Filters</button>
-              <select id="sort-select" class="select-inline" aria-label="Sort by">
+              <select id="sort-select" class="select-inline select-compact" aria-label="Sort by">
                 <option value="recommended">Sort: Smart Rank</option>
                 <option value="match">Sort: Quiz Match %</option>
                 <option value="setup">Sort: Fastest Setup</option>
@@ -13785,22 +14067,25 @@ function renderTriageView(container, filteredItems, allHobbies, state, hasActive
   if (queue.length === 0) {
     container.innerHTML = `
       <div class="triage-wrap">
-        <div class="triage-header">
-          <div><h2>Triage Deck</h2><span style="font-size:0.82rem;color:var(--muted)">${decided} / ${totalPool} hobbies sorted (${pct}%)</span></div>
-          <div class="pill-group">
-            ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Explore Filters</button>` : ""}
+        <header class="view-bar triage-bar">
+          <div class="view-bar-title">
+            <h1>Triage</h1>
+            <span class="view-bar-meta tabular">${decided} / ${totalPool} sorted (${pct}%)</span>
+          </div>
+          <div class="view-bar-actions">
+            ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
             ${state.skipped.length ? `<button class="btn btn-primary btn-sm" data-triage-reset-skipped="1">Bring Back ${state.skipped.length} Skipped</button>` : ""}
           </div>
-        </div>
+        </header>
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         <div class="empty-state">
           <h3 style="margin:0 0 6px;color:var(--text)">Queue cleared</h3>
           <p style="margin:0 0 14px">All hobbies matching the current filters have been shortlisted, dismissed, tried, or deferred.</p>
           <div class="pill-group" style="justify-content:center">
             ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
-            ${state.skipped.length ? `<button class="btn btn-primary" data-triage-reset-skipped="1">Review ${state.skipped.length} Skipped</button>` : ""}
-            <button class="btn" data-switch-view="explore">Back to Explore</button>
-            <button class="btn" data-switch-view="bench">Open My Bench (${state.shortlisted.length})</button>
+            ${state.skipped.length ? `<button class="btn btn-primary btn-sm" data-triage-reset-skipped="1">Review ${state.skipped.length} Skipped</button>` : ""}
+            <button class="btn btn-sm" data-switch-view="explore">Back to Explore</button>
+            <button class="btn btn-sm" data-switch-view="bench">Open My Bench (${state.shortlisted.length})</button>
           </div>
         </div>
       </div>`;
@@ -13808,50 +14093,58 @@ function renderTriageView(container, filteredItems, allHobbies, state, hasActive
   }
 
   const current = queue[0];
+  const metaItems = [
+    current.cost === "free" ? '<span class="badge badge-free">Free</span>' : escapeHtml(COST_LABELS[current.cost] || current.cost),
+    escapeHtml(SETTING_LABELS[current.setting] || current.setting),
+    `${current.setupMinutes}m setup`,
+    formatSession(current.sessionMinutes),
+  ];
+
   container.innerHTML = `
     <div class="triage-wrap">
-      <div class="triage-header">
-        <div><h2>Triage Deck</h2><span style="font-size:0.82rem;color:var(--muted)">${queue.length} remaining in queue · ${decided}/${totalPool} sorted overall</span></div>
-        <div class="pill-group">
-          ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
-          <button class="btn btn-sm" data-triage-undo="1" title="Undo last action (Z)">Undo <kbd>Z</kbd></button>
-          <button class="btn btn-sm ${(state.compare || []).includes(current.id) ? "btn-primary" : ""}" data-triage-compare="${escapeHtml(current.id)}">${(state.compare || []).includes(current.id) ? "⇄ In Compare" : "⇄ Compare"}</button>
-          <button class="btn btn-sm" data-triage-detail="${escapeHtml(current.id)}">Full Details</button>
+      <header class="view-bar triage-bar">
+        <div class="view-bar-title">
+          <h1>Triage</h1>
+          <span class="view-bar-meta tabular">${queue.length} left · ${decided}/${totalPool} sorted (${pct}%)</span>
         </div>
-      </div>
+        <div class="view-bar-actions">
+          ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
+          <button class="btn btn-sm btn-ghost" data-triage-undo="1" title="Undo last action (Z)">Undo <kbd>Z</kbd></button>
+          <button class="btn btn-sm ${(state.compare || []).includes(current.id) ? "btn-primary" : ""}" data-triage-compare="${escapeHtml(current.id)}">${(state.compare || []).includes(current.id) ? "⇄ Compared" : "⇄ Compare"}</button>
+          <button class="btn btn-sm" data-triage-detail="${escapeHtml(current.id)}">Details</button>
+        </div>
+      </header>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="triage-stage">
         <article id="triage-card" class="triage-card" data-triage-id="${escapeHtml(current.id)}">
           <div class="triage-photo">${coverImg(current)}</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div class="triage-top-line">
             <span class="card-domain"><span class="domain-dot" style="background:${domainColor(current.domain)}"></span>${escapeHtml(current.domain)}</span>
-            <div class="pill-group">
-              ${current.cost === "free" ? '<span class="badge badge-free">Free</span>' : `<span class="badge">${escapeHtml(COST_LABELS[current.cost] || current.cost)}</span>`}
-              <span class="badge">${escapeHtml(SETTING_LABELS[current.setting] || current.setting)}</span>
-              <span class="badge tabular">${current.setupMinutes}m setup</span>
-              <span class="badge tabular">${formatSession(current.sessionMinutes)}</span>
-            </div>
+            <span class="triage-meta-inline tabular">${metaItems.join(' <span class="dot-sep">·</span> ')}</span>
           </div>
-          <div><h3 class="triage-title">${escapeHtml(current.name)}</h3><p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.95rem">${escapeHtml(current.tagline)}</p></div>
-          <p style="margin:0;color:var(--muted);font-size:0.9rem;line-height:1.55">${escapeHtml(current.summary)}</p>
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px">
-            <div style="font-family:var(--font-mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px">First 10 Minutes</div>
-            <div style="font-size:0.84rem;color:var(--text-secondary)">1. ${escapeHtml(current.firstTenMinutes[0])}</div>
-            <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:3px">2. ${escapeHtml(current.firstTenMinutes[1])}</div>
+          <div class="triage-heading">
+            <h3 class="triage-title">${escapeHtml(current.name)}</h3>
+            <p class="triage-tagline">${escapeHtml(current.tagline)}</p>
           </div>
-          <div class="pill-group">
-            <span class="badge">Gear: ${escapeHtml((current.gear || []).join(", "))}</span>
-            ${(current.tags || []).slice(0, 4).map((t) => `<span class="badge">#${escapeHtml(t)}</span>`).join("")}
+          <p class="triage-summary">${escapeHtml(current.summary)}</p>
+          <div class="triage-steps">
+            <div class="triage-steps-k">First 10 Minutes</div>
+            <div>1. ${escapeHtml(current.firstTenMinutes[0])}</div>
+            <div>2. ${escapeHtml(current.firstTenMinutes[1])}</div>
+          </div>
+          <div class="triage-foot-meta">
+            <span>Gear: ${escapeHtml((current.gear || []).join(", "))}</span>
+            ${(current.tags || []).slice(0, 3).map((t) => `<span class="triage-tag">#${escapeHtml(t)}</span>`).join("")}
           </div>
         </article>
       </div>
       <div class="triage-controls">
         <button class="triage-btn pass" data-triage-act="dismiss"><span>✕ Pass</span><kbd>←</kbd></button>
         <button class="triage-btn skip" data-triage-act="skip"><span>↓ Later</span><kbd>↓</kbd></button>
-        <button class="triage-btn tried" data-triage-act="tried"><span>✓ Tried It</span><kbd>↑</kbd></button>
+        <button class="triage-btn tried" data-triage-act="tried"><span>✓ Tried</span><kbd>↑</kbd></button>
         <button class="triage-btn save" data-triage-act="shortlist"><span>★ Shortlist</span><kbd>→</kbd></button>
       </div>
-      <p style="text-align:center;margin:0;font-size:0.78rem;color:var(--muted)">Use arrow keys or swipe left/right on touchscreens. Triage uses any filters active in Explore.</p>
+      <p class="triage-hint">Arrow keys or swipe left/right · Respects active Explore filters</p>
     </div>`;
 }
 
@@ -13885,30 +14178,48 @@ function renderQuizView(container, draft, allHobbies, state) {
 
   container.innerHTML = `
     <div class="quiz-wrap">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div>
-          <h2 style="margin:0">Weighted Match Quiz</h2>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:0.86rem">Scores all ${allHobbies.length} hobbies locally across 7 weighted criteria.</p>
+      <header class="view-bar">
+        <div class="view-bar-title">
+          <h1>Match Quiz</h1>
+          <span class="view-bar-meta tabular">Scores ${allHobbies.length} hobbies across 7 criteria</span>
         </div>
-        <div class="pill-group">
-          ${state.quiz ? `<button class="btn btn-sm btn-danger" data-quiz-clear="1">Clear Saved Profile</button>` : ""}
-          <button class="btn btn-solid" data-quiz-apply="1">Apply &amp; Rank Catalog →</button>
+        <div class="view-bar-actions">
+          ${state.quiz ? `<button class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear profile</button>` : ""}
+          <button class="btn btn-sm btn-solid" data-quiz-apply="1">Apply &amp; Rank →</button>
         </div>
-      </div>
+      </header>
 
-      <div class="quiz-card"><h3 class="quiz-q">1. Maximum starting budget</h3><div class="quiz-options">${singleOpts("maxCost", [{ val: "free", label: "Strictly Free (€0)", sub: "Use what you already own" }, { val: "low", label: "Low (<€30)", sub: "Small starter items" }, { val: "moderate", label: "Moderate (<€150)", sub: "Mid-range equipment" }, { val: "high", label: "No Limit", sub: "Include all cost tiers" }])}</div></div>
-      <div class="quiz-card"><h3 class="quiz-q">2. Preferred setting (select one or more)</h3><div class="quiz-options">${multiOpts("settings", [{ val: "on-screen", label: "On-Screen", sub: "Browser, PC, or phone" }, { val: "indoors", label: "Indoors Offline", sub: "At home away from screens" }, { val: "outdoors", label: "Outdoors", sub: "Walks, parks, open air" }, { val: "hybrid", label: "Hybrid", sub: "Mix of screen and physical" }])}</div></div>
-      <div class="quiz-card"><h3 class="quiz-q">3. Setup time tolerance</h3><div class="quiz-options">${singleOpts("maxSetup", [{ val: "1", label: "Instant (≤1 min)", sub: "Minimal preparation" }, { val: "3", label: "Fast (≤3 mins)", sub: "Brief setup" }, { val: "10", label: "Moderate (≤10 mins)", sub: "Getting tools out" }, { val: "999", label: "Any Setup", sub: "No limit on prep time" }])}</div></div>
-      <div class="quiz-card"><h3 class="quiz-q">4. Commitment level</h3><div class="quiz-options">${singleOpts("commitment", [{ val: "zero", label: "Zero Commitment", sub: "Pick up and stop anytime" }, { val: "light", label: "Light Routine", sub: "Occasional practice" }, { val: "ongoing", label: "Ongoing Project", sub: "Multi-session build or skill" }, { val: "any", label: "No Preference", sub: "Any cadence" }])}</div></div>
-      <div class="quiz-card"><h3 class="quiz-q">5. Activity type</h3><div class="quiz-options">${singleOpts("vibe", [{ val: "sharp-logic", label: "Logic &amp; Problem-Solving", sub: "Puzzles, strategy, systems" }, { val: "chill-unwind", label: "Low-Strain &amp; Calm", sub: "Low physical and mental load" }, { val: "tactile-hands", label: "Hands-On &amp; Tactile", sub: "Craft, fixing, dexterity, cooking" }, { val: "active-body", label: "Active &amp; Physical", sub: "Movement and coordination" }, { val: "any", label: "Mixed", sub: "No single preference" }])}</div></div>
-      <div class="quiz-card"><h3 class="quiz-q">6. Social format</h3><div class="quiz-options">${singleOpts("social", [{ val: "solo", label: "Solo", sub: "Done independently" }, { val: "group", label: "Social / Group", sub: "With others or clubs" }, { val: "any", label: "Either", sub: "No preference" }])}</div></div>
-      <div class="quiz-card"><h3 class="quiz-q">7. Preferred domains (optional — leave blank for equal weighting)</h3><div class="quiz-options">${multiOpts("domains", Object.entries(DOMAIN_META).map(([dom, meta]) => ({ val: dom, label: meta.short, sub: dom })))}</div></div>
-
-      <div class="quiz-card" style="border-color:var(--accent-border)">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 class="quiz-q">Top 5 Matches Preview</h3><div class="pill-group"><button class="btn btn-sm" data-quiz-compare-top="1" data-top-ids="${escapeHtml(preview.slice(0, 3).map((p) => p.hobby.id).join(","))}">Compare Top 3</button><button class="btn btn-solid" data-quiz-apply="1">Save &amp; Rank Catalog →</button></div></div>
-        <div style="display:flex;flex-direction:column;gap:7px">
-          ${preview.map((p) => `<div class="session-row" style="cursor:pointer" data-open-hobby="${escapeHtml(p.hobby.id)}"><div><strong>${escapeHtml(p.hobby.name)}</strong><span style="color:var(--muted);margin-left:6px">${escapeHtml(p.hobby.tagline)}</span></div><div class="pill-group" style="flex-shrink:0"><span class="badge">${escapeHtml(p.reasons.join(" · "))}</span><span class="badge badge-match">${p.score}%</span></div></div>`).join("")}
+      <div class="quiz-shell">
+        <div class="quiz-questions">
+          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">1</span> Maximum starting budget</h3><div class="quiz-options">${singleOpts("maxCost", [{ val: "free", label: "Strictly Free", sub: "Use what you own" }, { val: "low", label: "Low (<€30)", sub: "Small starter items" }, { val: "moderate", label: "Moderate (<€150)", sub: "Mid-range gear" }, { val: "high", label: "No Limit", sub: "All cost tiers" }])}</div></div>
+          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">2</span> Preferred setting</h3><div class="quiz-options">${multiOpts("settings", [{ val: "on-screen", label: "On-Screen", sub: "Browser, PC, phone" }, { val: "indoors", label: "Indoors Offline", sub: "Away from screens" }, { val: "outdoors", label: "Outdoors", sub: "Walks, parks, air" }, { val: "hybrid", label: "Hybrid", sub: "Screen + physical" }])}</div></div>
+          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">3</span> Setup time tolerance</h3><div class="quiz-options">${singleOpts("maxSetup", [{ val: "1", label: "Instant (≤1m)", sub: "Zero prep" }, { val: "3", label: "Fast (≤3m)", sub: "Brief setup" }, { val: "10", label: "Moderate (≤10m)", sub: "Getting tools out" }, { val: "999", label: "Any Setup", sub: "No prep limit" }])}</div></div>
+          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">4</span> Commitment level</h3><div class="quiz-options">${singleOpts("commitment", [{ val: "zero", label: "Zero", sub: "Pick up & stop" }, { val: "light", label: "Light Routine", sub: "Occasional practice" }, { val: "ongoing", label: "Ongoing", sub: "Multi-session build" }, { val: "any", label: "No Preference", sub: "Any cadence" }])}</div></div>
+          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">5</span> Activity type</h3><div class="quiz-options">${singleOpts("vibe", [{ val: "sharp-logic", label: "Logic & Puzzles", sub: "Strategy, systems" }, { val: "chill-unwind", label: "Calm & Low-Strain", sub: "Easy wind-down" }, { val: "tactile-hands", label: "Hands-On", sub: "Craft, fixing, food" }, { val: "active-body", label: "Active", sub: "Movement, skill" }, { val: "any", label: "Mixed", sub: "Open to all" }])}</div></div>
+          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">6</span> Social format</h3><div class="quiz-options">${singleOpts("social", [{ val: "solo", label: "Solo", sub: "Independent" }, { val: "group", label: "Social / Group", sub: "With others" }, { val: "any", label: "Either", sub: "No preference" }])}</div></div>
+          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">7</span> Preferred domains <span class="quiz-opt-note">optional</span></h3><div class="quiz-options quiz-options-dense">${multiOpts("domains", Object.entries(DOMAIN_META).map(([dom, meta]) => ({ val: dom, label: meta.short, sub: "" })))}</div></div>
         </div>
+
+        <aside class="quiz-preview" aria-label="Live top matches">
+          <div class="quiz-preview-head">
+            <h3>Top Matches</h3>
+            <span class="hairline-meta">Live</span>
+          </div>
+          <div class="hairline-list quiz-match-list">
+            ${preview.map((p) => `
+              <button type="button" class="quiz-match-row" data-open-hobby="${escapeHtml(p.hobby.id)}">
+                <div class="quiz-match-info">
+                  <strong>${escapeHtml(p.hobby.name)}</strong>
+                  <span>${escapeHtml(p.reasons.slice(0, 2).join(" · "))}</span>
+                </div>
+                <span class="badge badge-match tabular">${p.score}%</span>
+              </button>`).join("")}
+          </div>
+          <div class="quiz-preview-actions">
+            <button class="btn btn-sm btn-solid" style="width:100%" data-quiz-apply="1">Save &amp; Rank Catalog →</button>
+            <button class="btn btn-sm" style="width:100%" data-quiz-compare-top="1" data-top-ids="${escapeHtml(preview.slice(0, 3).map((p) => p.hobby.id).join(","))}">Compare Top 3</button>
+          </div>
+        </aside>
       </div>
     </div>`;
 }
@@ -13954,16 +14265,10 @@ function renderDomainCoverageHtml(allHobbies, state) {
     const pct = items.length ? Math.round((triedCount / items.length) * 100) : 0;
 
     return `
-      <button type="button" class="domain-cov-card" data-bench-domain="${escapeHtml(dom)}">
-        <div class="domain-cov-top">
-          <span style="display:inline-flex;align-items:center;gap:7px"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</span>
-          <span class="tabular" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--muted)">${triedCount}/${items.length}</span>
-        </div>
-        <div class="domain-cov-track"><div class="domain-cov-fill" style="width:${pct}%;background:${meta.color}"></div></div>
-        <div class="domain-cov-meta">
-          <span>${starCount} shortlisted</span>
-          <span>${mins}m logged</span>
-        </div>
+      <button type="button" class="domain-cov-row" data-bench-domain="${escapeHtml(dom)}">
+        <span class="domain-cov-name"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</span>
+        <span class="domain-cov-track"><span class="domain-cov-fill" style="width:${pct}%;background:${meta.color}"></span></span>
+        <span class="hairline-meta tabular">${triedCount}/${items.length}${starCount ? ` · ★${starCount}` : ""}${mins ? ` · ${mins}m` : ""}</span>
       </button>`;
   }).join("");
 }
@@ -13983,19 +14288,24 @@ function renderInProgressHtml(allHobbies, state) {
   if (!entries.length) return "";
   return `
     <section class="bench-section">
-      <div class="section-head"><h2>In Progress (${entries.length})</h2><span style="font-size:0.78rem;color:var(--muted)">Hobbies with partial action steps completed</span></div>
-      <div class="inprogress-grid">
+      <div class="hairline-group-head">
+        <h2>In Progress (${entries.length})</h2>
+        <span class="bench-note">Pick up where you left off</span>
+      </div>
+      <div class="hairline-list">
         ${entries.map((e) => `
-          <div class="inprogress-card">
-            <div class="inprogress-top">
-              <strong style="font-size:0.9rem">${escapeHtml(e.hobby.name)}</strong>
-              <span class="badge tabular">${e.doneCount}/${e.total} steps</span>
+          <div class="hairline-row bench-row">
+            <div class="hairline-main" data-open-hobby="${escapeHtml(e.hobby.id)}" tabindex="0" role="button">
+              <div class="hairline-title-line">
+                <span class="domain-dot" style="background:${domainColor(e.hobby.domain)}"></span>
+                <span class="hairline-title">${escapeHtml(e.hobby.name)}</span>
+                <span class="badge tabular">${e.doneCount}/${e.total}</span>
+              </div>
+              <span class="hairline-sub"><strong>Next:</strong> ${escapeHtml(e.nextText)}</span>
             </div>
-            <div class="domain-cov-track"><div class="domain-cov-fill" style="width:${Math.round((e.doneCount / e.total) * 100)}%;background:${domainColor(e.hobby.domain)}"></div></div>
-            <div class="inprogress-next"><strong>Next:</strong> ${escapeHtml(e.nextText)}</div>
-            <div class="pill-group">
-              <button type="button" class="btn btn-sm btn-primary" data-complete-step="${escapeHtml(e.hobby.id)}" data-step-idx="${e.nextIdx}">✓ Done Step ${e.nextIdx + 1}</button>
-              <button type="button" class="btn btn-sm" data-open-hobby="${escapeHtml(e.hobby.id)}">Open</button>
+            <div class="hairline-right">
+              <button type="button" class="btn btn-sm btn-primary" data-complete-step="${escapeHtml(e.hobby.id)}" data-step-idx="${e.nextIdx}">✓ Step ${e.nextIdx + 1}</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-open-hobby="${escapeHtml(e.hobby.id)}">Open</button>
             </div>
           </div>`).join("")}
       </div>
@@ -14009,32 +14319,28 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
   const stats = computeActivityStats(state.sessions);
   const recs = getTopRecommendations(allHobbies, state, 6);
 
-  const renderMiniList = (items, emptyMsg) => {
-    if (!items.length) return `<p style="margin:0;color:var(--muted);font-size:0.86rem">${escapeHtml(emptyMsg)}</p>`;
-    return `<div class="hobby-grid">${items.map((h) => {
+  const renderRows = (items, emptyMsg, { showLog = true } = {}) => {
+    if (!items.length) return `<p class="bench-empty">${escapeHtml(emptyMsg)}</p>`;
+    return `<div class="hairline-list">${items.map((h) => {
       const rating = state.ratings[h.id] || 0;
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
-      const domShort = DOMAIN_META[h.domain]?.short || h.domain;
+      const meta = [COST_LABELS[h.cost] || h.cost, `${h.setupMinutes}m setup`];
+      if (sessCount) meta.push(`${sessCount} sess`);
       return `
-        <article class="card" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-          <div class="card-cover" style="${coverStyle(h)}">
-            <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>${coverImg(h)}
-            <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-heading">
-              <h3 class="card-title">${escapeHtml(h.name)}</h3>
-              <p class="card-tagline">${escapeHtml(h.tagline)}</p>
+        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+          <div class="hairline-main">
+            <div class="hairline-title-line">
+              <span class="domain-dot" style="background:${domainColor(h.domain)}"></span>
+              <span class="hairline-title">${escapeHtml(h.name)}</span>
+              ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
             </div>
-            <div class="card-meta">
-              <span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>
-              <span class="badge tabular">${h.setupMinutes}m setup</span>
-              ${sessCount ? `<span class="badge tabular">${sessCount} session${sessCount > 1 ? "s" : ""}</span>` : ""}
-              ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
-            </div>
-            <button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>
+            <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
-        </article>`;
+          <div class="hairline-right">
+            <span class="hairline-meta tabular">${escapeHtml(meta.join(" · "))}</span>
+            ${showLog ? `<button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>` : ""}
+          </div>
+        </div>`;
     }).join("")}</div>`;
   };
 
@@ -14044,7 +14350,7 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
     : state.sessions.filter((s) => s.hobbyId === sessionFilter);
 
   const sessionsFilterHtml = sessionHobbyIds.length > 1
-    ? `<select id="bench-session-filter" class="select-inline" aria-label="Filter logged sessions by hobby">
+    ? `<select id="bench-session-filter" class="select-inline select-compact" aria-label="Filter logged sessions by hobby">
         <option value="all" ${sessionFilter === "all" ? "selected" : ""}>All hobbies (${state.sessions.length})</option>
         ${sessionHobbyIds.map((id) => {
           const h = byId.get(id);
@@ -14055,54 +14361,102 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
     : "";
 
   const sessionsHtml = visibleSessions.length
-    ? visibleSessions.slice(0, 30).map((s) => {
+    ? `<div class="hairline-list">${visibleSessions.slice(0, 30).map((s) => {
         const h = byId.get(s.hobbyId);
-        return `<div class="session-row"><div><strong>${escapeHtml(h ? h.name : s.hobbyId)}</strong><span style="color:var(--muted);margin-left:8px">${formatShortDate(s.date)} · ${s.minutes}m</span>${s.note ? `<div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px">${escapeHtml(s.note)}</div>` : ""}</div><div class="pill-group" style="flex-shrink:0">${s.rating ? `<span class="badge" style="color:var(--star)">★ ${s.rating}/5</span>` : ""}<button class="icon-btn" data-edit-session="${escapeHtml(s.id)}" title="Edit session" aria-label="Edit session">✎</button><button class="icon-btn dismiss" data-delete-session="${escapeHtml(s.id)}" title="Delete session" aria-label="Delete session">✕</button></div></div>`;
-      }).join("")
-    : `<p style="margin:0;color:var(--muted);font-size:0.86rem">No sessions logged yet. Open any hobby and use <strong>+ Log Session</strong> or the session timer.</p>`;
+        return `<div class="hairline-row bench-row">
+          <div class="hairline-main">
+            <div class="hairline-title-line">
+              <span class="hairline-title">${escapeHtml(h ? h.name : s.hobbyId)}</span>
+              <span class="hairline-meta tabular">${formatShortDate(s.date)} · ${s.minutes}m</span>
+              ${s.rating ? `<span class="bench-stars tabular">★ ${s.rating}</span>` : ""}
+            </div>
+            ${s.note ? `<span class="hairline-sub">${escapeHtml(s.note)}</span>` : ""}
+          </div>
+          <div class="hairline-actions">
+            <button type="button" class="icon-btn" data-edit-session="${escapeHtml(s.id)}" title="Edit session" aria-label="Edit session">✎</button>
+            <button type="button" class="icon-btn dismiss" data-delete-session="${escapeHtml(s.id)}" title="Delete session" aria-label="Delete session">✕</button>
+          </div>
+        </div>`;
+      }).join("")}</div>`
+    : `<p class="bench-empty">No sessions logged yet. Open any hobby and use <strong>+ Log Session</strong> or the session timer.</p>`;
 
   const recsHtml = recs.length
-    ? `<div class="hobby-grid">${recs.map(({ hobby: h, reason }) => {
-        const domShort = DOMAIN_META[h.domain]?.short || h.domain;
-        return `
-          <article class="card" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-            <div class="card-cover" style="${coverStyle(h)}">
-              <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>${coverImg(h)}
-              <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
+    ? `<div class="hairline-list">${recs.map(({ hobby: h, reason }) => `
+        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+          <div class="hairline-main">
+            <div class="hairline-title-line">
+              <span class="domain-dot" style="background:${domainColor(h.domain)}"></span>
+              <span class="hairline-title">${escapeHtml(h.name)}</span>
+              <span class="micro-badge">${escapeHtml(reason)}</span>
             </div>
-            <div class="card-body">
-              <div class="card-heading">
-                <h3 class="card-title">${escapeHtml(h.name)}</h3>
-                <p class="card-tagline">${escapeHtml(h.tagline)}</p>
-              </div>
-              <div class="card-reason">${escapeHtml(reason)}</div>
-              <div class="card-meta">
-                <span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>
-                <span class="badge tabular">${h.setupMinutes}m setup</span>
-              </div>
-            </div>
-          </article>`;
-      }).join("")}</div>`
-    : `<p style="margin:0;color:var(--muted);font-size:0.86rem">Shortlist or rate at least one hobby to see related suggestions.</p>`;
+            <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
+          </div>
+          <div class="hairline-right">
+            <span class="hairline-meta tabular">${escapeHtml(COST_LABELS[h.cost] || h.cost)} · ${h.setupMinutes}m</span>
+          </div>
+        </div>`).join("")}</div>`
+    : `<p class="bench-empty">Shortlist or rate at least one hobby to see related suggestions.</p>`;
 
   container.innerHTML = `
     <div class="bench-wrap">
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--star)">${shortlisted.length}</div><div class="kpi-label">Shortlisted</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--ok)">${tried.length}</div><div class="kpi-label">Tried</div></div>
-        <div class="kpi-card"><div class="kpi-val">${state.sessions.length}</div><div class="kpi-label">Sessions (${stats.last7Minutes}m last 7d)</div></div>
-        <div class="kpi-card"><div class="kpi-val">${totalMinutes}m</div><div class="kpi-label">Total Time (${stats.currentStreak}d streak)</div></div>
+      <header class="view-bar">
+        <div class="view-bar-title">
+          <h1>My Bench</h1>
+          <span class="view-bar-meta tabular">${stats.currentStreak}d streak · ${stats.last7Minutes}m last 7d</span>
+        </div>
+        <div class="view-bar-actions">
+          <button type="button" class="btn btn-sm" data-export-shortlist="1">Copy Shortlist</button>
+        </div>
+      </header>
+
+      <div class="stat-strip">
+        <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--star)">${shortlisted.length}</span><span class="stat-strip-k">Shortlisted</span></div>
+        <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--ok)">${tried.length}</span><span class="stat-strip-k">Tried</span></div>
+        <div class="stat-strip-item"><span class="stat-strip-v">${state.sessions.length}</span><span class="stat-strip-k">Sessions</span></div>
+        <div class="stat-strip-item"><span class="stat-strip-v">${totalMinutes}m</span><span class="stat-strip-k">Total time</span></div>
       </div>
+
       ${renderInProgressHtml(allHobbies, state)}
+
+      <div class="bench-overview-grid">
+        <section class="bench-section">
+          <div class="hairline-group-head">
+            <h2>Domain Coverage</h2>
+            <span class="bench-note">Click to filter Explore</span>
+          </div>
+          <div class="domain-cov-list">${renderDomainCoverageHtml(allHobbies, state)}</div>
+        </section>
+        <section class="bench-section">
+          <div class="hairline-group-head">
+            <h2>12-Week Activity</h2>
+            <span class="bench-note">Best streak: ${stats.longestStreak}d</span>
+          </div>
+          ${renderHeatmapHtml(state.sessions)}
+        </section>
+      </div>
+
       <section class="bench-section">
-        <div class="section-head"><h2>Domain Coverage</h2><span style="font-size:0.78rem;color:var(--muted)">Select a domain to filter Explore</span></div>
-        <div class="domain-coverage-grid">${renderDomainCoverageHtml(allHobbies, state)}</div>
+        <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
+        ${renderRows(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore or swipe right in Triage.")}
       </section>
-      <section class="bench-section"><div class="section-head"><h2>12-Week Activity</h2><span style="font-size:0.78rem;color:var(--muted)">Best streak: ${stats.longestStreak} day${stats.longestStreak === 1 ? "" : "s"} · Hover squares to inspect minutes</span></div>${renderHeatmapHtml(state.sessions)}</section>
-      <section class="bench-section"><div class="section-head"><h2>Shortlisted (${shortlisted.length})</h2><button class="btn btn-sm" data-export-shortlist="1">Copy Shortlist Markdown</button></div>${renderMiniList(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore or swipe right in Triage.")}</section>
-      <section class="bench-section"><div class="section-head"><h2>Related Suggestions</h2><span style="font-size:0.78rem;color:var(--muted)">Based on your shortlist, ratings, and logged sessions</span></div>${recsHtml}</section>
-      <section class="bench-section"><div class="section-head"><h2>Tried (${tried.length})</h2></div>${renderMiniList(tried, "Mark hobbies with ✓ once you have tried them.")}</section>
-      <section class="bench-section"><div class="section-head"><h2>Recent Sessions</h2>${sessionsFilterHtml}</div><div style="display:flex;flex-direction:column;gap:7px">${sessionsHtml}</div></section>
+
+      <section class="bench-section">
+        <div class="hairline-group-head">
+          <h2>Related Suggestions</h2>
+          <span class="bench-note">Based on your shortlist, ratings, and sessions</span>
+        </div>
+        ${recsHtml}
+      </section>
+
+      <section class="bench-section">
+        <div class="hairline-group-head"><h2>Tried (${tried.length})</h2></div>
+        ${renderRows(tried, "Mark hobbies with ✓ once you have tried them.")}
+      </section>
+
+      <section class="bench-section">
+        <div class="hairline-group-head"><h2>Recent Sessions</h2>${sessionsFilterHtml}</div>
+        ${sessionsHtml}
+      </section>
     </div>`;
 }
 
@@ -14133,10 +14487,9 @@ const INTEREST_TONE_LABELS = {
   aesthetic: "Aesthetic",
 };
 const INTEREST_STATUS_OPTIONS = [
-  { id: "active", label: "Active" },
+  { id: "active", label: "All" },
   { id: "following", label: "Following" },
   { id: "curious", label: "Curious" },
-  { id: "unmarked", label: "Unmarked" },
   { id: "dismissed", label: "Dismissed" },
 ];
 function createInterestFilters() {
@@ -14147,6 +14500,7 @@ function createInterestFilters() {
     format: "all",
     status: "active",
     sort: "curated",
+    layout: "list",
   };
 }
 function getInterestState(state) {
@@ -14218,51 +14572,74 @@ function filterInterests(data, f, state) {
 }
 function hasActiveInterestFilters(f) {
   const def = createInterestFilters();
-  return Object.keys(def).some((k) => k !== "sort" && f[k] !== def[k]);
+  return Object.keys(def).some((k) => k !== "sort" && k !== "layout" && f[k] !== def[k]);
 }
 
-function interestCoverStyle(it, themeMap) {
-  const color = themeMap.get(it.theme)?.color || "var(--accent)";
-  let n = 11;
-  for (const ch of String(it.id)) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
-  const x = 14 + (n % 60);
-  const y = 12 + ((n >>> 6) % 44);
-  return `--c:${color};--x:${x}%;--y:${y}%;--x2:${100 - x}%;--y2:${100 - y + 8}%`;
+function renderStatusActions(it, status) {
+  const isFollowing = status === "following";
+  const isCurious = status === "curious";
+  const isDismissed = status === "dismissed";
+  if (isDismissed) {
+    return `<button type="button" class="btn btn-sm btn-ghost" data-int-status="dismissed" data-int-id="${escapeHtml(it.id)}" aria-pressed="true" title="Restore topic">↺ Restore</button>`;
+  }
+  return `
+    <button type="button" class="icon-btn ${isCurious ? "starred" : ""}" data-int-status="curious" data-int-id="${escapeHtml(it.id)}" aria-pressed="${isCurious}" title="${isCurious ? "Remove Curious" : "Mark Curious"}" aria-label="${isCurious ? "Remove Curious" : "Mark Curious"}: ${escapeHtml(it.name)}">${isCurious ? "★" : "☆"}</button>
+    <button type="button" class="int-follow-btn ${isFollowing ? "active" : ""}" data-int-status="following" data-int-id="${escapeHtml(it.id)}" aria-pressed="${isFollowing}" title="${isFollowing ? "Unfollow" : "Follow"}" aria-label="${isFollowing ? "Unfollow" : "Follow"} ${escapeHtml(it.name)}">${isFollowing ? "✓" : "+"}</button>`;
+}
+function renderInterestRowHtml(it, themeMap, state, showThemeDot = false) {
+  const theme = themeMap.get(it.theme);
+  const status = getInterestStatus(it.id, state);
+  const is = getInterestState(state);
+  const hasNote = Boolean(is.notes[it.id]?.trim());
+  const fmtCount = (it.formats || []).length;
+  const hobbyCount = (it.relatedHobbies || []).length;
+  const metaParts = [];
+  if (fmtCount) metaParts.push(`${fmtCount} fmt`);
+  if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
+
+  return `
+    <div class="hairline-row int-row ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(it.name)}">
+      <div class="hairline-main">
+        <div class="hairline-title-line">
+          ${showThemeDot ? `<span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>` : ""}
+          <span class="hairline-title">${escapeHtml(it.name)}</span>
+          ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
+          ${hasNote ? '<span class="micro-dot" title="Has note" aria-label="Has note"></span>' : ""}
+        </div>
+        <span class="hairline-sub">${escapeHtml(it.tagline)}</span>
+      </div>
+      <div class="hairline-right">
+        <span class="hairline-meta tabular">${escapeHtml(metaParts.join(" · "))}</span>
+        <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
+      </div>
+    </div>`;
 }
 function renderInterestCardHtml(it, themeMap, state) {
   const theme = themeMap.get(it.theme);
   const status = getInterestStatus(it.id, state);
   const is = getInterestState(state);
   const hasNote = Boolean(is.notes[it.id]?.trim());
-  const toneLabels = (it.tones || []).slice(0, 3).map((t) => `<span class="badge">${escapeHtml(INTEREST_TONE_LABELS[t] || t)}</span>`).join("");
-  const formatSummary = (it.formats || []).slice(0, 3).map((fm) => INTEREST_FORMAT_LABELS[fm] || fm).join(" · ");
   const hobbyCount = (it.relatedHobbies || []).length;
+  const fmtCount = (it.formats || []).length;
+  const metaParts = [];
+  if (fmtCount) metaParts.push(`${fmtCount} fmt`);
+  if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
 
   return `
     <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(it.name)}">
-      <div class="int-card-accent" style="${interestCoverStyle(it, themeMap)}"></div>
-      <div class="int-card-body">
-        <div class="int-card-meta">
-          <span class="int-theme-label">
-            <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
-            ${escapeHtml(theme?.short || it.theme)}
-          </span>
-          <div class="pill-group" style="gap:4px">
-            ${it.umbrella ? '<span class="badge int-badge-umbrella">Umbrella</span>' : ""}
-            ${hasNote ? '<span class="badge" title="Has note">Note</span>' : ""}
-          </div>
-        </div>
-        <h3 class="int-card-title">${escapeHtml(it.name)}</h3>
-        <p class="int-card-tagline">${escapeHtml(it.tagline)}</p>
-        <div class="int-card-tags">${toneLabels}</div>
-        <div class="int-card-foot">
-          <span class="int-formats">${escapeHtml(formatSummary)}${hobbyCount ? ` · ${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}` : ""}</span>
-          <div class="int-card-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">
-            <button type="button" class="btn btn-sm ${status === "following" ? "btn-solid" : ""}" data-int-status="following" data-int-id="${escapeHtml(it.id)}" aria-pressed="${status === "following"}" title="Follow topic">Follow</button>
-            <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(it.id)}" aria-pressed="${status === "curious"}" title="Save as curious">Curious</button>
-            <button type="button" class="icon-btn ${status === "dismissed" ? "" : "dismiss"}" data-int-status="dismissed" data-int-id="${escapeHtml(it.id)}" aria-pressed="${status === "dismissed"}" title="${status === "dismissed" ? "Restore topic" : "Dismiss topic"}" aria-label="${status === "dismissed" ? "Restore" : "Dismiss"} ${escapeHtml(it.name)}">${status === "dismissed" ? "↺" : "✕"}</button>
-          </div>
-        </div>
+      <div class="int-card-top">
+        <span class="int-theme-label">
+          <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
+          ${escapeHtml(theme?.short || it.theme)}
+          ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
+          ${hasNote ? '<span class="micro-dot" title="Has note"></span>' : ""}
+        </span>
+        <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
+      </div>
+      <h3 class="int-card-title">${escapeHtml(it.name)}</h3>
+      <p class="int-card-tagline">${escapeHtml(it.tagline)}</p>
+      <div class="int-card-foot">
+        <span class="hairline-meta tabular">${escapeHtml(metaParts.join(" · "))}</span>
       </div>
     </article>`;
 }
@@ -14275,12 +14652,40 @@ function renderInterestsResults(root, data, f, state) {
   const emptyEl = root.querySelector("[data-int-empty]");
   const is = getInterestState(state);
   const activeCount = data.interests.length - data.interests.filter((it) => is.dismissed.includes(it.id)).length;
+  const layout = f.layout === "grid" ? "grid" : "list";
 
   if (summaryEl) {
-    summaryEl.textContent = `Showing ${items.length} of ${activeCount} active topics (${is.following.length} following · ${is.curious.length} curious)`;
+    summaryEl.textContent = `${items.length} of ${activeCount} active · ${is.following.length} following · ${is.curious.length} curious`;
   }
   if (gridEl) {
-    gridEl.innerHTML = items.map((it) => renderInterestCardHtml(it, themeMap, state)).join("");
+    if (layout === "grid") {
+      gridEl.className = "int-grid";
+      gridEl.innerHTML = items.map((it) => renderInterestCardHtml(it, themeMap, state)).join("");
+    } else if (f.sort === "curated" && f.theme === "all") {
+      gridEl.className = "int-groups";
+      const groups = new Map();
+      for (const it of items) {
+        if (!groups.has(it.theme)) groups.set(it.theme, []);
+        groups.get(it.theme).push(it);
+      }
+      gridEl.innerHTML = [...groups.entries()].map(([tid, list]) => {
+        const theme = themeMap.get(tid);
+        return `
+          <section class="int-group">
+            <div class="hairline-group-head">
+              <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
+              <h3>${escapeHtml(theme?.name || tid)}</h3>
+              <span class="hairline-group-count tabular">${list.length}</span>
+            </div>
+            <div class="hairline-list">
+              ${list.map((it) => renderInterestRowHtml(it, themeMap, state, false)).join("")}
+            </div>
+          </section>`;
+      }).join("");
+    } else {
+      gridEl.className = "hairline-list";
+      gridEl.innerHTML = items.map((it) => renderInterestRowHtml(it, themeMap, state, f.theme === "all")).join("");
+    }
   }
   if (emptyEl) {
     emptyEl.classList.toggle("hidden", items.length > 0);
@@ -14294,73 +14699,82 @@ function renderInterestsView(root, data, f, state) {
   }
 
   const is = getInterestState(state);
-  const activeCount = data.interests.filter((it) => !is.dismissed.includes(it.id)).length;
+  const dismissedSet = new Set(is.dismissed);
+  const activeCount = data.interests.filter((it) => !dismissedSet.has(it.id)).length;
   const allTones = [...new Set(data.interests.flatMap((it) => it.tones || []))].sort();
   const allFormats = [...new Set(data.interests.flatMap((it) => it.formats || []))].sort();
   const activeTheme = f.theme !== "all" ? data.themes.find((t) => t.id === f.theme) : null;
+  const layout = f.layout === "grid" ? "grid" : "list";
+
+  const statusCounts = {
+    active: activeCount,
+    following: is.following.length,
+    curious: is.curious.length,
+    dismissed: is.dismissed.length,
+  };
 
   const themeChips = [
-    `<button type="button" class="domain-chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All Themes <span class="chip-count tabular">${activeCount}</span></button>`,
+    `<button type="button" class="chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All <span class="chip-count tabular">${activeCount}</span></button>`,
     ...data.themes.map((t) => {
-      const cnt = data.interests.filter((it) => it.theme === t.id && !is.dismissed.includes(it.id)).length;
+      const cnt = data.interests.filter((it) => it.theme === t.id && !dismissedSet.has(it.id)).length;
       const active = f.theme === t.id;
-      return `<button type="button" class="domain-chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)} <span class="chip-count tabular">${cnt}</span></button>`;
+      return `<button type="button" class="chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)} <span class="chip-count tabular">${cnt}</span></button>`;
     }),
   ].join("");
 
+  const statusTabs = INTEREST_STATUS_OPTIONS.map((o) => {
+    const active = f.status === o.id;
+    const cnt = statusCounts[o.id] ?? 0;
+    return `<button type="button" class="seg-btn ${active ? "active" : ""}" data-int-status-tab="${o.id}" aria-pressed="${active}">${o.label}${o.id !== "active" && cnt ? ` <span class="tabular" style="opacity:.65">${cnt}</span>` : ""}</button>`;
+  }).join("");
+
   root.innerHTML = `
     <div class="int-wrap">
-      <section class="hero int-hero">
-        <div class="hero-top">
-          <div class="hero-copy">
-            <p class="eyebrow">${data.interests.length} topics · ${data.themes.length} themes · passive curiosity</p>
-            <h1>An atlas of <span class="accent-em">curious</span> interests.</h1>
-            <p class="hero-sub">Topics to read, watch, or listen to—no gear or setup required. Follow favorites, keep quick notes, and jump straight into related active hobbies.</p>
-          </div>
-          <div class="hero-controls">
-            <div class="hero-stats" aria-label="Interest counts">
-              <div class="hero-stat"><div class="hero-stat-v tabular">${activeCount}</div><div class="hero-stat-k">Active</div></div>
-              <div class="hero-stat"><div class="hero-stat-v tabular">${is.following.length}</div><div class="hero-stat-k">Following</div></div>
-              <div class="hero-stat"><div class="hero-stat-v tabular">${is.curious.length}</div><div class="hero-stat-k">Curious</div></div>
-            </div>
-            <div class="search-wrap hero-search">
-              <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="int-search" type="search" value="${escapeHtml(f.query)}" placeholder="Search topics, rabbit holes, or formats..." autocomplete="off" />
-              <kbd class="search-hint">/</kbd>
-            </div>
-          </div>
+      <header class="view-bar">
+        <div class="view-bar-title">
+          <h1>Interests</h1>
+          <span class="view-bar-meta tabular">${activeCount} topics · ${data.themes.length} themes · passive curiosity</span>
         </div>
-        <div class="domain-strip" role="group" aria-label="Filter interests by theme">${themeChips}</div>
-        ${activeTheme ? `<p class="int-theme-desc"><strong>${escapeHtml(activeTheme.name)}:</strong> ${escapeHtml(activeTheme.description)}</p>` : ""}
-      </section>
+        <div class="view-bar-actions">
+          <div class="search-wrap view-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="int-search" type="search" value="${escapeHtml(f.query)}" placeholder="Search topics or rabbit holes…" autocomplete="off" />
+            <kbd class="search-hint">/</kbd>
+          </div>
+          <button type="button" class="btn btn-sm" data-int-random>Surprise me</button>
+        </div>
+      </header>
 
-      <section class="int-panel">
-        <div class="int-toolbar">
-          <select id="int-status" class="select-inline" aria-label="Filter by status">
-            ${INTEREST_STATUS_OPTIONS.map((o) => `<option value="${o.id}" ${f.status === o.id ? "selected" : ""}>Status: ${o.label}</option>`).join("")}
-          </select>
-          <select id="int-tone" class="select-inline" aria-label="Filter by tone">
-            <option value="all" ${f.tone === "all" ? "selected" : ""}>Any Tone</option>
+      <div class="int-strip-row" role="group" aria-label="Filter interests by theme">${themeChips}</div>
+      ${activeTheme ? `<p class="int-theme-desc">${escapeHtml(activeTheme.description)}</p>` : ""}
+
+      <div class="int-toolbar">
+        <div class="segmented" role="group" aria-label="Filter by status">${statusTabs}</div>
+        <div class="int-toolbar-right">
+          <select id="int-tone" class="select-inline select-compact" aria-label="Filter by tone">
+            <option value="all" ${f.tone === "all" ? "selected" : ""}>Tone: Any</option>
             ${allTones.map((t) => `<option value="${escapeHtml(t)}" ${f.tone === t ? "selected" : ""}>${escapeHtml(INTEREST_TONE_LABELS[t] || t)}</option>`).join("")}
           </select>
-          <select id="int-format" class="select-inline" aria-label="Filter by format">
-            <option value="all" ${f.format === "all" ? "selected" : ""}>Any Format</option>
+          <select id="int-format" class="select-inline select-compact" aria-label="Filter by format">
+            <option value="all" ${f.format === "all" ? "selected" : ""}>Format: Any</option>
             ${allFormats.map((fm) => `<option value="${escapeHtml(fm)}" ${f.format === fm ? "selected" : ""}>${escapeHtml(INTEREST_FORMAT_LABELS[fm] || fm)}</option>`).join("")}
           </select>
-          <select id="int-sort" class="select-inline" aria-label="Sort interests">
+          <select id="int-sort" class="select-inline select-compact" aria-label="Sort interests">
             <option value="curated" ${f.sort === "curated" ? "selected" : ""}>Sort: Curated</option>
-            <option value="following" ${f.sort === "following" ? "selected" : ""}>Sort: Following First</option>
+            <option value="following" ${f.sort === "following" ? "selected" : ""}>Sort: Saved first</option>
             <option value="alpha" ${f.sort === "alpha" ? "selected" : ""}>Sort: A → Z</option>
           </select>
-          <div class="pill-group" style="margin-left:auto">
-            <button type="button" class="btn btn-sm" data-int-random>Surprise me</button>
-            ${hasActiveInterestFilters(f) ? '<button type="button" class="btn btn-sm btn-ghost" data-int-reset>Clear filters</button>' : ""}
+          <div class="segmented" role="group" aria-label="Interests layout">
+            <button type="button" class="seg-btn ${layout === "list" ? "active" : ""}" data-int-layout="list" aria-pressed="${layout === "list"}">List</button>
+            <button type="button" class="seg-btn ${layout === "grid" ? "active" : ""}" data-int-layout="grid" aria-pressed="${layout === "grid"}">Grid</button>
           </div>
+          ${hasActiveInterestFilters(f) ? '<button type="button" class="btn btn-sm btn-ghost" data-int-reset>Reset</button>' : ""}
         </div>
-        <div class="dir-summary tabular" data-int-summary></div>
-        <div class="int-grid" data-int-grid aria-live="polite"></div>
-        <div class="empty-state hidden" data-int-empty>No interests match these filters. Clear a filter or switch status.</div>
-      </section>
+      </div>
+
+      <span class="sr-only" data-int-summary></span>
+      <div data-int-grid aria-live="polite"></div>
+      <div class="empty-state hidden" data-int-empty>No interests match these filters. Clear a filter or switch status.</div>
     </div>`;
 
   renderInterestsResults(root, data, f, state);
@@ -14381,10 +14795,10 @@ function renderInterestDrawer(interest, data, allHobbies, state) {
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
       <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
       <span style="font-size:0.78rem;font-weight:600;color:var(--muted)">${escapeHtml(theme?.name || interest.theme)}</span>
-      ${interest.umbrella ? '<span class="badge int-badge-umbrella">Umbrella Guide</span>' : ""}
+      ${interest.umbrella ? '<span class="micro-badge">Hub Guide</span>' : ""}
       <span class="badge">${interest.cadence === "news-driven" ? "News-driven" : "Timeless"}</span>
     </div>
-    <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.72rem;line-height:1.12;letter-spacing:-0.015em">${escapeHtml(interest.name)}</h2>
+    <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.68rem;line-height:1.12;letter-spacing:-0.015em">${escapeHtml(interest.name)}</h2>
     <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(interest.tagline)}</p>`;
 
   const toneBadges = (interest.tones || []).map((t) => `<span class="badge">${escapeHtml(INTEREST_TONE_LABELS[t] || t)}</span>`).join("");
@@ -14441,7 +14855,7 @@ function renderInterestDrawer(interest, data, allHobbies, state) {
 
   body.innerHTML = `
     <div class="drawer-section">
-      <div class="pill-group" style="margin-bottom:8px">${toneBadges}</div>
+      <div class="pill-group" style="margin-bottom:6px">${toneBadges}</div>
       <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.58">${escapeHtml(interest.summary)}</p>
     </div>
 
@@ -14470,15 +14884,15 @@ function renderInterestDrawer(interest, data, allHobbies, state) {
 
   footer.innerHTML = `
     <div class="pill-group">
-      <button type="button" class="btn btn-sm ${status === "following" ? "btn-solid" : ""}" data-int-status="following" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "following"}">${status === "following" ? "✓ Following" : "Follow"}</button>
-      <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "curious"}">${status === "curious" ? "★ Curious" : "Mark Curious"}</button>
+      <button type="button" class="btn btn-sm ${status === "following" ? "btn-solid" : ""}" data-int-status="following" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "following"}">${status === "following" ? "✓ Following" : "+ Follow"}</button>
+      <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "curious"}">${status === "curious" ? "★ Curious" : "☆ Curious"}</button>
     </div>
     <button type="button" class="btn btn-sm ${status === "dismissed" ? "" : "btn-danger"}" data-int-status="dismissed" data-int-id="${escapeHtml(interest.id)}">${status === "dismissed" ? "Restore" : "Dismiss"}</button>`;
 }
 
 const DIRECTORY_PAGE_SIZE = 48;
 function createDirectoryFilters() {
-  return { query: "", cats: [], tier: null, persona: null, sort: "az", limit: DIRECTORY_PAGE_SIZE };
+  return { query: "", cats: [], tier: null, persona: null, sort: "az", layout: "list", limit: DIRECTORY_PAGE_SIZE };
 }
 function formatUsd(usd) {
   const n = Number(usd) || 0;
@@ -14573,12 +14987,13 @@ function personaPanelHtml(dir, personaName) {
     .filter(Boolean)
     .join(" · ");
   return `<div class="dir-persona-panel" role="status">
-    <strong>${escapeHtml(p.name)}</strong>
+    <div class="dir-persona-head">
+      <strong>${escapeHtml(p.name)}</strong>
+      <span class="dir-persona-cats">${escapeHtml(catNames)}</span>
+    </div>
     <p><span class="dir-persona-k">Drive</span> ${escapeHtml(p.drive)}</p>
-    <p><span class="dir-persona-k">As a kid</span> ${escapeHtml(p.childhood)}</p>
-    ${p.counterweight ? `<p><span class="dir-persona-k">Offsets</span> ${escapeHtml(p.counterweight)}</p>` : ""}
-    <p><span class="dir-persona-k">Gives you</span> ${escapeHtml(p.gives)}</p>
-    <p class="dir-persona-cats">Showing: ${escapeHtml(catNames)}</p>
+    <p><span class="dir-persona-k">As a kid</span> ${escapeHtml(p.childhood)}${p.counterweight ? ` · <span class="dir-persona-k" style="min-width:0;margin-left:6px">Offsets</span> ${escapeHtml(p.counterweight)}` : ""}</p>
+    <p><span class="dir-persona-k">Gives</span> ${escapeHtml(p.gives)}</p>
   </div>`;
 }
 
@@ -14591,25 +15006,52 @@ function costBarsHtml(dir, items, activeTier) {
     const n = counts.get(t.id) || 0;
     const pct = Math.round((n / max) * 100);
     return `<button type="button" class="dir-bar ${activeTier === t.id ? "active" : ""}" data-dir-tier="${escapeHtml(t.id)}" aria-pressed="${activeTier === t.id}" title="${n} hobbies · ${escapeHtml(t.label)}">
-      <span class="dir-bar-n tabular">${n}</span>
-      <span class="dir-bar-track"><span class="dir-bar-fill" style="height:${Math.max(pct, n ? 4 : 0)}%"></span></span>
-      <span class="dir-bar-l">${escapeHtml(t.label)}</span>
+      <span class="dir-bar-row">
+        <span class="dir-bar-l">${escapeHtml(t.label)}</span>
+        <span class="dir-bar-n tabular">${n}</span>
+      </span>
+      <span class="dir-bar-track"><span class="dir-bar-fill" style="width:${Math.max(pct, n ? 4 : 0)}%"></span></span>
     </button>`;
   }).join("");
 }
 
+function entryActionHtml(entry, ownedNames) {
+  const inAtlas = entry.atlasId || ownedNames.has(entry.name.toLowerCase());
+  if (entry.atlasId) return `<button type="button" class="btn btn-sm" data-dir-open="${escapeHtml(entry.atlasId)}">Open</button>`;
+  if (inAtlas) return `<span class="badge badge-free">In Atlas ✓</span>`;
+  return `<button type="button" class="btn btn-sm btn-primary" data-dir-add="${escapeHtml(entry.name)}">+ Add</button>`;
+}
+
+function rowHtml(entry, dir, ownedNames) {
+  const cat = dir.categories.find((c) => c.id === entry.cat);
+  const subs = (entry.subs || []).map(safeSubreddit).filter(Boolean).slice(0, 2);
+  const subsHtml = subs.length
+    ? `<span class="dir-subs-inline">${subs.map((s) => `<a href="https://www.reddit.com/${s}/" target="_blank" rel="noopener noreferrer">${escapeHtml(s)}</a>`).join("")}</span>`
+    : "";
+  return `<div class="hairline-row dir-row">
+    <div class="hairline-main">
+      <div class="hairline-title-line">
+        <span class="domain-dot" style="background:${cat ? cat.color : "var(--accent)"}"></span>
+        <span class="hairline-title">${escapeHtml(entry.name)}</span>
+        <span class="dir-row-cat">${escapeHtml(cat ? cat.name : "")}</span>
+        ${subsHtml}
+      </div>
+      ${entry.tip ? `<span class="hairline-sub">${escapeHtml(entry.tip)}</span>` : ""}
+    </div>
+    <div class="hairline-right">
+      <span class="badge ${entry.usd <= 0 ? "badge-free" : ""} tabular">${escapeHtml(formatUsd(entry.usd))}</span>
+      <div class="hairline-actions">${entryActionHtml(entry, ownedNames)}</div>
+    </div>
+  </div>`;
+}
+
 function cardHtml(entry, dir, ownedNames) {
   const cat = dir.categories.find((c) => c.id === entry.cat);
-  const inAtlas = entry.atlasId || ownedNames.has(entry.name.toLowerCase());
   const subs = (entry.subs || []).map(safeSubreddit).filter(Boolean).slice(0, 2);
   const subsHtml = subs.length
     ? `<div class="dir-subs">${subs.map((s) => `<a href="https://www.reddit.com/${s}/" target="_blank" rel="noopener noreferrer">${escapeHtml(s)}</a>`).join("")}</div>`
     : "";
   const tipHtml = entry.tip ? `<p class="dir-tip">${escapeHtml(entry.tip)}</p>` : "";
-  let action;
-  if (entry.atlasId) action = `<button type="button" class="btn btn-sm" data-dir-open="${escapeHtml(entry.atlasId)}">Open in Atlas</button>`;
-  else if (inAtlas) action = `<span class="badge badge-free">In your Atlas ✓</span>`;
-  else action = `<button type="button" class="btn btn-sm btn-primary" data-dir-add="${escapeHtml(entry.name)}">+ Add to Atlas</button>`;
   return `<article class="dir-card" style="--c:${cat ? cat.color : "var(--accent)"}">
     <div class="dir-card-top">
       <h3 class="dir-card-title">${escapeHtml(entry.name)}</h3>
@@ -14618,7 +15060,7 @@ function cardHtml(entry, dir, ownedNames) {
     <div class="dir-card-cat"><span class="domain-dot" style="background:${cat ? cat.color : "var(--accent)"}"></span>${escapeHtml(cat ? cat.name : "")}</div>
     ${tipHtml}
     ${subsHtml}
-    <div class="dir-card-actions">${action}</div>
+    <div class="dir-card-actions">${entryActionHtml(entry, ownedNames)}</div>
   </article>`;
 }
 function renderDirectoryResults(container, dir, filters, state) {
@@ -14626,6 +15068,7 @@ function renderDirectoryResults(container, dir, filters, state) {
   const items = filterDirectory(dir, filters);
   const shown = items.slice(0, filters.limit);
   const ownedNames = new Set((state.custom || []).map((c) => String(c.name || "").trim().toLowerCase()));
+  const layout = filters.layout === "grid" ? "grid" : "list";
   const bars = container.querySelector("[data-dir-bars]");
   if (bars) {
     const barItems = filterDirectory(dir, { ...filters, tier: null });
@@ -14635,14 +15078,21 @@ function renderDirectoryResults(container, dir, filters, state) {
   if (summary) summary.textContent = `Showing ${shown.length} of ${items.length} hobbies`;
   const grid = container.querySelector("[data-dir-grid]");
   if (grid) {
-    grid.innerHTML = shown.length
-      ? shown.map((e) => cardHtml(e, dir, ownedNames)).join("")
-      : `<div class="empty-state">No hobbies match. Try a different search or clear a filter.</div>`;
+    if (!shown.length) {
+      grid.className = "";
+      grid.innerHTML = `<div class="empty-state">No hobbies match. Try a different search or clear a filter.</div>`;
+    } else if (layout === "grid") {
+      grid.className = "dir-grid";
+      grid.innerHTML = shown.map((e) => cardHtml(e, dir, ownedNames)).join("");
+    } else {
+      grid.className = "hairline-list";
+      grid.innerHTML = shown.map((e) => rowHtml(e, dir, ownedNames)).join("");
+    }
   }
   const more = container.querySelector("[data-dir-more-wrap]");
   if (more) {
     more.innerHTML = items.length > shown.length
-      ? `<button type="button" class="btn" data-dir-more>Show ${Math.min(DIRECTORY_PAGE_SIZE, items.length - shown.length)} more</button>`
+      ? `<button type="button" class="btn btn-sm" data-dir-more>Show ${Math.min(DIRECTORY_PAGE_SIZE, items.length - shown.length)} more</button>`
       : "";
   }
 }
@@ -14652,6 +15102,7 @@ function renderDirectoryView(container, dir, filters, state) {
     return;
   }
   const s = dir.stats;
+  const layout = filters.layout === "grid" ? "grid" : "list";
   const personaChips = dir.personas.map((p) =>
     `<button type="button" class="chip ${filters.persona === p.name ? "active" : ""}" data-dir-persona="${escapeHtml(p.name)}">${escapeHtml(p.name.replace(/^The /, ""))}</button>`
   ).join("");
@@ -14660,50 +15111,59 @@ function renderDirectoryView(container, dir, filters, state) {
   ).join("");
   // Cost bars reflect every filter except tier so they stay useful as a selector.
   const barItems = filterDirectory(dir, { ...filters, tier: null });
-  const sortOpts = [["az", "A → Z"], ["cheap", "Cheapest first"], ["pricey", "Priciest first"], ["shuffle", "Shuffled"]]
+  const sortOpts = [["az", "A → Z"], ["cheap", "Cheapest"], ["pricey", "Priciest"], ["shuffle", "Shuffled"]]
     .map(([v, l]) => `<option value="${v}" ${filters.sort === v ? "selected" : ""}>Sort: ${l}</option>`).join("");
+  const hasFilters = Boolean(filters.query || filters.cats.length || filters.tier || filters.persona);
 
   container.innerHTML = `<div class="dir-wrap">
-    <section class="dir-hero">
-      <p class="eyebrow">${s.count} hobbies · ${dir.categories.length} categories · startup costs in USD</p>
-      <h2 class="dir-title">The wider world of hobbies</h2>
-      <p class="hero-sub">The Atlas catalog is a hand-picked set of low-friction hobbies with action steps. This directory is the broad map: browse everything, see what it costs to start, and add anything that catches your eye to your Atlas.</p>
-      <div class="kpi-grid dir-kpis">
-        <div class="kpi-card"><div class="kpi-val">${s.count}</div><div class="kpi-label">Hobbies listed</div></div>
-        <div class="kpi-card"><div class="kpi-val">${s.free}</div><div class="kpi-label">Free to start</div></div>
-        <div class="kpi-card"><div class="kpi-val">$${s.medianUsd}</div><div class="kpi-label">Median startup cost</div></div>
-        <div class="kpi-card"><div class="kpi-val">$${Math.round(s.meanUsd)}</div><div class="kpi-label">Mean startup cost</div></div>
+    <header class="view-bar">
+      <div class="view-bar-title">
+        <h1>Directory</h1>
+        <span class="view-bar-meta tabular">${s.count} hobbies · ${s.free} free · $${s.medianUsd} median · $${Math.round(s.meanUsd)} mean</span>
       </div>
-    </section>
-
-    <section class="dir-panel">
-      <div class="section-head"><h2>Which kind of person are you?</h2><span class="dir-note">Pick a Hobby Persona to jump to the categories that fit</span></div>
-      <div class="dir-chips" aria-label="Hobby personas">${personaChips}</div>
-      ${personaPanelHtml(dir, filters.persona)}
-    </section>
-
-    <section class="dir-panel">
-      <div class="section-head"><h2>Browse</h2><button type="button" class="btn btn-ghost btn-sm" data-dir-reset>Clear all</button></div>
-      <div class="dir-chips" aria-label="Categories">${catChips}</div>
-      <div class="dir-toolbar">
-        <div class="search-wrap dir-search">
+      <div class="view-bar-actions">
+        <div class="search-wrap view-search">
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="dir-search" type="search" placeholder="Search ${s.count} hobbies…" value="${escapeHtml(filters.query)}" autocomplete="off" aria-label="Search the directory" />
+          <kbd class="search-hint">/</kbd>
         </div>
-        <select id="dir-sort" class="select-inline" aria-label="Sort directory">${sortOpts}</select>
-        <button type="button" class="btn" data-dir-random title="Jump to a random hobby from these results">Surprise me</button>
+        <button type="button" class="btn btn-sm" data-dir-random title="Jump to a random hobby from these results">Surprise me</button>
       </div>
-      <div class="dir-cost" aria-label="Startup cost">
-        <span class="dir-cost-k">Startup cost</span>
-        <div class="dir-bars" data-dir-bars>${costBarsHtml(dir, barItems, filters.tier)}</div>
+    </header>
+
+    <div class="dir-filter-block">
+      <div class="dir-chips-row">
+        <span class="dir-row-label">Personas</span>
+        <div class="dir-chips" aria-label="Hobby personas">${personaChips}</div>
       </div>
-      <div class="dir-summary tabular" data-dir-summary></div>
-      <div id="dir-results" data-dir-results>
-        <div class="dir-grid" data-dir-grid></div>
-        <div class="dir-more" data-dir-more-wrap></div>
+      ${personaPanelHtml(dir, filters.persona)}
+      <div class="dir-chips-row">
+        <span class="dir-row-label">Categories</span>
+        <div class="dir-chips" aria-label="Categories">${catChips}</div>
       </div>
-    </section>
-    <p class="photo-note">Costs are approximate and rounded; treat them as a starting guide, not a quote. Hobbies added to your Atlas get editable default details you can tweak.</p>
+    </div>
+
+    <div class="dir-cost" aria-label="Startup cost">
+      <div class="dir-bars" data-dir-bars>${costBarsHtml(dir, barItems, filters.tier)}</div>
+    </div>
+
+    <div class="dir-toolbar">
+      <span class="dir-summary tabular" data-dir-summary></span>
+      <div class="dir-toolbar-right">
+        <select id="dir-sort" class="select-inline select-compact" aria-label="Sort directory">${sortOpts}</select>
+        <div class="segmented" role="group" aria-label="Directory layout">
+          <button type="button" class="seg-btn ${layout === "list" ? "active" : ""}" data-dir-layout="list" aria-pressed="${layout === "list"}">List</button>
+          <button type="button" class="seg-btn ${layout === "grid" ? "active" : ""}" data-dir-layout="grid" aria-pressed="${layout === "grid"}">Grid</button>
+        </div>
+        ${hasFilters ? '<button type="button" class="btn btn-sm btn-ghost" data-dir-reset>Reset</button>' : ""}
+      </div>
+    </div>
+
+    <div id="dir-results" data-dir-results>
+      <div data-dir-grid></div>
+      <div class="dir-more" data-dir-more-wrap></div>
+    </div>
+    <p class="photo-note">Costs are approximate USD starting guides. Hobbies added to your Atlas get editable default details.</p>
   </div>`;
   renderDirectoryResults(container, dir, filters, state);
 }
@@ -15051,7 +15511,7 @@ function captureFocusSelector() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
   if (el.id) return `#${CSS.escape(el.id)}`;
-  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-saved-preset", "data-tag", "data-step-idx", "data-rate", "data-clear-filter", "data-int-theme", "data-dir-persona", "data-dir-cat", "data-dir-tier"];
+  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-saved-preset", "data-tag", "data-step-idx", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout", "data-dir-persona", "data-dir-cat", "data-dir-tier", "data-dir-layout"];
   for (const attr of attrs) {
     if (el.hasAttribute(attr)) {
       const v = el.getAttribute(attr);
@@ -15840,6 +16300,18 @@ function wireEvents() {
     });
     intRoot.addEventListener("click", (e) => {
       if (!interestsData) return;
+      const statusTab = e.target.closest("[data-int-status-tab]");
+      if (statusTab) {
+        interestFilters.status = statusTab.dataset.intStatusTab;
+        renderInterestsView(intRoot, interestsData, interestFilters, state);
+        return;
+      }
+      const layoutBtn = e.target.closest("[data-int-layout]");
+      if (layoutBtn) {
+        interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list";
+        renderInterestsView(intRoot, interestsData, interestFilters, state);
+        return;
+      }
       const statusBtn = e.target.closest("[data-int-status]");
       if (statusBtn) {
         e.stopPropagation();
@@ -15897,6 +16369,12 @@ function wireEvents() {
     });
     dirRoot.addEventListener("click", (e) => {
       if (!directoryData) return;
+      const dirLayoutBtn = e.target.closest("[data-dir-layout]");
+      if (dirLayoutBtn) {
+        directoryFilters.layout = dirLayoutBtn.dataset.dirLayout === "grid" ? "grid" : "list";
+        renderDirectoryView(dirRoot, directoryData, directoryFilters, state);
+        return;
+      }
       const personaBtn = e.target.closest("[data-dir-persona]");
       if (personaBtn) {
         const name = personaBtn.dataset.dirPersona;

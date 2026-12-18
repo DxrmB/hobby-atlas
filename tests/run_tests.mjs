@@ -276,8 +276,14 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   const intBox = { innerHTML: "", querySelector: (sel) => nodes[sel] || null };
   renderInterestsView(intBox, interests, f, san);
   assert.ok(intBox.innerHTML.includes("Horror"));
+  assert.ok(intBox.innerHTML.includes("data-int-status-tab"));
+  assert.ok(intBox.innerHTML.includes("data-int-layout"));
   assert.ok(nodes["[data-int-grid]"].innerHTML.includes("Navajo Folklore"));
+  assert.ok(nodes["[data-int-grid]"].innerHTML.includes("hairline-group-head"));
   assert.ok(nodes["[data-int-summary]"].textContent.includes("1 following"));
+
+  renderInterestsView(intBox, interests, { ...f, layout: "grid" }, san);
+  assert.ok(nodes["[data-int-grid]"].innerHTML.includes("int-card"));
 });
 
 test("directory dataset, filtering, custom conversion, and view rendering", () => {
@@ -333,9 +339,14 @@ test("directory dataset, filtering, custom conversion, and view rendering", () =
   renderDirectoryView(dirBox, directory, { ...f, persona: "The Maker", cats: ["craft", "maker"] }, state);
   assert.ok(dirBox.innerHTML.includes("The Maker"));
   assert.ok(dirBox.innerHTML.includes("Offsets"));
+  assert.ok(dirBox.innerHTML.includes("data-dir-layout"));
   assert.ok(nodes["[data-dir-summary]"].textContent.includes("of 177 hobbies"));
+  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("dir-row"));
   assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("data-dir-add"));
   assert.ok(nodes["[data-dir-more-wrap]"].innerHTML.includes("data-dir-more"));
+
+  renderDirectoryView(dirBox, directory, { ...f, layout: "grid", cats: ["craft", "maker"] }, state);
+  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("dir-card"));
 });
 
 test("all CSS custom properties and service worker assets are valid", () => {
