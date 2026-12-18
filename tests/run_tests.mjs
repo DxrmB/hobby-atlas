@@ -6,7 +6,8 @@ import http from "node:http";
 import { execFileSync } from "node:child_process";
 
 import {
-  DOMAIN_META, escapeHtml, csvCell, safeUrl, formatSession, formatTimer,
+  DOMAIN_META, SETUP_LABELS, SESSION_LABELS, LEARNING_CURVE_LABELS,
+  escapeHtml, csvCell, safeUrl, formatTimer,
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
@@ -20,7 +21,7 @@ import {
 } from "../js/engine.js";
 import {
   renderPresets, renderDomainStrip, renderActiveFilterPills,
-  renderCardHtml, renderTableHtml, renderCompareModalBody,
+  renderCardHtml, renderListHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
 import { renderTriageView } from "../js/views/triage.js";
@@ -39,12 +40,20 @@ const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"),
 const interests = JSON.parse(fs.readFileSync(path.join(ROOT, "data/interests.json"), "utf8"));
 const directory = JSON.parse(fs.readFileSync(path.join(ROOT, "data/directory.json"), "utf8"));
 
-test("catalog has unique ids and expected scale", () => {
+test("catalog has unique ids, expected scale, and bucketed timing/curve schema", () => {
   assert.ok(hobbies.length >= 200, `expected >= 200 hobbies, got ${hobbies.length}`);
   const ids = new Set();
+  const validSetup = new Set(["quick", "prep", "heavy"]);
+  const validSession = new Set(["flexible", "short", "block", "half-day", "full-day"]);
+  const validCurve = new Set(["easy", "moderate", "steep"]);
   for (const h of hobbies) {
     assert.ok(h.id && !ids.has(h.id), `duplicate or missing id: ${h.id}`);
     ids.add(h.id);
+    assert.ok(validSetup.has(h.setup), `invalid setup ${h.setup} on ${h.id}`);
+    assert.ok(validSession.has(h.session), `invalid session ${h.session} on ${h.id}`);
+    assert.ok(validCurve.has(h.learningCurve), `invalid learningCurve ${h.learningCurve} on ${h.id}`);
+    assert.equal("setupMinutes" in h, false, `legacy setupMinutes on ${h.id}`);
+    assert.equal("sessionMinutes" in h, false, `legacy sessionMinutes on ${h.id}`);
   }
 });
 
@@ -55,7 +64,9 @@ test("utils escapeHtml, csvCell, safeUrl, and formatters", () => {
   assert.equal(safeUrl("javascript:alert(1)"), "");
   assert.equal(safeUrl("data:text/html,test"), "");
   assert.equal(formatTimer(65), "01:05");
-  assert.equal(formatSession([5, 30]), "5–30m");
+  assert.ok(SETUP_LABELS.quick && SETUP_LABELS.prep && SETUP_LABELS.heavy);
+  assert.ok(SESSION_LABELS.flexible && SESSION_LABELS.short && SESSION_LABELS.block && SESSION_LABELS["half-day"] && SESSION_LABELS["full-day"]);
+  assert.ok(LEARNING_CURVE_LABELS.easy && LEARNING_CURVE_LABELS.moderate && LEARNING_CURVE_LABELS.steep);
 });
 
 test("classifyGear categorizes representative hobbies accurately", () => {
@@ -82,6 +93,11 @@ test("engine filtering, gear filter, similarity ranking, and activity stats", ()
 
   const noGear = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), gear: "none" });
   assert.ok(noGear.length > 10 && noGear.every((x) => classifyGear(x.hobby) === "none"));
+
+  const flexibleOnly = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), session: "flexible" });
+  assert.ok(flexibleOnly.some((x) => x.hobby.id === "lichess"), "flexible filter should include Chess");
+  assert.ok(!flexibleOnly.some((x) => x.hobby.id === "bouldering"), "flexible filter should exclude block hobbies");
+  assert.ok(!flexibleOnly.some((x) => x.hobby.id === "metal-detecting"), "flexible filter should exclude half-day hobbies");
 
   const similar = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), similarTo: "nandgame" });
   assert.equal(similar[0].hobby.id, "nandgame");
@@ -116,14 +132,26 @@ test("state defaults, sanitization, and undo stack", () => {
 
   const san = sanitizeState({
     theme: "dark",
+    viewLayout: "compact",
     timerSound: false,
     compare: ["a", "b", "c", "d", "e", "b"],
     savedPresets: [{ id: "p1", label: "Quick", patch: { cost: "free" } }, { bad: true }],
+    custom: [{ id: "custom-1", name: "Old Custom", setupMinutes: 15, sessionMinutes: [60, 120] }],
+    quiz: { maxSetup: 10, maxCost: "low" },
   });
   assert.equal(san.theme, "dark");
+  assert.equal(san.viewLayout, "list");
+  assert.equal(sanitizeState({ viewLayout: "table" }).viewLayout, "list");
+  assert.equal(sanitizeState({ viewLayout: "unknown" }).viewLayout, "grid");
   assert.equal(san.timerSound, false);
   assert.deepEqual(san.compare, ["a", "b", "c", "d"]);
   assert.equal(san.savedPresets.length, 1);
+  assert.equal(san.custom[0].setup, "prep");
+  assert.equal(san.custom[0].session, "block");
+  assert.equal(san.custom[0].learningCurve, "easy");
+  assert.equal("setupMinutes" in san.custom[0], false);
+  assert.equal("sessionMinutes" in san.custom[0], false);
+  assert.equal(san.quiz.maxSetup, "prep");
 
   const undo = new UndoStack();
   undo.push("one", def);
@@ -171,8 +199,27 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(!card.includes("card-cover"), "card should not render removed cover placeholder");
   assert.ok(!card.includes("cover-glyph"), "card should not render removed cover glyph");
 
-  const table = renderTableHtml(items.slice(0, 3), state);
-  assert.ok(table.includes("hobby-table"));
+  const list = renderListHtml(items.slice(0, 3), state);
+  assert.ok(list.includes("hobby-list"));
+  assert.ok(list.includes("hobby-list-row"));
+  assert.ok(list.includes('aria-label="Compare"'));
+  assert.ok(list.includes('aria-label="Shortlist"'));
+  assert.ok(list.includes('aria-label="Mark tried"'));
+  assert.ok(list.includes('aria-label="Dismiss"'));
+  assert.ok(!list.includes("badge-match"), "list should hide Quiz Match % when no quiz profile exists");
+
+  const quizState = { ...state, quiz: getQuizDraft(state) };
+  const quizItems = filterAndSortHobbies(hobbies, quizState, createDefaultFilters());
+  const boulderingItem = quizItems.find((x) => x.hobby.id === "bouldering");
+  const chessItem = quizItems.find((x) => x.hobby.id === "lichess");
+  const listWithNotable = renderListHtml([boulderingItem, chessItem], quizState);
+  assert.ok(listWithNotable.includes("Heavy setup"));
+  assert.ok(listWithNotable.includes("1–3h"));
+  assert.ok(listWithNotable.includes("Physical"));
+  assert.ok(listWithNotable.includes("High focus"));
+  assert.ok(!listWithNotable.includes("Quick (<10m)"));
+  assert.ok(!listWithNotable.includes("Flexible"));
+  assert.ok(listWithNotable.includes("badge-match"), "list should show Quiz Match % when quiz profile exists");
 
   const cmpBox = { innerHTML: "" };
   renderCompareModalBody(cmpBox, hobbies.slice(0, 3), state);
@@ -221,7 +268,7 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack
   }
 
   // Fallback helpers work cleanly for minimal/custom entries
-  const minimal = { id: "min-test", name: "Test", domain: "Puzzles & Games", cost: "free", setupMinutes: 1, sessionMinutes: [10, 20], commitment: "zero", energy: "low", mentalLoad: "low", setting: "indoors", social: "solo", skillCeiling: "casual", gear: ["Paper & pen"] };
+  const minimal = { id: "min-test", name: "Test", domain: "Puzzles & Games", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", setting: "indoors", social: "solo", skillCeiling: "casual", gear: ["Paper & pen"] };
   assert.equal(getHobbyCostBreakdown(minimal).startup, "€0");
   assert.ok(getHobbyGearTiers(minimal).skipOrBorrow.length > 0);
   assert.ok(getHobbyMomentum(minimal).nextSteps.length >= 2);
@@ -249,7 +296,7 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack
   assert.equal(san.gearInventory.length, 1);
 
   // Quiz rejection re-ranking penalizes matching cost/setup/setting
-  const quiz = { maxCost: "high", settings: ["on-screen", "indoors", "outdoors", "hybrid"], maxSetup: 30, commitment: "any", vibe: "any", social: "any", domains: [] };
+  const quiz = { maxCost: "high", settings: ["on-screen", "indoors", "outdoors", "hybrid"], maxSetup: "any", commitment: "any", vibe: "any", social: "any", domains: [] };
   const paidHobby = byId.get("speedcubing");
   const baseScore = scoreHobbyForQuiz(paidHobby, quiz).score;
   const penalizedScore = scoreHobbyForQuiz(paidHobby, quiz, { other: { reason: "cost", cost: "low" } }).score;

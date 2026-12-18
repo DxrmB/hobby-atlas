@@ -1,4 +1,7 @@
-import { COST_LABELS, SETTING_LABELS, escapeHtml, domainColor, formatSession } from "../utils.js";
+import {
+  COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
+  LEARNING_CURVE_LABELS, escapeHtml, domainColor,
+} from "../utils.js";
 import { renderHobbyIconTile } from "../icons.js";
 
 export function getTriageQueue(filteredItems, state) {
@@ -45,9 +48,10 @@ export function renderTriageView(container, filteredItems, allHobbies, state, ha
   const metaItems = [
     current.cost === "free" ? '<span class="badge badge-free">Free</span>' : escapeHtml(COST_LABELS[current.cost] || current.cost),
     escapeHtml(SETTING_LABELS[current.setting] || current.setting),
-    `${current.setupMinutes}m setup`,
-    formatSession(current.sessionMinutes),
   ];
+  if (current.setup && current.setup !== "quick") metaItems.push(escapeHtml(SETUP_SHORT[current.setup] || current.setup));
+  if (current.session && current.session !== "flexible") metaItems.push(escapeHtml(SESSION_SHORT[current.session] || current.session));
+  if (current.learningCurve) metaItems.push(`${escapeHtml(LEARNING_CURVE_LABELS[current.learningCurve] || current.learningCurve)} start`);
 
   container.innerHTML = `
     <div class="triage-wrap">

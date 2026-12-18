@@ -1,13 +1,28 @@
-import { COST_ORDER } from "./utils.js";
+import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, LEARNING_CURVE_ORDER } from "./utils.js";
 
 export const QUICK_PRESETS = [
-  { id: "zero-barrier", label: "Zero-Barrier & Free", desc: "Free, zero commitment, ≤3m setup", patch: { cost: "free", commitment: "zero", maxSetup: 3, setting: "all", energy: "all", ceiling: "all" } },
-  { id: "five-min", label: "5-Min Brain Break", desc: "Quick free sessions you can start in 1 min", patch: { cost: "free", maxSetup: 1, maxSession: 15, setting: "all", energy: "all", commitment: "zero" } },
-  { id: "offline-home", label: "Offline at Home", desc: "Screen-free indoor hobbies", patch: { setting: "indoors", cost: "low-or-free", commitment: "all", maxSetup: 999, maxSession: 999 } },
-  { id: "get-outside", label: "Get Outside", desc: "Outdoor solo & nature hobbies", patch: { setting: "outdoors", cost: "low-or-free", maxSetup: 999, maxSession: 999 } },
-  { id: "deep-skill", label: "Infinite Skill Tree", desc: "High-ceiling skills to master long-term", patch: { ceiling: "infinite", cost: "all", setting: "all", maxSetup: 999, maxSession: 999 } },
-  { id: "wind-down", label: "Low-Energy Wind Down", desc: "Relaxed, low mental & physical load", patch: { energy: "low", mentalLoad: "low", commitment: "zero", setting: "all", maxSetup: 999, maxSession: 999 } },
+  { id: "zero-barrier", label: "Zero-Barrier & Free", desc: "Free, zero commitment, quick setup", patch: { cost: "free", commitment: "zero", setup: "quick", session: "all", learningCurve: "all", setting: "all", energy: "all", ceiling: "all" } },
+  { id: "five-min", label: "Quick Drop-In", desc: "Free flexible sessions with quick setup", patch: { cost: "free", setup: "quick", session: "flexible", learningCurve: "all", setting: "all", energy: "all", commitment: "zero" } },
+  { id: "offline-home", label: "Offline at Home", desc: "Screen-free indoor hobbies", patch: { setting: "indoors", cost: "low-or-free", commitment: "all", setup: "all", session: "all", learningCurve: "all" } },
+  { id: "get-outside", label: "Get Outside", desc: "Outdoor solo & nature hobbies", patch: { setting: "outdoors", cost: "low-or-free", setup: "all", session: "all", learningCurve: "all" } },
+  { id: "deep-skill", label: "Infinite Skill Tree", desc: "High-ceiling skills to master long-term", patch: { ceiling: "infinite", cost: "all", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
+  { id: "wind-down", label: "Low-Energy Wind Down", desc: "Relaxed, low mental & physical load", patch: { energy: "low", mentalLoad: "low", commitment: "zero", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
 ];
+
+function normalizeQuizSetupRank(val) {
+  if (val === "quick") return 0;
+  if (val === "prep") return 1;
+  if (val === "heavy") return 2;
+  if (val === "any" || val === "all" || val === undefined || val === null) return 3;
+  const num = Number(val);
+  if (Number.isFinite(num)) {
+    if (num >= 999) return 3;
+    if (num >= 30) return 2;
+    if (num >= 10) return 1;
+    return 0;
+  }
+  return 3;
+}
 
 export function classifyGear(hobby) {
   if (!hobby || !Array.isArray(hobby.gear) || hobby.gear.length === 0) return "none";
@@ -46,9 +61,10 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   else if (hobby.setting === "hybrid") points += 14;
 
   maxPoints += 16;
-  const maxSetup = Number(quiz.maxSetup) || 999;
-  if (hobby.setupMinutes <= maxSetup) { points += 16; if (hobby.setupMinutes <= 2) reasons.push(`${hobby.setupMinutes}m setup`); }
-  else if (hobby.setupMinutes <= maxSetup * 2) points += 7;
+  const maxSetupRank = normalizeQuizSetupRank(quiz.maxSetup);
+  const hobbySetupRank = SETUP_ORDER[hobby.setup] ?? 0;
+  if (hobbySetupRank <= maxSetupRank) { points += 16; if (hobby.setup === "quick") reasons.push("Quick setup"); }
+  else if (hobbySetupRank === maxSetupRank + 1) points += 7;
 
   maxPoints += 14;
   if (quiz.commitment === "any" || hobby.commitment === quiz.commitment) { points += 14; if (hobby.commitment === "zero") reasons.push("Zero commitment"); }
@@ -90,8 +106,11 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
           const rejCostRank = COST_ORDER[rej.cost] ?? 1;
           if (hobbyCostRank >= rejCostRank) costHits += 1;
         } else if (rej.reason === "setup") {
-          const rejSetup = Number(rej.setupMinutes) || 0;
-          if (hobby.setupMinutes >= Math.max(2, rejSetup)) setupHits += 1;
+          const rejSetupRank = SETUP_ORDER[rej.setup] ?? 1;
+          const rejSessionRank = SESSION_ORDER[rej.session] ?? 1;
+          if ((SETUP_ORDER[hobby.setup] ?? 0) >= Math.max(1, rejSetupRank) || (SESSION_ORDER[hobby.session] ?? 0) >= Math.max(1, rejSessionRank)) {
+            setupHits += 1;
+          }
         } else if (rej.reason === "vibe") {
           if (rej.domain && hobby.domain === rej.domain) vibeHits += 1;
           else if (rej.energy && rej.mentalLoad && hobby.energy === rej.energy && hobby.mentalLoad === rej.mentalLoad) vibeHits += 0.6;
@@ -148,14 +167,16 @@ export function getHobbyGearTiers(hobby) {
 }
 
 export function getHobbyMomentum(hobby) {
-  const minS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[0] : 15;
-  const maxS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[1] : 30;
+  const sess = hobby?.session || "flexible";
+  const sessLabel = SESSION_SHORT[sess] || "Flexible";
   const typicalWeek = hobby?.typicalWeek
-    || (hobby?.commitment === "ongoing"
-      ? `3× ${minS}–${maxS}m sessions`
-      : hobby?.commitment === "light"
-        ? `2× ${minS}–${maxS}m sessions`
-        : `1–2× ${Math.min(maxS, Math.max(10, minS))}m drop-ins`);
+    || (sess === "flexible"
+      ? (hobby?.commitment === "ongoing" ? "3× drop-ins" : hobby?.commitment === "light" ? "2× drop-ins" : "1–2× drop-ins")
+      : hobby?.commitment === "ongoing"
+        ? `3× ${sessLabel} sessions`
+        : hobby?.commitment === "light"
+          ? `2× ${sessLabel} sessions`
+          : `1× ${sessLabel} session`);
   const firstMilestone = hobby?.firstMilestone
     || (hobby?.skillCeiling === "infinite"
       ? `Complete 3 relaxed sessions and note one small technique improvement`
@@ -163,7 +184,7 @@ export function getHobbyMomentum(hobby) {
   const nextSteps = Array.isArray(hobby?.nextSteps) && hobby.nextSteps.length
     ? hobby.nextSteps
     : [
-        `Week 2: Do a ${Math.min(maxS, Math.max(10, minS))}m repeat session and change one small constraint or variation.`,
+        `Week 2: Do a repeat ${sess === "flexible" ? "drop-in" : sessLabel} session and change one small constraint or variation.`,
         `Week 3: Try a fresh prompt, pattern, or mini-challenge from the community link.`,
         `Week 4: Keep a tiny note on what felt effortless vs. fiddly, then decide whether to keep it active or pause.`,
       ];
@@ -322,8 +343,20 @@ export function computeMonthlyRecap(sessions, allHobbies, referenceDate = new Da
   };
 }
 
+function maxSessionRankFromOpt(maxTime) {
+  if (maxTime === undefined || maxTime === null || maxTime === "any" || maxTime === "all") return 4;
+  if (typeof maxTime === "string" && Object.hasOwn(SESSION_ORDER, maxTime)) return SESSION_ORDER[maxTime];
+  const n = Number(maxTime);
+  if (!Number.isFinite(n) || n >= 999) return 4;
+  if (n <= 25) return 0; // flexible drop-in
+  if (n <= 60) return 1; // short (~30–60m)
+  if (n <= 180) return 2; // block (1–3h)
+  if (n <= 360) return 3; // half-day (3–6h+)
+  return 4;
+}
+
 export function pickContextHobby(allHobbies, state, filters, opts = {}) {
-  const maxTime = Number(opts.maxTime) || 999;
+  const maxSessionRank = maxSessionRankFromOpt(opts.maxTime);
   const energy = opts.energy || "all";
   const setting = opts.setting || "all";
   const freeOnly = Boolean(opts.freeOnly);
@@ -337,7 +370,11 @@ export function pickContextHobby(allHobbies, state, filters, opts = {}) {
     if (freeOnly && h.cost !== "free") return false;
     if (energy !== "all" && h.energy !== energy) return false;
     if (setting !== "all" && h.setting !== setting && !(setting === "indoors" && h.setting === "hybrid")) return false;
-    if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
+    const hSessRank = SESSION_ORDER[h.session] ?? 0;
+    const hSetupRank = SETUP_ORDER[h.setup] ?? 0;
+    if (hSessRank > maxSessionRank) return false;
+    if (maxSessionRank === 0 && hSetupRank > 0) return false;
+    if (maxSessionRank === 1 && hSetupRank > 1) return false;
     return true;
   };
 
@@ -535,8 +572,9 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
     if (filters.energy !== "all" && h.energy !== filters.energy) continue;
     if (filters.mentalLoad !== "all" && h.mentalLoad !== filters.mentalLoad) continue;
     if (filters.ceiling !== "all" && h.skillCeiling !== filters.ceiling) continue;
-    if (h.setupMinutes > filters.maxSetup) continue;
-    if (Array.isArray(h.sessionMinutes) && h.sessionMinutes[0] > filters.maxSession) continue;
+    if (filters.setup && filters.setup !== "all" && h.setup !== filters.setup) continue;
+    if (filters.session && filters.session !== "all" && h.session !== filters.session) continue;
+    if (filters.learningCurve && filters.learningCurve !== "all" && h.learningCurve !== filters.learningCurve) continue;
     if (filters.tag && !(h.tags || []).includes(filters.tag)) continue;
 
     if (similarTarget) {
@@ -560,20 +598,24 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
 
   filtered.sort((a, b) => {
     const ha = a.hobby, hb = b.hobby;
+    const sa = SETUP_ORDER[ha.setup] ?? 9, sb = SETUP_ORDER[hb.setup] ?? 9;
+    const ta = SESSION_ORDER[ha.session] ?? 9, tb = SESSION_ORDER[hb.session] ?? 9;
+    const la = LEARNING_CURVE_ORDER[ha.learningCurve] ?? 9, lb = LEARNING_CURVE_ORDER[hb.learningCurve] ?? 9;
     if (similarTarget) {
       if (Math.abs(b.simScore - a.simScore) > 0.01) return b.simScore - a.simScore;
-      return ha.setupMinutes - hb.setupMinutes;
+      return sa - sb || la - lb;
     }
-    if (filters.sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || ha.setupMinutes - hb.setupMinutes;
+    if (filters.sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || sa - sb || ta - tb;
     if (filters.sort === "recommended") {
-      const scoreA = (a.quizMatch?.score || 0) * 1.2 + (a.affinity?.sim || 0) * 4 - ha.setupMinutes * 0.5;
-      const scoreB = (b.quizMatch?.score || 0) * 1.2 + (b.affinity?.sim || 0) * 4 - hb.setupMinutes * 0.5;
+      const scoreA = (a.quizMatch?.score || 0) * 1.2 + (a.affinity?.sim || 0) * 4 - sa * 1.5;
+      const scoreB = (b.quizMatch?.score || 0) * 1.2 + (b.affinity?.sim || 0) * 4 - sb * 1.5;
       if (Math.abs(scoreB - scoreA) > 0.01) return scoreB - scoreA;
       return ha.name.localeCompare(hb.name);
     }
-    if (filters.sort === "setup") return ha.setupMinutes - hb.setupMinutes || (ha.sessionMinutes[0] - hb.sessionMinutes[0]);
-    if (filters.sort === "session") return (ha.sessionMinutes[0] - hb.sessionMinutes[0]) || ha.setupMinutes - hb.setupMinutes;
-    if (filters.sort === "cost") return (COST_ORDER[ha.cost] ?? 9) - (COST_ORDER[hb.cost] ?? 9) || ha.setupMinutes - hb.setupMinutes;
+    if (filters.sort === "setup") return sa - sb || ta - tb || ha.name.localeCompare(hb.name);
+    if (filters.sort === "session") return ta - tb || sa - sb || ha.name.localeCompare(hb.name);
+    if (filters.sort === "learning") return la - lb || sa - sb || ha.name.localeCompare(hb.name);
+    if (filters.sort === "cost") return (COST_ORDER[ha.cost] ?? 9) - (COST_ORDER[hb.cost] ?? 9) || sa - sb || la - lb;
     if (filters.sort === "alpha") return ha.name.localeCompare(hb.name);
     return 0;
   });

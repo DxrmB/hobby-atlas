@@ -23,6 +23,9 @@ VALID_DOMAINS = {
 VALID_SETTINGS = {"on-screen", "indoors", "outdoors", "hybrid"}
 VALID_SOCIAL = {"solo", "either", "group"}
 VALID_COSTS = {"free", "low", "moderate", "high"}
+VALID_SETUP = {"quick", "prep", "heavy"}
+VALID_SESSION = {"flexible", "short", "block", "half-day", "full-day"}
+VALID_LEARNING_CURVE = {"easy", "moderate", "steep"}
 VALID_COMMIT = {"zero", "light", "ongoing"}
 VALID_LEVELS = {"low", "medium", "high"}
 VALID_CEILINGS = {"casual", "deep", "infinite"}
@@ -65,6 +68,14 @@ def main():
             errors.append(f"{hid}: invalid social")
         if h.get("cost") not in VALID_COSTS:
             errors.append(f"{hid}: invalid cost")
+        if h.get("setup") not in VALID_SETUP:
+            errors.append(f"{hid}: invalid setup {h.get('setup')}")
+        if h.get("session") not in VALID_SESSION:
+            errors.append(f"{hid}: invalid session {h.get('session')}")
+        if h.get("learningCurve") not in VALID_LEARNING_CURVE:
+            errors.append(f"{hid}: invalid learningCurve {h.get('learningCurve')}")
+        if "setupMinutes" in h or "sessionMinutes" in h:
+            errors.append(f"{hid}: legacy setupMinutes/sessionMinutes field found")
         if h.get("commitment") not in VALID_COMMIT:
             errors.append(f"{hid}: invalid commitment")
         if h.get("energy") not in VALID_LEVELS:

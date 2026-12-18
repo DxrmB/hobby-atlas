@@ -85,8 +85,9 @@
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="owned">Ready with My Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-setup">Max Setup Friction</label><select id="filter-setup"><option value="999">Any setup time</option><option value="1">Instant (≤1 min)</option><option value="2">≤2 mins</option><option value="3">≤3 mins</option><option value="5">≤5 mins</option><option value="10">≤10 mins</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-session">Min Session Fits In</label><select id="filter-session"><option value="999">Any session length</option><option value="5">≤5 mins</option><option value="15">≤15 mins</option><option value="30">≤30 mins</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-setup">Setup</label><select id="filter-setup"><option value="all">Any setup</option><option value="quick">Quick (&lt;10m)</option><option value="prep">Some prep (10–30m)</option><option value="heavy">Heavy setup (30m+)</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-session">Session</label><select id="filter-session"><option value="all">Any session</option><option value="flexible">Flexible (drop-in)</option><option value="short">Short (~30–60m)</option><option value="block">Block (1–3h)</option><option value="half-day">Half-day (3–6h+)</option><option value="full-day">Full day</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-learning">Learning Curve</label><select id="filter-learning"><option value="all">Any curve</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-commitment">Commitment</label><select id="filter-commitment"><option value="all">Any Commitment</option><option value="zero">Zero (pick up &amp; drop)</option><option value="light">Light Routine</option><option value="ongoing">Ongoing Project</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-energy">Physical Energy</label><select id="filter-energy"><option value="all">Any Energy</option><option value="low">Low (Seated / Calm)</option><option value="medium">Medium (Active)</option><option value="high">High (Workout / Sweaty)</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-mental">Mental Load</label><select id="filter-mental"><option value="all">Any Mental Load</option><option value="low">Low (Wind-down)</option><option value="medium">Medium (Engaged)</option><option value="high">High (Deep Focus)</option></select></div>
@@ -104,7 +105,7 @@
               </button>
               <div id="quick-toggles" class="quick-toggles">
                 <button type="button" class="chip chip-toggle" data-quick-free="1">Free</button>
-                <button type="button" class="chip chip-toggle" data-quick-fast="1">≤15m</button>
+                <button type="button" class="chip chip-toggle" data-quick-fast="1">Flexible</button>
               </div>
               <div id="active-filters-bar" class="active-filters-bar"></div>
             </div>
@@ -114,13 +115,13 @@
                 <option value="match">Sort: Quiz Match %</option>
                 <option value="setup">Sort: Fastest Setup</option>
                 <option value="session">Sort: Shortest Session</option>
+                <option value="learning">Sort: Easiest Start</option>
                 <option value="cost">Sort: Lowest Cost</option>
                 <option value="alpha">Sort: A → Z</option>
               </select>
               <div class="segmented" role="group" aria-label="Layout view">
                 <button class="seg-btn active" data-layout="grid">Grid</button>
-                <button class="seg-btn" data-layout="compact">Compact</button>
-                <button class="seg-btn" data-layout="table">Table</button>
+                <button class="seg-btn" data-layout="list">List</button>
               </div>
             </div>
           </div>
@@ -170,7 +171,7 @@
     <div class="modal-head"><h2>Pick One For Right Now</h2><button class="icon-btn" data-close="pick-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div class="form-grid-2">
-        <label class="field">Time available right now<select id="pick-time-select"><option value="10">Up to 10 mins</option><option value="20" selected>Up to 20 mins</option><option value="45">Up to 45 mins</option><option value="999">Any length</option></select></label>
+        <label class="field">Time available right now<select id="pick-time-select"><option value="flexible">Drop-in (flexible)</option><option value="short" selected>Short (~30–60m)</option><option value="block">1–3 hour block</option><option value="any">Any length</option></select></label>
         <label class="field">Current energy<select id="pick-energy-select"><option value="all">Any energy</option><option value="low">Low (chill / seated)</option><option value="medium">Medium</option><option value="high">High (active)</option></select></label>
       </div>
       <div class="form-grid-2">
@@ -204,7 +205,11 @@
         </div>
         <div class="form-grid-2">
           <label class="field">Cost Tier<select id="ch-cost"><option value="free">Free</option><option value="low">Low (&lt;€30)</option><option value="moderate">Moderate (€30–150)</option><option value="high">High (€150+)</option></select></label>
-          <label class="field">Setup Friction (mins)<input id="ch-setup" type="number" min="1" max="120" value="2" required /></label>
+          <label class="field">Setup<select id="ch-setup"><option value="quick">Quick (&lt;10m)</option><option value="prep">Some prep (10–30m)</option><option value="heavy">Heavy setup (30m+)</option></select></label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">Session<select id="ch-session"><option value="flexible">Flexible (drop-in)</option><option value="short">Short (~30–60m)</option><option value="block">Block (1–3h)</option><option value="half-day">Half-day (3–6h+)</option><option value="full-day">Full day</option></select></label>
+          <label class="field">Learning Curve<select id="ch-learning-curve"><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select></label>
         </div>
         <div class="form-grid-2">
           <label class="field">Commitment<select id="ch-commitment"><option value="zero">Zero commitment</option><option value="light">Light routine</option><option value="ongoing">Ongoing</option></select></label>

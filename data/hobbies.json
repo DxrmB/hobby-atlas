@@ -8,11 +8,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -81,11 +79,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -154,11 +150,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -204,11 +198,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -254,11 +246,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -304,11 +294,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -354,11 +342,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -404,11 +390,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -454,11 +438,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -504,11 +486,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -554,11 +534,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -604,11 +582,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "high",
@@ -654,11 +630,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -704,11 +678,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -754,11 +726,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -804,11 +774,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -854,11 +822,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -904,11 +870,9 @@
     "setting": "hybrid",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -954,11 +918,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -1004,11 +966,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -1054,11 +1014,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      25
-    ],
+    "setup": "prep",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -1104,11 +1062,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -1177,11 +1133,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "high",
@@ -1250,11 +1204,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      30,
-      120
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "high",
@@ -1323,11 +1275,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -1373,11 +1323,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -1423,11 +1371,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -1473,11 +1419,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -1523,11 +1467,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -1573,11 +1515,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -1623,11 +1563,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -1673,11 +1611,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -1723,11 +1659,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -1773,11 +1707,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -1823,11 +1755,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -1872,11 +1802,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -1922,11 +1850,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -1972,11 +1898,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -2022,11 +1946,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -2072,11 +1994,9 @@
     "setting": "indoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      40
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -2122,11 +2042,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -2172,11 +2090,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -2249,11 +2165,9 @@
     "setting": "hybrid",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -2299,11 +2213,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -2349,11 +2261,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -2399,11 +2309,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -2449,11 +2357,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -2499,11 +2405,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -2549,11 +2453,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -2599,11 +2501,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -2645,11 +2545,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -2691,11 +2589,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -2737,11 +2633,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -2787,11 +2681,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -2833,11 +2725,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -2879,11 +2769,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -2948,11 +2836,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -2994,11 +2880,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -3040,11 +2924,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -3113,11 +2995,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -3182,11 +3062,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "high",
     "mentalLoad": "low",
@@ -3232,11 +3110,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -3278,11 +3154,9 @@
     "setting": "indoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -3347,11 +3221,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "low",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      45,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -3420,11 +3292,9 @@
     "setting": "indoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      90
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "high",
     "mentalLoad": "medium",
@@ -3489,11 +3359,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -3558,11 +3426,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "high",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      120
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -3631,11 +3497,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      90
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "low",
@@ -3700,11 +3564,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -3750,11 +3612,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -3800,11 +3660,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -3850,11 +3708,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -3900,11 +3756,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -3950,11 +3804,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4000,11 +3852,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4050,11 +3900,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -4100,11 +3948,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4146,11 +3992,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4196,11 +4040,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4246,11 +4088,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4296,11 +4136,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4346,11 +4184,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -4419,11 +4255,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -4469,11 +4303,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4515,11 +4347,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4565,11 +4395,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4615,11 +4443,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -4665,11 +4491,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4715,11 +4539,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4765,11 +4587,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4819,11 +4639,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4869,11 +4687,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4919,11 +4735,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4969,11 +4783,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -5019,11 +4831,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5069,11 +4879,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -5119,11 +4927,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -5169,11 +4975,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5219,11 +5023,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5292,11 +5094,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5342,11 +5142,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5392,11 +5190,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5442,11 +5238,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5488,11 +5282,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5538,11 +5330,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5588,11 +5378,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5661,11 +5449,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5711,11 +5497,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5761,11 +5545,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5811,11 +5593,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5884,11 +5664,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5934,11 +5712,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5980,11 +5756,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6049,11 +5823,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6099,11 +5871,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6149,11 +5919,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -6199,11 +5967,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -6268,11 +6034,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6337,11 +6101,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6406,11 +6168,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -6479,11 +6239,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6548,11 +6306,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6598,11 +6354,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6667,11 +6421,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      120
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -6736,11 +6488,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -6809,11 +6559,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "high",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      120
-    ],
+    "setup": "heavy",
+    "session": "half-day",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -6878,11 +6626,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -6928,11 +6674,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -6978,11 +6722,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7028,11 +6770,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7078,11 +6818,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7128,11 +6866,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7178,11 +6914,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -7228,11 +6962,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7278,11 +7010,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7324,11 +7054,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7374,11 +7102,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7424,11 +7150,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7474,11 +7198,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7547,11 +7269,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7593,11 +7313,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7643,11 +7361,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7693,11 +7409,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7766,11 +7480,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7835,11 +7547,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "high",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7904,11 +7614,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7954,11 +7662,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8004,11 +7710,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8054,11 +7758,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8123,11 +7825,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -8169,11 +7869,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -8219,11 +7917,9 @@
     "setting": "indoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -8265,11 +7961,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8315,11 +8009,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8384,11 +8076,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8453,11 +8143,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      5,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8526,11 +8214,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -8572,11 +8258,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -8618,11 +8302,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8668,11 +8350,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8718,11 +8398,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      40
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8768,11 +8446,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8837,11 +8513,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8906,11 +8580,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8952,11 +8624,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9002,11 +8672,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -9052,11 +8720,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -9102,11 +8768,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9152,11 +8816,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -9202,11 +8864,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9252,11 +8912,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -9302,11 +8960,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -9352,11 +9008,9 @@
     "setting": "indoors",
     "social": "either",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -9425,11 +9079,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9475,11 +9127,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9525,11 +9175,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -9594,11 +9242,9 @@
     "setting": "indoors",
     "social": "group",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -9663,11 +9309,9 @@
     "setting": "indoors",
     "social": "group",
     "cost": "low",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -9732,11 +9376,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -9801,11 +9443,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9847,11 +9487,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -9897,11 +9535,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9943,11 +9579,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -9993,11 +9627,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -10062,11 +9694,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10112,11 +9742,9 @@
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -10158,11 +9786,9 @@
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10208,11 +9834,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -10258,11 +9882,9 @@
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10308,11 +9930,9 @@
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10358,11 +9978,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10408,11 +10026,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10458,11 +10074,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10527,11 +10141,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -10596,11 +10208,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10642,11 +10252,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10692,11 +10300,9 @@
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10742,11 +10348,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10788,11 +10392,9 @@
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10834,11 +10436,9 @@
     "setting": "indoors",
     "social": "group",
     "cost": "free",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      60,
-      120
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",

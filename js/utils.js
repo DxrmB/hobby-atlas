@@ -11,6 +11,27 @@ export const DOMAIN_META = {
 
 export const COST_LABELS = { free: "Free", low: "Low (<€30)", moderate: "Mod (€30–150)", high: "High (€150+)" };
 export const COST_ORDER = { free: 0, low: 1, moderate: 2, high: 3 };
+export const SETUP_LABELS = { quick: "Quick (<10m)", prep: "Some prep (10–30m)", heavy: "Heavy setup (30m+)" };
+export const SETUP_SHORT = { quick: "Quick", prep: "Prep", heavy: "Heavy setup" };
+export const SETUP_ORDER = { quick: 0, prep: 1, heavy: 2 };
+export const SESSION_LABELS = {
+  flexible: "Flexible (drop-in)",
+  short: "Short (~30–60m)",
+  block: "Block (1–3h)",
+  "half-day": "Half-day (3–6h+)",
+  "full-day": "Full day",
+};
+export const SESSION_SHORT = {
+  flexible: "Flexible",
+  short: "30–60m",
+  block: "1–3h",
+  "half-day": "3–6h+",
+  "full-day": "Full day",
+};
+export const SESSION_ORDER = { flexible: 0, short: 1, block: 2, "half-day": 3, "full-day": 4 };
+export const LEARNING_CURVE_LABELS = { easy: "Easy", moderate: "Moderate", steep: "Steep" };
+export const LEARNING_CURVE_ORDER = { easy: 0, moderate: 1, steep: 2 };
+export const CEILING_LABELS = { casual: "Casual", deep: "Deep", infinite: "Infinite" };
 export const SETTING_LABELS = { "on-screen": "On-screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Hybrid" };
 export const COMMITMENT_LABELS = { zero: "Zero commitment", light: "Light routine", ongoing: "Ongoing" };
 export const GEAR_LABELS = {
@@ -67,7 +88,6 @@ export function safeUrl(url) {
 }
 
 export function domainColor(domain) { return DOMAIN_META[domain]?.color || "var(--accent)"; }
-export function formatSession(range) { return Array.isArray(range) && range.length >= 2 ? `${range[0]}–${range[1]}m` : "10–30m"; }
 export function formatTimer(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;

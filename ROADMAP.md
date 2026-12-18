@@ -37,7 +37,7 @@ Goal: Prep the app and tooling so ~800 high-quality entries can land cleanly wit
 
 ## Phase 3 — Batch-Enrich Directly (No Stubs)
 Goal: Every non-passive, non-duplicate Directory entry is fully enriched, filterable, and comparable in Explore—zero thin stubs, zero overlap.
-- **Full quality bar per entry**: specific `tagline`, `summary`, accurate `setting`, `social`, `cost`, `setupMinutes`, `sessionMinutes`, `commitment`, `energy`, `mentalLoad`, `skillCeiling`, `gear`, `tags`, `firstTenMinutes` (≥ 2 concrete steps), verified `resources`, and `related` IDs.
+- **Full quality bar per entry**: specific `tagline`, `summary`, accurate `setting`, `social`, `cost`, `setup` (`quick`/`prep`/`heavy`), `session` (`flexible`/`short`/`block`/`half-day`/`full-day`), `learningCurve` (`easy`/`moderate`/`steep`), `commitment`, `energy`, `mentalLoad`, `skillCeiling`, `gear`, `tags`, `firstTenMinutes` (≥ 2 concrete steps), verified `resources`, and `related` IDs.
 - **Small, focused batches (25–40 entries each)**: pilot 1 batch first with 3–5 gold-standard examples from `data/hobbies.json` to lock down tone and schema, then run **3–5 paced batches at a time** on disjoint `batches/*.json` files using existing **Claude + Gemini Pro** subscriptions (stronger pass for Phase 1 dedup and final spot-checks). Run `make check` and `make audit` once per merged wave and update `atlasId` links in `data/directory.json` immediately after each merge.
 - **Category order** (remaining unlinked counts):
   1. Games & Strategy (50 remaining) + Science & Curiosity (46 remaining) + Wellness & Mindfulness (25 remaining)

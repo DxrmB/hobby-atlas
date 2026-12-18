@@ -1,11 +1,14 @@
-import { DOMAIN_META, COST_LABELS, SETTING_LABELS, QUIZ_REJECTION_REASONS, escapeHtml, formatSession } from "../utils.js";
+import {
+  DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
+  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, escapeHtml,
+} from "../utils.js";
 import { scoreHobbyForQuiz } from "../engine.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
 const DEFAULT_QUIZ = {
   maxCost: "free",
   settings: ["on-screen", "indoors", "outdoors"],
-  maxSetup: 3,
+  maxSetup: "quick",
   commitment: "zero",
   vibe: "sharp-logic",
   social: "solo",
@@ -46,10 +49,10 @@ export const QUIZ_STEPS = [
     question: "How much setup are you up for?",
     subtitle: "Choose what fits right now before a typical session.",
     options: [
-      { val: "1", label: "Instant (≤1m)", sub: "Zero prep, start now", icon: "zap" },
-      { val: "3", label: "Fast (≤3m)", sub: "Brief setup", icon: "timer" },
-      { val: "10", label: "Moderate (≤10m)", sub: "Getting tools out", icon: "clock" },
-      { val: "999", label: "Any Setup", sub: "No prep limit", icon: "compass" },
+      { val: "quick", label: "Quick (<10m)", sub: "Jump right in", icon: "zap" },
+      { val: "prep", label: "Some Prep (10–30m)", sub: "Getting tools out", icon: "timer" },
+      { val: "heavy", label: "Heavy Setup (30m+)", sub: "Travel or full bench", icon: "clock" },
+      { val: "any", label: "Any Setup", sub: "No prep limit", icon: "compass" },
     ],
   },
   {
@@ -118,7 +121,7 @@ function rankHobbies(allHobbies, draft, state) {
   return (allHobbies || [])
     .filter((h) => !dismissed.has(h.id))
     .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
-    .sort((a, b) => b.score - a.score || a.hobby.setupMinutes - b.hobby.setupMinutes);
+    .sort((a, b) => b.score - a.score || (SETUP_ORDER[a.hobby.setup] ?? 9) - (SETUP_ORDER[b.hobby.setup] ?? 9));
 }
 
 function formatStepSummary(step, draft) {
@@ -305,8 +308,9 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
           <div class="quiz-result-facts">
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
-            <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
-            <span class="badge tabular">${escapeHtml(formatSession(h.sessionMinutes))}</span>
+            ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
+            ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
+            ${h.learningCurve ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start</span>` : ""}
           </div>
 
           ${firstStep}

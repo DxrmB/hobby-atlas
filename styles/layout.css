@@ -515,7 +515,6 @@
   grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
   gap: 16px;
 }
-.hobby-grid.compact { grid-template-columns: 1fr; gap: 6px; }
 
 .drawer-backdrop {
   position: fixed;

@@ -1,6 +1,7 @@
 import {
-  DOMAIN_META, COST_LABELS, SETTING_LABELS, QUIZ_REJECTION_REASONS, escapeHtml, csvCell, safeUrl,
-  formatSession, formatTimer, todayIso, playTimerChime, showToast, triggerToastUndo,
+  DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
+  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, escapeHtml, csvCell, safeUrl,
+  formatTimer, todayIso, playTimerChime, showToast, triggerToastUndo,
   copyToClipboard, downloadTextFile,
 } from "./utils.js";
 import { renderIcon, renderHobbyIconTile } from "./icons.js";
@@ -222,7 +223,8 @@ function rejectQuizHobby(hobbyId, reason) {
       s.quizRejections[hobbyId] = {
         reason,
         cost: h?.cost,
-        setupMinutes: h?.setupMinutes,
+        setup: h?.setup,
+        session: h?.session,
         setting: h?.setting,
         energy: h?.energy,
         mentalLoad: h?.mentalLoad,
@@ -365,7 +367,7 @@ function resetTimer() {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "gear", "setting", "maxSetup", "maxSession", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo", "preset"];
+  const keys = ["status", "domain", "cost", "gear", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo", "preset"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -525,8 +527,9 @@ function syncFilterInputsFromState() {
   setVal("filter-commitment", filters.commitment);
   setVal("filter-energy", filters.energy);
   setVal("filter-mental", filters.mentalLoad);
-  setVal("filter-setup", filters.maxSetup);
-  setVal("filter-session", filters.maxSession);
+  setVal("filter-setup", filters.setup);
+  setVal("filter-session", filters.session);
+  setVal("filter-learning", filters.learningCurve);
   setVal("filter-ceiling", filters.ceiling);
   setVal("filter-status", filters.status);
   setVal("sort-select", filters.sort);
@@ -589,7 +592,7 @@ function renderAll() {
     const freeBtn = document.querySelector("[data-quick-free]");
     const fastBtn = document.querySelector("[data-quick-fast]");
     if (freeBtn) freeBtn.classList.toggle("active", filters.cost === "free");
-    if (fastBtn) fastBtn.classList.toggle("active", filters.maxSession === 15);
+    if (fastBtn) fastBtn.classList.toggle("active", filters.session === "flexible");
     renderPresets(document.getElementById("preset-strip"), filters.preset, state.savedPresets || []);
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
@@ -695,7 +698,7 @@ function bindTriageTouchGestures() {
 let currentPickId = null;
 
 function rollPickForMe() {
-  const maxTime = Number(document.getElementById("pick-time-select").value) || 999;
+  const maxTime = document.getElementById("pick-time-select").value || "any";
   const energy = document.getElementById("pick-energy-select").value || "all";
   const setting = document.getElementById("pick-setting-select")?.value || "all";
   const preferStack = document.getElementById("pick-prefer-stack")?.checked !== false;
@@ -719,8 +722,9 @@ function rollPickForMe() {
         <span class="badge badge-match">${escapeHtml(sourceLabel)}</span>
         ${choice.cost === "free" ? '<span class="badge badge-free">Free</span>' : `<span class="badge">${escapeHtml(COST_LABELS[choice.cost] || choice.cost)}</span>`}
         <span class="badge">${escapeHtml(SETTING_LABELS[choice.setting] || choice.setting)}</span>
-        <span class="badge tabular">${choice.setupMinutes}m setup</span>
-        <span class="badge tabular">${formatSession(choice.sessionMinutes)}</span>
+        ${choice.setup && choice.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[choice.setup] || choice.setup)}</span>` : ""}
+        ${choice.session && choice.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[choice.session] || choice.session)}</span>` : ""}
+        ${choice.learningCurve ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[choice.learningCurve] || choice.learningCurve)} start</span>` : ""}
       </div>
       <div class="drawer-head-row" style="align-items:center">
         ${renderHobbyIconTile(choice, "icon-tile-lg")}
@@ -747,7 +751,9 @@ function openAddModal(existing = null) {
     document.getElementById("ch-domain").value = existing.domain || Object.keys(DOMAIN_META)[0];
     document.getElementById("ch-setting").value = existing.setting || "on-screen";
     document.getElementById("ch-cost").value = existing.cost || "free";
-    document.getElementById("ch-setup").value = String(existing.setupMinutes || 2);
+    document.getElementById("ch-setup").value = existing.setup || "quick";
+    document.getElementById("ch-session").value = existing.session || "flexible";
+    document.getElementById("ch-learning-curve").value = existing.learningCurve || "easy";
     document.getElementById("ch-commitment").value = existing.commitment || "zero";
     document.getElementById("ch-social").value = existing.social || "solo";
     document.getElementById("ch-energy").value = existing.energy || "low";
@@ -799,7 +805,10 @@ function buildMarkdownExport(hobbiesList, heading = "Hobby Atlas Export") {
   for (const h of hobbiesList) {
     const rating = state.ratings[h.id] ? ` · ★${state.ratings[h.id]}/5` : "";
     const note = state.notes[h.id] ? `\n  - Note: ${state.notes[h.id]}` : "";
-    lines.push(`- **${h.name}** (${COST_LABELS[h.cost] || h.cost}, ${SETTING_LABELS[h.setting] || h.setting}, ${h.setupMinutes}m setup${rating}) — ${h.tagline}${note}`);
+    const setupPart = h.setup && h.setup !== "quick" ? `, ${SETUP_SHORT[h.setup] || h.setup}` : "";
+    const sessPart = h.session && h.session !== "flexible" ? `, ${SESSION_SHORT[h.session] || h.session}` : "";
+    const curvePart = h.learningCurve ? `, ${LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve} start` : "";
+    lines.push(`- **${h.name}** (${COST_LABELS[h.cost] || h.cost}, ${SETTING_LABELS[h.setting] || h.setting}${setupPart}${sessPart}${curvePart}${rating}) — ${h.tagline}${note}`);
   }
   return lines.join("\n");
 }
@@ -847,7 +856,7 @@ function getCommandItems(query) {
   const hobbyMatches = allHobbies()
     .filter((h) => !q || `${h.name} ${h.tagline} ${(h.tags || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, q ? 10 : 5)
-    .map((h) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost} · ${h.setupMinutes}m` }));
+    .map((h) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost}${h.setup && h.setup !== "quick" ? ` · ${SETUP_SHORT[h.setup] || h.setup}` : ""}` }));
   const interestMatches = (interestsData?.interests || [])
     .filter((it) => q && `${it.name} ${it.tagline} ${(it.rabbitHoles || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, 6)
@@ -956,7 +965,7 @@ function wireEvents() {
       return;
     }
     if (e.target.closest("[data-quick-fast]")) {
-      filters.maxSession = filters.maxSession === 15 ? 999 : 15;
+      filters.session = filters.session === "flexible" ? "all" : "flexible";
       filters.preset = null;
       renderAll();
     }
@@ -977,7 +986,8 @@ function wireEvents() {
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
   bindFilter("filter-cost", "cost"); bindFilter("filter-gear", "gear"); bindFilter("filter-social", "social");
   bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
-  bindFilter("filter-setup", "maxSetup", Number); bindFilter("filter-session", "maxSession", Number);
+  bindFilter("filter-setup", "setup"); bindFilter("filter-session", "session");
+  bindFilter("filter-learning", "learningCurve");
   bindFilter("filter-ceiling", "ceiling"); bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
 
@@ -1276,7 +1286,7 @@ function wireEvents() {
     const single = e.target.closest("[data-quiz-single]");
     if (single) {
       const f = single.dataset.quizSingle;
-      quizDraft[f] = f === "maxSetup" ? Number(single.dataset.val) : single.dataset.val;
+      quizDraft[f] = single.dataset.val;
       renderAll();
       return;
     }
@@ -1685,7 +1695,9 @@ function wireEvents() {
     const domain = document.getElementById("ch-domain").value;
     const setting = document.getElementById("ch-setting").value;
     const cost = document.getElementById("ch-cost").value;
-    const setupMinutes = Math.max(1, Number(document.getElementById("ch-setup").value) || 1);
+    const setup = document.getElementById("ch-setup").value || "quick";
+    const session = document.getElementById("ch-session").value || "flexible";
+    const learningCurve = document.getElementById("ch-learning-curve").value || "easy";
     const commitment = document.getElementById("ch-commitment").value;
     const social = document.getElementById("ch-social").value;
     const energy = document.getElementById("ch-energy").value;
@@ -1707,8 +1719,9 @@ function wireEvents() {
       setting,
       social,
       cost,
-      setupMinutes,
-      sessionMinutes: existing?.sessionMinutes || [5, 30],
+      setup,
+      session,
+      learningCurve,
       commitment,
       energy,
       mentalLoad,

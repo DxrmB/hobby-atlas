@@ -1,6 +1,43 @@
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
 const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench", "interests"]);
+const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
+const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
+const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
+
+function setupMinutesToBucket(mins) {
+  const n = Number(mins);
+  if (!Number.isFinite(n)) return "quick";
+  if (n >= 30) return "heavy";
+  if (n >= 10) return "prep";
+  return "quick";
+}
+
+function sessionMinutesToBucket(range) {
+  if (!Array.isArray(range) || range.length < 1) return "flexible";
+  const minS = Number(range[0]) || 0;
+  if (minS >= 240) return "half-day";
+  if (minS >= 60) return "block";
+  if (minS >= 20) return "short";
+  return "flexible";
+}
+
+function migrateCustomHobby(h) {
+  if (!h || typeof h !== "object") return h;
+  const next = { ...h };
+  if (!VALID_SETUP.has(next.setup)) {
+    next.setup = setupMinutesToBucket(next.setupMinutes);
+  }
+  if (!VALID_SESSION.has(next.session)) {
+    next.session = sessionMinutesToBucket(next.sessionMinutes);
+  }
+  if (!VALID_LEARNING_CURVE.has(next.learningCurve)) {
+    next.learningCurve = "easy";
+  }
+  delete next.setupMinutes;
+  delete next.sessionMinutes;
+  return next;
+}
 
 export function createDefaultState() {
   const prefersDark = typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;
@@ -50,8 +87,9 @@ export function createDefaultFilters() {
     commitment: "all",
     energy: "all",
     mentalLoad: "all",
-    maxSetup: 999,
-    maxSession: 999,
+    setup: "all",
+    session: "all",
+    learningCurve: "all",
     ceiling: "all",
     status: "remaining",
     tag: null,
@@ -85,7 +123,10 @@ export function sanitizeState(raw) {
     quizRejections[k] = {
       reason: v.reason,
       cost: typeof v.cost === "string" ? v.cost : undefined,
-      setupMinutes: Number.isFinite(Number(v.setupMinutes)) ? Number(v.setupMinutes) : undefined,
+      setup: VALID_SETUP.has(v.setup)
+        ? v.setup
+        : (Number.isFinite(Number(v.setupMinutes)) ? setupMinutesToBucket(v.setupMinutes) : undefined),
+      session: VALID_SESSION.has(v.session) ? v.session : undefined,
       setting: typeof v.setting === "string" ? v.setting : undefined,
       energy: typeof v.energy === "string" ? v.energy : undefined,
       mentalLoad: typeof v.mentalLoad === "string" ? v.mentalLoad : undefined,
@@ -130,10 +171,12 @@ export function sanitizeState(raw) {
   const parsedBudget = raw.hobbyBudget !== null && raw.hobbyBudget !== "" && Number.isFinite(Number(raw.hobbyBudget)) && Number(raw.hobbyBudget) >= 0
     ? Number(raw.hobbyBudget)
     : null;
+  const rawLayout = raw.viewLayout;
+  const viewLayout = (rawLayout === "list" || rawLayout === "compact" || rawLayout === "table") ? "list" : "grid";
   return {
     version: 2,
     theme: raw.theme === "dark" ? "dark" : "light",
-    viewLayout: ["grid", "compact", "table"].includes(raw.viewLayout) ? raw.viewLayout : "grid",
+    viewLayout,
     timerSound: raw.timerSound !== false,
     dismissed: Array.isArray(raw.dismissed) ? [...new Set(raw.dismissed)] : [],
     shortlisted: Array.isArray(raw.shortlisted) ? [...new Set(raw.shortlisted)] : [],
@@ -154,8 +197,17 @@ export function sanitizeState(raw) {
     sessionUnits,
     gearInventory,
     sessions: Array.isArray(raw.sessions) ? raw.sessions.slice(0, 1000) : [],
-    custom: Array.isArray(raw.custom) ? raw.custom : [],
-    quiz: raw.quiz && typeof raw.quiz === "object" ? raw.quiz : null,
+    custom: Array.isArray(raw.custom) ? raw.custom.map(migrateCustomHobby) : [],
+    quiz: raw.quiz && typeof raw.quiz === "object"
+      ? {
+          ...raw.quiz,
+          maxSetup: ["quick", "prep", "heavy", "any"].includes(raw.quiz.maxSetup)
+            ? raw.quiz.maxSetup
+            : (Number.isFinite(Number(raw.quiz.maxSetup))
+                ? (Number(raw.quiz.maxSetup) >= 999 ? "any" : Number(raw.quiz.maxSetup) >= 30 ? "heavy" : Number(raw.quiz.maxSetup) >= 10 ? "prep" : "quick")
+                : "quick"),
+        }
+      : null,
     interests: interestsState,
   };
 }
@@ -201,8 +253,12 @@ export function applyUrlToFilters(filters) {
     if (params.get("social")) filters.social = params.get("social");
     if (params.get("commitment")) filters.commitment = params.get("commitment");
     if (params.get("energy")) filters.energy = params.get("energy");
-    if (params.get("setup")) filters.maxSetup = Number(params.get("setup")) || 999;
-    if (params.get("session")) filters.maxSession = Number(params.get("session")) || 999;
+    const setupParam = params.get("setup");
+    if (setupParam && VALID_SETUP.has(setupParam)) filters.setup = setupParam;
+    const sessionParam = params.get("session");
+    if (sessionParam && VALID_SESSION.has(sessionParam)) filters.session = sessionParam;
+    const curveParam = params.get("learningCurve");
+    if (curveParam && VALID_LEARNING_CURVE.has(curveParam)) filters.learningCurve = curveParam;
     if (params.get("status")) filters.status = params.get("status");
     if (params.get("tag")) filters.tag = params.get("tag");
     if (params.get("similar")) filters.similarTo = params.get("similar");
@@ -238,8 +294,9 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.social !== "all") params.set("social", filters.social);
     if (filters.commitment !== "all") params.set("commitment", filters.commitment);
     if (filters.energy !== "all") params.set("energy", filters.energy);
-    if (filters.maxSetup < 999) params.set("setup", String(filters.maxSetup));
-    if (filters.maxSession < 999) params.set("session", String(filters.maxSession));
+    if (filters.setup && filters.setup !== "all") params.set("setup", filters.setup);
+    if (filters.session && filters.session !== "all") params.set("session", filters.session);
+    if (filters.learningCurve && filters.learningCurve !== "all") params.set("learningCurve", filters.learningCurve);
     if (filters.status !== "remaining") params.set("status", filters.status);
     if (filters.tag) params.set("tag", filters.tag);
     if (filters.similarTo) params.set("similar", filters.similarTo);

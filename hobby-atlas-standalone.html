@@ -733,7 +733,6 @@ kbd {
   grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
   gap: 16px;
 }
-.hobby-grid.compact { grid-template-columns: 1fr; gap: 6px; }
 
 .drawer-backdrop {
   position: fixed;
@@ -1330,7 +1329,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 .card-actions .icon-btn { width: 26px; height: 26px; font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 760px), (hover: none) {
   .card-actions { opacity: 1; }
-  .hobby-grid:not(.compact) .card-actions .icon-btn {
+  .hobby-grid .card-actions .icon-btn {
     width: 34px;
     height: 34px;
     min-width: 34px;
@@ -1413,104 +1412,230 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 
 .card-body .btn-sm { align-self: flex-start; margin-top: 2px; }
 
-/* Compact layout (hairline-matched) */
-.hobby-grid.compact {
+/* Unified hairline List layout (replaces Compact + Table) */
+.hobby-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
   border-top: 1px solid var(--border);
 }
-.hobby-grid.compact .card {
-  flex-direction: row;
+
+.hobby-list-head,
+.hobby-list-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 2.2fr) minmax(112px, 0.9fr) minmax(92px, 0.75fr) minmax(78px, 0.65fr) minmax(170px, 1.35fr) 112px;
   align-items: center;
   gap: 12px;
-  padding: 7px 8px;
-  border-radius: 0;
-  border: none;
-  border-bottom: 1px solid var(--border);
-  background: transparent;
-  box-shadow: none;
-}
-.hobby-grid.compact .card.shortlisted {
-  box-shadow: inset 3px 0 0 var(--star);
-}
-.hobby-grid.compact .card.compared {
-  box-shadow: inset 3px 0 0 var(--accent);
-}
-.hobby-grid.compact .card:hover { transform: none; background: var(--surface-2); box-shadow: none; }
-.hobby-grid.compact .card-top { width: auto; flex-shrink: 0; }
-.hobby-grid.compact .card-domain,
-.hobby-grid.compact .card-top-right { display: none; }
-.hobby-grid.compact .card-body {
-  flex: 1;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-  padding: 0;
-}
-.hobby-grid.compact .hobby-icon-tile { width: 30px; height: 30px; border-radius: 8px; }
-.hobby-grid.compact .hobby-icon-tile .ha-icon { width: 15px; height: 15px; }
-.hobby-grid.compact .card-bottom {
-  margin-top: 0;
-  padding-top: 0;
-  flex-shrink: 0;
-  gap: 10px;
-}
-.hobby-grid.compact .card-heading { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
-.hobby-grid.compact .card-title { flex-shrink: 0; font-family: var(--font-sans); font-weight: 600; font-size: 0.9rem; }
-.hobby-grid.compact .card-tagline {
-  margin: 0;
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  -webkit-line-clamp: unset;
-}
-.hobby-grid.compact .card-meta { margin: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
-.hobby-grid.compact .card-reason { display: none; }
-.hobby-grid.compact .card-actions {
-  opacity: 1;
-  border-top: none;
-  padding: 0;
+  padding: 9px 10px;
 }
 
-/* Table layout */
-.table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow-x: auto;
-  box-shadow: var(--shadow-sm);
-}
-.hobby-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-.hobby-table th {
-  text-align: left;
-  padding: 10px 12px;
+.hobby-list-head {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.67rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  background: var(--surface-2);
   border-bottom: 1px solid var(--border);
+  padding-top: 6px;
+  padding-bottom: 7px;
+}
+
+.hobby-list-row {
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.hobby-list-row.is-active-stack {
+  box-shadow: inset 3px 0 0 var(--ok);
+}
+.hobby-list-row.shortlisted {
+  box-shadow: inset 3px 0 0 var(--star);
+}
+.hobby-list-row.compared {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.hobby-list-row:hover {
+  background: var(--surface-2);
+}
+.hobby-list-row.is-active-stack:hover {
+  box-shadow: inset 3px 0 0 var(--ok);
+}
+.hobby-list-row.shortlisted:hover {
+  box-shadow: inset 3px 0 0 var(--star);
+}
+.hobby-list-row.compared:hover {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.hobby-list-row:hover .list-hobby-title {
+  color: var(--accent);
+}
+
+.list-col-hobby {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.list-hobby-text {
+  min-width: 0;
+}
+.list-hobby-title {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--transition-fast);
+}
+.list-hobby-tagline {
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 1px;
+}
+
+.list-col-domain,
+.list-col-cost,
+.list-col-setting {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list-cost-free {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.list-col-effort {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.list-effort-main {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
-.hobby-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-.hobby-table tbody tr { cursor: pointer; transition: background var(--transition-fast); }
-.hobby-table tbody tr:hover { background: var(--surface-2); }
-.hobby-table tbody tr:last-child td { border-bottom: none; }
-.hobby-table .card-actions {
-  position: static;
-  opacity: 1;
-  transform: none;
-  background: transparent;
-  border-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  padding: 0;
+.list-effort-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
 }
-.hobby-table .card-actions .icon-btn { color: var(--muted); }
+.list-tag {
+  font-size: 0.71rem;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.list-tag + .list-tag::before {
+  content: "·";
+  margin-right: 6px;
+  opacity: 0.45;
+}
+.list-tag.is-active {
+  color: var(--ok);
+  font-weight: 600;
+}
+.list-tag.is-owned {
+  color: var(--accent);
+  font-weight: 600;
+}
+.list-tag.is-rating {
+  color: var(--star);
+  font-weight: 600;
+}
+.list-effort-tags .badge-match {
+  padding: 0 5px;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.list-col-actions.card-actions {
+  opacity: 1;
+  justify-content: flex-end;
+  gap: 1px;
+}
+.list-col-actions.card-actions .icon-btn {
+  color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .hobby-list-head {
+    display: none;
+  }
+  .hobby-list-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px 8px;
+  }
+  .list-col-hobby {
+    flex: 1 1 calc(100% - 128px);
+    min-width: 190px;
+  }
+  .list-col-actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .list-col-domain,
+  .list-col-cost,
+  .list-col-setting,
+  .list-col-effort {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .list-col-domain {
+    padding-left: 40px;
+  }
+  .list-col-effort {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  .list-col-hobby {
+    flex: 1 1 100%;
+  }
+  .list-hobby-tagline {
+    -webkit-line-clamp: 2;
+  }
+  .list-col-domain {
+    padding-left: 0;
+  }
+  .list-col-actions {
+    flex: 1 1 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    padding-top: 2px;
+  }
+  .list-col-actions.card-actions .icon-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    font-size: 0.88rem;
+  }
+}
 
 /* Detail Drawer */
 .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -2927,8 +3052,9 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="owned">Ready with My Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-setup">Max Setup Friction</label><select id="filter-setup"><option value="999">Any setup time</option><option value="1">Instant (≤1 min)</option><option value="2">≤2 mins</option><option value="3">≤3 mins</option><option value="5">≤5 mins</option><option value="10">≤10 mins</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-session">Min Session Fits In</label><select id="filter-session"><option value="999">Any session length</option><option value="5">≤5 mins</option><option value="15">≤15 mins</option><option value="30">≤30 mins</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-setup">Setup</label><select id="filter-setup"><option value="all">Any setup</option><option value="quick">Quick (&lt;10m)</option><option value="prep">Some prep (10–30m)</option><option value="heavy">Heavy setup (30m+)</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-session">Session</label><select id="filter-session"><option value="all">Any session</option><option value="flexible">Flexible (drop-in)</option><option value="short">Short (~30–60m)</option><option value="block">Block (1–3h)</option><option value="half-day">Half-day (3–6h+)</option><option value="full-day">Full day</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-learning">Learning Curve</label><select id="filter-learning"><option value="all">Any curve</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-commitment">Commitment</label><select id="filter-commitment"><option value="all">Any Commitment</option><option value="zero">Zero (pick up &amp; drop)</option><option value="light">Light Routine</option><option value="ongoing">Ongoing Project</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-energy">Physical Energy</label><select id="filter-energy"><option value="all">Any Energy</option><option value="low">Low (Seated / Calm)</option><option value="medium">Medium (Active)</option><option value="high">High (Workout / Sweaty)</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-mental">Mental Load</label><select id="filter-mental"><option value="all">Any Mental Load</option><option value="low">Low (Wind-down)</option><option value="medium">Medium (Engaged)</option><option value="high">High (Deep Focus)</option></select></div>
@@ -2946,7 +3072,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
               </button>
               <div id="quick-toggles" class="quick-toggles">
                 <button type="button" class="chip chip-toggle" data-quick-free="1">Free</button>
-                <button type="button" class="chip chip-toggle" data-quick-fast="1">≤15m</button>
+                <button type="button" class="chip chip-toggle" data-quick-fast="1">Flexible</button>
               </div>
               <div id="active-filters-bar" class="active-filters-bar"></div>
             </div>
@@ -2956,13 +3082,13 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
                 <option value="match">Sort: Quiz Match %</option>
                 <option value="setup">Sort: Fastest Setup</option>
                 <option value="session">Sort: Shortest Session</option>
+                <option value="learning">Sort: Easiest Start</option>
                 <option value="cost">Sort: Lowest Cost</option>
                 <option value="alpha">Sort: A → Z</option>
               </select>
               <div class="segmented" role="group" aria-label="Layout view">
                 <button class="seg-btn active" data-layout="grid">Grid</button>
-                <button class="seg-btn" data-layout="compact">Compact</button>
-                <button class="seg-btn" data-layout="table">Table</button>
+                <button class="seg-btn" data-layout="list">List</button>
               </div>
             </div>
           </div>
@@ -3012,7 +3138,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
     <div class="modal-head"><h2>Pick One For Right Now</h2><button class="icon-btn" data-close="pick-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div class="form-grid-2">
-        <label class="field">Time available right now<select id="pick-time-select"><option value="10">Up to 10 mins</option><option value="20" selected>Up to 20 mins</option><option value="45">Up to 45 mins</option><option value="999">Any length</option></select></label>
+        <label class="field">Time available right now<select id="pick-time-select"><option value="flexible">Drop-in (flexible)</option><option value="short" selected>Short (~30–60m)</option><option value="block">1–3 hour block</option><option value="any">Any length</option></select></label>
         <label class="field">Current energy<select id="pick-energy-select"><option value="all">Any energy</option><option value="low">Low (chill / seated)</option><option value="medium">Medium</option><option value="high">High (active)</option></select></label>
       </div>
       <div class="form-grid-2">
@@ -3046,7 +3172,11 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
         </div>
         <div class="form-grid-2">
           <label class="field">Cost Tier<select id="ch-cost"><option value="free">Free</option><option value="low">Low (&lt;€30)</option><option value="moderate">Moderate (€30–150)</option><option value="high">High (€150+)</option></select></label>
-          <label class="field">Setup Friction (mins)<input id="ch-setup" type="number" min="1" max="120" value="2" required /></label>
+          <label class="field">Setup<select id="ch-setup"><option value="quick">Quick (&lt;10m)</option><option value="prep">Some prep (10–30m)</option><option value="heavy">Heavy setup (30m+)</option></select></label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">Session<select id="ch-session"><option value="flexible">Flexible (drop-in)</option><option value="short">Short (~30–60m)</option><option value="block">Block (1–3h)</option><option value="half-day">Half-day (3–6h+)</option><option value="full-day">Full day</option></select></label>
+          <label class="field">Learning Curve<select id="ch-learning-curve"><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select></label>
         </div>
         <div class="form-grid-2">
           <label class="field">Commitment<select id="ch-commitment"><option value="zero">Zero commitment</option><option value="light">Light routine</option><option value="ongoing">Ongoing</option></select></label>
@@ -3191,11 +3321,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3264,11 +3392,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3337,11 +3463,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3387,11 +3511,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3437,11 +3559,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -3487,11 +3607,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3537,11 +3655,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -3587,11 +3703,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -3637,11 +3751,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3687,11 +3799,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3737,11 +3847,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3787,11 +3895,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "high",
@@ -3837,11 +3943,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3887,11 +3991,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -3937,11 +4039,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -3987,11 +4087,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -4037,11 +4135,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4087,11 +4183,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4137,11 +4231,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -4187,11 +4279,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4237,11 +4327,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      25
-    ],
+    "setup": "prep",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -4287,11 +4375,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -4360,11 +4446,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "high",
@@ -4433,11 +4517,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      30,
-      120
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "high",
@@ -4506,11 +4588,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4556,11 +4636,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -4606,11 +4684,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4656,11 +4732,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -4706,11 +4780,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4756,11 +4828,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -4806,11 +4876,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4856,11 +4924,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -4906,11 +4972,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -4956,11 +5020,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -5006,11 +5068,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -5055,11 +5115,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -5105,11 +5163,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5155,11 +5211,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5205,11 +5259,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5255,11 +5307,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      40
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5305,11 +5355,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5355,11 +5403,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5432,11 +5478,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -5482,11 +5526,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -5532,11 +5574,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -5582,11 +5622,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -5632,11 +5670,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -5682,11 +5718,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -5732,11 +5766,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -5782,11 +5814,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5828,11 +5858,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5874,11 +5902,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -5920,11 +5946,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -5970,11 +5994,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6016,11 +6038,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6062,11 +6082,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -6131,11 +6149,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -6177,11 +6193,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6223,11 +6237,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6296,11 +6308,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -6365,11 +6375,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "high",
     "mentalLoad": "low",
@@ -6415,11 +6423,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -6461,11 +6467,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6530,11 +6534,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "low",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      45,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -6603,11 +6605,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      90
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "high",
     "mentalLoad": "medium",
@@ -6672,11 +6672,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -6741,11 +6739,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "high",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      120
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -6814,11 +6810,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "moderate",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      90
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "low",
@@ -6883,11 +6877,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -6933,11 +6925,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -6983,11 +6973,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7033,11 +7021,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -7083,11 +7069,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7133,11 +7117,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7183,11 +7165,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7233,11 +7213,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -7283,11 +7261,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7329,11 +7305,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7379,11 +7353,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7429,11 +7401,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7479,11 +7449,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7529,11 +7497,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -7602,11 +7568,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -7652,11 +7616,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7698,11 +7660,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -7748,11 +7708,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7798,11 +7756,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -7848,11 +7804,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7898,11 +7852,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -7948,11 +7900,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8002,11 +7952,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8052,11 +8000,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8102,11 +8048,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8152,11 +8096,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -8202,11 +8144,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8252,11 +8192,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -8302,11 +8240,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -8352,11 +8288,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8402,11 +8336,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8475,11 +8407,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8525,11 +8455,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8575,11 +8503,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8625,11 +8551,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8671,11 +8595,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8721,11 +8643,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8771,11 +8691,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8844,11 +8762,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8894,11 +8810,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -8944,11 +8858,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -8994,11 +8906,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9067,11 +8977,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9117,11 +9025,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9163,11 +9069,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9232,11 +9136,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9282,11 +9184,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9332,11 +9232,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -9382,11 +9280,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9451,11 +9347,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9520,11 +9414,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9589,11 +9481,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -9662,11 +9552,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9731,11 +9619,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9781,11 +9667,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -9850,11 +9734,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      120
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -9919,11 +9801,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -9992,11 +9872,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "high",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      45,
-      120
-    ],
+    "setup": "heavy",
+    "session": "half-day",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -10061,11 +9939,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10111,11 +9987,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10161,11 +10035,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10211,11 +10083,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10261,11 +10131,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10311,11 +10179,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10361,11 +10227,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -10411,11 +10275,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10461,11 +10323,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10507,11 +10367,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10557,11 +10415,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10607,11 +10463,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10657,11 +10511,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10730,11 +10582,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -10776,11 +10626,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10826,11 +10674,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      90
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10876,11 +10722,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -10949,11 +10793,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -11018,11 +10860,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "high",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -11087,11 +10927,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11137,11 +10975,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11187,11 +11023,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11237,11 +11071,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11306,11 +11138,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -11352,11 +11182,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -11402,11 +11230,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      20,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -11448,11 +11274,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -11498,11 +11322,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11567,11 +11389,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11636,11 +11456,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      5,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11709,11 +11527,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -11755,11 +11571,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -11801,11 +11615,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
@@ -11851,11 +11663,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11901,11 +11711,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      40
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -11951,11 +11759,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -12020,11 +11826,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -12089,11 +11893,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      5,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -12135,11 +11937,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -12185,11 +11985,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -12235,11 +12033,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      40
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -12285,11 +12081,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -12335,11 +12129,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -12385,11 +12177,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -12435,11 +12225,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 3,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -12485,11 +12273,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "steep",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "high",
@@ -12535,11 +12321,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "either",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      10,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -12608,11 +12392,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -12658,11 +12440,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -12708,11 +12488,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -12777,11 +12555,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "group",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -12846,11 +12622,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "group",
     "cost": "low",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "low",
@@ -12915,11 +12689,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -12984,11 +12756,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      2,
-      10
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13030,11 +12800,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -13080,11 +12848,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13126,11 +12892,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -13176,11 +12940,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      20,
-      60
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -13245,11 +13007,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13295,11 +13055,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
@@ -13341,11 +13099,9 @@ window.__HOBBY_DATA__ = [
     "setting": "outdoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13391,11 +13147,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "steep",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "high",
@@ -13441,11 +13195,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "either",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      25
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -13491,11 +13243,9 @@ window.__HOBBY_DATA__ = [
     "setting": "hybrid",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13541,11 +13291,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      35
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13591,11 +13339,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      10,
-      30
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -13641,11 +13387,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "moderate",
-    "setupMinutes": 10,
-    "sessionMinutes": [
-      30,
-      90
-    ],
+    "setup": "prep",
+    "session": "block",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13710,11 +13454,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "low",
-    "setupMinutes": 2,
-    "sessionMinutes": [
-      15,
-      60
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
@@ -13779,11 +13521,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      5,
-      20
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -13825,11 +13565,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13875,11 +13613,9 @@ window.__HOBBY_DATA__ = [
     "setting": "on-screen",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 1,
-    "sessionMinutes": [
-      3,
-      15
-    ],
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13925,11 +13661,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      45
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -13971,11 +13705,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "solo",
     "cost": "free",
-    "setupMinutes": 5,
-    "sessionMinutes": [
-      15,
-      30
-    ],
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
@@ -14017,11 +13749,9 @@ window.__HOBBY_DATA__ = [
     "setting": "indoors",
     "social": "group",
     "cost": "free",
-    "setupMinutes": 15,
-    "sessionMinutes": [
-      60,
-      120
-    ],
+    "setup": "heavy",
+    "session": "block",
+    "learningCurve": "easy",
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
@@ -15214,6 +14944,27 @@ const DOMAIN_META = {
 };
 const COST_LABELS = { free: "Free", low: "Low (<€30)", moderate: "Mod (€30–150)", high: "High (€150+)" };
 const COST_ORDER = { free: 0, low: 1, moderate: 2, high: 3 };
+const SETUP_LABELS = { quick: "Quick (<10m)", prep: "Some prep (10–30m)", heavy: "Heavy setup (30m+)" };
+const SETUP_SHORT = { quick: "Quick", prep: "Prep", heavy: "Heavy setup" };
+const SETUP_ORDER = { quick: 0, prep: 1, heavy: 2 };
+const SESSION_LABELS = {
+  flexible: "Flexible (drop-in)",
+  short: "Short (~30–60m)",
+  block: "Block (1–3h)",
+  "half-day": "Half-day (3–6h+)",
+  "full-day": "Full day",
+};
+const SESSION_SHORT = {
+  flexible: "Flexible",
+  short: "30–60m",
+  block: "1–3h",
+  "half-day": "3–6h+",
+  "full-day": "Full day",
+};
+const SESSION_ORDER = { flexible: 0, short: 1, block: 2, "half-day": 3, "full-day": 4 };
+const LEARNING_CURVE_LABELS = { easy: "Easy", moderate: "Moderate", steep: "Steep" };
+const LEARNING_CURVE_ORDER = { easy: 0, moderate: 1, steep: 2 };
+const CEILING_LABELS = { casual: "Casual", deep: "Deep", infinite: "Infinite" };
 const SETTING_LABELS = { "on-screen": "On-screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Hybrid" };
 const COMMITMENT_LABELS = { zero: "Zero commitment", light: "Light routine", ongoing: "Ongoing" };
 const GEAR_LABELS = {
@@ -15265,7 +15016,6 @@ function safeUrl(url) {
   } catch { return ""; }
 }
 function domainColor(domain) { return DOMAIN_META[domain]?.color || "var(--accent)"; }
-function formatSession(range) { return Array.isArray(range) && range.length >= 2 ? `${range[0]}–${range[1]}m` : "10–30m"; }
 function formatTimer(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -15544,6 +15294,43 @@ function renderDomainIcon(domain, className = "") {
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
 const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench", "interests"]);
+const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
+const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
+const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
+
+function setupMinutesToBucket(mins) {
+  const n = Number(mins);
+  if (!Number.isFinite(n)) return "quick";
+  if (n >= 30) return "heavy";
+  if (n >= 10) return "prep";
+  return "quick";
+}
+
+function sessionMinutesToBucket(range) {
+  if (!Array.isArray(range) || range.length < 1) return "flexible";
+  const minS = Number(range[0]) || 0;
+  if (minS >= 240) return "half-day";
+  if (minS >= 60) return "block";
+  if (minS >= 20) return "short";
+  return "flexible";
+}
+
+function migrateCustomHobby(h) {
+  if (!h || typeof h !== "object") return h;
+  const next = { ...h };
+  if (!VALID_SETUP.has(next.setup)) {
+    next.setup = setupMinutesToBucket(next.setupMinutes);
+  }
+  if (!VALID_SESSION.has(next.session)) {
+    next.session = sessionMinutesToBucket(next.sessionMinutes);
+  }
+  if (!VALID_LEARNING_CURVE.has(next.learningCurve)) {
+    next.learningCurve = "easy";
+  }
+  delete next.setupMinutes;
+  delete next.sessionMinutes;
+  return next;
+}
 function createDefaultState() {
   const prefersDark = typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;
   return {
@@ -15591,8 +15378,9 @@ function createDefaultFilters() {
     commitment: "all",
     energy: "all",
     mentalLoad: "all",
-    maxSetup: 999,
-    maxSession: 999,
+    setup: "all",
+    session: "all",
+    learningCurve: "all",
     ceiling: "all",
     status: "remaining",
     tag: null,
@@ -15625,7 +15413,10 @@ function sanitizeState(raw) {
     quizRejections[k] = {
       reason: v.reason,
       cost: typeof v.cost === "string" ? v.cost : undefined,
-      setupMinutes: Number.isFinite(Number(v.setupMinutes)) ? Number(v.setupMinutes) : undefined,
+      setup: VALID_SETUP.has(v.setup)
+        ? v.setup
+        : (Number.isFinite(Number(v.setupMinutes)) ? setupMinutesToBucket(v.setupMinutes) : undefined),
+      session: VALID_SESSION.has(v.session) ? v.session : undefined,
       setting: typeof v.setting === "string" ? v.setting : undefined,
       energy: typeof v.energy === "string" ? v.energy : undefined,
       mentalLoad: typeof v.mentalLoad === "string" ? v.mentalLoad : undefined,
@@ -15670,10 +15461,12 @@ function sanitizeState(raw) {
   const parsedBudget = raw.hobbyBudget !== null && raw.hobbyBudget !== "" && Number.isFinite(Number(raw.hobbyBudget)) && Number(raw.hobbyBudget) >= 0
     ? Number(raw.hobbyBudget)
     : null;
+  const rawLayout = raw.viewLayout;
+  const viewLayout = (rawLayout === "list" || rawLayout === "compact" || rawLayout === "table") ? "list" : "grid";
   return {
     version: 2,
     theme: raw.theme === "dark" ? "dark" : "light",
-    viewLayout: ["grid", "compact", "table"].includes(raw.viewLayout) ? raw.viewLayout : "grid",
+    viewLayout,
     timerSound: raw.timerSound !== false,
     dismissed: Array.isArray(raw.dismissed) ? [...new Set(raw.dismissed)] : [],
     shortlisted: Array.isArray(raw.shortlisted) ? [...new Set(raw.shortlisted)] : [],
@@ -15694,8 +15487,17 @@ function sanitizeState(raw) {
     sessionUnits,
     gearInventory,
     sessions: Array.isArray(raw.sessions) ? raw.sessions.slice(0, 1000) : [],
-    custom: Array.isArray(raw.custom) ? raw.custom : [],
-    quiz: raw.quiz && typeof raw.quiz === "object" ? raw.quiz : null,
+    custom: Array.isArray(raw.custom) ? raw.custom.map(migrateCustomHobby) : [],
+    quiz: raw.quiz && typeof raw.quiz === "object"
+      ? {
+          ...raw.quiz,
+          maxSetup: ["quick", "prep", "heavy", "any"].includes(raw.quiz.maxSetup)
+            ? raw.quiz.maxSetup
+            : (Number.isFinite(Number(raw.quiz.maxSetup))
+                ? (Number(raw.quiz.maxSetup) >= 999 ? "any" : Number(raw.quiz.maxSetup) >= 30 ? "heavy" : Number(raw.quiz.maxSetup) >= 10 ? "prep" : "quick")
+                : "quick"),
+        }
+      : null,
     interests: interestsState,
   };
 }
@@ -15737,8 +15539,12 @@ function applyUrlToFilters(filters) {
     if (params.get("social")) filters.social = params.get("social");
     if (params.get("commitment")) filters.commitment = params.get("commitment");
     if (params.get("energy")) filters.energy = params.get("energy");
-    if (params.get("setup")) filters.maxSetup = Number(params.get("setup")) || 999;
-    if (params.get("session")) filters.maxSession = Number(params.get("session")) || 999;
+    const setupParam = params.get("setup");
+    if (setupParam && VALID_SETUP.has(setupParam)) filters.setup = setupParam;
+    const sessionParam = params.get("session");
+    if (sessionParam && VALID_SESSION.has(sessionParam)) filters.session = sessionParam;
+    const curveParam = params.get("learningCurve");
+    if (curveParam && VALID_LEARNING_CURVE.has(curveParam)) filters.learningCurve = curveParam;
     if (params.get("status")) filters.status = params.get("status");
     if (params.get("tag")) filters.tag = params.get("tag");
     if (params.get("similar")) filters.similarTo = params.get("similar");
@@ -15772,8 +15578,9 @@ function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null) {
     if (filters.social !== "all") params.set("social", filters.social);
     if (filters.commitment !== "all") params.set("commitment", filters.commitment);
     if (filters.energy !== "all") params.set("energy", filters.energy);
-    if (filters.maxSetup < 999) params.set("setup", String(filters.maxSetup));
-    if (filters.maxSession < 999) params.set("session", String(filters.maxSession));
+    if (filters.setup && filters.setup !== "all") params.set("setup", filters.setup);
+    if (filters.session && filters.session !== "all") params.set("session", filters.session);
+    if (filters.learningCurve && filters.learningCurve !== "all") params.set("learningCurve", filters.learningCurve);
     if (filters.status !== "remaining") params.set("status", filters.status);
     if (filters.tag) params.set("tag", filters.tag);
     if (filters.similarTo) params.set("similar", filters.similarTo);
@@ -15784,13 +15591,28 @@ function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null) {
 }
 
 const QUICK_PRESETS = [
-  { id: "zero-barrier", label: "Zero-Barrier & Free", desc: "Free, zero commitment, ≤3m setup", patch: { cost: "free", commitment: "zero", maxSetup: 3, setting: "all", energy: "all", ceiling: "all" } },
-  { id: "five-min", label: "5-Min Brain Break", desc: "Quick free sessions you can start in 1 min", patch: { cost: "free", maxSetup: 1, maxSession: 15, setting: "all", energy: "all", commitment: "zero" } },
-  { id: "offline-home", label: "Offline at Home", desc: "Screen-free indoor hobbies", patch: { setting: "indoors", cost: "low-or-free", commitment: "all", maxSetup: 999, maxSession: 999 } },
-  { id: "get-outside", label: "Get Outside", desc: "Outdoor solo & nature hobbies", patch: { setting: "outdoors", cost: "low-or-free", maxSetup: 999, maxSession: 999 } },
-  { id: "deep-skill", label: "Infinite Skill Tree", desc: "High-ceiling skills to master long-term", patch: { ceiling: "infinite", cost: "all", setting: "all", maxSetup: 999, maxSession: 999 } },
-  { id: "wind-down", label: "Low-Energy Wind Down", desc: "Relaxed, low mental & physical load", patch: { energy: "low", mentalLoad: "low", commitment: "zero", setting: "all", maxSetup: 999, maxSession: 999 } },
+  { id: "zero-barrier", label: "Zero-Barrier & Free", desc: "Free, zero commitment, quick setup", patch: { cost: "free", commitment: "zero", setup: "quick", session: "all", learningCurve: "all", setting: "all", energy: "all", ceiling: "all" } },
+  { id: "five-min", label: "Quick Drop-In", desc: "Free flexible sessions with quick setup", patch: { cost: "free", setup: "quick", session: "flexible", learningCurve: "all", setting: "all", energy: "all", commitment: "zero" } },
+  { id: "offline-home", label: "Offline at Home", desc: "Screen-free indoor hobbies", patch: { setting: "indoors", cost: "low-or-free", commitment: "all", setup: "all", session: "all", learningCurve: "all" } },
+  { id: "get-outside", label: "Get Outside", desc: "Outdoor solo & nature hobbies", patch: { setting: "outdoors", cost: "low-or-free", setup: "all", session: "all", learningCurve: "all" } },
+  { id: "deep-skill", label: "Infinite Skill Tree", desc: "High-ceiling skills to master long-term", patch: { ceiling: "infinite", cost: "all", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
+  { id: "wind-down", label: "Low-Energy Wind Down", desc: "Relaxed, low mental & physical load", patch: { energy: "low", mentalLoad: "low", commitment: "zero", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
 ];
+
+function normalizeQuizSetupRank(val) {
+  if (val === "quick") return 0;
+  if (val === "prep") return 1;
+  if (val === "heavy") return 2;
+  if (val === "any" || val === "all" || val === undefined || val === null) return 3;
+  const num = Number(val);
+  if (Number.isFinite(num)) {
+    if (num >= 999) return 3;
+    if (num >= 30) return 2;
+    if (num >= 10) return 1;
+    return 0;
+  }
+  return 3;
+}
 function classifyGear(hobby) {
   if (!hobby || !Array.isArray(hobby.gear) || hobby.gear.length === 0) return "none";
   const raw = hobby.gear.join(" ").toLowerCase().trim();
@@ -15827,9 +15649,10 @@ function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   else if (hobby.setting === "hybrid") points += 14;
 
   maxPoints += 16;
-  const maxSetup = Number(quiz.maxSetup) || 999;
-  if (hobby.setupMinutes <= maxSetup) { points += 16; if (hobby.setupMinutes <= 2) reasons.push(`${hobby.setupMinutes}m setup`); }
-  else if (hobby.setupMinutes <= maxSetup * 2) points += 7;
+  const maxSetupRank = normalizeQuizSetupRank(quiz.maxSetup);
+  const hobbySetupRank = SETUP_ORDER[hobby.setup] ?? 0;
+  if (hobbySetupRank <= maxSetupRank) { points += 16; if (hobby.setup === "quick") reasons.push("Quick setup"); }
+  else if (hobbySetupRank === maxSetupRank + 1) points += 7;
 
   maxPoints += 14;
   if (quiz.commitment === "any" || hobby.commitment === quiz.commitment) { points += 14; if (hobby.commitment === "zero") reasons.push("Zero commitment"); }
@@ -15871,8 +15694,11 @@ function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
           const rejCostRank = COST_ORDER[rej.cost] ?? 1;
           if (hobbyCostRank >= rejCostRank) costHits += 1;
         } else if (rej.reason === "setup") {
-          const rejSetup = Number(rej.setupMinutes) || 0;
-          if (hobby.setupMinutes >= Math.max(2, rejSetup)) setupHits += 1;
+          const rejSetupRank = SETUP_ORDER[rej.setup] ?? 1;
+          const rejSessionRank = SESSION_ORDER[rej.session] ?? 1;
+          if ((SETUP_ORDER[hobby.setup] ?? 0) >= Math.max(1, rejSetupRank) || (SESSION_ORDER[hobby.session] ?? 0) >= Math.max(1, rejSessionRank)) {
+            setupHits += 1;
+          }
         } else if (rej.reason === "vibe") {
           if (rej.domain && hobby.domain === rej.domain) vibeHits += 1;
           else if (rej.energy && rej.mentalLoad && hobby.energy === rej.energy && hobby.mentalLoad === rej.mentalLoad) vibeHits += 0.6;
@@ -15926,14 +15752,16 @@ function getHobbyGearTiers(hobby) {
   };
 }
 function getHobbyMomentum(hobby) {
-  const minS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[0] : 15;
-  const maxS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[1] : 30;
+  const sess = hobby?.session || "flexible";
+  const sessLabel = SESSION_SHORT[sess] || "Flexible";
   const typicalWeek = hobby?.typicalWeek
-    || (hobby?.commitment === "ongoing"
-      ? `3× ${minS}–${maxS}m sessions`
-      : hobby?.commitment === "light"
-        ? `2× ${minS}–${maxS}m sessions`
-        : `1–2× ${Math.min(maxS, Math.max(10, minS))}m drop-ins`);
+    || (sess === "flexible"
+      ? (hobby?.commitment === "ongoing" ? "3× drop-ins" : hobby?.commitment === "light" ? "2× drop-ins" : "1–2× drop-ins")
+      : hobby?.commitment === "ongoing"
+        ? `3× ${sessLabel} sessions`
+        : hobby?.commitment === "light"
+          ? `2× ${sessLabel} sessions`
+          : `1× ${sessLabel} session`);
   const firstMilestone = hobby?.firstMilestone
     || (hobby?.skillCeiling === "infinite"
       ? `Complete 3 relaxed sessions and note one small technique improvement`
@@ -15941,7 +15769,7 @@ function getHobbyMomentum(hobby) {
   const nextSteps = Array.isArray(hobby?.nextSteps) && hobby.nextSteps.length
     ? hobby.nextSteps
     : [
-        `Week 2: Do a ${Math.min(maxS, Math.max(10, minS))}m repeat session and change one small constraint or variation.`,
+        `Week 2: Do a repeat ${sess === "flexible" ? "drop-in" : sessLabel} session and change one small constraint or variation.`,
         `Week 3: Try a fresh prompt, pattern, or mini-challenge from the community link.`,
         `Week 4: Keep a tiny note on what felt effortless vs. fiddly, then decide whether to keep it active or pause.`,
       ];
@@ -16095,8 +15923,20 @@ function computeMonthlyRecap(sessions, allHobbies, referenceDate = new Date()) {
     mosaicCells,
   };
 }
+
+function maxSessionRankFromOpt(maxTime) {
+  if (maxTime === undefined || maxTime === null || maxTime === "any" || maxTime === "all") return 4;
+  if (typeof maxTime === "string" && Object.hasOwn(SESSION_ORDER, maxTime)) return SESSION_ORDER[maxTime];
+  const n = Number(maxTime);
+  if (!Number.isFinite(n) || n >= 999) return 4;
+  if (n <= 25) return 0; // flexible drop-in
+  if (n <= 60) return 1; // short (~30–60m)
+  if (n <= 180) return 2; // block (1–3h)
+  if (n <= 360) return 3; // half-day (3–6h+)
+  return 4;
+}
 function pickContextHobby(allHobbies, state, filters, opts = {}) {
-  const maxTime = Number(opts.maxTime) || 999;
+  const maxSessionRank = maxSessionRankFromOpt(opts.maxTime);
   const energy = opts.energy || "all";
   const setting = opts.setting || "all";
   const freeOnly = Boolean(opts.freeOnly);
@@ -16110,7 +15950,11 @@ function pickContextHobby(allHobbies, state, filters, opts = {}) {
     if (freeOnly && h.cost !== "free") return false;
     if (energy !== "all" && h.energy !== energy) return false;
     if (setting !== "all" && h.setting !== setting && !(setting === "indoors" && h.setting === "hybrid")) return false;
-    if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
+    const hSessRank = SESSION_ORDER[h.session] ?? 0;
+    const hSetupRank = SETUP_ORDER[h.setup] ?? 0;
+    if (hSessRank > maxSessionRank) return false;
+    if (maxSessionRank === 0 && hSetupRank > 0) return false;
+    if (maxSessionRank === 1 && hSetupRank > 1) return false;
     return true;
   };
 
@@ -16303,8 +16147,9 @@ function filterAndSortHobbies(allHobbies, state, filters) {
     if (filters.energy !== "all" && h.energy !== filters.energy) continue;
     if (filters.mentalLoad !== "all" && h.mentalLoad !== filters.mentalLoad) continue;
     if (filters.ceiling !== "all" && h.skillCeiling !== filters.ceiling) continue;
-    if (h.setupMinutes > filters.maxSetup) continue;
-    if (Array.isArray(h.sessionMinutes) && h.sessionMinutes[0] > filters.maxSession) continue;
+    if (filters.setup && filters.setup !== "all" && h.setup !== filters.setup) continue;
+    if (filters.session && filters.session !== "all" && h.session !== filters.session) continue;
+    if (filters.learningCurve && filters.learningCurve !== "all" && h.learningCurve !== filters.learningCurve) continue;
     if (filters.tag && !(h.tags || []).includes(filters.tag)) continue;
 
     if (similarTarget) {
@@ -16328,20 +16173,24 @@ function filterAndSortHobbies(allHobbies, state, filters) {
 
   filtered.sort((a, b) => {
     const ha = a.hobby, hb = b.hobby;
+    const sa = SETUP_ORDER[ha.setup] ?? 9, sb = SETUP_ORDER[hb.setup] ?? 9;
+    const ta = SESSION_ORDER[ha.session] ?? 9, tb = SESSION_ORDER[hb.session] ?? 9;
+    const la = LEARNING_CURVE_ORDER[ha.learningCurve] ?? 9, lb = LEARNING_CURVE_ORDER[hb.learningCurve] ?? 9;
     if (similarTarget) {
       if (Math.abs(b.simScore - a.simScore) > 0.01) return b.simScore - a.simScore;
-      return ha.setupMinutes - hb.setupMinutes;
+      return sa - sb || la - lb;
     }
-    if (filters.sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || ha.setupMinutes - hb.setupMinutes;
+    if (filters.sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || sa - sb || ta - tb;
     if (filters.sort === "recommended") {
-      const scoreA = (a.quizMatch?.score || 0) * 1.2 + (a.affinity?.sim || 0) * 4 - ha.setupMinutes * 0.5;
-      const scoreB = (b.quizMatch?.score || 0) * 1.2 + (b.affinity?.sim || 0) * 4 - hb.setupMinutes * 0.5;
+      const scoreA = (a.quizMatch?.score || 0) * 1.2 + (a.affinity?.sim || 0) * 4 - sa * 1.5;
+      const scoreB = (b.quizMatch?.score || 0) * 1.2 + (b.affinity?.sim || 0) * 4 - sb * 1.5;
       if (Math.abs(scoreB - scoreA) > 0.01) return scoreB - scoreA;
       return ha.name.localeCompare(hb.name);
     }
-    if (filters.sort === "setup") return ha.setupMinutes - hb.setupMinutes || (ha.sessionMinutes[0] - hb.sessionMinutes[0]);
-    if (filters.sort === "session") return (ha.sessionMinutes[0] - hb.sessionMinutes[0]) || ha.setupMinutes - hb.setupMinutes;
-    if (filters.sort === "cost") return (COST_ORDER[ha.cost] ?? 9) - (COST_ORDER[hb.cost] ?? 9) || ha.setupMinutes - hb.setupMinutes;
+    if (filters.sort === "setup") return sa - sb || ta - tb || ha.name.localeCompare(hb.name);
+    if (filters.sort === "session") return ta - tb || sa - sb || ha.name.localeCompare(hb.name);
+    if (filters.sort === "learning") return la - lb || sa - sb || ha.name.localeCompare(hb.name);
+    if (filters.sort === "cost") return (COST_ORDER[ha.cost] ?? 9) - (COST_ORDER[hb.cost] ?? 9) || sa - sb || la - lb;
     if (filters.sort === "alpha") return ha.name.localeCompare(hb.name);
     return 0;
   });
@@ -16388,9 +16237,10 @@ function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.commitment !== "all") pills.push({ key: "commitment", label: COMMITMENT_LABELS[filters.commitment] || filters.commitment });
   if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${filters.energy}` });
   if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Mental: ${filters.mentalLoad}` });
-  if (filters.maxSetup < 999) pills.push({ key: "maxSetup", label: `Setup ≤${filters.maxSetup}m` });
-  if (filters.maxSession < 999) pills.push({ key: "maxSession", label: `Session ≤${filters.maxSession}m` });
-  if (filters.ceiling !== "all") pills.push({ key: "ceiling", label: `Ceiling: ${filters.ceiling}` });
+  if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
+  if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Session: ${SESSION_SHORT[filters.session] || filters.session}` });
+  if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: `Curve: ${LEARNING_CURVE_LABELS[filters.learningCurve] || filters.learningCurve}` });
+  if (filters.ceiling !== "all") pills.push({ key: "ceiling", label: `Ceiling: ${CEILING_LABELS[filters.ceiling] || filters.ceiling}` });
   if (filters.tag) pills.push({ key: "tag", label: `#${filters.tag}` });
   if (filters.similarTo) {
     const src = allHobbies.find((h) => h.id === filters.similarTo);
@@ -16446,7 +16296,9 @@ function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
           <div class="card-meta">
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
-            <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
+            ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
+            ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
+            ${h.learningCurve && h.skillCeiling ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
             ${ownedGearBadge}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
           </div>
@@ -16459,38 +16311,90 @@ function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
       </div>
     </article>`;
 }
-function renderTableHtml(items, state) {
+function renderListHtml(items, state, gearCtx = null, allHobbies = null) {
+  const showMatch = Boolean(state.quiz);
   const rows = items.map(({ hobby: h, quizMatch }) => {
     const isStarred = state.shortlisted.includes(h.id);
+    const isActive = (state.active || []).includes(h.id);
     const isTried = state.tried.includes(h.id);
     const isCompared = (state.compare || []).includes(h.id);
+    const rating = state.ratings[h.id] || 0;
     const domShort = DOMAIN_META[h.domain]?.short || h.domain;
+
+    const curveLabel = LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve || "Easy";
+    const ceilLabel = CEILING_LABELS[h.skillCeiling] || h.skillCeiling || "Deep";
+    const effortNotes = [];
+    if (h.setup === "prep" || h.setup === "heavy") effortNotes.push(SETUP_SHORT[h.setup] || h.setup);
+    if (h.session && h.session !== "flexible") effortNotes.push(SESSION_SHORT[h.session] || h.session);
+    if (h.mentalLoad === "high") effortNotes.push("High focus");
+    if (h.energy && h.energy !== "low") effortNotes.push("Physical");
+    if (h.commitment === "light") effortNotes.push("Routine");
+    else if (h.commitment === "ongoing") effortNotes.push("Ongoing");
+
+    const shared = gearCtx ? findSharedGearMatches(h, allHobbies || [], state, gearCtx) : null;
+    const statusChips = [];
+    if (isActive) statusChips.push(`<span class="list-tag is-active">Active</span>`);
+    if (shared && (shared.hasExplicitOwned || shared.matched.length > 0)) {
+      statusChips.push(`<span class="list-tag is-owned" title="Shared gear: ${escapeHtml(shared.matched.join(", ") || "owned")}">Gear ready</span>`);
+    }
+    if (rating) statusChips.push(`<span class="list-tag is-rating tabular">★ ${rating}/5</span>`);
+    if (showMatch && quizMatch) {
+      statusChips.push(`<span class="badge badge-match tabular" title="${escapeHtml((quizMatch.reasons || []).join(" · "))}">${quizMatch.score}%</span>`);
+    }
+
+    const secondaryParts = [
+      ...effortNotes.map((t) => `<span class="list-tag">${escapeHtml(t)}</span>`),
+      ...statusChips,
+    ];
+
+    const rowClasses = ["hobby-list-row"];
+    if (isStarred) rowClasses.push("shortlisted");
+    if (isActive) rowClasses.push("is-active-stack");
+    if (isCompared) rowClasses.push("compared");
+
     return `
-      <tr data-hobby-id="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-        <td>
-          <div class="table-hobby-cell">
-            ${renderHobbyIconTile(h, "icon-tile-sm")}
-            <div><div style="font-weight:600">${escapeHtml(h.name)}</div><div style="font-size:0.76rem;color:var(--muted)">${escapeHtml(h.tagline)}</div></div>
+      <article class="${rowClasses.join(" ")}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+        <div class="list-col-hobby">
+          ${renderHobbyIconTile(h, "icon-tile-sm")}
+          <div class="list-hobby-text">
+            <div class="list-hobby-title">${escapeHtml(h.name)}</div>
+            <div class="list-hobby-tagline">${escapeHtml(h.tagline)}</div>
           </div>
-        </td>
-        <td><span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span></td>
-        <td>${h.cost === "free" ? '<span class="badge badge-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>
-        <td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>
-        <td class="tabular">${Number(h.setupMinutes)}m</td>
-        <td class="tabular">${formatSession(h.sessionMinutes)}</td>
-        <td>${quizMatch ? `<span class="badge badge-match">${quizMatch.score}%</span>` : "—"}</td>
-        <td>
-          <div class="card-actions">
-            <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare" aria-pressed="${isCompared}">⇄</button>
-            <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist" aria-pressed="${isStarred}">★</button>
-            <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Tried" aria-pressed="${isTried}">✓</button>
-            <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss">✕</button>
-          </div>
-        </td>
-      </tr>`;
+        </div>
+        <div class="list-col-domain">
+          <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
+        </div>
+        <div class="list-col-cost">
+          ${h.cost === "free" ? '<span class="list-cost-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost)}
+        </div>
+        <div class="list-col-setting">
+          ${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}
+        </div>
+        <div class="list-col-effort">
+          <div class="list-effort-main">${escapeHtml(curveLabel)} → ${escapeHtml(ceilLabel)}</div>
+          ${secondaryParts.length ? `<div class="list-effort-tags">${secondaryParts.join("")}</div>` : ""}
+        </div>
+        <div class="list-col-actions card-actions">
+          <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
+          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
+          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
+          <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+        </div>
+      </article>`;
   }).join("");
 
-  return `<div class="table-wrap"><table class="hobby-table"><thead><tr><th>Hobby</th><th>Domain</th><th>Cost</th><th>Setting</th><th>Setup</th><th>Session</th><th>Match</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `
+    <div class="hobby-list" role="region" aria-label="Hobbies list">
+      <div class="hobby-list-head" aria-hidden="true">
+        <div>Hobby</div>
+        <div>Domain</div>
+        <div>Cost</div>
+        <div>Setting</div>
+        <div>Effort &amp; Time</div>
+        <div style="text-align:right">Actions</div>
+      </div>
+      ${rows}
+    </div>`;
 }
 function renderCatalog(gridEl, emptyEl, items, state, allHobbies = []) {
   if (items.length === 0) {
@@ -16500,14 +16404,14 @@ function renderCatalog(gridEl, emptyEl, items, state, allHobbies = []) {
     return;
   }
   emptyEl.classList.add("hidden");
-  if (state.viewLayout === "table") {
-    gridEl.className = "";
-    gridEl.innerHTML = renderTableHtml(items, state);
-    return;
-  }
   const hasGearSignals = (state.gearInventory || []).some((g) => g.status === "owned") || (state.active || []).length > 0 || (state.tried || []).length > 0;
   const gearCtx = hasGearSignals ? getOwnedGearContext(allHobbies.length ? allHobbies : items.map((x) => x.hobby), state) : null;
-  gridEl.className = state.viewLayout === "compact" ? "hobby-grid compact" : "hobby-grid";
+  if (state.viewLayout === "list") {
+    gridEl.className = "";
+    gridEl.innerHTML = renderListHtml(items, state, gearCtx, allHobbies);
+    return;
+  }
+  gridEl.className = "hobby-grid";
   gridEl.innerHTML = items.map((it) => renderCardHtml(it, state, gearCtx, allHobbies)).join("");
 }
 function renderDetailDrawer(hobby, allHobbies, state, timerState) {
@@ -16614,7 +16518,13 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
   const relatedHobbies = (hobby.related || []).map((id) => hobbyById.get(id)).filter(Boolean);
   const relatedHtml = relatedHobbies.length
-    ? relatedHobbies.map((rh) => `<button class="related-card" data-open-related="${escapeHtml(rh.id)}"><strong>${escapeHtml(rh.name)}</strong><span>${escapeHtml(COST_LABELS[rh.cost] || rh.cost)} · ${rh.setupMinutes}m setup</span></button>`).join("")
+    ? relatedHobbies.map((rh) => {
+        const metaParts = [COST_LABELS[rh.cost] || rh.cost];
+        if (rh.setup === "prep" || rh.setup === "heavy") metaParts.push(SETUP_SHORT[rh.setup] || rh.setup);
+        else if (rh.session && rh.session !== "flexible") metaParts.push(SESSION_SHORT[rh.session] || rh.session);
+        else if (rh.learningCurve) metaParts.push(`${LEARNING_CURVE_LABELS[rh.learningCurve] || rh.learningCurve} start`);
+        return `<button class="related-card" data-open-related="${escapeHtml(rh.id)}"><strong>${escapeHtml(rh.name)}</strong><span>${escapeHtml(metaParts.join(" · "))}</span></button>`;
+      }).join("")
     : `<span style="color:var(--muted);font-size:0.82rem">No linked hobbies yet.</span>`;
 
   const timerActive = timerState.hobbyId === hobby.id;
@@ -16634,11 +16544,14 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
       <div class="spec-box"><div class="spec-k">Cost Tier</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
-      <div class="spec-box"><div class="spec-k">Setup Friction</div><div class="spec-v tabular">${hobby.setupMinutes} min</div></div>
-      <div class="spec-box"><div class="spec-k">Session Length</div><div class="spec-v tabular">${formatSession(hobby.sessionMinutes)}</div></div>
+      <div class="spec-box"><div class="spec-k">Setup</div><div class="spec-v">${escapeHtml(SETUP_LABELS[hobby.setup] || hobby.setup || "Quick (<10m)")}</div></div>
+      <div class="spec-box"><div class="spec-k">Session</div><div class="spec-v">${escapeHtml(SESSION_LABELS[hobby.session] || hobby.session || "Flexible (drop-in)")}</div></div>
+      <div class="spec-box"><div class="spec-k">Learning Curve</div><div class="spec-v">${escapeHtml(LEARNING_CURVE_LABELS[hobby.learningCurve] || hobby.learningCurve || "Easy")}</div></div>
+      <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(CEILING_LABELS[hobby.skillCeiling] || hobby.skillCeiling)}</div></div>
       <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
-      <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(hobby.commitment)}</div></div>
-      <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(hobby.skillCeiling)}</div></div>
+      <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(COMMITMENT_LABELS[hobby.commitment] || hobby.commitment)}</div></div>
+      <div class="spec-box"><div class="spec-k">Energy</div><div class="spec-v">${escapeHtml(hobby.energy)}</div></div>
+      <div class="spec-box"><div class="spec-k">Mental Load</div><div class="spec-v">${escapeHtml(hobby.mentalLoad)}</div></div>
     </div>
     <div class="cost-breakdown-bar">
       <div class="cost-breakdown-item"><span class="spec-k">Est. startup</span><strong class="tabular">${escapeHtml(costInfo.startup)}</strong></div>
@@ -16718,7 +16631,7 @@ function renderCompareModalBody(container, hobbies, state) {
     container.innerHTML = `<div class="empty-state">Select 2 to 4 hobbies with the ⇄ button to compare them side by side.</div>`;
     return;
   }
-  const minSetup = Math.min(...hobbies.map((h) => Number(h.setupMinutes) || 999));
+  const minSetup = Math.min(...hobbies.map((h) => SETUP_ORDER[h.setup] ?? 9));
   const minCost = Math.min(...hobbies.map((h) => COST_ORDER[h.cost] ?? 9));
 
   const headerCols = hobbies.map((h) => `
@@ -16749,11 +16662,12 @@ function renderCompareModalBody(container, hobbies, state) {
           })}
           ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
           ${row("Monthly Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).monthly)}</td>`)}
-          ${row("Setup Time", (h) => {
-            const best = Number(h.setupMinutes) === minSetup && hobbies.length > 1;
-            return `<td class="tabular ${best ? "compare-best" : ""}">${Number(h.setupMinutes)} min</td>`;
+          ${row("Setup", (h) => {
+            const best = (SETUP_ORDER[h.setup] ?? 9) === minSetup && hobbies.length > 1;
+            return `<td class="${best ? "compare-best" : ""}">${escapeHtml(SETUP_LABELS[h.setup] || h.setup || "Quick (<10m)")}</td>`;
           })}
-          ${row("Session", (h) => `<td class="tabular">${formatSession(h.sessionMinutes)}</td>`)}
+          ${row("Session", (h) => `<td>${escapeHtml(SESSION_LABELS[h.session] || h.session || "Flexible (drop-in)")}</td>`)}
+          ${row("Learning Curve", (h) => `<td>${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve || "Easy")}</td>`)}
           ${row("Typical Week", (h) => `<td>${escapeHtml(getHobbyMomentum(h).typicalWeek)}</td>`)}
           ${row("Setting", (h) => `<td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>`)}
           ${row("Commitment", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.commitment)}</td>`)}
@@ -16820,9 +16734,10 @@ function renderTriageView(container, filteredItems, allHobbies, state, hasActive
   const metaItems = [
     current.cost === "free" ? '<span class="badge badge-free">Free</span>' : escapeHtml(COST_LABELS[current.cost] || current.cost),
     escapeHtml(SETTING_LABELS[current.setting] || current.setting),
-    `${current.setupMinutes}m setup`,
-    formatSession(current.sessionMinutes),
   ];
+  if (current.setup && current.setup !== "quick") metaItems.push(escapeHtml(SETUP_SHORT[current.setup] || current.setup));
+  if (current.session && current.session !== "flexible") metaItems.push(escapeHtml(SESSION_SHORT[current.session] || current.session));
+  if (current.learningCurve) metaItems.push(`${escapeHtml(LEARNING_CURVE_LABELS[current.learningCurve] || current.learningCurve)} start`);
 
   container.innerHTML = `
     <div class="triage-wrap">
@@ -16877,7 +16792,7 @@ function renderTriageView(container, filteredItems, allHobbies, state, hasActive
 const DEFAULT_QUIZ = {
   maxCost: "free",
   settings: ["on-screen", "indoors", "outdoors"],
-  maxSetup: 3,
+  maxSetup: "quick",
   commitment: "zero",
   vibe: "sharp-logic",
   social: "solo",
@@ -16917,10 +16832,10 @@ const QUIZ_STEPS = [
     question: "How much setup are you up for?",
     subtitle: "Choose what fits right now before a typical session.",
     options: [
-      { val: "1", label: "Instant (≤1m)", sub: "Zero prep, start now", icon: "zap" },
-      { val: "3", label: "Fast (≤3m)", sub: "Brief setup", icon: "timer" },
-      { val: "10", label: "Moderate (≤10m)", sub: "Getting tools out", icon: "clock" },
-      { val: "999", label: "Any Setup", sub: "No prep limit", icon: "compass" },
+      { val: "quick", label: "Quick (<10m)", sub: "Jump right in", icon: "zap" },
+      { val: "prep", label: "Some Prep (10–30m)", sub: "Getting tools out", icon: "timer" },
+      { val: "heavy", label: "Heavy Setup (30m+)", sub: "Travel or full bench", icon: "clock" },
+      { val: "any", label: "Any Setup", sub: "No prep limit", icon: "compass" },
     ],
   },
   {
@@ -16988,7 +16903,7 @@ function rankHobbies(allHobbies, draft, state) {
   return (allHobbies || [])
     .filter((h) => !dismissed.has(h.id))
     .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
-    .sort((a, b) => b.score - a.score || a.hobby.setupMinutes - b.hobby.setupMinutes);
+    .sort((a, b) => b.score - a.score || (SETUP_ORDER[a.hobby.setup] ?? 9) - (SETUP_ORDER[b.hobby.setup] ?? 9));
 }
 
 function formatStepSummary(step, draft) {
@@ -17175,8 +17090,9 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
           <div class="quiz-result-facts">
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
-            <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
-            <span class="badge tabular">${escapeHtml(formatSession(h.sessionMinutes))}</span>
+            ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
+            ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
+            ${h.learningCurve ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start</span>` : ""}
           </div>
 
           ${firstStep}
@@ -17536,7 +17452,10 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
       const rating = state.ratings[h.id] || 0;
       const isAct = (state.active || []).includes(h.id);
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
-      const meta = [COST_LABELS[h.cost] || h.cost, `${h.setupMinutes}m setup`];
+      const meta = [COST_LABELS[h.cost] || h.cost];
+      if (h.setup === "prep" || h.setup === "heavy") meta.push(SETUP_SHORT[h.setup] || h.setup);
+      else if (h.session && h.session !== "flexible") meta.push(SESSION_SHORT[h.session] || h.session);
+      else if (h.learningCurve) meta.push(`${LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve} start`);
       if (sessCount) meta.push(`${sessCount} sess`);
       return `
         <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
@@ -17606,7 +17525,7 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
           <div class="hairline-right">
-            <span class="hairline-meta tabular">${escapeHtml(COST_LABELS[h.cost] || h.cost)} · ${h.setupMinutes}m</span>
+            <span class="hairline-meta tabular">${escapeHtml(COST_LABELS[h.cost] || h.cost)}${h.setup && h.setup !== "quick" ? ` · ${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}` : (h.learningCurve ? ` · ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start` : "")}</span>
           </div>
         </div>`).join("")}</div>`
     : `<p class="bench-empty">Shortlist or rate at least one hobby to see related suggestions.</p>`;
@@ -18071,7 +17990,7 @@ function renderInterestDrawer(interest, data, allHobbies, state) {
         <div class="related-grid">
           ${relHobbies.map((h) => `<button type="button" class="related-card" data-open-hobby="${escapeHtml(h.id)}">
             <strong>${escapeHtml(h.name)}</strong>
-            <span><span class="domain-dot" style="background:${domainColor(h.domain)};display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:middle"></span>${escapeHtml(h.domain.split(",")[0])} · ${h.setupMinutes}m setup</span>
+            <span><span class="domain-dot" style="background:${domainColor(h.domain)};display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:middle"></span>${escapeHtml(h.domain.split(",")[0])}${h.setup && h.setup !== "quick" ? ` · ${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}` : (h.learningCurve ? ` · ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start` : "")}</span>
           </button>`).join("")}
         </div>
       </div>`
@@ -18187,8 +18106,9 @@ function directoryToCustomHobby(entry, dir, id = `custom-${Date.now()}`) {
     setting: cat ? cat.setting : "indoors",
     social: "either",
     cost: costTier,
-    setupMinutes: costTier === "free" ? 5 : 15,
-    sessionMinutes: [15, 60],
+    setup: costTier === "free" ? "quick" : "prep",
+    session: "flexible",
+    learningCurve: "easy",
     commitment: "light",
     energy: cat && cat.id === "sport" ? "high" : "low",
     mentalLoad: "medium",
@@ -18587,7 +18507,8 @@ function rejectQuizHobby(hobbyId, reason) {
       s.quizRejections[hobbyId] = {
         reason,
         cost: h?.cost,
-        setupMinutes: h?.setupMinutes,
+        setup: h?.setup,
+        session: h?.session,
         setting: h?.setting,
         energy: h?.energy,
         mentalLoad: h?.mentalLoad,
@@ -18730,7 +18651,7 @@ function resetTimer() {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "gear", "setting", "maxSetup", "maxSession", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo", "preset"];
+  const keys = ["status", "domain", "cost", "gear", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo", "preset"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -18890,8 +18811,9 @@ function syncFilterInputsFromState() {
   setVal("filter-commitment", filters.commitment);
   setVal("filter-energy", filters.energy);
   setVal("filter-mental", filters.mentalLoad);
-  setVal("filter-setup", filters.maxSetup);
-  setVal("filter-session", filters.maxSession);
+  setVal("filter-setup", filters.setup);
+  setVal("filter-session", filters.session);
+  setVal("filter-learning", filters.learningCurve);
   setVal("filter-ceiling", filters.ceiling);
   setVal("filter-status", filters.status);
   setVal("sort-select", filters.sort);
@@ -18954,7 +18876,7 @@ function renderAll() {
     const freeBtn = document.querySelector("[data-quick-free]");
     const fastBtn = document.querySelector("[data-quick-fast]");
     if (freeBtn) freeBtn.classList.toggle("active", filters.cost === "free");
-    if (fastBtn) fastBtn.classList.toggle("active", filters.maxSession === 15);
+    if (fastBtn) fastBtn.classList.toggle("active", filters.session === "flexible");
     renderPresets(document.getElementById("preset-strip"), filters.preset, state.savedPresets || []);
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
@@ -19060,7 +18982,7 @@ function bindTriageTouchGestures() {
 let currentPickId = null;
 
 function rollPickForMe() {
-  const maxTime = Number(document.getElementById("pick-time-select").value) || 999;
+  const maxTime = document.getElementById("pick-time-select").value || "any";
   const energy = document.getElementById("pick-energy-select").value || "all";
   const setting = document.getElementById("pick-setting-select")?.value || "all";
   const preferStack = document.getElementById("pick-prefer-stack")?.checked !== false;
@@ -19084,8 +19006,9 @@ function rollPickForMe() {
         <span class="badge badge-match">${escapeHtml(sourceLabel)}</span>
         ${choice.cost === "free" ? '<span class="badge badge-free">Free</span>' : `<span class="badge">${escapeHtml(COST_LABELS[choice.cost] || choice.cost)}</span>`}
         <span class="badge">${escapeHtml(SETTING_LABELS[choice.setting] || choice.setting)}</span>
-        <span class="badge tabular">${choice.setupMinutes}m setup</span>
-        <span class="badge tabular">${formatSession(choice.sessionMinutes)}</span>
+        ${choice.setup && choice.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[choice.setup] || choice.setup)}</span>` : ""}
+        ${choice.session && choice.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[choice.session] || choice.session)}</span>` : ""}
+        ${choice.learningCurve ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[choice.learningCurve] || choice.learningCurve)} start</span>` : ""}
       </div>
       <div class="drawer-head-row" style="align-items:center">
         ${renderHobbyIconTile(choice, "icon-tile-lg")}
@@ -19112,7 +19035,9 @@ function openAddModal(existing = null) {
     document.getElementById("ch-domain").value = existing.domain || Object.keys(DOMAIN_META)[0];
     document.getElementById("ch-setting").value = existing.setting || "on-screen";
     document.getElementById("ch-cost").value = existing.cost || "free";
-    document.getElementById("ch-setup").value = String(existing.setupMinutes || 2);
+    document.getElementById("ch-setup").value = existing.setup || "quick";
+    document.getElementById("ch-session").value = existing.session || "flexible";
+    document.getElementById("ch-learning-curve").value = existing.learningCurve || "easy";
     document.getElementById("ch-commitment").value = existing.commitment || "zero";
     document.getElementById("ch-social").value = existing.social || "solo";
     document.getElementById("ch-energy").value = existing.energy || "low";
@@ -19164,7 +19089,10 @@ function buildMarkdownExport(hobbiesList, heading = "Hobby Atlas Export") {
   for (const h of hobbiesList) {
     const rating = state.ratings[h.id] ? ` · ★${state.ratings[h.id]}/5` : "";
     const note = state.notes[h.id] ? `\n  - Note: ${state.notes[h.id]}` : "";
-    lines.push(`- **${h.name}** (${COST_LABELS[h.cost] || h.cost}, ${SETTING_LABELS[h.setting] || h.setting}, ${h.setupMinutes}m setup${rating}) — ${h.tagline}${note}`);
+    const setupPart = h.setup && h.setup !== "quick" ? `, ${SETUP_SHORT[h.setup] || h.setup}` : "";
+    const sessPart = h.session && h.session !== "flexible" ? `, ${SESSION_SHORT[h.session] || h.session}` : "";
+    const curvePart = h.learningCurve ? `, ${LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve} start` : "";
+    lines.push(`- **${h.name}** (${COST_LABELS[h.cost] || h.cost}, ${SETTING_LABELS[h.setting] || h.setting}${setupPart}${sessPart}${curvePart}${rating}) — ${h.tagline}${note}`);
   }
   return lines.join("\n");
 }
@@ -19212,7 +19140,7 @@ function getCommandItems(query) {
   const hobbyMatches = allHobbies()
     .filter((h) => !q || `${h.name} ${h.tagline} ${(h.tags || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, q ? 10 : 5)
-    .map((h) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost} · ${h.setupMinutes}m` }));
+    .map((h) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost}${h.setup && h.setup !== "quick" ? ` · ${SETUP_SHORT[h.setup] || h.setup}` : ""}` }));
   const interestMatches = (interestsData?.interests || [])
     .filter((it) => q && `${it.name} ${it.tagline} ${(it.rabbitHoles || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, 6)
@@ -19321,7 +19249,7 @@ function wireEvents() {
       return;
     }
     if (e.target.closest("[data-quick-fast]")) {
-      filters.maxSession = filters.maxSession === 15 ? 999 : 15;
+      filters.session = filters.session === "flexible" ? "all" : "flexible";
       filters.preset = null;
       renderAll();
     }
@@ -19342,7 +19270,8 @@ function wireEvents() {
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
   bindFilter("filter-cost", "cost"); bindFilter("filter-gear", "gear"); bindFilter("filter-social", "social");
   bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
-  bindFilter("filter-setup", "maxSetup", Number); bindFilter("filter-session", "maxSession", Number);
+  bindFilter("filter-setup", "setup"); bindFilter("filter-session", "session");
+  bindFilter("filter-learning", "learningCurve");
   bindFilter("filter-ceiling", "ceiling"); bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
 
@@ -19641,7 +19570,7 @@ function wireEvents() {
     const single = e.target.closest("[data-quiz-single]");
     if (single) {
       const f = single.dataset.quizSingle;
-      quizDraft[f] = f === "maxSetup" ? Number(single.dataset.val) : single.dataset.val;
+      quizDraft[f] = single.dataset.val;
       renderAll();
       return;
     }
@@ -20050,7 +19979,9 @@ function wireEvents() {
     const domain = document.getElementById("ch-domain").value;
     const setting = document.getElementById("ch-setting").value;
     const cost = document.getElementById("ch-cost").value;
-    const setupMinutes = Math.max(1, Number(document.getElementById("ch-setup").value) || 1);
+    const setup = document.getElementById("ch-setup").value || "quick";
+    const session = document.getElementById("ch-session").value || "flexible";
+    const learningCurve = document.getElementById("ch-learning-curve").value || "easy";
     const commitment = document.getElementById("ch-commitment").value;
     const social = document.getElementById("ch-social").value;
     const energy = document.getElementById("ch-energy").value;
@@ -20072,8 +20003,9 @@ function wireEvents() {
       setting,
       social,
       cost,
-      setupMinutes,
-      sessionMinutes: existing?.sessionMinutes || [5, 30],
+      setup,
+      session,
+      learningCurve,
       commitment,
       energy,
       mentalLoad,

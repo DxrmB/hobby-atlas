@@ -1,4 +1,7 @@
-import { escapeHtml, formatShortDate, formatEur, COST_LABELS, DOMAIN_META, PROJECT_STATUS_LABELS, domainColor } from "../utils.js";
+import {
+  escapeHtml, formatShortDate, formatEur, COST_LABELS, SETUP_SHORT, SESSION_SHORT,
+  LEARNING_CURVE_LABELS, DOMAIN_META, PROJECT_STATUS_LABELS, domainColor,
+} from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 import {
   getTopRecommendations, computeActivityStats, computeMonthlyRecap,
@@ -302,7 +305,10 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
       const rating = state.ratings[h.id] || 0;
       const isAct = (state.active || []).includes(h.id);
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
-      const meta = [COST_LABELS[h.cost] || h.cost, `${h.setupMinutes}m setup`];
+      const meta = [COST_LABELS[h.cost] || h.cost];
+      if (h.setup === "prep" || h.setup === "heavy") meta.push(SETUP_SHORT[h.setup] || h.setup);
+      else if (h.session && h.session !== "flexible") meta.push(SESSION_SHORT[h.session] || h.session);
+      else if (h.learningCurve) meta.push(`${LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve} start`);
       if (sessCount) meta.push(`${sessCount} sess`);
       return `
         <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
@@ -372,7 +378,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
           <div class="hairline-right">
-            <span class="hairline-meta tabular">${escapeHtml(COST_LABELS[h.cost] || h.cost)} · ${h.setupMinutes}m</span>
+            <span class="hairline-meta tabular">${escapeHtml(COST_LABELS[h.cost] || h.cost)}${h.setup && h.setup !== "quick" ? ` · ${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}` : (h.learningCurve ? ` · ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start` : "")}</span>
           </div>
         </div>`).join("")}</div>`
     : `<p class="bench-empty">Shortlist or rate at least one hobby to see related suggestions.</p>`;

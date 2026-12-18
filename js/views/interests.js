@@ -1,4 +1,4 @@
-import { escapeHtml, safeUrl, domainColor } from "../utils.js";
+import { escapeHtml, safeUrl, domainColor, SETUP_SHORT, LEARNING_CURVE_LABELS } from "../utils.js";
 
 export const INTEREST_FORMAT_LABELS = {
   podcast: "Podcast",
@@ -397,7 +397,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
         <div class="related-grid">
           ${relHobbies.map((h) => `<button type="button" class="related-card" data-open-hobby="${escapeHtml(h.id)}">
             <strong>${escapeHtml(h.name)}</strong>
-            <span><span class="domain-dot" style="background:${domainColor(h.domain)};display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:middle"></span>${escapeHtml(h.domain.split(",")[0])} · ${h.setupMinutes}m setup</span>
+            <span><span class="domain-dot" style="background:${domainColor(h.domain)};display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:middle"></span>${escapeHtml(h.domain.split(",")[0])}${h.setup && h.setup !== "quick" ? ` · ${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}` : (h.learningCurve ? ` · ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start` : "")}</span>
           </button>`).join("")}
         </div>
       </div>`

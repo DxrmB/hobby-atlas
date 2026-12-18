@@ -1,6 +1,8 @@
 import {
   DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS, COMMITMENT_LABELS, GEAR_LABELS,
-  PROJECT_STATUS_LABELS, escapeHtml, safeUrl, domainColor, formatSession, formatTimer, formatShortDate, formatEur,
+  SETUP_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_LABELS, SESSION_SHORT,
+  LEARNING_CURVE_LABELS, CEILING_LABELS, PROJECT_STATUS_LABELS,
+  escapeHtml, safeUrl, domainColor, formatTimer, formatShortDate, formatEur,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 import {
@@ -50,9 +52,10 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.commitment !== "all") pills.push({ key: "commitment", label: COMMITMENT_LABELS[filters.commitment] || filters.commitment });
   if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${filters.energy}` });
   if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Mental: ${filters.mentalLoad}` });
-  if (filters.maxSetup < 999) pills.push({ key: "maxSetup", label: `Setup ≤${filters.maxSetup}m` });
-  if (filters.maxSession < 999) pills.push({ key: "maxSession", label: `Session ≤${filters.maxSession}m` });
-  if (filters.ceiling !== "all") pills.push({ key: "ceiling", label: `Ceiling: ${filters.ceiling}` });
+  if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
+  if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Session: ${SESSION_SHORT[filters.session] || filters.session}` });
+  if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: `Curve: ${LEARNING_CURVE_LABELS[filters.learningCurve] || filters.learningCurve}` });
+  if (filters.ceiling !== "all") pills.push({ key: "ceiling", label: `Ceiling: ${CEILING_LABELS[filters.ceiling] || filters.ceiling}` });
   if (filters.tag) pills.push({ key: "tag", label: `#${filters.tag}` });
   if (filters.similarTo) {
     const src = allHobbies.find((h) => h.id === filters.similarTo);
@@ -109,7 +112,9 @@ export function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
           <div class="card-meta">
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
-            <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
+            ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
+            ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
+            ${h.learningCurve && h.skillCeiling ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
             ${ownedGearBadge}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
           </div>
@@ -123,38 +128,90 @@ export function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
     </article>`;
 }
 
-export function renderTableHtml(items, state) {
+export function renderListHtml(items, state, gearCtx = null, allHobbies = null) {
+  const showMatch = Boolean(state.quiz);
   const rows = items.map(({ hobby: h, quizMatch }) => {
     const isStarred = state.shortlisted.includes(h.id);
+    const isActive = (state.active || []).includes(h.id);
     const isTried = state.tried.includes(h.id);
     const isCompared = (state.compare || []).includes(h.id);
+    const rating = state.ratings[h.id] || 0;
     const domShort = DOMAIN_META[h.domain]?.short || h.domain;
+
+    const curveLabel = LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve || "Easy";
+    const ceilLabel = CEILING_LABELS[h.skillCeiling] || h.skillCeiling || "Deep";
+    const effortNotes = [];
+    if (h.setup === "prep" || h.setup === "heavy") effortNotes.push(SETUP_SHORT[h.setup] || h.setup);
+    if (h.session && h.session !== "flexible") effortNotes.push(SESSION_SHORT[h.session] || h.session);
+    if (h.mentalLoad === "high") effortNotes.push("High focus");
+    if (h.energy && h.energy !== "low") effortNotes.push("Physical");
+    if (h.commitment === "light") effortNotes.push("Routine");
+    else if (h.commitment === "ongoing") effortNotes.push("Ongoing");
+
+    const shared = gearCtx ? findSharedGearMatches(h, allHobbies || [], state, gearCtx) : null;
+    const statusChips = [];
+    if (isActive) statusChips.push(`<span class="list-tag is-active">Active</span>`);
+    if (shared && (shared.hasExplicitOwned || shared.matched.length > 0)) {
+      statusChips.push(`<span class="list-tag is-owned" title="Shared gear: ${escapeHtml(shared.matched.join(", ") || "owned")}">Gear ready</span>`);
+    }
+    if (rating) statusChips.push(`<span class="list-tag is-rating tabular">★ ${rating}/5</span>`);
+    if (showMatch && quizMatch) {
+      statusChips.push(`<span class="badge badge-match tabular" title="${escapeHtml((quizMatch.reasons || []).join(" · "))}">${quizMatch.score}%</span>`);
+    }
+
+    const secondaryParts = [
+      ...effortNotes.map((t) => `<span class="list-tag">${escapeHtml(t)}</span>`),
+      ...statusChips,
+    ];
+
+    const rowClasses = ["hobby-list-row"];
+    if (isStarred) rowClasses.push("shortlisted");
+    if (isActive) rowClasses.push("is-active-stack");
+    if (isCompared) rowClasses.push("compared");
+
     return `
-      <tr data-hobby-id="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-        <td>
-          <div class="table-hobby-cell">
-            ${renderHobbyIconTile(h, "icon-tile-sm")}
-            <div><div style="font-weight:600">${escapeHtml(h.name)}</div><div style="font-size:0.76rem;color:var(--muted)">${escapeHtml(h.tagline)}</div></div>
+      <article class="${rowClasses.join(" ")}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+        <div class="list-col-hobby">
+          ${renderHobbyIconTile(h, "icon-tile-sm")}
+          <div class="list-hobby-text">
+            <div class="list-hobby-title">${escapeHtml(h.name)}</div>
+            <div class="list-hobby-tagline">${escapeHtml(h.tagline)}</div>
           </div>
-        </td>
-        <td><span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span></td>
-        <td>${h.cost === "free" ? '<span class="badge badge-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>
-        <td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>
-        <td class="tabular">${Number(h.setupMinutes)}m</td>
-        <td class="tabular">${formatSession(h.sessionMinutes)}</td>
-        <td>${quizMatch ? `<span class="badge badge-match">${quizMatch.score}%</span>` : "—"}</td>
-        <td>
-          <div class="card-actions">
-            <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare" aria-pressed="${isCompared}">⇄</button>
-            <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist" aria-pressed="${isStarred}">★</button>
-            <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Tried" aria-pressed="${isTried}">✓</button>
-            <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss">✕</button>
-          </div>
-        </td>
-      </tr>`;
+        </div>
+        <div class="list-col-domain">
+          <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
+        </div>
+        <div class="list-col-cost">
+          ${h.cost === "free" ? '<span class="list-cost-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost)}
+        </div>
+        <div class="list-col-setting">
+          ${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}
+        </div>
+        <div class="list-col-effort">
+          <div class="list-effort-main">${escapeHtml(curveLabel)} → ${escapeHtml(ceilLabel)}</div>
+          ${secondaryParts.length ? `<div class="list-effort-tags">${secondaryParts.join("")}</div>` : ""}
+        </div>
+        <div class="list-col-actions card-actions">
+          <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
+          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
+          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
+          <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+        </div>
+      </article>`;
   }).join("");
 
-  return `<div class="table-wrap"><table class="hobby-table"><thead><tr><th>Hobby</th><th>Domain</th><th>Cost</th><th>Setting</th><th>Setup</th><th>Session</th><th>Match</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `
+    <div class="hobby-list" role="region" aria-label="Hobbies list">
+      <div class="hobby-list-head" aria-hidden="true">
+        <div>Hobby</div>
+        <div>Domain</div>
+        <div>Cost</div>
+        <div>Setting</div>
+        <div>Effort &amp; Time</div>
+        <div style="text-align:right">Actions</div>
+      </div>
+      ${rows}
+    </div>`;
 }
 
 export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = []) {
@@ -165,14 +222,14 @@ export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = []) {
     return;
   }
   emptyEl.classList.add("hidden");
-  if (state.viewLayout === "table") {
-    gridEl.className = "";
-    gridEl.innerHTML = renderTableHtml(items, state);
-    return;
-  }
   const hasGearSignals = (state.gearInventory || []).some((g) => g.status === "owned") || (state.active || []).length > 0 || (state.tried || []).length > 0;
   const gearCtx = hasGearSignals ? getOwnedGearContext(allHobbies.length ? allHobbies : items.map((x) => x.hobby), state) : null;
-  gridEl.className = state.viewLayout === "compact" ? "hobby-grid compact" : "hobby-grid";
+  if (state.viewLayout === "list") {
+    gridEl.className = "";
+    gridEl.innerHTML = renderListHtml(items, state, gearCtx, allHobbies);
+    return;
+  }
+  gridEl.className = "hobby-grid";
   gridEl.innerHTML = items.map((it) => renderCardHtml(it, state, gearCtx, allHobbies)).join("");
 }
 
@@ -280,7 +337,13 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
   const relatedHobbies = (hobby.related || []).map((id) => hobbyById.get(id)).filter(Boolean);
   const relatedHtml = relatedHobbies.length
-    ? relatedHobbies.map((rh) => `<button class="related-card" data-open-related="${escapeHtml(rh.id)}"><strong>${escapeHtml(rh.name)}</strong><span>${escapeHtml(COST_LABELS[rh.cost] || rh.cost)} · ${rh.setupMinutes}m setup</span></button>`).join("")
+    ? relatedHobbies.map((rh) => {
+        const metaParts = [COST_LABELS[rh.cost] || rh.cost];
+        if (rh.setup === "prep" || rh.setup === "heavy") metaParts.push(SETUP_SHORT[rh.setup] || rh.setup);
+        else if (rh.session && rh.session !== "flexible") metaParts.push(SESSION_SHORT[rh.session] || rh.session);
+        else if (rh.learningCurve) metaParts.push(`${LEARNING_CURVE_LABELS[rh.learningCurve] || rh.learningCurve} start`);
+        return `<button class="related-card" data-open-related="${escapeHtml(rh.id)}"><strong>${escapeHtml(rh.name)}</strong><span>${escapeHtml(metaParts.join(" · "))}</span></button>`;
+      }).join("")
     : `<span style="color:var(--muted);font-size:0.82rem">No linked hobbies yet.</span>`;
 
   const timerActive = timerState.hobbyId === hobby.id;
@@ -300,11 +363,14 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
       <div class="spec-box"><div class="spec-k">Cost Tier</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
-      <div class="spec-box"><div class="spec-k">Setup Friction</div><div class="spec-v tabular">${hobby.setupMinutes} min</div></div>
-      <div class="spec-box"><div class="spec-k">Session Length</div><div class="spec-v tabular">${formatSession(hobby.sessionMinutes)}</div></div>
+      <div class="spec-box"><div class="spec-k">Setup</div><div class="spec-v">${escapeHtml(SETUP_LABELS[hobby.setup] || hobby.setup || "Quick (<10m)")}</div></div>
+      <div class="spec-box"><div class="spec-k">Session</div><div class="spec-v">${escapeHtml(SESSION_LABELS[hobby.session] || hobby.session || "Flexible (drop-in)")}</div></div>
+      <div class="spec-box"><div class="spec-k">Learning Curve</div><div class="spec-v">${escapeHtml(LEARNING_CURVE_LABELS[hobby.learningCurve] || hobby.learningCurve || "Easy")}</div></div>
+      <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(CEILING_LABELS[hobby.skillCeiling] || hobby.skillCeiling)}</div></div>
       <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
-      <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(hobby.commitment)}</div></div>
-      <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(hobby.skillCeiling)}</div></div>
+      <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(COMMITMENT_LABELS[hobby.commitment] || hobby.commitment)}</div></div>
+      <div class="spec-box"><div class="spec-k">Energy</div><div class="spec-v">${escapeHtml(hobby.energy)}</div></div>
+      <div class="spec-box"><div class="spec-k">Mental Load</div><div class="spec-v">${escapeHtml(hobby.mentalLoad)}</div></div>
     </div>
     <div class="cost-breakdown-bar">
       <div class="cost-breakdown-item"><span class="spec-k">Est. startup</span><strong class="tabular">${escapeHtml(costInfo.startup)}</strong></div>
@@ -385,7 +451,7 @@ export function renderCompareModalBody(container, hobbies, state) {
     container.innerHTML = `<div class="empty-state">Select 2 to 4 hobbies with the ⇄ button to compare them side by side.</div>`;
     return;
   }
-  const minSetup = Math.min(...hobbies.map((h) => Number(h.setupMinutes) || 999));
+  const minSetup = Math.min(...hobbies.map((h) => SETUP_ORDER[h.setup] ?? 9));
   const minCost = Math.min(...hobbies.map((h) => COST_ORDER[h.cost] ?? 9));
 
   const headerCols = hobbies.map((h) => `
@@ -416,11 +482,12 @@ export function renderCompareModalBody(container, hobbies, state) {
           })}
           ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
           ${row("Monthly Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).monthly)}</td>`)}
-          ${row("Setup Time", (h) => {
-            const best = Number(h.setupMinutes) === minSetup && hobbies.length > 1;
-            return `<td class="tabular ${best ? "compare-best" : ""}">${Number(h.setupMinutes)} min</td>`;
+          ${row("Setup", (h) => {
+            const best = (SETUP_ORDER[h.setup] ?? 9) === minSetup && hobbies.length > 1;
+            return `<td class="${best ? "compare-best" : ""}">${escapeHtml(SETUP_LABELS[h.setup] || h.setup || "Quick (<10m)")}</td>`;
           })}
-          ${row("Session", (h) => `<td class="tabular">${formatSession(h.sessionMinutes)}</td>`)}
+          ${row("Session", (h) => `<td>${escapeHtml(SESSION_LABELS[h.session] || h.session || "Flexible (drop-in)")}</td>`)}
+          ${row("Learning Curve", (h) => `<td>${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve || "Easy")}</td>`)}
           ${row("Typical Week", (h) => `<td>${escapeHtml(getHobbyMomentum(h).typicalWeek)}</td>`)}
           ${row("Setting", (h) => `<td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>`)}
           ${row("Commitment", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.commitment)}</td>`)}

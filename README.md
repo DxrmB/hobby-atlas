@@ -3,7 +3,7 @@
 Local-first catalog of **200 hobbies** across 8 domains with faceted filtering, swipe triage, weighted matching, side-by-side comparison, 10-minute action steps, session timer, and activity logging. Zero accounts and offline-capable.
 
 ## Features
-- **Explore**: Search, 13 filter facets (status, domain, cost, gear readiness, setting, setup time, session length, commitment, physical energy, mental load, social mode, skill ceiling, tags), quick presets, custom saved filter views, similarity search (`Find Similar`), and grid/compact/table layouts.
+- **Explore**: Search, 14 filter facets (status, domain, cost, gear readiness, setting, setup, session, learning curve, commitment, physical energy, mental load, social mode, skill ceiling, tags), quick presets, custom saved filter views, similarity search (`Find Similar`), and grid/list layouts.
 - **Compare**: Select up to 4 hobbies (`⇄`) for side-by-side comparison across cost, setup friction, session length, load, gear, and first steps.
 - **Triage**: Keyboard (`←/↓/↑/→/Z`) and touch-swipe sorting deck synced with active Explore filters.
 - **Match Quiz**: Client-side 7-factor weighted scorer with top-match preview and direct top-3 comparison.
