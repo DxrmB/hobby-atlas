@@ -2,6 +2,7 @@ import {
   DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS, COMMITMENT_LABELS, GEAR_LABELS,
   escapeHtml, safeUrl, domainColor, formatSession, formatTimer, formatShortDate,
 } from "../utils.js";
+import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 import { QUICK_PRESETS } from "../engine.js";
 
 export function renderPresets(container, activePresetId, savedPresets = []) {
@@ -18,7 +19,7 @@ export function renderDomainStrip(container, _allHobbies, _state, activeDomain) 
   if (!container) return;
   const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all">All domains</button>`;
   const domChips = Object.entries(DOMAIN_META).map(([dom, meta]) => {
-    return `<button class="chip ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</button>`;
+    return `<button class="chip chip-domain ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}" style="--c:${meta.color}"><span class="domain-chip-icon" aria-hidden="true">${renderDomainIcon(dom)}</span><span>${escapeHtml(meta.short)}</span></button>`;
   }).join("");
   container.innerHTML = allChip + domChips;
 }
@@ -72,35 +73,41 @@ export function renderCardHtml(item, state) {
   const rating = state.ratings[h.id] || 0;
   const domShort = DOMAIN_META[h.domain]?.short || h.domain;
 
-  const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}% match</span>` : "";
+  const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}%</span>` : "";
   const costBadge = h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
   const reasonBanner = affinity && !isStarred ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
 
   return `
-    <article class="card ${isStarred ? "shortlisted" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+    <article class="card ${isStarred ? "shortlisted" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
       <div class="card-body">
         <div class="card-top">
-          <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
-          ${matchBadge}
+          <div class="card-identity">
+            ${renderHobbyIconTile(h)}
+            <span class="card-domain">${escapeHtml(domShort)}</span>
+          </div>
+          <div class="card-top-right">
+            ${matchBadge}
+            <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
+          </div>
         </div>
         <div class="card-heading">
           <h3 class="card-title">${escapeHtml(h.name)}</h3>
           <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
         ${reasonBanner}
-        <div class="card-meta">
-          ${costBadge}
-          <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
-          <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
-          <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
-          ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
+        <div class="card-bottom">
+          <div class="card-meta">
+            ${costBadge}
+            <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
+            <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
+            ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
+          </div>
+          <div class="card-actions">
+            <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
+            <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
+            <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+          </div>
         </div>
-      </div>
-      <div class="card-actions">
-        <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
-        <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
-        <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
-        <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
       </div>
     </article>`;
 }
@@ -113,7 +120,12 @@ export function renderTableHtml(items, state) {
     const domShort = DOMAIN_META[h.domain]?.short || h.domain;
     return `
       <tr data-hobby-id="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-        <td><div style="font-weight:600">${escapeHtml(h.name)}</div><div style="font-size:0.76rem;color:var(--muted)">${escapeHtml(h.tagline)}</div></td>
+        <td>
+          <div class="table-hobby-cell">
+            ${renderHobbyIconTile(h, "icon-tile-sm")}
+            <div><div style="font-weight:600">${escapeHtml(h.name)}</div><div style="font-size:0.76rem;color:var(--muted)">${escapeHtml(h.tagline)}</div></div>
+          </div>
+        </td>
         <td><span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span></td>
         <td>${h.cost === "free" ? '<span class="badge badge-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>
         <td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>
@@ -168,9 +180,14 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   const sessions = state.sessions.filter((s) => s.hobbyId === hobby.id);
 
   headerEl.innerHTML = `
-    <div class="card-domain" style="margin-bottom:5px"><span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}</div>
-    <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.55rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
-    <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>`;
+    <div class="drawer-head-row">
+      ${renderHobbyIconTile(hobby, "icon-tile-lg")}
+      <div class="drawer-head-text">
+        <div class="card-domain" style="margin-bottom:3px"><span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}</div>
+        <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
+        <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
+      </div>
+    </div>`;
 
   const stepsHtml = (hobby.firstTenMinutes || []).map((step, idx) => {
     const checked = doneSteps.has(idx);
@@ -267,10 +284,13 @@ export function renderCompareModalBody(container, hobbies, state) {
 
   const headerCols = hobbies.map((h) => `
     <td style="min-width:170px">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px">
-        <div>
-          <strong style="font-family:var(--font-display);font-size:1.05rem;font-weight:400">${escapeHtml(h.name)}</strong>
-          <div style="font-size:0.74rem;color:var(--muted);margin-top:2px">${escapeHtml(DOMAIN_META[h.domain]?.short || h.domain)}</div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+        <div class="table-hobby-cell">
+          ${renderHobbyIconTile(h, "icon-tile-sm")}
+          <div>
+            <strong style="font-family:var(--font-sans);font-size:0.92rem;font-weight:650">${escapeHtml(h.name)}</strong>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:2px">${escapeHtml(DOMAIN_META[h.domain]?.short || h.domain)}</div>
+          </div>
         </div>
         <button class="icon-btn dismiss" data-compare-remove="${escapeHtml(h.id)}" title="Remove from compare" aria-label="Remove">✕</button>
       </div>

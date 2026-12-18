@@ -1,8 +1,8 @@
-const CACHE_NAME = "hobby-atlas-v10";
+const CACHE_NAME = "hobby-atlas-v11";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./styles/tokens.css", "./styles/layout.css", "./styles/components.css",
-  "./js/main.js", "./js/utils.js", "./js/state.js", "./js/engine.js",
+  "./js/main.js", "./js/utils.js", "./js/icons.js", "./js/state.js", "./js/engine.js",
   "./js/views/catalog.js", "./js/views/triage.js", "./js/views/quiz.js", "./js/views/bench.js", "./js/views/interests.js", "./js/views/directory.js",
   "./data/hobbies.json", "./data/directory.json", "./data/interests.json",
 ];

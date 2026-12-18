@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Validate data/hobbies.json schema, IDs, URLs, and related-hobby graph."""
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "hobbies.json"
 INTERESTS_DATA = ROOT / "data" / "interests.json"
+ICONS_JS = ROOT / "js" / "icons.js"
 
 VALID_DOMAINS = {
     "Logic, Math & Computing",
@@ -27,9 +29,21 @@ VALID_CEILINGS = {"casual", "deep", "infinite"}
 VALID_INTEREST_CADENCES = {"timeless", "news-driven"}
 VALID_INTEREST_FORMATS = {"podcast", "documentary", "video-essay", "book", "essay", "article", "film", "newsletter", "live-feed", "community", "oral-history"}
 
+def load_valid_icons() -> set[str]:
+    if not ICONS_JS.exists():
+        return set()
+    src = ICONS_JS.read_text(encoding="utf-8")
+    match = re.search(r"export const ICONS\s*=\s*\{([\s\S]*?)\n\};", src)
+    if not match:
+        return set()
+    return set(re.findall(r'^\s*["\']([a-z0-9-]+)["\']\s*:', match.group(1), flags=re.MULTILINE))
+
 def main():
     items = json.loads(DATA.read_text(encoding="utf-8"))
+    valid_icons = load_valid_icons()
     errors = []
+    if ICONS_JS.exists() and not valid_icons:
+        errors.append("Could not parse icon keys from js/icons.js")
     ids = [h.get("id") for h in items]
     if len(ids) != len(set(ids)):
         errors.append("Duplicate IDs found")
@@ -39,6 +53,12 @@ def main():
         hid = h.get("id", f"index-{i}")
         if h.get("domain") not in VALID_DOMAINS:
             errors.append(f"{hid}: invalid domain {h.get('domain')}")
+        if "icon" in h:
+            icon_val = h.get("icon")
+            if not isinstance(icon_val, str) or not icon_val.strip():
+                errors.append(f"{hid}: icon must be a non-empty string")
+            elif valid_icons and icon_val not in valid_icons:
+                errors.append(f"{hid}: unknown icon '{icon_val}' (not in js/icons.js ICONS)")
         if h.get("setting") not in VALID_SETTINGS:
             errors.append(f"{hid}: invalid setting")
         if h.get("social") not in VALID_SOCIAL:

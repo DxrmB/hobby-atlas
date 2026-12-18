@@ -1,4 +1,5 @@
 import { COST_LABELS, SETTING_LABELS, escapeHtml, domainColor, formatSession } from "../utils.js";
+import { renderHobbyIconTile } from "../icons.js";
 
 export function getTriageQueue(filteredItems, state) {
   return filteredItems.map((it) => it.hobby).filter(
@@ -69,9 +70,12 @@ export function renderTriageView(container, filteredItems, allHobbies, state, ha
             <span class="card-domain"><span class="domain-dot" style="background:${domainColor(current.domain)}"></span>${escapeHtml(current.domain)}</span>
             <span class="triage-meta-inline tabular">${metaItems.join(' <span class="dot-sep">·</span> ')}</span>
           </div>
-          <div class="triage-heading">
-            <h3 class="triage-title">${escapeHtml(current.name)}</h3>
-            <p class="triage-tagline">${escapeHtml(current.tagline)}</p>
+          <div class="triage-heading-row">
+            ${renderHobbyIconTile(current, "icon-tile-lg")}
+            <div class="triage-heading">
+              <h3 class="triage-title">${escapeHtml(current.name)}</h3>
+              <p class="triage-tagline">${escapeHtml(current.tagline)}</p>
+            </div>
           </div>
           <p class="triage-summary">${escapeHtml(current.summary)}</p>
           <div class="triage-steps">

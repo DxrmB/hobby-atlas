@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import {
   DOMAIN_META, escapeHtml, csvCell, safeUrl, formatSession, formatTimer,
 } from "../js/utils.js";
+import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, UndoStack,
 } from "../js/state.js";
@@ -164,6 +165,7 @@ test("views render cleanly and escape untrusted content", () => {
   const card = renderCardHtml(firstHobbyItem, state);
   assert.ok(card.includes('data-action="compare"'));
   assert.ok(card.includes('aria-pressed="true"'));
+  assert.ok(card.includes("hobby-icon-tile"), "card should render inline SVG hobby icon tile");
   assert.ok(!card.includes("card-cover"), "card should not render removed cover placeholder");
   assert.ok(!card.includes("cover-glyph"), "card should not render removed cover glyph");
 
@@ -191,6 +193,24 @@ test("views render cleanly and escape untrusted content", () => {
   const quizBox = { innerHTML: "" };
   renderQuizView(quizBox, getQuizDraft(state), hobbies, state);
   assert.ok(quizBox.innerHTML.includes("data-quiz-compare-top"));
+  assert.ok(quizBox.innerHTML.includes("quiz-stage"), "default quiz without saved profile should show guided step stage");
+
+  const quizWithProfile = { ...state, quiz: getQuizDraft(state) };
+  renderQuizView(quizBox, getQuizDraft(quizWithProfile), hobbies, quizWithProfile);
+  assert.ok(quizBox.innerHTML.includes("quiz-results"), "quiz with saved profile should show results showcase");
+  assert.ok(quizBox.innerHTML.includes("data-quiz-dismiss"));
+  assert.ok(quizBox.innerHTML.includes("data-quiz-compare-top"));
+  assert.ok(quizBox.innerHTML.includes("hobby-icon-tile"));
+});
+
+test("every hobby maps to a valid inline SVG icon", () => {
+  for (const h of hobbies) {
+    assert.ok(h.icon && Object.hasOwn(ICONS, h.icon), `missing or unknown icon '${h.icon}' on ${h.id}`);
+    assert.equal(getHobbyIconName(h), h.icon);
+  }
+  const tile = renderHobbyIconTile({ domain: "Outdoors & Nature", icon: "compass" }, "icon-tile-sm");
+  assert.ok(tile.includes("hobby-icon-tile") && tile.includes("icon-tile-sm") && tile.includes("<svg"));
+  assert.ok(renderIcon("nonexistent-fallback").includes("<svg"));
 });
 
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
@@ -404,7 +424,7 @@ test("local static HTTP server serves core app assets with HTTP 200", async () =
     const paths = [
       "/index.html", "/manifest.json", "/sw.js",
       "/styles/tokens.css", "/styles/layout.css", "/styles/components.css",
-      "/js/main.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/interests.js", "/js/views/directory.js",
+      "/js/main.js", "/js/icons.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/interests.js", "/js/views/directory.js",
       "/data/hobbies.json", "/data/interests.json", "/data/directory.json",
     ];
     for (const p of paths) {

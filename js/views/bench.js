@@ -1,4 +1,5 @@
 import { escapeHtml, formatShortDate, COST_LABELS, DOMAIN_META, domainColor } from "../utils.js";
+import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 import { getTopRecommendations, computeActivityStats } from "../engine.js";
 
 function renderHeatmapHtml(sessions) {
@@ -42,8 +43,8 @@ function renderDomainCoverageHtml(allHobbies, state) {
     const pct = items.length ? Math.round((triedCount / items.length) * 100) : 0;
 
     return `
-      <button type="button" class="domain-cov-row" data-bench-domain="${escapeHtml(dom)}">
-        <span class="domain-cov-name"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</span>
+      <button type="button" class="domain-cov-row" data-bench-domain="${escapeHtml(dom)}" style="--c:${meta.color}">
+        <span class="domain-cov-name"><span class="domain-chip-icon" aria-hidden="true">${renderDomainIcon(dom)}</span>${escapeHtml(meta.short)}</span>
         <span class="domain-cov-track"><span class="domain-cov-fill" style="width:${pct}%;background:${meta.color}"></span></span>
         <span class="hairline-meta tabular">${pct}%${starCount ? ` · ★${starCount}` : ""}${mins ? ` · ${mins}m` : ""}</span>
       </button>`;
@@ -74,7 +75,7 @@ function renderInProgressHtml(allHobbies, state) {
           <div class="hairline-row bench-row">
             <div class="hairline-main" data-open-hobby="${escapeHtml(e.hobby.id)}" tabindex="0" role="button">
               <div class="hairline-title-line">
-                <span class="domain-dot" style="background:${domainColor(e.hobby.domain)}"></span>
+                ${renderHobbyIconTile(e.hobby, "icon-tile-xs")}
                 <span class="hairline-title">${escapeHtml(e.hobby.name)}</span>
                 <span class="badge tabular">${e.doneCount}/${e.total}</span>
               </div>
@@ -108,7 +109,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
         <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
           <div class="hairline-main">
             <div class="hairline-title-line">
-              <span class="domain-dot" style="background:${domainColor(h.domain)}"></span>
+              ${renderHobbyIconTile(h, "icon-tile-xs")}
               <span class="hairline-title">${escapeHtml(h.name)}</span>
               ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
             </div>
@@ -163,7 +164,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
         <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
           <div class="hairline-main">
             <div class="hairline-title-line">
-              <span class="domain-dot" style="background:${domainColor(h.domain)}"></span>
+              ${renderHobbyIconTile(h, "icon-tile-xs")}
               <span class="hairline-title">${escapeHtml(h.name)}</span>
               <span class="micro-badge">${escapeHtml(reason)}</span>
             </div>

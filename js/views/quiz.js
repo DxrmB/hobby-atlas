@@ -1,5 +1,6 @@
-import { DOMAIN_META, escapeHtml } from "../utils.js";
+import { DOMAIN_META, COST_LABELS, SETTING_LABELS, escapeHtml, formatSession } from "../utils.js";
 import { scoreHobbyForQuiz } from "../engine.js";
+import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
 const DEFAULT_QUIZ = {
   maxCost: "free",
@@ -11,70 +12,325 @@ const DEFAULT_QUIZ = {
   domains: [],
 };
 
+export const QUIZ_STEPS = [
+  {
+    field: "maxCost",
+    type: "single",
+    shortLabel: "Budget",
+    question: "What’s your starting budget?",
+    subtitle: "Choose what fits right now — you can always broaden it later.",
+    options: [
+      { val: "free", label: "Strictly Free", sub: "Use what you own", icon: "wallet" },
+      { val: "low", label: "Low (<€30)", sub: "Small starter items", icon: "coins" },
+      { val: "moderate", label: "Moderate (<€150)", sub: "Mid-range gear", icon: "sparkles" },
+      { val: "high", label: "No Limit", sub: "All cost tiers", icon: "globe" },
+    ],
+  },
+  {
+    field: "settings",
+    type: "multi",
+    shortLabel: "Setting",
+    question: "Where would you like to do it?",
+    subtitle: "Pick as many as you like.",
+    options: [
+      { val: "on-screen", label: "On-Screen", sub: "Browser, PC, or phone", icon: "terminal" },
+      { val: "indoors", label: "Indoors Offline", sub: "Away from screens", icon: "home" },
+      { val: "outdoors", label: "Outdoors", sub: "Walks, parks, fresh air", icon: "trees" },
+      { val: "hybrid", label: "Hybrid", sub: "Screen plus hands-on", icon: "layers" },
+    ],
+  },
+  {
+    field: "maxSetup",
+    type: "single",
+    shortLabel: "Setup",
+    question: "How much setup are you up for?",
+    subtitle: "Choose what fits right now before a typical session.",
+    options: [
+      { val: "1", label: "Instant (≤1m)", sub: "Zero prep, start now", icon: "zap" },
+      { val: "3", label: "Fast (≤3m)", sub: "Brief setup", icon: "timer" },
+      { val: "10", label: "Moderate (≤10m)", sub: "Getting tools out", icon: "clock" },
+      { val: "999", label: "Any Setup", sub: "No prep limit", icon: "compass" },
+    ],
+  },
+  {
+    field: "commitment",
+    type: "single",
+    shortLabel: "Commitment",
+    question: "What kind of commitment feels good?",
+    subtitle: "Choose what fits right now — casual drop-in or a longer arc.",
+    options: [
+      { val: "zero", label: "Zero", sub: "Pick up & stop anytime", icon: "feather" },
+      { val: "light", label: "Light Routine", sub: "Occasional practice", icon: "clock" },
+      { val: "ongoing", label: "Ongoing", sub: "Multi-session build", icon: "award" },
+      { val: "any", label: "No Preference", sub: "Any cadence works", icon: "mountain" },
+    ],
+  },
+  {
+    field: "vibe",
+    type: "single",
+    shortLabel: "Activity",
+    question: "What kind of energy are you after?",
+    subtitle: "Choose what fits right now.",
+    options: [
+      { val: "sharp-logic", label: "Logic & Puzzles", sub: "Strategy and systems", icon: "brain" },
+      { val: "chill-unwind", label: "Calm & Low-Strain", sub: "Easy wind-down", icon: "wind" },
+      { val: "tactile-hands", label: "Hands-On", sub: "Craft, fixing, food", icon: "hand" },
+      { val: "active-body", label: "Active", sub: "Movement and skill", icon: "activity" },
+      { val: "any", label: "Mixed", sub: "Open to anything", icon: "sparkles" },
+    ],
+  },
+  {
+    field: "social",
+    type: "single",
+    shortLabel: "Social",
+    question: "Solo or with others?",
+    subtitle: "Choose what fits right now.",
+    options: [
+      { val: "solo", label: "Solo", sub: "Independent focus", icon: "user" },
+      { val: "group", label: "Social / Group", sub: "Shared with others", icon: "users" },
+      { val: "any", label: "Either", sub: "No preference", icon: "globe" },
+    ],
+  },
+  {
+    field: "domains",
+    type: "multi",
+    optional: true,
+    dense: true,
+    shortLabel: "Domains",
+    question: "Any domains you’re drawn to?",
+    subtitle: "Optional — pick as many as you like, or skip straight to your matches.",
+    options: Object.entries(DOMAIN_META).map(([dom, meta]) => ({
+      val: dom,
+      label: meta.short,
+      sub: "",
+      domain: dom,
+    })),
+  },
+];
+
 export function getQuizDraft(state) {
-  return state.quiz ? structuredClone(state.quiz) : structuredClone(DEFAULT_QUIZ);
+  return state?.quiz ? structuredClone(state.quiz) : structuredClone(DEFAULT_QUIZ);
 }
 
-export function renderQuizView(container, draft, allHobbies, state) {
-  const preview = allHobbies
-    .filter((h) => !state.dismissed.includes(h.id))
+function rankHobbies(allHobbies, draft, state) {
+  const dismissed = new Set(Array.isArray(state?.dismissed) ? state.dismissed : []);
+  return (allHobbies || [])
+    .filter((h) => !dismissed.has(h.id))
     .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft) }))
-    .sort((a, b) => b.score - a.score || a.hobby.setupMinutes - b.hobby.setupMinutes)
-    .slice(0, 5);
+    .sort((a, b) => b.score - a.score || a.hobby.setupMinutes - b.hobby.setupMinutes);
+}
 
-  const singleOpts = (field, options) => options.map(
-    (o) => `<button type="button" class="quiz-opt ${String(draft[field]) === String(o.val) ? "selected" : ""}" data-quiz-single="${field}" data-val="${escapeHtml(o.val)}"><strong>${escapeHtml(o.label)}</strong><span>${escapeHtml(o.sub)}</span></button>`
-  ).join("");
+function formatStepSummary(step, draft) {
+  if (step.type === "single") {
+    const match = step.options.find((o) => String(o.val) === String(draft[step.field]));
+    return match ? match.label : "Any";
+  }
+  const selected = Array.isArray(draft[step.field]) ? draft[step.field] : [];
+  if (selected.length === 0) return step.optional ? "Any domain" : "Any";
+  const labels = selected.map((v) => step.options.find((o) => o.val === v)?.label || v);
+  if (labels.length <= 2) return labels.join(", ");
+  if (labels.length === step.options.length) return `All ${step.shortLabel.toLowerCase()}`;
+  return `${labels.length} selected`;
+}
 
-  const multiOpts = (field, options) => options.map((o) => {
-    const active = (draft[field] || []).includes(o.val);
-    return `<button type="button" class="quiz-opt ${active ? "selected" : ""}" data-quiz-multi="${field}" data-val="${escapeHtml(o.val)}"><strong>${escapeHtml(o.label)}</strong><span>${escapeHtml(o.sub)}</span></button>`;
+function renderStepView(step, stepIndex, draft, ranked, topThreeIds) {
+  const totalSteps = QUIZ_STEPS.length;
+  const pct = Math.round(((stepIndex + 1) / totalSteps) * 100);
+  const strongCount = ranked.filter((p) => p.score >= 70).length;
+  const topPick = ranked[0] || null;
+  const isFirst = stepIndex === 0;
+  const isLast = stepIndex === totalSteps - 1;
+
+  const dotsHtml = QUIZ_STEPS.map((s, i) => {
+    const cls = i === stepIndex ? "is-active" : (i < stepIndex ? "is-done" : "");
+    return `<button type="button" class="quiz-step-dot ${cls}" data-quiz-goto-step="${i}" aria-label="Go to step ${i + 1}: ${escapeHtml(s.shortLabel)}"${i === stepIndex ? ' aria-current="step"' : ""}></button>`;
   }).join("");
 
-  container.innerHTML = `
-    <div class="quiz-wrap">
-      <header class="view-bar">
-        <div class="view-bar-title">
-          <h1>Match Quiz</h1>
-          <span class="view-bar-meta">Weighted match across your preferences</span>
+  const optionsHtml = step.options.map((o) => {
+    const isSelected = step.type === "multi"
+      ? (Array.isArray(draft[step.field]) && draft[step.field].includes(o.val))
+      : String(draft[step.field]) === String(o.val);
+    const dataAttr = step.type === "multi"
+      ? `data-quiz-multi="${escapeHtml(step.field)}"`
+      : `data-quiz-single="${escapeHtml(step.field)}"`;
+    const iconHtml = o.domain ? renderDomainIcon(o.domain) : renderIcon(o.icon);
+
+    return `
+      <button type="button" class="quiz-option-card ${isSelected ? "selected" : ""}" ${dataAttr} data-val="${escapeHtml(o.val)}" aria-pressed="${isSelected}">
+        <span class="quiz-option-icon" aria-hidden="true">${iconHtml}</span>
+        <span class="quiz-option-copy">
+          <strong class="quiz-option-label">${escapeHtml(o.label)}</strong>
+          ${o.sub ? `<span class="quiz-option-sub">${escapeHtml(o.sub)}</span>` : ""}
+        </span>
+      </button>`;
+  }).join("");
+
+  const teaserText = topPick
+    ? `${strongCount > 0 ? `${strongCount} strong ${strongCount === 1 ? "match" : "matches"} so far` : `${ranked.length} hobbies ranked`} — Top pick: <strong>${escapeHtml(topPick.hobby.name)}</strong> <span class="tabular">(${topPick.score}%)</span>`
+    : "No remaining hobbies to match.";
+
+  const nextBtnHtml = isLast
+    ? `<button type="button" class="btn btn-solid quiz-nav-next" data-quiz-show-results="1">See My Matches →</button>`
+    : `<button type="button" class="btn btn-solid quiz-nav-next" data-quiz-next="1">Next →</button>`;
+
+  return `
+    <div class="quiz-stage">
+      <div class="quiz-stage-top">
+        <div class="quiz-stage-top-row">
+          <span class="quiz-step-indicator tabular">Step ${stepIndex + 1} of ${totalSteps}</span>
+          <div class="quiz-step-dots" role="navigation" aria-label="Quiz steps">
+            ${dotsHtml}
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm quiz-skip-btn" data-quiz-show-results="1">Skip to matches</button>
         </div>
-        <div class="view-bar-actions">
-          ${state.quiz ? `<button class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear profile</button>` : ""}
-          <button class="btn btn-sm btn-solid" data-quiz-apply="1">Apply &amp; Rank →</button>
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+
+      <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
+        ${step.optional ? `<span class="quiz-optional-pill">Optional</span>` : ""}
+        <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(step.question)}</h2>
+        <p class="quiz-stage-sub">${escapeHtml(step.subtitle)}</p>
+
+        <div class="quiz-option-grid ${step.dense ? "quiz-option-grid-dense" : ""}">
+          ${optionsHtml}
+        </div>
+      </section>
+
+      <div class="quiz-teaser-bar">
+        <p class="quiz-teaser-copy">${teaserText}</p>
+        <button type="button" class="btn btn-ghost btn-sm quiz-teaser-compare" data-quiz-compare-top="1" data-top-ids="${escapeHtml(topThreeIds)}"${ranked.length < 2 ? " disabled" : ""}>Compare Top 3</button>
+      </div>
+
+      <footer class="quiz-stage-nav">
+        <button type="button" class="btn btn-ghost quiz-nav-back" data-quiz-prev="1"${isFirst ? " disabled" : ""}>← Back</button>
+        ${nextBtnHtml}
+      </footer>
+    </div>`;
+}
+
+function renderResultsView(draft, ranked, topThreeIds, state) {
+  const topSix = ranked.slice(0, 6);
+  const shortlisted = new Set(Array.isArray(state?.shortlisted) ? state.shortlisted : []);
+  const totalRemaining = ranked.length;
+
+  const prefChipsHtml = QUIZ_STEPS.map((step, i) => `
+    <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${i}" title="Edit ${escapeHtml(step.shortLabel)}">
+      <span class="quiz-pref-key">${escapeHtml(step.shortLabel)}:</span>
+      <span class="quiz-pref-val">${escapeHtml(formatStepSummary(step, draft))}</span>
+    </button>`).join("");
+
+  const cardsHtml = topSix.length === 0
+    ? `
+      <div class="quiz-empty">
+        <h3>No matches left</h3>
+        <p>You’ve dismissed everything available right now. Retake the quiz or restore dismissed hobbies from My Bench.</p>
+        <button type="button" class="btn btn-solid" data-quiz-retake="1">Retake Quiz</button>
+      </div>`
+    : topSix.map(({ hobby: h, score, reasons }, idx) => {
+      const isTop = idx === 0;
+      const isStarred = shortlisted.has(h.id);
+      const domShort = DOMAIN_META[h.domain]?.short || h.domain;
+      const costBadge = h.cost === "free"
+        ? `<span class="badge badge-free">Free</span>`
+        : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
+      const reasonsHtml = Array.isArray(reasons) && reasons.length > 0
+        ? `
+          <div class="quiz-result-reasons">
+            <span class="quiz-result-label">Why it fits you</span>
+            <div class="quiz-reason-list">
+              ${reasons.map((r) => `<span class="quiz-reason-chip">${escapeHtml(r)}</span>`).join("")}
+            </div>
+          </div>`
+        : "";
+      const firstStep = Array.isArray(h.firstTenMinutes) && h.firstTenMinutes[0]
+        ? `
+          <div class="quiz-result-start">
+            <span class="quiz-result-label">First 10 minutes</span>
+            <p>${escapeHtml(h.firstTenMinutes[0])}</p>
+          </div>`
+        : "";
+
+      return `
+        <article class="quiz-result-card ${isTop ? "is-top" : ""}">
+          <div class="quiz-result-top">
+            <span class="quiz-rank-badge ${isTop ? "is-top" : ""} tabular">${isTop ? "#1 Best fit" : `#${idx + 1}`}</span>
+            <span class="badge badge-match tabular">${score}% match</span>
+          </div>
+
+          <div class="quiz-result-identity">
+            ${renderHobbyIconTile(h, "icon-tile-md")}
+            <div class="quiz-result-headings">
+              <span class="quiz-result-domain">${escapeHtml(domShort)}</span>
+              <h3 class="quiz-result-name">${escapeHtml(h.name)}</h3>
+              <p class="quiz-result-tagline">${escapeHtml(h.tagline)}</p>
+            </div>
+          </div>
+
+          ${reasonsHtml}
+
+          <div class="quiz-result-facts">
+            ${costBadge}
+            <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
+            <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
+            <span class="badge tabular">${escapeHtml(formatSession(h.sessionMinutes))}</span>
+          </div>
+
+          ${firstStep}
+
+          <div class="quiz-result-actions">
+            <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}">Open</button>
+            <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
+            <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}">✕ Not for me</button>
+          </div>
+        </article>`;
+    }).join("");
+
+  return `
+    <div class="quiz-results">
+      <header class="quiz-results-head">
+        <div class="quiz-results-title-wrap">
+          <h1 class="quiz-results-title">Your Top Matches</h1>
+          <p class="quiz-results-sub">Ranked from <span class="tabular">${totalRemaining}</span> ${totalRemaining === 1 ? "hobby" : "hobbies"} based on your preferences.</p>
+        </div>
+        <div class="quiz-results-actions">
+          <button type="button" class="btn btn-sm" data-quiz-retake="1">Retake Quiz</button>
+          <button type="button" class="btn btn-sm" data-quiz-compare-top="1" data-top-ids="${escapeHtml(topThreeIds)}"${ranked.length < 2 ? " disabled" : ""}>Compare Top 3</button>
+          <button type="button" class="btn btn-sm btn-solid" data-quiz-apply="1">Browse All Ranked →</button>
+          ${state?.quiz ? `<button type="button" class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear</button>` : ""}
         </div>
       </header>
 
-      <div class="quiz-shell">
-        <div class="quiz-questions">
-          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">1</span> Maximum starting budget</h3><div class="quiz-options">${singleOpts("maxCost", [{ val: "free", label: "Strictly Free", sub: "Use what you own" }, { val: "low", label: "Low (<€30)", sub: "Small starter items" }, { val: "moderate", label: "Moderate (<€150)", sub: "Mid-range gear" }, { val: "high", label: "No Limit", sub: "All cost tiers" }])}</div></div>
-          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">2</span> Preferred setting</h3><div class="quiz-options">${multiOpts("settings", [{ val: "on-screen", label: "On-Screen", sub: "Browser, PC, phone" }, { val: "indoors", label: "Indoors Offline", sub: "Away from screens" }, { val: "outdoors", label: "Outdoors", sub: "Walks, parks, air" }, { val: "hybrid", label: "Hybrid", sub: "Screen + physical" }])}</div></div>
-          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">3</span> Setup time tolerance</h3><div class="quiz-options">${singleOpts("maxSetup", [{ val: "1", label: "Instant (≤1m)", sub: "Zero prep" }, { val: "3", label: "Fast (≤3m)", sub: "Brief setup" }, { val: "10", label: "Moderate (≤10m)", sub: "Getting tools out" }, { val: "999", label: "Any Setup", sub: "No prep limit" }])}</div></div>
-          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">4</span> Commitment level</h3><div class="quiz-options">${singleOpts("commitment", [{ val: "zero", label: "Zero", sub: "Pick up & stop" }, { val: "light", label: "Light Routine", sub: "Occasional practice" }, { val: "ongoing", label: "Ongoing", sub: "Multi-session build" }, { val: "any", label: "No Preference", sub: "Any cadence" }])}</div></div>
-          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">5</span> Activity type</h3><div class="quiz-options">${singleOpts("vibe", [{ val: "sharp-logic", label: "Logic & Puzzles", sub: "Strategy, systems" }, { val: "chill-unwind", label: "Calm & Low-Strain", sub: "Easy wind-down" }, { val: "tactile-hands", label: "Hands-On", sub: "Craft, fixing, food" }, { val: "active-body", label: "Active", sub: "Movement, skill" }, { val: "any", label: "Mixed", sub: "Open to all" }])}</div></div>
-          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">6</span> Social format</h3><div class="quiz-options">${singleOpts("social", [{ val: "solo", label: "Solo", sub: "Independent" }, { val: "group", label: "Social / Group", sub: "With others" }, { val: "any", label: "Either", sub: "No preference" }])}</div></div>
-          <div class="quiz-step"><h3 class="quiz-q"><span class="quiz-num">7</span> Preferred domains <span class="quiz-opt-note">optional</span></h3><div class="quiz-options quiz-options-dense">${multiOpts("domains", Object.entries(DOMAIN_META).map(([dom, meta]) => ({ val: dom, label: meta.short, sub: "" })))}</div></div>
-        </div>
-
-        <aside class="quiz-preview" aria-label="Live top matches">
-          <div class="quiz-preview-head">
-            <h3>Top Matches</h3>
-            <span class="hairline-meta">Live</span>
-          </div>
-          <div class="hairline-list quiz-match-list">
-            ${preview.map((p) => `
-              <button type="button" class="quiz-match-row" data-open-hobby="${escapeHtml(p.hobby.id)}">
-                <div class="quiz-match-info">
-                  <strong>${escapeHtml(p.hobby.name)}</strong>
-                  <span>${escapeHtml(p.reasons.slice(0, 2).join(" · "))}</span>
-                </div>
-                <span class="badge badge-match tabular">${p.score}%</span>
-              </button>`).join("")}
-          </div>
-          <div class="quiz-preview-actions">
-            <button class="btn btn-sm btn-solid" style="width:100%" data-quiz-apply="1">Save &amp; Rank Catalog →</button>
-            <button class="btn btn-sm" style="width:100%" data-quiz-compare-top="1" data-top-ids="${escapeHtml(preview.slice(0, 3).map((p) => p.hobby.id).join(","))}">Compare Top 3</button>
-          </div>
-        </aside>
+      <div class="quiz-pref-chips" aria-label="Your quiz preferences">
+        ${prefChipsHtml}
       </div>
+
+      <div class="quiz-results-grid">
+        ${cardsHtml}
+      </div>
+
+      <section class="quiz-results-cta">
+        <div class="quiz-results-cta-copy">
+          <h3>Want to dig deeper?</h3>
+          <p>See every matching hobby in the full catalog, sorted by fit and ready to filter.</p>
+        </div>
+        <button type="button" class="btn btn-solid" data-quiz-apply="1">Browse all ${totalRemaining} ${totalRemaining === 1 ? "hobby" : "hobbies"} ranked by match →</button>
+      </section>
     </div>`;
+}
+
+export function renderQuizView(container, draft, allHobbies, state, ui = {}) {
+  const phase = ui?.phase === "step" || ui?.phase === "results"
+    ? ui.phase
+    : (state?.quiz ? "results" : "step");
+  const rawStep = Number.isInteger(ui?.stepIndex) ? ui.stepIndex : 0;
+  const stepIndex = Math.max(0, Math.min(QUIZ_STEPS.length - 1, rawStep));
+
+  const ranked = rankHobbies(allHobbies, draft, state);
+  const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
+
+  container.innerHTML = phase === "results"
+    ? renderResultsView(draft, ranked, topThreeIds, state)
+    : renderStepView(QUIZ_STEPS[stepIndex], stepIndex, draft, ranked, topThreeIds);
 }

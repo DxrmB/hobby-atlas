@@ -24,6 +24,7 @@ def build(output_path: Path = OUT):
 
     js_order = [
         ROOT / "js" / "utils.js",
+        ROOT / "js" / "icons.js",
         ROOT / "js" / "state.js",
         ROOT / "js" / "engine.js",
         ROOT / "js" / "views" / "catalog.js",

@@ -24,20 +24,26 @@
       </div>
       <nav class="mode-nav" aria-label="Primary Views">
         <button class="nav-tab active" data-view-tab="explore">Explore</button>
+        <button class="nav-tab nav-tab-quiz" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="triage">Triage</button>
-        <button class="nav-tab" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
         <button class="nav-tab" data-view-tab="interests">Interests</button>
       </nav>
     </div>
     <div class="topbar-right">
-      <button id="pick-btn" class="btn btn-solid">Pick one</button>
-      <button id="cmd-btn" class="btn btn-ghost" title="Command Palette (Ctrl+K)"><span class="btn-ghost-label">Commands</span> <kbd>⌘K</kbd></button>
-      <button id="add-btn" class="btn btn-ghost">+ Add</button>
-      <button id="dismissed-btn" class="btn btn-ghost">Dismissed (<span id="dismissed-count" class="tabular">0</span>)</button>
-      <button id="io-btn" class="btn btn-ghost">Backup</button>
-      <button id="shortcuts-btn" class="btn btn-ghost" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
-      <button id="theme-toggle" class="btn btn-ghost" title="Toggle theme" aria-label="Toggle theme">☾</button>
+      <button id="pick-btn" class="btn btn-solid btn-sm">Pick one</button>
+      <button id="theme-toggle" class="btn btn-ghost btn-icon-sq" title="Toggle theme" aria-label="Toggle theme">☾</button>
+      <div class="more-menu-wrap">
+        <button id="more-menu-btn" class="btn btn-ghost btn-icon-sq" type="button" title="More actions" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">⋯</button>
+        <div id="more-menu" class="more-menu hidden" role="menu" aria-label="More actions">
+          <button id="cmd-btn" class="more-menu-item" role="menuitem" type="button"><span>Commands</span><kbd>⌘K</kbd></button>
+          <button id="add-btn" class="more-menu-item" role="menuitem" type="button"><span>+ Add Custom Hobby</span></button>
+          <button id="dismissed-btn" class="more-menu-item" role="menuitem" type="button"><span>Dismissed</span><span id="dismissed-count" class="nav-pill tabular">0</span></button>
+          <div class="more-menu-sep" role="separator"></div>
+          <button id="io-btn" class="more-menu-item" role="menuitem" type="button"><span>Backup &amp; Export</span></button>
+          <button id="shortcuts-btn" class="more-menu-item" role="menuitem" type="button"><span>Keyboard Shortcuts</span><kbd>?</kbd></button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -45,6 +51,7 @@
     <div id="error-banner" class="banner hidden" role="alert"></div>
 
     <section class="view-panel" data-view-panel="explore">
+      <div id="quiz-banner" class="quiz-banner"></div>
       <section class="hero explore-hero">
         <div class="view-bar explore-view-bar">
           <div class="view-bar-title">
@@ -60,12 +67,19 @@
           </div>
         </div>
         <div id="domain-strip" class="domain-strip" aria-label="Filter by Domain"></div>
-        <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
       </section>
 
+      <div id="filter-backdrop" class="filter-backdrop" aria-hidden="true"></div>
       <div class="explore-shell">
-        <aside id="filter-rail" class="filter-rail" aria-label="Faceted Filters">
-          <div class="rail-head"><h2>Filters</h2><button id="reset-all-filters" class="btn btn-ghost btn-sm">Clear all</button></div>
+        <aside id="filter-rail" class="filter-rail" aria-label="Faceted Filters" aria-hidden="true">
+          <div class="rail-head">
+            <h2>Filters &amp; Presets</h2>
+            <div class="pill-group">
+              <button id="reset-all-filters" class="btn btn-ghost btn-sm">Clear all</button>
+              <button id="filter-close-btn" class="icon-btn" type="button" aria-label="Close filters">✕</button>
+            </div>
+          </div>
+          <div class="filter-group"><span class="filter-label">Quick Presets</span><div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div></div>
           <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All Domains</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
@@ -83,8 +97,18 @@
 
         <div class="explore-content">
           <div class="toolbar-row">
+            <div class="toolbar-left">
+              <button id="mobile-filter-btn" class="btn btn-sm mobile-filter-btn" type="button" aria-expanded="false" aria-controls="filter-rail">
+                <span>Filters</span>
+                <span id="filter-count-badge" class="nav-pill tabular hidden">0</span>
+              </button>
+              <div id="quick-toggles" class="quick-toggles">
+                <button type="button" class="chip chip-toggle" data-quick-free="1">Free</button>
+                <button type="button" class="chip chip-toggle" data-quick-fast="1">≤15m</button>
+              </div>
+              <div id="active-filters-bar" class="active-filters-bar"></div>
+            </div>
             <div class="toolbar-controls">
-              <button id="mobile-filter-btn" class="btn mobile-filter-btn">Filters</button>
               <select id="sort-select" class="select-inline select-compact" aria-label="Sort by">
                 <option value="recommended">Sort: Smart Rank</option>
                 <option value="match">Sort: Quiz Match %</option>
@@ -100,7 +124,6 @@
               </div>
             </div>
           </div>
-          <div id="active-filters-bar" class="active-filters-bar"></div>
           <div id="hobby-grid" class="hobby-grid" aria-live="polite"></div>
           <div id="empty-state" class="empty-state hidden">No hobbies match these filters. Clear a filter or restore dismissed items.</div>
         </div>
