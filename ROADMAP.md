@@ -51,9 +51,12 @@ Goal: Expand passive curiosity alongside the bigger hobby catalog.
 - Grown from 32 → **64** curated topics across all 6 themes (adding Horror sub-interests, regional folklore traditions, science/history/mind deep dives, and passive topics bridged from Explore) with **296** multi-format starter picks (zero Wikipedia-only entries) and updated Wave 2/3 hobby cross-links.
 - Continue deepening starter picks with more specific single-episode/documentary/book deep links and keep cross-links tight as the catalog evolves.
 
-## Phase 6 — Quality-of-Life & Cross-View Features
-- ✅ **Saved links / watch-read queue** for Interests (bookmark Starter Picks in drawer, track open/done in **Queue** tab, persisted in `state.interests.savedLinks`).
-- ✅ **Bidirectional cross-view recommendations**: Hobby drawer lists **Related Interests**, and followed/curious Interests boost their `relatedHobbies` in Explore Smart Rank and My Bench **Related Suggestions**.
-- ✅ **Backup summary** strip inside `#io-modal` showing tracked counts before export/import/reset.
+## Phase 6 — Quality-of-Life & Cross-View Features ✅
+- ✅ **Saved links / watch-read queue** for Interests (bookmark Starter Picks in drawer, track open/done in **Queue** tab, bulk **Mark all done** / **Clear done**, **Copy Markdown**, persisted in `state.interests.savedLinks`).
+- ✅ **Interest ratings (1–5 stars)** persisted in `state.interests.ratings`; boosts related hobby recommendations proportionally (even without explicit follow).
+- ✅ **Custom interest creation** (`+ New` button in Interests & Command Palette, persisted in `state.interests.custom`, full search/theme/queue/notes/delete support).
+- ✅ **"Pick for Me" Context Picker** modal wired to `pickContextHobby()` from Explore, My Bench, and Command Palette (`Ctrl+K`) — picks a hobby for your current time, energy, setting, Bench preference, and budget, with one-click 10-minute timer launch.
+- ✅ **Bidirectional cross-view recommendations**: Hobby drawer lists **Related Interests**, and followed/curious/rated Interests boost their `relatedHobbies` in Explore Smart Rank and My Bench **Related Suggestions**.
+- ✅ **Symmetric `relatedInterests` graph** (0 asymmetric edges across all 64 interests) and **full link audit** (0 dead links across 627 checked external URLs + 0 missing/disambig across 712 Wikipedia titles).
+- ✅ **Backup summary, JSON file import & Markdown export**: `#io-summary` strip, direct `.json` file import picker, and **Copy Interests** Markdown export inside `#io-modal`.
 - ✅ **URL sync fix**: `mentalLoad` and `ceiling` filters now persist in shareable URLs.
-- Open ideas: optional interest ratings, bulk actions, custom interest creation.

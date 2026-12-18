@@ -418,10 +418,13 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
   const interestBoosts = new Map();
   const followingSet = new Set(state.interests?.following || []);
   const curiousSet = new Set(state.interests?.curious || []);
-  if (interestsData?.interests && (followingSet.size > 0 || curiousSet.size > 0)) {
+  const intRatings = state.interests?.ratings && typeof state.interests.ratings === "object" ? state.interests.ratings : {};
+  if (interestsData?.interests && (followingSet.size > 0 || curiousSet.size > 0 || Object.keys(intRatings).length > 0)) {
     for (const it of interestsData.interests) {
-      const weight = followingSet.has(it.id) ? 6.5 : curiousSet.has(it.id) ? 3.5 : 0;
-      if (!weight) continue;
+      const rating = Number(intRatings[it.id]) || 0;
+      const baseWeight = followingSet.has(it.id) ? 6.5 : curiousSet.has(it.id) ? 3.5 : (rating >= 4 ? 4.5 : 0);
+      if (!baseWeight) continue;
+      const weight = baseWeight * (rating > 0 ? rating / 3 : 1);
       for (const hid of it.relatedHobbies || []) {
         if (!hobbyById.has(hid)) continue;
         if (!interestBoosts.has(hid)) interestBoosts.set(hid, { score: 0, names: [] });

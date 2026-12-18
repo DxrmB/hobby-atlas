@@ -410,7 +410,7 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   }
 
   const defState = createDefaultState();
-  assert.deepEqual(defState.interests, { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [] });
+  assert.deepEqual(defState.interests, { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [] });
 
   const san = sanitizeState({
     interests: {
@@ -516,7 +516,48 @@ test("explore pagination, interest-boosted recommendations, saved queue, and zer
   const qBox = { innerHTML: "", querySelector: (sel) => qNodes[sel] || null };
   renderInterestsView(qBox, interests, { ...createInterestFilters(), status: "queue" }, withQueue);
   assert.ok(qNodes["[data-int-grid]"].innerHTML.includes("data-int-link-done"));
+  assert.ok(qNodes["[data-int-grid]"].innerHTML.includes("data-int-queue-mark-all"));
+  assert.ok(qNodes["[data-int-grid]"].innerHTML.includes("data-int-queue-export-md"));
   assert.ok(qNodes["[data-int-summary]"].textContent.includes("1 to check out"));
+
+  // Symmetrized relatedInterests & fixed dead/disambig URLs
+  const intById = new Map(interests.interests.map((it) => [it.id, it]));
+  for (const it of interests.interests) {
+    for (const rel of it.relatedInterests || []) {
+      assert.ok((intById.get(rel)?.relatedInterests || []).includes(it.id), `asymmetric relatedInterest ${it.id} -> ${rel}`);
+    }
+  }
+  const jHorror = intById.get("j-horror-asian-ghost-lore");
+  assert.ok(jHorror.starterPicks.some((p) => p.url.includes("Ring_(1998_film)")));
+  const volHobby = hobbies.find((h) => h.id === "volunteering");
+  assert.ok(!volHobby.resources.some((r) => r.url.endsWith("/en/volunteer")));
+  const falHobby = hobbies.find((h) => h.id === "falconry");
+  assert.ok(falHobby.resources.some((r) => r.url.includes("iaf.org")));
+
+  // Interest ratings boost recommendations + custom interests sanitize & merge
+  const ratedState = sanitizeState({
+    interests: {
+      following: [],
+      ratings: { [intTarget.id]: 5, "bad-rate": 9 },
+      custom: [
+        { id: "custom-int-1", name: "Brutalist Parks", tagline: "Concrete landscapes", theme: "design", starterPicks: [{ title: "Essay", url: "javascript:bad()", format: "article" }] },
+        { id: "bad-no-name", tagline: "ignored" },
+      ],
+    },
+  });
+  assert.equal(ratedState.interests.ratings[intTarget.id], 5);
+  assert.equal(ratedState.interests.ratings["bad-rate"], undefined);
+  assert.equal(ratedState.interests.custom.length, 1);
+  assert.equal(ratedState.interests.custom[0].starterPicks[0].url, "");
+  assert.equal(ratedState.interests.custom[0].isCustom, true);
+  const ratedAffinity = computeAffinityMap(hobbies, ratedState, interests);
+  assert.ok(ratedAffinity.has(boostedId), "5-star rated interest should boost related hobby even when not followed");
+
+  // pickContextHobby freeOnly + energy + excludeId
+  const freeLowPick = pickContextHobby(hobbies, createDefaultState(), createDefaultFilters(), {
+    maxTime: "flexible", energy: "low", freeOnly: true, preferStack: false,
+  });
+  assert.ok(freeLowPick.hobby && freeLowPick.hobby.cost === "free" && freeLowPick.hobby.energy === "low");
 });
 
 test("directory dataset, filtering, custom conversion, and view rendering", () => {

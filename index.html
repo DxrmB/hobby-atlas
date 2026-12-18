@@ -62,6 +62,7 @@
               <input id="search-input" type="search" placeholder="Search hobbies, gear, or tags…" autocomplete="off" />
               <kbd class="search-hint">/</kbd>
             </div>
+            <button id="open-picker-btn" class="btn btn-sm btn-primary" type="button" title="Pick a hobby matching your time and energy right now">Pick for Me</button>
           </div>
         </div>
         <div id="domain-strip" class="domain-strip" aria-label="Filter by Domain"></div>
@@ -285,7 +286,14 @@
     <div class="modal-head"><h2>Local Backup &amp; Export</h2><button class="icon-btn" data-close="io-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div id="io-summary" class="io-summary"></div>
-      <div class="pill-group"><button id="export-json-btn" class="btn btn-primary">Download JSON Backup</button><button id="export-csv-btn" class="btn">Download Sessions CSV</button><button id="export-md-btn" class="btn">Copy Filtered Markdown</button></div>
+      <div class="pill-group">
+        <button id="export-json-btn" class="btn btn-primary" type="button">Download JSON Backup</button>
+        <button id="import-file-btn" class="btn" type="button">Import JSON File</button>
+        <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <button id="export-csv-btn" class="btn" type="button">Download Sessions CSV</button>
+        <button id="export-md-btn" class="btn" type="button">Copy Filtered Hobbies</button>
+        <button id="export-int-md-btn" class="btn" type="button">Copy Interests</button>
+      </div>
       <label class="field">State JSON (paste a backup and click Import to restore)<textarea id="io-textarea" rows="10" spellcheck="false" style="font-family:var(--font-mono);font-size:0.78rem"></textarea></label>
     </div>
     <div class="modal-foot" style="justify-content:space-between"><button id="reset-state-btn" class="btn btn-danger">Reset All Data</button><div class="pill-group"><button id="import-apply-btn" class="btn btn-solid">Import JSON</button><button class="btn" data-close="io-modal">Close</button></div></div>
@@ -357,6 +365,77 @@
         <label class="field">Target Budget (€ — leave blank to clear)<input id="budget-amount" type="number" min="0" step="1" placeholder="e.g., 150" /></label>
       </div>
       <div class="modal-foot"><button type="button" class="btn" data-close="budget-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Budget</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="picker-modal" class="modal">
+    <div class="modal-head"><h2>Pick for Me</h2><button class="icon-btn" data-close="picker-modal" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid-2">
+        <label class="field">Available time
+          <select id="picker-time">
+            <option value="flexible">Quick drop-in (&lt;25m)</option>
+            <option value="short" selected>Short (30–60m)</option>
+            <option value="block">Block (1–3h)</option>
+            <option value="any">Any duration</option>
+          </select>
+        </label>
+        <label class="field">Energy level
+          <select id="picker-energy">
+            <option value="all" selected>Any energy</option>
+            <option value="low">Low (calm)</option>
+            <option value="medium">Medium</option>
+            <option value="high">High (active)</option>
+          </select>
+        </label>
+        <label class="field">Setting
+          <select id="picker-setting">
+            <option value="all" selected>Anywhere</option>
+            <option value="on-screen">On-screen</option>
+            <option value="indoors">Indoors (offline)</option>
+            <option value="outdoors">Outdoors</option>
+          </select>
+        </label>
+        <div class="picker-checks">
+          <label class="picker-check"><input id="picker-prefer-stack" type="checkbox" checked /> Prefer my Bench</label>
+          <label class="picker-check"><input id="picker-free-only" type="checkbox" /> Free only (€0)</label>
+        </div>
+      </div>
+      <div id="picker-result" class="picker-result"></div>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between">
+      <button id="picker-reroll-btn" class="btn btn-sm" type="button">↻ Pick Another</button>
+      <button class="btn" data-close="picker-modal" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="interest-modal" class="modal">
+    <div class="modal-head"><h2>New Custom Interest</h2><button class="icon-btn" data-close="interest-modal" aria-label="Close">✕</button></div>
+    <form id="interest-form">
+      <div class="modal-body">
+        <div class="form-grid-2">
+          <label class="field">Topic Name *<input id="int-new-name" type="text" required maxlength="80" placeholder="e.g., Brutalist Concrete Parks" /></label>
+          <label class="field">Theme<select id="int-new-theme"></select></label>
+        </div>
+        <label class="field">Tagline *<input id="int-new-tagline" type="text" required maxlength="140" placeholder="One-line hook describing what makes it fascinating" /></label>
+        <label class="field">Summary<textarea id="int-new-summary" rows="2" maxlength="600" placeholder="Short overview or why you want to explore it..."></textarea></label>
+        <label class="field">Rabbit Holes (one per line, optional)<textarea id="int-new-rabbits" rows="2" placeholder="Specific sub-topics, mysteries, or angles to look up..."></textarea></label>
+        <div class="form-grid-2">
+          <label class="field">Starter Link Title (optional)<input id="int-new-pick-title" type="text" maxlength="120" placeholder="e.g., Great video essay" /></label>
+          <label class="field">Format
+            <select id="int-new-pick-format">
+              <option value="article">Article</option>
+              <option value="video-essay">Video Essay</option>
+              <option value="podcast">Podcast</option>
+              <option value="documentary">Documentary</option>
+              <option value="book">Book</option>
+              <option value="community">Community</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Starter Link URL (optional)<input id="int-new-pick-url" type="url" placeholder="https://..." /></label>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="interest-modal">Cancel</button><button type="submit" class="btn btn-solid">Create Interest</button></div>
     </form>
   </dialog>
 

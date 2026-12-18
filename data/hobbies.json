@@ -20881,8 +20881,8 @@
     ],
     "resources": [
       {
-        "label": "Idealist Volunteer",
-        "url": "https://www.idealist.org/en/volunteer"
+        "label": "Idealist / VolunteerMatch",
+        "url": "https://www.idealist.org/volunteermatch"
       },
       {
         "label": "r/volunteer",
@@ -42545,8 +42545,8 @@
         "url": "https://en.wikipedia.org/wiki/Falconry"
       },
       {
-        "label": "British Falconers' Club",
-        "url": "https://britishfalconersclub.co.uk/"
+        "label": "International Association for Falconry",
+        "url": "https://iaf.org/"
       }
     ],
     "related": [

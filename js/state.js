@@ -75,6 +75,8 @@ export function createDefaultState() {
       dismissed: [],
       notes: {},
       savedLinks: [],
+      ratings: {},
+      custom: [],
     },
   };
 }
@@ -132,12 +134,57 @@ export function sanitizeState(raw) {
     });
     if (savedLinks.length >= 300) break;
   }
+  const rawIntRatings = rawInt.ratings && typeof rawInt.ratings === "object" ? rawInt.ratings : {};
+  const intRatings = {};
+  for (const [k, v] of Object.entries(rawIntRatings)) {
+    const n = Number(v);
+    if (k && Number.isInteger(n) && n >= 1 && n <= 5) intRatings[k] = n;
+  }
+  const rawIntCustom = Array.isArray(rawInt.custom) ? rawInt.custom : [];
+  const intCustom = rawIntCustom
+    .filter((it) => it && typeof it === "object" && typeof it.id === "string" && typeof it.name === "string" && it.name.trim())
+    .map((it) => {
+      const picks = Array.isArray(it.starterPicks)
+        ? it.starterPicks
+            .filter((p) => p && typeof p.title === "string" && p.title.trim())
+            .map((p) => ({
+              title: p.title.trim().slice(0, 120),
+              format: typeof p.format === "string" && p.format.trim() ? p.format.trim().slice(0, 32) : "article",
+              url: typeof p.url === "string" && /^https?:\/\//i.test(p.url.trim()) ? p.url.trim() : "",
+              note: typeof p.note === "string" ? p.note.trim().slice(0, 220) : "",
+            }))
+            .slice(0, 10)
+        : [];
+      const formats = Array.isArray(it.formats)
+        ? [...new Set(it.formats.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 32)))]
+        : [...new Set(picks.map((p) => p.format))];
+      return {
+        id: it.id.trim().slice(0, 80),
+        name: it.name.trim().slice(0, 80),
+        tagline: typeof it.tagline === "string" ? it.tagline.trim().slice(0, 140) : "Personal topic",
+        summary: typeof it.summary === "string" ? it.summary.trim().slice(0, 600) : "",
+        theme: typeof it.theme === "string" && it.theme.trim() ? it.theme.trim().slice(0, 40) : "science",
+        cadence: it.cadence === "news-driven" ? "news-driven" : "timeless",
+        tones: Array.isArray(it.tones) ? [...new Set(it.tones.filter((x) => typeof x === "string").slice(0, 5))] : [],
+        formats: formats.length ? formats : ["article"],
+        rabbitHoles: Array.isArray(it.rabbitHoles)
+          ? it.rabbitHoles.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 200)).slice(0, 12)
+          : [],
+        starterPicks: picks,
+        relatedInterests: Array.isArray(it.relatedInterests) ? [...new Set(it.relatedInterests.filter((x) => typeof x === "string"))] : [],
+        relatedHobbies: Array.isArray(it.relatedHobbies) ? [...new Set(it.relatedHobbies.filter((x) => typeof x === "string"))] : [],
+        isCustom: true,
+      };
+    })
+    .slice(0, 100);
   const interestsState = {
     following: Array.isArray(rawInt.following) ? [...new Set(rawInt.following.filter((x) => typeof x === "string"))] : [],
     curious: Array.isArray(rawInt.curious) ? [...new Set(rawInt.curious.filter((x) => typeof x === "string"))] : [],
     dismissed: Array.isArray(rawInt.dismissed) ? [...new Set(rawInt.dismissed.filter((x) => typeof x === "string"))] : [],
     notes: rawInt.notes && typeof rawInt.notes === "object" ? { ...rawInt.notes } : {},
     savedLinks,
+    ratings: intRatings,
+    custom: intCustom,
   };
   const rawRejects = raw.quizRejections && typeof raw.quizRejections === "object" ? raw.quizRejections : {};
   const validRejectReasons = new Set(["cost", "setup", "vibe", "setting", "none"]);
