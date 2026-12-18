@@ -654,7 +654,6 @@ function getCommandItems(query) {
     { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Explore Interests (Passive Topics)", sub: "View" },
-    { type: "cmd", id: "view-directory", label: directoryData?.stats?.count ? `Browse Full Hobby Directory (${directoryData.stats.count})` : "Browse Full Hobby Directory", sub: "View" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },
@@ -697,7 +696,6 @@ function executeCommandItem(item) {
     case "view-quiz": switchView("quiz"); break;
     case "view-bench": switchView("bench"); break;
     case "view-interests": switchView("interests"); break;
-    case "view-directory": switchView("directory"); break;
     case "compare": openCompareModal(); break;
     case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
     case "add-custom": openAddModal(); break;
