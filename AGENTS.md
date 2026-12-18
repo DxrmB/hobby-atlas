@@ -34,3 +34,4 @@ make serve     # python3 -m http.server 8000
 - **Standalone bundle**: Whenever HTML, CSS, JS, or `data/*.json` changes, run `make build` and commit `hobby-atlas-standalone.html`. If you add a new JS/CSS/data file, add it to `scripts/build_standalone.py`, `sw.js`, and bump `CACHE_NAME` in `sw.js`.
 - **Local state**: Keep `sanitizeState()` in `js/state.js` backwards-compatible so older JSON backups import cleanly.
 - **Run `make check`** before committing. CI runs the same checks plus verifies `hobby-atlas-standalone.html` is up to date.
+- **Merge and push**: Always merge changes into `main` and push to `origin/main` (which deploys the GitHub Pages site) unless intentionally working on a separate workspace/branch.
