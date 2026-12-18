@@ -12,35 +12,35 @@
       "name": "Folklore & Mythology",
       "short": "Folklore & Myth",
       "color": "var(--dom-puzzles)",
-      "description": "Oral traditions, cultural legends, mythic cycles, and modern folklore passed between communities."
+      "description": "Oral traditions, cultural legends, mythic cycles, esoteric lore, and modern folklore passed between communities."
     },
     {
       "id": "science",
       "name": "Science & Space",
       "short": "Science & Space",
       "color": "var(--dom-science)",
-      "description": "Cosmos, deep time, oceans, and big-picture scientific curiosity without lab work."
+      "description": "Cosmos, deep time, oceans, fungi, weather, and big-picture scientific curiosity without lab work."
     },
     {
       "id": "history",
       "name": "History & Geopolitics",
       "short": "History & World",
       "color": "var(--dom-food)",
-      "description": "Past empires, espionage, disasters, current global affairs, and how the modern world took shape."
+      "description": "Past empires, espionage, disasters, epidemics, art heists, current global affairs, and how the modern world took shape."
     },
     {
       "id": "mind",
       "name": "Mind & Society",
       "short": "Mind & Society",
       "color": "var(--dom-outdoors)",
-      "description": "Psychology, language, economics, and philosophical questions about how people think and organize."
+      "description": "Psychology, language, economics, systems thinking, belief, and philosophical questions about how people think and organize."
     },
     {
       "id": "design",
       "name": "Design, Machines & Culture",
       "short": "Design & Culture",
       "color": "var(--dom-making)",
-      "description": "Built environments, aviation, transit, film, maps, and the systems behind everyday culture."
+      "description": "Built environments, aviation, rail, typography, film, games, animation, maps, and the systems behind everyday culture."
     }
   ],
   "interests": [
@@ -50,15 +50,25 @@
       "tagline": "Entry map across horror subgenres, atmosphere, and why dread fascinates us",
       "theme": "horror",
       "umbrella": true,
-      "summary": "A broad gateway into horror as a storytelling and cultural mode—spanning quiet psychological dread, folk traditions, cosmic insignificance, internet arg lore, and real-world mysteries. Use this hub to branch into the specific sub-interests below.",
-      "tones": ["dark", "eerie", "psychological"],
-      "formats": ["film", "book", "podcast", "video-essay"],
+      "summary": "A broad gateway into horror as a storytelling and cultural mode—spanning quiet psychological dread, folk traditions, cosmic insignificance, liminal architecture, internet ARG lore, and real-world mysteries. Use this hub to branch into the specific sub-interests below.",
+      "tones": [
+        "dark",
+        "eerie",
+        "psychological"
+      ],
+      "formats": [
+        "film",
+        "book",
+        "podcast",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "How horror reflects the anxieties of each decade",
-        "Subgenre boundaries: folk vs. cosmic vs. gothic vs. analog",
+        "Subgenre boundaries: folk vs. cosmic vs. gothic vs. analog vs. body horror",
         "Psychological vs. visceral fear in film and prose",
-        "Sound design and negative space in scary storytelling"
+        "Sound design, silence, and negative space in scary storytelling",
+        "Why audiences seek out safe fear through fiction"
       ],
       "starterPicks": [
         {
@@ -68,10 +78,22 @@
           "url": "https://en.wikipedia.org/wiki/Horror_fiction"
         },
         {
-          "title": "Horror film history",
-          "format": "article",
-          "note": "Trace silent expressionism, Universal monsters, New Hollywood, and modern elevated horror.",
-          "url": "https://en.wikipedia.org/wiki/Horror_film"
+          "title": "Ryan Hollinger",
+          "format": "video-essay",
+          "note": "Thoughtful video essays dissecting horror cinema, monsters, and pacing craft.",
+          "url": "https://www.youtube.com/@RyanHollinger"
+        },
+        {
+          "title": "The Magnus Archives",
+          "format": "podcast",
+          "note": "Acclaimed horror anthology fiction podcast weaving standalone fears into one sprawling mythos.",
+          "url": "https://rustyquill.com/show/the-magnus-archives/"
+        },
+        {
+          "title": "Dead Meat",
+          "format": "video-essay",
+          "note": "Accessible retrospectives, behind-the-scenes production stories, and subgenre history.",
+          "url": "https://www.youtube.com/@DeadMeat"
         },
         {
           "title": "r/horror",
@@ -85,11 +107,22 @@
         "cosmic-weird-horror",
         "analog-internet-horror",
         "gothic-haunted-horror",
-        "cryptids",
+        "j-horror-asian-ghost-lore",
+        "liminal-spaces-architectural-dread",
+        "survival-isolation-horror",
+        "body-horror-medical-dread",
         "true-crime",
-        "unexplained-mysteries"
+        "cryptids",
+        "unexplained-mysteries",
+        "film-storytelling"
       ],
-      "relatedHobbies": ["film-analysis", "reading-short-stories", "micro-fiction-drabbles"]
+      "relatedHobbies": [
+        "film-analysis",
+        "reading-short-stories",
+        "micro-fiction-drabbles",
+        "solo-ttrpg-journaling",
+        "video-essays"
+      ]
     },
     {
       "id": "folk-horror",
@@ -98,14 +131,24 @@
       "theme": "horror",
       "umbrella": false,
       "summary": "A subgenre of horror rooted in rural isolation, landscape as a living force, skewed morality, and rituals that outlived the modern world's understanding of them. Sits squarely at the crossroads of horror and folklore.",
-      "tones": ["eerie", "mythic", "dark"],
-      "formats": ["film", "book", "podcast", "video-essay"],
+      "tones": [
+        "eerie",
+        "mythic",
+        "dark"
+      ],
+      "formats": [
+        "film",
+        "book",
+        "podcast",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "The 'unholy trinity' of 1960s–70s British folk horror",
         "Global folk horror traditions beyond Britain and Scandinavia",
         "How folklore, agricultural seasons, and isolation fuel dread",
-        "Hauntology and eerie rural television"
+        "Hauntology and eerie rural television of the 1970s",
+        "Appalachian and frontier folk horror audio dramas"
       ],
       "starterPicks": [
         {
@@ -115,14 +158,46 @@
           "url": "https://en.wikipedia.org/wiki/Folk_horror"
         },
         {
+          "title": "Old Gods of Appalachia",
+          "format": "podcast",
+          "note": "Richly voiced eldritch folk horror anthology set in an alternate, ancient mountain range.",
+          "url": "https://oldgodsofappalachia.com/"
+        },
+        {
+          "title": "The Silt Verses",
+          "format": "podcast",
+          "note": "Full-cast audio drama about pilgrims traveling through a landscape of outlawed rural gods.",
+          "url": "https://www.thesiltverses.com/"
+        },
+        {
+          "title": "Bone and Sickle",
+          "format": "podcast",
+          "note": "Deep dives into the dark historical roots of folk rituals, monsters, and seasonal lore.",
+          "url": "https://www.boneandsickle.com/"
+        },
+        {
           "title": "The Folk Horror Revival",
           "format": "community",
           "note": "Explore how modern indie cinema, zines, and podcasts brought the genre back.",
           "url": "https://www.reddit.com/r/FolkHorror/"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "navajo-folklore", "fairy-tales-dark-lore", "gothic-haunted-horror", "cryptids"],
-      "relatedHobbies": ["film-analysis", "worldbuilding", "reading-short-stories"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "navajo-folklore",
+        "celtic-british-folklore",
+        "nordic-slavic-folklore",
+        "fairy-tales-dark-lore",
+        "gothic-haunted-horror",
+        "cryptids"
+      ],
+      "relatedHobbies": [
+        "film-analysis",
+        "worldbuilding",
+        "reading-short-stories",
+        "storytelling",
+        "foraging-id"
+      ]
     },
     {
       "id": "cosmic-weird-horror",
@@ -131,31 +206,74 @@
       "theme": "horror",
       "umbrella": false,
       "summary": "Fiction and media centered on phenomena too vast or alien for human minds to fully comprehend. Beyond classic pulp roots, modern 'New Weird' and weird fiction explore liminal spaces, uncanny ecology, and quiet existential awe.",
-      "tones": ["awe", "eerie", "psychological"],
-      "formats": ["book", "podcast", "film", "essay"],
+      "tones": [
+        "awe",
+        "eerie",
+        "psychological"
+      ],
+      "formats": [
+        "book",
+        "podcast",
+        "film",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "New Weird literature and uncanny ecosystems",
         "Cosmic insignificance vs. traditional monster horror",
         "Liminal spaces and impossible architecture in fiction",
-        "Weird fiction audio dramas and short-story anthologies"
+        "Weird fiction audio dramas and short-story anthologies",
+        "Unreliable science and 'impossible' biology in sci-fi horror"
       ],
       "starterPicks": [
-        {
-          "title": "Lovecraftian & cosmic horror",
-          "format": "article",
-          "note": "Core themes of cosmicism, forbidden knowledge, and later evolutions.",
-          "url": "https://en.wikipedia.org/wiki/Lovecraftian_horror"
-        },
         {
           "title": "Weird fiction",
           "format": "article",
           "note": "The broader literary tradition spanning Algernon Blackwood to Jeff VanderMeer.",
           "url": "https://en.wikipedia.org/wiki/Weird_fiction"
+        },
+        {
+          "title": "Annihilation (Southern Reach)",
+          "format": "book",
+          "note": "Modern New Weird landmark following an expedition into an uncanny, mutating coastal zone.",
+          "url": "https://en.wikipedia.org/wiki/Annihilation_(VanderMeer_novel)"
+        },
+        {
+          "title": "The Exploring Series",
+          "format": "video-essay",
+          "note": "Calm, atmospheric audio/video essays covering SCP, weird fiction, and cosmic lore.",
+          "url": "https://www.youtube.com/@TheExploringSeries"
+        },
+        {
+          "title": "Jacob Geller",
+          "format": "video-essay",
+          "note": "Lyrical essays exploring cosmic dread, impossible spaces, and fear of the vast.",
+          "url": "https://www.youtube.com/@JacobGeller"
+        },
+        {
+          "title": "Lovecraftian & cosmic horror",
+          "format": "article",
+          "note": "Core themes of cosmicism, forbidden knowledge, and how modern writers remixed it.",
+          "url": "https://en.wikipedia.org/wiki/Lovecraftian_horror"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "space-astrophysics", "deep-sea-oceanography", "analog-internet-horror"],
-      "relatedHobbies": ["reading-short-stories", "interactive-fiction", "solo-ttrpg-journaling"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "space-astrophysics",
+        "deep-sea-oceanography",
+        "analog-internet-horror",
+        "liminal-spaces-architectural-dread",
+        "philosophy-big-questions",
+        "body-horror-medical-dread",
+        "astrobiology-extremophiles"
+      ],
+      "relatedHobbies": [
+        "reading-short-stories",
+        "interactive-fiction",
+        "solo-ttrpg-journaling",
+        "worldbuilding",
+        "micro-fiction-drabbles"
+      ]
     },
     {
       "id": "analog-internet-horror",
@@ -164,14 +282,24 @@
       "theme": "horror",
       "umbrella": false,
       "summary": "Modern horror born from old broadcast formats, cursed websites, degraded tapes, and collaborative alternate-reality games. Thrives on mystery, hidden clues, and making ordinary screens feel quietly wrong.",
-      "tones": ["eerie", "dark", "nostalgic"],
-      "formats": ["video-essay", "podcast", "community", "film"],
+      "tones": [
+        "eerie",
+        "dark",
+        "nostalgic"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "community",
+        "film"
+      ],
       "cadence": "news-driven",
       "rabbitHoles": [
         "VHS aesthetics, EAS broadcasts, and late-night TV nostalgia",
         "Early internet legends, Creepypasta, and SCP collaborative fiction",
         "Alternate Reality Games (ARGs) solved by online sleuths",
-        "Unfiction and found-footage storytelling on YouTube"
+        "Unfiction and found-footage storytelling on YouTube",
+        "Why low resolution lets the viewer's brain finish the scare"
       ],
       "starterPicks": [
         {
@@ -182,13 +310,45 @@
         },
         {
           "title": "SCP Foundation Wiki",
-          "format": "article",
+          "format": "community",
           "note": "Massive collaborative fiction archive framed as clinical anomaly containment files.",
           "url": "https://scp-wiki.wikidot.com/"
+        },
+        {
+          "title": "Night Mind",
+          "format": "video-essay",
+          "note": "Long-form breakdowns of ARGs, webseries, unfiction, and digital horror projects.",
+          "url": "https://www.youtube.com/@NightMind"
+        },
+        {
+          "title": "Nexpo",
+          "format": "video-essay",
+          "note": "Deep investigative essays on strange internet corners, lost broadcasts, and mysteries.",
+          "url": "https://www.youtube.com/@Nexpo"
+        },
+        {
+          "title": "Kane Pixels",
+          "format": "film",
+          "note": "Pioneering found-footage analog horror shorts rooted in architectural unease.",
+          "url": "https://www.youtube.com/@KanePixels"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "urban-legends", "internet-tech-history", "cosmic-weird-horror"],
-      "relatedHobbies": ["archive-internet-archaeology", "cryptography-ciphers", "video-editing-micro"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "liminal-spaces-architectural-dread",
+        "urban-legends",
+        "internet-tech-history",
+        "cosmic-weird-horror",
+        "unexplained-mysteries",
+        "j-horror-asian-ghost-lore"
+      ],
+      "relatedHobbies": [
+        "archive-internet-archaeology",
+        "cryptography-ciphers",
+        "video-editing-micro",
+        "super-8-filmmaking",
+        "puzzle-hunts"
+      ]
     },
     {
       "id": "gothic-haunted-horror",
@@ -197,14 +357,24 @@
       "theme": "horror",
       "umbrella": false,
       "summary": "Classic and contemporary stories built around atmosphere, decaying architecture, memory, and psychological haunting. Often blurs the line between literal ghosts and the weight of history or grief.",
-      "tones": ["dark", "dramatic", "nostalgic"],
-      "formats": ["book", "film", "podcast", "essay"],
+      "tones": [
+        "dark",
+        "dramatic",
+        "nostalgic"
+      ],
+      "formats": [
+        "book",
+        "film",
+        "podcast",
+        "essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "19th-century Gothic novels and their Victorian ghost-story wave",
         "Southern Gothic and American regional decay",
         "Architecture of haunted houses in literature and cinema",
-        "Unreliable narrators and ambiguous hauntings"
+        "Unreliable narrators and ambiguous hauntings",
+        "Neo-Gothic revival in modern literary horror"
       ],
       "starterPicks": [
         {
@@ -214,14 +384,341 @@
           "url": "https://en.wikipedia.org/wiki/Gothic_fiction"
         },
         {
+          "title": "House of Leaves",
+          "format": "book",
+          "note": "Labyrinthine modern haunted-house novel built around an impossibly larger interior.",
+          "url": "https://en.wikipedia.org/wiki/House_of_Leaves"
+        },
+        {
+          "title": "The Public Domain Review: Gothic & Weird",
+          "format": "essay",
+          "note": "Illustrated essays on forgotten 19th-century macabre art, ghosts, and odd literature.",
+          "url": "https://publicdomainreview.org/"
+        },
+        {
+          "title": "Project Gutenberg",
+          "format": "book",
+          "note": "Free public-domain classics from Mary Shelley and Poe to M.R. James and Sheridan Le Fanu.",
+          "url": "https://www.gutenberg.org/"
+        },
+        {
           "title": "r/horrorlit",
           "format": "community",
           "note": "Thoughtful reader recommendations across Gothic, haunted, and literary horror.",
           "url": "https://www.reddit.com/r/horrorlit/"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "architecture-interior-design", "folk-horror", "film-storytelling"],
-      "relatedHobbies": ["reading-short-stories", "architecture-spotting", "film-analysis"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "ghost-lore-hauntings",
+        "architecture-interior-design",
+        "folk-horror",
+        "film-storytelling",
+        "fairy-tales-dark-lore"
+      ],
+      "relatedHobbies": [
+        "reading-short-stories",
+        "architecture-spotting",
+        "film-analysis",
+        "rare-book-collecting",
+        "urban-exploration"
+      ]
+    },
+    {
+      "id": "j-horror-asian-ghost-lore",
+      "name": "J-Horror & Asian Ghost Stories",
+      "tagline": "Kaidan tales, cursed media, vengeful spirits, and slow-burn dread across Asian cinema",
+      "theme": "horror",
+      "umbrella": false,
+      "summary": "From Edo-period ghost plays and Lafcadio Hearn's retellings to 1990s–2000s J-Horror, Korean psychological thrillers, and Southeast Asian folk scares—centered on lingering curses, silence, and uncanny stillness rather than loud jumps.",
+      "tones": [
+        "eerie",
+        "psychological",
+        "mythic"
+      ],
+      "formats": [
+        "film",
+        "book",
+        "video-essay",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Traditional Japanese kaidan and the Edo-period ghost parlor game Hyakumonogatari",
+        "How 1990s J-Horror reshaped global horror cinema and technology dread",
+        "Slow-burn dread in Korean, Thai, and Indonesian folk horror films",
+        "Sound design, long static shots, and white-space tension",
+        "Onryō (vengeful spirits) and karmic curses vs. Western hauntings"
+      ],
+      "starterPicks": [
+        {
+          "title": "Japanese horror overview",
+          "format": "article",
+          "note": "Historical arc from classical kaidan theater to modern psychological horror.",
+          "url": "https://en.wikipedia.org/wiki/Japanese_horror"
+        },
+        {
+          "title": "Kwaidan (1964)",
+          "format": "film",
+          "note": "Hypnotic anthology film bringing four classic Japanese ghost tales to life on painted sets.",
+          "url": "https://en.wikipedia.org/wiki/Kwaidan_(film)"
+        },
+        {
+          "title": "Ringu (1998)",
+          "format": "film",
+          "note": "Landmark film fusing traditional yūrei vengeance with cursed VHS technology.",
+          "url": "https://en.wikipedia.org/wiki/Ringu"
+        },
+        {
+          "title": "Linfamy",
+          "format": "video-essay",
+          "note": "Accessible deep dives into Japanese history, folklore, and eerie Edo-era tales.",
+          "url": "https://www.youtube.com/@Linfamy"
+        },
+        {
+          "title": "r/japanesehorror",
+          "format": "community",
+          "note": "Active community sharing classic J-Horror films, hidden gems, and subgenre recs.",
+          "url": "https://www.reddit.com/r/japanesehorror/"
+        }
+      ],
+      "relatedInterests": [
+        "horror-umbrella",
+        "japanese-yokai-folklore",
+        "anime-manga-animation",
+        "analog-internet-horror",
+        "film-storytelling",
+        "ghost-lore-hauntings"
+      ],
+      "relatedHobbies": [
+        "film-analysis",
+        "anime",
+        "manga-collecting",
+        "reading-short-stories",
+        "woodblock-printing"
+      ]
+    },
+    {
+      "id": "liminal-spaces-architectural-dread",
+      "name": "Liminal Spaces & Architectural Dread",
+      "tagline": "Empty malls, endless corridors, fluorescent hum, and the uncanny feel of in-between places",
+      "theme": "horror",
+      "umbrella": false,
+      "summary": "The strange psychological pull of transitional or eerily empty spaces—vacant hotels, late-night airports, dead shopping malls, and brutalist corridors. Blends internet aesthetics, architectural theory, and ambient melancholy.",
+      "tones": [
+        "eerie",
+        "nostalgic",
+        "aesthetic"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "community",
+        "essay"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Kenopsia: the eerie mood of places usually filled with people",
+        "How the Backrooms evolved from one photo into a vast creative mythos",
+        "Dead malls, vaporwave nostalgia, and late-20th-century commercial ruins",
+        "Impossible architecture in video games, film, and Piranesi's etchings",
+        "Lighting temperature, low ceilings, and acoustic deadness in eerie rooms"
+      ],
+      "starterPicks": [
+        {
+          "title": "Liminal space (aesthetic)",
+          "format": "article",
+          "note": "Origins of the internet aesthetic, psychology of transitional spaces, and key influences.",
+          "url": "https://en.wikipedia.org/wiki/Liminal_space_(aesthetic)"
+        },
+        {
+          "title": "The Backrooms",
+          "format": "article",
+          "note": "How an anonymous 2019 image sparked a huge collaborative fiction and video universe.",
+          "url": "https://en.wikipedia.org/wiki/The_Backrooms"
+        },
+        {
+          "title": "Solar Sands",
+          "format": "video-essay",
+          "note": "Meditative essays on uncanny aesthetics, liminal art, and strange visual design.",
+          "url": "https://www.youtube.com/@SolarSands"
+        },
+        {
+          "title": "Defunctland",
+          "format": "video-essay",
+          "note": "Mini-documentaries exploring vanished theme parks, strange spaces, and nostalgia.",
+          "url": "https://www.youtube.com/@Defunctland"
+        },
+        {
+          "title": "r/LiminalSpace",
+          "format": "community",
+          "note": "Curated photography archive of uncanny corridors, empty pools, and quiet transitions.",
+          "url": "https://www.reddit.com/r/LiminalSpace/"
+        }
+      ],
+      "relatedInterests": [
+        "horror-umbrella",
+        "analog-internet-horror",
+        "architecture-interior-design",
+        "urban-design-transit",
+        "cosmic-weird-horror",
+        "video-game-history-design"
+      ],
+      "relatedHobbies": [
+        "urban-exploration",
+        "street-photography",
+        "architecture-spotting",
+        "analog-film-photo",
+        "walking-micro-routes"
+      ]
+    },
+    {
+      "id": "survival-isolation-horror",
+      "name": "Survival & Isolation Horror",
+      "tagline": "Polar stations, deep caves, submarines, and wilderness tales where escape is the enemy",
+      "theme": "horror",
+      "umbrella": false,
+      "summary": "Stories—both fictional and painfully real—set in extreme, unforgiving environments where cold, darkness, pressure, or dwindling oxygen amplify human paranoia and tough choices.",
+      "tones": [
+        "dramatic",
+        "dark",
+        "eerie"
+      ],
+      "formats": [
+        "film",
+        "book",
+        "documentary",
+        "podcast"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Real caving, diving, and alpine accidents that read like thrillers",
+        "Why Antarctic winter-over bases and submarines anchor classic horror",
+        "Claustrophobia, sensory deprivation, and altitude hallucination",
+        "Wilderness disappearance lore vs. mundane outdoor navigation risks",
+        "Bottle-episode tension and dwindling-resource storytelling"
+      ],
+      "starterPicks": [
+        {
+          "title": "The Thing (1982)",
+          "format": "film",
+          "note": "Gold-standard Arctic isolation horror pairing practical effects with airtight paranoia.",
+          "url": "https://en.wikipedia.org/wiki/The_Thing_(1982_film)"
+        },
+        {
+          "title": "The Descent (2005)",
+          "format": "film",
+          "note": "Subterranean survival horror that taps straight into deep-cave claustrophobia.",
+          "url": "https://en.wikipedia.org/wiki/The_Descent"
+        },
+        {
+          "title": "Fascinating Horror",
+          "format": "video-essay",
+          "note": "Respectful, well-researched mini-documentaries on real disasters and survival cases.",
+          "url": "https://www.youtube.com/@FascinatingHorror"
+        },
+        {
+          "title": "Bedtime Stories",
+          "format": "video-essay",
+          "note": "Illustrated, calm narration of eerie wilderness encounters and unexplained disappearances.",
+          "url": "https://www.youtube.com/@BedtimeStoriesChannel"
+        },
+        {
+          "title": "Scott Polar Research Institute Museum",
+          "format": "article",
+          "note": "Real artifacts and diaries from extreme Arctic and Antarctic endurance expeditions.",
+          "url": "https://www.spri.cam.ac.uk/museum/"
+        }
+      ],
+      "relatedInterests": [
+        "horror-umbrella",
+        "maritime-disaster-history",
+        "polar-exploration-expeditions",
+        "deep-sea-oceanography",
+        "unexplained-mysteries",
+        "weather-atmospheric-phenomena",
+        "earth-science-volcanology"
+      ],
+      "relatedHobbies": [
+        "caving",
+        "backpacking",
+        "mountaineering",
+        "orient-map-compass",
+        "scuba-diving"
+      ]
+    },
+    {
+      "id": "body-horror-medical-dread",
+      "name": "Body Horror & Medical Dread",
+      "tagline": "Mutation, strange medical history, parasites, and the uncanniness of living flesh",
+      "theme": "horror",
+      "umbrella": false,
+      "summary": "From David Cronenberg and surrealist sculpture to astonishing real-world medical oddities and parasitic biology—exploring the unsettling realization that our own bodies follow rules we don't always control.",
+      "tones": [
+        "dark",
+        "psychological",
+        "analytical"
+      ],
+      "formats": [
+        "film",
+        "video-essay",
+        "podcast",
+        "book"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Classic body horror cinema and practical prosthetics artistry",
+        "Real parasitic biology (cordyceps, toxoplasma) that inspired fiction",
+        "Historical medical curiosities, anatomical waxes, and early surgery",
+        "Cybernetic and technological body horror in media and anime",
+        "Why 'the uncanny valley' triggers involuntary discomfort"
+      ],
+      "starterPicks": [
+        {
+          "title": "Body horror overview",
+          "format": "article",
+          "note": "Subgenre definitions, themes of transformation, and landmark creators.",
+          "url": "https://en.wikipedia.org/wiki/Body_horror"
+        },
+        {
+          "title": "Videodrome (1983)",
+          "format": "film",
+          "note": "Cronenberg's prophetic fusion of media addiction, screens, and physical transformation.",
+          "url": "https://en.wikipedia.org/wiki/Videodrome"
+        },
+        {
+          "title": "Chubbyemu",
+          "format": "video-essay",
+          "note": "Clinical detective stories explaining strange real-world medical cases step by step.",
+          "url": "https://www.youtube.com/@Chubbyemu"
+        },
+        {
+          "title": "Wellcome Collection",
+          "format": "article",
+          "note": "London museum archive exploring health, medical history, and the human body through art.",
+          "url": "https://wellcomecollection.org/"
+        },
+        {
+          "title": "This Podcast Will Kill You",
+          "format": "podcast",
+          "note": "Engaging deep dives into diseases, parasites, and medical history by disease ecologists.",
+          "url": "https://thispodcastwillkillyou.com/"
+        }
+      ],
+      "relatedInterests": [
+        "horror-umbrella",
+        "history-of-medicine-plagues",
+        "cognitive-neuroscience",
+        "cosmic-weird-horror",
+        "astrobiology-extremophiles",
+        "mycology-plant-intelligence"
+      ],
+      "relatedHobbies": [
+        "microscopy-foldscope",
+        "makeup-artistry",
+        "film-analysis",
+        "sculpture"
+      ]
     },
     {
       "id": "true-crime",
@@ -230,21 +727,49 @@
       "theme": "horror",
       "umbrella": false,
       "summary": "Nonfiction deep dives into criminal cases, detective work, courtroom drama, and historical scams or heists. Drawn to both the mystery-solving aspect and understanding how investigations succeed or fail.",
-      "tones": ["dark", "analytical", "dramatic"],
-      "formats": ["podcast", "documentary", "book", "essay"],
+      "tones": [
+        "dark",
+        "analytical",
+        "dramatic"
+      ],
+      "formats": [
+        "podcast",
+        "documentary",
+        "book",
+        "essay"
+      ],
       "cadence": "news-driven",
       "rabbitHoles": [
         "Art heists, con artists, and white-collar frauds",
         "How forensic genealogy reopened decades-old cold cases",
         "Ethics and storytelling pitfalls in modern true crime media",
-        "Historical unsolved crimes and unreliable early reporting"
+        "Historical unsolved crimes and unreliable early reporting",
+        "Cybercrime, social engineering, and dark-web investigations"
       ],
       "starterPicks": [
         {
-          "title": "True crime as a genre",
-          "format": "article",
-          "note": "Origins from early broadsides to modern investigative podcasts and documentaries.",
-          "url": "https://en.wikipedia.org/wiki/True_crime"
+          "title": "Criminal",
+          "format": "podcast",
+          "note": "Respectful, tightly crafted audio stories about people who've done wrong, been wronged, or gotten caught.",
+          "url": "https://thisiscriminal.com/"
+        },
+        {
+          "title": "Swindled",
+          "format": "podcast",
+          "note": "Calm, gripping episodes on white-collar crime, con artists, and corporate greed.",
+          "url": "https://swindledpodcast.com/"
+        },
+        {
+          "title": "Darknet Diaries",
+          "format": "podcast",
+          "note": "True stories from the world of hackers, breaches, and digital crime investigations.",
+          "url": "https://darknetdiaries.com/"
+        },
+        {
+          "title": "CrimeReads",
+          "format": "essay",
+          "note": "Long-form essays spanning real-world mysteries, heists, forensics, and crime history.",
+          "url": "https://crimereads.com/"
         },
         {
           "title": "r/UnresolvedMysteries",
@@ -253,8 +778,21 @@
           "url": "https://www.reddit.com/r/UnresolvedMysteries/"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "unexplained-mysteries", "psychology-human-behavior", "espionage-cold-war"],
-      "relatedHobbies": ["sql-murder-mystery", "logic-grid-puzzles", "genealogy-local-history"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "unexplained-mysteries",
+        "psychology-human-behavior",
+        "espionage-cold-war",
+        "art-history-heists",
+        "cults-high-control-groups"
+      ],
+      "relatedHobbies": [
+        "sql-murder-mystery",
+        "logic-grid-puzzles",
+        "genealogy-local-history",
+        "osint-challenges",
+        "cryptography-ciphers"
+      ]
     },
     {
       "id": "cryptids",
@@ -263,14 +801,24 @@
       "theme": "horror",
       "umbrella": false,
       "summary": "The study and lore of creatures whose existence is unconfirmed by mainstream science—from Sasquatch and the Mothman to lesser-known regional legends. Equal parts campfire storytelling, cultural anthropology, and skepticism.",
-      "tones": ["eerie", "mythic", "nostalgic"],
-      "formats": ["podcast", "documentary", "book", "video-essay"],
+      "tones": [
+        "eerie",
+        "mythic",
+        "nostalgic"
+      ],
+      "formats": [
+        "podcast",
+        "documentary",
+        "book",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Regional North American cryptids and local festival culture",
-        "Real animals that were once dismissed as myths (giant squid, okapi, coelacanth)",
+        "Real animals once dismissed as myths (giant squid, okapi, coelacanth)",
         "Classic hoaxes, misidentifications, and optical illusions",
-        "How folklore traditions overlap with—and differ from—modern cryptozoology"
+        "How folklore traditions overlap with—and differ from—modern cryptozoology",
+        "Sea serpents, lake monsters, and historical cartography margins"
       ],
       "starterPicks": [
         {
@@ -286,14 +834,40 @@
           "url": "https://en.wikipedia.org/wiki/List_of_cryptids"
         },
         {
+          "title": "Skeptoid",
+          "format": "podcast",
+          "note": "Concise, evidence-based episodes unpacking famous monster sightings and mysteries.",
+          "url": "https://skeptoid.com/"
+        },
+        {
+          "title": "Atlas Obscura",
+          "format": "article",
+          "note": "Travel guide to regional oddities, monster museums, and folklore landmarks.",
+          "url": "https://www.atlasobscura.com/"
+        },
+        {
           "title": "r/Cryptozoology",
           "format": "community",
           "note": "Mix of folklore history, skeptical investigation, and sighting discussions.",
           "url": "https://www.reddit.com/r/Cryptozoology/"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "navajo-folklore", "urban-legends", "folk-horror", "unexplained-mysteries", "deep-sea-oceanography"],
-      "relatedHobbies": ["wildlife-tracking", "inaturalist", "worldbuilding"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "navajo-folklore",
+        "japanese-yokai-folklore",
+        "urban-legends",
+        "folk-horror",
+        "unexplained-mysteries",
+        "deep-sea-oceanography"
+      ],
+      "relatedHobbies": [
+        "wildlife-tracking",
+        "inaturalist",
+        "worldbuilding",
+        "camera-trapping",
+        "bat-detecting"
+      ]
     },
     {
       "id": "unexplained-mysteries",
@@ -302,31 +876,74 @@
       "theme": "horror",
       "umbrella": false,
       "summary": "An umbrella for curious, eerie, or genuinely unsolved episodes from history and the modern era—ranging from vanished ships and odd radio signals to historical mysteries that eventually got solved.",
-      "tones": ["eerie", "analytical", "dramatic"],
-      "formats": ["podcast", "video-essay", "documentary", "article"],
+      "tones": [
+        "eerie",
+        "analytical",
+        "dramatic"
+      ],
+      "formats": [
+        "podcast",
+        "video-essay",
+        "documentary",
+        "article"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Number stations and unexplained shortwave radio broadcasts",
         "Famous historical mysteries that were later solved by science",
         "Vanished ships, expeditions, and aviation mysteries",
-        "Out-of-place artifacts and misattributed historical hoaxes"
+        "Out-of-place artifacts and misattributed historical hoaxes",
+        "Unidentified broadcasts, lost media, and strange archival discoveries"
       ],
       "starterPicks": [
         {
-          "title": "List of unsolved problems & mysteries",
-          "format": "article",
-          "note": "Index of classic disappearances and historical puzzles worth reading about.",
-          "url": "https://en.wikipedia.org/wiki/List_of_people_who_disappeared_mysteriously"
+          "title": "LEMMiNO",
+          "format": "video-essay",
+          "note": "Meticulously researched, cinema-grade video documentaries on enduring mysteries.",
+          "url": "https://www.youtube.com/@LEMMiNO"
+        },
+        {
+          "title": "Unexplained (Podcast)",
+          "format": "podcast",
+          "note": "Atmospheric British audio series exploring strange real-world historical events.",
+          "url": "https://www.unexplainedpodcast.com/"
         },
         {
           "title": "Numbers stations",
           "format": "article",
           "note": "Mysterious shortwave radio broadcasts believed to serve espionage networks.",
           "url": "https://en.wikipedia.org/wiki/Numbers_station"
+        },
+        {
+          "title": "Barely Sociable",
+          "format": "video-essay",
+          "note": "Calm investigative dives into bizarre online puzzles, lost artifacts, and cold mysteries.",
+          "url": "https://www.youtube.com/@BarelySociable"
+        },
+        {
+          "title": "r/HighStrangeness",
+          "format": "community",
+          "note": "Wide-ranging discussion forum for odd reports, historical anomalies, and theories.",
+          "url": "https://www.reddit.com/r/HighStrangeness/"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "true-crime", "cryptids", "analog-internet-horror", "maritime-disaster-history"],
-      "relatedHobbies": ["radio-sdr", "cryptography-ciphers", "archive-internet-archaeology"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "true-crime",
+        "cryptids",
+        "analog-internet-horror",
+        "maritime-disaster-history",
+        "ghost-lore-hauntings",
+        "survival-isolation-horror",
+        "espionage-cold-war"
+      ],
+      "relatedHobbies": [
+        "radio-sdr",
+        "cryptography-ciphers",
+        "archive-internet-archaeology",
+        "armchair-treasure-hunts",
+        "morse-code"
+      ]
     },
     {
       "id": "navajo-folklore",
@@ -335,14 +952,24 @@
       "theme": "folklore",
       "umbrella": false,
       "summary": "The rich storytelling tradition of the Navajo (Diné) Nation, anchored in the concept of hózhó (harmony and balance), sacred mountains, origin narratives (Diné Bahaneʼ), and Coyote stories (Maʼii). Many stories carry cultural protocols—for example, certain traditional tales are historically told only during winter.",
-      "tones": ["mythic", "historical", "eerie"],
-      "formats": ["book", "oral-history", "essay", "podcast"],
+      "tones": [
+        "mythic",
+        "historical",
+        "eerie"
+      ],
+      "formats": [
+        "book",
+        "oral-history",
+        "essay",
+        "podcast"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Diné Bahaneʼ (the Navajo creation narrative and the Four Worlds)",
         "Coyote (Maʼii) trickster tales and why they are traditionally seasonal",
         "The Four Sacred Mountains and geography in Diné oral history",
-        "How internet horror and pop culture distort Diné beliefs vs. respectful scholarship"
+        "How internet horror and pop culture distort Diné beliefs vs. respectful scholarship",
+        "Sandpainting symbolism, weaving patterns, and narrative memory"
       ],
       "starterPicks": [
         {
@@ -358,14 +985,40 @@
           "url": "https://en.wikipedia.org/wiki/Din%C3%A9_Bahane%CA%BC"
         },
         {
-          "title": "Navajo Nation Museum",
+          "title": "Navajo Nation Council",
           "format": "article",
-          "note": "Primary cultural institution preserving Diné language, history, and storytelling.",
-          "url": "https://www.navajonationmuseum.org/"
+          "note": "Official civic portal of the Navajo Nation with cultural and community context.",
+          "url": "https://www.navajonationcouncil.org/"
+        },
+        {
+          "title": "Canyon de Chelly — NPS History & Culture",
+          "format": "oral-history",
+          "note": "National Park Service guide to Diné history, sacred landscapes, and living traditions.",
+          "url": "https://www.nps.gov/cach/learn/historyculture/index.htm"
+        },
+        {
+          "title": "Ancient Americas",
+          "format": "video-essay",
+          "note": "Thoughtful, source-backed documentaries on Indigenous history across North and South America.",
+          "url": "https://www.youtube.com/@AncientAmericas"
         }
       ],
-      "relatedInterests": ["world-mythology", "cryptids", "folk-horror", "fairy-tales-dark-lore", "linguistics-etymology"],
-      "relatedHobbies": ["reading-short-stories", "worldbuilding", "genealogy-local-history"]
+      "relatedInterests": [
+        "world-mythology",
+        "mesoamerican-andean-myths",
+        "cryptids",
+        "folk-horror",
+        "fairy-tales-dark-lore",
+        "linguistics-etymology",
+        "ancient-civilizations"
+      ],
+      "relatedHobbies": [
+        "reading-short-stories",
+        "worldbuilding",
+        "genealogy-local-history",
+        "weaving",
+        "storytelling"
+      ]
     },
     {
       "id": "world-mythology",
@@ -374,21 +1027,49 @@
       "theme": "folklore",
       "umbrella": false,
       "summary": "Comparative study of mythic traditions worldwide—Greek, Norse, Mesopotamian, Egyptian, Japanese, West African, Indigenous Americas, and more. Fascinating for how distant societies invented parallel stories about floods, fire, stars, and the afterlife.",
-      "tones": ["mythic", "awe", "historical"],
-      "formats": ["book", "podcast", "video-essay", "essay"],
+      "tones": [
+        "mythic",
+        "awe",
+        "historical"
+      ],
+      "formats": [
+        "book",
+        "podcast",
+        "video-essay",
+        "essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Comparative flood myths and shared Bronze Age motifs",
         "Trickster archetypes from Coyote and Anansi to Loki and Hermes",
         "The Epic of Gilgamesh and the earliest surviving written myths",
-        "Underworld maps and afterlife traditions across civilizations"
+        "Underworld maps and afterlife traditions across civilizations",
+        "Sky myths and how ancient cultures read constellations"
       ],
       "starterPicks": [
         {
-          "title": "Mythology overview",
-          "format": "article",
-          "note": "How scholars study myth, ritual, and oral tradition across cultures.",
-          "url": "https://en.wikipedia.org/wiki/Mythology"
+          "title": "Overly Sarcastic Productions",
+          "format": "video-essay",
+          "note": "Witty, fast-paced summaries of world myths, epics, and literary tropes.",
+          "url": "https://www.youtube.com/@OverlySarcasticProductions"
+        },
+        {
+          "title": "Spirits Podcast",
+          "format": "podcast",
+          "note": "Warm, sharp dives into mythology, urban legends, and folklore from every continent.",
+          "url": "https://spiritspodcast.com/"
+        },
+        {
+          "title": "Internet Sacred Text Archive",
+          "format": "book",
+          "note": "Huge free library of historic mythic epics, folk collections, and translations.",
+          "url": "https://sacred-texts.com/"
+        },
+        {
+          "title": "Crecganford",
+          "format": "video-essay",
+          "note": "Scholarly essays tracing Proto-Indo-European myths and ancient comparative motifs.",
+          "url": "https://www.youtube.com/@Crecganford"
         },
         {
           "title": "Comparative mythology",
@@ -397,8 +1078,292 @@
           "url": "https://en.wikipedia.org/wiki/Comparative_mythology"
         }
       ],
-      "relatedInterests": ["navajo-folklore", "fairy-tales-dark-lore", "ancient-civilizations", "linguistics-etymology"],
-      "relatedHobbies": ["worldbuilding", "etymology-rabbit-holes", "conlanging"]
+      "relatedInterests": [
+        "navajo-folklore",
+        "japanese-yokai-folklore",
+        "celtic-british-folklore",
+        "nordic-slavic-folklore",
+        "mesoamerican-andean-myths",
+        "fairy-tales-dark-lore",
+        "ancient-civilizations",
+        "secret-societies-esoterica"
+      ],
+      "relatedHobbies": [
+        "worldbuilding",
+        "etymology-rabbit-holes",
+        "conlanging",
+        "storytelling",
+        "palaeography"
+      ]
+    },
+    {
+      "id": "japanese-yokai-folklore",
+      "name": "Japanese Yōkai & Folklore",
+      "tagline": "Shape-shifting spirits, Edo-era woodblock monsters, and eerie rural superstitions",
+      "theme": "folklore",
+      "umbrella": false,
+      "summary": "From mischievous tanuki and umbrellas that grow eyes (tsukumogami) to terrifying mountain witches and sea phantoms, Japanese yōkai lore blends humor, animism, woodblock art, and deep cultural memory.",
+      "tones": [
+        "mythic",
+        "eerie",
+        "aesthetic"
+      ],
+      "formats": [
+        "book",
+        "article",
+        "video-essay",
+        "oral-history"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Toriyama Sekien's Edo-period illustrated monster encyclopedias",
+        "Tsukumogami: everyday objects that gain a spirit after 100 years",
+        "Hyakki Yagyō (the Night Parade of One Hundred Demons) in art",
+        "How Studio Ghibli, manga, and video games remix classic yōkai",
+        "Regional mountain, river, and shrine spirits across Japan"
+      ],
+      "starterPicks": [
+        {
+          "title": "Yokai.com (Matthew Meyer)",
+          "format": "article",
+          "note": "Richly illustrated, searchable encyclopedia of hundreds of traditional Japanese spirits.",
+          "url": "https://yokai.com/"
+        },
+        {
+          "title": "Yōkai overview",
+          "format": "article",
+          "note": "Historical origins from Shinto animism and Edo woodblocks to modern pop culture.",
+          "url": "https://en.wikipedia.org/wiki/Y%C5%8Dkai"
+        },
+        {
+          "title": "Linfamy",
+          "format": "video-essay",
+          "note": "Story-driven explorations of Edo-era folklore, spirits, and strange Japanese customs.",
+          "url": "https://www.youtube.com/@Linfamy"
+        },
+        {
+          "title": "r/yokai",
+          "format": "community",
+          "note": "Fans and researchers sharing yōkai illustrations, translations, and game references.",
+          "url": "https://www.reddit.com/r/yokai/"
+        }
+      ],
+      "relatedInterests": [
+        "j-horror-asian-ghost-lore",
+        "world-mythology",
+        "anime-manga-animation",
+        "fairy-tales-dark-lore",
+        "cryptids"
+      ],
+      "relatedHobbies": [
+        "woodblock-printing",
+        "anime",
+        "manga-collecting",
+        "worldbuilding",
+        "linocut-stamps"
+      ]
+    },
+    {
+      "id": "celtic-british-folklore",
+      "name": "Celtic & British Isles Folklore",
+      "tagline": "Standing stones, selkies, changeling tales, moorland legends, and ancient cycles",
+      "theme": "folklore",
+      "umbrella": false,
+      "summary": "Irish, Scottish, Welsh, Cornish, and English folk traditions steeped in weather-worn landscapes, standing stones, thin places between worlds, and sea-bound fairy lore collected straight from rural storytellers.",
+      "tones": [
+        "mythic",
+        "eerie",
+        "nostalgic"
+      ],
+      "formats": [
+        "oral-history",
+        "podcast",
+        "book",
+        "video-essay"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The Dúchas Schools' Collection: Irish children recording village lore in the 1930s",
+        "Irish Mythological Cycle, Ulster Cycle, and Welsh Mabinogion",
+        "Selkies, kelpies, and maritime folklore of the North Atlantic",
+        "Changelings, fairy forts, and landscape taboos",
+        "Seasonal fire festivals (Samhain, Beltane, Imbolc)"
+      ],
+      "starterPicks": [
+        {
+          "title": "dúchas.ie (National Folklore Collection)",
+          "format": "oral-history",
+          "note": "Astonishing free archive of digitized Irish oral histories, tales, and customs.",
+          "url": "https://www.duchas.ie/en"
+        },
+        {
+          "title": "Fabulous Folklore with Icy Sedgwick",
+          "format": "podcast",
+          "note": "Accessible, well-cited episodes on British Isles legends, ghosts, and superstitions.",
+          "url": "https://www.fabulousfolklore.com/"
+        },
+        {
+          "title": "Fortress of Lugh",
+          "format": "video-essay",
+          "note": "Deep, scholarly dives into Irish and Celtic mythology, deities, and medieval texts.",
+          "url": "https://www.youtube.com/@FortressOfLugh"
+        },
+        {
+          "title": "Celtic mythology overview",
+          "format": "article",
+          "note": "Map of Irish, Welsh, Scottish, and continental Celtic mythic traditions.",
+          "url": "https://en.wikipedia.org/wiki/Celtic_mythology"
+        }
+      ],
+      "relatedInterests": [
+        "folk-horror",
+        "world-mythology",
+        "fairy-tales-dark-lore",
+        "ghost-lore-hauntings",
+        "ancient-civilizations",
+        "nordic-slavic-folklore"
+      ],
+      "relatedHobbies": [
+        "storytelling",
+        "reading-short-stories",
+        "walking-micro-routes",
+        "etymology-rabbit-holes",
+        "historical-reenactment"
+      ]
+    },
+    {
+      "id": "nordic-slavic-folklore",
+      "name": "Nordic & Slavic Folklore",
+      "tagline": "Forest spirits, Baba Yaga, trolls, Icelandic sagas, and long-winter storytelling",
+      "theme": "folklore",
+      "umbrella": false,
+      "summary": "Mythic and household lore shaped by deep forests, harsh winters, and old oral poetry—from the Eddas and Scandinavian trolls to Slavic leshy, rusalki, and huts on chicken legs.",
+      "tones": [
+        "mythic",
+        "dark",
+        "historical"
+      ],
+      "formats": [
+        "book",
+        "video-essay",
+        "podcast",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The Poetic Edda and Icelandic sagas as literary history",
+        "Slavic household spirits (domovoi) vs. wild forest beings (leshy, baba yaga)",
+        "How 19th-century illustrators (John Bauer, Ivan Bilibin) shaped fantasy visuals",
+        "Old Norse kenning poetry and rune-stone inscriptions",
+        "Winter solstice folklore and wild hunt traditions"
+      ],
+      "starterPicks": [
+        {
+          "title": "Jackson Crawford",
+          "format": "video-essay",
+          "note": "Old Norse linguist translating and explaining sagas, runes, and Nordic myths clearly.",
+          "url": "https://www.youtube.com/@JacksonCrawford"
+        },
+        {
+          "title": "Norse mythology overview",
+          "format": "article",
+          "note": "Guide to the Nine Worlds, Eddas, gods, and major narrative cycles.",
+          "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+        },
+        {
+          "title": "Slavic mythology overview",
+          "format": "article",
+          "note": "Overview of pre-Christian deities, folk spirits, and regional Slavic traditions.",
+          "url": "https://en.wikipedia.org/wiki/Slavic_mythology"
+        },
+        {
+          "title": "Pitt Folklore & Mythology Electronic Texts",
+          "format": "book",
+          "note": "Curated university archive of classic translated folktales from across Europe.",
+          "url": "https://sites.pitt.edu/~dash/folktexts.html"
+        }
+      ],
+      "relatedInterests": [
+        "world-mythology",
+        "fairy-tales-dark-lore",
+        "folk-horror",
+        "celtic-british-folklore",
+        "linguistics-etymology"
+      ],
+      "relatedHobbies": [
+        "conlanging",
+        "wood-whittling",
+        "worldbuilding",
+        "reading-short-stories",
+        "calligraphy-handlettering"
+      ]
+    },
+    {
+      "id": "mesoamerican-andean-myths",
+      "name": "Mesoamerican & Andean Mythology",
+      "tagline": "Feathered serpents, five-sun cycles, sacred calendars, and mountain cosmologies",
+      "theme": "folklore",
+      "umbrella": false,
+      "summary": "The awe-inspiring mythological and cosmological traditions of the Maya, Mexica (Aztec), Zapotec, and Inca—built around cyclical time, astronomical alignment, underworld journeys, and living mountains.",
+      "tones": [
+        "mythic",
+        "awe",
+        "historical"
+      ],
+      "formats": [
+        "book",
+        "video-essay",
+        "article",
+        "documentary"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The Popol Vuh: Maya hero twins and their descent into Xibalba",
+        "The Five Suns creation cycle and Mexica cosmology",
+        "Astronomical alignments in Mesoamerican temples and calendars",
+        "Khipu knotted records and Andean apu (mountain spirit) traditions",
+        "Syncretic festivals like Día de los Muertos across centuries"
+      ],
+      "starterPicks": [
+        {
+          "title": "Mesoamerican mythology overview",
+          "format": "article",
+          "note": "Shared gods, calendars, creation cycles, and regional branches across antiquity.",
+          "url": "https://en.wikipedia.org/wiki/Mesoamerican_mythology"
+        },
+        {
+          "title": "Ancient Americas",
+          "format": "video-essay",
+          "note": "Deep, respectful documentaries covering Maya, Inca, Mexica, and ancestral cultures.",
+          "url": "https://www.youtube.com/@AncientAmericas"
+        },
+        {
+          "title": "World History Encyclopedia",
+          "format": "article",
+          "note": "Reference timelines and accessible essays on Maya, Aztec, and Inca civilizations.",
+          "url": "https://www.worldhistory.org/"
+        },
+        {
+          "title": "Voices of the Past",
+          "format": "video-essay",
+          "note": "First-hand historical accounts read verbatim from primary colonial and ancient records.",
+          "url": "https://www.youtube.com/@VoicesofthePast"
+        }
+      ],
+      "relatedInterests": [
+        "world-mythology",
+        "navajo-folklore",
+        "ancient-civilizations",
+        "maps-cartography",
+        "space-astrophysics"
+      ],
+      "relatedHobbies": [
+        "naked-eye-astronomy",
+        "worldbuilding",
+        "palaeography",
+        "genealogy-local-history",
+        "knot-tying"
+      ]
     },
     {
       "id": "urban-legends",
@@ -407,14 +1372,24 @@
       "theme": "folklore",
       "umbrella": false,
       "summary": "Contemporary folklore passed via campfires, emails, forums, and group chats. Studying urban legends reveals how societies process anxiety around technology, cities, food, and strangers in real time.",
-      "tones": ["eerie", "analytical", "nostalgic"],
-      "formats": ["podcast", "article", "book", "video-essay"],
+      "tones": [
+        "eerie",
+        "analytical",
+        "nostalgic"
+      ],
+      "formats": [
+        "podcast",
+        "article",
+        "book",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Classic 20th-century legends and the real kernels behind them",
-        "How folklorists track rumors from chain letters to TikTok",
+        "How folklorists track rumors from chain letters to short-form video",
         "Cursed places, backrooms lore, and digital legends",
-        "Moral panics and why scary warnings go viral"
+        "Moral panics and why scary warnings go viral",
+        "Office folklore, Xerox-lore, and early email chain myths"
       ],
       "starterPicks": [
         {
@@ -428,10 +1403,40 @@
           "format": "article",
           "note": "Long-running archive tracing the origins of viral rumors and classic urban myths.",
           "url": "https://www.snopes.com/"
+        },
+        {
+          "title": "Lore Podcast",
+          "format": "podcast",
+          "note": "Narrative nonfiction exploring the dark historical origins behind modern folklore.",
+          "url": "https://www.lorepodcast.com/"
+        },
+        {
+          "title": "Atrocity Guide",
+          "format": "video-essay",
+          "note": "Fascinating, understated video essays on strange rumors, cults, and internet lore.",
+          "url": "https://www.youtube.com/@AtrocityGuide"
+        },
+        {
+          "title": "r/folklore",
+          "format": "community",
+          "note": "Academic and enthusiast hub for studying oral traditions and living legends.",
+          "url": "https://www.reddit.com/r/folklore/"
         }
       ],
-      "relatedInterests": ["analog-internet-horror", "cryptids", "psychology-human-behavior", "internet-tech-history"],
-      "relatedHobbies": ["archive-internet-archaeology", "wikipedia-editing"]
+      "relatedInterests": [
+        "analog-internet-horror",
+        "cryptids",
+        "psychology-human-behavior",
+        "internet-tech-history",
+        "media-literacy-propaganda",
+        "ghost-lore-hauntings"
+      ],
+      "relatedHobbies": [
+        "archive-internet-archaeology",
+        "wikipedia-editing",
+        "osint-challenges",
+        "storytelling"
+      ]
     },
     {
       "id": "fairy-tales-dark-lore",
@@ -440,31 +1445,202 @@
       "theme": "folklore",
       "umbrella": false,
       "summary": "Before modern adaptations smoothed them out, folktales were sharp, weird, and often unsettling—serving as survival warnings, dark comedy, and cultural memory.",
-      "tones": ["mythic", "eerie", "cozy"],
-      "formats": ["book", "podcast", "essay", "oral-history"],
+      "tones": [
+        "mythic",
+        "eerie",
+        "cozy"
+      ],
+      "formats": [
+        "book",
+        "podcast",
+        "essay",
+        "oral-history"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Aarne-Thompson-Uther index: how scholars classify thousands of tale types",
         "Early Grimm, Perrault, and Japanese/Slavic folktale variants",
         "Fair folk rules: hospitality, names, deals, and liminal crossroads",
-        "How dark folktales evolved into modern fantasy and folk horror"
+        "How dark folktales evolved into modern fantasy and folk horror",
+        "Lost oral variants preserved in Victorian and Nordic anthologies"
       ],
       "starterPicks": [
         {
-          "title": "Fairy tale origins",
-          "format": "article",
-          "note": "Oral roots, recurring motifs, and literary fairy tale collections.",
-          "url": "https://en.wikipedia.org/wiki/Fairy_tale"
+          "title": "Pitt Folklore & Mythology Archive",
+          "format": "book",
+          "note": "Dozens of classic fairy-tale motifs arranged by type with comparative variants.",
+          "url": "https://sites.pitt.edu/~dash/folktexts.html"
         },
         {
-          "title": "Folklore Studies",
+          "title": "Aarne–Thompson–Uther Index",
           "format": "article",
-          "note": "How folklorists classify tale types and motifs globally.",
+          "note": "How folklorists classify tale types and recurring motifs globally.",
           "url": "https://en.wikipedia.org/wiki/Aarne%E2%80%93Thompson%E2%80%93Uther_Index"
+        },
+        {
+          "title": "Bone and Sickle",
+          "format": "podcast",
+          "note": "Explores the gritty, carnival-like historical world behind classic fairy stories.",
+          "url": "https://www.boneandsickle.com/"
+        },
+        {
+          "title": "The Public Domain Review",
+          "format": "essay",
+          "note": "Richly illustrated essays on vintage fairy-tale art, chapbooks, and forgotten authors.",
+          "url": "https://publicdomainreview.org/"
         }
       ],
-      "relatedInterests": ["folk-horror", "world-mythology", "navajo-folklore", "gothic-haunted-horror"],
-      "relatedHobbies": ["reading-short-stories", "micro-fiction-drabbles", "worldbuilding"]
+      "relatedInterests": [
+        "folk-horror",
+        "world-mythology",
+        "celtic-british-folklore",
+        "nordic-slavic-folklore",
+        "japanese-yokai-folklore",
+        "navajo-folklore",
+        "gothic-haunted-horror"
+      ],
+      "relatedHobbies": [
+        "reading-short-stories",
+        "micro-fiction-drabbles",
+        "worldbuilding",
+        "bookbinding",
+        "manuscript-illumination"
+      ]
+    },
+    {
+      "id": "ghost-lore-hauntings",
+      "name": "Ghost Lore & Haunted Places",
+      "tagline": "Victorian séances, haunted inns, spiritualism history, and beliefs about the restless dead",
+      "theme": "folklore",
+      "umbrella": false,
+      "summary": "Beyond jump scares, ghost stories are a mirror of how cultures handle grief, unfinished business, and memory—spanning medieval revenants, 19th-century spiritualism, and famously haunted landmarks.",
+      "tones": [
+        "eerie",
+        "historical",
+        "nostalgic"
+      ],
+      "formats": [
+        "podcast",
+        "book",
+        "documentary",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The Victorian Spiritualism boom and famous spirit photographers",
+        "How different cultures distinguish benevolent ancestors from restless spirits",
+        "Historic haunted hotels, castles, and theaters worldwide",
+        "Why infrared cameras, infrasound, and sleep paralysis explain many sightings",
+        "Christmas Eve ghost-story traditions before modern Halloween"
+      ],
+      "starterPicks": [
+        {
+          "title": "Ghost story traditions",
+          "format": "article",
+          "note": "History of haunting tales from ancient Mesopotamia to M.R. James and modern media.",
+          "url": "https://en.wikipedia.org/wiki/Ghost_story"
+        },
+        {
+          "title": "Ask A Mortician",
+          "format": "video-essay",
+          "note": "Thoughtful, witty history of death customs, spiritualism, cemeteries, and grief lore.",
+          "url": "https://www.youtube.com/@AskAMortician"
+        },
+        {
+          "title": "Astonishing Legends",
+          "format": "podcast",
+          "note": "Long-form audio deep dives into historic hauntings, folklore, and strange accounts.",
+          "url": "https://astonishinglegends.com/"
+        },
+        {
+          "title": "r/Ghosts",
+          "format": "community",
+          "note": "Community discussion of sightings, photographic analysis, and skeptical debunking.",
+          "url": "https://www.reddit.com/r/Ghosts/"
+        }
+      ],
+      "relatedInterests": [
+        "gothic-haunted-horror",
+        "j-horror-asian-ghost-lore",
+        "unexplained-mysteries",
+        "celtic-british-folklore",
+        "urban-legends",
+        "anthropology-everyday-rituals"
+      ],
+      "relatedHobbies": [
+        "genealogy-local-history",
+        "urban-exploration",
+        "reading-short-stories",
+        "storytelling"
+      ]
+    },
+    {
+      "id": "secret-societies-esoterica",
+      "name": "Esoterica, Occult History & Symbols",
+      "tagline": "Alchemy, Renaissance grimoires, tarot iconography, and mystical traditions that shaped art",
+      "theme": "folklore",
+      "umbrella": false,
+      "summary": "Academic and historical exploration of Western and global esotericism—from early alchemy (which seeded modern chemistry) and hermetic symbols to coded manuscripts, astrology, and tarot as visual storytelling.",
+      "tones": [
+        "mythic",
+        "historical",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "book",
+        "essay",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "How Renaissance alchemy evolved into modern experimental chemistry",
+        "Tarot as a 15th-century Italian trick-taking deck turned symbol system",
+        "The Voynich Manuscript and historical ciphered grimoires",
+        "Secret societies, emblems, and symbolic architecture in European cities",
+        "Comparative mysticism across Hermeticism, Kabbalah, and Eastern traditions"
+      ],
+      "starterPicks": [
+        {
+          "title": "ESOTERICA (Dr. Justin Sledge)",
+          "format": "video-essay",
+          "note": "Remarkably rigorous, accessible academic videos on alchemy, magic, and occult history.",
+          "url": "https://www.youtube.com/@TheEsotericaChannel"
+        },
+        {
+          "title": "Let's Talk Religion",
+          "format": "video-essay",
+          "note": "Calm, scholarly documentaries on world mysticism, philosophy, and esoteric movements.",
+          "url": "https://www.youtube.com/@LetsTalkReligion"
+        },
+        {
+          "title": "Western esotericism overview",
+          "format": "article",
+          "note": "Historical map from Neoplatonism and alchemy to the modern occult revival.",
+          "url": "https://en.wikipedia.org/wiki/Western_esotericism"
+        },
+        {
+          "title": "r/occult",
+          "format": "community",
+          "note": "Active forum discussing symbolism, historical grimoires, and comparative traditions.",
+          "url": "https://www.reddit.com/r/occult/"
+        }
+      ],
+      "relatedInterests": [
+        "world-mythology",
+        "ancient-civilizations",
+        "silk-road-medieval-world",
+        "art-history-heists",
+        "materials-everyday-chemistry",
+        "cults-high-control-groups"
+      ],
+      "relatedHobbies": [
+        "cryptography-ciphers",
+        "palaeography",
+        "manuscript-illumination",
+        "calligraphy-handlettering",
+        "rare-book-collecting"
+      ]
     },
     {
       "id": "space-astrophysics",
@@ -473,14 +1649,23 @@
       "theme": "science",
       "umbrella": false,
       "summary": "Following discoveries from space telescopes, planetary probes, and astrophysics—plus the sheer mind-bending scale of time, gravity, and light across the universe.",
-      "tones": ["awe", "analytical"],
-      "formats": ["documentary", "video-essay", "podcast", "newsletter"],
+      "tones": [
+        "awe",
+        "analytical"
+      ],
+      "formats": [
+        "documentary",
+        "video-essay",
+        "podcast",
+        "newsletter"
+      ],
       "cadence": "news-driven",
       "rabbitHoles": [
         "James Webb Space Telescope discoveries and early galaxies",
         "Fermi paradox, exoplanet atmospheres, and technosignatures",
         "Neutron stars, magnetars, and extreme physics",
-        "Space race engineering and deep-space probe missions (Voyager, Cassini)"
+        "Space race engineering and deep-space probe missions (Voyager, Cassini)",
+        "Orbital mechanics and how gravity assists sling probes across the solar system"
       ],
       "starterPicks": [
         {
@@ -493,11 +1678,45 @@
           "title": "Astronomy Picture of the Day",
           "format": "newsletter",
           "note": "One curated cosmos image each day with a brief astronomer-written explanation.",
-          "url": "https://apod.nasa.gov/apod/"
+          "url": "https://science.nasa.gov/apod/"
+        },
+        {
+          "title": "PBS Space Time",
+          "format": "video-essay",
+          "note": "Deep, visually sharp episodes on black holes, cosmology, and relativistic physics.",
+          "url": "https://www.youtube.com/@PBSSpaceTime"
+        },
+        {
+          "title": "NASA Curious Universe",
+          "format": "podcast",
+          "note": "Behind-the-scenes audio stories with engineers, astrophysicists, and mission teams.",
+          "url": "https://www.nasa.gov/podcasts/curious-universe/"
+        },
+        {
+          "title": "Astrum",
+          "format": "video-essay",
+          "note": "High-resolution visual documentaries touring moons, planets, and deep-space probes.",
+          "url": "https://www.youtube.com/@Astrumspace"
         }
       ],
-      "relatedInterests": ["cosmic-weird-horror", "aviation-flight", "evolution-prehistory", "retro-tech-futurism"],
-      "relatedHobbies": ["naked-eye-astronomy", "astronomy-telescope", "satellite-spotting", "zooniverse"]
+      "relatedInterests": [
+        "astrobiology-extremophiles",
+        "quantum-physics-reality",
+        "cosmic-weird-horror",
+        "aviation-flight",
+        "evolution-prehistory",
+        "retro-tech-futurism",
+        "mesoamerican-andean-myths",
+        "weather-atmospheric-phenomena"
+      ],
+      "relatedHobbies": [
+        "naked-eye-astronomy",
+        "astronomy-telescope",
+        "satellite-spotting",
+        "zooniverse",
+        "astrophotography",
+        "eclipse-chasing"
+      ]
     },
     {
       "id": "deep-sea-oceanography",
@@ -506,21 +1725,49 @@
       "theme": "science",
       "umbrella": false,
       "summary": "Earth's own alien world: crushing pressure, pitch-black ecosystems fueled by chemistry instead of sunlight, bizarre deep-sea fauna, and ROV exploration livestreams.",
-      "tones": ["awe", "eerie", "analytical"],
-      "formats": ["documentary", "video-essay", "live-feed", "article"],
+      "tones": [
+        "awe",
+        "eerie",
+        "analytical"
+      ],
+      "formats": [
+        "documentary",
+        "video-essay",
+        "live-feed",
+        "article"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Hydrothermal vents and chemosynthetic life",
         "Giant squid, siphonophores, and deep-sea gigantism",
         "Mapping the seafloor and submerged canyons",
-        "Deep-sea acoustics and unexplained ocean sounds"
+        "Deep-sea acoustics and unexplained ocean sounds (the Bloop, Julia)",
+        "Whale falls: oasis ecosystems on the abyssal plain"
       ],
       "starterPicks": [
+        {
+          "title": "Nautilus Live (E/V Nautilus)",
+          "format": "live-feed",
+          "note": "Real-time ROV exploration dives and highlight reels from uncharted deep-sea ridges.",
+          "url": "https://nautiluslive.org/"
+        },
         {
           "title": "NOAA Ocean Exploration",
           "format": "article",
           "note": "Expedition logs, deep-sea photos, and live dive archives.",
           "url": "https://oceanexplorer.noaa.gov/"
+        },
+        {
+          "title": "Monterey Bay Aquarium Research (MBARI)",
+          "format": "documentary",
+          "note": "Cutting-edge deep-sea robotics footage and bioluminescent species discoveries.",
+          "url": "https://www.mbari.org/"
+        },
+        {
+          "title": "Natural World Facts",
+          "format": "video-essay",
+          "note": "Serene, stunningly edited documentaries on twilight- and midnight-zone ecosystems.",
+          "url": "https://www.youtube.com/@NaturalWorldFacts"
         },
         {
           "title": "Deep sea overview",
@@ -529,8 +1776,22 @@
           "url": "https://en.wikipedia.org/wiki/Deep_sea"
         }
       ],
-      "relatedInterests": ["cryptids", "cosmic-weird-horror", "maritime-disaster-history", "evolution-prehistory"],
-      "relatedHobbies": ["ship-spotting-ais", "tide-pool-exploring", "cloud-spotting"]
+      "relatedInterests": [
+        "astrobiology-extremophiles",
+        "cryptids",
+        "cosmic-weird-horror",
+        "maritime-disaster-history",
+        "evolution-prehistory",
+        "earth-science-volcanology",
+        "survival-isolation-horror"
+      ],
+      "relatedHobbies": [
+        "ship-spotting-ais",
+        "tide-pool-exploring",
+        "scuba-diving",
+        "freediving",
+        "beachcombing"
+      ]
     },
     {
       "id": "evolution-prehistory",
@@ -539,16 +1800,44 @@
       "theme": "science",
       "umbrella": false,
       "summary": "Earth's 4.5-billion-year story told through fossils, strange prehistoric eras (like the Ediacaran and Carboniferous), convergent evolution, and human origins.",
-      "tones": ["awe", "historical", "analytical"],
-      "formats": ["documentary", "video-essay", "book", "podcast"],
+      "tones": [
+        "awe",
+        "historical",
+        "analytical"
+      ],
+      "formats": [
+        "documentary",
+        "video-essay",
+        "book",
+        "podcast"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Pre-dinosaur worlds: the Cambrian explosion and Permian extinction",
         "Convergent evolution (why nature keeps evolving crabs)",
         "Ice Age megafauna and early human migrations",
-        "Feathered dinosaurs and modern paleontology breakthroughs"
+        "Feathered dinosaurs and modern paleontology breakthroughs",
+        "How ancient pollen, ice cores, and amber reconstruct lost climates"
       ],
       "starterPicks": [
+        {
+          "title": "PBS Eons",
+          "format": "video-essay",
+          "note": "Crisp, fascinating episodes tracing life's strangest chapters from deep time to today.",
+          "url": "https://www.youtube.com/@eons"
+        },
+        {
+          "title": "History of the Earth",
+          "format": "video-essay",
+          "note": "Slow, cinematic deep-time documentaries covering whole geological epochs.",
+          "url": "https://www.youtube.com/@HistoryoftheEarth"
+        },
+        {
+          "title": "Natural History Museum (London)",
+          "format": "article",
+          "note": "Curated dinosaur, fossil, and evolutionary biology explainers and collections.",
+          "url": "https://www.nhm.ac.uk/discover.html"
+        },
         {
           "title": "Geological time scale",
           "format": "article",
@@ -562,8 +1851,22 @@
           "url": "https://www.reddit.com/r/Paleontology/"
         }
       ],
-      "relatedInterests": ["space-astrophysics", "deep-sea-oceanography", "ancient-civilizations"],
-      "relatedHobbies": ["rock-mineral-id", "inaturalist", "microscopy-foldscope"]
+      "relatedInterests": [
+        "space-astrophysics",
+        "deep-sea-oceanography",
+        "earth-science-volcanology",
+        "astrobiology-extremophiles",
+        "natural-history-cabinets",
+        "ancient-civilizations",
+        "mycology-plant-intelligence"
+      ],
+      "relatedHobbies": [
+        "fossil-hunting",
+        "rock-mineral-id",
+        "inaturalist",
+        "microscopy-foldscope",
+        "mudlarking"
+      ]
     },
     {
       "id": "cognitive-neuroscience",
@@ -572,31 +1875,488 @@
       "theme": "science",
       "umbrella": false,
       "summary": "Exploring how neurons produce perception, dreams, biases, language, and subjective awareness—including wild clinical case studies of how memory and vision can glitch.",
-      "tones": ["analytical", "psychological", "awe"],
-      "formats": ["book", "podcast", "video-essay", "essay"],
+      "tones": [
+        "analytical",
+        "psychological",
+        "awe"
+      ],
+      "formats": [
+        "book",
+        "podcast",
+        "video-essay",
+        "essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Sleep stages, lucid dreaming, and parasomnias",
         "Optical illusions and predictive processing in the brain",
         "Classic neuropsychology case studies (Oliver Sacks era)",
-        "The 'hard problem' of consciousness"
+        "The 'hard problem' of consciousness",
+        "Split-brain patients, phantom limbs, and synesthesia"
       ],
       "starterPicks": [
+        {
+          "title": "Quanta Magazine",
+          "format": "essay",
+          "note": "Deep, accessible journalism on cutting-edge neuroscience, math, and physics.",
+          "url": "https://www.quantamagazine.org/"
+        },
+        {
+          "title": "Mindscape (Sean Carroll)",
+          "format": "podcast",
+          "note": "Long-form conversations with neuroscientists, physicists, and philosophers of mind.",
+          "url": "https://preposterousuniverse.com/podcast/"
+        },
+        {
+          "title": "Radiolab",
+          "format": "podcast",
+          "note": "Sound-rich audio storytelling tackling perception, memory, and biological oddities.",
+          "url": "https://www.radiolab.org/"
+        },
+        {
+          "title": "Nautilus Magazine",
+          "format": "essay",
+          "note": "Thoughtful, cross-disciplinary science essays on mind, perception, and evolution.",
+          "url": "https://nautil.us/"
+        },
         {
           "title": "Neuroscience overview",
           "format": "article",
           "note": "Broad map of brain systems, cognition, and modern research areas.",
           "url": "https://en.wikipedia.org/wiki/Neuroscience"
-        },
-        {
-          "title": "Cognitive bias list",
-          "format": "article",
-          "note": "A classic rabbit hole of systematic glitches in human judgment.",
-          "url": "https://en.wikipedia.org/wiki/List_of_cognitive_biases"
         }
       ],
-      "relatedInterests": ["psychology-human-behavior", "philosophy-big-questions", "behavioral-economics"],
-      "relatedHobbies": ["memory-palace", "spaced-repetition-learning", "philosophy-thought-experiments"]
+      "relatedInterests": [
+        "psychology-human-behavior",
+        "philosophy-big-questions",
+        "behavioral-economics",
+        "ai-ethics-future-society",
+        "information-systems-thinking",
+        "body-horror-medical-dread"
+      ],
+      "relatedHobbies": [
+        "memory-palace",
+        "spaced-repetition-learning",
+        "philosophy-thought-experiments",
+        "journaling"
+      ]
+    },
+    {
+      "id": "weather-atmospheric-phenomena",
+      "name": "Weather, Storms & Sky Phenomena",
+      "tagline": "Supercells, sprites, noctilucent clouds, halos, and extreme atmospheric physics",
+      "theme": "science",
+      "umbrella": false,
+      "summary": "Reading the sky as a giant fluid-dynamics laboratory—from towering supercell thunderstorms and rare upper-atmosphere lightning sprites to sundogs, mirages, and auroral substorms.",
+      "tones": [
+        "awe",
+        "analytical",
+        "dramatic"
+      ],
+      "formats": [
+        "documentary",
+        "live-feed",
+        "video-essay",
+        "article"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Red sprites, blue jets, and elves above thunderstorms",
+        "Cloud species and how to read incoming fronts from the window",
+        "Ice-crystal optical effects: sundogs, parhelic circles, and moonbows",
+        "Tornado alley physics and storm-chasing radar signatures",
+        "Solar storms, auroras, and atmospheric rivers"
+      ],
+      "starterPicks": [
+        {
+          "title": "Cloud Appreciation Society",
+          "format": "community",
+          "note": "Celebration of rare cloud formations, reader photos, and sky-watching guides.",
+          "url": "https://cloudappreciationsociety.org/"
+        },
+        {
+          "title": "Pecos Hank",
+          "format": "video-essay",
+          "note": "Breathtaking, science-grounded footage of supercells, lightning sprites, and tornadoes.",
+          "url": "https://www.youtube.com/@PecosHank"
+        },
+        {
+          "title": "NOAA Weather & Atmosphere",
+          "format": "article",
+          "note": "Clean educational collections on clouds, hurricanes, fronts, and climate science.",
+          "url": "https://www.noaa.gov/education/resource-collections/weather-atmosphere"
+        },
+        {
+          "title": "Extreme weather overview",
+          "format": "article",
+          "note": "Taxonomy of record-breaking atmospheric events and meteorological physics.",
+          "url": "https://en.wikipedia.org/wiki/Extreme_weather"
+        },
+        {
+          "title": "r/weather",
+          "format": "community",
+          "note": "Radar loops, cloud ID threads, and real-time tracking of global storm systems.",
+          "url": "https://www.reddit.com/r/weather/"
+        }
+      ],
+      "relatedInterests": [
+        "earth-science-volcanology",
+        "aviation-flight",
+        "space-astrophysics",
+        "survival-isolation-horror",
+        "polar-exploration-expeditions"
+      ],
+      "relatedHobbies": [
+        "cloud-spotting",
+        "storm-chasing",
+        "aurora-chasing",
+        "high-altitude-ballooning",
+        "satellite-spotting"
+      ]
+    },
+    {
+      "id": "mycology-plant-intelligence",
+      "name": "Mycology & Secret Life of Plants",
+      "tagline": "Fungal networks, slime molds, carnivorous flora, and quiet forest ecology",
+      "theme": "science",
+      "umbrella": false,
+      "summary": "Beyond animals, fungi and plants run astonishing chemistry and communication networks—from wood-decaying decomposers and bioluminescent mushrooms to problem-solving slime molds and ancient bristlecone pines.",
+      "tones": [
+        "awe",
+        "cozy",
+        "analytical"
+      ],
+      "formats": [
+        "documentary",
+        "video-essay",
+        "article",
+        "community"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Mycorrhizal networks and chemical signaling beneath forest floors",
+        "Physarum polycephalum: brainless slime molds mapping transit networks",
+        "Lichen symbiosis: two organisms living as one rock-hugging lifeform",
+        "Carnivorous plants, mimic orchids, and extreme botanical adaptations",
+        "Historical mushroom dyes, tinder fungi, and medicinal myths"
+      ],
+      "starterPicks": [
+        {
+          "title": "MushroomExpert.com",
+          "format": "article",
+          "note": "In-depth, clear field guide keys and essays on North American fungi.",
+          "url": "https://www.mushroomexpert.com/"
+        },
+        {
+          "title": "Crime Pays But Botany Doesn't",
+          "format": "video-essay",
+          "note": "Unfiltered, deeply knowledgeable field tours of wild plants, geology, and ecology.",
+          "url": "https://www.youtube.com/@CrimePaysButBotanyDoesnt"
+        },
+        {
+          "title": "iNaturalist",
+          "format": "community",
+          "note": "Global citizen-science archive for exploring real observations of fungi and plants.",
+          "url": "https://www.inaturalist.org/"
+        },
+        {
+          "title": "Mycology overview",
+          "format": "article",
+          "note": "Biology, taxonomy, ecology, and cultural history of the fungal kingdom.",
+          "url": "https://en.wikipedia.org/wiki/Mycology"
+        },
+        {
+          "title": "r/mycology",
+          "format": "community",
+          "note": "Mushroom IDs, wild finds, microscopy shots, and fungal ecology news.",
+          "url": "https://www.reddit.com/r/mycology/"
+        }
+      ],
+      "relatedInterests": [
+        "evolution-prehistory",
+        "earth-science-volcanology",
+        "body-horror-medical-dread",
+        "food-culinary-history",
+        "natural-history-cabinets"
+      ],
+      "relatedHobbies": [
+        "mushroom-identification",
+        "mushroom-growing",
+        "foraging-id",
+        "moss-lichen-spotting",
+        "terrarium-jar",
+        "inaturalist"
+      ]
+    },
+    {
+      "id": "earth-science-volcanology",
+      "name": "Volcanoes, Earthquakes & Geology",
+      "tagline": "Plate tectonics, supervolcanoes, cave ecosystems, and Earth's living crust",
+      "theme": "science",
+      "umbrella": false,
+      "summary": "Viewing cliffs, roadcuts, and mountain ranges as snapshots of violent planetary history—from lava tubes and rift valleys to fault lines, gemstones, and ancient flood basalts.",
+      "tones": [
+        "awe",
+        "dramatic",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "documentary",
+        "article",
+        "community"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Supervolcano calderas (Yellowstone, Toba) vs. everyday basalt shields",
+        "Deep karst cave systems and subterranean rivers",
+        "How plate tectonics built the Himalayas, Rift Valley, and Ring of Fire",
+        "Unusual mineral crystal habits and volcanic glass",
+        "Historic eruptions (Tambora's Year Without a Summer, Vesuvius, Krakatoa)"
+      ],
+      "starterPicks": [
+        {
+          "title": "GeologyHub",
+          "format": "video-essay",
+          "note": "Clear, grounded updates and explainers on active volcanoes, faults, and craters.",
+          "url": "https://www.youtube.com/@GeologyHub"
+        },
+        {
+          "title": "USGS Volcano Hazards",
+          "format": "live-feed",
+          "note": "Official hazard alerts, webcams, and volcano science explainers from geologists.",
+          "url": "https://www.usgs.gov/natural-hazards/volcano-hazards"
+        },
+        {
+          "title": "List of volcanoes",
+          "format": "article",
+          "note": "Global directory of active, dormant, and historic eruptions across tectonic zones.",
+          "url": "https://en.wikipedia.org/wiki/List_of_volcanoes"
+        },
+        {
+          "title": "r/geology",
+          "format": "community",
+          "note": "Rock IDs, field photos, structural geology puzzles, and eruption news.",
+          "url": "https://www.reddit.com/r/geology/"
+        }
+      ],
+      "relatedInterests": [
+        "evolution-prehistory",
+        "deep-sea-oceanography",
+        "weather-atmospheric-phenomena",
+        "survival-isolation-horror",
+        "materials-everyday-chemistry",
+        "mycology-plant-intelligence"
+      ],
+      "relatedHobbies": [
+        "volcano-watching",
+        "rock-mineral-id",
+        "mineral-collecting",
+        "caving",
+        "fossil-hunting"
+      ]
+    },
+    {
+      "id": "quantum-physics-reality",
+      "name": "Quantum Physics & Strange Matter",
+      "tagline": "Entanglement, relativity, antimatter, and why reality gets weird at small scales",
+      "theme": "science",
+      "umbrella": false,
+      "summary": "Conceptual physics for curious minds—without needing graduate calculus. Explores superposition, time dilation, wave-particle duality, entropy, and how modern physicists test what reality actually is.",
+      "tones": [
+        "awe",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "book",
+        "podcast",
+        "essay"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Double-slit experiment and competing interpretations of quantum mechanics",
+        "Time dilation, twins paradox, and black hole event horizons",
+        "Why the arrow of time only points forward (entropy)",
+        "Superconductors, superfluids, and bizarre phases of matter",
+        "How quantum effects power everyday lasers, GPS, and semiconductors"
+      ],
+      "starterPicks": [
+        {
+          "title": "Quanta Magazine: Quantum Physics",
+          "format": "essay",
+          "note": "Clear, deeply reported articles on Bell tests, entanglement, and foundational physics.",
+          "url": "https://www.quantamagazine.org/tag/quantum-physics/"
+        },
+        {
+          "title": "Angela Collier",
+          "format": "video-essay",
+          "note": "Sharp, honest astrophysicist video essays debunking hype and explaining real physics.",
+          "url": "https://www.youtube.com/@AngelaCollier"
+        },
+        {
+          "title": "Veritasium",
+          "format": "video-essay",
+          "note": "Hands-on, visual explainers turning counterintuitive physics into gripping stories.",
+          "url": "https://www.youtube.com/@veritasium"
+        },
+        {
+          "title": "Quantum mechanics overview",
+          "format": "article",
+          "note": "Foundations, key experiments, and mathematical/philosophical interpretations.",
+          "url": "https://en.wikipedia.org/wiki/Quantum_mechanics"
+        }
+      ],
+      "relatedInterests": [
+        "space-astrophysics",
+        "philosophy-big-questions",
+        "information-systems-thinking",
+        "materials-everyday-chemistry"
+      ],
+      "relatedHobbies": [
+        "project-euler",
+        "nandgame",
+        "philosophy-thought-experiments",
+        "electronics-repair"
+      ]
+    },
+    {
+      "id": "astrobiology-extremophiles",
+      "name": "Astrobiology & Extremophiles",
+      "tagline": "Tardigrades, Europa's hidden sea, biosignatures, and life at the absolute edge",
+      "theme": "science",
+      "umbrella": false,
+      "summary": "Where biology meets astronomy: studying microbes that thrive in boiling acid, nuclear waste, and solid Antarctic rock to figure out how—and where—alien life might hide across our solar system and beyond.",
+      "tones": [
+        "awe",
+        "analytical",
+        "eerie"
+      ],
+      "formats": [
+        "documentary",
+        "podcast",
+        "article",
+        "video-essay"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Ocean worlds: Europa, Enceladus, and methane lakes on Titan",
+        "Tardigrades, deinococcus, and cryptobiosis survival tricks",
+        "Biosignatures vs. false positives in exoplanet atmospheres",
+        "Origin-of-life hypotheses: hydrothermal vents vs. warm little ponds",
+        "Shadow biospheres and speculative non-carbon biochemistry"
+      ],
+      "starterPicks": [
+        {
+          "title": "NASA Astrobiology",
+          "format": "article",
+          "note": "Official mission updates, research primers, and deep dives on life in the universe.",
+          "url": "https://science.nasa.gov/astrobiology/"
+        },
+        {
+          "title": "Cool Worlds Lab",
+          "format": "video-essay",
+          "note": "Columbia University astronomer exploring exoplanets, life, and cosmic horizons.",
+          "url": "https://www.youtube.com/@CoolWorldsLab"
+        },
+        {
+          "title": "Astrobiology overview",
+          "format": "article",
+          "note": "Interdisciplinary map linking extremophiles, planetary habitability, and SETI.",
+          "url": "https://en.wikipedia.org/wiki/Astrobiology"
+        },
+        {
+          "title": "Anton Petrov",
+          "format": "video-essay",
+          "note": "Daily calm summaries of fresh peer-reviewed space and biology papers.",
+          "url": "https://www.youtube.com/@AntonPetrov"
+        }
+      ],
+      "relatedInterests": [
+        "space-astrophysics",
+        "deep-sea-oceanography",
+        "evolution-prehistory",
+        "cosmic-weird-horror",
+        "body-horror-medical-dread"
+      ],
+      "relatedHobbies": [
+        "microscopy-foldscope",
+        "astronomy-telescope",
+        "foldit-eterna",
+        "zooniverse",
+        "terrarium-jar"
+      ]
+    },
+    {
+      "id": "materials-everyday-chemistry",
+      "name": "Materials Science & Everyday Chemistry",
+      "tagline": "Forged steel, self-healing concrete, pigments, glass, and the hidden magic in ordinary objects",
+      "theme": "science",
+      "umbrella": false,
+      "summary": "Once you notice what things are made of, every kitchen pan, window, shoe sole, and cathedral pigment becomes a miniature chemistry mystery spanning metallurgy, polymers, and ancient recipes.",
+      "tones": [
+        "analytical",
+        "aesthetic",
+        "cozy"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "essay",
+        "book"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Why Roman concrete lasts 2,000 years in seawater",
+        "Deadly and rare historical pigments (lead white, mummy brown, ultramarine)",
+        "Tempered glass, obsidian blades, and crystal grain structure",
+        "Shape-memory alloys, aerogels, and bio-inspired surfaces",
+        "The Maillard reaction, emulsions, and everyday kitchen chemistry"
+      ],
+      "starterPicks": [
+        {
+          "title": "Applied Science",
+          "format": "video-essay",
+          "note": "Remarkable workshop deep dives showing how real materials, optics, and polymers work.",
+          "url": "https://www.youtube.com/@AppliedScience"
+        },
+        {
+          "title": "Steve Mould",
+          "format": "video-essay",
+          "note": "Playful experiments revealing bizarre fluid, granular, and material behaviors.",
+          "url": "https://www.youtube.com/@SteveMould"
+        },
+        {
+          "title": "Practical Engineering",
+          "format": "video-essay",
+          "note": "Crystal-clear demonstrations of concrete, soil, dams, and everyday infrastructure.",
+          "url": "https://www.youtube.com/@PracticalEngineeringChannel"
+        },
+        {
+          "title": "Materials science overview",
+          "format": "article",
+          "note": "How atomic structure shapes strength, flexibility, conductivity, and durability.",
+          "url": "https://en.wikipedia.org/wiki/Materials_science"
+        }
+      ],
+      "relatedInterests": [
+        "earth-science-volcanology",
+        "art-history-heists",
+        "food-culinary-history",
+        "retro-tech-futurism",
+        "architecture-interior-design",
+        "secret-societies-esoterica",
+        "quantum-physics-reality",
+        "history-of-medicine-plagues"
+      ],
+      "relatedHobbies": [
+        "pottery",
+        "crystal-growing",
+        "natural-dyeing",
+        "cyanotype-printing",
+        "woodworking",
+        "kintsugi"
+      ]
     },
     {
       "id": "ancient-civilizations",
@@ -605,21 +2365,49 @@
       "theme": "history",
       "umbrella": false,
       "summary": "Not just kings and battles—the trade routes, graffiti, recipes, letters, and mysterious collapses of societies from Mesopotamia and the Indus Valley to the Maya and Rome.",
-      "tones": ["historical", "awe", "mythic"],
-      "formats": ["podcast", "documentary", "book", "video-essay"],
+      "tones": [
+        "historical",
+        "awe",
+        "mythic"
+      ],
+      "formats": [
+        "podcast",
+        "documentary",
+        "book",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "The Late Bronze Age collapse and interconnected Mediterranean empires",
         "Undeciphered scripts (Linear A, Indus script, Voynich manuscript)",
         "Everyday life preserved in Pompeii graffiti and Mesopotamian complaints",
-        "Ancestral Puebloan and ancient Americas architecture"
+        "Ancestral Puebloan and ancient Americas architecture",
+        "Ancient acoustics, concrete, and surveying techniques"
       ],
       "starterPicks": [
+        {
+          "title": "Fall of Civilizations",
+          "format": "podcast",
+          "note": "Unforgettable, deeply atmospheric audio documentaries on vanished empires.",
+          "url": "https://fallofcivilizationspodcast.com/"
+        },
+        {
+          "title": "ToldInStone",
+          "format": "video-essay",
+          "note": "Warm, sharp on-location essays on daily life in ancient Rome and Greece.",
+          "url": "https://www.youtube.com/@ToldInStone"
+        },
         {
           "title": "World History Encyclopedia",
           "format": "article",
           "note": "Accessible, well-referenced articles and timelines across ancient cultures.",
           "url": "https://www.worldhistory.org/"
+        },
+        {
+          "title": "Tides of History",
+          "format": "podcast",
+          "note": "Engaging narrative history focused on how ordinary people experienced huge shifts.",
+          "url": "https://www.tidesofhistory.com/"
         },
         {
           "title": "r/AskHistorians",
@@ -628,8 +2416,23 @@
           "url": "https://www.reddit.com/r/AskHistorians/"
         }
       ],
-      "relatedInterests": ["world-mythology", "navajo-folklore", "architecture-interior-design", "maps-cartography"],
-      "relatedHobbies": ["genealogy-local-history", "etymology-rabbit-holes", "trivia-quizbowl"]
+      "relatedInterests": [
+        "world-mythology",
+        "mesoamerican-andean-myths",
+        "navajo-folklore",
+        "silk-road-medieval-world",
+        "architecture-interior-design",
+        "maps-cartography",
+        "celtic-british-folklore",
+        "secret-societies-esoterica"
+      ],
+      "relatedHobbies": [
+        "genealogy-local-history",
+        "etymology-rabbit-holes",
+        "trivia-quizbowl",
+        "palaeography",
+        "coin-collecting"
+      ]
     },
     {
       "id": "geopolitics-current-events",
@@ -638,31 +2441,72 @@
       "theme": "history",
       "umbrella": false,
       "summary": "Making sense of global news by zooming out to maps, resources, maritime straits, treaties, and long-term demographic shifts rather than reacting to hourly headlines.",
-      "tones": ["analytical", "dramatic"],
-      "formats": ["newsletter", "podcast", "video-essay", "essay"],
+      "tones": [
+        "analytical",
+        "dramatic"
+      ],
+      "formats": [
+        "newsletter",
+        "podcast",
+        "video-essay",
+        "essay"
+      ],
       "cadence": "news-driven",
       "rabbitHoles": [
         "Strategic maritime chokepoints (Suez, Malacca, Hormuz, Panama)",
         "How undersea cables and semiconductor supply chains shape diplomacy",
         "Border oddities, enclaves, and disputed territories",
-        "Long-form foreign affairs newsletters and briefings"
+        "Demographic transitions and aging industrial economies",
+        "River basins, water treaties, and food-export corridors"
       ],
       "starterPicks": [
+        {
+          "title": "OpenFactBook",
+          "format": "article",
+          "note": "Open, community-maintained successor to the retired CIA World Factbook covering 260+ profiles.",
+          "url": "https://openfactbook.org/"
+        },
+        {
+          "title": "Our World in Data",
+          "format": "article",
+          "note": "Clear visual charts tracking long-term global shifts in health, energy, trade, and demographics.",
+          "url": "https://ourworldindata.org/"
+        },
+        {
+          "title": "Council on Foreign Relations",
+          "format": "newsletter",
+          "note": "Backgrounders and concise policy briefings on current international developments.",
+          "url": "https://www.cfr.org/"
+        },
+        {
+          "title": "CaspianReport",
+          "format": "video-essay",
+          "note": "Map-driven geopolitical analyses focusing on regional geography and strategy.",
+          "url": "https://www.youtube.com/@CaspianReport"
+        },
         {
           "title": "Geopolitics overview",
           "format": "article",
           "note": "Core concepts linking geography, economics, and international relations.",
           "url": "https://en.wikipedia.org/wiki/Geopolitics"
-        },
-        {
-          "title": "CIA World Factbook",
-          "format": "article",
-          "note": "Clean reference profiles of countries, economies, infrastructure, and borders.",
-          "url": "https://www.cia.gov/the-world-factbook/"
         }
       ],
-      "relatedInterests": ["maps-cartography", "espionage-cold-war", "aviation-flight", "behavioral-economics"],
-      "relatedHobbies": ["travle", "openguessr", "flags-vexillology", "ship-spotting-ais"]
+      "relatedInterests": [
+        "maps-cartography",
+        "espionage-cold-war",
+        "aviation-flight",
+        "behavioral-economics",
+        "railroads-trains-infrastructure",
+        "media-literacy-propaganda",
+        "maritime-disaster-history"
+      ],
+      "relatedHobbies": [
+        "travle",
+        "openguessr",
+        "flags-vexillology",
+        "ship-spotting-ais",
+        "map-collecting"
+      ]
     },
     {
       "id": "espionage-cold-war",
@@ -671,16 +2515,38 @@
       "theme": "history",
       "umbrella": false,
       "summary": "Real-world spycraft often reads stranger than thrillers—from Enigma codebreaking and Cold War Berlin tunnels to elaborate deception campaigns and secret reconnaissance aircraft.",
-      "tones": ["dramatic", "historical", "analytical"],
-      "formats": ["podcast", "book", "documentary", "essay"],
+      "tones": [
+        "dramatic",
+        "historical",
+        "analytical"
+      ],
+      "formats": [
+        "podcast",
+        "book",
+        "documentary",
+        "essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "WWII deception ops (Operation Mincemeat, Double Cross)",
         "Cold War reconnaissance planes, submarines, and listening posts",
         "Historical ciphers, one-time pads, and numbers stations",
-        "Famous defectors and mole hunts"
+        "Famous defectors and mole hunts",
+        "Declassified intelligence archives and forgotten gadgets"
       ],
       "starterPicks": [
+        {
+          "title": "International Spy Museum",
+          "format": "article",
+          "note": "Exhibits, case files, and historical essays on intelligence tradecraft and gadgets.",
+          "url": "https://www.spymuseum.org/"
+        },
+        {
+          "title": "National Security Archive",
+          "format": "article",
+          "note": "Thousands of declassified primary documents covering Cold War crises and diplomacy.",
+          "url": "https://nsarchive.gwu.edu/"
+        },
         {
           "title": "History of espionage",
           "format": "article",
@@ -688,14 +2554,32 @@
           "url": "https://en.wikipedia.org/wiki/Espionage"
         },
         {
-          "title": "Cold War timeline",
+          "title": "Dark Docs",
+          "format": "video-essay",
+          "note": "Tightly paced mini-documentaries on covert ops, spy planes, and Cold War flashpoints.",
+          "url": "https://www.youtube.com/@DarkDocs"
+        },
+        {
+          "title": "Cold War overview",
           "format": "article",
-          "note": "Anchor dates and flashpoints from 1947 to 1991.",
+          "note": "Anchor dates, alliances, and flashpoints from 1947 to 1991.",
           "url": "https://en.wikipedia.org/wiki/Cold_War"
         }
       ],
-      "relatedInterests": ["geopolitics-current-events", "aviation-flight", "true-crime", "unexplained-mysteries"],
-      "relatedHobbies": ["cryptography-ciphers", "radio-sdr", "picoctf"]
+      "relatedInterests": [
+        "geopolitics-current-events",
+        "aviation-flight",
+        "true-crime",
+        "unexplained-mysteries",
+        "media-literacy-propaganda"
+      ],
+      "relatedHobbies": [
+        "cryptography-ciphers",
+        "radio-sdr",
+        "picoctf",
+        "osint-challenges",
+        "morse-code"
+      ]
     },
     {
       "id": "maritime-disaster-history",
@@ -704,16 +2588,44 @@
       "theme": "history",
       "umbrella": false,
       "summary": "Gripping narrative histories of expeditions gone wrong, shipwrecks, industrial accidents, and survival stories. Often less about spectacle and more about human decisions and safety engineering.",
-      "tones": ["dramatic", "historical", "analytical"],
-      "formats": ["podcast", "documentary", "video-essay", "book"],
+      "tones": [
+        "dramatic",
+        "historical",
+        "analytical"
+      ],
+      "formats": [
+        "podcast",
+        "documentary",
+        "video-essay",
+        "book"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Polar exploration disasters (Franklin Expedition, Endurance survival)",
         "Swiss-cheese model of accidents in shipping and aviation",
         "Famous shipwrecks preserved in cold freshwater or deep sea",
-        "How disasters reshaped modern safety regulations"
+        "How disasters reshaped modern safety regulations",
+        "Great Lakes freighter wrecks and lighthouse keeper lore"
       ],
       "starterPicks": [
+        {
+          "title": "Brick Immortar",
+          "format": "video-essay",
+          "note": "Extraordinarily thorough, respectful documentaries on maritime accidents and safety reform.",
+          "url": "https://www.youtube.com/@BrickImmortar"
+        },
+        {
+          "title": "Oceanliner Designs",
+          "format": "video-essay",
+          "note": "Rich architectural and engineering looks at classic liners and famous sinkings.",
+          "url": "https://www.youtube.com/@OceanlinerDesigns"
+        },
+        {
+          "title": "Royal Museums Greenwich",
+          "format": "article",
+          "note": "Deep maritime history archive spanning navigation, ships, and polar quests.",
+          "url": "https://www.rmg.co.uk/"
+        },
         {
           "title": "Franklin's lost expedition",
           "format": "article",
@@ -727,8 +2639,21 @@
           "url": "https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition"
         }
       ],
-      "relatedInterests": ["aviation-flight", "unexplained-mysteries", "deep-sea-oceanography", "geopolitics-current-events"],
-      "relatedHobbies": ["ship-spotting-ais", "orient-map-compass", "knot-tying"]
+      "relatedInterests": [
+        "survival-isolation-horror",
+        "polar-exploration-expeditions",
+        "aviation-flight",
+        "unexplained-mysteries",
+        "deep-sea-oceanography",
+        "geopolitics-current-events"
+      ],
+      "relatedHobbies": [
+        "ship-spotting-ais",
+        "orient-map-compass",
+        "knot-tying",
+        "model-ship-building",
+        "sailing"
+      ]
     },
     {
       "id": "internet-tech-history",
@@ -737,14 +2662,24 @@
       "theme": "history",
       "umbrella": false,
       "summary": "Tracing how BBSes, Usenet, quirky 1990s homepages, early video games, and garage hardware projects evolved into the modern internet—and what got lost along the way.",
-      "tones": ["nostalgic", "analytical", "historical"],
-      "formats": ["video-essay", "article", "podcast", "newsletter"],
+      "tones": [
+        "nostalgic",
+        "analytical",
+        "historical"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "podcast",
+        "newsletter"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "The shift from personal web rings and forums to social feeds",
         "Bell Labs, Xerox PARC, and the inventions that shaped modern computing",
         "Lost media, abandoned Flash games, and preservation archives",
-        "Y2K, early viruses, and classic phone phreaking lore"
+        "Y2K, early viruses, and classic phone phreaking lore",
+        "How obscure hardware quirks shaped early computing aesthetics"
       ],
       "starterPicks": [
         {
@@ -754,14 +2689,457 @@
           "url": "https://web.archive.org/"
         },
         {
+          "title": "Computer History Museum",
+          "format": "article",
+          "note": "Curated timelines and exhibits from mechanical calculators to the modern web.",
+          "url": "https://computerhistory.org/"
+        },
+        {
+          "title": "CuriousMarc",
+          "format": "video-essay",
+          "note": "Hands-on restorations of Apollo computers, Teletype machines, and vintage mainframes.",
+          "url": "https://www.youtube.com/@CuriousMarc"
+        },
+        {
+          "title": "Asianometry",
+          "format": "video-essay",
+          "note": "Deep, lucid histories of semiconductors, fabs, and forgotten tech eras.",
+          "url": "https://www.youtube.com/@Asianometry"
+        },
+        {
           "title": "History of the Internet",
           "format": "article",
           "note": "From ARPANET and email to the early web and modern platforms.",
           "url": "https://en.wikipedia.org/wiki/History_of_the_Internet"
         }
       ],
-      "relatedInterests": ["analog-internet-horror", "retro-tech-futurism", "urban-legends"],
-      "relatedHobbies": ["archive-internet-archaeology", "retro-computing-emulation", "nandgame"]
+      "relatedInterests": [
+        "analog-internet-horror",
+        "retro-tech-futurism",
+        "video-game-history-design",
+        "urban-legends",
+        "ai-ethics-future-society",
+        "information-systems-thinking",
+        "music-history-subcultures"
+      ],
+      "relatedHobbies": [
+        "archive-internet-archaeology",
+        "retro-computing-emulation",
+        "nandgame",
+        "electronics-repair",
+        "typewriters"
+      ]
+    },
+    {
+      "id": "history-of-medicine-plagues",
+      "name": "History of Medicine & Plagues",
+      "tagline": "Ancient surgeries, pandemics that remade cities, medical oddities, and breakthroughs",
+      "theme": "history",
+      "umbrella": false,
+      "summary": "Before germ theory, antibiotics, and anesthesia, medicine was a wild mix of bravery, folklore, and lucky accidents—and outbreaks quietly reshaped architecture, wages, sanitation, and politics.",
+      "tones": [
+        "historical",
+        "dark",
+        "analytical"
+      ],
+      "formats": [
+        "podcast",
+        "book",
+        "video-essay",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "How the 1854 Broad Street cholera pump launched modern epidemiology",
+        "Plague doctors, quarantine islands, and medieval public health",
+        "The accidental discovery of penicillin, anesthesia, and X-rays",
+        "How tuberculosis reshaped 19th-century architecture and fashion",
+        "Historical snake-oil cures, radium tonics, and patent medicines"
+      ],
+      "starterPicks": [
+        {
+          "title": "Sawbones: A Marital Tour of Misguided Medicine",
+          "format": "podcast",
+          "note": "Witty, compassionate tour through centuries of bizarre medical history.",
+          "url": "https://maximumfun.org/podcasts/sawbones/"
+        },
+        {
+          "title": "This Podcast Will Kill You",
+          "format": "podcast",
+          "note": "Deep-dive science and history of infectious diseases, poisons, and vaccines.",
+          "url": "https://thispodcastwillkillyou.com/"
+        },
+        {
+          "title": "Wellcome Collection",
+          "format": "article",
+          "note": "Essays, digitized medical illustrations, and cultural history of health.",
+          "url": "https://wellcomecollection.org/"
+        },
+        {
+          "title": "History of medicine overview",
+          "format": "article",
+          "note": "Broad timeline from prehistoric trepanation to modern genomics.",
+          "url": "https://en.wikipedia.org/wiki/History_of_medicine"
+        }
+      ],
+      "relatedInterests": [
+        "body-horror-medical-dread",
+        "silk-road-medieval-world",
+        "materials-everyday-chemistry",
+        "natural-history-cabinets"
+      ],
+      "relatedHobbies": [
+        "microscopy-foldscope",
+        "genealogy-local-history",
+        "reading-short-stories",
+        "fermentation-lacto"
+      ]
+    },
+    {
+      "id": "art-history-heists",
+      "name": "Art History, Forgeries & Heists",
+      "tagline": "Stolen masterpieces, hidden underpaintings, deadly pigments, and visual movements",
+      "theme": "history",
+      "umbrella": false,
+      "summary": "Art becomes far more gripping when you treat paintings as crime scenes, political propaganda, and chemical puzzles—spanning daring museum heists, master forgers, and centuries of restoration drama.",
+      "tones": [
+        "aesthetic",
+        "historical",
+        "dramatic"
+      ],
+      "formats": [
+        "video-essay",
+        "documentary",
+        "article",
+        "podcast"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The 1990 Isabella Stewart Gardner Museum heist and its empty frames",
+        "X-rays revealing secret earlier paintings hidden beneath masterpieces",
+        "Han van Meegeren and other audacious 20th-century art forgers",
+        "How photography forced painting into Impressionism and abstraction",
+        "Deadly pigments: Scheele's Green, lead white, and radium watch dials"
+      ],
+      "starterPicks": [
+        {
+          "title": "Great Art Explained",
+          "format": "video-essay",
+          "note": "Crisp, focused 15-minute analyses unpacking one iconic artwork at a time.",
+          "url": "https://www.youtube.com/@GreatArtExplained"
+        },
+        {
+          "title": "Baumgartner Restoration",
+          "format": "video-essay",
+          "note": "Hypnotic, meticulous walkthroughs restoring damaged centuries-old oil paintings.",
+          "url": "https://www.youtube.com/@BaumgartnerRestoration"
+        },
+        {
+          "title": "Gardner Museum Theft",
+          "format": "article",
+          "note": "Overview of the world's largest unsolved museum art heist and missing works.",
+          "url": "https://en.wikipedia.org/wiki/Isabella_Stewart_Gardner_Museum_theft"
+        },
+        {
+          "title": "Art forgery overview",
+          "format": "article",
+          "note": "Famous fakes, scientific detection tools, and how attribution works.",
+          "url": "https://en.wikipedia.org/wiki/Art_forgery"
+        },
+        {
+          "title": "r/ArtHistory",
+          "format": "community",
+          "note": "Thoughtful threads on movements, provenance mysteries, and museum shows.",
+          "url": "https://www.reddit.com/r/ArtHistory/"
+        }
+      ],
+      "relatedInterests": [
+        "true-crime",
+        "materials-everyday-chemistry",
+        "secret-societies-esoterica",
+        "fashion-textile-history",
+        "typography-graphic-design"
+      ],
+      "relatedHobbies": [
+        "gallery-hopping",
+        "oil-painting",
+        "museums-and-heritage",
+        "urban-sketching",
+        "kintsugi"
+      ]
+    },
+    {
+      "id": "food-culinary-history",
+      "name": "Food & Culinary History",
+      "tagline": "Spice trade wars, ancient recipes, fermentation roots, and how staples conquered the globe",
+      "theme": "history",
+      "umbrella": false,
+      "summary": "Every ingredient carries a passport. Tracing how tomatoes reached Italy, how tea sparked smuggling empires, and what ordinary medieval or ancient Roman kitchens actually cooked.",
+      "tones": [
+        "cozy",
+        "historical",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "book",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The Columbian Exchange: foods before 1492 (no potatoes in Ireland, no chilies in Thailand)",
+        "Recreating ancient Mesopotamian, Roman, and medieval banquet recipes",
+        "How preservation—salt, smoke, vinegar, ice—shaped trade and travel",
+        "Spice route monopolies, nutmeg islands, and coffeehouse revolutions",
+        "Street food history and immigrant fusion cuisines"
+      ],
+      "starterPicks": [
+        {
+          "title": "Tasting History with Max Miller",
+          "format": "video-essay",
+          "note": "Warm, researched recreations of historical dishes from ancient Rome to Titanic menus.",
+          "url": "https://www.youtube.com/@TastingHistory"
+        },
+        {
+          "title": "Gastropod",
+          "format": "podcast",
+          "note": "Smart, lively audio stories looking at food through both science and history.",
+          "url": "https://gastropod.com/"
+        },
+        {
+          "title": "Food history overview",
+          "format": "article",
+          "note": "Global arc from foraging and grain domestication to industrial preservation.",
+          "url": "https://en.wikipedia.org/wiki/Food_history"
+        },
+        {
+          "title": "r/FoodHistory",
+          "format": "community",
+          "note": "Sources, historic cookbooks, and discussions on how dishes evolved.",
+          "url": "https://www.reddit.com/r/FoodHistory/"
+        }
+      ],
+      "relatedInterests": [
+        "ancient-civilizations",
+        "silk-road-medieval-world",
+        "materials-everyday-chemistry",
+        "anthropology-everyday-rituals",
+        "mycology-plant-intelligence"
+      ],
+      "relatedHobbies": [
+        "sourdough-baking",
+        "fermentation-lacto",
+        "tea-brewing",
+        "coffee-pour-over",
+        "spice-blending",
+        "cheese-making"
+      ]
+    },
+    {
+      "id": "silk-road-medieval-world",
+      "name": "Medieval & Silk Road History",
+      "tagline": "Caravanserais, guilds, Islamic Golden Age science, and global trade before steam",
+      "theme": "history",
+      "umbrella": false,
+      "summary": "Far from the 'Dark Ages' stereotype, the medieval world hummed with interconnected overland routes, paper-making centers, astronomical observatories, illuminated manuscripts, and bustling port cities.",
+      "tones": [
+        "historical",
+        "awe",
+        "mythic"
+      ],
+      "formats": [
+        "podcast",
+        "book",
+        "video-essay",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Caravanserais: roadside hotels, banks, and rumor mills across Central Asia",
+        "Baghdad's House of Wisdom and medieval astronomy and optics",
+        "How paper, silk, gunpowder, and spices traveled across Eurasia",
+        "Marginalia and playful medieval manuscript doodles",
+        "Everyday guild life, medieval fairs, and timekeeping by bells"
+      ],
+      "starterPicks": [
+        {
+          "title": "Silk Road overview",
+          "format": "article",
+          "note": "Key overland and maritime trade corridors linking East Asia, Persia, and the Mediterranean.",
+          "url": "https://en.wikipedia.org/wiki/Silk_Road"
+        },
+        {
+          "title": "In Our Time (BBC Radio 4)",
+          "format": "podcast",
+          "note": "Authoritative roundtable discussions covering medieval history, science, and culture.",
+          "url": "https://www.bbc.co.uk/programmes/b006qykl"
+        },
+        {
+          "title": "British Library Collections",
+          "format": "article",
+          "note": "Digitized medieval manuscripts, maps, and historical treasures.",
+          "url": "https://www.bl.uk/"
+        },
+        {
+          "title": "Kings and Generals",
+          "format": "video-essay",
+          "note": "Animated map histories unpacking trade empires, campaigns, and medieval politics.",
+          "url": "https://www.youtube.com/@KingsandGenerals"
+        }
+      ],
+      "relatedInterests": [
+        "ancient-civilizations",
+        "food-culinary-history",
+        "maps-cartography",
+        "secret-societies-esoterica",
+        "history-of-medicine-plagues",
+        "fashion-textile-history"
+      ],
+      "relatedHobbies": [
+        "manuscript-illumination",
+        "calligraphy-handlettering",
+        "bookbinding",
+        "historical-fencing",
+        "weaving",
+        "papermaking"
+      ]
+    },
+    {
+      "id": "polar-exploration-expeditions",
+      "name": "Exploration & Polar Expeditions",
+      "tagline": "Ice-locked ships, Northwest Passage quests, desert crossings, and human endurance",
+      "theme": "history",
+      "umbrella": false,
+      "summary": "Dramatic real-world accounts of mapping the planet's blank spots—from Polynesian wayfinding across the Pacific to brutal races toward the Poles and high-altitude mountaineering.",
+      "tones": [
+        "dramatic",
+        "awe",
+        "historical"
+      ],
+      "formats": [
+        "book",
+        "documentary",
+        "podcast",
+        "video-essay"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Polynesian non-instrument ocean navigation across thousands of miles",
+        "The Heroic Age of Antarctic Exploration (Amundsen, Scott, Shackleton)",
+        "Failed quests for the Northwest Passage and imaginary inland seas",
+        "Early high-altitude Himalayan attempts and oxygen engineering",
+        "How exploration diaries differ from modern hindsight"
+      ],
+      "starterPicks": [
+        {
+          "title": "Scott Polar Research Institute Museum",
+          "format": "article",
+          "note": "Cambridge archive holding polar expedition journals, gear, and photographs.",
+          "url": "https://www.spri.cam.ac.uk/museum/"
+        },
+        {
+          "title": "Polar exploration overview",
+          "format": "article",
+          "note": "Timeline from Pytheas and Viking voyages to modern Antarctic stations.",
+          "url": "https://en.wikipedia.org/wiki/Polar_exploration"
+        },
+        {
+          "title": "History Time",
+          "format": "video-essay",
+          "note": "Atmospheric, long-form documentaries on forgotten voyages and vanished worlds.",
+          "url": "https://www.youtube.com/@HistoryTime"
+        },
+        {
+          "title": "Royal Museums Greenwich",
+          "format": "article",
+          "note": "Stories of chronometers, navigation breakthroughs, and historic sea journeys.",
+          "url": "https://www.rmg.co.uk/"
+        }
+      ],
+      "relatedInterests": [
+        "maritime-disaster-history",
+        "survival-isolation-horror",
+        "maps-cartography",
+        "natural-history-cabinets",
+        "weather-atmospheric-phenomena"
+      ],
+      "relatedHobbies": [
+        "mountaineering",
+        "backpacking",
+        "ski-touring",
+        "orient-map-compass",
+        "sailing",
+        "ice-climbing"
+      ]
+    },
+    {
+      "id": "natural-history-cabinets",
+      "name": "Natural History & Cabinets of Curiosity",
+      "tagline": "Wunderkammern, Victorian specimen hunters, extinct wonders, and the birth of museums",
+      "theme": "history",
+      "umbrella": false,
+      "summary": "Before modern museums separated art from science, Renaissance scholars built private 'rooms of wonder' mixing coral, fossils, clocks, and mythical narwhal tusks—sparking taxonomy and modern natural history.",
+      "tones": [
+        "awe",
+        "aesthetic",
+        "historical"
+      ],
+      "formats": [
+        "article",
+        "book",
+        "essay",
+        "video-essay"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Renaissance Wunderkammern and early museum classification schemes",
+        "Victorian fern crazes, orchid hunters, and glass-flower models",
+        "The invention of binomial nomenclature and botanical illustration",
+        "Extinct megafauna and tragic stories like the dodo and passenger pigeon",
+        "Hidden research collections behind public museum galleries"
+      ],
+      "starterPicks": [
+        {
+          "title": "Cabinet of curiosities overview",
+          "format": "article",
+          "note": "History of Wunderkammern and how private wonder rooms grew into public museums.",
+          "url": "https://en.wikipedia.org/wiki/Cabinet_of_curiosities"
+        },
+        {
+          "title": "Field Museum",
+          "format": "article",
+          "note": "Collections, expedition stories, and natural-history discoveries across Earth's past.",
+          "url": "https://www.fieldmuseum.org/"
+        },
+        {
+          "title": "Natural History Museum (London)",
+          "format": "article",
+          "note": "Iconic botanical plates, mineral specimens, and extinction archives.",
+          "url": "https://www.nhm.ac.uk/discover.html"
+        },
+        {
+          "title": "Public Domain Review",
+          "format": "essay",
+          "note": "High-res scans and stories of eccentric naturalists and historic atlases.",
+          "url": "https://publicdomainreview.org/"
+        }
+      ],
+      "relatedInterests": [
+        "evolution-prehistory",
+        "mycology-plant-intelligence",
+        "history-of-medicine-plagues",
+        "maps-cartography",
+        "polar-exploration-expeditions"
+      ],
+      "relatedHobbies": [
+        "museums-and-heritage",
+        "pressed-flowers",
+        "mineral-collecting",
+        "antique-hunting",
+        "butterfly-watching",
+        "fossil-hunting"
+      ]
     },
     {
       "id": "psychology-human-behavior",
@@ -770,16 +3148,37 @@
       "theme": "mind",
       "umbrella": false,
       "summary": "Understanding everyday behavior—from memory distortion and persuasion to attachment, social norms, and why smart groups still make baffling decisions.",
-      "tones": ["analytical", "psychological"],
-      "formats": ["book", "podcast", "essay", "video-essay"],
+      "tones": [
+        "analytical",
+        "psychological"
+      ],
+      "formats": [
+        "book",
+        "podcast",
+        "essay",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "The replication crisis and which famous psych studies held up",
-        "Social proof, bystander effects, and cult dynamics",
+        "Social proof, bystander effects, and group conformity",
         "How habits, environments, and friction shape daily choices",
-        "Forensic and developmental psychology"
+        "Forensic and developmental psychology",
+        "Memory fallibility and why eyewitnesses misremember"
       ],
       "starterPicks": [
+        {
+          "title": "Hidden Brain",
+          "format": "podcast",
+          "note": "Engaging audio stories illuminating unconscious patterns behind everyday decisions.",
+          "url": "https://www.hiddenbrain.org/"
+        },
+        {
+          "title": "You Are Not So Smart",
+          "format": "podcast",
+          "note": "Deep dives into cognitive biases, self-delusion, and how minds actually change.",
+          "url": "https://youarenotsosmart.com/"
+        },
         {
           "title": "Social psychology overview",
           "format": "article",
@@ -793,8 +3192,22 @@
           "url": "https://en.wikipedia.org/wiki/Replication_crisis"
         }
       ],
-      "relatedInterests": ["cognitive-neuroscience", "true-crime", "behavioral-economics", "urban-legends"],
-      "relatedHobbies": ["philosophy-thought-experiments", "economics-game-theory-sims"]
+      "relatedInterests": [
+        "cognitive-neuroscience",
+        "cults-high-control-groups",
+        "media-literacy-propaganda",
+        "true-crime",
+        "behavioral-economics",
+        "urban-legends",
+        "philosophy-big-questions",
+        "anthropology-everyday-rituals"
+      ],
+      "relatedHobbies": [
+        "philosophy-thought-experiments",
+        "economics-game-theory-sims",
+        "journaling",
+        "commonplace-book-keeping"
+      ]
     },
     {
       "id": "behavioral-economics",
@@ -803,18 +3216,45 @@
       "theme": "mind",
       "umbrella": false,
       "summary": "Where human quirks meet systems and incentives. Great for exploring why people behave 'irrationally', how auctions and pricing work, and how trust emerges—or collapses.",
-      "tones": ["analytical", "cozy"],
-      "formats": ["podcast", "book", "essay", "newsletter"],
+      "tones": [
+        "analytical",
+        "cozy"
+      ],
+      "formats": [
+        "podcast",
+        "book",
+        "essay",
+        "newsletter"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Goodhart's Law and perverse incentives (the Cobra Effect)",
         "The Prisoner's Dilemma and evolution of cooperation",
         "Bubbles, manias, and historical financial fiascos",
-        "Decision fatigue, framing, and default-option design"
+        "Decision fatigue, framing, and default-option design",
+        "Mechanism design: designing fair auctions and matching markets"
       ],
       "starterPicks": [
         {
-          "title": "Behavioral economics",
+          "title": "Freakonomics Radio",
+          "format": "podcast",
+          "note": "Accessible investigations into hidden incentives across everyday life and institutions.",
+          "url": "https://freakonomics.com/podcasts/"
+        },
+        {
+          "title": "Cautionary Tales (Tim Harford)",
+          "format": "podcast",
+          "note": "Gripping historical stories about flawed decisions, incentives, and human error.",
+          "url": "https://www.pushkin.fm/podcasts/cautionary-tales"
+        },
+        {
+          "title": "Works in Progress",
+          "format": "essay",
+          "note": "Sharp long-form essays on economics, technology, housing, and human progress.",
+          "url": "https://worksinprogress.co/"
+        },
+        {
+          "title": "Behavioral economics overview",
           "format": "article",
           "note": "Core principles, loss aversion, nudges, and key experiments.",
           "url": "https://en.wikipedia.org/wiki/Behavioral_economics"
@@ -826,8 +3266,21 @@
           "url": "https://en.wikipedia.org/wiki/Game_theory"
         }
       ],
-      "relatedInterests": ["psychology-human-behavior", "geopolitics-current-events", "urban-design-transit"],
-      "relatedHobbies": ["economics-game-theory-sims", "poker-game-theory", "philosophy-thought-experiments"]
+      "relatedInterests": [
+        "psychology-human-behavior",
+        "information-systems-thinking",
+        "geopolitics-current-events",
+        "urban-design-transit",
+        "ai-ethics-future-society",
+        "cognitive-neuroscience"
+      ],
+      "relatedHobbies": [
+        "economics-game-theory-sims",
+        "poker-game-theory",
+        "philosophy-thought-experiments",
+        "bridge-card-game",
+        "board-game-design"
+      ]
     },
     {
       "id": "philosophy-big-questions",
@@ -836,14 +3289,24 @@
       "theme": "mind",
       "umbrella": false,
       "summary": "Exploring classic puzzles about knowledge, identity, free will, and ethics—not through dry textbooks, but through crisp scenarios like the Ship of Theseus, Plato's Cave, and modern AI ethics.",
-      "tones": ["analytical", "awe", "psychological"],
-      "formats": ["podcast", "book", "essay", "video-essay"],
+      "tones": [
+        "analytical",
+        "awe",
+        "psychological"
+      ],
+      "formats": [
+        "podcast",
+        "book",
+        "essay",
+        "video-essay"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Personal identity puzzles (Ship of Theseus, teletransportation)",
         "Stoicism, existentialism, and absurdism side by side",
         "Logical fallacies and how to spot weak arguments",
-        "Ethics of technology, memory, and consciousness"
+        "Ethics of technology, memory, and consciousness",
+        "Eastern philosophical traditions: Daoism, Buddhism, and Advaita"
       ],
       "starterPicks": [
         {
@@ -853,14 +3316,43 @@
           "url": "https://plato.stanford.edu/"
         },
         {
+          "title": "Philosophize This!",
+          "format": "podcast",
+          "note": "Chronological, crystal-clear podcast making classic thinkers approachable.",
+          "url": "https://www.philosophizethis.org/"
+        },
+        {
+          "title": "History of Philosophy Without Any Gaps",
+          "format": "podcast",
+          "note": "Lively, thorough tour connecting global thinkers across millennia.",
+          "url": "https://historyofphilosophy.net/"
+        },
+        {
+          "title": "Aeon Magazine",
+          "format": "essay",
+          "note": "Deep, thoughtful essays bridging philosophy, science, and contemporary culture.",
+          "url": "https://aeon.co/"
+        },
+        {
           "title": "List of paradoxes",
           "format": "article",
           "note": "A classic rabbit hole of logic, probability, and identity puzzles.",
           "url": "https://en.wikipedia.org/wiki/List_of_paradoxes"
         }
       ],
-      "relatedInterests": ["cognitive-neuroscience", "psychology-human-behavior", "cosmic-weird-horror"],
-      "relatedHobbies": ["philosophy-thought-experiments", "reading-short-stories"]
+      "relatedInterests": [
+        "cognitive-neuroscience",
+        "psychology-human-behavior",
+        "quantum-physics-reality",
+        "ai-ethics-future-society",
+        "cosmic-weird-horror"
+      ],
+      "relatedHobbies": [
+        "philosophy-thought-experiments",
+        "reading-short-stories",
+        "commonplace-book-keeping",
+        "journaling"
+      ]
     },
     {
       "id": "linguistics-etymology",
@@ -869,31 +3361,410 @@
       "theme": "mind",
       "umbrella": false,
       "summary": "How sounds shift over centuries, why two totally different words share an ancient root, how writing systems were invented, and what happens inside dialects and slang.",
-      "tones": ["analytical", "cozy", "historical"],
-      "formats": ["podcast", "video-essay", "book", "article"],
+      "tones": [
+        "analytical",
+        "cozy",
+        "historical"
+      ],
+      "formats": [
+        "podcast",
+        "video-essay",
+        "book",
+        "article"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Proto-Indo-European family trees and unexpected cognates",
         "Writing systems: logograms, abjads, syllabaries, and alphabets",
         "How slang spreads and shifts meaning in a single generation",
-        "Language preservation and revitalization efforts worldwide"
+        "Language preservation and revitalization efforts worldwide",
+        "Untranslatable idioms and how grammar shapes metaphor"
       ],
       "starterPicks": [
+        {
+          "title": "Lingthusiasm",
+          "format": "podcast",
+          "note": "Enthusiastic, expert podcast covering linguistics, slang, syntax, and language change.",
+          "url": "https://lingthusiasm.com/"
+        },
+        {
+          "title": "The Allusionist",
+          "format": "podcast",
+          "note": "Delightful storytelling podcast unpacking surprising word histories and idioms.",
+          "url": "https://www.theallusionist.org/"
+        },
+        {
+          "title": "NativLang",
+          "format": "video-essay",
+          "note": "Beautiful animated essays exploring ancient scripts, sound shifts, and unusual languages.",
+          "url": "https://www.youtube.com/@NativLang"
+        },
+        {
+          "title": "Omniglot",
+          "format": "article",
+          "note": "Enormous reference encyclopedia of writing systems, alphabets, and phrases.",
+          "url": "https://omniglot.com/"
+        },
         {
           "title": "Etymonline",
           "format": "article",
           "note": "Addictive search engine for tracing English word histories back millennia.",
           "url": "https://www.etymonline.com/"
-        },
-        {
-          "title": "Linguistics overview",
-          "format": "article",
-          "note": "Core branches from phonetics and syntax to sociolinguistics.",
-          "url": "https://en.wikipedia.org/wiki/Linguistics"
         }
       ],
-      "relatedInterests": ["navajo-folklore", "world-mythology", "ancient-civilizations"],
-      "relatedHobbies": ["etymology-rabbit-holes", "conlanging", "language-micro-drills", "daily-word-puzzles"]
+      "relatedInterests": [
+        "navajo-folklore",
+        "world-mythology",
+        "ancient-civilizations",
+        "typography-graphic-design",
+        "anthropology-everyday-rituals",
+        "nordic-slavic-folklore"
+      ],
+      "relatedHobbies": [
+        "etymology-rabbit-holes",
+        "conlanging",
+        "language-micro-drills",
+        "daily-word-puzzles",
+        "crossword-construction"
+      ]
+    },
+    {
+      "id": "cults-high-control-groups",
+      "name": "Cults, Belief & High-Control Groups",
+      "tagline": "Persuasion mechanics, charismatic leaders, communal utopias, and why smart people join",
+      "theme": "mind",
+      "umbrella": false,
+      "summary": "A sober, psychological look at high-control groups, 19th-century utopian communes, modern wellness cults, and MLMs—less about gawking and more about understanding ordinary human vulnerability.",
+      "tones": [
+        "psychological",
+        "dark",
+        "analytical"
+      ],
+      "formats": [
+        "podcast",
+        "documentary",
+        "book",
+        "video-essay"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The BITE model and how gradual boundary shifts lock members in",
+        "19th-century American utopian communities (Oneida, Shakers, Brook Farm)",
+        "Everyday 'cultish' language in fitness brands, startups, and fandoms",
+        "Do-nothing prophesy failures and cognitive dissonance research",
+        "How former members rebuild identity after leaving"
+      ],
+      "starterPicks": [
+        {
+          "title": "Cult overview",
+          "format": "article",
+          "note": "Sociological history, definitions, and debates around studying new religious movements.",
+          "url": "https://en.wikipedia.org/wiki/Cult"
+        },
+        {
+          "title": "Oh No, Ross and Carrie!",
+          "format": "podcast",
+          "note": "Compassionate, investigative hosts attending fringe groups and documenting what happens.",
+          "url": "https://maximumfun.org/podcasts/oh-no-ross-and-carrie/"
+        },
+        {
+          "title": "Atrocity Guide",
+          "format": "video-essay",
+          "note": "Thoughtful, restrained documentaries examining eccentric communes and belief groups.",
+          "url": "https://www.youtube.com/@AtrocityGuide"
+        },
+        {
+          "title": "You Are Not So Smart",
+          "format": "podcast",
+          "note": "Insightful episodes unpacking motivated reasoning and why minds resist correction.",
+          "url": "https://youarenotsosmart.com/"
+        }
+      ],
+      "relatedInterests": [
+        "psychology-human-behavior",
+        "true-crime",
+        "media-literacy-propaganda",
+        "secret-societies-esoterica",
+        "anthropology-everyday-rituals"
+      ],
+      "relatedHobbies": [
+        "philosophy-thought-experiments",
+        "book-clubs",
+        "osint-challenges",
+        "reading-short-stories"
+      ]
+    },
+    {
+      "id": "media-literacy-propaganda",
+      "name": "Propaganda, Rhetoric & Media History",
+      "tagline": "Wartime posters, algorithmic feeds, framing tricks, and how stories shape public memory",
+      "theme": "mind",
+      "umbrella": false,
+      "summary": "Studying how headlines, visual design, radio, and recommendation algorithms guide attention and belief—equipping you to spot persuasion techniques without turning cynical.",
+      "tones": [
+        "analytical",
+        "historical",
+        "dramatic"
+      ],
+      "formats": [
+        "video-essay",
+        "essay",
+        "podcast",
+        "article"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Visual rhetoric of 20th-century wartime and public-health posters",
+        "Agenda-setting theory and how framing changes the exact same statistic",
+        "The shift from broadcast gatekeepers to algorithmic engagement feeds",
+        "How yellow journalism and tabloids shaped early mass media",
+        "Steel-manning, pre-bunking, and source triangulation habits"
+      ],
+      "starterPicks": [
+        {
+          "title": "Propaganda overview",
+          "format": "article",
+          "note": "Historical origins, persuasive techniques, and modern digital adaptations.",
+          "url": "https://en.wikipedia.org/wiki/Propaganda"
+        },
+        {
+          "title": "ProPublica",
+          "format": "essay",
+          "note": "Exemplary long-form investigative journalism illuminating how power and media operate.",
+          "url": "https://www.propublica.org/"
+        },
+        {
+          "title": "Poynter Institute",
+          "format": "article",
+          "note": "Practical guides to media literacy, verification, and spotting manipulation.",
+          "url": "https://www.poynter.org/"
+        },
+        {
+          "title": "You Must Remember This",
+          "format": "podcast",
+          "note": "Masterful storytelling dissecting Hollywood myths, PR machines, and buried scandals.",
+          "url": "https://www.youmustrememberthispodcast.com/"
+        }
+      ],
+      "relatedInterests": [
+        "psychology-human-behavior",
+        "typography-graphic-design",
+        "geopolitics-current-events",
+        "espionage-cold-war",
+        "urban-legends",
+        "ai-ethics-future-society",
+        "cults-high-control-groups"
+      ],
+      "relatedHobbies": [
+        "osint-challenges",
+        "wikipedia-editing",
+        "blogging-newsletters",
+        "data-viz-challenges"
+      ]
+    },
+    {
+      "id": "anthropology-everyday-rituals",
+      "name": "Anthropology & Everyday Rituals",
+      "tagline": "Gift economies, funeral customs, taboos, third places, and what habits reveal about culture",
+      "theme": "mind",
+      "umbrella": false,
+      "summary": "Zooming out to treat ordinary human life—tipping, dinner seating, greetings, weddings, and coffee shops—as fascinating cultural inventions that solve subtle social puzzles.",
+      "tones": [
+        "cozy",
+        "analytical",
+        "historical"
+      ],
+      "formats": [
+        "essay",
+        "podcast",
+        "book",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Gift economies, reciprocity rules, and unspoken debts across cultures",
+        "Third places (pubs, barbershops, bathhouses, libraries) and civic trust",
+        "How societies choreograph rites of passage, mourning, and hospitality",
+        "Color naming, time perception, and cultural metaphors",
+        "Digital rituals: memes, reactions, and online community etiquette"
+      ],
+      "starterPicks": [
+        {
+          "title": "SAPIENS Magazine",
+          "format": "essay",
+          "note": "Accessible, vivid journalism written by anthropologists about human culture worldwide.",
+          "url": "https://www.sapiens.org/"
+        },
+        {
+          "title": "99% Invisible",
+          "format": "podcast",
+          "note": "Design and culture stories revealing the hidden history behind ordinary objects and norms.",
+          "url": "https://99percentinvisible.org/"
+        },
+        {
+          "title": "Cultural anthropology overview",
+          "format": "article",
+          "note": "Core concepts from ethnography and kinship to ritual and symbolism.",
+          "url": "https://en.wikipedia.org/wiki/Cultural_anthropology"
+        },
+        {
+          "title": "r/AskAnthropology",
+          "format": "community",
+          "note": "Thoughtful, well-sourced answers on human customs, prehistory, and society.",
+          "url": "https://www.reddit.com/r/AskAnthropology/"
+        }
+      ],
+      "relatedInterests": [
+        "linguistics-etymology",
+        "food-culinary-history",
+        "ghost-lore-hauntings",
+        "psychology-human-behavior",
+        "fashion-textile-history",
+        "urban-design-transit",
+        "cults-high-control-groups"
+      ],
+      "relatedHobbies": [
+        "genealogy-local-history",
+        "journaling",
+        "street-photography",
+        "tea-brewing",
+        "book-clubs"
+      ]
+    },
+    {
+      "id": "information-systems-thinking",
+      "name": "Systems Thinking & Information Theory",
+      "tagline": "Feedback loops, emergence, entropy, and surprising patterns across nature and tech",
+      "theme": "mind",
+      "umbrella": false,
+      "summary": "A toolkit for seeing the hidden wiring behind traffic jams, ecosystems, supply chains, viral posts, and computer memory—connecting Claude Shannon's bits to ant colonies and forest fires.",
+      "tones": [
+        "analytical",
+        "awe"
+      ],
+      "formats": [
+        "video-essay",
+        "essay",
+        "book",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Claude Shannon and how 'information' became a measurable quantity",
+        "Positive and negative feedback loops in climate, finance, and biology",
+        "Emergence: how simple local rules produce flocks, cities, and markets",
+        "Power laws, network hubs, and why bottlenecks cascade",
+        "Compression, error correction, and sending data from Voyager"
+      ],
+      "starterPicks": [
+        {
+          "title": "3Blue1Brown",
+          "format": "video-essay",
+          "note": "Unmatched visual intuition for math, information theory, entropy, and networks.",
+          "url": "https://www.youtube.com/@3blue1brown"
+        },
+        {
+          "title": "Santa Fe Institute",
+          "format": "article",
+          "note": "Research hub dedicated to complex adaptive systems from brains to economies.",
+          "url": "https://www.santafe.edu/"
+        },
+        {
+          "title": "Primer",
+          "format": "video-essay",
+          "note": "Charming simulations illustrating evolution, game theory, and emergent systems.",
+          "url": "https://www.youtube.com/@PrimerBlobs"
+        },
+        {
+          "title": "Information theory overview",
+          "format": "article",
+          "note": "Foundations of entropy, coding, noise, and digital communication.",
+          "url": "https://en.wikipedia.org/wiki/Information_theory"
+        }
+      ],
+      "relatedInterests": [
+        "behavioral-economics",
+        "quantum-physics-reality",
+        "cognitive-neuroscience",
+        "internet-tech-history",
+        "ai-ethics-future-society",
+        "video-game-history-design"
+      ],
+      "relatedHobbies": [
+        "turing-complete",
+        "nandgame",
+        "data-viz-challenges",
+        "project-euler",
+        "advent-of-code"
+      ]
+    },
+    {
+      "id": "ai-ethics-future-society",
+      "name": "AI, Automation & Future of Work",
+      "tagline": "Automation history, machine creativity, alignment questions, and shifting human identity",
+      "theme": "mind",
+      "umbrella": false,
+      "summary": "Zooming past hype cycles to examine what happens when tools imitate language, art, and judgment—connecting today's debates to past transitions like the printing press, looms, and spreadsheets.",
+      "tones": [
+        "analytical",
+        "dramatic",
+        "awe"
+      ],
+      "formats": [
+        "newsletter",
+        "podcast",
+        "essay",
+        "video-essay"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Past automation waves: the Luddites, switchboard operators, and ATMs",
+        "Interpretability: how researchers inspect what neural nets actually learn",
+        "Authorship, provenance, and trust in an era of synthetic media",
+        "What distinguishes human craft, judgment, and taste",
+        "Governance, open weights, and global competition over compute"
+      ],
+      "starterPicks": [
+        {
+          "title": "AI ethics overview",
+          "format": "article",
+          "note": "Core debates spanning fairness, transparency, labor, safety, and accountability.",
+          "url": "https://en.wikipedia.org/wiki/AI_ethics"
+        },
+        {
+          "title": "Computerphile",
+          "format": "video-essay",
+          "note": "Clear, grounded university-level explainers on computing, security, and AI.",
+          "url": "https://www.youtube.com/@Computerphile"
+        },
+        {
+          "title": "Asterisk Magazine",
+          "format": "essay",
+          "note": "Long-form reporting on emerging technology, forecasting, and global policy.",
+          "url": "https://asteriskmag.com/"
+        },
+        {
+          "title": "Mindscape (Sean Carroll)",
+          "format": "podcast",
+          "note": "Deep conversations with researchers on intelligence, computation, and society.",
+          "url": "https://preposterousuniverse.com/podcast/"
+        }
+      ],
+      "relatedInterests": [
+        "philosophy-big-questions",
+        "cognitive-neuroscience",
+        "information-systems-thinking",
+        "internet-tech-history",
+        "media-literacy-propaganda",
+        "retro-tech-futurism",
+        "behavioral-economics"
+      ],
+      "relatedHobbies": [
+        "coding-side-projects",
+        "data-viz-challenges",
+        "philosophy-thought-experiments",
+        "blogging-newsletters"
+      ]
     },
     {
       "id": "architecture-interior-design",
@@ -902,14 +3773,24 @@
       "theme": "design",
       "umbrella": false,
       "summary": "Appreciating buildings, floor plans, lighting, materials, and furniture history. Once you start noticing proportions, ceiling heights, and acoustics, every room becomes interesting.",
-      "tones": ["aesthetic", "cozy", "analytical"],
-      "formats": ["video-essay", "book", "documentary", "newsletter"],
+      "tones": [
+        "aesthetic",
+        "cozy",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "book",
+        "documentary",
+        "newsletter"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Architectural styles you can spot on any neighborhood walk",
         "Adaptive reuse: turning factories, churches, and silos into homes",
         "Japanese, Scandinavian, and Southwest vernacular design",
-        "How lighting, texture, and layout change how calm a room feels"
+        "How lighting, texture, and layout change how calm a room feels",
+        "Why certain civic buildings age gracefully while others feel cold"
       ],
       "starterPicks": [
         {
@@ -919,14 +3800,47 @@
           "url": "https://www.archdaily.com/"
         },
         {
+          "title": "Stewart Hicks",
+          "format": "video-essay",
+          "note": "Architect-hosted essays decoding weird facades, building codes, and spatial tricks.",
+          "url": "https://www.youtube.com/@StewartHicks"
+        },
+        {
+          "title": "Dami Lee",
+          "format": "video-essay",
+          "note": "Thoughtful explorations of architecture, sci-fi cities, and how spaces shape mood.",
+          "url": "https://www.youtube.com/@DamiLeeArch"
+        },
+        {
+          "title": "99% Invisible",
+          "format": "podcast",
+          "note": "Classic design podcast uncovering the stories behind everyday spaces and buildings.",
+          "url": "https://99percentinvisible.org/"
+        },
+        {
           "title": "Architectural style guide",
           "format": "article",
           "note": "Historical overview from classical orders to modernist and contemporary movements.",
           "url": "https://en.wikipedia.org/wiki/Architectural_style"
         }
       ],
-      "relatedInterests": ["urban-design-transit", "gothic-haunted-horror", "ancient-civilizations", "retro-tech-futurism"],
-      "relatedHobbies": ["architecture-spotting", "urban-sketching", "font-history-identification"]
+      "relatedInterests": [
+        "urban-design-transit",
+        "liminal-spaces-architectural-dread",
+        "gothic-haunted-horror",
+        "ancient-civilizations",
+        "retro-tech-futurism",
+        "materials-everyday-chemistry",
+        "railroads-trains-infrastructure",
+        "film-storytelling"
+      ],
+      "relatedHobbies": [
+        "architecture-spotting",
+        "urban-sketching",
+        "font-history-identification",
+        "furniture-restoration",
+        "dioramas"
+      ]
     },
     {
       "id": "aviation-flight",
@@ -935,14 +3849,24 @@
       "theme": "design",
       "umbrella": false,
       "summary": "Everything about moving through the sky—aerodynamics, cockpit workflows, quirky experimental aircraft, global airline logistics, and the remarkable safety culture of modern flight.",
-      "tones": ["awe", "analytical", "dramatic"],
-      "formats": ["video-essay", "podcast", "documentary", "live-feed"],
+      "tones": [
+        "awe",
+        "analytical",
+        "dramatic"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "documentary",
+        "live-feed"
+      ],
       "cadence": "news-driven",
       "rabbitHoles": [
         "Air traffic control communications and busy airport choreography",
         "How crash investigations transformed aviation into the safest transport mode",
         "Wild experimental aircraft and cold-war spy planes (SR-71, U-2)",
-        "Live flight radar watching and rare cargo routes"
+        "Live flight radar watching and rare cargo routes",
+        "Bush flying, STOL competitions, and remote island airstrips"
       ],
       "starterPicks": [
         {
@@ -952,10 +3876,22 @@
           "url": "https://www.flightradar24.com/"
         },
         {
-          "title": "Aviation overview",
+          "title": "Mentour Pilot",
+          "format": "video-essay",
+          "note": "Calm, expert breakdowns of airline incidents, cockpit procedures, and safety lessons.",
+          "url": "https://www.youtube.com/@MentourPilot"
+        },
+        {
+          "title": "Smithsonian National Air and Space Museum",
           "format": "article",
-          "note": "History from early gliders and prop airliners to supersonic flight.",
-          "url": "https://en.wikipedia.org/wiki/Aviation"
+          "note": "Iconic aircraft archives, engineering histories, and spaceflight milestones.",
+          "url": "https://airandspace.si.edu/"
+        },
+        {
+          "title": "Real Engineering",
+          "format": "video-essay",
+          "note": "Crisp visual explainers on supersonic flight, jet engines, and aerospace limits.",
+          "url": "https://www.youtube.com/@RealEngineering"
         },
         {
           "title": "r/aviation",
@@ -964,8 +3900,20 @@
           "url": "https://www.reddit.com/r/aviation/"
         }
       ],
-      "relatedInterests": ["maritime-disaster-history", "space-astrophysics", "espionage-cold-war", "geopolitics-current-events"],
-      "relatedHobbies": ["aircraft-spotting", "radio-sdr", "cloud-spotting"]
+      "relatedInterests": [
+        "maritime-disaster-history",
+        "space-astrophysics",
+        "espionage-cold-war",
+        "geopolitics-current-events",
+        "weather-atmospheric-phenomena",
+        "railroads-trains-infrastructure"
+      ],
+      "relatedHobbies": [
+        "aircraft-spotting",
+        "radio-sdr",
+        "cloud-spotting",
+        "scale-model-kits"
+      ]
     },
     {
       "id": "urban-design-transit",
@@ -974,21 +3922,49 @@
       "theme": "design",
       "umbrella": false,
       "summary": "Looking at cities as living machines: why some neighborhoods feel lively and others feel sterile, how subway networks move millions, and the invisible water, power, and rail systems beneath our feet.",
-      "tones": ["analytical", "aesthetic", "cozy"],
-      "formats": ["video-essay", "podcast", "book", "newsletter"],
+      "tones": [
+        "analytical",
+        "aesthetic",
+        "cozy"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "book",
+        "newsletter"
+      ],
       "cadence": "news-driven",
       "rabbitHoles": [
         "Tokyo, London, and Paris metro architecture and diagram design",
         "Why certain street grids encourage walking and small shops",
         "Abandoned stations, ghost tunnels, and unbuilt highway revolts",
-        "Wayfinding signage and public-transit typography"
+        "Wayfinding signage and public-transit typography",
+        "Night markets, plazas, and gentle-density neighborhood design"
       ],
       "starterPicks": [
         {
-          "title": "Urban planning overview",
+          "title": "Not Just Bikes",
+          "format": "video-essay",
+          "note": "Crisp visual comparisons showing how street design shapes everyday city life.",
+          "url": "https://www.youtube.com/@NotJustBikes"
+        },
+        {
+          "title": "Strong Towns",
+          "format": "newsletter",
+          "note": "Accessible essays on town budgets, safe streets, and incremental neighborhood design.",
+          "url": "https://www.strongtowns.org/"
+        },
+        {
+          "title": "Transit Maps",
           "format": "article",
-          "note": "History and modern debates over zoning, transit, and livable cities.",
-          "url": "https://en.wikipedia.org/wiki/Urban_planning"
+          "note": "Celebration and critique of subway diagrams from around the world.",
+          "url": "https://transitmap.net/"
+        },
+        {
+          "title": "Construction Physics",
+          "format": "essay",
+          "note": "Deep, data-driven newsletter on housing, transit costs, and building infrastructure.",
+          "url": "https://www.construction-physics.com/"
         },
         {
           "title": "Transit map design",
@@ -997,8 +3973,95 @@
           "url": "https://en.wikipedia.org/wiki/Transit_map"
         }
       ],
-      "relatedInterests": ["architecture-interior-design", "maps-cartography", "behavioral-economics"],
-      "relatedHobbies": ["urban-transit-planning", "cartography-qgis", "walking-micro-routes", "font-history-identification"]
+      "relatedInterests": [
+        "railroads-trains-infrastructure",
+        "architecture-interior-design",
+        "maps-cartography",
+        "behavioral-economics",
+        "liminal-spaces-architectural-dread",
+        "anthropology-everyday-rituals",
+        "typography-graphic-design"
+      ],
+      "relatedHobbies": [
+        "urban-transit-planning",
+        "cartography-qgis",
+        "walking-micro-routes",
+        "font-history-identification",
+        "street-photography"
+      ]
+    },
+    {
+      "id": "railroads-trains-infrastructure",
+      "name": "Railroads, Trains & Mega-Infrastructure",
+      "tagline": "Sleeper routes, mountain viaducts, high-speed rail engineering, and abandoned lines",
+      "theme": "design",
+      "umbrella": false,
+      "summary": "The romance and precision of steel wheels on steel rails—from Shinkansen bullet trains and Alpine tunnels to overnight sleepers, quirky signaling systems, and scenic coastal routes.",
+      "tones": [
+        "cozy",
+        "awe",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "community",
+        "documentary"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "How the Shinkansen maintains speed, frequency, and earthquake safety",
+        "Iconic overnight sleeper trains and transcontinental rail journeys",
+        "Abandoned stations, rail-trails, and unbuilt grand railway visions",
+        "Track gauges, signaling blocks, and pantograph engineering",
+        "Scenic engineering feats: viaducts, spiral tunnels, and rack railways"
+      ],
+      "starterPicks": [
+        {
+          "title": "The Man in Seat 61",
+          "format": "article",
+          "note": "Beloved, exhaustive real-world guide to scenic and sleeper train journeys worldwide.",
+          "url": "https://www.seat61.com/"
+        },
+        {
+          "title": "Geoff Marshall",
+          "format": "video-essay",
+          "note": "Warm, curious deep dives into UK rail quirks, ghost stations, and timetables.",
+          "url": "https://www.youtube.com/@GeoffMarshall"
+        },
+        {
+          "title": "DownieLive",
+          "format": "video-essay",
+          "note": "Cozy travel documentaries riding classic, unusual, and long-haul trains.",
+          "url": "https://www.youtube.com/@DownieLive"
+        },
+        {
+          "title": "High-speed rail overview",
+          "format": "article",
+          "note": "Global map of bullet train networks, speeds, and engineering milestones.",
+          "url": "https://en.wikipedia.org/wiki/High-speed_rail"
+        },
+        {
+          "title": "r/trains",
+          "format": "community",
+          "note": "Locomotive photography, heritage lines, signaling questions, and rail news.",
+          "url": "https://www.reddit.com/r/trains/"
+        }
+      ],
+      "relatedInterests": [
+        "urban-design-transit",
+        "aviation-flight",
+        "maps-cartography",
+        "geopolitics-current-events",
+        "architecture-interior-design"
+      ],
+      "relatedHobbies": [
+        "trainspotting",
+        "model-railways",
+        "scale-model-kits",
+        "dioramas",
+        "walking-micro-routes"
+      ]
     },
     {
       "id": "film-storytelling",
@@ -1007,31 +4070,148 @@
       "theme": "design",
       "umbrella": false,
       "summary": "Moving from 'did I like that movie?' to noticing *why* a scene works—how camera framing, color palettes, pacing, and sound silently steer emotion.",
-      "tones": ["aesthetic", "analytical", "dramatic"],
-      "formats": ["video-essay", "film", "podcast", "book"],
+      "tones": [
+        "aesthetic",
+        "analytical",
+        "dramatic"
+      ],
+      "formats": [
+        "video-essay",
+        "film",
+        "podcast",
+        "book"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Practical effects vs. CGI across genre cinema",
         "Noir lighting, blocking, and editing tricks from classic directors",
         "How film scores and silence build tension",
-        "Global cinema waves (French New Wave, Japanese Golden Age, Korean thrillers)"
+        "Global cinema waves (French New Wave, Japanese Golden Age, Korean thrillers)",
+        "The evolution of aspect ratios, color grading, and title sequences"
       ],
       "starterPicks": [
         {
-          "title": "History of film",
-          "format": "article",
-          "note": "Timeline of cinema tech, movements, and milestones worldwide.",
-          "url": "https://en.wikipedia.org/wiki/History_of_film"
+          "title": "Every Frame a Painting",
+          "format": "video-essay",
+          "note": "Landmark essay series teaching editing, visual comedy, blocking, and camera craft.",
+          "url": "https://www.youtube.com/@EveryFrameaPainting"
         },
         {
           "title": "Letterboxd",
           "format": "community",
           "note": "Curated watchlists, niche subgenre lists, and thoughtful film essays.",
           "url": "https://letterboxd.com/"
+        },
+        {
+          "title": "British Film Institute (BFI)",
+          "format": "article",
+          "note": "Curated canons, movement guides, and deep archival essays on world cinema.",
+          "url": "https://www.bfi.org.uk/"
+        },
+        {
+          "title": "MUBI Notebook",
+          "format": "essay",
+          "note": "Sharp, international film criticism, festival dispatches, and director retrospectives.",
+          "url": "https://mubi.com/en/notebook"
+        },
+        {
+          "title": "Blank Check",
+          "format": "podcast",
+          "note": "Deep-dive podcast exploring directors' filmographies and Hollywood context.",
+          "url": "https://www.blankcheckpod.com/"
         }
       ],
-      "relatedInterests": ["horror-umbrella", "gothic-haunted-horror", "music-history-subcultures", "architecture-interior-design"],
-      "relatedHobbies": ["film-analysis", "video-editing-micro", "analog-film-photo"]
+      "relatedInterests": [
+        "horror-umbrella",
+        "j-horror-asian-ghost-lore",
+        "gothic-haunted-horror",
+        "anime-manga-animation",
+        "music-history-subcultures",
+        "architecture-interior-design",
+        "video-game-history-design"
+      ],
+      "relatedHobbies": [
+        "film-analysis",
+        "video-editing-micro",
+        "analog-film-photo",
+        "super-8-filmmaking",
+        "filmmaking"
+      ]
+    },
+    {
+      "id": "typography-graphic-design",
+      "name": "Typography, Posters & Graphic Design",
+      "tagline": "Why fonts feel trustworthy or eerie, Swiss grids, book covers, and public signage",
+      "theme": "design",
+      "umbrella": false,
+      "summary": "The invisible art covering every subway sign, cereal box, sci-fi poster, and novel spine. Once you spot kerning, grid systems, and typeface history, the whole visual world turns readable in a new way.",
+      "tones": [
+        "aesthetic",
+        "analytical",
+        "cozy"
+      ],
+      "formats": [
+        "article",
+        "video-essay",
+        "essay",
+        "book"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Why Highway Gothic, Helvetica, and DIN dominate public signage",
+        "How movie posters and book covers telegraph genres in half a second",
+        "The Swiss Style grid system and mid-century corporate identity manuals",
+        "Lead movable type, phototypesetting, and early pixel fonts",
+        "Optical illusions inside letterforms (why 'O' overshoots the baseline)"
+      ],
+      "starterPicks": [
+        {
+          "title": "Fonts In Use",
+          "format": "article",
+          "note": "Huge searchable visual archive documenting real-world typography across eras and media.",
+          "url": "https://fontsinuse.com/"
+        },
+        {
+          "title": "Linus Boman",
+          "format": "video-essay",
+          "note": "Clear, engrossing video essays dissecting famous fonts, logos, and movie typography.",
+          "url": "https://www.youtube.com/@LinusBoman"
+        },
+        {
+          "title": "Typographica",
+          "format": "essay",
+          "note": "Thoughtful annual reviews of new typefaces, books, and lettering craft.",
+          "url": "https://typographica.org/"
+        },
+        {
+          "title": "Typography overview",
+          "format": "article",
+          "note": "Anatomy of letterforms, historical eras, and core legibility concepts.",
+          "url": "https://en.wikipedia.org/wiki/Typography"
+        },
+        {
+          "title": "r/typography",
+          "format": "community",
+          "note": "Designers critiquing lettering, signage finds, and historic type specimens.",
+          "url": "https://www.reddit.com/r/typography/"
+        }
+      ],
+      "relatedInterests": [
+        "architecture-interior-design",
+        "urban-design-transit",
+        "media-literacy-propaganda",
+        "art-history-heists",
+        "linguistics-etymology",
+        "retro-tech-futurism"
+      ],
+      "relatedHobbies": [
+        "font-history-identification",
+        "typography-type-design",
+        "graphic-design",
+        "poster-collecting",
+        "letterpress-printing",
+        "zine-making"
+      ]
     },
     {
       "id": "maps-cartography",
@@ -1040,14 +4220,24 @@
       "theme": "design",
       "umbrella": false,
       "summary": "Maps are never neutral—they reveal politics, exploration errors, river shifts, and clever graphic design. Easy rabbit hole spanning antique sea charts to satellite layers.",
-      "tones": ["aesthetic", "analytical", "historical"],
-      "formats": ["article", "video-essay", "book", "live-feed"],
+      "tones": [
+        "aesthetic",
+        "analytical",
+        "historical"
+      ],
+      "formats": [
+        "article",
+        "video-essay",
+        "book",
+        "live-feed"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Phantom islands and copyright traps ('paper towns') on old maps",
         "Enclaves, exclaves, and borders split through houses",
         "Projection wars: Mercator, Equal Earth, and distorted continents",
-        "Historical relief maps and hand-drawn fantasy cartography"
+        "Historical relief maps and hand-drawn fantasy cartography",
+        "How satellite LiDAR uncovers buried cities under jungle canopy"
       ],
       "starterPicks": [
         {
@@ -1061,10 +4251,38 @@
           "format": "live-feed",
           "note": "Collaborative open map of the entire world down to individual trails.",
           "url": "https://www.openstreetmap.org/"
+        },
+        {
+          "title": "Map Men (Jay Foreman)",
+          "format": "video-essay",
+          "note": "Laugh-out-loud, deeply informative episodes on bizarre borders and mapping flaws.",
+          "url": "https://www.youtube.com/@MapMen"
+        },
+        {
+          "title": "Transit Maps",
+          "format": "article",
+          "note": "Visual history and commentary on schematic mapping and wayfinding.",
+          "url": "https://transitmap.net/"
         }
       ],
-      "relatedInterests": ["geopolitics-current-events", "urban-design-transit", "ancient-civilizations"],
-      "relatedHobbies": ["cartography-qgis", "travle", "openguessr", "orient-map-compass"]
+      "relatedInterests": [
+        "geopolitics-current-events",
+        "urban-design-transit",
+        "railroads-trains-infrastructure",
+        "ancient-civilizations",
+        "polar-exploration-expeditions",
+        "mesoamerican-andean-myths",
+        "silk-road-medieval-world",
+        "natural-history-cabinets"
+      ],
+      "relatedHobbies": [
+        "cartography-qgis",
+        "map-collecting",
+        "map-making",
+        "travle",
+        "openguessr",
+        "orient-map-compass"
+      ]
     },
     {
       "id": "music-history-subcultures",
@@ -1073,16 +4291,44 @@
       "theme": "design",
       "umbrella": false,
       "summary": "Exploring the stories behind genres—post-punk, ambient, desert rock, hip-hop sampling, city pop, and film scores—plus the gear accidents and subcultures that invented them.",
-      "tones": ["nostalgic", "aesthetic", "cozy"],
-      "formats": ["podcast", "video-essay", "documentary", "article"],
+      "tones": [
+        "nostalgic",
+        "aesthetic",
+        "cozy"
+      ],
+      "formats": [
+        "podcast",
+        "video-essay",
+        "documentary",
+        "article"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "The 'Amen break' and the history of sampling",
         "How affordable synths and drum machines birthed bedroom genres",
         "Regional music scenes shaped by geography and radio",
-        "Deep-cut album cover art and liner-note design"
+        "Deep-cut album cover art and liner-note design",
+        "How movie composers leitmotif and shape genre emotion"
       ],
       "starterPicks": [
+        {
+          "title": "Song Exploder",
+          "format": "podcast",
+          "note": "Musicians deconstruct a single track piece by piece from demo to final mix.",
+          "url": "https://songexploder.net/"
+        },
+        {
+          "title": "Bandcamp Daily",
+          "format": "essay",
+          "note": "Deep, loving scene reports covering niche genres, cassettes, and global music.",
+          "url": "https://daily.bandcamp.com/"
+        },
+        {
+          "title": "Trash Theory",
+          "format": "video-essay",
+          "note": "Documentaries tracing how pivotal songs, scenes, and albums shifted culture.",
+          "url": "https://www.youtube.com/@TrashTheory"
+        },
         {
           "title": "Every Noise at Once",
           "format": "live-feed",
@@ -1096,8 +4342,237 @@
           "url": "https://rateyourmusic.com/"
         }
       ],
-      "relatedInterests": ["film-storytelling", "internet-tech-history", "retro-tech-futurism"],
-      "relatedHobbies": ["music-digging-albums", "synth-sound-design", "field-recording"]
+      "relatedInterests": [
+        "film-storytelling",
+        "internet-tech-history",
+        "retro-tech-futurism",
+        "fashion-textile-history",
+        "anime-manga-animation"
+      ],
+      "relatedHobbies": [
+        "music-digging-albums",
+        "synth-sound-design",
+        "modular-synths",
+        "vinyl-records",
+        "cassette-collecting",
+        "field-recording"
+      ]
+    },
+    {
+      "id": "video-game-history-design",
+      "name": "Video Game History & Design",
+      "tagline": "Level design psychology, lost arcade hardware, speedrunning, and interactive worlds",
+      "theme": "design",
+      "umbrella": false,
+      "summary": "Studying how games teach players without tutorials, convey lore through ruined architecture, push tiny hardware limits, and evolve entire communities around glitches and preservation.",
+      "tones": [
+        "analytical",
+        "nostalgic",
+        "aesthetic"
+      ],
+      "formats": [
+        "video-essay",
+        "documentary",
+        "article",
+        "community"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Invisible tutorials: how classic first levels teach mechanics silently",
+        "Environmental storytelling and quiet exploration games",
+        "Wild hardware tricks in the NES, SNES, PlayStation, and arcade eras",
+        "How speedrunners break games open and document discovery history",
+        "Preserving abandoned games, source ports, and lost betas"
+      ],
+      "starterPicks": [
+        {
+          "title": "Noclip Documentaries",
+          "format": "documentary",
+          "note": "Crowdfunded, behind-the-scenes documentaries following how iconic games get made.",
+          "url": "https://www.youtube.com/@NoclipDocs"
+        },
+        {
+          "title": "Ahoy",
+          "format": "video-essay",
+          "note": "Exquisitely crafted essays on classic graphics, arcade legends, and gaming history.",
+          "url": "https://www.youtube.com/@XboxAhoy"
+        },
+        {
+          "title": "Summoning Salt",
+          "format": "video-essay",
+          "note": "Gripping sports-style documentaries recounting speedrunning world-record histories.",
+          "url": "https://www.youtube.com/@SummoningSalt"
+        },
+        {
+          "title": "Game Developer",
+          "format": "article",
+          "note": "Postmortems, level-design breakdowns, and technical craft essays from creators.",
+          "url": "https://www.gamedeveloper.com/"
+        },
+        {
+          "title": "r/gamedesign",
+          "format": "community",
+          "note": "Thoughtful discussions dissecting mechanics, balance, UI, and player psychology.",
+          "url": "https://www.reddit.com/r/gamedesign/"
+        }
+      ],
+      "relatedInterests": [
+        "internet-tech-history",
+        "retro-tech-futurism",
+        "liminal-spaces-architectural-dread",
+        "film-storytelling",
+        "information-systems-thinking"
+      ],
+      "relatedHobbies": [
+        "making-video-games",
+        "pixel-art",
+        "speedrunning",
+        "retro-gaming",
+        "retro-game-collecting",
+        "chiptune-trackers"
+      ]
+    },
+    {
+      "id": "anime-manga-animation",
+      "name": "Anime, Manga & Animation Craft",
+      "tagline": "Hand-drawn cel era, sakuga timing, stop-motion, and global animation traditions",
+      "theme": "design",
+      "umbrella": false,
+      "summary": "Appreciating animation as a pure craft of timing, weight, painted backgrounds, and visual economy—spanning Japanese OVAs, Studio Ghibli ecology, European comics, and stop-motion miniatures.",
+      "tones": [
+        "aesthetic",
+        "nostalgic",
+        "cozy"
+      ],
+      "formats": [
+        "video-essay",
+        "film",
+        "community",
+        "article"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Sakuga: expressive key-frame bursts where animators bend physics for emotion",
+        "Painted background art and the warm craft of the 1980s–90s cel era",
+        "How silent stop-motion and indie animation studios create tactile magic",
+        "Manga panel pacing, gutters, and silent visual beats",
+        "Influence cycles between Japanese anime, French comics, and sci-fi film"
+      ],
+      "starterPicks": [
+        {
+          "title": "Super Eyepatch Wolf",
+          "format": "video-essay",
+          "note": "Passionate deep dives into anime craft, manga history, and strange pop-culture phenomena.",
+          "url": "https://www.youtube.com/@SuperEyepatchWolf"
+        },
+        {
+          "title": "Sakugabooru",
+          "format": "community",
+          "note": "Searchable archive highlighting standout animated sequences credited by animator.",
+          "url": "https://www.sakugabooru.com/"
+        },
+        {
+          "title": "History of anime overview",
+          "format": "article",
+          "note": "From early silent shorts and Osamu Tezuka to modern international studios.",
+          "url": "https://en.wikipedia.org/wiki/History_of_anime"
+        },
+        {
+          "title": "r/anime",
+          "format": "community",
+          "note": "Discussion hub for classic retrospectives, seasonal discoveries, and studio news.",
+          "url": "https://www.reddit.com/r/anime/"
+        }
+      ],
+      "relatedInterests": [
+        "film-storytelling",
+        "japanese-yokai-folklore",
+        "j-horror-asian-ghost-lore",
+        "retro-tech-futurism",
+        "music-history-subcultures"
+      ],
+      "relatedHobbies": [
+        "anime",
+        "manga-collecting",
+        "2d-animation",
+        "stop-motion-animation",
+        "motion-graphics",
+        "comics-zines"
+      ]
+    },
+    {
+      "id": "fashion-textile-history",
+      "name": "Fashion, Textiles & Subculture Style",
+      "tagline": "Pockets, indigo dye, workwear heritage, subculture uniforms, and garments as history",
+      "theme": "design",
+      "umbrella": false,
+      "summary": "What people wear encodes trade routes, labor conditions, rebellion, climate, and engineering—from hand-loomed denim and nautical knits to why women's pockets disappeared and how subcultures claim silhouettes.",
+      "tones": [
+        "aesthetic",
+        "historical",
+        "cozy"
+      ],
+      "formats": [
+        "podcast",
+        "video-essay",
+        "article",
+        "book"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Workwear heritage: how chore coats, selvedge denim, and boots crossed into style",
+        "Natural dyes—indigo, cochineal, Tyrian purple—and global trade wars",
+        "The real history of pockets, corsets, and everyday historical silhouettes",
+        "Subculture uniforms from mod and punk to Ivy League and techwear",
+        "Visible mending, sashiko, and slow-repair garment traditions"
+      ],
+      "starterPicks": [
+        {
+          "title": "Articles of Interest",
+          "format": "podcast",
+          "note": "Charming, deeply researched audio series unpacking everyday garments and style history.",
+          "url": "https://articlesofinterest.substack.com/"
+        },
+        {
+          "title": "Fashion History Timeline (FIT)",
+          "format": "article",
+          "note": "Stunning museum-curated reference cataloging garments and eras decade by decade.",
+          "url": "https://fashionhistory.fitnyc.edu/"
+        },
+        {
+          "title": "V&A Fashion Collections",
+          "format": "article",
+          "note": "Victoria and Albert Museum archive spanning centuries of global dress and textiles.",
+          "url": "https://www.vam.ac.uk/collections/fashion"
+        },
+        {
+          "title": "Bernadette Banner",
+          "format": "video-essay",
+          "note": "Meticulous, soothing explorations of historical garment construction and sewing craft.",
+          "url": "https://www.youtube.com/@BernadetteBanner"
+        },
+        {
+          "title": "r/fashionhistory",
+          "format": "community",
+          "note": "Visual archive identifying historic garments, fabrics, and era clues.",
+          "url": "https://www.reddit.com/r/fashionhistory/"
+        }
+      ],
+      "relatedInterests": [
+        "anthropology-everyday-rituals",
+        "music-history-subcultures",
+        "art-history-heists",
+        "materials-everyday-chemistry",
+        "silk-road-medieval-world"
+      ],
+      "relatedHobbies": [
+        "sewing",
+        "clothes-upcycling",
+        "personal-style",
+        "natural-dyeing",
+        "weaving",
+        "embroidery"
+      ]
     },
     {
       "id": "retro-tech-futurism",
@@ -1106,16 +4581,44 @@
       "theme": "design",
       "umbrella": false,
       "summary": "Fascination with both the physical charm of older hardware (CRT glow, mechanical dials, tape loops) and how past generations imagined the future we're now living in.",
-      "tones": ["nostalgic", "aesthetic", "awe"],
-      "formats": ["video-essay", "article", "community", "book"],
+      "tones": [
+        "nostalgic",
+        "aesthetic",
+        "awe"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "community",
+        "book"
+      ],
       "cadence": "timeless",
       "rabbitHoles": [
         "Cassette futurism, Y2K aesthetics, and Solarpunk visions",
         "World's Fairs and forgotten 1950s–80s concept designs",
         "Industrial design icons (Braun, Dieter Rams, Sony Walkman era)",
-        "Why some retro technologies suddenly feel refreshing again"
+        "Why some retro technologies suddenly feel refreshing again",
+        "CRT phosphors, mechanical watches, and tactile button engineering"
       ],
       "starterPicks": [
+        {
+          "title": "Technology Connections",
+          "format": "video-essay",
+          "note": "Unbeatably curious deep dives into clever vintage appliances, formats, and switches.",
+          "url": "https://www.youtube.com/@TechnologyConnections"
+        },
+        {
+          "title": "Cathode Ray Dude",
+          "format": "video-essay",
+          "note": "Meticulous, funny explorations of obscure cameras, tapes, displays, and broadcast gear.",
+          "url": "https://www.youtube.com/@CathodeRayDude"
+        },
+        {
+          "title": "The 8-Bit Guy",
+          "format": "video-essay",
+          "note": "Restorations and design histories of early home computers and retro electronics.",
+          "url": "https://www.youtube.com/@The8BitGuy"
+        },
         {
           "title": "Retrofuturism overview",
           "format": "article",
@@ -1129,8 +4632,24 @@
           "url": "https://www.reddit.com/r/RetroFuturism/"
         }
       ],
-      "relatedInterests": ["internet-tech-history", "architecture-interior-design", "space-astrophysics", "music-history-subcultures"],
-      "relatedHobbies": ["retro-computing-emulation", "analog-film-photo", "chiptune-trackers"]
+      "relatedInterests": [
+        "internet-tech-history",
+        "video-game-history-design",
+        "architecture-interior-design",
+        "space-astrophysics",
+        "music-history-subcultures",
+        "typography-graphic-design",
+        "materials-everyday-chemistry",
+        "ai-ethics-future-society"
+      ],
+      "relatedHobbies": [
+        "retro-computing-emulation",
+        "analog-film-photo",
+        "chiptune-trackers",
+        "vintage-radio-collecting",
+        "typewriters",
+        "watch-collecting"
+      ]
     }
   ]
 }

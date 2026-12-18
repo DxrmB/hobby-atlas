@@ -6,7 +6,7 @@ Living plan for evolving **Hobby Atlas** from a 200-hobby curated catalog into a
 - **Explore catalog** (`data/hobbies.json`): **951** rich, actionable hobbies across 8 domains (200 original + 89 Wave 1 + 262 Wave 2 + 400 Wave 3).
 - **Directory reference map** (`data/directory.json`): **866** hobbies across 11 categories (**866 / 866 linked via `atlasId` — 100.0%**; **0** unlinked remaining).
   - Existing Directory enrichment is sparse: all 866 have `name`/`cat`/`usd`/`tier`, **54** have `subs`, **15** have `tip`, and **15** have `channels`.
-- **Interests** (`data/interests.json`): **32** curated passive topics across 6 themes (light tracking: following, curious, dismissed, notes).
+- **Interests** (`data/interests.json`): **64** curated passive topics across 6 themes (296 multi-format starter picks, light tracking: following, curious, dismissed, notes).
 - **App & build**: Local-first vanilla JS, offline service worker (`sw.js`), validator (`scripts/validate_catalog.py`), audit tool (`scripts/audit_directory.py`), test suite (`tests/run_tests.mjs`), and single-file bundle (`hobby-atlas-standalone.html`).
 - **Chosen migration strategy**: **Batch-enrich directly (no stubs).** Every entry added to Explore must meet the full curation bar from day one, with strict deduplication so there is zero overlap.
 - **Confirmed decisions**:
@@ -57,9 +57,8 @@ Goal: Keep the app instant, maintainable, and drift-free once parity is reached.
 
 ## Phase 5 — Grow & Deepen Interests
 Goal: Expand passive curiosity alongside the bigger hobby catalog.
-- Grow `data/interests.json` beyond the initial 32 topics (more Horror sub-interests, regional folklore traditions, niche rabbit holes, and popular topics—plus passive items triaged out of Directory in Phase 1).
-- Replace generic starter reference links with richer curated picks (podcasts, documentaries, books, video essays) as the list matures.
-- Keep cross-links tight so Interests act as a bridge into the expanded Explore catalog.
+- Grown from 32 → **64** curated topics across all 6 themes (adding Horror sub-interests, regional folklore traditions, science/history/mind deep dives, and passive topics bridged from Explore) with **296** multi-format starter picks (zero Wikipedia-only entries) and updated Wave 2/3 hobby cross-links.
+- Continue deepening starter picks with more specific single-episode/documentary/book deep links and keep cross-links tight as the catalog evolves.
 
 ## Phase 6 — Ideas to Discuss Later
 Open backlog (not committed yet):
