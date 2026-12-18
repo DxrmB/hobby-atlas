@@ -287,7 +287,7 @@ function renderGearTrackerHtml(allHobbies, state) {
     </section>`;
 }
 
-export function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
+export function renderBenchView(container, allHobbies, state, sessionFilter = "all", interestsData = null) {
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
   const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
   const paused = (state.paused || []).map((id) => byId.get(id)).filter(Boolean);
@@ -297,7 +297,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const stats = computeActivityStats(state.sessions);
   const recap = computeMonthlyRecap(state.sessions, allHobbies);
   const cozy = state.cozyMode === true;
-  const recs = getTopRecommendations(allHobbies, state, 6);
+  const recs = getTopRecommendations(allHobbies, state, 6, interestsData);
 
   const renderRows = (items, emptyMsg, { showLog = true } = {}) => {
     if (!items.length) return `<p class="bench-empty">${escapeHtml(emptyMsg)}</p>`;
@@ -441,7 +441,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
       <section class="bench-section">
         <div class="hairline-group-head">
           <h2>Related Suggestions</h2>
-          <span class="bench-note">Based on your shortlist, ratings, and sessions</span>
+          <span class="bench-note">Based on your active stack, shortlist, ratings, sessions, and interests</span>
         </div>
         ${recsHtml}
       </section>

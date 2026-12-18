@@ -32,6 +32,7 @@ export const INTEREST_STATUS_OPTIONS = [
   { id: "active", label: "All" },
   { id: "following", label: "Following" },
   { id: "curious", label: "Curious" },
+  { id: "queue", label: "Queue" },
   { id: "dismissed", label: "Dismissed" },
 ];
 
@@ -54,6 +55,7 @@ export function getInterestState(state) {
     curious: Array.isArray(raw?.curious) ? raw.curious : [],
     dismissed: Array.isArray(raw?.dismissed) ? raw.dismissed : [],
     notes: raw?.notes && typeof raw.notes === "object" ? raw.notes : {},
+    savedLinks: Array.isArray(raw?.savedLinks) ? raw.savedLinks : [],
   };
 }
 
@@ -196,16 +198,68 @@ export function renderInterestCardHtml(it, themeMap, state) {
 export function renderInterestsResults(root, data, f, state) {
   if (!root || !data) return;
   const themeMap = new Map((data.themes || []).map((t) => [t.id, t]));
-  const items = filterInterests(data, f, state);
+  const intById = new Map((data.interests || []).map((x) => [x.id, x]));
   const summaryEl = root.querySelector("[data-int-summary]");
   const gridEl = root.querySelector("[data-int-grid]");
   const emptyEl = root.querySelector("[data-int-empty]");
   const is = getInterestState(state);
-  const activeCount = data.interests.length - data.interests.filter((it) => is.dismissed.includes(it.id)).length;
+
+  if (f.status === "queue") {
+    const q = (f.query || "").trim().toLowerCase();
+    const links = is.savedLinks.filter((l) => {
+      if (f.format && f.format !== "all" && l.format !== f.format) return false;
+      const parent = intById.get(l.interestId);
+      if (f.theme && f.theme !== "all" && parent?.theme !== f.theme) return false;
+      if (q) {
+        const hay = `${l.title} ${l.format} ${parent?.name || ""}`.toLowerCase();
+        if (!q.split(/\s+/).filter(Boolean).every((t) => hay.includes(t))) return false;
+      }
+      return true;
+    }).sort((a, b) => Number(a.done) - Number(b.done));
+
+    const openCount = links.filter((l) => !l.done).length;
+    const doneCount = links.filter((l) => l.done).length;
+    if (summaryEl) summaryEl.textContent = `${openCount} to check out · ${doneCount} done`;
+    if (gridEl) {
+      gridEl.className = "hairline-list int-queue-list";
+      gridEl.innerHTML = links.map((l) => {
+        const parent = intById.get(l.interestId);
+        const pt = parent ? themeMap.get(parent.theme) : null;
+        const url = safeUrl(l.url);
+        const fmt = INTEREST_FORMAT_LABELS[l.format] || l.format;
+        const titleHtml = url
+          ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="hairline-title ${l.done ? "is-done-link" : ""}">${escapeHtml(l.title)} ↗</a>`
+          : `<span class="hairline-title ${l.done ? "is-done-link" : ""}">${escapeHtml(l.title)}</span>`;
+        return `
+          <div class="hairline-row int-queue-row ${l.done ? "is-done" : ""}">
+            <div class="hairline-main">
+              <div class="hairline-title-line">
+                ${titleHtml}
+                <span class="badge">${escapeHtml(fmt)}</span>
+              </div>
+              ${parent ? `<button type="button" class="int-queue-parent" data-int-open="${escapeHtml(parent.id)}"><span class="domain-dot" style="background:${pt?.color || "var(--accent)"}"></span>${escapeHtml(parent.name)}</button>` : ""}
+            </div>
+            <div class="hairline-right">
+              <button type="button" class="btn btn-sm ${l.done ? "btn-ok" : ""}" data-int-link-done="${escapeHtml(l.id)}" aria-pressed="${l.done}">${l.done ? "✓ Done" : "Mark done"}</button>
+              <button type="button" class="icon-btn dismiss" data-int-link-remove="${escapeHtml(l.id)}" title="Remove from queue" aria-label="Remove from queue">✕</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    if (emptyEl) {
+      emptyEl.textContent = is.savedLinks.length
+        ? "No saved links match these filters."
+        : "Your reading & watch queue is empty. Open any interest and bookmark a Starter Pick.";
+      emptyEl.classList.toggle("hidden", links.length > 0);
+    }
+    return;
+  }
+
+  const items = filterInterests(data, f, state);
   const layout = f.layout === "grid" ? "grid" : "list";
 
   if (summaryEl) {
-    summaryEl.textContent = `${is.following.length} following · ${is.curious.length} curious`;
+    summaryEl.textContent = `${is.following.length} following · ${is.curious.length} curious · ${is.savedLinks.length} saved`;
   }
   if (gridEl) {
     if (layout === "grid") {
@@ -237,6 +291,7 @@ export function renderInterestsResults(root, data, f, state) {
     }
   }
   if (emptyEl) {
+    emptyEl.textContent = "No interests match these filters. Clear a filter or switch status.";
     emptyEl.classList.toggle("hidden", items.length > 0);
   }
 }
@@ -260,6 +315,7 @@ export function renderInterestsView(root, data, f, state) {
     active: activeCount,
     following: is.following.length,
     curious: is.curious.length,
+    queue: is.savedLinks.filter((l) => !l.done).length,
     dismissed: is.dismissed.length,
   };
 
@@ -356,17 +412,25 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
 
   const rabbitHtml = (interest.rabbitHoles || []).map((rh) => `<li>${escapeHtml(rh)}</li>`).join("");
 
+  const savedUrls = new Set(is.savedLinks.filter((l) => l.interestId === interest.id).map((l) => l.url));
   const picksHtml = (interest.starterPicks || []).map((p) => {
     const url = safeUrl(p.url);
     const fmt = INTEREST_FORMAT_LABELS[p.format] || p.format;
+    const isSaved = Boolean(url && savedUrls.has(url));
     const titleHtml = url
       ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)} ↗</a>`
       : `<strong>${escapeHtml(p.title)}</strong>`;
+    const saveBtnHtml = url
+      ? `<button type="button" class="btn btn-sm ${isSaved ? "btn-primary" : "btn-ghost"}" data-int-save-pick="${escapeHtml(interest.id)}" data-pick-title="${escapeHtml(p.title)}" data-pick-url="${escapeHtml(url)}" data-pick-format="${escapeHtml(p.format || "article")}" aria-pressed="${isSaved}" title="${isSaved ? "Remove from queue" : "Save to queue"}">${isSaved ? "✓ Queued" : "+ Queue"}</button>`
+      : "";
     return `
       <div class="int-pick-row">
         <div class="int-pick-top">
           ${titleHtml}
-          <span class="badge">${escapeHtml(fmt)}</span>
+          <div class="int-pick-actions">
+            <span class="badge">${escapeHtml(fmt)}</span>
+            ${saveBtnHtml}
+          </div>
         </div>
         ${p.note ? `<p>${escapeHtml(p.note)}</p>` : ""}
       </div>`;

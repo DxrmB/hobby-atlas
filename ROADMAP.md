@@ -26,42 +26,34 @@ Goal: Know the exact net-new list and lock down overlap rules before adding a si
 - Triage passive/borderline topics inside Directory (especially *Collecting & Appreciation* (56), *Science & Curiosity* (46), and *Wellness & Mindfulness* (25)): keep active hobbies (including collecting) in Explore and **cross-link** dual-nature topics (like *Anime*) between Explore and **Interests** instead of dropping them blindly.
 - Finalize domain taxonomy: decide whether to **add new domains** beyond the current 8 (e.g., *Wellness* or *Performance*), plus explicit overrides for items belonging in *Logic, Math & Computing* (none of the 11 Directory categories default there). Keep Explore cost labels in **€**.
 
-## Phase 2 — Scale Explore UI & Build the Batch Pipeline
+## Phase 2 — Scale Explore UI & Build the Batch Pipeline ✅
 Goal: Prep the app and tooling so ~800 high-quality entries can land cleanly without slowing down the UI or inventing dead links.
-- Add pagination or incremental rendering ("Show more") to Grid, Compact, and Table views in `js/views/catalog.js` (reusing the `DIRECTORY_PAGE_SIZE = 48` pattern in `js/views/directory.js`).
-- Build a lightweight scaffolding/merge helper that auto-derives the mechanical fields:
-  - `id` (slug), `cost` (reusing `directoryCostToAtlasTier`), baseline `domain`/`setting` from category defaults, and starter `resources` from the **54** entries that already have `subs`.
-  - Keep existing `tip`/`channels` (**15** entries each) as bonus context during enrichment.
-- Add a post-pass script to **auto-wire `related` IDs** using shared tags, domain, and name similarity instead of hand-maintaining a ~1,000-node graph.
-- Add a **URL verification step** for new `resources` (prefer verified subreddits, Wikipedia, and canonical org hubs; verify live links before merging so no broken or invented URLs slip in).
+- ✅ Incremental pagination (`EXPLORE_PAGE_SIZE = 48`, "Show more" / "Show all") implemented in `js/views/catalog.js` and wired into `js/main.js`.
+- ✅ Engine filtering (`filterAndSortHobbies`, `computeAffinityMap`) uses `Set` lookups for instant filtering at ~1,000 entries.
+- ✅ Standalone bundle JSON is minified in `scripts/build_standalone.py` while keeping `data/*.json` readable in git.
+- ✅ Extended `scripts/validate_catalog.py` to check duplicate/self-referencing IDs, duplicate resource URLs, and broken `directory.json` `atlasId` links.
 
-## Phase 3 — Batch-Enrich Directly (No Stubs)
+## Phase 3 — Batch-Enrich Directly (No Stubs) ✅
 Goal: Every non-passive, non-duplicate Directory entry is fully enriched, filterable, and comparable in Explore—zero thin stubs, zero overlap.
-- **Full quality bar per entry**: specific `tagline`, `summary`, accurate `setting`, `social`, `cost`, `setup` (`quick`/`prep`/`heavy`), `session` (`flexible`/`short`/`block`/`half-day`/`full-day`), `learningCurve` (`easy`/`moderate`/`steep`), `commitment`, `energy`, `mentalLoad`, `skillCeiling`, `gear`, `tags`, `firstTenMinutes` (≥ 2 concrete steps), verified `resources`, and `related` IDs.
-- **Small, focused batches (25–40 entries each)**: pilot 1 batch first with 3–5 gold-standard examples from `data/hobbies.json` to lock down tone and schema, then run **3–5 paced batches at a time** on disjoint `batches/*.json` files using existing **Claude + Gemini Pro** subscriptions (stronger pass for Phase 1 dedup and final spot-checks). Run `make check` and `make audit` once per merged wave and update `atlasId` links in `data/directory.json` immediately after each merge.
-- **Category order** (remaining unlinked counts):
-  1. Games & Strategy (50 remaining) + Science & Curiosity (46 remaining) + Wellness & Mindfulness (25 remaining)
-  2. Food & Drink (68 remaining) + Collecting & Appreciation (56 remaining)
-  3. Craft & Making (83 remaining) + Maker & Engineering (94 remaining)
-  4. Nature & Outdoors (103 remaining) + Arts & Expression (102 remaining)
-  5. Performance (108 remaining) + Sport & Fitness (127 remaining)
-- **Strict overlap gate**: reject or merge any candidate that overlaps an existing Explore hobby during batch review.
-- **Enforce coverage at the end**: update `scripts/validate_catalog.py` to assert every non-excluded Directory entry has a valid `atlasId` (or cross-link to `data/interests.json`).
+- ✅ All **866 / 866** Directory entries linked via `atlasId` (**100.0%** coverage; **0** unlinked remaining).
+- ✅ All **951 / 951** Explore hobbies have complete schema fields (`costBreakdown`, `gearTiers`, `typicalWeek`, `firstMilestone`, `nextSteps`, `firstTenMinutes`, `resources`, `related`, `tags`, `icon`), zero duplicate names, zero orphan hobbies, and **0 Wikipedia-only entries**.
 
-## Phase 4 — Consolidate & Polish at ~1,000 Hobbies
+## Phase 4 — Consolidate & Polish at ~1,000 Hobbies (In Progress)
 Goal: Keep the app instant, maintainable, and drift-free once parity is reached.
-- Keep `Triage`, `Match Quiz`, and `Command Palette` fast and uncluttered at ~1,000 items.
-- Measure standalone bundle size (`hobby-atlas-standalone.html`, projected ~1.5 MB at ~1,000 compact hobbies) and trim redundant fields if needed.
-- **Decide Directory's long-term role**: keep it as a quick cost-tier/persona overview driven from (or linked 1:1 to) `data/hobbies.json` so you don't maintain two overlapping datasets.
-- Update remaining hardcoded copy (`README.md` currently says `200 hobbies`) and review test assertions (e.g., `tests/run_tests.mjs` checks `>= 200`).
+- ✅ Keep `Explore` fast with incremental pagination and `Set`-based filtering.
+- ✅ Shrink standalone bundle (`hobby-atlas-standalone.html`) via JSON minification in `scripts/build_standalone.py`.
+- ✅ Update `README.md` and `ROADMAP.md` to match the current 951-hobby / 64-interest catalog.
+- **Decide Directory's long-term role**: keep it as a quick cost-tier/persona reference dataset linked 1:1 to `data/hobbies.json` so you don't maintain two overlapping datasets.
+- Consider trimming or compressing redundant fields further if the catalog grows well past 1,000 entries.
 
 ## Phase 5 — Grow & Deepen Interests
 Goal: Expand passive curiosity alongside the bigger hobby catalog.
 - Grown from 32 → **64** curated topics across all 6 themes (adding Horror sub-interests, regional folklore traditions, science/history/mind deep dives, and passive topics bridged from Explore) with **296** multi-format starter picks (zero Wikipedia-only entries) and updated Wave 2/3 hobby cross-links.
 - Continue deepening starter picks with more specific single-episode/documentary/book deep links and keep cross-links tight as the catalog evolves.
 
-## Phase 6 — Ideas to Discuss Later
-Open backlog (not committed yet):
-- Personal tracking improvements for Interests (saved links / watch-read queue, optional ratings).
-- Better cross-view recommendations (e.g., suggesting Explore hobbies based on followed Interests).
-- Filtering/editing quality-of-life (bulk actions, custom interest creation, richer export/backup summaries).
+## Phase 6 — Quality-of-Life & Cross-View Features
+- ✅ **Saved links / watch-read queue** for Interests (bookmark Starter Picks in drawer, track open/done in **Queue** tab, persisted in `state.interests.savedLinks`).
+- ✅ **Bidirectional cross-view recommendations**: Hobby drawer lists **Related Interests**, and followed/curious Interests boost their `relatedHobbies` in Explore Smart Rank and My Bench **Related Suggestions**.
+- ✅ **Backup summary** strip inside `#io-modal` showing tracked counts before export/import/reset.
+- ✅ **URL sync fix**: `mentalLoad` and `ceiling` filters now persist in shareable URLs.
+- Open ideas: optional interest ratings, bulk actions, custom interest creation.

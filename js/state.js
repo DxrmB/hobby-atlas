@@ -4,6 +4,8 @@ const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench", "interests"])
 const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
 const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
+const VALID_LEVELS = new Set(["low", "medium", "high"]);
+const VALID_CEILINGS = new Set(["casual", "deep", "infinite"]);
 
 function setupMinutesToBucket(mins) {
   const n = Number(mins);
@@ -72,6 +74,7 @@ export function createDefaultState() {
       curious: [],
       dismissed: [],
       notes: {},
+      savedLinks: [],
     },
   };
 }
@@ -108,11 +111,33 @@ export function sanitizeState(raw) {
         .slice(0, 12)
     : [];
   const rawInt = raw.interests && typeof raw.interests === "object" ? raw.interests : {};
+  const rawSavedLinks = Array.isArray(rawInt.savedLinks) ? rawInt.savedLinks : [];
+  const seenLinkKeys = new Set();
+  const savedLinks = [];
+  for (const l of rawSavedLinks) {
+    if (!l || typeof l !== "object" || typeof l.url !== "string" || !/^https?:\/\//i.test(l.url.trim())) continue;
+    const url = l.url.trim();
+    const interestId = typeof l.interestId === "string" ? l.interestId : "";
+    const dedupKey = `${interestId}|${url}`;
+    if (seenLinkKeys.has(dedupKey)) continue;
+    seenLinkKeys.add(dedupKey);
+    savedLinks.push({
+      id: typeof l.id === "string" && l.id.trim() ? l.id.trim() : `link-${savedLinks.length + 1}`,
+      interestId,
+      title: typeof l.title === "string" ? l.title.trim().slice(0, 140) : url,
+      url,
+      format: typeof l.format === "string" ? l.format.trim().slice(0, 32) : "article",
+      done: l.done === true,
+      savedAt: typeof l.savedAt === "string" ? l.savedAt : "",
+    });
+    if (savedLinks.length >= 300) break;
+  }
   const interestsState = {
     following: Array.isArray(rawInt.following) ? [...new Set(rawInt.following.filter((x) => typeof x === "string"))] : [],
     curious: Array.isArray(rawInt.curious) ? [...new Set(rawInt.curious.filter((x) => typeof x === "string"))] : [],
     dismissed: Array.isArray(rawInt.dismissed) ? [...new Set(rawInt.dismissed.filter((x) => typeof x === "string"))] : [],
     notes: rawInt.notes && typeof rawInt.notes === "object" ? { ...rawInt.notes } : {},
+    savedLinks,
   };
   const rawRejects = raw.quizRejections && typeof raw.quizRejections === "object" ? raw.quizRejections : {};
   const validRejectReasons = new Set(["cost", "setup", "vibe", "setting", "none"]);
@@ -253,12 +278,16 @@ export function applyUrlToFilters(filters) {
     if (params.get("social")) filters.social = params.get("social");
     if (params.get("commitment")) filters.commitment = params.get("commitment");
     if (params.get("energy")) filters.energy = params.get("energy");
+    const mentalParam = params.get("mentalLoad");
+    if (mentalParam && VALID_LEVELS.has(mentalParam)) filters.mentalLoad = mentalParam;
     const setupParam = params.get("setup");
     if (setupParam && VALID_SETUP.has(setupParam)) filters.setup = setupParam;
     const sessionParam = params.get("session");
     if (sessionParam && VALID_SESSION.has(sessionParam)) filters.session = sessionParam;
     const curveParam = params.get("learningCurve");
     if (curveParam && VALID_LEARNING_CURVE.has(curveParam)) filters.learningCurve = curveParam;
+    const ceilingParam = params.get("ceiling");
+    if (ceilingParam && VALID_CEILINGS.has(ceilingParam)) filters.ceiling = ceilingParam;
     if (params.get("status")) filters.status = params.get("status");
     if (params.get("tag")) filters.tag = params.get("tag");
     if (params.get("similar")) filters.similarTo = params.get("similar");
@@ -294,9 +323,11 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.social !== "all") params.set("social", filters.social);
     if (filters.commitment !== "all") params.set("commitment", filters.commitment);
     if (filters.energy !== "all") params.set("energy", filters.energy);
+    if (filters.mentalLoad && filters.mentalLoad !== "all") params.set("mentalLoad", filters.mentalLoad);
     if (filters.setup && filters.setup !== "all") params.set("setup", filters.setup);
     if (filters.session && filters.session !== "all") params.set("session", filters.session);
     if (filters.learningCurve && filters.learningCurve !== "all") params.set("learningCurve", filters.learningCurve);
+    if (filters.ceiling && filters.ceiling !== "all") params.set("ceiling", filters.ceiling);
     if (filters.status !== "remaining") params.set("status", filters.status);
     if (filters.tag) params.set("tag", filters.tag);
     if (filters.similarTo) params.set("similar", filters.similarTo);

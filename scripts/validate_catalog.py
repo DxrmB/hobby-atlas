@@ -86,12 +86,21 @@ def main():
             errors.append(f"{hid}: invalid skillCeiling")
         if not isinstance(h.get("firstTenMinutes"), list) or len(h["firstTenMinutes"]) < 2:
             errors.append(f"{hid}: needs at least 2 firstTenMinutes steps")
+        if len(h.get("related", [])) != len(set(h.get("related", []))):
+            errors.append(f"{hid}: duplicate related IDs")
         for r in h.get("related", []):
+            if r == hid:
+                errors.append(f"{hid}: self-referencing related ID")
             if r not in id_set:
                 errors.append(f"{hid}: broken related ID '{r}'")
+        seen_urls = set()
         for res in h.get("resources", []):
-            if not str(res.get("url", "")).startswith(("http://", "https://")):
+            u = str(res.get("url", ""))
+            if not u.startswith(("http://", "https://")):
                 errors.append(f"{hid}: invalid resource URL {res}")
+            if u in seen_urls:
+                errors.append(f"{hid}: duplicate resource URL '{u}'")
+            seen_urls.add(u)
         if "costBreakdown" in h:
             cb = h["costBreakdown"]
             if not isinstance(cb, dict) or not str(cb.get("startup", "")).strip() or not str(cb.get("monthly", "")).strip():
@@ -141,12 +150,26 @@ def main():
                     errors.append(f"interest {iid}: invalid starterPick format '{pick.get('format')}'")
                 if not str(pick.get("url", "")).startswith(("http://", "https://")):
                     errors.append(f"interest {iid}: invalid starterPick URL {pick.get('url')}")
+            if len(it.get("relatedInterests", [])) != len(set(it.get("relatedInterests", []))):
+                errors.append(f"interest {iid}: duplicate relatedInterests IDs")
             for rel in it.get("relatedInterests", []):
+                if rel == iid:
+                    errors.append(f"interest {iid}: self-referencing relatedInterests ID")
                 if rel not in int_id_set:
                     errors.append(f"interest {iid}: broken relatedInterests ID '{rel}'")
+            if len(it.get("relatedHobbies", [])) != len(set(it.get("relatedHobbies", []))):
+                errors.append(f"interest {iid}: duplicate relatedHobbies IDs")
             for hid_ref in it.get("relatedHobbies", []):
                 if hid_ref not in id_set:
                     errors.append(f"interest {iid}: broken relatedHobbies ID '{hid_ref}'")
+
+    dir_path = ROOT / "data" / "directory.json"
+    if dir_path.exists():
+        dir_doc = json.loads(dir_path.read_text(encoding="utf-8"))
+        for entry in dir_doc.get("hobbies", []):
+            aid = entry.get("atlasId")
+            if aid and aid not in id_set:
+                errors.append(f"directory '{entry.get('name')}': broken atlasId '{aid}'")
 
     if errors:
         print("VALIDATION FAILED:")

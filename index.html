@@ -206,6 +206,7 @@
             </div>
           </div>
           <div id="hobby-grid" class="hobby-grid" aria-live="polite"></div>
+          <div id="explore-more-wrap" class="explore-more hidden"></div>
           <div id="empty-state" class="empty-state hidden">No hobbies match these filters. Clear a filter or restore dismissed items.</div>
         </div>
       </div>
@@ -283,6 +284,7 @@
   <dialog id="io-modal" class="modal">
     <div class="modal-head"><h2>Local Backup &amp; Export</h2><button class="icon-btn" data-close="io-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
+      <div id="io-summary" class="io-summary"></div>
       <div class="pill-group"><button id="export-json-btn" class="btn btn-primary">Download JSON Backup</button><button id="export-csv-btn" class="btn">Download Sessions CSV</button><button id="export-md-btn" class="btn">Copy Filtered Markdown</button></div>
       <label class="field">State JSON (paste a backup and click Import to restore)<textarea id="io-textarea" rows="10" spellcheck="false" style="font-family:var(--font-mono);font-size:0.78rem"></textarea></label>
     </div>

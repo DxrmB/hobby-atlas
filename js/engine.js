@@ -404,19 +404,39 @@ export function pickContextHobby(allHobbies, state, filters, opts = {}) {
   return { hobby: choice, source, poolSize: pool.length };
 }
 
-export function computeAffinityMap(allHobbies, state) {
+export function computeAffinityMap(allHobbies, state, interestsData = null) {
   const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
+  const dismissedSet = new Set(state.dismissed || []);
   const seedIds = new Set([
-    ...state.shortlisted,
-    ...Object.entries(state.ratings).filter(([, r]) => r >= 4).map(([id]) => id),
-    ...state.sessions.map((s) => s.hobbyId),
+    ...(state.active || []),
+    ...(state.shortlisted || []),
+    ...Object.entries(state.ratings || {}).filter(([, r]) => r >= 4).map(([id]) => id),
+    ...(state.sessions || []).map((s) => s.hobbyId),
   ]);
   const seeds = [...seedIds].map((id) => hobbyById.get(id)).filter(Boolean);
-  if (seeds.length === 0) return new Map();
+
+  const interestBoosts = new Map();
+  const followingSet = new Set(state.interests?.following || []);
+  const curiousSet = new Set(state.interests?.curious || []);
+  if (interestsData?.interests && (followingSet.size > 0 || curiousSet.size > 0)) {
+    for (const it of interestsData.interests) {
+      const weight = followingSet.has(it.id) ? 6.5 : curiousSet.has(it.id) ? 3.5 : 0;
+      if (!weight) continue;
+      for (const hid of it.relatedHobbies || []) {
+        if (!hobbyById.has(hid)) continue;
+        if (!interestBoosts.has(hid)) interestBoosts.set(hid, { score: 0, names: [] });
+        const entry = interestBoosts.get(hid);
+        entry.score += weight;
+        if (entry.names.length < 2) entry.names.push(it.name);
+      }
+    }
+  }
+
+  if (seeds.length === 0 && interestBoosts.size === 0) return new Map();
 
   const domainWeights = new Map(), tagWeights = new Map(), directRelated = new Map();
   for (const s of seeds) {
-    const ratingBoost = state.ratings[s.id] ? state.ratings[s.id] / 3 : 1;
+    const ratingBoost = state.ratings?.[s.id] ? state.ratings[s.id] / 3 : 1;
     domainWeights.set(s.domain, (domainWeights.get(s.domain) || 0) + 1.5 * ratingBoost);
     for (const t of s.tags || []) tagWeights.set(t, (tagWeights.get(t) || 0) + 1.2 * ratingBoost);
     for (const relId of s.related || []) {
@@ -427,10 +447,12 @@ export function computeAffinityMap(allHobbies, state) {
 
   const scores = new Map();
   for (const h of allHobbies) {
-    if (seedIds.has(h.id) || state.dismissed.includes(h.id)) continue;
+    if (seedIds.has(h.id) || dismissedSet.has(h.id)) continue;
     let sim = 0;
     const sources = directRelated.get(h.id) || [];
     if (sources.length > 0) sim += 8 * sources.length;
+    const intBoost = interestBoosts.get(h.id);
+    if (intBoost) sim += intBoost.score;
     sim += (domainWeights.get(h.domain) || 0) * 1.4;
     const matchedTags = [];
     for (const t of h.tags || []) {
@@ -439,6 +461,7 @@ export function computeAffinityMap(allHobbies, state) {
     }
     if (sim > 0) {
       const reason = sources.length > 0 ? `Related to ${sources.slice(0, 2).join(" & ")}`
+        : intBoost ? `From interest: ${intBoost.names.join(" & ")}`
         : matchedTags.length > 0 ? `Matches #${matchedTags.slice(0, 2).join(", #")}`
         : `In ${h.domain}`;
       scores.set(h.id, { sim, reason });
@@ -480,8 +503,8 @@ export function computeSimilarityMap(target, allHobbies) {
   return out;
 }
 
-export function getTopRecommendations(allHobbies, state, limit = 6) {
-  const map = computeAffinityMap(allHobbies, state);
+export function getTopRecommendations(allHobbies, state, limit = 6, interestsData = null) {
+  const map = computeAffinityMap(allHobbies, state, interestsData);
   return allHobbies.filter((h) => map.has(h.id)).map((h) => ({ hobby: h, ...map.get(h.id) })).sort((a, b) => b.sim - a.sim).slice(0, limit);
 }
 
@@ -528,22 +551,28 @@ export function computeActivityStats(sessions, referenceDate = new Date()) {
   return { currentStreak, longestStreak, last7Minutes, activeDays: activeDates.length };
 }
 
-export function filterAndSortHobbies(allHobbies, state, filters) {
+export function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) {
   const q = (filters.query || "").trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-  const affinity = computeAffinityMap(allHobbies, state);
+  const affinity = computeAffinityMap(allHobbies, state, interestsData);
   const ownedGearCtx = filters.gear === "owned" ? getOwnedGearContext(allHobbies, state) : null;
   const similarTarget = filters.similarTo ? allHobbies.find((h) => h.id === filters.similarTo) : null;
   const similarity = similarTarget ? computeSimilarityMap(similarTarget, allHobbies) : null;
+  const dismissedSet = new Set(state.dismissed || []);
+  const shortlistedSet = new Set(state.shortlisted || []);
+  const activeSet = new Set(state.active || []);
+  const pausedSet = new Set(state.paused || []);
+  const triedSet = new Set(state.tried || []);
   const filtered = [];
 
   for (const h of allHobbies) {
-    const isDismissed = state.dismissed.includes(h.id);
-    const isShortlisted = state.shortlisted.includes(h.id);
-    const isActive = (state.active || []).includes(h.id);
-    const isPaused = (state.paused || []).includes(h.id);
-    const isTried = state.tried.includes(h.id);
+    const isDismissed = dismissedSet.has(h.id);
+    const isShortlisted = shortlistedSet.has(h.id);
+    const isActive = activeSet.has(h.id);
+    const isPaused = pausedSet.has(h.id);
+    const isTried = triedSet.has(h.id);
 
+    if (filters.status === "dismissed" && !isDismissed) continue;
     if (filters.status === "remaining" && isDismissed) continue;
     if (filters.status === "all-active" && isDismissed) continue;
     if (filters.status === "active" && (!isActive || isDismissed)) continue;

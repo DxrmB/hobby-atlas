@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a single self-contained HTML file that runs even over file://."""
+import json
 import re
 from pathlib import Path
 
@@ -18,9 +19,12 @@ def build(output_path: Path = OUT):
         (ROOT / "styles" / "layout.css").read_text(encoding="utf-8"),
         (ROOT / "styles" / "components.css").read_text(encoding="utf-8"),
     ])
-    data_json = (ROOT / "data" / "hobbies.json").read_text(encoding="utf-8")
-    directory_json = (ROOT / "data" / "directory.json").read_text(encoding="utf-8")
-    interests_json = (ROOT / "data" / "interests.json").read_text(encoding="utf-8")
+    def minify_json(path: Path) -> str:
+        return json.dumps(json.loads(path.read_text(encoding="utf-8")), separators=(",", ":"), ensure_ascii=False)
+
+    data_json = minify_json(ROOT / "data" / "hobbies.json")
+    directory_json = minify_json(ROOT / "data" / "directory.json")
+    interests_json = minify_json(ROOT / "data" / "interests.json")
 
     js_order = [
         ROOT / "js" / "utils.js",

@@ -11,7 +11,7 @@ import {
 } from "./state.js";
 import { QUICK_PRESETS, filterAndSortHobbies } from "./engine.js";
 import {
-  renderPresets, renderDomainStrip, renderTagCloud, renderActiveFilterPills,
+  EXPLORE_PAGE_SIZE, renderPresets, renderDomainStrip, renderTagCloud, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderCompareModalBody,
 } from "./views/catalog.js";
 import { renderTriageView } from "./views/triage.js";
@@ -39,6 +39,7 @@ let filters = applyUrlToFilters(createDefaultFilters());
 const initialUrlCtx = readUrlContext();
 let activeView = initialUrlCtx.view;
 let openHobbyId = null;
+let exploreLimit = EXPLORE_PAGE_SIZE;
 let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
 let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
@@ -441,7 +442,7 @@ function openDrawer(hobbyId) {
   if (!h) return;
   openInterestId = null;
   openHobbyId = hobbyId;
-  renderDetailDrawer(h, allHobbies(), state, timerState);
+  renderDetailDrawer(h, allHobbies(), state, timerState, interestsData);
   document.getElementById("drawer-backdrop").classList.add("open");
   document.getElementById("detail-drawer").classList.add("open");
   syncFiltersToUrl(filters, activeView, openHobbyId);
@@ -475,7 +476,7 @@ function refreshDrawerIfOpen() {
   }
   if (!openHobbyId) return;
   const h = getHobbyById(openHobbyId);
-  if (h) renderDetailDrawer(h, allHobbies(), state, timerState);
+  if (h) renderDetailDrawer(h, allHobbies(), state, timerState, interestsData);
   else closeDrawer();
 }
 
@@ -589,7 +590,7 @@ function restoreFocusSelector(selector) {
 function renderAll() {
   const focusSel = captureFocusSelector();
   const catalog = allHobbies();
-  const filtered = filterAndSortHobbies(catalog, state, filters);
+  const filtered = filterAndSortHobbies(catalog, state, filters, interestsData);
 
   const elBench = document.getElementById("badge-bench");
   const elDis = document.getElementById("dismissed-count");
@@ -632,14 +633,22 @@ function renderAll() {
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
-    renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state, catalog);
+    renderCatalog(
+      document.getElementById("hobby-grid"),
+      document.getElementById("empty-state"),
+      filtered,
+      state,
+      catalog,
+      exploreLimit,
+      document.getElementById("explore-more-wrap")
+    );
   } else if (activeView === "triage") {
     renderTriageView(document.getElementById("triage-root"), filtered, catalog, state, hasActiveFilters(filters));
     bindTriageTouchGestures();
   } else if (activeView === "quiz") {
     renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state, quizUi);
   } else if (activeView === "bench") {
-    renderBenchView(document.getElementById("bench-root"), catalog, state, benchSessionFilter);
+    renderBenchView(document.getElementById("bench-root"), catalog, state, benchSessionFilter, interestsData);
   } else if (activeView === "interests") {
     const intRoot = document.getElementById("interests-root");
     if (!interestsData) ensureInterestsLoaded();
@@ -759,6 +768,23 @@ function openDismissedModal() {
 }
 
 function openIoModal() {
+  const sumEl = document.getElementById("io-summary");
+  if (sumEl) {
+    const is = getInterestState(state);
+    const totalMins = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
+    const parts = [
+      `<span><strong class="tabular">${(state.active || []).length}</strong> active</span>`,
+      `<span><strong class="tabular">${state.shortlisted.length}</strong> shortlisted</span>`,
+      `<span><strong class="tabular">${state.tried.length}</strong> tried</span>`,
+      `<span><strong class="tabular">${state.dismissed.length}</strong> dismissed</span>`,
+      `<span><strong class="tabular">${state.sessions.length}</strong> sessions (${totalMins}m)</span>`,
+      `<span><strong class="tabular">${(state.projects || []).length}</strong> projects</span>`,
+      `<span><strong class="tabular">${(state.gearInventory || []).length}</strong> gear</span>`,
+      `<span><strong class="tabular">${is.following.length}</strong> following · <strong class="tabular">${is.curious.length}</strong> curious</span>`,
+      `<span><strong class="tabular">${is.savedLinks.length}</strong> queued links</span>`,
+    ];
+    sumEl.innerHTML = parts.join("");
+  }
   document.getElementById("io-textarea").value = JSON.stringify(state, null, 2);
   document.getElementById("io-modal").showModal();
 }
@@ -870,6 +896,7 @@ function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"
 function applyPreset(presetId) {
   const preset = QUICK_PRESETS.find((p) => p.id === presetId) || (state.savedPresets || []).find((p) => p.id === presetId);
   if (!preset) return;
+  exploreLimit = EXPLORE_PAGE_SIZE;
   filters = filters.preset === presetId ? createDefaultFilters() : { ...createDefaultFilters(), ...preset.patch, preset: presetId };
   renderAll();
 }
@@ -918,12 +945,14 @@ function wireEvents() {
     if (e.target.closest("[data-quick-free]")) {
       filters.cost = filters.cost === "free" ? "all" : "free";
       filters.preset = null;
+      exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
       return;
     }
     if (e.target.closest("[data-quick-fast]")) {
       filters.session = filters.session === "flexible" ? "all" : "flexible";
       filters.preset = null;
+      exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
     }
   });
@@ -935,12 +964,12 @@ function wireEvents() {
   });
   document.getElementById("filter-close-btn").addEventListener("click", () => setFilterDrawerOpen(false));
   document.getElementById("filter-apply-btn")?.addEventListener("click", () => setFilterDrawerOpen(false));
-  document.getElementById("filter-reset-foot-btn")?.addEventListener("click", () => { filters = createDefaultFilters(); renderAll(); });
+  document.getElementById("filter-reset-foot-btn")?.addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   document.getElementById("filter-backdrop").addEventListener("click", () => setFilterDrawerOpen(false));
 
   const bindFilter = (id, key, transform = (v) => v) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); filters.preset = null; renderAll(); });
+    if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); filters.preset = null; exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   };
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
   bindFilter("filter-cost", "cost"); bindFilter("filter-gear", "gear"); bindFilter("filter-social", "social");
@@ -950,7 +979,7 @@ function wireEvents() {
   bindFilter("filter-ceiling", "ceiling"); bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
 
-  document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); renderAll(); });
+  document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { state.viewLayout = btn.dataset.layout; persistState(); renderAll(); }));
 
   document.getElementById("preset-strip").addEventListener("click", (e) => {
@@ -967,7 +996,7 @@ function wireEvents() {
       }, { toast: "Removed saved view" });
       return;
     }
-    if (e.target.closest("#reset-filters-inline")) { filters = createDefaultFilters(); renderAll(); }
+    if (e.target.closest("#reset-filters-inline")) { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); }
   });
 
   document.getElementById("domain-strip").addEventListener("click", (e) => {
@@ -976,6 +1005,7 @@ function wireEvents() {
     const dom = domBtn.dataset.domainChip;
     filters.domain = filters.domain === dom && dom !== "all" ? "all" : dom;
     filters.preset = null;
+    exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });
 
@@ -984,6 +1014,7 @@ function wireEvents() {
     if (!chip) return;
     filters.tag = filters.tag === chip.dataset.tag ? null : chip.dataset.tag;
     filters.preset = null;
+    exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });
 
@@ -1000,6 +1031,7 @@ function wireEvents() {
     const def = createDefaultFilters();
     filters[btn.dataset.clearFilter] = def[btn.dataset.clearFilter];
     filters.preset = null;
+    exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });
 
@@ -1042,6 +1074,18 @@ function wireEvents() {
     if (!host) return;
     e.preventDefault();
     openDrawer(host.dataset.hobbyId);
+  });
+
+  document.getElementById("explore-more-wrap")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-explore-more]")) {
+      exploreLimit += EXPLORE_PAGE_SIZE;
+      renderAll();
+      return;
+    }
+    if (e.target.closest("[data-explore-all]")) {
+      exploreLimit = Infinity;
+      renderAll();
+    }
   });
 
   document.getElementById("compare-tray").addEventListener("click", (e) => {
@@ -1088,6 +1132,32 @@ function wireEvents() {
 
   document.getElementById("drawer-body").addEventListener("click", (e) => {
     if (openInterestId) {
+      const savePick = e.target.closest("[data-int-save-pick]");
+      if (savePick) {
+        const interestId = savePick.dataset.intSavePick;
+        const url = savePick.dataset.pickUrl;
+        const title = savePick.dataset.pickTitle;
+        const format = savePick.dataset.pickFormat || "article";
+        const exists = (state.interests?.savedLinks || []).some((l) => l.interestId === interestId && l.url === url);
+        mutateState(exists ? "Remove from queue" : "Save to queue", (s) => {
+          if (!s.interests) s.interests = { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [] };
+          if (!Array.isArray(s.interests.savedLinks)) s.interests.savedLinks = [];
+          if (exists) {
+            s.interests.savedLinks = s.interests.savedLinks.filter((l) => !(l.interestId === interestId && l.url === url));
+          } else {
+            s.interests.savedLinks.unshift({
+              id: `link-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              interestId,
+              title,
+              url,
+              format,
+              done: false,
+              savedAt: todayIso(),
+            });
+          }
+        }, { toast: exists ? "Removed from queue" : "Saved to queue" });
+        return;
+      }
       const relInt = e.target.closest("[data-int-open-rel]");
       if (relInt) { openInterestDrawer(relInt.dataset.intOpenRel); return; }
       const relHobby = e.target.closest("[data-open-hobby]");
@@ -1095,6 +1165,8 @@ function wireEvents() {
       return;
     }
     if (!openHobbyId) return;
+    const relInterest = e.target.closest("[data-open-interest]");
+    if (relInterest) { openInterestDrawer(relInterest.dataset.openInterest); return; }
     const rateBtn = e.target.closest("[data-rate]");
     if (rateBtn) { const val = Number(rateBtn.dataset.rate); mutateState(`Rate hobby ${val}/5`, (s) => { s.ratings[openHobbyId] = s.ratings[openHobbyId] === val ? 0 : val; }, { allowUndo: false }); return; }
     const relBtn = e.target.closest("[data-open-related]");
@@ -1105,6 +1177,7 @@ function wireEvents() {
       closeDrawer();
       filters = createDefaultFilters();
       filters.similarTo = targetId;
+      exploreLimit = EXPLORE_PAGE_SIZE;
       switchView("explore");
       return;
     }
@@ -1475,6 +1548,25 @@ function wireEvents() {
     });
     intRoot.addEventListener("click", (e) => {
       if (!interestsData) return;
+      const doneLinkBtn = e.target.closest("[data-int-link-done]");
+      if (doneLinkBtn) {
+        const lid = doneLinkBtn.dataset.intLinkDone;
+        mutateState("Toggle queued link done", (s) => {
+          const item = (s.interests?.savedLinks || []).find((l) => l.id === lid);
+          if (item) item.done = !item.done;
+        }, { allowUndo: false });
+        return;
+      }
+      const remLinkBtn = e.target.closest("[data-int-link-remove]");
+      if (remLinkBtn) {
+        const lid = remLinkBtn.dataset.intLinkRemove;
+        mutateState("Remove queued link", (s) => {
+          if (s.interests?.savedLinks) {
+            s.interests.savedLinks = s.interests.savedLinks.filter((l) => l.id !== lid);
+          }
+        }, { toast: "Removed from queue" });
+        return;
+      }
       const statusTab = e.target.closest("[data-int-status-tab]");
       if (statusTab) {
         interestFilters.status = statusTab.dataset.intStatusTab;

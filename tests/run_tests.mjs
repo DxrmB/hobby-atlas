@@ -15,13 +15,13 @@ import {
 } from "../js/state.js";
 import {
   QUICK_PRESETS, classifyGear, scoreHobbyForQuiz, computeSimilarityMap,
-  computeActivityStats, filterAndSortHobbies, getHobbyCostBreakdown,
+  computeAffinityMap, computeActivityStats, filterAndSortHobbies, getHobbyCostBreakdown,
   getHobbyGearTiers, getHobbyMomentum, findSharedGearMatches,
   computeStackBalance, computeMonthlyRecap, pickContextHobby,
 } from "../js/engine.js";
 import {
-  renderPresets, renderDomainStrip, renderActiveFilterPills,
-  renderCardHtml, renderListHtml, renderCompareModalBody,
+  EXPLORE_PAGE_SIZE, renderPresets, renderDomainStrip, renderActiveFilterPills,
+  renderCardHtml, renderListHtml, renderCatalog, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
 import { renderTriageView } from "../js/views/triage.js";
@@ -410,7 +410,7 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   }
 
   const defState = createDefaultState();
-  assert.deepEqual(defState.interests, { following: [], curious: [], dismissed: [], notes: {} });
+  assert.deepEqual(defState.interests, { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [] });
 
   const san = sanitizeState({
     interests: {
@@ -459,6 +459,64 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
 
   renderInterestsView(intBox, interests, { ...f, layout: "grid" }, san);
   assert.ok(nodes["[data-int-grid]"].innerHTML.includes("int-card"));
+});
+
+test("explore pagination, interest-boosted recommendations, saved queue, and zero wiki-only hobbies", () => {
+  const wikiOnly = hobbies.filter((h) => h.resources?.length && h.resources.every((r) => String(r.url || "").includes("wikipedia.org")));
+  assert.equal(wikiOnly.length, 0, `expected 0 Wikipedia-only hobbies, found: ${wikiOnly.map((h) => h.id).join(", ")}`);
+
+  const state = createDefaultState();
+  const allItems = filterAndSortHobbies(hobbies, state, createDefaultFilters());
+  const gridEl = { innerHTML: "", className: "" };
+  const emptyEl = { classList: { add() {}, remove() {} } };
+  const moreEl = { innerHTML: "", hidden: true, classList: { add() { this.hidden = true; }, remove() { this.hidden = false; } } };
+  renderCatalog(gridEl, emptyEl, allItems, state, hobbies, EXPLORE_PAGE_SIZE, moreEl);
+  assert.ok(moreEl.innerHTML.includes("data-explore-more"), "more wrap should render Show more button");
+  assert.ok(moreEl.innerHTML.includes("data-explore-all"), "more wrap should render Show all button");
+  assert.equal((gridEl.innerHTML.match(/data-hobby-id="/g) || []).length, EXPLORE_PAGE_SIZE);
+
+  const dismissedState = createDefaultState();
+  dismissedState.dismissed = [hobbies[0].id];
+  const dismissedOnly = filterAndSortHobbies(hobbies, dismissedState, { ...createDefaultFilters(), status: "dismissed" });
+  assert.equal(dismissedOnly.length, 1);
+  assert.equal(dismissedOnly[0].hobby.id, hobbies[0].id);
+
+  const intTarget = interests.interests.find((it) => (it.relatedHobbies || []).length > 0);
+  assert.ok(intTarget);
+  const intState = createDefaultState();
+  intState.interests.following = [intTarget.id];
+  const affinity = computeAffinityMap(hobbies, intState, interests);
+  const boostedId = intTarget.relatedHobbies[0];
+  assert.ok(affinity.has(boostedId), "followed interest should boost related hobby");
+  assert.ok(affinity.get(boostedId).reason.includes(intTarget.name));
+
+  const legacySanitized = sanitizeState({
+    interests: { following: [intTarget.id], curious: [], dismissed: [], notes: {} },
+  });
+  assert.deepEqual(legacySanitized.interests.savedLinks, []);
+
+  const pick = intTarget.starterPicks.find((p) => /^https?:\/\//i.test(p.url));
+  const withQueue = sanitizeState({
+    interests: {
+      following: [intTarget.id],
+      savedLinks: [
+        { id: "l1", interestId: intTarget.id, title: pick.title, url: pick.url, format: pick.format, done: false },
+        { id: "l1-dup", interestId: intTarget.id, title: pick.title, url: pick.url, format: pick.format, done: false },
+        { id: "bad", interestId: intTarget.id, title: "Bad", url: "javascript:alert(1)", format: "article" },
+      ],
+    },
+  });
+  assert.equal(withQueue.interests.savedLinks.length, 1);
+
+  const qNodes = {
+    "[data-int-summary]": { textContent: "" },
+    "[data-int-grid]": { innerHTML: "", className: "" },
+    "[data-int-empty]": { classList: { toggle() {} }, textContent: "" },
+  };
+  const qBox = { innerHTML: "", querySelector: (sel) => qNodes[sel] || null };
+  renderInterestsView(qBox, interests, { ...createInterestFilters(), status: "queue" }, withQueue);
+  assert.ok(qNodes["[data-int-grid]"].innerHTML.includes("data-int-link-done"));
+  assert.ok(qNodes["[data-int-summary]"].textContent.includes("1 to check out"));
 });
 
 test("directory dataset, filtering, custom conversion, and view rendering", () => {

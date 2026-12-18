@@ -10,6 +10,8 @@ import {
   getOwnedGearContext, findSharedGearMatches,
 } from "../engine.js";
 
+export const EXPLORE_PAGE_SIZE = 48;
+
 export function renderPresets(container, activePresetId, savedPresets = []) {
   const builtInHtml = QUICK_PRESETS.map(
     (p) => `<button class="chip ${activePresetId === p.id ? "active" : ""}" data-preset="${escapeHtml(p.id)}" title="${escapeHtml(p.desc)}">${escapeHtml(p.label)}</button>`
@@ -214,26 +216,44 @@ export function renderListHtml(items, state, gearCtx = null, allHobbies = null) 
     </div>`;
 }
 
-export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = []) {
+export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = [], limit = null, moreEl = null) {
   if (items.length === 0) {
     gridEl.innerHTML = "";
     gridEl.className = "hobby-grid";
     emptyEl.classList.remove("hidden");
+    if (moreEl) { moreEl.innerHTML = ""; moreEl.classList.add("hidden"); }
     return;
   }
   emptyEl.classList.add("hidden");
+  const visibleItems = Number.isFinite(limit) && limit > 0 ? items.slice(0, limit) : items;
   const hasGearSignals = (state.gearInventory || []).some((g) => g.status === "owned") || (state.active || []).length > 0 || (state.tried || []).length > 0;
   const gearCtx = hasGearSignals ? getOwnedGearContext(allHobbies.length ? allHobbies : items.map((x) => x.hobby), state) : null;
   if (state.viewLayout === "list") {
     gridEl.className = "";
-    gridEl.innerHTML = renderListHtml(items, state, gearCtx, allHobbies);
-    return;
+    gridEl.innerHTML = renderListHtml(visibleItems, state, gearCtx, allHobbies);
+  } else {
+    gridEl.className = "hobby-grid";
+    gridEl.innerHTML = visibleItems.map((it) => renderCardHtml(it, state, gearCtx, allHobbies)).join("");
   }
-  gridEl.className = "hobby-grid";
-  gridEl.innerHTML = items.map((it) => renderCardHtml(it, state, gearCtx, allHobbies)).join("");
+  if (moreEl) {
+    const remaining = items.length - visibleItems.length;
+    if (remaining > 0) {
+      const nextStep = Math.min(EXPLORE_PAGE_SIZE, remaining);
+      moreEl.innerHTML = `
+        <span class="explore-more-count tabular">Showing ${visibleItems.length} of ${items.length}</span>
+        <div class="pill-group">
+          <button type="button" class="btn btn-sm" data-explore-more>Show ${nextStep} more (${remaining} left)</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-explore-all>Show all</button>
+        </div>`;
+      moreEl.classList.remove("hidden");
+    } else {
+      moreEl.innerHTML = "";
+      moreEl.classList.add("hidden");
+    }
+  }
 }
 
-export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
+export function renderDetailDrawer(hobby, allHobbies, state, timerState, interestsData = null) {
   const headerEl = document.getElementById("drawer-header-content");
   const bodyEl = document.getElementById("drawer-body");
   const footerEl = document.getElementById("drawer-footer");
@@ -345,6 +365,23 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
       }).join("")
     : `<span style="color:var(--muted);font-size:0.82rem">No linked hobbies yet.</span>`;
 
+  const themeMap = new Map((interestsData?.themes || []).map((t) => [t.id, t]));
+  const relatedInterests = (interestsData?.interests || []).filter((it) => (it.relatedHobbies || []).includes(hobby.id));
+  const relatedInterestsHtml = relatedInterests.length
+    ? `<div class="drawer-section">
+        <h3>Related Interests</h3>
+        <div class="related-grid">
+          ${relatedInterests.map((ri) => {
+            const rt = themeMap.get(ri.theme);
+            return `<button type="button" class="related-card" data-open-interest="${escapeHtml(ri.id)}">
+              <strong>${escapeHtml(ri.name)}</strong>
+              <span><span class="domain-dot" style="background:${rt?.color || "var(--accent)"};display:inline-block;width:7px;height:7px;margin-right:5px;vertical-align:middle"></span>${escapeHtml(rt?.short || ri.theme)}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>`
+    : "";
+
   const timerActive = timerState.hobbyId === hobby.id;
   const displaySec = timerActive ? timerState.remaining : timerState.defaultMinutes * 60;
   const elapsedSec = timerActive ? Math.max(0, timerState.totalSeconds - timerState.remaining) : 0;
@@ -429,6 +466,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>Related Hobbies</h3><button class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar in Explore</button></div>
       <div class="related-grid">${relatedHtml}</div>
     </div>
+    ${relatedInterestsHtml}
     <div class="drawer-section"><h3>Tags</h3><div class="pill-group">${(hobby.tags || []).map((t) => `<span class="badge">#${escapeHtml(t)}</span>`).join("")}</div></div>`;
 
   footerEl.innerHTML = `
