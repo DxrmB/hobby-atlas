@@ -15,7 +15,6 @@ import {
   QUICK_PRESETS, classifyGear, scoreHobbyForQuiz, computeSimilarityMap,
   computeActivityStats, filterAndSortHobbies,
 } from "../js/engine.js";
-import { IMAGE_CREDITS } from "../js/credits.js";
 import {
   renderPresets, renderDomainStrip, renderActiveFilterPills,
   renderCardHtml, renderTableHtml, renderCompareModalBody,
@@ -24,22 +23,25 @@ import { renderBenchView } from "../js/views/bench.js";
 import { renderTriageView } from "../js/views/triage.js";
 import { getQuizDraft, renderQuizView } from "../js/views/quiz.js";
 import {
+  createInterestFilters, getInterestStatus, filterInterests,
+  renderInterestCardHtml, renderInterestsView,
+} from "../js/views/interests.js";
+import {
   createDirectoryFilters, formatUsd, directoryCostToAtlasTier, safeSubreddit,
   filterDirectory, directoryToCustomHobby, renderDirectoryView,
 } from "../js/views/directory.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"), "utf8"));
+const interests = JSON.parse(fs.readFileSync(path.join(ROOT, "data/interests.json"), "utf8"));
 const directory = JSON.parse(fs.readFileSync(path.join(ROOT, "data/directory.json"), "utf8"));
 
-test("catalog has 200 hobbies, local jpgs, and credits", () => {
+test("catalog has 200 hobbies with unique ids", () => {
   assert.equal(hobbies.length, 200);
   const ids = new Set();
   for (const h of hobbies) {
     assert.ok(h.id && !ids.has(h.id), `duplicate or missing id: ${h.id}`);
     ids.add(h.id);
-    assert.ok(fs.existsSync(path.join(ROOT, "img", `${h.id}.jpg`)), `missing image for ${h.id}`);
-    assert.ok(IMAGE_CREDITS[h.id], `missing IMAGE_CREDITS for ${h.id}`);
   }
 });
 
@@ -191,7 +193,7 @@ test("views render cleanly and escape untrusted content", () => {
 
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const dynamicIds = new Set(["drawer-timer-display", "drawer-note-input", "triage-card", "bench-session-filter", "dir-search"]);
+  const dynamicIds = new Set(["drawer-timer-display", "drawer-note-input", "triage-card", "bench-session-filter", "dir-search", "int-search", "int-note-input"]);
   for (const rel of ["js/main.js", "js/views/catalog.js", "js/utils.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     for (const m of src.matchAll(/getElementById\("([^"]+)"\)/g)) {
@@ -202,13 +204,80 @@ test("every static getElementById in JS exists in index.html and standalone HTML
 
   const standalone = fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8");
   assert.ok(standalone.includes("window.__HOBBY_DATA__"));
+  assert.ok(standalone.includes("window.__INTERESTS_DATA__"));
   assert.ok(standalone.includes("window.__DIRECTORY_DATA__"));
   assert.ok(standalone.includes("Terracotta Design System Tokens"));
   assert.ok(standalone.includes("compare-tray"));
+  assert.ok(standalone.includes("interests-root"));
   assert.ok(standalone.includes("directory-root"));
 
   const out = execFileSync("python3", ["scripts/validate_catalog.py"], { cwd: ROOT, encoding: "utf8" });
-  assert.match(out, /OK: 200 hobbies validated/);
+  assert.match(out, /OK: 200 hobbies and 32 interests validated/);
+});
+
+test("interests dataset includes must-haves, valid cross-links, filtering, and rendering", () => {
+  const hobbyIds = new Set(hobbies.map((h) => h.id));
+  const themeIds = new Set(interests.themes.map((t) => t.id));
+  const intIds = new Set(interests.interests.map((it) => it.id));
+
+  assert.equal(interests.themes.length, 6);
+  assert.equal(interests.interests.length, 32);
+  assert.ok(intIds.has("navajo-folklore"), "missing Navajo folklore entry");
+  assert.ok(intIds.has("cryptids"), "missing Cryptids entry");
+  assert.ok(intIds.has("horror-umbrella"), "missing Horror umbrella entry");
+
+  const horrorItems = interests.interests.filter((it) => it.theme === "horror");
+  assert.ok(horrorItems.length >= 5, "Horror umbrella theme should hold multiple sub-interests");
+
+  for (const it of interests.interests) {
+    assert.ok(themeIds.has(it.theme), `invalid theme ${it.theme} on ${it.id}`);
+    assert.ok(Array.isArray(it.rabbitHoles) && it.rabbitHoles.length >= 2, `missing rabbitHoles on ${it.id}`);
+    for (const r of it.relatedInterests || []) assert.ok(intIds.has(r), `broken relatedInterest ${r} on ${it.id}`);
+    for (const h of it.relatedHobbies || []) assert.ok(hobbyIds.has(h), `broken relatedHobby ${h} on ${it.id}`);
+  }
+
+  const defState = createDefaultState();
+  assert.deepEqual(defState.interests, { following: [], curious: [], dismissed: [], notes: {} });
+
+  const san = sanitizeState({
+    interests: {
+      following: ["cryptids", "cryptids", 42],
+      curious: ["navajo-folklore"],
+      dismissed: [],
+      notes: { cryptids: "<script>bad</script>" },
+    },
+  });
+  assert.deepEqual(san.interests.following, ["cryptids"]);
+  assert.equal(getInterestStatus("cryptids", san), "following");
+  assert.equal(getInterestStatus("navajo-folklore", san), "curious");
+  assert.equal(getInterestStatus("horror-umbrella", san), "none");
+
+  const f = createInterestFilters();
+  const horrorFiltered = filterInterests(interests, { ...f, theme: "horror" }, san);
+  assert.equal(horrorFiltered[0].id, "horror-umbrella");
+  assert.equal(horrorFiltered.length, horrorItems.length);
+
+  const navajoFiltered = filterInterests(interests, { ...f, query: "navajo" }, san);
+  assert.ok(navajoFiltered.some((it) => it.id === "navajo-folklore"));
+
+  const followingOnly = filterInterests(interests, { ...f, status: "following" }, san);
+  assert.deepEqual(followingOnly.map((it) => it.id), ["cryptids"]);
+
+  const themeMap = new Map(interests.themes.map((t) => [t.id, t]));
+  const card = renderInterestCardHtml(followingOnly[0], themeMap, san);
+  assert.ok(card.includes("is-following"));
+  assert.ok(card.includes("aria-pressed=\"true\""));
+
+  const nodes = {
+    "[data-int-summary]": { textContent: "" },
+    "[data-int-grid]": { innerHTML: "" },
+    "[data-int-empty]": { classList: { toggle() {} } },
+  };
+  const intBox = { innerHTML: "", querySelector: (sel) => nodes[sel] || null };
+  renderInterestsView(intBox, interests, f, san);
+  assert.ok(intBox.innerHTML.includes("Horror"));
+  assert.ok(nodes["[data-int-grid]"].innerHTML.includes("Navajo Folklore"));
+  assert.ok(nodes["[data-int-summary]"].textContent.includes("1 following"));
 });
 
 test("directory dataset, filtering, custom conversion, and view rendering", () => {
@@ -282,22 +351,20 @@ test("all CSS custom properties and service worker assets are valid", () => {
 
   const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   const assets = [...swSrc.matchAll(/"(\.\/[^"]*)"/g)].map((m) => m[1]);
-  assert.ok(assets.length >= 15);
+  assert.ok(assets.length >= 14);
   for (const asset of assets) {
     const target = asset === "./" ? "index.html" : asset.slice(2);
     assert.ok(fs.existsSync(path.join(ROOT, target)), `Missing sw.js asset on disk: ${asset}`);
   }
 
-  const creditsHtml = fs.readFileSync(path.join(ROOT, "credits.html"), "utf8");
-  assert.ok(creditsHtml.includes("hobby_atlas_state_v2"));
-  const rowCount = (creditsHtml.match(/<tr><td>/g) || []).length;
-  assert.equal(rowCount, 200);
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(!indexHtml.includes("credits.html"), "index.html should not link to removed credits.html");
 });
 
 test("local static HTTP server serves core app assets with HTTP 200", async () => {
   const mime = {
     ".html": "text/html", ".css": "text/css", ".js": "application/javascript",
-    ".json": "application/json", ".jpg": "image/jpeg",
+    ".json": "application/json",
   };
   const server = http.createServer((req, res) => {
     const urlPath = (req.url || "/").split("?")[0];
@@ -316,10 +383,10 @@ test("local static HTTP server serves core app assets with HTTP 200", async () =
   const { port } = server.address();
   try {
     const paths = [
-      "/index.html", "/credits.html", "/manifest.json", "/sw.js",
+      "/index.html", "/manifest.json", "/sw.js",
       "/styles/tokens.css", "/styles/layout.css", "/styles/components.css",
-      "/js/main.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/directory.js",
-      "/data/hobbies.json", "/data/directory.json", `/img/${hobbies[0].id}.jpg`,
+      "/js/main.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/interests.js", "/js/views/directory.js",
+      "/data/hobbies.json", "/data/interests.json", "/data/directory.json",
     ];
     for (const p of paths) {
       const r = await fetch(`http://127.0.0.1:${port}${p}`);

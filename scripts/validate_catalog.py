@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "hobbies.json"
+INTERESTS_DATA = ROOT / "data" / "interests.json"
 
 VALID_DOMAINS = {
     "Logic, Math & Computing",
@@ -23,6 +24,8 @@ VALID_COSTS = {"free", "low", "moderate", "high"}
 VALID_COMMIT = {"zero", "light", "ongoing"}
 VALID_LEVELS = {"low", "medium", "high"}
 VALID_CEILINGS = {"casual", "deep", "infinite"}
+VALID_INTEREST_CADENCES = {"timeless", "news-driven"}
+VALID_INTEREST_FORMATS = {"podcast", "documentary", "video-essay", "book", "essay", "article", "film", "newsletter", "live-feed", "community", "oral-history"}
 
 def main():
     items = json.loads(DATA.read_text(encoding="utf-8"))
@@ -59,13 +62,51 @@ def main():
             if not str(res.get("url", "")).startswith(("http://", "https://")):
                 errors.append(f"{hid}: invalid resource URL {res}")
 
+    interests_count = 0
+    if INTERESTS_DATA.exists():
+        int_doc = json.loads(INTERESTS_DATA.read_text(encoding="utf-8"))
+        themes = int_doc.get("themes", [])
+        interests = int_doc.get("interests", [])
+        interests_count = len(interests)
+        theme_ids = {t.get("id") for t in themes}
+        if len(theme_ids) != len(themes):
+            errors.append("Duplicate interest theme IDs found")
+        int_ids = [it.get("id") for it in interests]
+        if len(int_ids) != len(set(int_ids)):
+            errors.append("Duplicate interest IDs found")
+        int_id_set = set(int_ids)
+
+        for idx, it in enumerate(interests):
+            iid = it.get("id", f"interest-{idx}")
+            if it.get("theme") not in theme_ids:
+                errors.append(f"interest {iid}: invalid theme {it.get('theme')}")
+            if it.get("cadence") not in VALID_INTEREST_CADENCES:
+                errors.append(f"interest {iid}: invalid cadence {it.get('cadence')}")
+            if not isinstance(it.get("rabbitHoles"), list) or len(it["rabbitHoles"]) < 2:
+                errors.append(f"interest {iid}: needs at least 2 rabbitHoles")
+            for fmt in it.get("formats", []):
+                if fmt not in VALID_INTEREST_FORMATS:
+                    errors.append(f"interest {iid}: invalid format '{fmt}'")
+            for pick in it.get("starterPicks", []):
+                if pick.get("format") not in VALID_INTEREST_FORMATS:
+                    errors.append(f"interest {iid}: invalid starterPick format '{pick.get('format')}'")
+                if not str(pick.get("url", "")).startswith(("http://", "https://")):
+                    errors.append(f"interest {iid}: invalid starterPick URL {pick.get('url')}")
+            for rel in it.get("relatedInterests", []):
+                if rel not in int_id_set:
+                    errors.append(f"interest {iid}: broken relatedInterests ID '{rel}'")
+            for hid_ref in it.get("relatedHobbies", []):
+                if hid_ref not in id_set:
+                    errors.append(f"interest {iid}: broken relatedHobbies ID '{hid_ref}'")
+
     if errors:
         print("VALIDATION FAILED:")
         for e in errors:
             print(" -", e)
         sys.exit(1)
 
-    print(f"OK: {len(items)} hobbies validated with 0 errors.")
+    extra = f" and {interests_count} interests" if interests_count else ""
+    print(f"OK: {len(items)} hobbies{extra} validated with 0 errors.")
 
 if __name__ == "__main__":
     main()

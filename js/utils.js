@@ -50,10 +50,7 @@ export function coverStyle(h) {
   return `--c:${domainColor(h.domain)};--x:${x}%;--y:${y}%;--x2:${100 - x}%;--y2:${100 - y + 10}%`;
 }
 export function coverGlyph(h) { return escapeHtml(String(h.name || "?").trim().charAt(0).toUpperCase()); }
-export function coverImg(h) {
-  if (String(h.id).startsWith("custom-")) return "";
-  return `<img class="cover-img" src="./img/${encodeURIComponent(h.id)}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" />`;
-}
+export function coverImg() { return ""; }
 export function formatSession(range) { return Array.isArray(range) && range.length >= 2 ? `${range[0]}–${range[1]}m` : "10–30m"; }
 export function formatTimer(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));

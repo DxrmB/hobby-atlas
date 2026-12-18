@@ -1031,7 +1031,176 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
 .dir-card-actions { margin-top: auto; padding-top: 4px; }
 .dir-more { display: flex; justify-content: center; margin-top: 14px; }
 
+/* Interests */
+.int-wrap { display: flex; flex-direction: column; gap: 18px; }
+.int-hero { margin-bottom: 0; }
+.int-theme-desc {
+  margin: 0;
+  padding-top: 2px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+.int-theme-desc strong { color: var(--text); }
+.int-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.int-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.int-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.int-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.int-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+.int-card.is-umbrella {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+}
+.int-card.is-following { border-color: var(--accent); }
+.int-card.is-curious { border-color: var(--star); }
+.int-card.is-dismissed { opacity: 0.68; }
+.int-card-accent {
+  height: 6px;
+  width: 100%;
+  background:
+    radial-gradient(60% 180% at var(--x, 25%) var(--y, 50%), var(--c, var(--accent-raw)), transparent 80%),
+    linear-gradient(90deg, var(--c, var(--accent-raw)), var(--cover-base));
+  opacity: 0.85;
+}
+.int-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 15px 13px;
+  flex: 1;
+}
+.int-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.int-theme-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.int-badge-umbrella {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.int-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.26rem;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.int-card-tagline {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.42;
+}
+.int-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.int-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.int-formats {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.int-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.int-rabbit-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.int-picks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.int-pick-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.int-pick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.int-pick-row p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 @media (max-width: 600px) {
+  .int-grid { grid-template-columns: 1fr; }
   .dir-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .spec-grid { grid-template-columns: repeat(2, 1fr); }
   .triage-controls { grid-template-columns: repeat(2, 1fr); }

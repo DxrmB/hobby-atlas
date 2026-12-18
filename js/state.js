@@ -1,6 +1,6 @@
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
-const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench", "directory"]);
+const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench", "directory", "interests"]);
 
 export function createDefaultState() {
   const prefersDark = typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;
@@ -21,6 +21,12 @@ export function createDefaultState() {
     sessions: [],
     custom: [],
     quiz: null,
+    interests: {
+      following: [],
+      curious: [],
+      dismissed: [],
+      notes: {},
+    },
   };
 }
 
@@ -54,6 +60,13 @@ export function sanitizeState(raw) {
         .filter((p) => p && typeof p.id === "string" && typeof p.label === "string" && p.patch && typeof p.patch === "object")
         .slice(0, 12)
     : [];
+  const rawInt = raw.interests && typeof raw.interests === "object" ? raw.interests : {};
+  const interestsState = {
+    following: Array.isArray(rawInt.following) ? [...new Set(rawInt.following.filter((x) => typeof x === "string"))] : [],
+    curious: Array.isArray(rawInt.curious) ? [...new Set(rawInt.curious.filter((x) => typeof x === "string"))] : [],
+    dismissed: Array.isArray(rawInt.dismissed) ? [...new Set(rawInt.dismissed.filter((x) => typeof x === "string"))] : [],
+    notes: rawInt.notes && typeof rawInt.notes === "object" ? { ...rawInt.notes } : {},
+  };
   return {
     version: 2,
     theme: raw.theme === "dark" ? "dark" : "light",
@@ -71,6 +84,7 @@ export function sanitizeState(raw) {
     sessions: Array.isArray(raw.sessions) ? raw.sessions.slice(0, 1000) : [],
     custom: Array.isArray(raw.custom) ? raw.custom : [],
     quiz: raw.quiz && typeof raw.quiz === "object" ? raw.quiz : null,
+    interests: interestsState,
   };
 }
 
