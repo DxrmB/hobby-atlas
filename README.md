@@ -10,6 +10,7 @@ Photos come from Wikimedia Commons; see [credits.html](./credits.html) for autho
 - **Triage**: Keyboard (`←/↓/↑/→/Z`) and touch-swipe sorting deck synced with active Explore filters.
 - **Match Quiz**: Client-side 7-factor weighted scorer with top-match preview and direct top-3 comparison.
 - **My Bench**: Shortlisted and tried tracking, in-progress action steps, domain coverage bars, 12-week activity heatmap, streak metrics, and editable session logs.
+- **Directory**: Broad reference map of **866 hobbies** across 11 categories with USD startup costs, an interactive cost-tier distribution chart, 8 Hobby Personas (with core drives, childhood signals, and daily-life counterweights), curated beginner budget tips, subreddit links (A–F), cross-links to existing Atlas entries, and one-click **+ Add to Atlas**.
 - **Local Data & Backup**: Export/import JSON state, copy filtered Markdown, or export logged sessions to CSV.
 
 ## Run Locally

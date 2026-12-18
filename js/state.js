@@ -1,6 +1,6 @@
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
-const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench"]);
+const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench", "directory"]);
 
 export function createDefaultState() {
   const prefersDark = typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches;

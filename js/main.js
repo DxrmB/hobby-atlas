@@ -15,8 +15,15 @@ import {
 import { getTriageQueue, renderTriageView } from "./views/triage.js";
 import { getQuizDraft, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
+import {
+  DIRECTORY_PAGE_SIZE, createDirectoryFilters, filterDirectory,
+  directoryToCustomHobby, renderDirectoryResults, renderDirectoryView,
+} from "./views/directory.js";
 
 let baseHobbies = [];
+let directoryData = null;
+let directoryLoading = false;
+let directoryFilters = createDirectoryFilters();
 let state = loadState();
 let filters = applyUrlToFilters(createDefaultFilters());
 const initialUrlCtx = readUrlContext();
@@ -307,7 +314,7 @@ function captureFocusSelector() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
   if (el.id) return `#${CSS.escape(el.id)}`;
-  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-saved-preset", "data-tag", "data-step-idx", "data-rate", "data-clear-filter"];
+  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-saved-preset", "data-tag", "data-step-idx", "data-rate", "data-clear-filter", "data-dir-persona", "data-dir-cat", "data-dir-tier"];
   for (const attr of attrs) {
     if (el.hasAttribute(attr)) {
       const v = el.getAttribute(attr);
@@ -374,9 +381,39 @@ function renderAll() {
     renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state);
   } else if (activeView === "bench") {
     renderBenchView(document.getElementById("bench-root"), catalog, state, benchSessionFilter);
+  } else if (activeView === "directory") {
+    const dirRoot = document.getElementById("directory-root");
+    if (!directoryData) ensureDirectoryLoaded();
+    renderDirectoryView(dirRoot, directoryData, directoryFilters, state);
   }
   refreshDrawerIfOpen();
   restoreFocusSelector(focusSel);
+}
+
+async function ensureDirectoryLoaded() {
+  if (directoryData || directoryLoading) return;
+  if (window.__DIRECTORY_DATA__ && Array.isArray(window.__DIRECTORY_DATA__.hobbies)) {
+    directoryData = window.__DIRECTORY_DATA__;
+    const badge = document.getElementById("badge-directory");
+    if (badge) badge.textContent = String(directoryData.stats.count);
+    return;
+  }
+  directoryLoading = true;
+  try {
+    const res = await fetch("./data/directory.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    directoryData = await res.json();
+    const badge = document.getElementById("badge-directory");
+    if (badge) badge.textContent = String(directoryData.stats.count);
+    if (activeView === "directory") renderDirectoryView(document.getElementById("directory-root"), directoryData, directoryFilters, state);
+  } catch {
+    const dirRoot = document.getElementById("directory-root");
+    if (dirRoot && activeView === "directory") {
+      dirRoot.innerHTML = `<div class="empty-state">Could not load data/directory.json. Serve this folder via a local HTTP server or open hobby-atlas-standalone.html directly.</div>`;
+    }
+  } finally {
+    directoryLoading = false;
+  }
 }
 
 function runTriageAction(action) {
@@ -549,6 +586,7 @@ function getCommandItems(query) {
     { type: "cmd", id: "view-triage", label: "Go to Triage Deck", sub: "View" },
     { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
+    { type: "cmd", id: "view-directory", label: "Browse Full Hobby Directory (866)", sub: "View" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },
@@ -585,6 +623,7 @@ function executeCommandItem(item) {
     case "view-triage": switchView("triage"); break;
     case "view-quiz": switchView("quiz"); break;
     case "view-bench": switchView("bench"); break;
+    case "view-directory": switchView("directory"); break;
     case "compare": openCompareModal(); break;
     case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
     case "add-custom": openAddModal(); break;
@@ -966,6 +1005,95 @@ function wireEvents() {
     openDrawer(openH.dataset.openHobby);
   });
 
+  const dirRoot = document.getElementById("directory-root");
+  if (dirRoot) {
+    dirRoot.addEventListener("input", (e) => {
+      if (e.target.id === "dir-search" && directoryData) {
+        directoryFilters.query = e.target.value;
+        directoryFilters.limit = DIRECTORY_PAGE_SIZE;
+        renderDirectoryResults(dirRoot, directoryData, directoryFilters, state);
+      }
+    });
+    dirRoot.addEventListener("change", (e) => {
+      if (e.target.id === "dir-sort" && directoryData) {
+        directoryFilters.sort = e.target.value;
+        if (directoryFilters.sort === "shuffle") directoryFilters.seed = Math.floor(Math.random() * 1e9) || 1;
+        directoryFilters.limit = DIRECTORY_PAGE_SIZE;
+        renderDirectoryView(dirRoot, directoryData, directoryFilters, state);
+      }
+    });
+    dirRoot.addEventListener("click", (e) => {
+      if (!directoryData) return;
+      const personaBtn = e.target.closest("[data-dir-persona]");
+      if (personaBtn) {
+        const name = personaBtn.dataset.dirPersona;
+        if (directoryFilters.persona === name) {
+          directoryFilters.persona = null;
+          directoryFilters.cats = [];
+        } else {
+          const p = directoryData.personas.find((x) => x.name === name);
+          directoryFilters.persona = name;
+          directoryFilters.cats = p ? [...p.categories] : [];
+          directoryFilters.tier = null;
+        }
+        directoryFilters.limit = DIRECTORY_PAGE_SIZE;
+        renderAll();
+        return;
+      }
+      const catBtn = e.target.closest("[data-dir-cat]");
+      if (catBtn) {
+        const id = catBtn.dataset.dirCat;
+        const set = new Set(directoryFilters.cats);
+        if (set.has(id)) set.delete(id); else set.add(id);
+        directoryFilters.cats = [...set];
+        directoryFilters.persona = null;
+        directoryFilters.limit = DIRECTORY_PAGE_SIZE;
+        renderAll();
+        return;
+      }
+      const tierBtn = e.target.closest("[data-dir-tier]");
+      if (tierBtn) {
+        const id = tierBtn.dataset.dirTier;
+        directoryFilters.tier = directoryFilters.tier === id ? null : id;
+        directoryFilters.limit = DIRECTORY_PAGE_SIZE;
+        renderAll();
+        return;
+      }
+      if (e.target.closest("[data-dir-reset]")) {
+        directoryFilters = createDirectoryFilters();
+        renderAll();
+        return;
+      }
+      if (e.target.closest("[data-dir-random]")) {
+        const pool = filterDirectory(directoryData, directoryFilters);
+        if (!pool.length) { showToast("No hobbies match those filters"); return; }
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (pick.atlasId) { openDrawer(pick.atlasId); return; }
+        directoryFilters.query = pick.name;
+        directoryFilters.limit = DIRECTORY_PAGE_SIZE;
+        renderDirectoryView(dirRoot, directoryData, directoryFilters, state);
+        showToast(`Spotlight: ${pick.name}`);
+        return;
+      }
+      if (e.target.closest("[data-dir-more]")) {
+        directoryFilters.limit += DIRECTORY_PAGE_SIZE;
+        renderDirectoryResults(dirRoot, directoryData, directoryFilters, state);
+        return;
+      }
+      const openBtn = e.target.closest("[data-dir-open]");
+      if (openBtn) { openDrawer(openBtn.dataset.dirOpen); return; }
+      const addBtn = e.target.closest("[data-dir-add]");
+      if (addBtn) {
+        const entry = directoryData.hobbies.find((h) => h.name === addBtn.dataset.dirAdd);
+        if (!entry) return;
+        const exists = (state.custom || []).some((c) => String(c.name || "").trim().toLowerCase() === entry.name.toLowerCase());
+        if (exists) { showToast(`"${entry.name}" is already in your Atlas`); return; }
+        const customEntry = directoryToCustomHobby(entry, directoryData);
+        mutateState(`Add ${entry.name} from directory`, (s) => { s.custom.unshift(customEntry); }, { toast: `Added "${entry.name}" to your Atlas` });
+      }
+    });
+  }
+
   ["pick-time-select", "pick-energy-select", "pick-free-only"].forEach((id) => document.getElementById(id).addEventListener("change", rollPickForMe));
   document.getElementById("pick-again-btn").addEventListener("click", rollPickForMe);
   document.getElementById("pick-result").addEventListener("click", (e) => {
@@ -1140,7 +1268,13 @@ function wireEvents() {
     if (e.key === "Escape" && openHobbyId && !anyModalOpen) { closeDrawer(); return; }
     if (inInput || anyModalOpen) return;
     if (e.key === "?") { e.preventDefault(); document.getElementById("shortcuts-modal").showModal(); return; }
-    if (e.key === "/") { e.preventDefault(); if (activeView !== "explore") switchView("explore"); document.getElementById("search-input")?.focus(); return; }
+    if (e.key === "/") {
+      e.preventDefault();
+      if (activeView === "directory") { document.getElementById("dir-search")?.focus(); return; }
+      if (activeView !== "explore") switchView("explore");
+      document.getElementById("search-input")?.focus();
+      return;
+    }
     if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") || (activeView === "triage" && e.key.toLowerCase() === "z")) { e.preventDefault(); performUndo(); return; }
     if (activeView === "triage" && !openHobbyId) {
       if (e.key === "ArrowLeft") { e.preventDefault(); runTriageAction("dismiss"); }
@@ -1173,6 +1307,11 @@ async function init() {
     const err = document.getElementById("error-banner");
     err.textContent = "Could not load data/hobbies.json. Serve this folder via a local HTTP server (e.g., python3 -m http.server 8000) or open hobby-atlas-standalone.html directly.";
     err.classList.remove("hidden");
+  }
+  if (window.__DIRECTORY_DATA__ && Array.isArray(window.__DIRECTORY_DATA__.hobbies)) {
+    directoryData = window.__DIRECTORY_DATA__;
+    const badge = document.getElementById("badge-directory");
+    if (badge) badge.textContent = String(directoryData.stats.count);
   }
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));

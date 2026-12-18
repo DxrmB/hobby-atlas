@@ -23,9 +23,14 @@ import {
 import { renderBenchView } from "../js/views/bench.js";
 import { renderTriageView } from "../js/views/triage.js";
 import { getQuizDraft, renderQuizView } from "../js/views/quiz.js";
+import {
+  createDirectoryFilters, formatUsd, directoryCostToAtlasTier, safeSubreddit,
+  filterDirectory, directoryToCustomHobby, renderDirectoryView,
+} from "../js/views/directory.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"), "utf8"));
+const directory = JSON.parse(fs.readFileSync(path.join(ROOT, "data/directory.json"), "utf8"));
 
 test("catalog has 200 hobbies, local jpgs, and credits", () => {
   assert.equal(hobbies.length, 200);
@@ -186,7 +191,7 @@ test("views render cleanly and escape untrusted content", () => {
 
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const dynamicIds = new Set(["drawer-timer-display", "drawer-note-input", "triage-card", "bench-session-filter"]);
+  const dynamicIds = new Set(["drawer-timer-display", "drawer-note-input", "triage-card", "bench-session-filter", "dir-search"]);
   for (const rel of ["js/main.js", "js/views/catalog.js", "js/utils.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     for (const m of src.matchAll(/getElementById\("([^"]+)"\)/g)) {
@@ -197,11 +202,70 @@ test("every static getElementById in JS exists in index.html and standalone HTML
 
   const standalone = fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8");
   assert.ok(standalone.includes("window.__HOBBY_DATA__"));
+  assert.ok(standalone.includes("window.__DIRECTORY_DATA__"));
   assert.ok(standalone.includes("Terracotta Design System Tokens"));
   assert.ok(standalone.includes("compare-tray"));
+  assert.ok(standalone.includes("directory-root"));
 
   const out = execFileSync("python3", ["scripts/validate_catalog.py"], { cwd: ROOT, encoding: "utf8" });
   assert.match(out, /OK: 200 hobbies validated/);
+});
+
+test("directory dataset, filtering, custom conversion, and view rendering", () => {
+  const hobbyIds = new Set(hobbies.map((h) => h.id));
+  const catIds = new Set(directory.categories.map((c) => c.id));
+  const tierIds = new Set(directory.tiers.map((t) => t.id));
+  assert.equal(directory.hobbies.length, 866);
+  assert.equal(directory.categories.length, 11);
+  assert.equal(directory.personas.length, 8);
+  assert.equal(directory.stats.free, 229);
+  assert.equal(directory.stats.medianUsd, 30);
+
+  for (const h of directory.hobbies) {
+    assert.ok(catIds.has(h.cat), `invalid category ${h.cat} for ${h.name}`);
+    assert.ok(tierIds.has(h.tier), `invalid tier ${h.tier} for ${h.name}`);
+    assert.ok(typeof h.usd === "number" && h.usd >= 0, `invalid usd for ${h.name}`);
+    if (h.atlasId) assert.ok(hobbyIds.has(h.atlasId), `broken atlasId ${h.atlasId} on ${h.name}`);
+    for (const s of h.subs || []) assert.ok(safeSubreddit(s), `unsafe subreddit ${s} on ${h.name}`);
+  }
+  assert.ok(directory.hobbies.some((h) => h.subs && h.subs.length > 0));
+  assert.ok(directory.hobbies.some((h) => h.tip));
+  assert.equal(directoryCostToAtlasTier(0), "free");
+  assert.equal(directoryCostToAtlasTier(25), "low");
+  assert.equal(directoryCostToAtlasTier(50), "moderate");
+  assert.equal(directoryCostToAtlasTier(250), "high");
+  assert.equal(formatUsd(0), "Free");
+  assert.equal(formatUsd(1200), "$1,200");
+  assert.equal(safeSubreddit("javascript:alert(1)"), "");
+
+  const f = createDirectoryFilters();
+  assert.equal(filterDirectory(directory, { ...f, tier: "free" }).length, 229);
+  const pottery = filterDirectory(directory, { ...f, query: "pottery" }).find((h) => h.name === "Pottery");
+  assert.ok(pottery && pottery.tip);
+  const custom = directoryToCustomHobby(pottery, directory, "custom-test");
+  assert.equal(custom.name, "Pottery");
+  assert.equal(custom.source, "directory");
+  assert.ok(custom.firstTenMinutes.length >= 2);
+  assert.ok(custom.firstTenMinutes[0].startsWith("Budget tip:"));
+
+  const shuffled1 = filterDirectory(directory, { ...f, sort: "shuffle", seed: 42 }).map((h) => h.name);
+  const shuffled2 = filterDirectory(directory, { ...f, sort: "shuffle", seed: 42 }).map((h) => h.name);
+  assert.deepEqual(shuffled1, shuffled2);
+
+  const state = createDefaultState();
+  const nodes = {
+    "[data-dir-bars]": { innerHTML: "" },
+    "[data-dir-summary]": { textContent: "" },
+    "[data-dir-grid]": { innerHTML: "" },
+    "[data-dir-more-wrap]": { innerHTML: "" },
+  };
+  const dirBox = { innerHTML: "", querySelector: (sel) => nodes[sel] || null };
+  renderDirectoryView(dirBox, directory, { ...f, persona: "The Maker", cats: ["craft", "maker"] }, state);
+  assert.ok(dirBox.innerHTML.includes("The Maker"));
+  assert.ok(dirBox.innerHTML.includes("Offsets"));
+  assert.ok(nodes["[data-dir-summary]"].textContent.includes("of 177 hobbies"));
+  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("data-dir-add"));
+  assert.ok(nodes["[data-dir-more-wrap]"].innerHTML.includes("data-dir-more"));
 });
 
 test("all CSS custom properties and service worker assets are valid", () => {
@@ -254,8 +318,8 @@ test("local static HTTP server serves core app assets with HTTP 200", async () =
     const paths = [
       "/index.html", "/credits.html", "/manifest.json", "/sw.js",
       "/styles/tokens.css", "/styles/layout.css", "/styles/components.css",
-      "/js/main.js", "/js/views/catalog.js", "/js/views/bench.js",
-      "/data/hobbies.json", `/img/${hobbies[0].id}.jpg`,
+      "/js/main.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/directory.js",
+      "/data/hobbies.json", "/data/directory.json", `/img/${hobbies[0].id}.jpg`,
     ];
     for (const p of paths) {
       const r = await fetch(`http://127.0.0.1:${port}${p}`);
