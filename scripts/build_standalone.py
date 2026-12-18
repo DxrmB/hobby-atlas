@@ -23,12 +23,12 @@ def build(output_path: Path = OUT):
         return json.dumps(json.loads(path.read_text(encoding="utf-8")), separators=(",", ":"), ensure_ascii=False)
 
     data_json = minify_json(ROOT / "data" / "hobbies.json")
-    directory_json = minify_json(ROOT / "data" / "directory.json")
     interests_json = minify_json(ROOT / "data" / "interests.json")
 
     js_order = [
         ROOT / "js" / "utils.js",
         ROOT / "js" / "icons.js",
+        ROOT / "js" / "location.js",
         ROOT / "js" / "state.js",
         ROOT / "js" / "engine.js",
         ROOT / "js" / "views" / "catalog.js",
@@ -36,7 +36,6 @@ def build(output_path: Path = OUT):
         ROOT / "js" / "views" / "quiz.js",
         ROOT / "js" / "views" / "bench.js",
         ROOT / "js" / "views" / "interests.js",
-        ROOT / "js" / "views" / "directory.js",
         ROOT / "js" / "main.js",
     ]
     bundled_js = "\n\n".join(strip_esm(p.read_text(encoding="utf-8")) for p in js_order)
@@ -47,7 +46,6 @@ def build(output_path: Path = OUT):
 
     inline_script = (
         f"<script>\nwindow.__HOBBY_DATA__ = {data_json};\n"
-        f"window.__DIRECTORY_DATA__ = {directory_json};\n"
         f"window.__INTERESTS_DATA__ = {interests_json};\n</script>\n"
         f"<script>\n(() => {{\n{bundled_js}\n}})();\n</script>"
     )

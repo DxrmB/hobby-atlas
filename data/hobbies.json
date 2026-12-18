@@ -4596,6 +4596,10 @@
     ],
     "resources": [
       {
+        "label": "PDC Darts",
+        "url": "https://www.pdc.tv/"
+      },
+      {
         "label": "r/Darts",
         "url": "https://www.reddit.com/r/Darts/"
       },
@@ -4632,7 +4636,15 @@
       "Week 2: Practice Bob's 27 doubles drill twice a week.",
       "Week 3: Memorize 3 common checkouts (e.g. 40, 32, 24) and always aim for singles-to-double.",
       "Week 4: Play a solo 501 leg tracking your 3-dart average."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pub, darts club, or home board",
+      "search": "darts club pub",
+      "osmTags": [
+        "sport=darts"
+      ]
+    }
   },
   {
     "id": "disc-golf",
@@ -4703,7 +4715,16 @@
       "Week 2: Do 15 minutes of standstill putter throws in a park aiming at one tree.",
       "Week 3: Play a putter-only round to sharpen angle control.",
       "Week 4: Log your score on the same 9 holes to compare progress."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Disc golf course",
+      "search": "disc golf course",
+      "osmTags": [
+        "sport=disc_golf",
+        "leisure=disc_golf_course"
+      ]
+    }
   },
   {
     "id": "bouldering",
@@ -4737,6 +4758,10 @@
       "Gym entry + rental shoes"
     ],
     "resources": [
+      {
+        "label": "World Climbing",
+        "url": "https://www.worldclimbing.com/"
+      },
       {
         "label": "r/bouldering",
         "url": "https://www.reddit.com/r/bouldering/"
@@ -4774,7 +4799,16 @@
       "Week 2: Climb an easy route with straight arms and silent foot placements.",
       "Week 3: Try a slab/balance problem to trust smears and body weight.",
       "Week 4: Project one problem slightly above your grade over two sessions."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Bouldering or climbing gym",
+      "search": "bouldering gym climbing wall",
+      "osmTags": [
+        "sport=climbing",
+        "leisure=climbing"
+      ]
+    }
   },
   {
     "id": "slacklining",
@@ -4987,7 +5021,15 @@
       "Week 2: Build a repeatable 5-step shot cycle (stance, draw, anchor, aim, release).",
       "Week 3: Focus on tight groupings rather than bullseye score.",
       "Week 4: Track your first 30-arrow score at a comfortable distance."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Archery range or club",
+      "search": "archery range club",
+      "osmTags": [
+        "sport=archery"
+      ]
+    }
   },
   {
     "id": "streetcomplete",
@@ -7794,7 +7836,16 @@
       "Week 2: Sketch the terminator shadows on the Moon across two different phases.",
       "Week 3: Star-hop from Orion's belt or the Big Dipper to one Messier object.",
       "Week 4: Visit a public star party to look through larger club telescopes free."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dark-sky park, observatory, or astronomy club",
+      "search": "observatory planetarium astronomy club",
+      "osmTags": [
+        "man_made=observatory",
+        "amenity=planetarium"
+      ]
+    }
   },
   {
     "id": "knot-tying",
@@ -12963,7 +13014,15 @@
       "Week 2: Practice 10 minutes of backhand-to-backhand consistency drills.",
       "Week 3: Develop one reliable short backspin serve.",
       "Week 4: Play a friendly best-of-5 to 11 tracking serve points won."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Table tennis club, park table, or community hall",
+      "search": "table tennis club",
+      "osmTags": [
+        "sport=table_tennis"
+      ]
+    }
   },
   {
     "id": "badminton-casual",
@@ -13034,7 +13093,15 @@
       "Week 2: Practice soft drop shots alternating with deep clears.",
       "Week 3: Drill your low backhand serve consistently near the front line.",
       "Week 4: Try rotating doubles court positioning with a partner."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Badminton court or sports hall",
+      "search": "badminton court",
+      "osmTags": [
+        "sport=badminton"
+      ]
+    }
   },
   {
     "id": "balance-board",
@@ -14614,7 +14681,15 @@
       "Week 2: Return to the same night and ask to join a slightly heavier Euro or engine-builder table (like Wingspan, Azul, or Carcassonne).",
       "Week 3: Learn the core mechanics you enjoy most — worker placement, deck-building, drafting, or social deduction — so you can spot tables you'll love.",
       "Week 4: Volunteer to teach one light 20-minute opener game you learned earlier to a brand-new attendee."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Board game cafe or hobby shop",
+      "search": "board game cafe store",
+      "osmTags": [
+        "shop=games"
+      ]
+    }
   },
   {
     "id": "airsoft",
@@ -14686,7 +14761,15 @@
       "Week 2: Buy your own full-seal anti-fog eye protection and lower mesh mask.",
       "Week 3: Practice moving between cover and making concise direction-plus-distance callouts.",
       "Week 4: Play an objective-heavy scenario (capture the flag or medic rules) with a new squad."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Airsoft field or arena",
+      "search": "airsoft field",
+      "osmTags": [
+        "sport=airsoft"
+      ]
+    }
   },
   {
     "id": "arcade-gaming",
@@ -14757,7 +14840,15 @@
       "Week 2: Focus on one specific genre—either a bullet-hell shmup or a classic beat-'em-up.",
       "Week 3: Study the first stage pattern of your chosen cabinet and aim to lose zero lives early.",
       "Week 4: Visit with a friend and trade high scores across three different machines."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Arcade or retro barcade",
+      "search": "arcade barcade",
+      "osmTags": [
+        "leisure=amusement_arcade"
+      ]
+    }
   },
   {
     "id": "armchair-treasure-hunts",
@@ -15331,7 +15422,15 @@
       "Week 2: Practice the golden team habit: call out every clue, key, and lock type aloud and keep solved props in a single 'done' pile.",
       "Week 3: Try a cipher-heavy mini room and learn to scan for hidden Caesar shifts, Morse dots, or color-to-number mappings quickly.",
       "Week 4: If planning a live venue, compare enthusiast ratings (e.g., Morty or TERPECA lists) to pick a room known for tactile, fair puzzles."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Escape room venue",
+      "search": "escape room",
+      "osmTags": [
+        "leisure=escape_game"
+      ]
+    }
   },
   {
     "id": "fighting-games",
@@ -16187,7 +16286,15 @@
       "Week 2: Wear washable knee pads or thick joggers to slide comfortably behind cover.",
       "Week 3: Practice switching marker hands so you peek safely from the left side of cover.",
       "Week 4: Try a capture-the-flag or scenario field day with larger teams."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Paintball field",
+      "search": "paintball field",
+      "osmTags": [
+        "sport=paintball"
+      ]
+    }
   },
   {
     "id": "pinball",
@@ -17995,7 +18102,13 @@
       "Week 2: Check tide tables and scan freshly turned shingle at one legal fossil beach.",
       "Week 3: Label finds with exact location, date, and rock layer in a simple index notebook.",
       "Week 4: Post an uncleaned mystery find to r/fossilid with a coin for scale to confirm ID."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Coastal cliffs, quarry, or geology trail",
+      "search": "fossil beach geology",
+      "osmTags": []
+    }
   },
   {
     "id": "genealogy-family-history",
@@ -19768,7 +19881,16 @@
       "Week 2: Focus entirely on calming the first 20 seconds of cold shock with long exhales.",
       "Week 3: Log sauna heat, cold duration, and how your sleep or mood feels later that evening.",
       "Week 4: Visit a local community sauna or open-water swimming group with a buddy and practice safe gradual rewarming."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Sauna, bathhouse, or swim spot",
+      "search": "sauna cold plunge bathhouse",
+      "osmTags": [
+        "leisure=sauna",
+        "amenity=public_bath"
+      ]
+    }
   },
   {
     "id": "adult-colouring-books",
@@ -20416,7 +20538,15 @@
       "Week 2: Slow every rep down by 30%—quality of alignment beats rep count in Pilates.",
       "Week 3: Add a short side-lying glute and obliques block to balance desk sitting.",
       "Week 4: Revisit the same beginner video and notice how much smoother spinal roll-ups feel."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pilates studio (or mat at home)",
+      "search": "pilates studio",
+      "osmTags": [
+        "sport=pilates"
+      ]
+    }
   },
   {
     "id": "qigong",
@@ -20701,7 +20831,13 @@
       "Week 2: Compare brass singing bowls against crystal bowls and low gongs to find which timbre calms you fastest.",
       "Week 3: Try turning the room lights fully off and keeping volume moderate so harmonics stay crisp.",
       "Week 4: Attend one local live sound bath if curious—feeling room vibrations in person differs sharply from headphones."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Wellness studio or sound bath event",
+      "search": "sound bath wellness studio",
+      "osmTags": []
+    }
   },
   {
     "id": "tai-chi",
@@ -21060,7 +21196,15 @@
       "Week 2: Add two yoga blocks so forward folds and lunges keep your spine long rather than rounded.",
       "Week 3: Try contrasting one gentle restorative evening flow with one brisk morning sun-salutation sequence.",
       "Week 4: Practice 5 minutes of unguided sun salutations plus seated breathing with zero video playing."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Yoga studio (or practice at home)",
+      "search": "yoga studio",
+      "osmTags": [
+        "sport=yoga"
+      ]
+    }
   },
   {
     "id": "bbq-smoking",
@@ -25413,7 +25557,16 @@
       "Week 2: Run an Old World vs. New World shootout (same grape, e.g. French vs. Chilean Syrah).",
       "Week 3: Try tasting one glass too cold vs. cellar temp (12–16°C) to see aroma unlock.",
       "Week 4: Cover labels with foil bags and let friends guess red grapes blindly."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Winery, wine bar, or tasting room",
+      "search": "wine tasting winery",
+      "osmTags": [
+        "craft=winery",
+        "shop=wine"
+      ]
+    }
   },
   {
     "id": "wok-cooking",
@@ -26343,7 +26496,15 @@
       "Week 2: Learn to distinguish floater airtime, ejector airtime, and positive Gs on different drop profiles.",
       "Week 3: Map an efficient park rope-drop order targeting low-capacity coasters first.",
       "Week 4: Rate each coaster's pacing, restraints, and smoothness in your credit log to clarify your top 5."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Amusement or theme park",
+      "search": "theme park roller coaster",
+      "osmTags": [
+        "tourism=theme_park"
+      ]
+    }
   },
   {
     "id": "coin-collecting",
@@ -26498,7 +26659,13 @@
       "Week 2: Follow three local openers on social media to track their work-in-progress hours before tours.",
       "Week 3: Map how one comic callbacks an early premise in the final five minutes of their set.",
       "Week 4: Bring a friend to a different neighborhood room and compare audience energy."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Comedy club or open-mic venue",
+      "search": "comedy club",
+      "osmTags": []
+    }
   },
   {
     "id": "comic-collecting",
@@ -27835,7 +28002,15 @@
       "Week 2: Look beyond headline galleries to small specialist museums (postal, canal, printing, or medical history).",
       "Week 3: Follow one material (like tin, indigo, or glass) across different centuries and cultures.",
       "Week 4: Attend a free lunchtime curator talk or volunteer tour to catch behind-the-scenes details."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Museum or heritage site",
+      "search": "museum heritage site",
+      "osmTags": [
+        "tourism=museum"
+      ]
+    }
   },
   {
     "id": "opera",
@@ -28772,7 +28947,15 @@
       "Week 2: Try reading a play script after seeing it live to spot directorial cuts and reinterpretations.",
       "Week 3: Compare seating perspective between an intimate thrust stage and a classic proscenium arch.",
       "Week 4: Attend a post-show Q&A or talkback session to hear actors and designers dissect choices."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Theatre or performing arts venue",
+      "search": "theatre",
+      "osmTags": [
+        "amenity=theatre"
+      ]
+    }
   },
   {
     "id": "trainspotting",
@@ -31340,7 +31523,15 @@
       "Week 2: Compare hot-shop furnace work (big vessels, teamwork) vs. torch lampwork (small beads, solo).",
       "Week 3: Try turning a dowel or broomstick steadily with both hands to build rotational muscle memory.",
       "Week 4: Book one supervised introductory session to feel the heat, timing, and annealer workflow."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Glassblowing hot shop or studio",
+      "search": "glassblowing studio workshop",
+      "osmTags": [
+        "craft=glassblower"
+      ]
+    }
   },
   {
     "id": "hair-braiding",
@@ -33104,6 +33295,10 @@
     ],
     "resources": [
       {
+        "label": "Ceramic Arts Network",
+        "url": "https://ceramicartsnetwork.org/"
+      },
+      {
         "label": "r/Pottery",
         "url": "https://www.reddit.com/r/Pottery/"
       },
@@ -33140,7 +33335,15 @@
       "Week 2: Spend an entire session wedging and cutting cylinders in half to check even wall thickness.",
       "Week 3: Practice trimming clean foot rings once pieces hit leather-hard stage.",
       "Week 4: Test two overlapping glaze dips on a test tile before committing your favorite piece."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Pottery or ceramics studio",
+      "search": "pottery studio ceramics class",
+      "osmTags": [
+        "craft=pottery"
+      ]
+    }
   },
   {
     "id": "pressed-flowers",
@@ -34833,6 +35036,10 @@
     ],
     "resources": [
       {
+        "label": "Prusa Knowledge Base",
+        "url": "https://help.prusa3d.com/"
+      },
+      {
         "label": "r/3DPrinting",
         "url": "https://www.reddit.com/r/3DPrinting/"
       },
@@ -34878,7 +35085,16 @@
       "Week 2: Run a temperature tower and retraction test to tune out stringing.",
       "Week 3: Print a practical upgrade or organizer using PETG for better heat resistance.",
       "Week 4: Design one simple bracket yourself in CAD and iterate on the fit."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or makerspace (optional)",
+      "search": "3d printer library makerspace",
+      "osmTags": [
+        "leisure=makerspace",
+        "amenity=library"
+      ]
+    }
   },
   {
     "id": "3d-scanning",
@@ -35133,6 +35349,10 @@
     ],
     "resources": [
       {
+        "label": "ABANA (Blacksmith Assoc.)",
+        "url": "https://abana.org/"
+      },
+      {
         "label": "r/Blacksmith",
         "url": "https://www.reddit.com/r/Blacksmith/"
       },
@@ -35177,7 +35397,15 @@
       "Week 2: Practice consistent heats and learn the difference between drawing out, upsetting, and scrolling.",
       "Week 3: Forge a simple leaf keychain or punched bottle opener to practice tooling.",
       "Week 4: Drift or fit your own set of simple pickup tongs or punch tool."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Blacksmithing forge or workshop",
+      "search": "blacksmith forge class",
+      "osmTags": [
+        "craft=blacksmith"
+      ]
+    }
   },
   {
     "id": "boat-building",
@@ -35907,7 +36135,16 @@
       "Week 2: Run a small power/speed engraving test grid on scrap plywood.",
       "Week 3: Try a living-hinge curved notebook cover or layered topographic map.",
       "Week 4: Sand lightly and oil or mask edges to eliminate smoke residue."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Fab lab or makerspace",
+      "search": "makerspace laser cutter fab lab",
+      "osmTags": [
+        "leisure=makerspace",
+        "amenity=makerspace"
+      ]
+    }
   },
   {
     "id": "cnc-routing",
@@ -35980,7 +36217,16 @@
       "Week 2: Test a V-bit carved sign and fill the letters with contrasting paint or epoxy.",
       "Week 3: Practice using holding tabs so free-cut parts don't fly into the spinning bit.",
       "Week 4: Design a two-sided flipped carve using alignment dowel pins."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Fab lab or makerspace",
+      "search": "makerspace CNC router",
+      "osmTags": [
+        "leisure=makerspace",
+        "amenity=makerspace"
+      ]
+    }
   },
   {
     "id": "coding-side-projects",
@@ -40204,7 +40450,16 @@
       "Week 2: Grind off mill scale down to shiny steel before welding—clean prep creates clean beads.",
       "Week 3: Cut and test-weld a simple wall bracket or workshop tool hanger, then check penetration with a hammer.",
       "Week 4: Always keep an eye on hot slag smoldering for 30 minutes after your last weld."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Makerspace or welding workshop",
+      "search": "welding workshop makerspace",
+      "osmTags": [
+        "craft=blacksmith",
+        "leisure=makerspace"
+      ]
+    }
   },
   {
     "id": "woodturning",
@@ -40240,6 +40495,10 @@
       "Spindle/bowl gouge (or carbide starter tool)"
     ],
     "resources": [
+      {
+        "label": "AAW Woodturners",
+        "url": "https://www.woodturner.org/"
+      },
       {
         "label": "r/turning",
         "url": "https://www.reddit.com/r/turning/"
@@ -40277,7 +40536,16 @@
       "Week 2: Keep lathe speed slow when starting out-of-round logs until they spin true and smooth.",
       "Week 3: Ride the bevel gently rather than scraping aggressively—shavings should curl like noodles.",
       "Week 4: Always stop the lathe and remove the tool rest before holding sandpaper against the wood."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Woodturning club or community woodshop",
+      "search": "woodturning club workshop",
+      "osmTags": [
+        "leisure=makerspace",
+        "amenity=makerspace"
+      ]
+    }
   },
   {
     "id": "woodworking",
@@ -40313,6 +40581,10 @@
       "Safety glasses, ear muffs, dust mask & sandpaper"
     ],
     "resources": [
+      {
+        "label": "Fine Woodworking",
+        "url": "https://www.finewoodworking.com/"
+      },
       {
         "label": "r/woodworking",
         "url": "https://www.reddit.com/r/woodworking/"
@@ -40350,7 +40622,16 @@
       "Week 2: Tune a cheap chisel sharp on lapping paper/stones—sharp steel cuts safely and effortlessly.",
       "Week 3: Practice straight square sawing across scrap pine, watching the reflection stay true.",
       "Week 4: Finish cleanly with wipe-on oil or hardwax oil (always dry oily rags flat outdoors!)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or community woodshop",
+      "search": "community woodshop makerspace",
+      "osmTags": [
+        "leisure=makerspace",
+        "amenity=makerspace"
+      ]
+    }
   },
   {
     "id": "alpine-gardening",
@@ -40877,7 +41158,15 @@
       "Week 2: Compare sandy open beaches against coarse shingle coves to see how grain size and wave energy sort thick sea glass from fragile bivalve shells.",
       "Week 3: Learn to identify mermaid's purses (thornback ray, spotted ray, catshark) by horn length and ridges, logging empty washed-up cases for conservation surveys.",
       "Week 4: Track one low-pressure storm and revisit your beach the morning after high tide to observe fresh drift lines, storm-tossed kelp holdfasts, and driftwood origins."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Public beach or shoreline",
+      "search": "beach shoreline",
+      "osmTags": [
+        "natural=beach"
+      ]
+    }
   },
   {
     "id": "bee-hotels",
@@ -41174,7 +41463,16 @@
       "Week 2: Practice the '4-key' rapid ID method—size/shape, color pattern, behavior (foraging/tail-bobbing), and exact habitat layer—before checking your guide.",
       "Week 3: Compare two contrasting habitats (e.g., wetland edge vs deciduous canopy) and sketch simple wing-shape silhouettes for soaring vs flapping flight.",
       "Week 4: Join one free local bird-club morning walk to borrow optics, learn a tricky lookalike pair (like willow warbler vs chiffchaff or downy vs hairy), and start a monthly patch list."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve, wetland, or park",
+      "search": "nature reserve birdwatching",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "leisure=bird_hide"
+      ]
+    }
   },
   {
     "id": "bonsai",
@@ -41775,7 +42073,15 @@
       "Week 2: Walk the margins before casting — quiet fish near overhanging trees often eat freebies off the top.",
       "Week 3: Practice tying your own knotless-knot hair rig at home.",
       "Week 4: Experiment with simple PVA mesh nuggets around your hookbait to cut tangles."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Carp lake or fishery",
+      "search": "fishing lake fishery",
+      "osmTags": [
+        "leisure=fishing"
+      ]
+    }
   },
   {
     "id": "cat-training",
@@ -41882,6 +42188,10 @@
     ],
     "resources": [
       {
+        "label": "Community Gardening Assoc.",
+        "url": "https://www.communitygarden.org/"
+      },
+      {
         "label": "Community gardening (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Community_gardening"
       },
@@ -41921,7 +42231,16 @@
       "Week 2: Ask a veteran grower to point out the top 3 recurring weeds versus lookalike seedlings in the raised beds so you weed with confidence.",
       "Week 3: Shadow a watering and feeding check—learn the finger-depth moisture test and notice which south-facing corners dry out fastest.",
       "Week 4: Take responsibility for one small task (deadheading herbs, saving calendula seeds, or turning Bay 1 compost) and put your name on the local allotment list if you want a plot."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Community garden or allotment",
+      "search": "community garden allotment",
+      "osmTags": [
+        "leisure=garden",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "composting",
@@ -42214,7 +42533,15 @@
       "Week 2: Nail a crisp 'wait' at the start line so you can take a 2-step lead-out safely.",
       "Week 3: Practice front crosses — turning toward your dog to signal a tight bend.",
       "Week 4: Keep sessions under 5 minutes and end on a burst of tug play while energy is high."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dog training club or agility field",
+      "search": "dog agility training",
+      "osmTags": [
+        "leisure=dog_park"
+      ]
+    }
   },
   {
     "id": "dog-grooming",
@@ -42731,7 +43058,16 @@
       "Week 2: Keep a tiny log of water temperature, depth, weather, and bait when bites happen.",
       "Week 3: Learn to plumb depth so your bait hovers right off the lakebed.",
       "Week 4: Try one new method — either light jig lures or freelined bread on warm evenings."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Lake, river, pier, or tackle shop",
+      "search": "fishing spot tackle shop",
+      "osmTags": [
+        "leisure=fishing",
+        "shop=fishing"
+      ]
+    }
   },
   {
     "id": "fishkeeping",
@@ -42921,6 +43257,10 @@
     ],
     "resources": [
       {
+        "label": "Trout Unlimited",
+        "url": "https://www.tu.org/"
+      },
+      {
         "label": "Fly fishing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Fly_fishing"
       },
@@ -42957,7 +43297,16 @@
       "Week 2: Practice the crisp roll cast for tight tree-lined banks where backcasts aren't possible.",
       "Week 3: Learn the double surgeon's knot and improved clinch knot for fast tippet swaps.",
       "Week 4: Spend 5 minutes flipping a wet river rock (gently replaced!) to see what insects live there."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "River, stream, or fly shop",
+      "search": "fly fishing river shop",
+      "osmTags": [
+        "leisure=fishing",
+        "shop=fishing"
+      ]
+    }
   },
   {
     "id": "foraging",
@@ -43030,7 +43379,15 @@
       "Week 2: Check dog-height and road-spray edges — harvest clean, waist-high or sheltered growth only.",
       "Week 3: Follow the 1-in-20 rule (leave plenty for wildlife and regeneration).",
       "Week 4: Preserve one small jar of blackberry jam, elderflower cordial, or wild-garlic salt."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Public woodland, park, or guided walk",
+      "search": "nature reserve woodland",
+      "osmTags": [
+        "leisure=nature_reserve"
+      ]
+    }
   },
   {
     "id": "fruit-trees",
@@ -54457,7 +54814,15 @@
       "Week 2: Keep weight strictly over the ball of your foot and pause for breaths on slow phrasing.",
       "Week 3: Learn milonga etiquette: cabeceo eye-contact invites and respecting the counter-clockwise flow.",
       "Week 4: Try both lead and follow roles in practice to feel how clear framing works."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Tango studio or milonga",
+      "search": "tango dance class milonga",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "audio-drama",
@@ -54676,7 +55041,15 @@
       "Week 2: Keep steps small and directly underneath your hips so your tap lands crisply on beat 4 and 8.",
       "Week 3: Explore traditional Dominican footwork phrasing alongside sensual/modern styles.",
       "Week 4: Practice listening for the bongó/güira transitions that announce chorus drops."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dance studio or Latin social",
+      "search": "bachata dance class",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "bagpipes",
@@ -54898,7 +55271,15 @@
       "Week 2: Keep frame elbows lifted without tension—lead from the center torso, not by pulling arms.",
       "Week 3: Practice switching smoothly between closed hold and promenade turns.",
       "Week 4: Attend one relaxed social evening and rotate partners across 4–5 songs."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Ballroom dance studio",
+      "search": "ballroom dance studio",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "banjo",
@@ -56069,7 +56450,13 @@
       "Week 2: Stand tall with soft knees and breathe low into your ribs rather than lifting shoulders.",
       "Week 3: Listen twice as hard as you sing—blending with neighbors feels magical.",
       "Week 4: Stay 10 minutes after rehearsal to chat; choir tea breaks build great friendships."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Community choir or rehearsal hall",
+      "search": "community choir",
+      "osmTags": []
+    }
   },
   {
     "id": "community-radio",
@@ -56214,7 +56601,15 @@
       "Week 2: Use exhales on collapses and releases—holding your breath stiffens every transition.",
       "Week 3: Practice descending to the floor through a low lunge spiral instead of dropping directly onto kneecaps.",
       "Week 4: Attend one Contact Improvisation jam to explore shared weight and spontaneous listening."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dance studio",
+      "search": "contemporary dance class",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "contra-dancing",
@@ -56878,7 +57273,15 @@
       "Week 2: Keep knees softly bent during every stomp so impact absorbs in muscles, never joints.",
       "Week 3: Practice muffled 'sordas' palm claps vs. sharp bright 'fuertes' claps.",
       "Week 4: Listen to classic Paco de Lucía and Camarón tracks simply to absorb dramatic 'duende' phrasing."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Flamenco studio",
+      "search": "flamenco dance class",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "flow-arts",
@@ -57391,7 +57794,15 @@
       "Week 2: Groove on the off-beat snare hits (2 and 4) instead of bobbing stiffly to 1-2-3-4.",
       "Week 3: Explore one adjacent foundation family like basic popping hits or locking points.",
       "Week 4: Attend one beginner drop-in studio session—energy multiplies tenfold dancing alongside a room."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dance studio",
+      "search": "hip hop dance class",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "historical-reenactment",
@@ -57682,7 +58093,16 @@
       "Week 2: Name your scene partner's character and relationship in the first 3 lines—clarity beats cleverness.",
       "Week 3: Mime real physical object work (chopping carrots, opening a fridge) so hands stay grounded.",
       "Week 4: Form a casual 4-person practice group in a park or living room with a friendly coach."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Improv theatre or class venue",
+      "search": "improv comedy class",
+      "osmTags": [
+        "amenity=theatre",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "irish-dance",
@@ -57755,7 +58175,15 @@
       "Week 2: Warm up ankles and stretch calves gently after every session to keep shin splints away.",
       "Week 3: Practice crossing knees neatly and staying tall without leaning forward.",
       "Week 4: Watch a clip of relaxed traditional sean-nós dancing to feel how rhythms breathe with live music."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Irish dance school",
+      "search": "irish dance school",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "jazz-dance",
@@ -58119,7 +58547,15 @@
       "Week 2: Hold the mic close (2–4 cm) and aimed straight at your mouth—pull back slightly on loud belted notes.",
       "Week 3: Save a note list of 5 reliable crowd-pleasers across different vibes (upbeat, duet, nostalgic).",
       "Week 4: Always cheer loudest for nervous first-timers—great karaoke rooms feed on mutual hype."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Karaoke bar or private box",
+      "search": "karaoke",
+      "osmTags": [
+        "amenity=karaoke_box"
+      ]
+    }
   },
   {
     "id": "kizomba",
@@ -58774,7 +59210,15 @@
       "Week 2: Act the lyric even inside the back-row chorus—directors cast expressive storytellers first.",
       "Week 3: Mark blocking, breath marks, and dance counts clearly in pencil so under-rehearsed lines stick.",
       "Week 4: Always warm up your voice gently with hums/lip trills before belting through full run-throughs."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Community theatre group",
+      "search": "community theatre",
+      "osmTags": [
+        "amenity=theatre"
+      ]
+    }
   },
   {
     "id": "ocarina",
@@ -59066,7 +59510,13 @@
       "Week 2: Engage your shoulders downward ('pack the scapula')—never dangle passively on ligaments.",
       "Week 3: Expect harmless 'pole kisses' (small friction bruises) early; skin adapts remarkably within weeks.",
       "Week 4: Always warm up both left and right sides evenly so strength stays balanced."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Pole fitness studio",
+      "search": "pole dance studio",
+      "osmTags": []
+    }
   },
   {
     "id": "public-speaking",
@@ -59426,7 +59876,15 @@
       "Week 2: Keep steps crisp and compact directly under your torso—smaller steps handle fast tempos effortlessly.",
       "Week 3: Give clear gentle visual framing with open hands, never clamping thumbs around partner wrists.",
       "Week 4: Train your ear to spot the repeating 'clave' rhythm driving every salsa band."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dance studio or salsa night",
+      "search": "salsa dance class",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "saxophone",
@@ -60006,7 +60464,13 @@
       "Week 2: Trim every unnecessary setup word—if a joke takes 40 words, try cutting it to 18.",
       "Week 3: Remove the mic stand behind you and hold the mic steady near your chin rather than waving it.",
       "Week 4: Always respect 'the light' (1-minute wrap warning)—never run over your allotted stage time."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Open-mic or comedy club",
+      "search": "open mic stand up comedy",
+      "osmTags": []
+    }
   },
   {
     "id": "steel-pan",
@@ -60223,7 +60687,15 @@
       "Week 2: Pulse softly down into the floor rather than hopping upward—effortless swing feels grounded.",
       "Week 3: Keep connection elastic like holding a gentle stretch band, never rigid tug-of-war arms.",
       "Week 4: Stay fearless and ask anyone politely for a dance; rotating partners builds skill twice as fast."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dance hall or swing social",
+      "search": "swing dance lindy hop",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "taiko-drumming",
@@ -60369,7 +60841,15 @@
       "Week 2: Stay super soft in bent knees and ankles—louder taps come from relaxation, never stomping hard.",
       "Week 3: Practice directly over a clear metronome beat so every single tap clicks sharply on time.",
       "Week 4: Always carry tap shoes separately in a bag and change inside the studio to avoid scratching floors or ruining plates."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dance studio",
+      "search": "tap dance class",
+      "osmTags": [
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "trombone",
@@ -61024,7 +61504,13 @@
       "Week 2: Drill basic and Russian climbs smoothly without rushing the legs.",
       "Week 3: Connect a foot lock into a calm upright pose for three steady breaths.",
       "Week 4: Practice bent-arm hangs and slow controlled descents to build tendon resilience."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Aerial arts or circus studio",
+      "search": "aerial silks studio",
+      "osmTags": []
+    }
   },
   {
     "id": "aikido",
@@ -61097,7 +61583,15 @@
       "Week 2: Drill stepping off the line of attack (irimi and tenkan) cleanly.",
       "Week 3: Practice cooperative wrist-grab escapes keeping shoulders relaxed and low.",
       "Week 4: Focus on being a responsive, safe training partner (uke) during throws."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Aikido dojo",
+      "search": "aikido dojo",
+      "osmTags": [
+        "sport=aikido"
+      ]
+    }
   },
   {
     "id": "aqua-aerobics",
@@ -61243,7 +61737,15 @@
       "Week 2: Dial in your exact toe distance so every single throw lands blade-first.",
       "Week 3: Track a 10-throw scored round aiming for consistent inner rings.",
       "Week 4: Visit a local social league night to learn head-to-head match etiquette."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Axe throwing venue",
+      "search": "axe throwing",
+      "osmTags": [
+        "sport=axe_throwing"
+      ]
+    }
   },
   {
     "id": "barre",
@@ -61316,7 +61818,13 @@
       "Week 2: Focus on light fingertips at the barre so your core balances your torso.",
       "Week 3: Add a pair of 1 kg weights (or water bottles) for the shoulder sequence.",
       "Week 4: Try one in-person studio class for live alignment cues on pelvis and turnout."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Barre or dance fitness studio",
+      "search": "barre fitness studio",
+      "osmTags": []
+    }
   },
   {
     "id": "baseball",
@@ -61352,6 +61860,10 @@
       "Baseball and athletic shoes"
     ],
     "resources": [
+      {
+        "label": "WBSC Baseball",
+        "url": "https://www.wbsc.org/"
+      },
       {
         "label": "Baseball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Baseball"
@@ -61389,7 +61901,15 @@
       "Week 2: Visit a local batting cage on slow speed to groove a level swing.",
       "Week 3: Practice fielding ground balls in a low athletic crouch with two hands.",
       "Week 4: Drop in on a local adult rec practice or sandlot game."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Baseball diamond or batting cage",
+      "search": "baseball field",
+      "osmTags": [
+        "sport=baseball"
+      ]
+    }
   },
   {
     "id": "bmx",
@@ -61462,7 +61982,16 @@
       "Week 2: Practice consistent manuals and front-wheel lifts across flat painted lines.",
       "Week 3: Ride smooth skatepark quarter-pipes low and learn clean kick-turns.",
       "Week 4: Learn to inspect your spokes, chain tension, and headset bolts before every ride."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "BMX track or skatepark",
+      "search": "BMX track skatepark",
+      "osmTags": [
+        "sport=bmx",
+        "sport=skateboard"
+      ]
+    }
   },
   {
     "id": "bodyboarding",
@@ -61535,7 +62064,15 @@
       "Week 2: Learn how to spot rip currents and time lulls between wave sets from the sand.",
       "Week 3: Practice duck-diving the board nose smoothly under incoming whitewater.",
       "Week 4: Angle diagonally across small unbroken shoulders using your inside elbow to trim."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Surf beach",
+      "search": "bodyboarding beach",
+      "osmTags": [
+        "sport=surfing"
+      ]
+    }
   },
   {
     "id": "bodybuilding",
@@ -61645,6 +62182,10 @@
     ],
     "resources": [
       {
+        "label": "USA Boxing",
+        "url": "https://www.usaboxing.org/"
+      },
+      {
         "label": "Boxing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Boxing"
       },
@@ -61681,7 +62222,15 @@
       "Week 2: Drill basic 1-2-3-2 combos focusing on turning the hips rather than arm-punching.",
       "Week 3: Add 10 minutes of coached focus-mitt work to sharpen timing and slipping.",
       "Week 4: Practice calm footwork circles around the bag without crossing your feet."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Boxing gym",
+      "search": "boxing gym",
+      "osmTags": [
+        "sport=boxing"
+      ]
+    }
   },
   {
     "id": "brazilian-jiu-jitsu",
@@ -61717,6 +62266,10 @@
       "Academy loaner gi for trials (then own gi or no-gi kit)"
     ],
     "resources": [
+      {
+        "label": "IBJJF",
+        "url": "https://ibjjf.com/"
+      },
       {
         "label": "Brazilian jiu-jitsu (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Brazilian_jiu-jitsu"
@@ -61754,7 +62307,15 @@
       "Week 2: Learn the core hierarchy of positions (closed guard, mount, side control, back).",
       "Week 3: Drill one clean trap-and-roll escape from mount and one elbow-knee escape.",
       "Week 4: Keep a quick 3-line notebook after class recording the one detail you want to remember."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "BJJ academy or grappling gym",
+      "search": "brazilian jiu jitsu gym",
+      "osmTags": [
+        "sport=bjj"
+      ]
+    }
   },
   {
     "id": "canicross",
@@ -61900,7 +62461,16 @@
       "Week 2: Learn draw strokes and sweeps to pivot the canoe sideways cleanly.",
       "Week 3: Practice a supervised shallow-water capsize and boat-emptying drill.",
       "Week 4: Plan a relaxed picnic float or overnight canoe-camping route on flat water."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Canoe rental, river, or lake",
+      "search": "canoe rental launch",
+      "osmTags": [
+        "sport=canoe",
+        "amenity=boat_rental"
+      ]
+    }
   },
   {
     "id": "canyoning",
@@ -61973,7 +62543,15 @@
       "Week 2: Review basic friction knots and rappel safety checks at a climbing gym.",
       "Week 3: Practice checking upstream weather radar and catchment rainfall before any gorge trip.",
       "Week 4: Join a local mountaineering club for accredited canyon-progression training."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Guided canyon or gorge",
+      "search": "canyoning guide",
+      "osmTags": [
+        "sport=canyoning"
+      ]
+    }
   },
   {
     "id": "capoeira",
@@ -62119,7 +62697,15 @@
       "Week 2: Learn 'Leave No Trace' cave ethics—do not touch delicate stalactites or disturb bats.",
       "Week 3: Practice switching to your backup light quickly with eyes closed.",
       "Week 4: Read a local cave survey map and learn how underground weather and sump flooding work."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Cave system or caving club",
+      "search": "caving club show cave",
+      "osmTags": [
+        "sport=caving"
+      ]
+    }
   },
   {
     "id": "clay-shooting",
@@ -62192,7 +62778,15 @@
       "Week 2: Lock in a repeatable cheek mount before calling 'pull'.",
       "Week 3: Try gentle crossing targets to practice smooth swing speed and visual lead.",
       "Week 4: Review local firearm licensing, club safety exams, and safe-storage laws if continuing."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Clay pigeon shooting ground",
+      "search": "clay shooting range",
+      "osmTags": [
+        "sport=shooting"
+      ]
+    }
   },
   {
     "id": "coaching-youth-sport",
@@ -62338,7 +62932,15 @@
       "Week 2: Learn how tide tables and offshore swell periods change a coastline hour by hour.",
       "Week 3: Pair coastal exploration with spotting crabs, limpets, and seaweeds in calm tide pools.",
       "Week 4: Practice calm floating and swimming in open water with a bright tow float and buddy."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Guided coastal route",
+      "search": "coasteering guide",
+      "osmTags": [
+        "sport=coasteering"
+      ]
+    }
   },
   {
     "id": "cornhole",
@@ -62484,7 +63086,15 @@
       "Week 2: Attend a local club's indoor or outdoor net session to try batting with pads.",
       "Week 3: Practice clean two-handed catching and quick underarm pickups in the infield.",
       "Week 4: Play a friendly T20 or softball festival match to feel field placements in action."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Cricket club or nets",
+      "search": "cricket club",
+      "osmTags": [
+        "sport=cricket"
+      ]
+    }
   },
   {
     "id": "croquet",
@@ -62557,7 +63167,15 @@
       "Week 2: Learn the difference between Golf Croquet (quick turn-based) and Association Croquet.",
       "Week 3: Practice controlled distance lag shots so balls stop right in front of the next hoop.",
       "Week 4: Play a doubles match focusing on blocking your opponent's easy lines."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Croquet lawn or club",
+      "search": "croquet club",
+      "osmTags": [
+        "sport=croquet"
+      ]
+    }
   },
   {
     "id": "cross-country-skiing",
@@ -62630,7 +63248,16 @@
       "Week 2: Practice the snowplow wedge (pizza) for confident speed control on slopes.",
       "Week 3: Try herringbone stepping up steeper climbs so skis stay planted.",
       "Week 4: Experiment with double-poling smoothly across flat stretches."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Nordic ski trail or center",
+      "search": "cross country ski trail",
+      "osmTags": [
+        "piste:type=nordic",
+        "sport=skiing"
+      ]
+    }
   },
   {
     "id": "crossfit",
@@ -62666,6 +63293,10 @@
       "Optional box membership or free bodyweight home WODs"
     ],
     "resources": [
+      {
+        "label": "CrossFit Guide",
+        "url": "https://www.crossfit.com/"
+      },
       {
         "label": "CrossFit (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/CrossFit"
@@ -62703,7 +63334,15 @@
       "Week 2: Learn hip-hinge mechanics on deadlifts and kettlebell swings before adding speed.",
       "Week 3: Track one benchmark workout gently so you can compare progress months later.",
       "Week 4: Mix in one easy walk or mobility day between high-intensity sessions."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "CrossFit gym (box)",
+      "search": "crossfit gym",
+      "osmTags": [
+        "sport=crossfit"
+      ]
+    }
   },
   {
     "id": "curling",
@@ -62739,6 +63378,10 @@
       "Club-loaned broom, slider, and granite stones"
     ],
     "resources": [
+      {
+        "label": "World Curling",
+        "url": "https://worldcurling.org/"
+      },
       {
         "label": "Curling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Curling"
@@ -62776,7 +63419,15 @@
       "Week 2: Practice vigorous angled sweeping while watching the skip's line call.",
       "Week 3: Learn the difference between a guard, a draw, and a simple takeout shot.",
       "Week 4: Play a full 6-end friendly match rotating through lead, second, and vice."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Curling rink or club",
+      "search": "curling club rink",
+      "osmTags": [
+        "sport=curling"
+      ]
+    }
   },
   {
     "id": "cycle-touring",
@@ -63068,7 +63719,16 @@
       "Week 2: Focus on full torso rotation rather than bending your pulling elbow early.",
       "Week 3: Try sitting on the opposite side of the boat to keep your shoulders balanced.",
       "Week 4: Sign up for a friendly local charity regatta with your crew."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dragon boat club or waterfront",
+      "search": "dragon boat club",
+      "osmTags": [
+        "sport=rowing",
+        "sport=canoe"
+      ]
+    }
   },
   {
     "id": "fencing",
@@ -63104,6 +63764,10 @@
       "Club-loaned mask, jacket, glove, plastron, and blade"
     ],
     "resources": [
+      {
+        "label": "FIE Fencing",
+        "url": "https://fie.org/"
+      },
       {
         "label": "Fencing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Fencing"
@@ -63141,7 +63805,15 @@
       "Week 2: Keep your rear foot rolling cleanly and recover straight back from every lunge.",
       "Week 3: Try a simple parry-riposte drill slowing tempo down to feel blade leverage.",
       "Week 4: Sample foil, épée, and sabre rules briefly to decide which style grabs you most."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Fencing club",
+      "search": "fencing club",
+      "osmTags": [
+        "sport=fencing"
+      ]
+    }
   },
   {
     "id": "field-hockey",
@@ -63177,6 +63849,10 @@
       "Entry composite hockey stick (loaned first) and turf shoes"
     ],
     "resources": [
+      {
+        "label": "FIH Hockey",
+        "url": "https://www.fih.hockey/"
+      },
       {
         "label": "Field hockey (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Field_hockey"
@@ -63214,7 +63890,15 @@
       "Week 2: Drill low push-passes stepping smoothly toward your target.",
       "Week 3: Practice stopping the ball cleanly with your stick angled slightly forward.",
       "Week 4: Play a friendly small-sided turf match focusing on moving into open triangles after passing."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Field hockey club or turf pitch",
+      "search": "field hockey club",
+      "osmTags": [
+        "sport=field_hockey"
+      ]
+    }
   },
   {
     "id": "five-a-side-football",
@@ -63287,7 +63971,15 @@
       "Week 2: Use the sole of your foot to trap fast passes cleanly in tight spaces.",
       "Week 3: Communicate loudly on defense so nobody gets caught ball-watching.",
       "Week 4: Experiment with using the rebound wall boards to beat tight markers."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "5-a-side pitch or sports hall",
+      "search": "five a side football pitch",
+      "osmTags": [
+        "sport=soccer"
+      ]
+    }
   },
   {
     "id": "flying-trapeze",
@@ -63360,7 +64052,13 @@
       "Week 2: Trust the safety line and listen strictly to the ground caller's exact timing.",
       "Week 3: Try your first mid-air catch from the swinging catcher bar.",
       "Week 4: Build straight-arm dead-hang and core compression strength between sessions."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Circus school or trapeze rig",
+      "search": "flying trapeze school",
+      "osmTags": []
+    }
   },
   {
     "id": "freediving",
@@ -63433,7 +64131,16 @@
       "Week 2: Master dry-land Frenzel equalization so ear clearing feels effortless.",
       "Week 3: Join a local freediving club for supervised one-up/one-down pool lane sessions.",
       "Week 4: Always review dive plan, buddy signal checks, and surface recovery breaths before every drop."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dive center, pool, or calm coast",
+      "search": "freediving school center",
+      "osmTags": [
+        "sport=scuba_diving",
+        "leisure=swimming_pool"
+      ]
+    }
   },
   {
     "id": "gliding",
@@ -63506,7 +64213,15 @@
       "Week 2: Learn how cumulus clouds mark rising warm air columns (thermals).",
       "Week 3: Practice coordinated rudder-and-aileron turns watching the canopy yaw string.",
       "Week 4: Study local airspace charts and club ground-crew winch safety routines."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Gliding club or airfield",
+      "search": "gliding club airfield",
+      "osmTags": [
+        "sport=gliding"
+      ]
+    }
   },
   {
     "id": "golf",
@@ -63542,6 +64257,10 @@
       "Comfortable walking shoes and optional glove"
     ],
     "resources": [
+      {
+        "label": "The R&A (Rules & Guides)",
+        "url": "https://www.randa.org/"
+      },
       {
         "label": "Golf (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Golf"
@@ -63579,7 +64298,16 @@
       "Week 2: Spend half your practice time chipping and putting—that's where most strokes live.",
       "Week 3: Play a relaxed 9-hole municipal par-3 course focusing on pace of play and etiquette.",
       "Week 4: Book one 45-minute pro lesson to check grip and posture before bad habits set in."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Golf course or driving range",
+      "search": "golf course driving range",
+      "osmTags": [
+        "leisure=golf_course",
+        "sport=golf"
+      ]
+    }
   },
   {
     "id": "gravel-cycling",
@@ -63652,7 +64380,15 @@
       "Week 2: Experiment with dropping 5–10 psi tire pressure for smoother grip on rough tracks.",
       "Week 3: Practice descending loose corners gently while keeping your outside pedal down.",
       "Week 4: Link your gravel loops into a neighborhood café ride or local social group spin."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Gravel paths, fire roads, or bike shop",
+      "search": "gravel bike trails",
+      "osmTags": [
+        "shop=bicycle"
+      ]
+    }
   },
   {
     "id": "hacky-sack",
@@ -63762,6 +64498,10 @@
     ],
     "resources": [
       {
+        "label": "IHF Handball",
+        "url": "https://www.ihf.info/"
+      },
+      {
         "label": "Handball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Handball"
       },
@@ -63798,7 +64538,15 @@
       "Week 2: Drill sharp passes on the move keeping elbows up and wrists snapping cleanly.",
       "Week 3: Practice sliding laterally on defense with hands high rather than grabbing shirts.",
       "Week 4: Play a friendly scrimmage switching between wing, backcourt, and pivot roles."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Indoor sports hall or handball court",
+      "search": "handball court club",
+      "osmTags": [
+        "sport=handball"
+      ]
+    }
   },
   {
     "id": "historical-fencing",
@@ -63834,6 +64582,10 @@
       "Club-loaned HEMA mask, jacket, gloves, and synthetic/steel trainer"
     ],
     "resources": [
+      {
+        "label": "HEMA Alliance",
+        "url": "https://www.hemaalliance.com/"
+      },
       {
         "label": "Historical European martial arts (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Historical_European_martial_arts"
@@ -63871,7 +64623,15 @@
       "Week 2: Drill stepping offline (passing steps) so attacks stay balanced and out of reach.",
       "Week 3: Explore one historical treatise plate (like Liechtenauer or Fiore) on Wiktenauer.",
       "Week 4: Practice calm, controlled point-sparring prioritizing clean hits over speed."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "HEMA club or fencing hall",
+      "search": "HEMA historical fencing club",
+      "osmTags": [
+        "sport=fencing"
+      ]
+    }
   },
   {
     "id": "home-workouts",
@@ -64017,7 +64777,16 @@
       "Week 2: Ask to learn grooming and tacking up—it builds calm confidence on the ground.",
       "Week 3: Practice steady diagonals in the rising trot using your core instead of gripping knees.",
       "Week 4: Enjoy a calm guided countryside trail hack once steering and halt feel solid."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Riding stable or equestrian center",
+      "search": "horse riding stable",
+      "osmTags": [
+        "leisure=horse_riding",
+        "sport=equestrian"
+      ]
+    }
   },
   {
     "id": "hot-air-ballooning",
@@ -64090,7 +64859,13 @@
       "Week 2: Learn how morning ground inversions and gentle wind shear steer flight direction.",
       "Week 3: Practice reading local METAR and low-level wind forecasts before sunrise.",
       "Week 4: Volunteer at a regional balloon festival to meet pilots and see varied envelopes."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Balloon operator or launch field",
+      "search": "hot air balloon rides",
+      "osmTags": []
+    }
   },
   {
     "id": "ice-climbing",
@@ -64126,6 +64901,10 @@
       "Guide/rental mountaineering boots, crampons, axes, helmet, and harness"
     ],
     "resources": [
+      {
+        "label": "AMGA (Mountain Guides)",
+        "url": "https://amga.com/"
+      },
       {
         "label": "Ice climbing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Ice_climbing"
@@ -64163,7 +64942,15 @@
       "Week 2: Build endurance forearms and calm belay habits on indoor roped walls.",
       "Week 3: Take an avalanche-awareness workshop if your winter ice venues sit below snow slopes.",
       "Week 4: Practice fast knot-tying and layering adjustments while wearing thick insulated gloves."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Frozen waterfall or ice-climbing guide area",
+      "search": "ice climbing guide area",
+      "osmTags": [
+        "sport=ice_climbing"
+      ]
+    }
   },
   {
     "id": "ice-hockey",
@@ -64236,7 +65023,16 @@
       "Week 2: Drill inside/outside skate edges and getting back up fast after safe falls.",
       "Week 3: Practice head-up stickhandling around cones so you see teammates before passing.",
       "Week 4: Join a low-tier non-checking adult draft league—great built-in social locker room."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Ice rink",
+      "search": "ice hockey rink",
+      "osmTags": [
+        "sport=ice_hockey",
+        "leisure=ice_rink"
+      ]
+    }
   },
   {
     "id": "ice-skating",
@@ -64309,7 +65105,16 @@
       "Week 2: Master the snowplow stop so speed always feels calm and controllable.",
       "Week 3: Try gentle swizzles (lemons) and carving wide curves on inside edges.",
       "Week 4: Consider a beginner group class to unlock crossovers and backward skating."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Ice skating rink",
+      "search": "ice skating rink",
+      "osmTags": [
+        "leisure=ice_rink",
+        "sport=ice_skating"
+      ]
+    }
   },
   {
     "id": "indoor-cycling",
@@ -64492,6 +65297,10 @@
     ],
     "resources": [
       {
+        "label": "IJF Judo",
+        "url": "https://www.ijf.org/"
+      },
+      {
         "label": "Judo (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Judo"
       },
@@ -64528,7 +65337,15 @@
       "Week 2: Drill off-balancing (kuzushi) before trying to lift anyone with brute strength.",
       "Week 3: Learn one simple ground pin escape (bridging and turning to your side).",
       "Week 4: Stay relaxed and upright in light sparring (randori)—stiff arms tire fast and invite throws."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Judo dojo or club",
+      "search": "judo club dojo",
+      "osmTags": [
+        "sport=judo"
+      ]
+    }
   },
   {
     "id": "karate",
@@ -64601,7 +65418,15 @@
       "Week 2: Check knee alignment and hip rotation in front and back stances.",
       "Week 3: Practice crisp front kicks returning the heel neatly under the hip every time.",
       "Week 4: Ask a senior student for one tiny stance cue to focus on all week."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Karate dojo",
+      "search": "karate dojo",
+      "osmTags": [
+        "sport=karate"
+      ]
+    }
   },
   {
     "id": "karting",
@@ -64674,7 +65499,15 @@
       "Week 2: Practice braking earlier and getting back on full throttle smoothly before the exit.",
       "Week 3: Pair laps with a free sim-racing circuit trainer to sharpen racing-line instincts.",
       "Week 4: Enter a friendly rental endurance or sprint league night for consistent track time."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Go-kart track",
+      "search": "go kart track karting",
+      "osmTags": [
+        "sport=karting"
+      ]
+    }
   },
   {
     "id": "kayaking-and-canoeing",
@@ -64747,7 +65580,16 @@
       "Week 2: Practice reverse strokes and a smooth controlled stop without losing balance.",
       "Week 3: Take a supervised pool/shallow-water wet-exit and self-rescue drill.",
       "Week 4: Learn how offshore winds and tide times reshape coastal kayak routes."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Kayak rental, river, or lake launch",
+      "search": "kayak canoe rental",
+      "osmTags": [
+        "sport=canoe",
+        "amenity=boat_rental"
+      ]
+    }
   },
   {
     "id": "kendo",
@@ -64783,6 +65625,10 @@
       "Club-loaned armor (bogu) after foundation months"
     ],
     "resources": [
+      {
+        "label": "FIK Kendo",
+        "url": "https://www.kendo-fik.org/"
+      },
       {
         "label": "Kendo (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Kendo"
@@ -64820,7 +65666,15 @@
       "Week 2: Keep your left pinky gently anchored and relax your right gripping shoulder.",
       "Week 3: Practice slow 50-rep suburi sets at home focusing on upright spine and stillness.",
       "Week 4: Learn dojo bowing etiquette and respectful partner drills (kirikaeshi prep)."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Kendo dojo or club",
+      "search": "kendo dojo club",
+      "osmTags": [
+        "sport=kendo"
+      ]
+    }
   },
   {
     "id": "kickboxing",
@@ -64893,7 +65747,15 @@
       "Week 2: Drill pivoting cleanly on the ball of your standing foot to protect your knees.",
       "Week 3: Practice resetting straight back to a tight high guard after every combination.",
       "Week 4: Try light, technical partner touch-sparring only when both comfortable and coach-supervised."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Kickboxing gym",
+      "search": "kickboxing gym",
+      "osmTags": [
+        "sport=kickboxing"
+      ]
+    }
   },
   {
     "id": "kitesurfing",
@@ -64966,7 +65828,15 @@
       "Week 2: Practice flying a small 2-line foil trainer kite effortlessly with your eyes off the bar.",
       "Week 3: Learn safe self-rescue pack-down steps in deep water with your instructor.",
       "Week 4: Always read wind direction, gusts, tide, and beach launch hazards before rigging."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Kitesurfing school or kite beach",
+      "search": "kitesurfing school beach",
+      "osmTags": [
+        "sport=kitesurfing"
+      ]
+    }
   },
   {
     "id": "krav-maga",
@@ -65185,7 +66055,15 @@
       "Week 2: Keep your top hand loose and cushion incoming passes softly like catching an egg.",
       "Week 3: Drill scooping ground balls at a gentle jog staying low through the ball.",
       "Week 4: Practice switching hands smoothly so defenders can't trap you on one side."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Lacrosse club or field",
+      "search": "lacrosse field club",
+      "osmTags": [
+        "sport=lacrosse"
+      ]
+    }
   },
   {
     "id": "lawn-bowls",
@@ -65258,7 +66136,15 @@
       "Week 2: Aim at a consistent visual spot on the bank edge to repeat your exact arc line.",
       "Week 3: Feel how morning dew vs. dry afternoon sun speeds up the green dramatically.",
       "Week 4: Play a friendly fours match learning skip hand signals and positional blocking."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Bowling green or club",
+      "search": "lawn bowls club",
+      "osmTags": [
+        "sport=bowls"
+      ]
+    }
   },
   {
     "id": "longboarding",
@@ -65404,7 +66290,15 @@
       "Week 2: Keep chin tucked and hips low while drilling basic sprawl reactions.",
       "Week 3: Split time between a striking class and a dedicated grappling/BJJ fundamentals session.",
       "Week 4: Always treat sparring rounds as cooperative technical play to protect brain and joints."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "MMA gym",
+      "search": "MMA gym",
+      "osmTags": [
+        "sport=martial_arts"
+      ]
+    }
   },
   {
     "id": "mountain-biking",
@@ -65477,7 +66371,16 @@
       "Week 2: Drill looking through corners toward the trail exit—your bike follows your eyes.",
       "Week 3: Practice lifting your front wheel smoothly over small tree roots and logs.",
       "Week 4: Learn trail etiquette and basic chain-cleaning/lube care after muddy rides."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "MTB trail center or forest trails",
+      "search": "mountain bike trails",
+      "osmTags": [
+        "sport=mtb",
+        "route=mtb"
+      ]
+    }
   },
   {
     "id": "mountaineering",
@@ -65623,7 +66526,15 @@
       "Week 2: Drill staying light on the balls of your feet and pulling kicks back to stance fast.",
       "Week 3: Learn calm defensive checks (raising shin to elbow) during slow partner drills.",
       "Week 4: Focus on staying loose, smiling, and breathing through every combination."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Muay Thai gym",
+      "search": "muay thai gym",
+      "osmTags": [
+        "sport=muay_thai"
+      ]
+    }
   },
   {
     "id": "netball",
@@ -65696,7 +66607,15 @@
       "Week 2: Rotate through Center, Wing Attack, and Goal Defense to feel every zone's rules.",
       "Week 3: Practice crisp bounce passes and shoulder passes to beat tall defenders.",
       "Week 4: Spend 10 minutes practicing relaxed one-handed high-arc shots off a wall or hoop."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Netball court or club",
+      "search": "netball court club",
+      "osmTags": [
+        "sport=netball"
+      ]
+    }
   },
   {
     "id": "obstacle-racing",
@@ -65842,7 +66761,15 @@
       "Week 2: Practice 'alligator eyes' sighting—lift goggles just above water before rolling to breathe.",
       "Week 3: Learn to check tide tables, wind chop, and local water-quality advisories before leaving home.",
       "Week 4: Always pack a warm drink, hat, and easy-to-pull-on layers for gradual afterdrop rewarming."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Designated lake, bay, or swim beach",
+      "search": "open water swimming beach",
+      "osmTags": [
+        "leisure=swimming_area"
+      ]
+    }
   },
   {
     "id": "paddleboarding",
@@ -65878,6 +66805,10 @@
       "Quick-dry swimwear, water, and waterproof phone pouch"
     ],
     "resources": [
+      {
+        "label": "SUP Connect",
+        "url": "https://www.supconnect.com/"
+      },
       {
         "label": "Standup paddleboarding (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Standup_paddleboarding"
@@ -65915,7 +66846,16 @@
       "Week 2: Face the blade angle forward cleanly and use torso rotation rather than tired arms.",
       "Week 3: Practice falling flat away from the board safely and climbing back on from deep water.",
       "Week 4: Always launch into the wind first so the trip back home feels effortless."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Calm lake, coast, or SUP rental",
+      "search": "paddleboard SUP rental",
+      "osmTags": [
+        "sport=paddleboarding",
+        "amenity=boat_rental"
+      ]
+    }
   },
   {
     "id": "padel",
@@ -66061,7 +67001,15 @@
       "Week 2: Spend time mastering ground-handling kiting on flat windy grass—it builds effortless wing feel.",
       "Week 3: Study local valley winds, rotor turbulence behind ridges, and cloud-base development.",
       "Week 4: Always run your pre-flight buddy check (helmet, buckles, lines, wind, airspace)."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Paragliding school or launch hill",
+      "search": "paragliding school",
+      "osmTags": [
+        "sport=paragliding"
+      ]
+    }
   },
   {
     "id": "paramotoring",
@@ -66134,7 +67082,13 @@
       "Week 2: Log dozens of calm kiting hours so forward and reverse launches feel intuitive.",
       "Week 3: Drill engine-out landing patterns and always fly within glide reach of safe open fields.",
       "Week 4: Review local airspace maps, noise etiquette over homes, and propeller-safety protocols."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Paramotor school or airfield",
+      "search": "paramotoring school",
+      "osmTags": []
+    }
   },
   {
     "id": "parkour",
@@ -66170,6 +67124,10 @@
       "Comfortable flexible joggers or shorts"
     ],
     "resources": [
+      {
+        "label": "Parkour Earth",
+        "url": "https://parkour.earth/"
+      },
       {
         "label": "Parkour (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Parkour"
@@ -66207,7 +67165,15 @@
       "Week 2: Check every obstacle physically for wet moss, loose bricks, or rusted bolts first.",
       "Week 3: Drill lazy vaults and safety step-vaults cleanly over a solid waist-high bar.",
       "Week 4: Attend a beginner-friendly community parkour jam—experienced traceurs prioritize safety."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Parkour park, plaza, or gym",
+      "search": "parkour gym park",
+      "osmTags": [
+        "sport=parkour"
+      ]
+    }
   },
   {
     "id": "pickleball",
@@ -66280,7 +67246,15 @@
       "Week 2: Watch a short Selkirk TV or Primetime Pickleball primer on third-shot drops.",
       "Week 3: Practice keeping track of the three-number doubles score cleanly aloud.",
       "Week 4: Arrive at a new park open-play night—rotate paddles in the rack and meet neighbors."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Pickleball court",
+      "search": "pickleball court",
+      "osmTags": [
+        "sport=pickleball"
+      ]
+    }
   },
   {
     "id": "pickup-basketball",
@@ -66316,6 +67290,10 @@
       "Optional outdoor rubber basketball (~€20–30)"
     ],
     "resources": [
+      {
+        "label": "FIBA Basketball",
+        "url": "https://www.fiba.basketball/"
+      },
       {
         "label": "Basketball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Basketball"
@@ -66353,7 +67331,15 @@
       "Week 2: Work on setting clean screens and cutting toward the rim off the ball.",
       "Week 3: Shoot 50 relaxed mid-range bank shots focusing on balanced knees and soft follow-through.",
       "Week 4: Learn your court's friendly check-ball, self-call foul, and win-by-2 unwritten rules."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Basketball court",
+      "search": "basketball court",
+      "osmTags": [
+        "sport=basketball"
+      ]
+    }
   },
   {
     "id": "pool-and-snooker",
@@ -66389,6 +67375,10 @@
       "Optional personal two-piece cue later"
     ],
     "resources": [
+      {
+        "label": "WPBSA Snooker",
+        "url": "https://wpbsa.com/"
+      },
       {
         "label": "Cue sports (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Cue_sports"
@@ -66426,7 +67416,16 @@
       "Week 2: Stop hitting hard—aim smooth, controlled medium-speed shots so pockets play 'wider'.",
       "Week 3: Experiment with slight top-spin (follow) and back-spin (draw) on straight center shots.",
       "Week 4: Try a relaxed frame of snooker on a bigger table to feel how crisp alignment pays off."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Pool hall or snooker club",
+      "search": "pool hall snooker club",
+      "osmTags": [
+        "sport=billiards",
+        "sport=snooker"
+      ]
+    }
   },
   {
     "id": "powerlifting",
@@ -66462,6 +67461,10 @@
       "Flat rigid shoes and training log"
     ],
     "resources": [
+      {
+        "label": "IPF Powerlifting",
+        "url": "https://www.powerlifting.sport/"
+      },
       {
         "label": "Powerlifting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Powerlifting"
@@ -66499,7 +67502,16 @@
       "Week 2: Film one side-view working set weekly on your phone to verify bar path and depth.",
       "Week 3: Practice paused bench presses (1 second motionless on chest) for rock-solid control.",
       "Week 4: Consider visiting a local non-competitive mock meet or powerlifting club—famously welcoming crowds."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Strength or powerlifting gym",
+      "search": "powerlifting gym",
+      "osmTags": [
+        "leisure=fitness_centre",
+        "sport=weightlifting"
+      ]
+    }
   },
   {
     "id": "petanque",
@@ -66645,7 +67657,15 @@
       "Week 2: Practice eating one small snack every 45 minutes so long rides never end in a bonk.",
       "Week 3: Try your first beginner-friendly local 'no-drop' club café ride to learn group signals.",
       "Week 4: Learn to wipe your chain clean and lube it every ~200 km for silent smooth shifting."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Local cycling club or road routes",
+      "search": "cycling club bike shop",
+      "osmTags": [
+        "shop=bicycle"
+      ]
+    }
   },
   {
     "id": "rock-climbing",
@@ -66681,6 +67701,10 @@
       "Chalk bag (optional later)"
     ],
     "resources": [
+      {
+        "label": "UIAA Safety & Standards",
+        "url": "https://www.theuiaa.org/safety/"
+      },
       {
         "label": "Rock climbing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Rock_climbing"
@@ -66718,7 +67742,16 @@
       "Week 2: Trust your feet completely—climb straight-armed and keep hips close into the wall.",
       "Week 3: Practice lowering your partner smoothly with calm two-hand control.",
       "Week 4: Consider joining a supervised gym-to-crag outdoor taster day with certified guides."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Climbing gym or outdoor crag",
+      "search": "rock climbing wall crag",
+      "osmTags": [
+        "sport=climbing",
+        "leisure=climbing"
+      ]
+    }
   },
   {
     "id": "roller-derby",
@@ -66791,7 +67824,15 @@
       "Week 2: Master crossing feet smoothly inside the curved track apex.",
       "Week 3: Try volunteering as a non-skating official (NSO) at a local bout to absorb game strategy fast.",
       "Week 4: Work on low hip stability and clean communication calls inside a tripod wall."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Roller derby league or rink",
+      "search": "roller derby league",
+      "osmTags": [
+        "sport=roller_derby"
+      ]
+    }
   },
   {
     "id": "roller-skating",
@@ -66864,7 +67905,15 @@
       "Week 2: Learn controlled 'falling small' onto knee pads so fear stops holding your posture stiff.",
       "Week 3: Practice staggering your feet (scissor stance) over tiny cracks and twigs outdoors.",
       "Week 4: Add a favorite playlist and learn your first smooth 180-degree transition turn."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Roller rink or smooth park path",
+      "search": "roller skating rink",
+      "osmTags": [
+        "sport=roller_skating"
+      ]
+    }
   },
   {
     "id": "roundnet",
@@ -66974,6 +68023,10 @@
     ],
     "resources": [
       {
+        "label": "World Rowing",
+        "url": "https://worldrowing.com/"
+      },
+      {
         "label": "Rowing (sport) (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Rowing_(sport)"
       },
@@ -67010,7 +68063,15 @@
       "Week 2: Slow your recovery slide down so the boat glides forward cleanly between strokes.",
       "Week 3: Practice feathering the oar blade smoothly with relaxed fingers rather than death-gripping.",
       "Week 4: Log a relaxed 2,000 m benchmark row on a gym erg to watch efficiency improve over months."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Rowing club or boathouse",
+      "search": "rowing club boathouse",
+      "osmTags": [
+        "sport=rowing"
+      ]
+    }
   },
   {
     "id": "rugby",
@@ -67046,6 +68107,10 @@
       "Durable jersey/shorts that can handle grabbing"
     ],
     "resources": [
+      {
+        "label": "World Rugby",
+        "url": "https://www.world.rugby/"
+      },
       {
         "label": "Rugby union (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Rugby_union"
@@ -67083,7 +68148,16 @@
       "Week 2: Practice running onto the ball at pace rather than standing flat-footed waiting for a pass.",
       "Week 3: Try touch rugby on off-nights to sharpen spatial passing without extra impact.",
       "Week 4: Always follow club concussion protocols—sit out and get checked after any head knock."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Rugby club or pitch",
+      "search": "rugby club",
+      "osmTags": [
+        "sport=rugby_union",
+        "sport=rugby_league"
+      ]
+    }
   },
   {
     "id": "sailing",
@@ -67119,6 +68193,10 @@
       "Club-loaned PFD and boat berth as crew"
     ],
     "resources": [
+      {
+        "label": "World Sailing",
+        "url": "https://www.sailing.org/"
+      },
       {
         "label": "Sailing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Sailing"
@@ -67156,7 +68234,16 @@
       "Week 2: Learn the points of sail (close-hauled, beam reach, broad reach, run) on paper.",
       "Week 3: Practice tying a bowline and cleat hitch blindly in 10 seconds at home.",
       "Week 4: Always read tide tables and shipping-channel right-of-way rules before leaving the dock."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Sailing club or marina",
+      "search": "sailing club marina",
+      "osmTags": [
+        "sport=sailing",
+        "leisure=marina"
+      ]
+    }
   },
   {
     "id": "scrambling",
@@ -67302,7 +68389,16 @@
       "Week 2: Check air gauge automatically every 5 minutes and run BWRAF buddy checks every single dive.",
       "Week 3: Focus on slow relaxed frog-kicks and breath-controlled hovering off the fragile reef floor.",
       "Week 4: Always respect the minimum 18–24 hour no-fly buffer after diving."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Dive center or open-water site",
+      "search": "scuba diving center",
+      "osmTags": [
+        "sport=scuba_diving",
+        "shop=scuba_diving"
+      ]
+    }
   },
   {
     "id": "shuffleboard",
@@ -67412,6 +68508,10 @@
     ],
     "resources": [
       {
+        "label": "World Skate",
+        "url": "https://www.worldskate.org/"
+      },
+      {
         "label": "Skateboarding (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Skateboarding"
       },
@@ -67448,7 +68548,15 @@
       "Week 2: Master rolling tic-tacs and hippy jumps to build effortless board comfort.",
       "Week 3: Try your first stationary then rolling ollies focusing on crisp pop and leveling the front foot.",
       "Week 4: Visit a quiet local skatepark early morning to practice safe pumping up gentle transitions."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Skatepark or smooth flat lot",
+      "search": "skatepark",
+      "osmTags": [
+        "sport=skateboard"
+      ]
+    }
   },
   {
     "id": "ski-touring",
@@ -67521,7 +68629,16 @@
       "Week 2: Check your region's daily avalanche bulletin even on weeks you aren't heading out.",
       "Week 3: Practice fast transceiver-search drills buried in a park or snowbank with partners.",
       "Week 4: Always pack an emergency bivy, headlamp, extra warm gloves, and clear turnaround time."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Backcountry alpine zone or guided slope",
+      "search": "ski touring area",
+      "osmTags": [
+        "piste:type=downhill",
+        "sport=skiing"
+      ]
+    }
   },
   {
     "id": "skiing",
@@ -67557,6 +68674,10 @@
       "Waterproof jacket/pants, goggles, and insulated gloves"
     ],
     "resources": [
+      {
+        "label": "FIS Skiing",
+        "url": "https://www.fis-ski.com/"
+      },
       {
         "label": "Alpine skiing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Alpine_skiing"
@@ -67594,7 +68715,16 @@
       "Week 2: Keep shins pressed gently against the front tongues of your boots—never sit backward.",
       "Week 3: Take one follow-up lesson to transition smoothly from wedge into relaxed parallel turns.",
       "Week 4: Always review slope maps, fatigue signs (last run of the day!), and cold-weather layering."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Ski resort or dry slope",
+      "search": "ski resort slope",
+      "osmTags": [
+        "piste:type=downhill",
+        "sport=skiing"
+      ]
+    }
   },
   {
     "id": "skydiving",
@@ -67667,7 +68797,16 @@
       "Week 2: Test a 2-minute indoor vertical wind-tunnel session to feel belly-flying stability cheaply.",
       "Week 3: Chat with dropzone coaches about AFF solo progression requirements and currency rules.",
       "Week 4: Always respect wind holds and cloud-ceiling delays—weather discipline keeps skydivers safe."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Drop zone or skydiving center",
+      "search": "skydiving drop zone",
+      "osmTags": [
+        "sport=skydiving",
+        "sport=parachuting"
+      ]
+    }
   },
   {
     "id": "snowboarding",
@@ -67740,7 +68879,16 @@
       "Week 2: Keep weight subtly over your lead foot—leaning back guarantees spinning out.",
       "Week 3: Practice falling cleanly with forearms crossed over chest (never catching with open palms!).",
       "Week 4: Always respect slope right-of-way rules and stop off to the side where riders uphill can see you."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Ski resort or snow park",
+      "search": "snowboarding ski resort",
+      "osmTags": [
+        "piste:type=downhill",
+        "sport=skiing"
+      ]
+    }
   },
   {
     "id": "snowshoeing",
@@ -67886,7 +69034,16 @@
       "Week 2: Use oil and a rubber band around a ball to break in a stiff new glove pocket fast.",
       "Week 3: Practice calling loudly 'I got it!' on pop flies so outfielders never collide.",
       "Week 4: Always stay hydrated and stretch hamstrings lightly before sprinting out of the batter's box."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Softball field",
+      "search": "softball field",
+      "osmTags": [
+        "sport=softball",
+        "sport=baseball"
+      ]
+    }
   },
   {
     "id": "squash",
@@ -67922,6 +69079,10 @@
       "Non-marking indoor shoes and protective eye guards"
     ],
     "resources": [
+      {
+        "label": "World Squash",
+        "url": "https://www.worldsquash.sport/"
+      },
       {
         "label": "Squash (sport) (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Squash_(sport)"
@@ -67959,7 +69120,15 @@
       "Week 2: Aim straight high drives toward the back corners—they win far more points than wild boasts.",
       "Week 3: Call 'let' immediately if uncertain about space; safety beats every single point.",
       "Week 4: Join a local club ladder/box league to meet matched partners all winter long."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Squash court or club",
+      "search": "squash court",
+      "osmTags": [
+        "sport=squash"
+      ]
+    }
   },
   {
     "id": "strength-training",
@@ -68105,7 +69274,15 @@
       "Week 2: Check wind direction, swell period, and tide charts so you show up during gentle offshore glass.",
       "Week 3: Practice slow controlled paddling with chest arched up to catch waves earlier.",
       "Week 4: Learn core lineup etiquette—never drop in on someone already riding, and never ditch your board."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Surf beach or break",
+      "search": "surf beach surf school",
+      "osmTags": [
+        "sport=surfing"
+      ]
+    }
   },
   {
     "id": "swimming",
@@ -68141,6 +69318,10 @@
       "Municipal pool pass or multi-swim card"
     ],
     "resources": [
+      {
+        "label": "World Aquatics",
+        "url": "https://www.worldaquatics.com/"
+      },
       {
         "label": "Swimming (sport) (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Swimming_(sport)"
@@ -68178,7 +69359,16 @@
       "Week 2: Slow down your kick slightly—relaxing your legs saves massive oxygen for breathing.",
       "Week 3: Try a pull buoy between your thighs to feel effortless hip roll and gliding catch.",
       "Week 4: Mix in one 4-length backstroke cool-down to open up tight desk shoulders."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Swimming pool or aquatic center",
+      "search": "swimming pool",
+      "osmTags": [
+        "leisure=swimming_pool",
+        "sport=swimming"
+      ]
+    }
   },
   {
     "id": "table-football",
@@ -68288,6 +69478,10 @@
     ],
     "resources": [
       {
+        "label": "World Taekwondo",
+        "url": "https://www.worldtaekwondo.org/"
+      },
+      {
         "label": "Taekwondo (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Taekwondo"
       },
@@ -68324,7 +69518,15 @@
       "Week 2: Drill slow chambered kicks holding a wall—balance builds far faster than flinging high.",
       "Week 3: Practice pivoting your base foot fully on roundhouse kicks so knees stay safe.",
       "Week 4: Spend 5 minutes gently stretching hip flexors and hamstrings while warm after class."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Taekwondo dojang",
+      "search": "taekwondo school",
+      "osmTags": [
+        "sport=taekwondo"
+      ]
+    }
   },
   {
     "id": "target-shooting",
@@ -68397,7 +69599,15 @@
       "Week 2: Track tight shot groups rather than bullseyes—tight groups prove repeatable form.",
       "Week 3: Pause halfway through an exhale before gently squeezing the trigger without anticipating.",
       "Week 4: Review local licensing, club probation timelines, and safe-storage laws if continuing."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Shooting range or club",
+      "search": "target shooting range",
+      "osmTags": [
+        "sport=shooting"
+      ]
+    }
   },
   {
     "id": "ten-pin-bowling",
@@ -68433,6 +69643,10 @@
       "Own bowling shoes + drilled ball only if joining leagues"
     ],
     "resources": [
+      {
+        "label": "USBC Bowling",
+        "url": "https://bowl.com/"
+      },
       {
         "label": "Tenpin bowling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tenpin_bowling"
@@ -68470,7 +69684,16 @@
       "Week 2: Keep your wrist firm and release straight off your thumb first—never muscle the ball.",
       "Week 3: Learn the 'spare system' shifting your starting board left or right for corner pins.",
       "Week 4: Try a casual no-pressure mixed social league—cheap lanes and great regular crew."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Bowling alley",
+      "search": "bowling alley",
+      "osmTags": [
+        "leisure=bowling_alley",
+        "sport=10pin"
+      ]
+    }
   },
   {
     "id": "tennis",
@@ -68506,6 +69729,10 @@
       "Flat lateral-support court trainers"
     ],
     "resources": [
+      {
+        "label": "ITF Tennis",
+        "url": "https://www.world.tennis/"
+      },
       {
         "label": "Tennis (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tennis"
@@ -68543,7 +69770,15 @@
       "Week 2: Hit softly against a flat park backboard wall for 15 minutes—best solo timing drill ever.",
       "Week 3: Practice a relaxed toss-and-tap second serve rather than swinging wildly for aces.",
       "Week 4: Join a local free ladder or park doubles meetup matched by beginner rating."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Tennis court or club",
+      "search": "tennis court",
+      "osmTags": [
+        "sport=tennis"
+      ]
+    }
   },
   {
     "id": "touch-rugby",
@@ -68616,7 +69851,15 @@
       "Week 2: Keep moving horizontally only when needed—straight lines open wider gaps for teammates.",
       "Week 3: Practice clean roll-balls (dumping smoothly between your legs) to speed up attack resets.",
       "Week 4: Call 'mine / yours' loudly on defense so gaps never open right down the middle."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Park pitch or touch rugby club",
+      "search": "touch rugby park",
+      "osmTags": [
+        "sport=rugby_union"
+      ]
+    }
   },
   {
     "id": "track-days",
@@ -69237,6 +70480,10 @@
     ],
     "resources": [
       {
+        "label": "FIVB Volleyball",
+        "url": "https://www.fivb.com/"
+      },
+      {
         "label": "Volleyball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Volleyball"
       },
@@ -69273,7 +70520,15 @@
       "Week 2: Practice calm underhand serves focusing on consistency over wild top-spin power.",
       "Week 3: Stand in a low ready base watching the hitter's shoulder direction to read shots early.",
       "Week 4: Always rotate clockwise one spot per side-out so you practice defense, setting, and hitting."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Volleyball court or beach court",
+      "search": "volleyball court",
+      "osmTags": [
+        "sport=volleyball"
+      ]
+    }
   },
   {
     "id": "wakeboarding",
@@ -69346,7 +70601,15 @@
       "Week 2: Keep weight slightly on your back foot over corners so the nose never dives underwater.",
       "Week 3: Practice gentle heel-edge and toe-edge carves smoothly across flat straightaways.",
       "Week 4: Always let go of the handle promptly on a hard edge catch—protecting shoulders beats saving a fall."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Cable park or boat marina",
+      "search": "wakeboard cable park",
+      "osmTags": [
+        "sport=wakeboarding"
+      ]
+    }
   },
   {
     "id": "walking-football",
@@ -69419,7 +70682,15 @@
       "Week 2: Check your shoulders before receiving—without sprinting, early vision becomes your superpower.",
       "Week 3: Use calm sole-of-foot traps to slow the game down and draw defenders out.",
       "Week 4: Stay for the post-match coffee chat—the social bond is half the game's magic."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Sports hall or turf pitch",
+      "search": "walking football club",
+      "osmTags": [
+        "sport=soccer"
+      ]
+    }
   },
   {
     "id": "white-water-rafting",
@@ -69492,7 +70763,16 @@
       "Week 2: Learn how guides read V-shaped water tongues (smooth clear entry lines) around boulders.",
       "Week 3: Practice swift paddle-command reflexes (forward, back, hold on) before every drop.",
       "Week 4: Always respect cold-water river temps and seasonal dam-release water levels."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Rafting outfitter or white-water river",
+      "search": "white water rafting",
+      "osmTags": [
+        "sport=rafting",
+        "sport=canoe"
+      ]
+    }
   },
   {
     "id": "windsurfing",
@@ -69565,7 +70845,15 @@
       "Week 2: Keep arms relaxed straight ('coat hangers')—let your body weight balance the breeze.",
       "Week 3: Practice sailing out across the breeze and returning smoothly before drifting downwind.",
       "Week 4: Always learn local wind-shadow hazards and carry a small whistle clipped to your vest."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Windsurfing school or windy bay",
+      "search": "windsurfing school",
+      "osmTags": [
+        "sport=windsurfing"
+      ]
+    }
   },
   {
     "id": "wrestling",
@@ -69601,6 +70889,10 @@
       "Lightweight wrestling shoes (~€45–75) and optional headgear"
     ],
     "resources": [
+      {
+        "label": "United World Wrestling",
+        "url": "https://uww.org/"
+      },
       {
         "label": "Wrestling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Wrestling"
@@ -69638,6 +70930,14 @@
       "Week 2: Drill hand-fighting and inside ties—control position before shooting into legs.",
       "Week 3: Build hip flexibility and calm mat breathing so scrambles stay relaxed instead of rushed.",
       "Week 4: Always shower promptly after mat sessions and wash training gear immediately."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Wrestling club or mat room",
+      "search": "wrestling club",
+      "osmTags": [
+        "sport=wrestling"
+      ]
+    }
   }
 ]

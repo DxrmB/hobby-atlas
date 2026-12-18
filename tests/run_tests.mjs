@@ -21,7 +21,7 @@ import {
 } from "../js/engine.js";
 import {
   EXPLORE_PAGE_SIZE, renderPresets, renderDomainStrip, renderActiveFilterPills,
-  renderCardHtml, renderListHtml, renderCatalog, renderCompareModalBody,
+  renderCardHtml, renderListHtml, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
 import { renderTriageView } from "../js/views/triage.js";
@@ -31,9 +31,9 @@ import {
   renderInterestCardHtml, renderInterestsView,
 } from "../js/views/interests.js";
 import {
-  createDirectoryFilters, formatUsd, directoryCostToAtlasTier, safeSubreddit,
-  filterDirectory, directoryToCustomHobby, renderDirectoryView,
-} from "../js/views/directory.js";
+  isValidLocation, haversineKm, formatDistance, buildOverpassQuery,
+  buildMapLinks, matchesLocationFilter,
+} from "../js/location.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"), "utf8"));
@@ -173,9 +173,9 @@ test("views render cleanly and escape untrusted content", () => {
   };
 
   const presetBox = { innerHTML: "" };
-  renderPresets(presetBox, "sp-1", state.savedPresets);
-  assert.ok(presetBox.innerHTML.includes("My &lt;Preset&gt;"));
-  assert.ok(!presetBox.innerHTML.includes("My <Preset>"));
+  renderPresets(presetBox, "zero-barrier");
+  assert.ok(presetBox.innerHTML.includes("Zero-Barrier &amp; Free"));
+  assert.ok(!presetBox.innerHTML.includes("My &lt;Preset&gt;"), "removed saved presets should not render");
 
   const domBox = { innerHTML: "" };
   renderDomainStrip(domBox, hobbies, state, "all");
@@ -184,10 +184,10 @@ test("views render cleanly and escape untrusted content", () => {
   }
 
   const pillsBox = { innerHTML: "" };
-  renderActiveFilterPills(pillsBox, { ...createDefaultFilters(), gear: "none", similarTo: "nandgame" }, hobbies);
-  assert.ok(pillsBox.innerHTML.includes("Gear: No gear needed"));
+  renderActiveFilterPills(pillsBox, { ...createDefaultFilters(), location: "anywhere", similarTo: "nandgame" }, hobbies);
+  assert.ok(pillsBox.innerHTML.includes("Do anywhere"));
   assert.ok(pillsBox.innerHTML.includes("Similar to: NandGame"));
-  assert.ok(pillsBox.innerHTML.includes("save-filter-view-btn"));
+  assert.ok(!pillsBox.innerHTML.includes("save-filter-view-btn"));
 
   const items = filterAndSortHobbies(hobbies, state, createDefaultFilters());
   const firstHobbyItem = items.find((x) => x.hobby.id === hobbies[0].id);
@@ -227,10 +227,12 @@ test("views render cleanly and escape untrusted content", () => {
 
   const benchBox = { innerHTML: "" };
   renderBenchView(benchBox, hobbies, state, "all");
-  assert.ok(benchBox.innerHTML.includes("In Progress (1)"));
-  assert.ok(benchBox.innerHTML.includes("Domain Coverage"));
+  assert.ok(benchBox.innerHTML.includes("Active ("));
   assert.ok(benchBox.innerHTML.includes("Related Suggestions"));
   assert.ok(benchBox.innerHTML.includes("data-edit-session"));
+  assert.ok(!benchBox.innerHTML.includes("Projects &amp; Milestones"), "streamlined Bench omits Projects CRUD");
+  assert.ok(!benchBox.innerHTML.includes("Gear Inventory &amp; Budget"), "streamlined Bench omits Gear Inventory CRUD");
+  assert.ok(!benchBox.innerHTML.includes("Streak-Free Mode"), "streamlined Bench omits streak-free toggle");
   assert.ok(!benchBox.innerHTML.includes("<script>xss</script>"));
   assert.ok(benchBox.innerHTML.includes("&lt;script&gt;xss&lt;/script&gt;"));
 
@@ -333,20 +335,16 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack
 
   const bBox = { innerHTML: "" };
   renderBenchView(bBox, hobbies, benchState, "all");
-  assert.ok(bBox.innerHTML.includes("Active Stack"));
-  assert.ok(bBox.innerHTML.includes("30-Day Hobby Mosaic"));
-  assert.ok(bBox.innerHTML.includes("Streak-Free: On"));
-  assert.ok(bBox.innerHTML.includes("Build ALU"));
-  assert.ok(bBox.innerHTML.includes("V60 dripper"));
-  assert.ok(bBox.innerHTML.includes("3 levels"));
-  assert.ok(bBox.innerHTML.includes("€120"));
+  assert.ok(bBox.innerHTML.includes("Active ("));
+  assert.ok(bBox.innerHTML.includes("12-Week Activity"));
+  assert.ok(bBox.innerHTML.includes("Shortlisted ("));
 
-  // Compare modal shows cost breakdown & momentum rows
+  // Compare modal shows venue & startup cost rows
   const cmpBox = { innerHTML: "" };
-  renderCompareModalBody(cmpBox, [byId.get("nandgame"), byId.get("speedcubing")], benchState);
+  renderCompareModalBody(cmpBox, [byId.get("nandgame"), byId.get("bouldering")], benchState);
   assert.ok(cmpBox.innerHTML.includes("Startup Cost"));
-  assert.ok(cmpBox.innerHTML.includes("Typical Week"));
-  assert.ok(cmpBox.innerHTML.includes("Skip / Borrow"));
+  assert.ok(cmpBox.innerHTML.includes("Venue"));
+  assert.ok(cmpBox.innerHTML.includes("Required ("));
 
   // Context-aware picker prefers active/shortlisted stack when available
   const pick = pickContextHobby(hobbies, benchState, createDefaultFilters(), { maxTime: 60, preferStack: true });
@@ -366,7 +364,7 @@ test("every hobby maps to a valid inline SVG icon", () => {
 
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const dynamicIds = new Set(["drawer-timer-display", "drawer-note-input", "triage-card", "bench-session-filter", "dir-search", "int-search", "int-note-input"]);
+  const dynamicIds = new Set(["drawer-note-input", "triage-card", "bench-session-filter", "int-search", "int-note-input", "nearby-results"]);
   for (const rel of ["js/main.js", "js/views/catalog.js", "js/utils.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     for (const m of src.matchAll(/getElementById\("([^"]+)"\)/g)) {
@@ -375,14 +373,23 @@ test("every static getElementById in JS exists in index.html and standalone HTML
     }
   }
 
+  // Confirm removed bloat UI stays removed
+  assert.ok(!indexHtml.includes('id="directory-root"'), "hidden directory panel should be removed");
+  assert.ok(!indexHtml.includes('id="mini-timer"'), "floating mini timer should be removed");
+  assert.ok(!indexHtml.includes('id="project-modal"'), "project CRUD modal should be removed");
+  assert.ok(!indexHtml.includes('id="gear-modal"'), "gear CRUD modal should be removed");
+  assert.ok(!indexHtml.includes('id="budget-modal"'), "budget modal should be removed");
+  assert.ok(!indexHtml.includes('id="save-preset-modal"'), "save-preset modal should be removed");
+  assert.ok(indexHtml.includes('id="location-modal"'), "location modal should exist");
+
   const standalone = fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8");
   assert.ok(standalone.includes("window.__HOBBY_DATA__"));
   assert.ok(standalone.includes("window.__INTERESTS_DATA__"));
-  assert.ok(standalone.includes("window.__DIRECTORY_DATA__"));
+  assert.ok(!standalone.includes("window.__DIRECTORY_DATA__"));
   assert.ok(standalone.includes("Terracotta Design System Tokens"));
   assert.ok(standalone.includes("compare-tray"));
   assert.ok(standalone.includes("interests-root"));
-  assert.ok(standalone.includes("directory-root"));
+  assert.ok(standalone.includes("location-modal"));
 
   const out = execFileSync("python3", ["scripts/validate_catalog.py"], { cwd: ROOT, encoding: "utf8" });
   assert.match(out, new RegExp(`OK: ${hobbies.length} hobbies and ${interests.interests.length} interests validated`));
@@ -560,70 +567,79 @@ test("explore pagination, interest-boosted recommendations, saved queue, and zer
   assert.ok(freeLowPick.hobby && freeLowPick.hobby.cost === "free" && freeLowPick.hobby.energy === "low");
 });
 
-test("directory dataset, filtering, custom conversion, and view rendering", () => {
+test("location-based venue finder helpers, filtering, metadata, and sanitization", () => {
+  const byId = new Map(hobbies.map((h) => [h.id, h]));
+  const bouldering = byId.get("bouldering");
+  const climbing = byId.get("rock-climbing");
+  const chess = byId.get("lichess");
+
+  assert.equal(bouldering.location?.required, true);
+  assert.ok(bouldering.location?.osmTags.includes("sport=climbing"));
+  assert.equal(climbing.location?.required, true);
+  assert.equal(bouldering.resources[0].url, "https://www.worldclimbing.com/");
+  assert.equal(chess.location, undefined);
+
+  const withLoc = hobbies.filter((h) => h.location);
+  assert.ok(withLoc.length >= 100, `expected >= 100 location-tagged hobbies, got ${withLoc.length}`);
+
+  assert.equal(isValidLocation({ label: "Dublin", lat: 53.35, lon: -6.26 }), true);
+  assert.equal(isValidLocation({ label: "Bad", lat: 999, lon: 0 }), false);
+  assert.equal(isValidLocation(null), false);
+
+  const d = haversineKm(53.3498, -6.2603, 53.3498, -6.2450);
+  assert.ok(d > 0.5 && d < 2, `unexpected distance ${d}`);
+  assert.equal(formatDistance(0.42), "400 m");
+  assert.equal(formatDistance(3.46), "3.5 km");
+  assert.equal(formatDistance(18.7), "19 km");
+
+  const ovq = buildOverpassQuery(["sport=climbing", "bad;tag=drop table"], 53.35, -6.26, 25000);
+  assert.ok(ovq.includes('["sport"~"(^|;)climbing(;|$)"]'));
+  assert.ok(!ovq.includes("drop table"));
+
+  const links = buildMapLinks(bouldering.location, { label: "Dublin", lat: 53.35, lon: -6.26 });
+  assert.ok(links.googleMaps.startsWith("https://www.google.com/maps/search/"));
+  assert.ok(links.googleMaps.includes("Dublin"));
+  assert.ok(links.openStreetMap.includes("#map=12/53.3500/-6.2600"));
+
+  assert.equal(matchesLocationFilter(bouldering, "venue"), true);
+  assert.equal(matchesLocationFilter(bouldering, "anywhere"), false);
+  assert.equal(matchesLocationFilter(chess, "anywhere"), true);
+  assert.equal(matchesLocationFilter(chess, "venue"), false);
+
+  const sanLoc = sanitizeState({ location: { label: "Dublin, Ireland", lat: 53.3498, lon: -6.2603 } });
+  assert.equal(sanLoc.location.label, "Dublin, Ireland");
+  assert.equal(sanitizeState({ location: { lat: 200, lon: 0 } }).location, null);
+
+  const state = createDefaultState();
+  const venueOnly = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), location: "venue" });
+  assert.ok(venueOnly.some((x) => x.hobby.id === "bouldering"));
+  assert.ok(!venueOnly.some((x) => x.hobby.id === "lichess"));
+
+  const anywhereOnly = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), location: "anywhere" });
+  assert.ok(anywhereOnly.some((x) => x.hobby.id === "lichess"));
+  assert.ok(!anywhereOnly.some((x) => x.hobby.id === "bouldering"));
+
+  const nearbyHtml = renderNearbyResultsHtml({
+    status: "done",
+    venues: [{ id: "n-1", name: "Wall <Test>", address: "Main St", distanceKm: 2.3, website: "javascript:alert(1)", osmUrl: "https://www.openstreetmap.org/node/1", mapsUrl: "https://www.google.com/maps/search/?api=1&query=wall" }],
+  });
+  assert.ok(nearbyHtml.includes("Wall &lt;Test&gt;"));
+  assert.ok(!nearbyHtml.includes("javascript:alert(1)"));
+  assert.ok(nearbyHtml.includes("2.3 km"));
+});
+
+test("directory reference dataset maintains 100% atlasId coverage", () => {
   const hobbyIds = new Set(hobbies.map((h) => h.id));
   const catIds = new Set(directory.categories.map((c) => c.id));
   const tierIds = new Set(directory.tiers.map((t) => t.id));
   assert.ok(directory.hobbies.length >= 866, `expected >= 866 directory hobbies, got ${directory.hobbies.length}`);
   assert.equal(directory.stats.count, directory.hobbies.length);
-  assert.equal(directory.categories.length, 11);
-  assert.equal(directory.personas.length, 8);
-  assert.equal(directory.stats.free, 229);
-  assert.equal(directory.stats.medianUsd, 30);
-
   for (const h of directory.hobbies) {
     assert.ok(catIds.has(h.cat), `invalid category ${h.cat} for ${h.name}`);
     assert.ok(tierIds.has(h.tier), `invalid tier ${h.tier} for ${h.name}`);
     assert.ok(typeof h.usd === "number" && h.usd >= 0, `invalid usd for ${h.name}`);
-    if (h.atlasId) assert.ok(hobbyIds.has(h.atlasId), `broken atlasId ${h.atlasId} on ${h.name}`);
-    for (const s of h.subs || []) assert.ok(safeSubreddit(s), `unsafe subreddit ${s} on ${h.name}`);
+    assert.ok(h.atlasId && hobbyIds.has(h.atlasId), `missing or broken atlasId ${h.atlasId} on ${h.name}`);
   }
-  assert.ok(directory.hobbies.some((h) => h.subs && h.subs.length > 0));
-  assert.ok(directory.hobbies.some((h) => h.tip));
-  assert.equal(directoryCostToAtlasTier(0), "free");
-  assert.equal(directoryCostToAtlasTier(25), "low");
-  assert.equal(directoryCostToAtlasTier(50), "moderate");
-  assert.equal(directoryCostToAtlasTier(250), "high");
-  assert.equal(formatUsd(0), "Free");
-  assert.equal(formatUsd(1200), "$1,200");
-  assert.equal(safeSubreddit("javascript:alert(1)"), "");
-
-  const f = createDirectoryFilters();
-  assert.equal(filterDirectory(directory, { ...f, tier: "free" }).length, 229);
-  const pottery = filterDirectory(directory, { ...f, query: "pottery" }).find((h) => h.name === "Pottery");
-  assert.ok(pottery && pottery.tip);
-  const custom = directoryToCustomHobby(pottery, directory, "custom-test");
-  assert.equal(custom.name, "Pottery");
-  assert.equal(custom.source, "directory");
-  assert.ok(custom.firstTenMinutes.length >= 2);
-  assert.ok(custom.firstTenMinutes[0].startsWith("Budget tip:"));
-
-  const shuffled1 = filterDirectory(directory, { ...f, sort: "shuffle", seed: 42 }).map((h) => h.name);
-  const shuffled2 = filterDirectory(directory, { ...f, sort: "shuffle", seed: 42 }).map((h) => h.name);
-  assert.deepEqual(shuffled1, shuffled2);
-
-  const state = createDefaultState();
-  const nodes = {
-    "[data-dir-bars]": { innerHTML: "" },
-    "[data-dir-summary]": { textContent: "" },
-    "[data-dir-grid]": { innerHTML: "" },
-    "[data-dir-more-wrap]": { innerHTML: "" },
-  };
-  const dirBox = { innerHTML: "", querySelector: (sel) => nodes[sel] || null };
-  renderDirectoryView(dirBox, directory, { ...f, persona: "The Maker", cats: ["craft", "maker"] }, state);
-  assert.ok(dirBox.innerHTML.includes("The Maker"));
-  assert.ok(dirBox.innerHTML.includes("Offsets"));
-  assert.ok(dirBox.innerHTML.includes("data-dir-layout"));
-  assert.equal(filterDirectory(directory, { ...f, persona: "The Maker", cats: ["craft", "maker"] }).length, 177);
-  assert.equal(nodes["[data-dir-summary]"].textContent, "");
-  assert.ok(!dirBox.innerHTML.includes("hobbies ·"));
-  assert.ok(!dirBox.innerHTML.includes("dir-bar-n"));
-  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("dir-row"));
-  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("data-dir-open"));
-  assert.ok(nodes["[data-dir-more-wrap]"].innerHTML.includes("data-dir-more"));
-
-  renderDirectoryView(dirBox, directory, { ...f, layout: "grid", cats: ["craft", "maker"] }, state);
-  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("dir-card"));
 });
 
 test("all CSS custom properties and service worker assets are valid", () => {
@@ -674,14 +690,16 @@ test("local static HTTP server serves core app assets with HTTP 200", async () =
     const paths = [
       "/index.html", "/manifest.json", "/sw.js",
       "/styles/tokens.css", "/styles/layout.css", "/styles/components.css",
-      "/js/main.js", "/js/icons.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/interests.js", "/js/views/directory.js",
-      "/data/hobbies.json", "/data/interests.json", "/data/directory.json",
+      "/js/main.js", "/js/icons.js", "/js/location.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/interests.js",
+      "/data/hobbies.json", "/data/interests.json",
     ];
     for (const p of paths) {
       const r = await fetch(`http://127.0.0.1:${port}${p}`);
       assert.equal(r.status, 200, `Expected 200 for ${p}`);
+      await r.arrayBuffer();
     }
   } finally {
+    server.closeAllConnections?.();
     await new Promise((resolve) => server.close(resolve));
   }
 });

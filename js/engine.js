@@ -1,4 +1,5 @@
 import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, LEARNING_CURVE_ORDER } from "./utils.js";
+import { matchesLocationFilter } from "./location.js";
 
 export const QUICK_PRESETS = [
   { id: "zero-barrier", label: "Zero-Barrier & Free", desc: "Free, zero commitment, quick setup", patch: { cost: "free", commitment: "zero", setup: "quick", session: "all", learningCurve: "all", setting: "all", energy: "all", ceiling: "all" } },
@@ -596,6 +597,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
         if (!findSharedGearMatches(h, allHobbies, state, ownedGearCtx).ownedReady) continue;
       } else if (classifyGear(h) !== filters.gear) continue;
     }
+    if (filters.location && filters.location !== "all" && !matchesLocationFilter(h, filters.location)) continue;
 
     if (filters.social === "solo" && h.social === "group") continue;
     if (filters.social === "group" && h.social === "solo") continue;

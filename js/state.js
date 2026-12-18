@@ -6,6 +6,7 @@ const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-d
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
 const VALID_LEVELS = new Set(["low", "medium", "high"]);
 const VALID_CEILINGS = new Set(["casual", "deep", "infinite"]);
+const VALID_LOCATION_MODES = new Set(["all", "anywhere", "venue", "has-nearby"]);
 
 function setupMinutesToBucket(mins) {
   const n = Number(mins);
@@ -58,6 +59,7 @@ export function createDefaultState() {
     savedPresets: [],
     cozyMode: false,
     hobbyBudget: null,
+    location: null,
     ratings: {},
     notes: {},
     stepsDone: {},
@@ -88,6 +90,7 @@ export function createDefaultFilters() {
     setting: "all",
     cost: "all",
     gear: "all",
+    location: "all",
     social: "all",
     commitment: "all",
     energy: "all",
@@ -243,6 +246,20 @@ export function sanitizeState(raw) {
   const parsedBudget = raw.hobbyBudget !== null && raw.hobbyBudget !== "" && Number.isFinite(Number(raw.hobbyBudget)) && Number(raw.hobbyBudget) >= 0
     ? Number(raw.hobbyBudget)
     : null;
+  let location = null;
+  if (raw.location && typeof raw.location === "object") {
+    const lat = Number(raw.location.lat);
+    const lon = Number(raw.location.lon);
+    if (Number.isFinite(lat) && Number.isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+      location = {
+        label: typeof raw.location.label === "string" && raw.location.label.trim()
+          ? raw.location.label.trim().slice(0, 80)
+          : `${lat.toFixed(2)}, ${lon.toFixed(2)}`,
+        lat: Number(lat.toFixed(5)),
+        lon: Number(lon.toFixed(5)),
+      };
+    }
+  }
   const rawLayout = raw.viewLayout;
   const viewLayout = (rawLayout === "list" || rawLayout === "compact" || rawLayout === "table") ? "list" : "grid";
   return {
@@ -260,6 +277,7 @@ export function sanitizeState(raw) {
     savedPresets,
     cozyMode: raw.cozyMode === true,
     hobbyBudget: parsedBudget,
+    location,
     ratings: raw.ratings && typeof raw.ratings === "object" ? { ...raw.ratings } : {},
     notes: raw.notes && typeof raw.notes === "object" ? { ...raw.notes } : {},
     stepsDone: raw.stepsDone && typeof raw.stepsDone === "object" ? { ...raw.stepsDone } : {},
@@ -321,7 +339,8 @@ export function applyUrlToFilters(filters) {
     if (params.get("domain")) filters.domain = params.get("domain");
     if (params.get("setting")) filters.setting = params.get("setting");
     if (params.get("cost")) filters.cost = params.get("cost");
-    if (params.get("gear")) filters.gear = params.get("gear");
+    const locParam = params.get("loc");
+    if (locParam && VALID_LOCATION_MODES.has(locParam)) filters.location = locParam;
     if (params.get("social")) filters.social = params.get("social");
     if (params.get("commitment")) filters.commitment = params.get("commitment");
     if (params.get("energy")) filters.energy = params.get("energy");
@@ -367,6 +386,7 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.setting !== "all") params.set("setting", filters.setting);
     if (filters.cost !== "all") params.set("cost", filters.cost);
     if (filters.gear && filters.gear !== "all") params.set("gear", filters.gear);
+    if (filters.location && filters.location !== "all") params.set("loc", filters.location);
     if (filters.social !== "all") params.set("social", filters.social);
     if (filters.commitment !== "all") params.set("commitment", filters.commitment);
     if (filters.energy !== "all") params.set("energy", filters.energy);

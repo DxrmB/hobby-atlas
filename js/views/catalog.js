@@ -1,25 +1,20 @@
 import {
-  DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS, COMMITMENT_LABELS, GEAR_LABELS,
+  DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS,
   SETUP_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_LABELS, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, CEILING_LABELS, PROJECT_STATUS_LABELS,
-  escapeHtml, safeUrl, domainColor, formatTimer, formatShortDate, formatEur,
+  LEARNING_CURVE_LABELS, CEILING_LABELS,
+  escapeHtml, safeUrl, domainColor, formatShortDate,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
-import {
-  QUICK_PRESETS, getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum,
-  getOwnedGearContext, findSharedGearMatches,
-} from "../engine.js";
+import { isValidLocation, buildMapLinks, formatDistance } from "../location.js";
+import { QUICK_PRESETS, getHobbyCostBreakdown } from "../engine.js";
 
 export const EXPLORE_PAGE_SIZE = 48;
 
-export function renderPresets(container, activePresetId, savedPresets = []) {
+export function renderPresets(container, activePresetId, _savedPresets = []) {
   const builtInHtml = QUICK_PRESETS.map(
     (p) => `<button class="chip ${activePresetId === p.id ? "active" : ""}" data-preset="${escapeHtml(p.id)}" title="${escapeHtml(p.desc)}">${escapeHtml(p.label)}</button>`
   ).join("");
-  const savedHtml = savedPresets.map(
-    (p) => `<span class="chip saved-preset-chip ${activePresetId === p.id ? "active" : ""}"><button type="button" style="background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit" data-saved-preset="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button><button type="button" class="preset-del" data-delete-preset="${escapeHtml(p.id)}" title="Delete saved view" aria-label="Delete ${escapeHtml(p.label)}">✕</button></span>`
-  ).join("");
-  container.innerHTML = builtInHtml + savedHtml + `<button class="btn btn-ghost btn-sm" id="reset-filters-inline">Reset</button>`;
+  container.innerHTML = builtInHtml + `<button class="btn btn-ghost btn-sm" id="reset-filters-inline">Reset</button>`;
 }
 
 export function renderDomainStrip(container, _allHobbies, _state, activeDomain) {
@@ -49,9 +44,12 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.domain !== "all") pills.push({ key: "domain", label: filters.domain });
   if (filters.setting !== "all") pills.push({ key: "setting", label: SETTING_LABELS[filters.setting] || filters.setting });
   if (filters.cost !== "all") pills.push({ key: "cost", label: `Cost: ${filters.cost}` });
-  if (filters.gear && filters.gear !== "all") pills.push({ key: "gear", label: `Gear: ${GEAR_LABELS[filters.gear] || filters.gear}` });
+  if (filters.location && filters.location !== "all") {
+    const locLabels = { anywhere: "Do anywhere", venue: "Needs a venue", "has-nearby": "Find Nearby ready" };
+    pills.push({ key: "location", label: locLabels[filters.location] || filters.location });
+  }
   if (filters.social !== "all") pills.push({ key: "social", label: `Social: ${filters.social}` });
-  if (filters.commitment !== "all") pills.push({ key: "commitment", label: COMMITMENT_LABELS[filters.commitment] || filters.commitment });
+  if (filters.commitment !== "all") pills.push({ key: "commitment", label: `Commitment: ${filters.commitment}` });
   if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${filters.energy}` });
   if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Mental: ${filters.mentalLoad}` });
   if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
@@ -64,16 +62,12 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
     pills.push({ key: "similarTo", label: `Similar to: ${src ? src.name : filters.similarTo}` });
   }
 
-  const pillsHtml = pills.map(
+  container.innerHTML = pills.map(
     (p) => `<button class="chip active" data-clear-filter="${escapeHtml(p.key)}" title="Remove filter">${escapeHtml(p.label)} ✕</button>`
   ).join("");
-  const saveBtn = pills.length > 0 && !filters.preset
-    ? `<button type="button" class="btn btn-sm" id="save-filter-view-btn">+ Save View</button>`
-    : "";
-  container.innerHTML = pillsHtml + saveBtn;
 }
 
-export function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
+export function renderCardHtml(item, state) {
   const { hobby: h, quizMatch, affinity } = item;
   const isStarred = state.shortlisted.includes(h.id);
   const isActive = (state.active || []).includes(h.id);
@@ -85,10 +79,7 @@ export function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
   const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}%</span>` : "";
   const activeBadge = isActive ? `<span class="badge badge-active">Active</span>` : "";
   const costBadge = h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
-  const shared = gearCtx ? findSharedGearMatches(h, allHobbies || [], state, gearCtx) : null;
-  const ownedGearBadge = shared && (shared.hasExplicitOwned || shared.matched.length > 0)
-    ? `<span class="badge badge-owned" title="Shared gear: ${escapeHtml(shared.matched.join(", ") || "owned")}">Gear ready</span>`
-    : "";
+  const venueBadge = h.location?.required ? `<span class="badge badge-venue" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>` : "";
   const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
 
   return `
@@ -114,10 +105,10 @@ export function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
           <div class="card-meta">
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
+            ${venueBadge}
             ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
             ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
             ${h.learningCurve && h.skillCeiling ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
-            ${ownedGearBadge}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
           </div>
           <div class="card-actions">
@@ -130,7 +121,7 @@ export function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
     </article>`;
 }
 
-export function renderListHtml(items, state, gearCtx = null, allHobbies = null) {
+export function renderListHtml(items, state) {
   const showMatch = Boolean(state.quiz);
   const rows = items.map(({ hobby: h, quizMatch }) => {
     const isStarred = state.shortlisted.includes(h.id);
@@ -150,12 +141,9 @@ export function renderListHtml(items, state, gearCtx = null, allHobbies = null) 
     if (h.commitment === "light") effortNotes.push("Routine");
     else if (h.commitment === "ongoing") effortNotes.push("Ongoing");
 
-    const shared = gearCtx ? findSharedGearMatches(h, allHobbies || [], state, gearCtx) : null;
     const statusChips = [];
     if (isActive) statusChips.push(`<span class="list-tag is-active">Active</span>`);
-    if (shared && (shared.hasExplicitOwned || shared.matched.length > 0)) {
-      statusChips.push(`<span class="list-tag is-owned" title="Shared gear: ${escapeHtml(shared.matched.join(", ") || "owned")}">Gear ready</span>`);
-    }
+    if (h.location?.required) statusChips.push(`<span class="list-tag" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>`);
     if (rating) statusChips.push(`<span class="list-tag is-rating tabular">★ ${rating}/5</span>`);
     if (showMatch && quizMatch) {
       statusChips.push(`<span class="badge badge-match tabular" title="${escapeHtml((quizMatch.reasons || []).join(" · "))}">${quizMatch.score}%</span>`);
@@ -216,7 +204,7 @@ export function renderListHtml(items, state, gearCtx = null, allHobbies = null) 
     </div>`;
 }
 
-export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = [], limit = null, moreEl = null) {
+export function renderCatalog(gridEl, emptyEl, items, state, _allHobbies = [], limit = null, moreEl = null) {
   if (items.length === 0) {
     gridEl.innerHTML = "";
     gridEl.className = "hobby-grid";
@@ -226,14 +214,12 @@ export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = [], li
   }
   emptyEl.classList.add("hidden");
   const visibleItems = Number.isFinite(limit) && limit > 0 ? items.slice(0, limit) : items;
-  const hasGearSignals = (state.gearInventory || []).some((g) => g.status === "owned") || (state.active || []).length > 0 || (state.tried || []).length > 0;
-  const gearCtx = hasGearSignals ? getOwnedGearContext(allHobbies.length ? allHobbies : items.map((x) => x.hobby), state) : null;
   if (state.viewLayout === "list") {
     gridEl.className = "";
-    gridEl.innerHTML = renderListHtml(visibleItems, state, gearCtx, allHobbies);
+    gridEl.innerHTML = renderListHtml(visibleItems, state);
   } else {
     gridEl.className = "hobby-grid";
-    gridEl.innerHTML = visibleItems.map((it) => renderCardHtml(it, state, gearCtx, allHobbies)).join("");
+    gridEl.innerHTML = visibleItems.map((it) => renderCardHtml(it, state)).join("");
   }
   if (moreEl) {
     const remaining = items.length - visibleItems.length;
@@ -253,7 +239,41 @@ export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = [], li
   }
 }
 
-export function renderDetailDrawer(hobby, allHobbies, state, timerState, interestsData = null) {
+export function renderNearbyResultsHtml(nearbyState) {
+  if (!nearbyState) return "";
+  if (nearbyState.status === "loading") {
+    return `<p class="nearby-msg">Searching OpenStreetMap nearby…</p>`;
+  }
+  if (nearbyState.status === "error") {
+    return `<p class="nearby-msg is-err">${escapeHtml(nearbyState.message || "Could not load nearby venues right now. Use the map links above instead.")}</p>`;
+  }
+  if (nearbyState.status === "done") {
+    const venues = nearbyState.venues || [];
+    if (!venues.length) {
+      return `<p class="nearby-msg">No matching venues found within 25 km on OpenStreetMap. Try Google Maps or OpenStreetMap links above.</p>`;
+    }
+    return `<div class="nearby-list">${venues.map((v) => {
+      const siteUrl = safeUrl(v.website);
+      const osmUrl = safeUrl(v.osmUrl);
+      const mapsUrl = safeUrl(v.mapsUrl);
+      const linkHref = siteUrl || mapsUrl || osmUrl;
+      return `
+        <div class="nearby-row">
+          <div class="nearby-row-main">
+            ${linkHref ? `<a class="nearby-name" href="${escapeHtml(linkHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.name)} ↗</a>` : `<span class="nearby-name">${escapeHtml(v.name)}</span>`}
+            ${v.address ? `<span class="nearby-addr">${escapeHtml(v.address)}</span>` : ""}
+          </div>
+          <div class="nearby-row-right">
+            <span class="badge tabular">${escapeHtml(formatDistance(v.distanceKm))}</span>
+            ${mapsUrl ? `<a class="nearby-map-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" title="Open in Google Maps">Map</a>` : ""}
+          </div>
+        </div>`;
+    }).join("")}</div>`;
+  }
+  return "";
+}
+
+export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null) {
   const headerEl = document.getElementById("drawer-header-content");
   const bodyEl = document.getElementById("drawer-body");
   const footerEl = document.getElementById("drawer-footer");
@@ -267,15 +287,8 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState, interes
   const isCompared = (state.compare || []).includes(hobby.id);
   const rating = state.ratings[hobby.id] || 0;
   const note = state.notes[hobby.id] || "";
-  const doneSteps = new Set(state.stepsDone[hobby.id] || []);
-  const doneNextSteps = new Set(state.nextStepsDone?.[hobby.id] || []);
   const sessions = state.sessions.filter((s) => s.hobbyId === hobby.id);
-  const projects = (state.projects || []).filter((p) => p.hobbyId === hobby.id);
-  const gearItems = (state.gearInventory || []).filter((g) => g.hobbyId === hobby.id);
   const costInfo = getHobbyCostBreakdown(hobby);
-  const gearTiers = getHobbyGearTiers(hobby);
-  const momentum = getHobbyMomentum(hobby);
-  const shared = findSharedGearMatches(hobby, allHobbies, state);
 
   headerEl.innerHTML = `
     <div class="drawer-head-row">
@@ -290,77 +303,58 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState, interes
       </div>
     </div>`;
 
-  const stepsHtml = (hobby.firstTenMinutes || []).map((step, idx) => {
-    const checked = doneSteps.has(idx);
-    return `<li class="step-item" style="${checked ? "opacity:0.65;text-decoration:line-through" : ""}"><input type="checkbox" data-step-idx="${idx}" ${checked ? "checked" : ""} aria-label="Step ${idx + 1}" style="width:auto;margin-top:3px;cursor:pointer" /><span><strong>Step ${idx + 1}:</strong> ${escapeHtml(step)}</span></li>`;
-  }).join("");
-
-  const nextStepsHtml = momentum.nextSteps.map((step, idx) => {
-    const checked = doneNextSteps.has(idx);
-    return `<li class="step-item" style="${checked ? "opacity:0.65;text-decoration:line-through" : ""}"><input type="checkbox" data-next-step-idx="${idx}" ${checked ? "checked" : ""} aria-label="Follow-up step ${idx + 1}" style="width:auto;margin-top:3px;cursor:pointer" /><span>${escapeHtml(step)}</span></li>`;
-  }).join("");
-
-  const gearHtml = (hobby.gear || []).map((g) => `<span class="badge">${escapeHtml(g)}</span>`).join("");
-  const sharedHintHtml = shared.matched.length > 0
-    ? `<div class="shared-gear-note">Uses gear overlapping your owned/tried hobbies: <strong>${escapeHtml(shared.matched.join(", "))}</strong></div>`
-    : "";
-
-  const gearTiersHtml = `
-    <div class="gear-tiers-grid">
-      <div class="gear-tier-box is-skip">
-        <div class="gear-tier-k">Skip or borrow first</div>
-        <ul>${gearTiers.skipOrBorrow.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None</li>"}</ul>
-      </div>
-      <div class="gear-tier-box is-starter">
-        <div class="gear-tier-k">Budget starter</div>
-        <ul>${gearTiers.starter.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None</li>"}</ul>
-      </div>
-      <div class="gear-tier-box is-upgrade">
-        <div class="gear-tier-k">Worth upgrading later</div>
-        <ul>${gearTiers.upgrade.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>Optional</li>"}</ul>
-      </div>
-    </div>`;
-
-  const gearInvHtml = gearItems.length
-    ? `<div class="drawer-mini-list">${gearItems.map((g) => {
-        const href = safeUrl(g.url);
-        const nameHtml = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)} ↗</a>` : escapeHtml(g.name);
-        return `
-          <div class="drawer-mini-row">
-            <div class="drawer-mini-main">
-              <button type="button" class="mini-status-chip ${g.status === "owned" ? "is-owned" : "is-wish"}" data-gear-toggle="${escapeHtml(g.id)}" title="Toggle owned / wishlist">${g.status === "owned" ? "✓ Owned" : "Wishlist"}</button>
-              <span class="drawer-mini-title">${nameHtml}</span>
-              ${g.price !== null ? `<span class="hairline-meta tabular">${formatEur(g.price)}</span>` : ""}
-            </div>
-            <button type="button" class="icon-btn dismiss" data-gear-delete="${escapeHtml(g.id)}" title="Remove gear item" aria-label="Remove gear item">✕</button>
-          </div>`;
-      }).join("")}</div>`
-    : `<p class="drawer-empty-hint">Track tools you already own or want to buy.</p>`;
-
-  const projectsHtml = projects.length
-    ? `<div class="drawer-mini-list">${projects.map((p) => `
-        <div class="drawer-mini-row">
-          <div class="drawer-mini-main">
-            <button type="button" class="mini-status-chip is-proj-${escapeHtml(p.status)}" data-project-cycle="${escapeHtml(p.id)}" title="Cycle status">${escapeHtml(PROJECT_STATUS_LABELS[p.status] || p.status)}</button>
-            <span class="drawer-mini-title">${escapeHtml(p.title)}${p.milestone ? ` <span class="hairline-meta">· ${escapeHtml(p.milestone)}</span>` : ""}</span>
+  let nearbyHtml = "";
+  if (hobby.location) {
+    const userLoc = isValidLocation(state.location) ? state.location : null;
+    const links = buildMapLinks(hobby.location, userLoc);
+    const osmHref = safeUrl(links.openStreetMap);
+    const gmapHref = safeUrl(links.googleMaps);
+    const canQueryOsm = Boolean(userLoc && Array.isArray(hobby.location.osmTags) && hobby.location.osmTags.length);
+    const reqBadge = hobby.location.required
+      ? `<span class="badge badge-venue">Venue needed</span>`
+      : `<span class="badge">Optional venue</span>`;
+    nearbyHtml = `
+      <div class="drawer-section nearby-card">
+        <div class="nearby-head">
+          <div class="nearby-title-wrap">
+            <h3>Find Nearby</h3>
+            ${reqBadge}
           </div>
-          <button type="button" class="icon-btn dismiss" data-project-delete="${escapeHtml(p.id)}" title="Delete project" aria-label="Delete project">✕</button>
-        </div>`).join("")}</div>`
-    : `<p class="drawer-empty-hint">Add a concrete mini-project or milestone to work toward.</p>`;
+          <button type="button" class="btn btn-sm btn-ghost" data-open-location-modal="1">${userLoc ? escapeHtml(userLoc.label) : "Set location"}</button>
+        </div>
+        <p class="nearby-venue-desc">${escapeHtml(hobby.location.venue)}</p>
+        <div class="pill-group">
+          ${canQueryOsm ? `<button type="button" class="btn btn-sm btn-primary" data-find-nearby="${escapeHtml(hobby.id)}">Find near me</button>` : ""}
+          ${gmapHref ? `<a class="btn btn-sm" href="${escapeHtml(gmapHref)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
+          ${osmHref ? `<a class="btn btn-sm" href="${escapeHtml(osmHref)}" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>` : ""}
+        </div>
+        <div id="nearby-results" class="nearby-results">${renderNearbyResultsHtml(nearbyState)}</div>
+      </div>`;
+  }
 
   const resourcesHtml = (hobby.resources || []).map((r) => {
     const href = safeUrl(r.url);
     return href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : "";
   }).join("");
 
+  const gearHtml = (hobby.gear || []).map((g) => `<span class="badge">${escapeHtml(g)}</span>`).join("");
+
+  const quickPeekSteps = (hobby.firstTenMinutes || []).slice(0, 3);
+  const quickPeekHtml = quickPeekSteps.length
+    ? `<details class="drawer-peek">
+        <summary>Quick start peek (${quickPeekSteps.length} steps)</summary>
+        <ol class="drawer-peek-list">${quickPeekSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+      </details>`
+    : "";
+
   const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
   const relatedHobbies = (hobby.related || []).map((id) => hobbyById.get(id)).filter(Boolean);
   const relatedHtml = relatedHobbies.length
     ? relatedHobbies.map((rh) => {
         const metaParts = [COST_LABELS[rh.cost] || rh.cost];
-        if (rh.setup === "prep" || rh.setup === "heavy") metaParts.push(SETUP_SHORT[rh.setup] || rh.setup);
+        if (rh.location?.required) metaParts.push("Venue");
+        else if (rh.setup === "prep" || rh.setup === "heavy") metaParts.push(SETUP_SHORT[rh.setup] || rh.setup);
         else if (rh.session && rh.session !== "flexible") metaParts.push(SESSION_SHORT[rh.session] || rh.session);
-        else if (rh.learningCurve) metaParts.push(`${LEARNING_CURVE_LABELS[rh.learningCurve] || rh.learningCurve} start`);
         return `<button class="related-card" data-open-related="${escapeHtml(rh.id)}"><strong>${escapeHtml(rh.name)}</strong><span>${escapeHtml(metaParts.join(" · "))}</span></button>`;
       }).join("")
     : `<span style="color:var(--muted);font-size:0.82rem">No linked hobbies yet.</span>`;
@@ -382,88 +376,36 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState, interes
       </div>`
     : "";
 
-  const timerActive = timerState.hobbyId === hobby.id;
-  const displaySec = timerActive ? timerState.remaining : timerState.defaultMinutes * 60;
-  const elapsedSec = timerActive ? Math.max(0, timerState.totalSeconds - timerState.remaining) : 0;
-  const elapsedMins = Math.max(1, Math.round(elapsedSec / 60));
-
   const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars">★</button>`).join("");
   const sessionHistoryHtml = sessions.length
-    ? sessions.slice(0, 5).map((s) => {
-        const qtyStr = s.quantity && s.unit ? ` · ${escapeHtml(s.quantity)} ${escapeHtml(s.unit)}` : "";
-        return `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${qtyStr} ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`;
-      }).join("")
+    ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${s.note ? ` — ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
 
   bodyEl.innerHTML = `
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
-      <div class="spec-box"><div class="spec-k">Cost Tier</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
+      <div class="spec-box"><div class="spec-k">Cost to start</div><div class="spec-v">${escapeHtml(costInfo.startup)}</div></div>
+      <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
       <div class="spec-box"><div class="spec-k">Setup</div><div class="spec-v">${escapeHtml(SETUP_LABELS[hobby.setup] || hobby.setup || "Quick (<10m)")}</div></div>
-      <div class="spec-box"><div class="spec-k">Session</div><div class="spec-v">${escapeHtml(SESSION_LABELS[hobby.session] || hobby.session || "Flexible (drop-in)")}</div></div>
+      <div class="spec-box"><div class="spec-k">Session</div><div class="spec-v">${escapeHtml(SESSION_LABELS[hobby.session] || hobby.session || "Flexible")}</div></div>
       <div class="spec-box"><div class="spec-k">Learning Curve</div><div class="spec-v">${escapeHtml(LEARNING_CURVE_LABELS[hobby.learningCurve] || hobby.learningCurve || "Easy")}</div></div>
       <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(CEILING_LABELS[hobby.skillCeiling] || hobby.skillCeiling)}</div></div>
-      <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
-      <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(COMMITMENT_LABELS[hobby.commitment] || hobby.commitment)}</div></div>
-      <div class="spec-box"><div class="spec-k">Energy</div><div class="spec-v">${escapeHtml(hobby.energy)}</div></div>
-      <div class="spec-box"><div class="spec-k">Mental Load</div><div class="spec-v">${escapeHtml(hobby.mentalLoad)}</div></div>
     </div>
-    <div class="cost-breakdown-bar">
-      <div class="cost-breakdown-item"><span class="spec-k">Est. startup</span><strong class="tabular">${escapeHtml(costInfo.startup)}</strong></div>
-      <div class="cost-breakdown-item"><span class="spec-k">Est. monthly</span><strong class="tabular">${escapeHtml(costInfo.monthly)}</strong></div>
-      <div class="cost-breakdown-item cost-breakdown-wide"><span class="spec-k">Typical week</span><span>${escapeHtml(momentum.typicalWeek)}</span></div>
-      ${costInfo.note ? `<p class="cost-breakdown-note">${escapeHtml(costInfo.note)}</p>` : ""}
-    </div>
-    <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>First 10 Minutes (Action Plan)</h3><span class="tabular" style="font-size:0.75rem;color:var(--muted)">${doneSteps.size}/${(hobby.firstTenMinutes || []).length} done</span></div>
-      <ul class="step-list">${stepsHtml}</ul>
-    </div>
-    <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Beyond Day One (Weeks 2–4)</h3><span class="tabular" style="font-size:0.75rem;color:var(--muted)">${doneNextSteps.size}/${momentum.nextSteps.length} done</span></div>
-      <div class="milestone-callout"><span class="spec-k">First milestone</span><strong>${escapeHtml(momentum.firstMilestone)}</strong></div>
-      <ul class="step-list">${nextStepsHtml}</ul>
-    </div>
-    <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Timer</h3><button type="button" class="btn btn-ghost btn-sm" data-toggle-sound="1">${state.timerSound !== false ? "Sound: On" : "Sound: Off"}</button></div>
-      <div class="timer-box">
-        <div>
-          <div id="drawer-timer-display" class="timer-display tabular">${formatTimer(displaySec)}</div>
-          <div style="font-size:0.74rem;color:var(--muted)">${timerActive && timerState.running ? "Running" : "Select minutes and start"}</div>
-        </div>
-        <div class="pill-group">
-          ${[5, 10, 15, 25].map((m) => `<button class="btn btn-sm ${timerState.defaultMinutes === m && !timerActive ? "btn-primary" : ""}" data-timer-set="${m}">${m}m</button>`).join("")}
-          <button class="btn btn-sm btn-solid" data-timer-toggle="${escapeHtml(hobby.id)}">${timerActive && timerState.running ? "Pause" : "Start"}</button>
-          ${elapsedSec >= 30 ? `<button class="btn btn-sm btn-ok" data-timer-finish="${elapsedMins}">Log ${elapsedMins}m</button>` : ""}
-          ${timerActive ? `<button class="btn btn-sm" data-timer-reset="1">Reset</button>` : ""}
-        </div>
-      </div>
-    </div>
-    <div class="drawer-section">
-      <h3>Gear Breakdown</h3>
-      <div class="pill-group" style="margin-bottom:8px">${gearHtml}</div>
-      ${sharedHintHtml}
-      ${gearTiersHtml}
-    </div>
-    <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>My Gear &amp; Wishlist (${gearItems.length})</h3><button type="button" class="btn btn-sm" data-open-add-gear="${escapeHtml(hobby.id)}">+ Add Gear</button></div>
-      ${gearInvHtml}
-    </div>
-    <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Projects &amp; Milestones (${projects.length})</h3><button type="button" class="btn btn-sm" data-open-add-project="${escapeHtml(hobby.id)}">+ Add Project</button></div>
-      ${projectsHtml}
-    </div>
-    ${resourcesHtml ? `<div class="drawer-section"><h3>Links &amp; References</h3><div class="pill-group">${resourcesHtml}</div></div>` : ""}
+    ${nearbyHtml}
+    ${resourcesHtml ? `<div class="drawer-section"><h3>Guides &amp; Links</h3><div class="pill-group">${resourcesHtml}</div></div>` : ""}
+    ${gearHtml ? `<div class="drawer-section"><h3>Typical Gear</h3><div class="pill-group">${gearHtml}</div></div>` : ""}
+    ${quickPeekHtml}
     <div class="drawer-section">
       <h3>Rating &amp; Notes</h3>
       <div class="rating-row">${starsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
-      <textarea id="drawer-note-input" rows="3" placeholder="Private notes (progress, scores, links, observations)...">${escapeHtml(note)}</textarea>
+      <textarea id="drawer-note-input" rows="3" placeholder="Write a quick personal note (thoughts, local spots, links, observations)...">${escapeHtml(note)}</textarea>
     </div>
     <div class="drawer-section">
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Log (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ Log Session</button></div>
       ${sessionHistoryHtml}
     </div>
     <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Related Hobbies</h3><button class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar in Explore</button></div>
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Related Hobbies</h3><button class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar</button></div>
       <div class="related-grid">${relatedHtml}</div>
     </div>
     ${relatedInterestsHtml}
@@ -471,7 +413,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState, interes
 
   footerEl.innerHTML = `
     <div class="pill-group">
-      <button class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack (3–5 hobbies)">${isActive ? "● Active" : "○ Set Active"}</button>
+      <button class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack">${isActive ? "● Active" : "○ Set Active"}</button>
       <button class="btn btn-sm ${isPaused ? "btn-primary" : ""}" data-drawer-action="paused">${isPaused ? "⏸ Paused" : "Pause"}</button>
       <button class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
       <button class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
@@ -517,14 +459,13 @@ export function renderCompareModalBody(container, hobbies, state) {
             return `<td class="${best ? "compare-best" : ""}">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>`;
           })}
           ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
-          ${row("Monthly Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).monthly)}</td>`)}
+          ${row("Venue", (h) => `<td>${h.location ? (h.location.required ? `Required (${escapeHtml(h.location.venue)})` : `Optional (${escapeHtml(h.location.venue)})`) : "Anywhere"}</td>`)}
           ${row("Setup", (h) => {
             const best = (SETUP_ORDER[h.setup] ?? 9) === minSetup && hobbies.length > 1;
             return `<td class="${best ? "compare-best" : ""}">${escapeHtml(SETUP_LABELS[h.setup] || h.setup || "Quick (<10m)")}</td>`;
           })}
           ${row("Session", (h) => `<td>${escapeHtml(SESSION_LABELS[h.session] || h.session || "Flexible (drop-in)")}</td>`)}
           ${row("Learning Curve", (h) => `<td>${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve || "Easy")}</td>`)}
-          ${row("Typical Week", (h) => `<td>${escapeHtml(getHobbyMomentum(h).typicalWeek)}</td>`)}
           ${row("Setting", (h) => `<td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>`)}
           ${row("Commitment", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.commitment)}</td>`)}
           ${row("Physical Energy", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.energy)}</td>`)}
@@ -532,9 +473,6 @@ export function renderCompareModalBody(container, hobbies, state) {
           ${row("Social Mode", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.social)}</td>`)}
           ${row("Skill Ceiling", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.skillCeiling)}</td>`)}
           ${row("Gear", (h) => `<td>${escapeHtml((h.gear || []).join(", "))}</td>`)}
-          ${row("Skip / Borrow", (h) => `<td>${escapeHtml(getHobbyGearTiers(h).skipOrBorrow[0] || "—")}</td>`)}
-          ${row("First Step", (h) => `<td>${escapeHtml(h.firstTenMinutes?.[0] || "—")}</td>`)}
-          ${row("First Milestone", (h) => `<td>${escapeHtml(getHobbyMomentum(h).firstMilestone)}</td>`)}
           ${row("Actions", (h) => `
             <td>
               <div class="pill-group">

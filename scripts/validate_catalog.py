@@ -119,6 +119,20 @@ def main():
             errors.append(f"{hid}: firstMilestone must be a non-empty string")
         if "nextSteps" in h and (not isinstance(h["nextSteps"], list) or len(h["nextSteps"]) < 1 or not all(isinstance(x, str) and x.strip() for x in h["nextSteps"])):
             errors.append(f"{hid}: nextSteps must be a non-empty list of strings")
+        if "location" in h:
+            loc = h["location"]
+            if not isinstance(loc, dict):
+                errors.append(f"{hid}: location must be an object")
+            else:
+                if not isinstance(loc.get("required"), bool):
+                    errors.append(f"{hid}: location.required must be a boolean")
+                if not isinstance(loc.get("venue"), str) or not loc.get("venue").strip():
+                    errors.append(f"{hid}: location.venue must be a non-empty string")
+                if not isinstance(loc.get("search"), str) or not loc.get("search").strip():
+                    errors.append(f"{hid}: location.search must be a non-empty string")
+                osm_tags = loc.get("osmTags", [])
+                if not isinstance(osm_tags, list) or not all(isinstance(t, str) and re.match(r"^[a-z0-9_:]+=[a-z0-9_:*-]+$", t, re.I) for t in osm_tags):
+                    errors.append(f"{hid}: location.osmTags must be a list of key=value OSM tags")
 
     interests_count = 0
     if INTERESTS_DATA.exists():
