@@ -1,16 +1,16 @@
 import {
-  DOMAIN_META, COST_LABELS, SETTING_LABELS, escapeHtml, safeUrl,
-  formatSession, formatTimer, todayIso, showToast, triggerToastUndo,
+  DOMAIN_META, COST_LABELS, SETTING_LABELS, escapeHtml, csvCell, safeUrl,
+  formatSession, formatTimer, todayIso, playTimerChime, showToast, triggerToastUndo,
   copyToClipboard, downloadTextFile,
 } from "./utils.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, loadState,
-  saveState, UndoStack, applyUrlToFilters, syncFiltersToUrl,
+  saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl,
 } from "./state.js";
 import { QUICK_PRESETS, filterAndSortHobbies } from "./engine.js";
 import {
-  renderPresets, renderTagCloud, renderActiveFilterPills,
-  renderCatalog, renderDetailDrawer,
+  renderPresets, renderDomainStrip, renderTagCloud, renderActiveFilterPills,
+  renderCatalog, renderDetailDrawer, renderCompareModalBody,
 } from "./views/catalog.js";
 import { getTriageQueue, renderTriageView } from "./views/triage.js";
 import { getQuizDraft, renderQuizView } from "./views/quiz.js";
@@ -19,29 +19,53 @@ import { renderBenchView } from "./views/bench.js";
 let baseHobbies = [];
 let state = loadState();
 let filters = applyUrlToFilters(createDefaultFilters());
-let activeView = "explore";
+const initialUrlCtx = readUrlContext();
+let activeView = initialUrlCtx.view;
 let openHobbyId = null;
+let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
 let cmdSelectedIndex = 0;
 const undoStack = new UndoStack();
 
-const timerState = { hobbyId: null, defaultMinutes: 10, remaining: 600, running: false, intervalId: null };
+const timerState = {
+  hobbyId: null,
+  defaultMinutes: 10,
+  totalSeconds: 600,
+  remaining: 600,
+  running: false,
+  intervalId: null,
+};
 
 function allHobbies() { return [...state.custom, ...baseHobbies]; }
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
 
+function persistState() {
+  saveState(state, () => {
+    showToast("Local browser storage is full — export a JSON backup");
+  });
+}
+
+function hasActiveFilters(f) {
+  const def = createDefaultFilters();
+  return Object.keys(def).some((k) => k !== "sort" && f[k] !== def[k]);
+}
+
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   const btn = document.getElementById("theme-toggle");
-  if (btn) { btn.textContent = state.theme === "dark" ? "☀" : "☾"; btn.title = state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"; btn.setAttribute("aria-label", btn.title); }
+  if (btn) {
+    btn.textContent = state.theme === "dark" ? "☀" : "☾";
+    btn.title = state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+    btn.setAttribute("aria-label", btn.title);
+  }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = state.theme === "dark" ? "#07080a" : "#f6f6f8";
+  if (meta) meta.content = state.theme === "dark" ? "#14110f" : "#f7f1e5";
 }
 
 function mutateState(label, mutator, { toast = null, allowUndo = true } = {}) {
   if (allowUndo) undoStack.push(label, state);
   mutator(state);
-  saveState(state);
+  persistState();
   renderAll();
   if (toast) showToast(toast, allowUndo ? () => performUndo() : null);
 }
@@ -50,7 +74,7 @@ function performUndo() {
   const prev = undoStack.pop();
   if (!prev) { showToast("Nothing to undo"); return; }
   state = prev.state;
-  saveState(state);
+  persistState();
   applyTheme();
   renderAll();
   showToast(`Undid: ${prev.label}`);
@@ -70,6 +94,25 @@ function toggleListMember(listKey, hobbyId, labelAdd, labelRemove) {
   );
 }
 
+function toggleCompare(hobbyId) {
+  const h = getHobbyById(hobbyId);
+  if (!h) return;
+  const list = state.compare || [];
+  if (list.includes(hobbyId)) {
+    mutateState(`Remove ${h.name} from compare`, (s) => {
+      s.compare = (s.compare || []).filter((id) => id !== hobbyId);
+    }, { allowUndo: false });
+    return;
+  }
+  if (list.length >= 4) {
+    showToast("Comparison tray holds up to 4 hobbies");
+    return;
+  }
+  mutateState(`Add ${h.name} to compare`, (s) => {
+    s.compare = [...(s.compare || []), hobbyId];
+  }, { allowUndo: false });
+}
+
 function dismissHobby(hobbyId) {
   const h = getHobbyById(hobbyId);
   const name = h ? h.name : hobbyId;
@@ -78,10 +121,40 @@ function dismissHobby(hobbyId) {
     already ? `Restore ${name}` : `Dismiss ${name}`,
     (s) => {
       if (already) s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
-      else s.dismissed.push(hobbyId);
+      else {
+        s.dismissed.push(hobbyId);
+        s.compare = (s.compare || []).filter((x) => x !== hobbyId);
+      }
     },
     { toast: already ? `Restored "${name}"` : `Dismissed "${name}"` }
   );
+}
+
+function renderMiniTimer() {
+  const bar = document.getElementById("mini-timer");
+  const clock = document.getElementById("mini-timer-clock");
+  const nameEl = document.getElementById("mini-timer-name");
+  const toggleBtn = document.getElementById("mini-timer-toggle");
+  const logBtn = document.getElementById("mini-timer-log");
+  if (!bar || !clock || !nameEl || !toggleBtn || !logBtn) return;
+
+  if (!timerState.hobbyId) {
+    bar.classList.add("hidden");
+    return;
+  }
+  const h = getHobbyById(timerState.hobbyId);
+  if (!h) {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.classList.remove("hidden");
+  clock.textContent = formatTimer(timerState.remaining);
+  nameEl.textContent = h.name;
+  toggleBtn.textContent = timerState.running ? "Pause" : "Resume";
+  const elapsedSec = Math.max(0, timerState.totalSeconds - timerState.remaining);
+  const elapsedMins = Math.max(1, Math.round(elapsedSec / 60));
+  logBtn.classList.toggle("hidden", elapsedSec < 30);
+  logBtn.textContent = `Log ${elapsedMins}m`;
 }
 
 function stopTimerInterval() {
@@ -91,9 +164,22 @@ function stopTimerInterval() {
 }
 
 function startOrPauseTimer(hobbyId) {
-  if (timerState.hobbyId === hobbyId && timerState.running) { stopTimerInterval(); refreshDrawerIfOpen(); return; }
-  if (timerState.hobbyId !== hobbyId) { stopTimerInterval(); timerState.hobbyId = hobbyId; timerState.remaining = timerState.defaultMinutes * 60; }
-  if (timerState.remaining <= 0) timerState.remaining = timerState.defaultMinutes * 60;
+  if (timerState.hobbyId === hobbyId && timerState.running) {
+    stopTimerInterval();
+    renderMiniTimer();
+    refreshDrawerIfOpen();
+    return;
+  }
+  if (timerState.hobbyId !== hobbyId) {
+    stopTimerInterval();
+    timerState.hobbyId = hobbyId;
+    timerState.totalSeconds = timerState.defaultMinutes * 60;
+    timerState.remaining = timerState.totalSeconds;
+  }
+  if (timerState.remaining <= 0) {
+    timerState.totalSeconds = timerState.defaultMinutes * 60;
+    timerState.remaining = timerState.totalSeconds;
+  }
   timerState.running = true;
   timerState.intervalId = setInterval(() => {
     timerState.remaining -= 1;
@@ -101,22 +187,32 @@ function startOrPauseTimer(hobbyId) {
     document.title = `${formatTimer(timerState.remaining)} · ${h ? h.name : "Hobby Atlas"}`;
     const disp = document.getElementById("drawer-timer-display");
     if (disp && openHobbyId === timerState.hobbyId) disp.textContent = formatTimer(timerState.remaining);
+    renderMiniTimer();
     if (timerState.remaining <= 0) {
       const doneId = timerState.hobbyId;
+      const mins = Math.max(1, Math.round(timerState.totalSeconds / 60));
       stopTimerInterval();
+      timerState.hobbyId = null;
+      renderMiniTimer();
       refreshDrawerIfOpen();
-      showToast(`Timer complete for "${h ? h.name : "hobby"}"! Log your session.`);
-      openLogSessionModal(doneId, timerState.defaultMinutes);
+      if (state.timerSound !== false) playTimerChime();
+      showToast(`Timer complete for "${h ? h.name : "hobby"}"`);
+      openLogSessionModal(doneId, mins);
     }
   }, 1000);
+  renderMiniTimer();
   refreshDrawerIfOpen();
+  restoreFocusSelector(focusSel);
 }
 
 function resetTimer() {
   stopTimerInterval();
   timerState.hobbyId = null;
-  timerState.remaining = timerState.defaultMinutes * 60;
+  timerState.totalSeconds = timerState.defaultMinutes * 60;
+  timerState.remaining = timerState.totalSeconds;
+  renderMiniTimer();
   refreshDrawerIfOpen();
+  restoreFocusSelector(focusSel);
 }
 
 function switchView(nextView) {
@@ -134,12 +230,14 @@ function openDrawer(hobbyId) {
   renderDetailDrawer(h, allHobbies(), state, timerState);
   document.getElementById("drawer-backdrop").classList.add("open");
   document.getElementById("detail-drawer").classList.add("open");
+  syncFiltersToUrl(filters, activeView, openHobbyId);
 }
 
 function closeDrawer() {
   openHobbyId = null;
   document.getElementById("drawer-backdrop").classList.remove("open");
   document.getElementById("detail-drawer").classList.remove("open");
+  syncFiltersToUrl(filters, activeView, null);
 }
 
 function refreshDrawerIfOpen() {
@@ -149,12 +247,50 @@ function refreshDrawerIfOpen() {
   else closeDrawer();
 }
 
+function renderCompareTray() {
+  const tray = document.getElementById("compare-tray");
+  const countEl = document.getElementById("compare-count");
+  const itemsEl = document.getElementById("compare-tray-items");
+  if (!tray || !countEl || !itemsEl) return;
+
+  const byId = new Map(allHobbies().map((h) => [h.id, h]));
+  const selected = (state.compare || []).map((id) => byId.get(id)).filter(Boolean);
+  if (selected.length === 0) {
+    tray.classList.add("hidden");
+    return;
+  }
+  tray.classList.remove("hidden");
+  countEl.textContent = `${selected.length} / 4`;
+  itemsEl.innerHTML = selected.map((h) => `
+    <span class="compare-chip">
+      <span>${escapeHtml(h.name)}</span>
+      <button type="button" data-compare-remove="${escapeHtml(h.id)}" aria-label="Remove ${escapeHtml(h.name)}">✕</button>
+    </span>`).join("");
+
+  const openBtn = document.getElementById("compare-open-btn");
+  if (openBtn) openBtn.disabled = selected.length < 2;
+}
+
+function openCompareModal() {
+  const byId = new Map(allHobbies().map((h) => [h.id, h]));
+  const selected = (state.compare || []).map((id) => byId.get(id)).filter(Boolean);
+  renderCompareModalBody(document.getElementById("compare-modal-body"), selected, state);
+  const dlg = document.getElementById("compare-modal");
+  if (!dlg.open) dlg.showModal();
+}
+
+function refreshCompareModalIfOpen() {
+  const dlg = document.getElementById("compare-modal");
+  if (dlg?.open) openCompareModal();
+}
+
 function syncFilterInputsFromState() {
   const setVal = (id, v) => { const el = document.getElementById(id); if (el && el.value !== String(v)) el.value = String(v); };
   setVal("search-input", filters.query);
   setVal("filter-domain", filters.domain);
   setVal("filter-setting", filters.setting);
   setVal("filter-cost", filters.cost);
+  setVal("filter-gear", filters.gear || "all");
   setVal("filter-social", filters.social);
   setVal("filter-commitment", filters.commitment);
   setVal("filter-energy", filters.energy);
@@ -167,10 +303,38 @@ function syncFilterInputsFromState() {
   document.querySelectorAll("[data-layout]").forEach((btn) => btn.classList.toggle("active", btn.dataset.layout === state.viewLayout));
 }
 
+function captureFocusSelector() {
+  const el = document.activeElement;
+  if (!el || el === document.body) return null;
+  if (el.id) return `#${CSS.escape(el.id)}`;
+  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-saved-preset", "data-tag", "data-step-idx", "data-rate", "data-clear-filter"];
+  for (const attr of attrs) {
+    if (el.hasAttribute(attr)) {
+      const v = el.getAttribute(attr);
+      const valAttr = el.getAttribute("data-val");
+      if (valAttr !== null) return `[${attr}="${CSS.escape(v)}"][data-val="${CSS.escape(valAttr)}"]`;
+      return `[${attr}="${CSS.escape(v)}"]`;
+    }
+  }
+  return null;
+}
+
+function restoreFocusSelector(selector) {
+  if (!selector) return;
+  const active = document.activeElement;
+  if (active && active !== document.body && document.contains(active)) return;
+  try {
+    const target = document.querySelector(selector);
+    if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
+  } catch {}
+}
+
 function renderAll() {
+  const focusSel = captureFocusSelector();
   const catalog = allHobbies();
   const filtered = filterAndSortHobbies(catalog, state, filters);
-  const remainingCount = catalog.filter((h) => !state.dismissed.includes(h.id)).length;
+  const activePool = catalog.filter((h) => !state.dismissed.includes(h.id));
+  const remainingCount = activePool.length;
   const triageQueue = getTriageQueue(filtered, state);
 
   const elRem = document.getElementById("badge-explore");
@@ -182,25 +346,37 @@ function renderAll() {
   if (elBench) elBench.textContent = String(state.shortlisted.length);
   if (elDis) elDis.textContent = String(state.dismissed.length);
 
+  const statTotal = document.getElementById("stat-total");
+  const statFree = document.getElementById("stat-free");
+  const statQuick = document.getElementById("stat-quick");
+  if (statTotal) statTotal.textContent = String(remainingCount);
+  if (statFree) statFree.textContent = String(activePool.filter((h) => h.cost === "free").length);
+  if (statQuick) statQuick.textContent = String(activePool.filter((h) => Number(h.setupMinutes) <= 3).length);
+
   syncFilterInputsFromState();
-  syncFiltersToUrl(filters);
+  syncFiltersToUrl(filters, activeView, openHobbyId);
+  renderCompareTray();
+  renderMiniTimer();
+  refreshCompareModalIfOpen();
 
   if (activeView === "explore") {
-    renderPresets(document.getElementById("preset-strip"), filters.preset);
+    renderPresets(document.getElementById("preset-strip"), filters.preset, state.savedPresets || []);
+    renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
-    renderActiveFilterPills(document.getElementById("active-filters-bar"), filters);
+    renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
     renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state);
     const meta = document.getElementById("results-meta");
     if (meta) meta.textContent = `Showing ${filtered.length} of ${remainingCount} active hobbies (${state.dismissed.length} dismissed)`;
   } else if (activeView === "triage") {
-    renderTriageView(document.getElementById("triage-root"), filtered, catalog, state);
+    renderTriageView(document.getElementById("triage-root"), filtered, catalog, state, hasActiveFilters(filters));
     bindTriageTouchGestures();
   } else if (activeView === "quiz") {
     renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state);
   } else if (activeView === "bench") {
-    renderBenchView(document.getElementById("bench-root"), catalog, state);
+    renderBenchView(document.getElementById("bench-root"), catalog, state, benchSessionFilter);
   }
   refreshDrawerIfOpen();
+  restoreFocusSelector(focusSel);
 }
 
 function runTriageAction(action) {
@@ -256,7 +432,7 @@ function rollPickForMe() {
   const out = document.getElementById("pick-result");
   if (pool.length === 0) {
     currentPickId = null;
-    out.innerHTML = `<div class="empty-state">No hobbies fit those time/energy limits. Try relaxing one toggle above.</div>`;
+    out.innerHTML = `<div class="empty-state">No hobbies fit these time and energy limits. Relax one constraint above.</div>`;
     return;
   }
   const candidates = pool.length > 1 ? pool.filter((h) => h.id !== currentPickId) : pool;
@@ -264,33 +440,60 @@ function rollPickForMe() {
   currentPickId = choice.id;
 
   out.innerHTML = `
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px">
       <div class="pill-group">
         ${choice.cost === "free" ? '<span class="badge badge-free">Free</span>' : `<span class="badge">${escapeHtml(COST_LABELS[choice.cost] || choice.cost)}</span>`}
         <span class="badge">${escapeHtml(SETTING_LABELS[choice.setting] || choice.setting)}</span>
         <span class="badge tabular">${choice.setupMinutes}m setup</span>
         <span class="badge tabular">${formatSession(choice.sessionMinutes)}</span>
       </div>
-      <div><h3 style="margin:0;font-size:1.2rem">${escapeHtml(choice.name)}</h3><p style="margin:3px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(choice.tagline)}</p></div>
+      <div><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.35rem">${escapeHtml(choice.name)}</h3><p style="margin:3px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(choice.tagline)}</p></div>
       <p style="margin:0;color:var(--muted);font-size:0.84rem">${escapeHtml(choice.summary)}</p>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:0.82rem"><strong style="display:block;margin-bottom:4px;color:var(--accent)">Step 1 right now:</strong>${escapeHtml(choice.firstTenMinutes[0])}</div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;font-size:0.82rem"><strong style="display:block;margin-bottom:4px;color:var(--accent)">Step 1:</strong>${escapeHtml(choice.firstTenMinutes[0])}</div>
       <div class="pill-group" style="margin-top:4px">
-        <button class="btn btn-solid btn-sm" data-pick-open="${escapeHtml(choice.id)}">Open & Start Timer</button>
+        <button class="btn btn-solid btn-sm" data-pick-open="${escapeHtml(choice.id)}">Open &amp; Start Timer</button>
         <button class="btn btn-sm" data-pick-star="${escapeHtml(choice.id)}">★ Shortlist</button>
-        <button class="btn btn-sm btn-danger" data-pick-dismiss="${escapeHtml(choice.id)}">✕ Not for me (Re-roll)</button>
+        <button class="btn btn-sm btn-danger" data-pick-dismiss="${escapeHtml(choice.id)}">✕ Dismiss (Re-roll)</button>
       </div>
     </div>`;
 }
 
-function openLogSessionModal(hobbyId, presetMinutes = 15) {
+function openAddModal(existing = null) {
+  const form = document.getElementById("add-form");
+  form.reset();
+  document.getElementById("add-modal-title").textContent = existing ? `Edit: ${existing.name}` : "Add Custom Hobby";
+  document.getElementById("ch-edit-id").value = existing ? existing.id : "";
+  if (existing) {
+    document.getElementById("ch-name").value = existing.name || "";
+    document.getElementById("ch-tagline").value = existing.tagline || "";
+    document.getElementById("ch-domain").value = existing.domain || Object.keys(DOMAIN_META)[0];
+    document.getElementById("ch-setting").value = existing.setting || "on-screen";
+    document.getElementById("ch-cost").value = existing.cost || "free";
+    document.getElementById("ch-setup").value = String(existing.setupMinutes || 2);
+    document.getElementById("ch-commitment").value = existing.commitment || "zero";
+    document.getElementById("ch-social").value = existing.social || "solo";
+    document.getElementById("ch-energy").value = existing.energy || "low";
+    document.getElementById("ch-mental").value = existing.mentalLoad || "medium";
+    document.getElementById("ch-gear").value = (existing.gear || []).join(", ");
+    document.getElementById("ch-tags").value = (existing.tags || []).join(", ");
+    document.getElementById("ch-url").value = existing.resources?.[0]?.url || "";
+    document.getElementById("ch-summary").value = existing.summary || "";
+    document.getElementById("ch-step1").value = existing.firstTenMinutes?.[0] || "";
+  }
+  document.getElementById("add-modal").showModal();
+}
+
+function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null) {
   const h = getHobbyById(hobbyId);
-  if (!h) return;
-  document.getElementById("log-hobby-id").value = h.id;
-  document.getElementById("log-hobby-name").textContent = h.name;
-  document.getElementById("log-minutes").value = String(presetMinutes);
-  document.getElementById("log-date").value = todayIso();
-  document.getElementById("log-rating").value = String(state.ratings[h.id] || 4);
-  document.getElementById("log-note").value = "";
+  if (!h && !existingSession) return;
+  document.getElementById("log-modal-title").textContent = existingSession ? "Edit Session" : "Log Session";
+  document.getElementById("log-edit-id").value = existingSession ? existingSession.id : "";
+  document.getElementById("log-hobby-id").value = existingSession ? existingSession.hobbyId : h.id;
+  document.getElementById("log-hobby-name").textContent = h ? h.name : (existingSession?.hobbyId || "");
+  document.getElementById("log-minutes").value = String(existingSession ? existingSession.minutes : presetMinutes);
+  document.getElementById("log-date").value = existingSession ? existingSession.date : todayIso();
+  document.getElementById("log-rating").value = String(existingSession ? (existingSession.rating || 4) : (state.ratings[h.id] || 4));
+  document.getElementById("log-note").value = existingSession ? (existingSession.note || "") : "";
   document.getElementById("log-modal").showModal();
 }
 
@@ -320,17 +523,37 @@ function buildMarkdownExport(hobbiesList, heading = "Hobby Atlas Export") {
   return lines.join("\n");
 }
 
+function buildSessionsCsv() {
+  const byId = new Map(allHobbies().map((h) => [h.id, h]));
+  const header = ["date", "hobby_id", "hobby_name", "domain", "minutes", "rating", "note"].join(",");
+  const rows = state.sessions.map((s) => {
+    const h = byId.get(s.hobbyId);
+    return [
+      csvCell(s.date),
+      csvCell(s.hobbyId),
+      csvCell(h ? h.name : s.hobbyId),
+      csvCell(h ? h.domain : ""),
+      csvCell(s.minutes),
+      csvCell(s.rating || ""),
+      csvCell(s.note || ""),
+    ].join(",");
+  });
+  return [header, ...rows].join("\n");
+}
+
 function getCommandItems(query) {
   const q = query.trim().toLowerCase();
   const commands = [
-    { type: "cmd", id: "pick", label: "Pick a hobby for me", sub: "Action · Smart roulette" },
+    { type: "cmd", id: "pick", label: "Pick a hobby for right now", sub: "Action" },
     { type: "cmd", id: "view-explore", label: "Go to Explore Catalog", sub: "View" },
-    { type: "cmd", id: "view-triage", label: "Go to Rapid Triage Deck", sub: "View · Swipe & sort" },
-    { type: "cmd", id: "view-quiz", label: "Take Match Quiz", sub: "View · 7-factor scorer" },
+    { type: "cmd", id: "view-triage", label: "Go to Triage Deck", sub: "View" },
+    { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
+    { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },
-    { type: "cmd", id: "toggle-theme", label: "Toggle Dark / Light Theme", sub: "Preference" },
+    { type: "cmd", id: "shortcuts", label: "Show Keyboard Shortcuts", sub: "Help" },
+    { type: "cmd", id: "toggle-theme", label: "Toggle Light / Dark Theme", sub: "Theme" },
     { type: "cmd", id: "undo", label: "Undo Last Action", sub: "Action" },
   ];
   const hobbyMatches = allHobbies()
@@ -362,17 +585,19 @@ function executeCommandItem(item) {
     case "view-triage": switchView("triage"); break;
     case "view-quiz": switchView("quiz"); break;
     case "view-bench": switchView("bench"); break;
+    case "compare": openCompareModal(); break;
     case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
-    case "add-custom": document.getElementById("add-modal").showModal(); break;
+    case "add-custom": openAddModal(); break;
+    case "shortcuts": document.getElementById("shortcuts-modal").showModal(); break;
     case "toggle-theme": toggleTheme(); break;
     case "undo": performUndo(); break;
   }
 }
 
-function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(state); applyTheme(); }
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; persistState(); applyTheme(); }
 
 function applyPreset(presetId) {
-  const preset = QUICK_PRESETS.find((p) => p.id === presetId);
+  const preset = QUICK_PRESETS.find((p) => p.id === presetId) || (state.savedPresets || []).find((p) => p.id === presetId);
   if (!preset) return;
   filters = filters.preset === presetId ? createDefaultFilters() : { ...createDefaultFilters(), ...preset.patch, preset: presetId };
   renderAll();
@@ -381,49 +606,101 @@ function applyPreset(presetId) {
 function wireEvents() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.viewTab)));
   document.getElementById("brand-home").addEventListener("click", () => switchView("explore"));
+  document.getElementById("brand-home").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchView("explore"); } });
   document.getElementById("pick-btn").addEventListener("click", () => { rollPickForMe(); document.getElementById("pick-modal").showModal(); });
   document.getElementById("cmd-btn").addEventListener("click", () => {
     const dlg = document.getElementById("cmd-modal"), inp = document.getElementById("cmd-input");
     inp.value = ""; cmdSelectedIndex = 0; renderCommandPalette(); dlg.showModal(); inp.focus();
   });
-  document.getElementById("add-btn").addEventListener("click", () => document.getElementById("add-modal").showModal());
+  document.getElementById("add-btn").addEventListener("click", () => openAddModal());
   document.getElementById("dismissed-btn").addEventListener("click", openDismissedModal);
   document.getElementById("io-btn").addEventListener("click", openIoModal);
+  document.getElementById("shortcuts-btn").addEventListener("click", () => document.getElementById("shortcuts-modal").showModal());
   document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
-  document.getElementById("mobile-filter-btn").addEventListener("click", () => document.getElementById("filter-rail").classList.toggle("mobile-open"));
+
+  const mobileFilterBtn = document.getElementById("mobile-filter-btn");
+  mobileFilterBtn.addEventListener("click", () => {
+    const rail = document.getElementById("filter-rail");
+    const open = rail.classList.toggle("mobile-open");
+    mobileFilterBtn.setAttribute("aria-expanded", String(open));
+  });
 
   const bindFilter = (id, key, transform = (v) => v) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); filters.preset = null; renderAll(); });
   };
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
-  bindFilter("filter-cost", "cost"); bindFilter("filter-social", "social"); bindFilter("filter-commitment", "commitment");
-  bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad"); bindFilter("filter-setup", "maxSetup", Number);
-  bindFilter("filter-session", "maxSession", Number); bindFilter("filter-ceiling", "ceiling"); bindFilter("filter-status", "status");
+  bindFilter("filter-cost", "cost"); bindFilter("filter-gear", "gear"); bindFilter("filter-social", "social");
+  bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
+  bindFilter("filter-setup", "maxSetup", Number); bindFilter("filter-session", "maxSession", Number);
+  bindFilter("filter-ceiling", "ceiling"); bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
 
   document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); renderAll(); });
-  document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { state.viewLayout = btn.dataset.layout; saveState(state); renderAll(); }));
+  document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { state.viewLayout = btn.dataset.layout; persistState(); renderAll(); }));
 
   document.getElementById("preset-strip").addEventListener("click", (e) => {
     const presetBtn = e.target.closest("[data-preset]");
     if (presetBtn) { applyPreset(presetBtn.dataset.preset); return; }
+    const savedBtn = e.target.closest("[data-saved-preset]");
+    if (savedBtn) { applyPreset(savedBtn.dataset.savedPreset); return; }
+    const delBtn = e.target.closest("[data-delete-preset]");
+    if (delBtn) {
+      const id = delBtn.dataset.deletePreset;
+      mutateState("Delete saved view", (s) => {
+        s.savedPresets = (s.savedPresets || []).filter((p) => p.id !== id);
+        if (filters.preset === id) filters.preset = null;
+      }, { toast: "Removed saved view" });
+      return;
+    }
     if (e.target.closest("#reset-filters-inline")) { filters = createDefaultFilters(); renderAll(); }
+  });
+
+  document.getElementById("domain-strip").addEventListener("click", (e) => {
+    const domBtn = e.target.closest("[data-domain-chip]");
+    if (!domBtn) return;
+    const dom = domBtn.dataset.domainChip;
+    filters.domain = filters.domain === dom && dom !== "all" ? "all" : dom;
+    filters.preset = null;
+    renderAll();
   });
 
   document.getElementById("tag-cloud").addEventListener("click", (e) => {
     const chip = e.target.closest("[data-tag]");
     if (!chip) return;
     filters.tag = filters.tag === chip.dataset.tag ? null : chip.dataset.tag;
+    filters.preset = null;
     renderAll();
   });
 
   document.getElementById("active-filters-bar").addEventListener("click", (e) => {
+    if (e.target.closest("#save-filter-view-btn")) {
+      const inp = document.getElementById("preset-name-input");
+      inp.value = "";
+      document.getElementById("save-preset-modal").showModal();
+      inp.focus();
+      return;
+    }
     const btn = e.target.closest("[data-clear-filter]");
     if (!btn) return;
     const def = createDefaultFilters();
     filters[btn.dataset.clearFilter] = def[btn.dataset.clearFilter];
     filters.preset = null;
+    renderAll();
+  });
+
+  document.getElementById("save-preset-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const label = document.getElementById("preset-name-input").value.trim();
+    if (!label) return;
+    const patch = { ...filters };
+    delete patch.preset;
+    const id = `saved-${Date.now()}`;
+    mutateState(`Save view "${label}"`, (s) => {
+      s.savedPresets = [{ id, label, patch }, ...(s.savedPresets || [])].slice(0, 12);
+    }, { toast: `Saved view "${label}"` });
+    filters.preset = id;
+    document.getElementById("save-preset-modal").close();
     renderAll();
   });
 
@@ -435,6 +712,7 @@ function wireEvents() {
     if (actionBtn) {
       e.stopPropagation();
       const act = actionBtn.dataset.action;
+      if (act === "compare") toggleCompare(id);
       if (act === "star") toggleListMember("shortlisted", id, "Shortlisted", "Removed from shortlist");
       if (act === "tried") toggleListMember("tried", id, "Marked tried", "Unmarked tried");
       if (act === "dismiss") dismissHobby(id);
@@ -442,6 +720,54 @@ function wireEvents() {
     }
     openDrawer(id);
   });
+
+  document.getElementById("hobby-grid").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("button, a, input, select")) return;
+    const host = e.target.closest("[data-hobby-id]");
+    if (!host) return;
+    e.preventDefault();
+    openDrawer(host.dataset.hobbyId);
+  });
+
+  document.getElementById("compare-tray").addEventListener("click", (e) => {
+    const rem = e.target.closest("[data-compare-remove]");
+    if (rem) { toggleCompare(rem.dataset.compareRemove); return; }
+    if (e.target.closest("#compare-open-btn")) { openCompareModal(); return; }
+    if (e.target.closest("#compare-clear-btn")) {
+      mutateState("Clear comparison", (s) => { s.compare = []; }, { allowUndo: false });
+    }
+  });
+
+  document.getElementById("compare-modal-body").addEventListener("click", (e) => {
+    const rem = e.target.closest("[data-compare-remove]");
+    if (rem) { toggleCompare(rem.dataset.compareRemove); return; }
+    const openBtn = e.target.closest("[data-compare-open]");
+    if (openBtn) { document.getElementById("compare-modal").close(); openDrawer(openBtn.dataset.compareOpen); return; }
+    const starBtn = e.target.closest("[data-compare-star]");
+    if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.compareStar, "Shortlisted", "Removed from shortlist"); }
+  });
+
+  document.getElementById("compare-modal-clear").addEventListener("click", () => {
+    mutateState("Clear comparison", (s) => { s.compare = []; }, { allowUndo: false });
+    document.getElementById("compare-modal").close();
+  });
+
+  document.getElementById("mini-timer-toggle").addEventListener("click", () => {
+    if (timerState.hobbyId) startOrPauseTimer(timerState.hobbyId);
+  });
+  document.getElementById("mini-timer-log").addEventListener("click", () => {
+    if (!timerState.hobbyId) return;
+    const elapsedSec = Math.max(0, timerState.totalSeconds - timerState.remaining);
+    const mins = Math.max(1, Math.round(elapsedSec / 60));
+    const targetId = timerState.hobbyId;
+    resetTimer();
+    openLogSessionModal(targetId, mins);
+  });
+  document.getElementById("mini-timer-open").addEventListener("click", () => {
+    if (timerState.hobbyId) openDrawer(timerState.hobbyId);
+  });
+  document.getElementById("mini-timer-reset").addEventListener("click", resetTimer);
 
   document.getElementById("drawer-close").addEventListener("click", closeDrawer);
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
@@ -452,12 +778,44 @@ function wireEvents() {
     if (rateBtn) { const val = Number(rateBtn.dataset.rate); mutateState(`Rate hobby ${val}/5`, (s) => { s.ratings[openHobbyId] = s.ratings[openHobbyId] === val ? 0 : val; }, { allowUndo: false }); return; }
     const relBtn = e.target.closest("[data-open-related]");
     if (relBtn) { openDrawer(relBtn.dataset.openRelated); return; }
+    const simBtn = e.target.closest("[data-find-similar]");
+    if (simBtn) {
+      const targetId = simBtn.dataset.findSimilar;
+      closeDrawer();
+      filters = createDefaultFilters();
+      filters.similarTo = targetId;
+      switchView("explore");
+      return;
+    }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { openLogSessionModal(logBtn.dataset.openLog, 15); return; }
+    if (e.target.closest("[data-toggle-sound]")) {
+      state.timerSound = state.timerSound === false;
+      persistState();
+      refreshDrawerIfOpen();
+      return;
+    }
     const setTimerBtn = e.target.closest("[data-timer-set]");
-    if (setTimerBtn) { stopTimerInterval(); timerState.defaultMinutes = Number(setTimerBtn.dataset.timerSet); timerState.hobbyId = null; timerState.remaining = timerState.defaultMinutes * 60; refreshDrawerIfOpen(); return; }
+    if (setTimerBtn) {
+      stopTimerInterval();
+      timerState.defaultMinutes = Number(setTimerBtn.dataset.timerSet);
+      timerState.hobbyId = null;
+      timerState.totalSeconds = timerState.defaultMinutes * 60;
+      timerState.remaining = timerState.totalSeconds;
+      renderMiniTimer();
+      refreshDrawerIfOpen();
+      return;
+    }
     const toggleTimerBtn = e.target.closest("[data-timer-toggle]");
     if (toggleTimerBtn) { startOrPauseTimer(toggleTimerBtn.dataset.timerToggle); return; }
+    const finishTimerBtn = e.target.closest("[data-timer-finish]");
+    if (finishTimerBtn) {
+      const mins = Number(finishTimerBtn.dataset.timerFinish) || 1;
+      const targetId = openHobbyId;
+      resetTimer();
+      openLogSessionModal(targetId, mins);
+      return;
+    }
     if (e.target.closest("[data-timer-reset]")) resetTimer();
   });
 
@@ -475,7 +833,7 @@ function wireEvents() {
   });
 
   document.getElementById("drawer-body").addEventListener("input", (e) => {
-    if (e.target.id === "drawer-note-input" && openHobbyId) { state.notes[openHobbyId] = e.target.value; saveState(state); }
+    if (e.target.id === "drawer-note-input" && openHobbyId) { state.notes[openHobbyId] = e.target.value; persistState(); }
   });
 
   document.getElementById("drawer-footer").addEventListener("click", (e) => {
@@ -484,7 +842,12 @@ function wireEvents() {
     const act = btn.dataset.drawerAction;
     if (act === "star") toggleListMember("shortlisted", openHobbyId, "Shortlisted", "Removed from shortlist");
     if (act === "tried") toggleListMember("tried", openHobbyId, "Marked tried", "Unmarked tried");
+    if (act === "compare") toggleCompare(openHobbyId);
     if (act === "dismiss") dismissHobby(openHobbyId);
+    if (act === "edit-custom") {
+      const h = getHobbyById(openHobbyId);
+      if (h) openAddModal(h);
+    }
     if (act === "delete-custom") {
       const id = openHobbyId;
       closeDrawer();
@@ -493,6 +856,7 @@ function wireEvents() {
         s.shortlisted = s.shortlisted.filter((x) => x !== id);
         s.tried = s.tried.filter((x) => x !== id);
         s.dismissed = s.dismissed.filter((x) => x !== id);
+        s.compare = (s.compare || []).filter((x) => x !== id);
       }, { toast: "Deleted custom hobby" });
     }
   });
@@ -501,6 +865,9 @@ function wireEvents() {
     const actBtn = e.target.closest("[data-triage-act]");
     if (actBtn) { runTriageAction(actBtn.dataset.triageAct); return; }
     if (e.target.closest("[data-triage-undo]")) { performUndo(); return; }
+    if (e.target.closest("[data-triage-clear-filters]")) { filters = createDefaultFilters(); renderAll(); return; }
+    const cmp = e.target.closest("[data-triage-compare]");
+    if (cmp) { toggleCompare(cmp.dataset.triageCompare); return; }
     const det = e.target.closest("[data-triage-detail]");
     if (det) { openDrawer(det.dataset.triageDetail); return; }
     if (e.target.closest("[data-triage-reset-skipped]")) { mutateState("Restore skipped hobbies", (s) => { s.skipped = []; }); return; }
@@ -517,15 +884,65 @@ function wireEvents() {
       if (list.has(multi.dataset.val)) list.delete(multi.dataset.val); else list.add(multi.dataset.val);
       quizDraft[f] = [...list]; renderAll(); return;
     }
-    if (e.target.closest("[data-quiz-apply]")) { state.quiz = structuredClone(quizDraft); saveState(state); filters = createDefaultFilters(); filters.sort = "match"; showToast("Match profile applied—catalog ranked by fit!"); switchView("explore"); return; }
-    if (e.target.closest("[data-quiz-clear]")) { state.quiz = null; saveState(state); if (filters.sort === "match") filters.sort = "recommended"; showToast("Cleared match profile"); renderAll(); return; }
+    const cmpTop = e.target.closest("[data-quiz-compare-top]");
+    if (cmpTop) {
+      const ids = (cmpTop.dataset.topIds || "").split(",").filter(Boolean).slice(0, 4);
+      if (ids.length) {
+        mutateState("Compare top quiz matches", (s) => { s.compare = ids; }, { allowUndo: false });
+        openCompareModal();
+      }
+      return;
+    }
+    if (e.target.closest("[data-quiz-apply]")) { state.quiz = structuredClone(quizDraft); persistState(); filters = createDefaultFilters(); filters.sort = "match"; showToast("Match profile applied"); switchView("explore"); return; }
+    if (e.target.closest("[data-quiz-clear]")) { state.quiz = null; persistState(); if (filters.sort === "match") filters.sort = "recommended"; showToast("Cleared match profile"); renderAll(); return; }
     const openH = e.target.closest("[data-open-hobby]");
     if (openH) openDrawer(openH.dataset.openHobby);
   });
 
+  document.getElementById("bench-root").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("button, a, input, select")) return;
+    const openH = e.target.closest("[data-open-hobby]");
+    if (!openH) return;
+    e.preventDefault();
+    openDrawer(openH.dataset.openHobby);
+  });
+
+  document.getElementById("bench-root").addEventListener("change", (e) => {
+    if (e.target.id === "bench-session-filter") {
+      benchSessionFilter = e.target.value;
+      renderAll();
+    }
+  });
+
   document.getElementById("bench-root").addEventListener("click", async (e) => {
+    const domCov = e.target.closest("[data-bench-domain]");
+    if (domCov) {
+      filters = createDefaultFilters();
+      filters.domain = domCov.dataset.benchDomain;
+      switchView("explore");
+      return;
+    }
+    const stepBtn = e.target.closest("[data-complete-step]");
+    if (stepBtn) {
+      const hid = stepBtn.dataset.completeStep;
+      const idx = Number(stepBtn.dataset.stepIdx);
+      const h = getHobbyById(hid);
+      mutateState(`Complete step for ${h ? h.name : hid}`, (s) => {
+        const cur = new Set(s.stepsDone[hid] || []);
+        cur.add(idx);
+        s.stepsDone[hid] = [...cur];
+      }, { toast: `Completed step ${idx + 1}` });
+      return;
+    }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { e.stopPropagation(); openLogSessionModal(logBtn.dataset.openLog, 15); return; }
+    const editSess = e.target.closest("[data-edit-session]");
+    if (editSess) {
+      const sess = state.sessions.find((x) => x.id === editSess.dataset.editSession);
+      if (sess) openLogSessionModal(sess.hobbyId, sess.minutes, sess);
+      return;
+    }
     const delSess = e.target.closest("[data-delete-session]");
     if (delSess) { mutateState("Delete session log", (s) => { s.sessions = s.sessions.filter((x) => x.id !== delSess.dataset.deleteSession); }, { toast: "Removed session" }); return; }
     if (e.target.closest("[data-export-shortlist]")) {
@@ -538,6 +955,15 @@ function wireEvents() {
     }
     const openH = e.target.closest("[data-open-hobby]");
     if (openH) openDrawer(openH.dataset.openHobby);
+  });
+
+  document.getElementById("bench-root").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("button, a, input, select")) return;
+    const openH = e.target.closest("[data-open-hobby]");
+    if (!openH) return;
+    e.preventDefault();
+    openDrawer(openH.dataset.openHobby);
   });
 
   ["pick-time-select", "pick-energy-select", "pick-free-only"].forEach((id) => document.getElementById(id).addEventListener("change", rollPickForMe));
@@ -553,6 +979,7 @@ function wireEvents() {
 
   document.getElementById("add-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    const editId = document.getElementById("ch-edit-id").value.trim();
     const name = document.getElementById("ch-name").value.trim();
     const tagline = document.getElementById("ch-tagline").value.trim();
     const domain = document.getElementById("ch-domain").value;
@@ -560,37 +987,76 @@ function wireEvents() {
     const cost = document.getElementById("ch-cost").value;
     const setupMinutes = Math.max(1, Number(document.getElementById("ch-setup").value) || 1);
     const commitment = document.getElementById("ch-commitment").value;
+    const social = document.getElementById("ch-social").value;
+    const energy = document.getElementById("ch-energy").value;
+    const mentalLoad = document.getElementById("ch-mental").value;
+    const gear = document.getElementById("ch-gear").value.split(",").map((g) => g.trim()).filter(Boolean);
     const tags = document.getElementById("ch-tags").value.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean);
     const url = safeUrl(document.getElementById("ch-url").value.trim());
     const summary = document.getElementById("ch-summary").value.trim();
     const step1 = document.getElementById("ch-step1").value.trim() || "Spend 5 minutes testing the basics with zero pressure.";
     if (!name || !summary) return;
 
+    const existing = editId ? state.custom.find((c) => c.id === editId) : null;
+    const extraSteps = existing?.firstTenMinutes?.slice(1);
     const entry = {
-      id: `custom-${Date.now()}`, name, tagline: tagline || "Custom personal hobby", domain, setting, social: "solo",
-      cost, setupMinutes, sessionMinutes: [5, 30], commitment, energy: "low", mentalLoad: "medium", skillCeiling: "deep",
-      tags: tags.length ? tags : ["custom"], summary,
-      firstTenMinutes: [step1, "Note what felt smooth vs. annoying.", "Decide whether to shortlist or dismiss."],
-      gear: ["Existing gear"], resources: url ? [{ label: "Resource Link", url }] : [], related: [],
+      id: editId || `custom-${Date.now()}`,
+      name,
+      tagline: tagline || "Custom hobby entry",
+      domain,
+      setting,
+      social,
+      cost,
+      setupMinutes,
+      sessionMinutes: existing?.sessionMinutes || [5, 30],
+      commitment,
+      energy,
+      mentalLoad,
+      skillCeiling: existing?.skillCeiling || "deep",
+      tags: tags.length ? tags : ["custom"],
+      summary,
+      firstTenMinutes: extraSteps && extraSteps.length ? [step1, ...extraSteps] : [step1, "Note what felt smooth vs. awkward.", "Decide whether to shortlist or dismiss."],
+      gear: gear.length ? gear : ["Existing gear"],
+      resources: url ? [{ label: "Resource Link", url }] : [],
+      related: existing?.related || [],
     };
-    mutateState(`Add ${entry.name}`, (s) => { s.custom.unshift(entry); }, { toast: `Added "${entry.name}"` });
+    if (editId) {
+      mutateState(`Edit ${entry.name}`, (s) => {
+        const idx = s.custom.findIndex((c) => c.id === editId);
+        if (idx >= 0) s.custom[idx] = { ...s.custom[idx], ...entry };
+      }, { toast: `Updated "${entry.name}"` });
+    } else {
+      mutateState(`Add ${entry.name}`, (s) => { s.custom.unshift(entry); }, { toast: `Added "${entry.name}"` });
+    }
     e.target.reset();
+    document.getElementById("ch-edit-id").value = "";
     document.getElementById("add-modal").close();
   });
 
   document.getElementById("log-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    const editId = document.getElementById("log-edit-id").value.trim();
     const hobbyId = document.getElementById("log-hobby-id").value;
     const minutes = Math.max(1, Number(document.getElementById("log-minutes").value) || 10);
     const date = document.getElementById("log-date").value || todayIso();
     const rating = Number(document.getElementById("log-rating").value) || 0;
     const note = document.getElementById("log-note").value.trim();
     const h = getHobbyById(hobbyId);
-    mutateState(`Log session for ${h ? h.name : hobbyId}`, (s) => {
-      s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, rating, note });
-      if (!s.tried.includes(hobbyId)) s.tried.push(hobbyId);
-      if (rating > 0) s.ratings[hobbyId] = rating;
-    }, { toast: `Logged ${minutes}m session` });
+
+    if (editId) {
+      mutateState(`Edit session for ${h ? h.name : hobbyId}`, (s) => {
+        const idx = s.sessions.findIndex((x) => x.id === editId);
+        if (idx >= 0) s.sessions[idx] = { ...s.sessions[idx], date, minutes, rating, note };
+        if (rating > 0) s.ratings[hobbyId] = rating;
+      }, { toast: "Updated session" });
+    } else {
+      mutateState(`Log session for ${h ? h.name : hobbyId}`, (s) => {
+        s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, rating, note });
+        if (!s.tried.includes(hobbyId)) s.tried.push(hobbyId);
+        if (rating > 0) s.ratings[hobbyId] = rating;
+      }, { toast: `Logged ${minutes}m session` });
+    }
+    document.getElementById("log-edit-id").value = "";
     document.getElementById("log-modal").close();
   });
 
@@ -607,28 +1073,32 @@ function wireEvents() {
   });
 
   document.getElementById("export-json-btn").addEventListener("click", () => { downloadTextFile(`hobby-atlas-backup-${todayIso()}.json`, JSON.stringify(state, null, 2)); showToast("Downloaded JSON backup"); });
+  document.getElementById("export-csv-btn").addEventListener("click", () => {
+    downloadTextFile(`hobby-atlas-sessions-${todayIso()}.csv`, buildSessionsCsv(), "text/csv;charset=utf-8");
+    showToast(`Downloaded ${state.sessions.length} session${state.sessions.length === 1 ? "" : "s"} as CSV`);
+  });
   document.getElementById("export-md-btn").addEventListener("click", async () => {
     const items = filterAndSortHobbies(allHobbies(), state, filters).map((x) => x.hobby);
     const md = buildMarkdownExport(items, "Hobby Atlas Filtered Catalog");
     try { await copyToClipboard(md); showToast(`Copied ${items.length} hobbies as Markdown`); }
-    catch { document.getElementById("io-textarea").value = md; showToast("Clipboard blocked—Markdown placed in box below"); }
+    catch { document.getElementById("io-textarea").value = md; showToast("Clipboard blocked — Markdown placed in box below"); }
   });
   document.getElementById("import-apply-btn").addEventListener("click", () => {
     try {
       const parsed = JSON.parse(document.getElementById("io-textarea").value);
       undoStack.push("Import state", state);
       state = sanitizeState(parsed);
-      saveState(state); applyTheme(); quizDraft = getQuizDraft(state); renderAll();
+      persistState(); applyTheme(); quizDraft = getQuizDraft(state); renderAll();
       document.getElementById("io-modal").close();
-      showToast("Backup imported successfully", () => performUndo());
-    } catch { showToast("Invalid JSON—could not import"); }
+      showToast("Backup imported", () => performUndo());
+    } catch { showToast("Invalid JSON — could not import"); }
   });
   document.getElementById("reset-state-btn").addEventListener("click", () => {
     undoStack.push("Reset all state", state);
-    state = createDefaultState(); filters = createDefaultFilters(); quizDraft = getQuizDraft(state);
-    saveState(state); applyTheme(); renderAll();
+    state = createDefaultState(); filters = createDefaultFilters(); quizDraft = getQuizDraft(state); benchSessionFilter = "all";
+    persistState(); applyTheme(); renderAll();
     document.getElementById("io-modal").close();
-    showToast("All state reset", () => performUndo());
+    showToast("All local data reset", () => performUndo());
   });
 
   const cmdInput = document.getElementById("cmd-input"), cmdList = document.getElementById("cmd-list");
@@ -644,6 +1114,18 @@ function wireEvents() {
     if (btn) executeCommandItem((cmdList._items || [])[Number(btn.dataset.cmdIdx)]);
   });
 
+  document.querySelectorAll("dialog").forEach((dlg) => {
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
+  const topBtn = document.getElementById("back-to-top");
+  window.addEventListener("scroll", () => {
+    if (topBtn) topBtn.classList.toggle("hidden", window.scrollY < 500);
+  }, { passive: true });
+  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
   document.addEventListener("click", (e) => {
     const closeId = e.target.closest("[data-close]")?.dataset.close;
     if (closeId) document.getElementById(closeId)?.close();
@@ -657,6 +1139,7 @@ function wireEvents() {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("cmd-btn").click(); return; }
     if (e.key === "Escape" && openHobbyId && !anyModalOpen) { closeDrawer(); return; }
     if (inInput || anyModalOpen) return;
+    if (e.key === "?") { e.preventDefault(); document.getElementById("shortcuts-modal").showModal(); return; }
     if (e.key === "/") { e.preventDefault(); if (activeView !== "explore") switchView("explore"); document.getElementById("search-input")?.focus(); return; }
     if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") || (activeView === "triage" && e.key.toLowerCase() === "z")) { e.preventDefault(); performUndo(); return; }
     if (activeView === "triage" && !openHobbyId) {
@@ -691,7 +1174,10 @@ async function init() {
     err.textContent = "Could not load data/hobbies.json. Serve this folder via a local HTTP server (e.g., python3 -m http.server 8000) or open hobby-atlas-standalone.html directly.";
     err.classList.remove("hidden");
   }
+  document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
+  document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
   renderAll();
+  if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId);
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

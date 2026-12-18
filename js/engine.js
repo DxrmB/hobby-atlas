@@ -9,6 +9,26 @@ export const QUICK_PRESETS = [
   { id: "wind-down", label: "Low-Energy Wind Down", desc: "Relaxed, low mental & physical load", patch: { energy: "low", mentalLoad: "low", commitment: "zero", setting: "all", maxSetup: 999, maxSession: 999 } },
 ];
 
+export function classifyGear(hobby) {
+  if (!hobby || !Array.isArray(hobby.gear) || hobby.gear.length === 0) return "none";
+  const raw = hobby.gear.join(" ").toLowerCase().trim();
+  const core = raw.replace(/\((?:optional|browsing)[^)]*\)/g, "").trim();
+  if (/^none\b/.test(core) && !/\b(or browser|or pen)\b/.test(core)) return "none";
+  if (/\b(none|floor space|small floor space|open space|walking shoes|running shoes|flat stones|grippy shoes|waterproof jacket)\b/.test(core) && !/\b(browser|computer|phone|app)\b/.test(core)) {
+    return "none";
+  }
+  const hasFreeAlt = /\b(free|diy|socks|browser|online|simulator)\b/.test(core) && /\b(or|diy)\b/.test(core);
+  const needsDedicated = /\b(kit|rental|club|dartboard|balance board|speedcube|cube|padlock|microscope|telescope|binoculars|whistle|harmonica|ukulele|guitar|whetstone|dripper|detector|slackline|racket|paddle|discs|gouge|nippers|paints|yarn|crochet)\b/.test(core) || /[€$]/.test(core);
+  if (needsDedicated && !hasFreeAlt) return "dedicated";
+  if (/\b(browser|computer|pc|laptop|phone|smartphone|terminal|editor|anki|wokwi|simulator|keyboard|game you already own)\b/.test(core)) {
+    return "digital";
+  }
+  if (/\b(pen|paper|pencil|notebook|card|cards|dice|coin|shoelace|socks|kitchen|knife|pan|pot|jar|flour|tea|milk|spices|brush|cloth|backpack|screwdriver|scissors|bicycle|topo map)\b/.test(core)) {
+    return "everyday";
+  }
+  return "dedicated";
+}
+
 export function scoreHobbyForQuiz(hobby, quiz) {
   if (!quiz) return { score: 0, reasons: [] };
   let points = 0, maxPoints = 0;
@@ -102,15 +122,93 @@ export function computeAffinityMap(allHobbies, state) {
   return scores;
 }
 
+export function computeSimilarityMap(target, allHobbies) {
+  if (!target) return new Map();
+  const targetTags = new Set(target.tags || []);
+  const directRelated = new Set(target.related || []);
+  const out = new Map();
+
+  for (const h of allHobbies) {
+    if (h.id === target.id) continue;
+    let sim = 0;
+    const parts = [];
+    if (directRelated.has(h.id) || (h.related || []).includes(target.id)) {
+      sim += 12;
+      parts.push("Direct link");
+    }
+    if (h.domain === target.domain) {
+      sim += 4;
+    }
+    const sharedTags = (h.tags || []).filter((t) => targetTags.has(t));
+    if (sharedTags.length) {
+      sim += sharedTags.length * 3.2;
+      parts.push(sharedTags.slice(0, 2).map((t) => `#${t}`).join(" "));
+    }
+    if (h.setting === target.setting) sim += 1.5;
+    if (h.mentalLoad === target.mentalLoad) sim += 1;
+    if (h.energy === target.energy) sim += 1;
+    if (sim > 0) {
+      const reason = parts.length ? `${parts.join(" · ")}` : h.domain;
+      out.set(h.id, { sim, reason });
+    }
+  }
+  return out;
+}
+
 export function getTopRecommendations(allHobbies, state, limit = 6) {
   const map = computeAffinityMap(allHobbies, state);
   return allHobbies.filter((h) => map.has(h.id)).map((h) => ({ hobby: h, ...map.get(h.id) })).sort((a, b) => b.sim - a.sim).slice(0, limit);
+}
+
+export function computeActivityStats(sessions, referenceDate = new Date()) {
+  const minsByDate = new Map();
+  for (const s of sessions || []) {
+    if (!s?.date) continue;
+    minsByDate.set(s.date, (minsByDate.get(s.date) || 0) + (Number(s.minutes) || 0));
+  }
+  const activeDates = [...minsByDate.keys()].filter((d) => (minsByDate.get(d) || 0) > 0).sort();
+
+  const today = new Date(referenceDate);
+  today.setHours(0, 0, 0, 0);
+  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+
+  let last7Minutes = 0;
+  for (let i = 0; i < 7; i++) {
+    const dt = new Date(today);
+    dt.setDate(today.getDate() - i);
+    last7Minutes += minsByDate.get(toIso(dt)) || 0;
+  }
+
+  let currentStreak = 0;
+  const check = new Date(today);
+  if (!minsByDate.get(toIso(check))) check.setDate(check.getDate() - 1);
+  while ((minsByDate.get(toIso(check)) || 0) > 0) {
+    currentStreak += 1;
+    check.setDate(check.getDate() - 1);
+  }
+
+  let longestStreak = 0;
+  let run = 0;
+  let prevMs = null;
+  for (const iso of activeDates) {
+    const [y, m, d] = iso.split("-").map(Number);
+    if (!y || !m || !d) continue;
+    const ms = new Date(y, m - 1, d).getTime();
+    if (prevMs !== null && Math.round((ms - prevMs) / 86400000) === 1) run += 1;
+    else run = 1;
+    if (run > longestStreak) longestStreak = run;
+    prevMs = ms;
+  }
+
+  return { currentStreak, longestStreak, last7Minutes, activeDays: activeDates.length };
 }
 
 export function filterAndSortHobbies(allHobbies, state, filters) {
   const q = (filters.query || "").trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const affinity = computeAffinityMap(allHobbies, state);
+  const similarTarget = filters.similarTo ? allHobbies.find((h) => h.id === filters.similarTo) : null;
+  const similarity = similarTarget ? computeSimilarityMap(similarTarget, allHobbies) : null;
   const filtered = [];
 
   for (const h of allHobbies) {
@@ -131,6 +229,8 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
     if (filters.cost === "moderate-or-less" && h.cost === "high") continue;
     if (["low", "moderate", "high"].includes(filters.cost) && h.cost !== filters.cost) continue;
 
+    if (filters.gear && filters.gear !== "all" && classifyGear(h) !== filters.gear) continue;
+
     if (filters.social === "solo" && h.social === "group") continue;
     if (filters.social === "group" && h.social === "solo") continue;
 
@@ -142,16 +242,31 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
     if (Array.isArray(h.sessionMinutes) && h.sessionMinutes[0] > filters.maxSession) continue;
     if (filters.tag && !(h.tags || []).includes(filters.tag)) continue;
 
+    if (similarTarget) {
+      if (h.id !== similarTarget.id && !similarity.has(h.id)) continue;
+    }
+
     if (terms.length > 0) {
       const hay = [h.name, h.tagline, h.summary, h.domain, h.setting, ...(h.tags || []), ...(h.gear || [])].join(" ").toLowerCase();
       if (!terms.every((t) => hay.includes(t))) continue;
     }
 
-    filtered.push({ hobby: h, quizMatch: state.quiz ? scoreHobbyForQuiz(h, state.quiz) : null, affinity: affinity.get(h.id) || null });
+    const simEntry = similarity ? (h.id === similarTarget.id ? { sim: 999, reason: "Source hobby" } : similarity.get(h.id)) : null;
+
+    filtered.push({
+      hobby: h,
+      quizMatch: state.quiz ? scoreHobbyForQuiz(h, state.quiz) : null,
+      affinity: simEntry || affinity.get(h.id) || null,
+      simScore: simEntry ? simEntry.sim : 0,
+    });
   }
 
   filtered.sort((a, b) => {
     const ha = a.hobby, hb = b.hobby;
+    if (similarTarget) {
+      if (Math.abs(b.simScore - a.simScore) > 0.01) return b.simScore - a.simScore;
+      return ha.setupMinutes - hb.setupMinutes;
+    }
     if (filters.sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || ha.setupMinutes - hb.setupMinutes;
     if (filters.sort === "recommended") {
       const scoreA = (a.quizMatch?.score || 0) * 1.2 + (a.affinity?.sim || 0) * 4 - ha.setupMinutes * 0.5;

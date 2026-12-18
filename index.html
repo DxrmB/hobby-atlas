@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hobby Atlas — A fast, local-first catalog of 200 hobbies with instant filtering, swipe triage, weighted matching, action plans, and session logging." />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="description" content="Hobby Atlas — Local-first catalog of 200 hobbies with faceted filters, swipe triage, weighted matching, 10-minute action steps, side-by-side comparison, and session logging." />
+  <meta name="theme-color" content="#f7f1e5" />
   <title>Hobby Atlas</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234d91fb'/%3E%3Cpath d='M9 9h4v14H9zm10 0h4v14h-4zm-6 5h6v4h-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b05226'/%3E%3Cpath d='M9 9h4v14H9zm10 0h4v14h-4zm-6 5h6v4h-6z' fill='%23fffdf9'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/layout.css" />
   <link rel="stylesheet" href="./styles/components.css" />
@@ -27,12 +30,13 @@
       </nav>
     </div>
     <div class="topbar-right">
-      <button id="pick-btn" class="btn btn-solid">Pick for me</button>
-      <button id="cmd-btn" class="btn btn-ghost" title="Command Palette (Ctrl+K)">Commands <kbd>⌘K</kbd></button>
+      <button id="pick-btn" class="btn btn-solid">Pick one</button>
+      <button id="cmd-btn" class="btn btn-ghost" title="Command Palette (Ctrl+K)"><span class="btn-ghost-label">Commands</span> <kbd>⌘K</kbd></button>
       <button id="add-btn" class="btn btn-ghost">+ Add</button>
       <button id="dismissed-btn" class="btn btn-ghost">Dismissed (<span id="dismissed-count" class="tabular">0</span>)</button>
       <button id="io-btn" class="btn btn-ghost">Backup</button>
-      <button id="theme-toggle" class="btn btn-ghost" title="Toggle theme" aria-label="Toggle theme">☀</button>
+      <button id="shortcuts-btn" class="btn btn-ghost" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+      <button id="theme-toggle" class="btn btn-ghost" title="Toggle theme" aria-label="Toggle theme">☾</button>
     </div>
   </header>
 
@@ -41,22 +45,36 @@
 
     <section class="view-panel" data-view-panel="explore">
       <section class="hero">
-            <p class="eyebrow">200 curated hobbies · local-first · no accounts</p>
-            <h1>Find a hobby that <span class="grad">actually sticks.</span></h1>
-            <p class="hero-sub">Filter by time, money and energy, swipe through the rest, then try one in ten minutes.</p>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="eyebrow">200 hobbies · 8 domains · stored locally</p>
+            <h1>An atlas of <span class="accent-em">practical</span> hobbies.</h1>
+            <p class="hero-sub">Filter by budget, setup time, and physical or mental load. Compare candidates side by side, test one with a timer, and log sessions offline.</p>
+          </div>
+          <div class="hero-controls">
+            <div id="hero-stats" class="hero-stats" aria-label="Catalog counts">
+              <div class="hero-stat"><div id="stat-total" class="hero-stat-v">200</div><div class="hero-stat-k">Active</div></div>
+              <div class="hero-stat"><div id="stat-free" class="hero-stat-v">—</div><div class="hero-stat-k">Free (€0)</div></div>
+              <div class="hero-stat"><div id="stat-quick" class="hero-stat-v">—</div><div class="hero-stat-k">≤3m Setup</div></div>
+            </div>
             <div class="search-wrap hero-search">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" placeholder="Search 200 hobbies, gear, or tags..." autocomplete="off" />
+              <input id="search-input" type="search" placeholder="Search hobbies, gear, or tags..." autocomplete="off" />
               <kbd class="search-hint">/</kbd>
             </div>
-            <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
-          </section>
+          </div>
+        </div>
+        <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
+        <div id="domain-strip" class="domain-strip" aria-label="Filter by Domain"></div>
+      </section>
+
       <div class="explore-shell">
         <aside id="filter-rail" class="filter-rail" aria-label="Faceted Filters">
           <div class="rail-head"><h2>Filters</h2><button id="reset-all-filters" class="btn btn-ghost btn-sm">Clear all</button></div>
           <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All 8 Domains</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setup">Max Setup Friction</label><select id="filter-setup"><option value="999">Any setup time</option><option value="1">Instant (≤1 min)</option><option value="2">≤2 mins</option><option value="3">≤3 mins</option><option value="5">≤5 mins</option><option value="10">≤10 mins</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-session">Min Session Fits In</label><select id="filter-session"><option value="999">Any session length</option><option value="5">≤5 mins</option><option value="15">≤15 mins</option><option value="30">≤30 mins</option></select></div>
@@ -70,6 +88,9 @@
 
         <div class="explore-content">
           <div class="toolbar-row">
+            <div class="meta-strip">
+              <span id="results-meta" class="tabular">Loading catalog...</span>
+            </div>
             <div class="toolbar-controls">
               <button id="mobile-filter-btn" class="btn mobile-filter-btn">Filters</button>
               <select id="sort-select" class="select-inline" aria-label="Sort by">
@@ -87,12 +108,9 @@
               </div>
             </div>
           </div>
-          <div class="meta-strip">
-            <span id="results-meta" class="tabular">Loading catalog...</span>
-            <div id="active-filters-bar" class="active-filters-bar"></div>
-          </div>
+          <div id="active-filters-bar" class="active-filters-bar"></div>
           <div id="hobby-grid" class="hobby-grid" aria-live="polite"></div>
-          <div id="empty-state" class="empty-state hidden">No hobbies match your current filters. Try clearing one filter or restoring dismissed items.</div>
+          <div id="empty-state" class="empty-state hidden">No hobbies match these filters. Clear a filter or restore dismissed items.</div>
           <p class="photo-note">Photos from Wikimedia Commons · <a href="./credits.html">Credits and licences</a></p>
         </div>
       </div>
@@ -102,6 +120,28 @@
     <section class="view-panel hidden" data-view-panel="quiz"><div id="quiz-root"></div></section>
     <section class="view-panel hidden" data-view-panel="bench"><div id="bench-root"></div></section>
   </main>
+
+  <div id="mini-timer" class="mini-timer hidden" role="region" aria-label="Active session timer">
+    <span class="mini-timer-clock tabular" id="mini-timer-clock">10:00</span>
+    <span class="mini-timer-name" id="mini-timer-name">Hobby</span>
+    <div class="pill-group">
+      <button type="button" class="btn btn-sm btn-solid" id="mini-timer-toggle">Pause</button>
+      <button type="button" class="btn btn-sm btn-ok hidden" id="mini-timer-log">Log</button>
+      <button type="button" class="btn btn-sm" id="mini-timer-open">Open</button>
+      <button type="button" class="icon-btn dismiss" id="mini-timer-reset" title="Stop and reset timer" aria-label="Stop timer">✕</button>
+    </div>
+  </div>
+
+  <button id="back-to-top" class="btn btn-sm back-to-top hidden" type="button" aria-label="Scroll to top">↑ Top</button>
+
+  <div id="compare-tray" class="compare-tray hidden" aria-label="Comparison tray">
+    <span class="badge badge-match tabular" id="compare-count">0 / 4</span>
+    <div id="compare-tray-items" class="compare-tray-items"></div>
+    <div class="pill-group" style="margin-left:auto">
+      <button id="compare-open-btn" class="btn btn-solid btn-sm">Compare Side-by-Side</button>
+      <button id="compare-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+    </div>
+  </div>
 
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
   <aside id="detail-drawer" class="detail-drawer" aria-label="Hobby Details">
@@ -123,12 +163,19 @@
     <div class="modal-foot"><button id="pick-again-btn" class="btn btn-primary">Roll Another</button><button class="btn" data-close="pick-modal">Close</button></div>
   </dialog>
 
+  <dialog id="compare-modal" class="modal compare-modal">
+    <div class="modal-head"><h2>Side-by-Side Comparison</h2><button class="icon-btn" data-close="compare-modal" aria-label="Close">✕</button></div>
+    <div id="compare-modal-body" class="modal-body"></div>
+    <div class="modal-foot"><button id="compare-modal-clear" class="btn btn-danger btn-sm">Clear All</button><button class="btn" data-close="compare-modal">Close</button></div>
+  </dialog>
+
   <dialog id="add-modal" class="modal">
-    <div class="modal-head"><h2>Add Custom Hobby</h2><button class="icon-btn" data-close="add-modal" aria-label="Close">✕</button></div>
+    <div class="modal-head"><h2 id="add-modal-title">Add Custom Hobby</h2><button class="icon-btn" data-close="add-modal" aria-label="Close">✕</button></div>
     <form id="add-form">
+      <input id="ch-edit-id" type="hidden" />
       <div class="modal-body">
         <label class="field">Hobby Name *<input id="ch-name" type="text" required maxlength="80" placeholder="e.g., Modded Minecraft Contraptions" /></label>
-        <label class="field">Short Tagline<input id="ch-tagline" type="text" maxlength="110" placeholder="One punchy line explaining the appeal" /></label>
+        <label class="field">Short Tagline<input id="ch-tagline" type="text" maxlength="110" placeholder="One-sentence summary of the activity" /></label>
         <div class="form-grid-2">
           <label class="field">Domain<select id="ch-domain"></select></label>
           <label class="field">Setting<select id="ch-setting"><option value="on-screen">On-Screen</option><option value="indoors">Indoors</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></label>
@@ -139,10 +186,18 @@
         </div>
         <div class="form-grid-2">
           <label class="field">Commitment<select id="ch-commitment"><option value="zero">Zero commitment</option><option value="light">Light routine</option><option value="ongoing">Ongoing</option></select></label>
+          <label class="field">Social Mode<select id="ch-social"><option value="solo">Solo</option><option value="either">Either</option><option value="group">Social / Group</option></select></label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">Physical Energy<select id="ch-energy"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+          <label class="field">Mental Load<select id="ch-mental"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">Gear Needed (comma-separated)<input id="ch-gear" type="text" placeholder="e.g., Web browser, Notebook & pen" /></label>
           <label class="field">Tags (comma-separated)<input id="ch-tags" type="text" placeholder="logic, offline, tactile" /></label>
         </div>
         <label class="field">Resource URL (optional)<input id="ch-url" type="url" placeholder="https://..." /></label>
-        <label class="field">Summary *<textarea id="ch-summary" rows="2" required maxlength="280" placeholder="What makes it interesting and easy to pick up?"></textarea></label>
+        <label class="field">Summary *<textarea id="ch-summary" rows="2" required maxlength="280" placeholder="What the activity involves and how a session runs"></textarea></label>
         <label class="field">First 5-Minute Step<input id="ch-step1" type="text" placeholder="Concrete action to start immediately" /></label>
       </div>
       <div class="modal-foot"><button type="button" class="btn" data-close="add-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Hobby</button></div>
@@ -150,16 +205,17 @@
   </dialog>
 
   <dialog id="log-modal" class="modal">
-    <div class="modal-head"><h2>Log Session — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
+    <div class="modal-head"><h2><span id="log-modal-title">Log Session</span> — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
     <form id="log-form">
+      <input id="log-edit-id" type="hidden" />
       <input id="log-hobby-id" type="hidden" />
       <div class="modal-body">
         <div class="form-grid-2">
           <label class="field">Duration (minutes)<input id="log-minutes" type="number" min="1" max="600" value="15" required /></label>
           <label class="field">Date<input id="log-date" type="date" required /></label>
         </div>
-        <label class="field">How much did you enjoy it? (1–5)<select id="log-rating"><option value="5">★★★★★ (5 — Loved it)</option><option value="4" selected>★★★★☆ (4 — Good)</option><option value="3">★★★☆☆ (3 — Okay)</option><option value="2">★★☆☆☆ (2 — Meh)</option><option value="1">★☆☆☆☆ (1 — Not for me)</option></select></label>
-        <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="What you tried, score achieved, or whether you'd repeat it..."></textarea></label>
+        <label class="field">Rating (1–5)<select id="log-rating"><option value="5">★★★★★ (5 — Great fit)</option><option value="4" selected>★★★★☆ (4 — Good)</option><option value="3">★★★☆☆ (3 — Okay)</option><option value="2">★★☆☆☆ (2 — Poor fit)</option><option value="1">★☆☆☆☆ (1 — Not for me)</option></select></label>
+        <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="What you tried, score achieved, or whether to repeat..."></textarea></label>
       </div>
       <div class="modal-foot"><button type="button" class="btn" data-close="log-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Session</button></div>
     </form>
@@ -174,14 +230,38 @@
   <dialog id="io-modal" class="modal">
     <div class="modal-head"><h2>Local Backup &amp; Export</h2><button class="icon-btn" data-close="io-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
-      <div class="pill-group"><button id="export-json-btn" class="btn btn-primary">Download Full JSON Backup</button><button id="export-md-btn" class="btn">Copy Filtered Markdown</button></div>
-      <label class="field">State JSON (paste a backup and click Import to restore across devices)<textarea id="io-textarea" rows="10" spellcheck="false" style="font-family:var(--font-mono);font-size:0.78rem"></textarea></label>
+      <div class="pill-group"><button id="export-json-btn" class="btn btn-primary">Download JSON Backup</button><button id="export-csv-btn" class="btn">Download Sessions CSV</button><button id="export-md-btn" class="btn">Copy Filtered Markdown</button></div>
+      <label class="field">State JSON (paste a backup and click Import to restore)<textarea id="io-textarea" rows="10" spellcheck="false" style="font-family:var(--font-mono);font-size:0.78rem"></textarea></label>
     </div>
     <div class="modal-foot" style="justify-content:space-between"><button id="reset-state-btn" class="btn btn-danger">Reset All Data</button><div class="pill-group"><button id="import-apply-btn" class="btn btn-solid">Import JSON</button><button class="btn" data-close="io-modal">Close</button></div></div>
   </dialog>
 
+  <dialog id="shortcuts-modal" class="modal">
+    <div class="modal-head"><h2>Keyboard Shortcuts</h2><button class="icon-btn" data-close="shortcuts-modal" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <div class="shortcut-row"><span>Focus search</span><kbd>/</kbd></div>
+      <div class="shortcut-row"><span>Open command palette</span><span><kbd>Ctrl</kbd> <kbd>K</kbd></span></div>
+      <div class="shortcut-row"><span>Undo last action</span><span><kbd>Ctrl</kbd> <kbd>Z</kbd></span></div>
+      <div class="shortcut-row"><span>Close detail drawer</span><kbd>Esc</kbd></div>
+      <div class="shortcut-row"><span>Triage: Pass / Shortlist</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+      <div class="shortcut-row"><span>Triage: Tried / Later / Undo</span><span><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd></span></div>
+      <div class="shortcut-row"><span>Open shortcuts list</span><kbd>?</kbd></div>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close="shortcuts-modal">Close</button></div>
+  </dialog>
+
+  <dialog id="save-preset-modal" class="modal">
+    <div class="modal-head"><h2>Save Filter View</h2><button class="icon-btn" data-close="save-preset-modal" aria-label="Close">✕</button></div>
+    <form id="save-preset-form">
+      <div class="modal-body">
+        <label class="field">View Name *<input id="preset-name-input" type="text" required maxlength="36" placeholder="e.g., Rainy Evening Offline" /></label>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="save-preset-modal">Cancel</button><button type="submit" class="btn btn-solid">Save View</button></div>
+    </form>
+  </dialog>
+
   <dialog id="cmd-modal" class="cmd-modal">
-    <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to any hobby, view, preset, or action..." autocomplete="off" />
+    <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a hobby, view, preset, or action..." autocomplete="off" />
     <div id="cmd-list" class="cmd-list"></div>
   </dialog>
 
