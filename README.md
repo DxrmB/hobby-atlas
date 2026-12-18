@@ -1,6 +1,6 @@
 # Hobby Atlas
 
-Local-first catalog of **200 hobbies** across 8 domains with faceted filtering, swipe triage, weighted matching, side-by-side comparison, 10-minute action steps, session timer, and activity logging. Zero accounts and offline-capable.
+Local-first catalog of **951 hobbies** across 8 domains with faceted filtering, swipe triage, weighted matching, side-by-side comparison, 10-minute action steps, session timer, and activity logging. Zero accounts and offline-capable.
 
 ## Features
 - **Explore**: Search, 14 filter facets (status, domain, cost, gear readiness, setting, setup, session, learning curve, commitment, physical energy, mental load, social mode, skill ceiling, tags), quick presets, custom saved filter views, similarity search (`Find Similar`), and grid/list layouts.

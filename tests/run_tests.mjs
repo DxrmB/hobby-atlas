@@ -520,7 +520,7 @@ test("directory dataset, filtering, custom conversion, and view rendering", () =
   assert.ok(!dirBox.innerHTML.includes("hobbies ·"));
   assert.ok(!dirBox.innerHTML.includes("dir-bar-n"));
   assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("dir-row"));
-  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("data-dir-add"));
+  assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("data-dir-open"));
   assert.ok(nodes["[data-dir-more-wrap]"].innerHTML.includes("data-dir-more"));
 
   renderDirectoryView(dirBox, directory, { ...f, layout: "grid", cats: ["craft", "maker"] }, state);
