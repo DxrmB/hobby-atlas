@@ -9,6 +9,12 @@ Living plan for evolving **Hobby Atlas** from a 200-hobby curated catalog into a
 - **Interests** (`data/interests.json`): **32** curated passive topics across 6 themes (light tracking: following, curious, dismissed, notes).
 - **App & build**: Local-first vanilla JS, offline service worker (`sw.js`), validator (`scripts/validate_catalog.py`), audit tool (`scripts/audit_directory.py`), test suite (`tests/run_tests.mjs`), and single-file bundle (`hobby-atlas-standalone.html`).
 - **Chosen migration strategy**: **Batch-enrich directly (no stubs).** Every entry added to Explore must meet the full curation bar from day one, with strict deduplication so there is zero overlap.
+- **Confirmed decisions**:
+  - **Workflow**: Use existing **Claude + Gemini Pro** subscriptions — pilot 1 batch first, then run **3–5 paced batches at a time** into disjoint `batches/*.json` files (never concurrent edits to `data/hobbies.json`).
+  - **Batch order**: Strictly **by category** (using the 5 buckets in Phase 3).
+  - **Passive / borderline items**: **Cross-link** between Explore and Interests where both fit (e.g., *Collecting & Appreciation* stays a hobby in Explore; topics like *Anime* can live in Interests and cross-link to Explore).
+  - **Domains**: Open to **adding new domains** beyond the current 8 where cleaner (e.g., *Wellness*, *Performance*).
+  - **Currency**: Keep Explore cost labels in **€** (no currency toggle; map Directory USD into € tiers via `directoryCostToAtlasTier`).
 
 ---
 
@@ -17,8 +23,8 @@ Goal: Know the exact net-new list and lock down overlap rules before adding a si
 - Review all **68** partial-name overlaps from `python3 scripts/audit_directory.py --json` (including the **4** multi-candidate matches) and link matching Directory entries via `atlasId` instead of duplicating them.
 - Do a second manual/fuzzy pass for **synonyms and near-duplicates** that substring matching misses (e.g., phrasing variants or overlapping sub-hobbies), and record merge decisions cleanly.
 - Extend `scripts/validate_catalog.py` / `scripts/audit_directory.py` with stricter overlap checks (duplicate slugs, normalized-name collisions, and flagging unreviewed partial matches).
-- Triage passive topics inside Directory (especially *Collecting & Appreciation* (56), *Science & Curiosity* (46), and *Wellness & Mindfulness* (25)): move or cross-link purely passive topics to **Interests** rather than forcing them into `firstTenMinutes` and `gear`.
-- Finalize category → domain/setting overrides (e.g., computing/digital items → *Logic, Math & Computing*, since none of the 11 Directory categories default there) and decide whether to align currency labels (Directory uses **USD**, Explore displays **€**).
+- Triage passive/borderline topics inside Directory (especially *Collecting & Appreciation* (56), *Science & Curiosity* (46), and *Wellness & Mindfulness* (25)): keep active hobbies (including collecting) in Explore and **cross-link** dual-nature topics (like *Anime*) between Explore and **Interests** instead of dropping them blindly.
+- Finalize domain taxonomy: decide whether to **add new domains** beyond the current 8 (e.g., *Wellness* or *Performance*), plus explicit overrides for items belonging in *Logic, Math & Computing* (none of the 11 Directory categories default there). Keep Explore cost labels in **€**.
 
 ## Phase 2 — Scale Explore UI & Build the Batch Pipeline
 Goal: Prep the app and tooling so ~800 high-quality entries can land cleanly without slowing down the UI or inventing dead links.
@@ -32,8 +38,8 @@ Goal: Prep the app and tooling so ~800 high-quality entries can land cleanly wit
 ## Phase 3 — Batch-Enrich Directly (No Stubs)
 Goal: Every non-passive, non-duplicate Directory entry is fully enriched, filterable, and comparable in Explore—zero thin stubs, zero overlap.
 - **Full quality bar per entry**: specific `tagline`, `summary`, accurate `setting`, `social`, `cost`, `setupMinutes`, `sessionMinutes`, `commitment`, `energy`, `mentalLoad`, `skillCeiling`, `gear`, `tags`, `firstTenMinutes` (≥ 2 concrete steps), verified `resources`, and `related` IDs.
-- **Small, focused batches (25–40 entries each)**: keeps copy specific and reviewable, running `make check` and `make audit` once per batch and updating `atlasId` links in `data/directory.json` immediately after each merge.
-- **Priority order**: work category-by-category or prioritize low-barrier entries first (**229** Directory entries are free and **165** are under $25) within these remaining category buckets:
+- **Small, focused batches (25–40 entries each)**: pilot 1 batch first with 3–5 gold-standard examples from `data/hobbies.json` to lock down tone and schema, then run **3–5 paced batches at a time** on disjoint `batches/*.json` files using existing **Claude + Gemini Pro** subscriptions (stronger pass for Phase 1 dedup and final spot-checks). Run `make check` and `make audit` once per merged wave and update `atlasId` links in `data/directory.json` immediately after each merge.
+- **Category order** (remaining unlinked counts):
   1. Games & Strategy (50 remaining) + Science & Curiosity (46 remaining) + Wellness & Mindfulness (25 remaining)
   2. Food & Drink (68 remaining) + Collecting & Appreciation (56 remaining)
   3. Craft & Making (83 remaining) + Maker & Engineering (94 remaining)
