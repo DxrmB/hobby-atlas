@@ -11,13 +11,22 @@ export function createDefaultState() {
     timerSound: true,
     dismissed: [],
     shortlisted: [],
+    active: [],
+    paused: [],
     tried: [],
     skipped: [],
     compare: [],
     savedPresets: [],
+    cozyMode: false,
+    hobbyBudget: null,
     ratings: {},
     notes: {},
     stepsDone: {},
+    nextStepsDone: {},
+    quizRejections: {},
+    projects: [],
+    sessionUnits: {},
+    gearInventory: [],
     sessions: [],
     custom: [],
     quiz: null,
@@ -67,6 +76,60 @@ export function sanitizeState(raw) {
     dismissed: Array.isArray(rawInt.dismissed) ? [...new Set(rawInt.dismissed.filter((x) => typeof x === "string"))] : [],
     notes: rawInt.notes && typeof rawInt.notes === "object" ? { ...rawInt.notes } : {},
   };
+  const rawRejects = raw.quizRejections && typeof raw.quizRejections === "object" ? raw.quizRejections : {};
+  const validRejectReasons = new Set(["cost", "setup", "vibe", "setting", "none"]);
+  const quizRejections = {};
+  for (const [k, v] of Object.entries(rawRejects)) {
+    if (!k || !v || typeof v !== "object") continue;
+    if (!validRejectReasons.has(v.reason)) continue;
+    quizRejections[k] = {
+      reason: v.reason,
+      cost: typeof v.cost === "string" ? v.cost : undefined,
+      setupMinutes: Number.isFinite(Number(v.setupMinutes)) ? Number(v.setupMinutes) : undefined,
+      setting: typeof v.setting === "string" ? v.setting : undefined,
+      energy: typeof v.energy === "string" ? v.energy : undefined,
+      mentalLoad: typeof v.mentalLoad === "string" ? v.mentalLoad : undefined,
+      domain: typeof v.domain === "string" ? v.domain : undefined,
+    };
+  }
+  const validProjStatus = new Set(["idea", "active", "done"]);
+  const projects = Array.isArray(raw.projects)
+    ? raw.projects
+        .filter((p) => p && typeof p.id === "string" && typeof p.hobbyId === "string" && typeof p.title === "string" && p.title.trim())
+        .map((p) => ({
+          id: p.id,
+          hobbyId: p.hobbyId,
+          title: p.title.trim().slice(0, 120),
+          status: validProjStatus.has(p.status) ? p.status : "idea",
+          milestone: typeof p.milestone === "string" ? p.milestone.trim().slice(0, 120) : "",
+          createdAt: typeof p.createdAt === "string" ? p.createdAt : "",
+        }))
+        .slice(0, 300)
+    : [];
+  const rawUnits = raw.sessionUnits && typeof raw.sessionUnits === "object" ? raw.sessionUnits : {};
+  const sessionUnits = {};
+  for (const [k, v] of Object.entries(rawUnits)) {
+    if (typeof v === "string" && v.trim()) sessionUnits[k] = v.trim().slice(0, 24);
+  }
+  const validGearPriorities = new Set(["low", "medium", "high"]);
+  const gearInventory = Array.isArray(raw.gearInventory)
+    ? raw.gearInventory
+        .filter((g) => g && typeof g.id === "string" && typeof g.name === "string" && g.name.trim())
+        .map((g) => ({
+          id: g.id,
+          hobbyId: typeof g.hobbyId === "string" ? g.hobbyId : "",
+          name: g.name.trim().slice(0, 100),
+          status: g.status === "owned" ? "owned" : "wishlist",
+          price: g.price !== null && g.price !== "" && Number.isFinite(Number(g.price)) && Number(g.price) >= 0 ? Number(g.price) : null,
+          url: typeof g.url === "string" ? g.url.trim() : "",
+          priority: validGearPriorities.has(g.priority) ? g.priority : "medium",
+          note: typeof g.note === "string" ? g.note.trim().slice(0, 160) : "",
+        }))
+        .slice(0, 500)
+    : [];
+  const parsedBudget = raw.hobbyBudget !== null && raw.hobbyBudget !== "" && Number.isFinite(Number(raw.hobbyBudget)) && Number(raw.hobbyBudget) >= 0
+    ? Number(raw.hobbyBudget)
+    : null;
   return {
     version: 2,
     theme: raw.theme === "dark" ? "dark" : "light",
@@ -74,13 +137,22 @@ export function sanitizeState(raw) {
     timerSound: raw.timerSound !== false,
     dismissed: Array.isArray(raw.dismissed) ? [...new Set(raw.dismissed)] : [],
     shortlisted: Array.isArray(raw.shortlisted) ? [...new Set(raw.shortlisted)] : [],
+    active: Array.isArray(raw.active) ? [...new Set(raw.active.filter((x) => typeof x === "string"))] : [],
+    paused: Array.isArray(raw.paused) ? [...new Set(raw.paused.filter((x) => typeof x === "string"))] : [],
     tried: Array.isArray(raw.tried) ? [...new Set(raw.tried)] : [],
     skipped: Array.isArray(raw.skipped) ? [...new Set(raw.skipped)] : [],
     compare: Array.isArray(raw.compare) ? [...new Set(raw.compare)].slice(0, 4) : [],
     savedPresets,
+    cozyMode: raw.cozyMode === true,
+    hobbyBudget: parsedBudget,
     ratings: raw.ratings && typeof raw.ratings === "object" ? { ...raw.ratings } : {},
     notes: raw.notes && typeof raw.notes === "object" ? { ...raw.notes } : {},
     stepsDone: raw.stepsDone && typeof raw.stepsDone === "object" ? { ...raw.stepsDone } : {},
+    nextStepsDone: raw.nextStepsDone && typeof raw.nextStepsDone === "object" ? { ...raw.nextStepsDone } : {},
+    quizRejections,
+    projects,
+    sessionUnits,
+    gearInventory,
     sessions: Array.isArray(raw.sessions) ? raw.sessions.slice(0, 1000) : [],
     custom: Array.isArray(raw.custom) ? raw.custom : [],
     quiz: raw.quiz && typeof raw.quiz === "object" ? raw.quiz : null,

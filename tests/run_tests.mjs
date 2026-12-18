@@ -14,7 +14,9 @@ import {
 } from "../js/state.js";
 import {
   QUICK_PRESETS, classifyGear, scoreHobbyForQuiz, computeSimilarityMap,
-  computeActivityStats, filterAndSortHobbies,
+  computeActivityStats, filterAndSortHobbies, getHobbyCostBreakdown,
+  getHobbyGearTiers, getHobbyMomentum, findSharedGearMatches,
+  computeStackBalance, computeMonthlyRecap, pickContextHobby,
 } from "../js/engine.js";
 import {
   renderPresets, renderDomainStrip, renderActiveFilterPills,
@@ -201,6 +203,108 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(quizBox.innerHTML.includes("data-quiz-dismiss"));
   assert.ok(quizBox.innerHTML.includes("data-quiz-compare-top"));
   assert.ok(quizBox.innerHTML.includes("hobby-icon-tile"));
+});
+
+test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack, cozy recap, projects, gear, and context picker", () => {
+  const byId = new Map(hobbies.map((h) => [h.id, h]));
+
+  // All non-free hobbies carry enriched cost/gear/momentum metadata
+  const nonFree = hobbies.filter((h) => h.cost !== "free");
+  assert.ok(nonFree.length >= 40);
+  for (const h of nonFree) {
+    assert.ok(h.costBreakdown?.startup && h.costBreakdown?.monthly, `missing costBreakdown on ${h.id}`);
+    assert.ok(Array.isArray(h.gearTiers?.skipOrBorrow) && h.gearTiers.skipOrBorrow.length > 0, `missing skipOrBorrow on ${h.id}`);
+    assert.ok(Array.isArray(h.gearTiers?.starter) && h.gearTiers.starter.length > 0, `missing starter on ${h.id}`);
+    assert.ok(typeof h.typicalWeek === "string" && h.typicalWeek.length > 0, `missing typicalWeek on ${h.id}`);
+    assert.ok(typeof h.firstMilestone === "string" && h.firstMilestone.length > 0, `missing firstMilestone on ${h.id}`);
+    assert.ok(Array.isArray(h.nextSteps) && h.nextSteps.length >= 2, `missing nextSteps on ${h.id}`);
+  }
+
+  // Fallback helpers work cleanly for minimal/custom entries
+  const minimal = { id: "min-test", name: "Test", domain: "Puzzles & Games", cost: "free", setupMinutes: 1, sessionMinutes: [10, 20], commitment: "zero", energy: "low", mentalLoad: "low", setting: "indoors", social: "solo", skillCeiling: "casual", gear: ["Paper & pen"] };
+  assert.equal(getHobbyCostBreakdown(minimal).startup, "€0");
+  assert.ok(getHobbyGearTiers(minimal).skipOrBorrow.length > 0);
+  assert.ok(getHobbyMomentum(minimal).nextSteps.length >= 2);
+
+  // State sanitization supports new fields cleanly and stays backwards-compatible
+  const san = sanitizeState({
+    active: ["nandgame", "nandgame"],
+    paused: ["speedcubing"],
+    cozyMode: true,
+    hobbyBudget: 120,
+    nextStepsDone: { nandgame: [0] },
+    quizRejections: { speedcubing: { reason: "cost", cost: "low" }, bad: { reason: "invalid" } },
+    projects: [{ id: "p1", hobbyId: "nandgame", title: "Build ALU", status: "active", milestone: "Adders" }, { bad: true }],
+    sessionUnits: { "project-euler": "problems" },
+    gearInventory: [{ id: "g1", hobbyId: "coffee-pour-over", name: "V60 dripper", status: "owned", price: 8, url: "https://example.com", priority: "high" }],
+  });
+  assert.deepEqual(san.active, ["nandgame"]);
+  assert.deepEqual(san.paused, ["speedcubing"]);
+  assert.equal(san.cozyMode, true);
+  assert.equal(san.hobbyBudget, 120);
+  assert.deepEqual(san.quizRejections.speedcubing.reason, "cost");
+  assert.equal(san.quizRejections.bad, undefined);
+  assert.equal(san.projects.length, 1);
+  assert.equal(san.sessionUnits["project-euler"], "problems");
+  assert.equal(san.gearInventory.length, 1);
+
+  // Quiz rejection re-ranking penalizes matching cost/setup/setting
+  const quiz = { maxCost: "high", settings: ["on-screen", "indoors", "outdoors", "hybrid"], maxSetup: 30, commitment: "any", vibe: "any", social: "any", domains: [] };
+  const paidHobby = byId.get("speedcubing");
+  const baseScore = scoreHobbyForQuiz(paidHobby, quiz).score;
+  const penalizedScore = scoreHobbyForQuiz(paidHobby, quiz, { other: { reason: "cost", cost: "low" } }).score;
+  assert.ok(penalizedScore < baseScore, `expected cost rejection to lower score (${penalizedScore} < ${baseScore})`);
+
+  // Quiz UI shows inline reason picker and feedback strip
+  const qBox = { innerHTML: "" };
+  const qState = { ...san, quiz };
+  renderQuizView(qBox, quiz, hobbies, qState, { phase: "results", rejectingId: hobbies[0].id });
+  assert.ok(qBox.innerHTML.includes("quiz-feedback-strip"));
+  assert.ok(qBox.innerHTML.includes("data-quiz-reject-reason=\"cost\""));
+
+  // Shared-gear matching and "owned" gear filter
+  const coffee = byId.get("coffee-pour-over");
+  const gearMatch = findSharedGearMatches(coffee, hobbies, san);
+  assert.equal(gearMatch.ownedReady, true);
+  assert.equal(gearMatch.hasExplicitOwned, true);
+  const ownedItems = filterAndSortHobbies(hobbies, san, { ...createDefaultFilters(), gear: "owned" });
+  assert.ok(ownedItems.some((x) => x.hobby.id === "coffee-pour-over"));
+
+  // Active stack balance & bench rendering (cozy mode, mosaic, projects, gear tracker, custom unit)
+  const benchState = {
+    ...san,
+    active: ["nandgame", "speedcubing"],
+    sessions: [{ id: "s1", hobbyId: "nandgame", date: "2026-12-18", minutes: 30, quantity: 3, unit: "levels", rating: 5, note: "ALU done" }],
+  };
+  const balance = computeStackBalance([byId.get("nandgame"), byId.get("speedcubing")]);
+  assert.ok(balance.deepCreative >= 1);
+
+  const recap = computeMonthlyRecap(benchState.sessions, hobbies, new Date(2026, 11, 18));
+  assert.equal(recap.sessions, 1);
+  assert.equal(recap.minutes, 30);
+  assert.equal(recap.mosaicCells.length, 30);
+
+  const bBox = { innerHTML: "" };
+  renderBenchView(bBox, hobbies, benchState, "all");
+  assert.ok(bBox.innerHTML.includes("Active Stack"));
+  assert.ok(bBox.innerHTML.includes("30-Day Hobby Mosaic"));
+  assert.ok(bBox.innerHTML.includes("Streak-Free: On"));
+  assert.ok(bBox.innerHTML.includes("Build ALU"));
+  assert.ok(bBox.innerHTML.includes("V60 dripper"));
+  assert.ok(bBox.innerHTML.includes("3 levels"));
+  assert.ok(bBox.innerHTML.includes("€120"));
+
+  // Compare modal shows cost breakdown & momentum rows
+  const cmpBox = { innerHTML: "" };
+  renderCompareModalBody(cmpBox, [byId.get("nandgame"), byId.get("speedcubing")], benchState);
+  assert.ok(cmpBox.innerHTML.includes("Startup Cost"));
+  assert.ok(cmpBox.innerHTML.includes("Typical Week"));
+  assert.ok(cmpBox.innerHTML.includes("Skip / Borrow"));
+
+  // Context-aware picker prefers active/shortlisted stack when available
+  const pick = pickContextHobby(hobbies, benchState, createDefaultFilters(), { maxTime: 60, preferStack: true });
+  assert.equal(pick.source, "stack");
+  assert.ok(benchState.active.includes(pick.hobby.id));
 });
 
 test("every hobby maps to a valid inline SVG icon", () => {

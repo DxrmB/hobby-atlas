@@ -1,6 +1,9 @@
-import { escapeHtml, formatShortDate, COST_LABELS, DOMAIN_META, domainColor } from "../utils.js";
+import { escapeHtml, formatShortDate, formatEur, COST_LABELS, DOMAIN_META, PROJECT_STATUS_LABELS, domainColor } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
-import { getTopRecommendations, computeActivityStats } from "../engine.js";
+import {
+  getTopRecommendations, computeActivityStats, computeMonthlyRecap,
+  computeStackBalance, getHobbyMomentum,
+} from "../engine.js";
 
 function renderHeatmapHtml(sessions) {
   const minsByDate = new Map();
@@ -90,18 +93,214 @@ function renderInProgressHtml(allHobbies, state) {
     </section>`;
 }
 
+function renderMonthlyMosaicHtml(recap) {
+  const cells = (recap.mosaicCells || []).map((c) => {
+    const color = c.domain && c.minutes > 0 ? domainColor(c.domain) : "";
+    const title = c.minutes > 0 ? `${c.date}: ${c.minutes}m (${c.domain})` : `${c.date}: Quiet day`;
+    const style = color ? `style="background:${color};border-color:transparent"` : "";
+    return `<div class="mosaic-cell ${c.minutes > 0 ? "is-active" : ""}" ${style} title="${escapeHtml(title)}"></div>`;
+  }).join("");
+  const topDomLabel = recap.topDomain ? (DOMAIN_META[recap.topDomain]?.short || recap.topDomain) : "—";
+  const topDomainsLegend = (recap.byDomain || []).slice(0, 4).map((d) => `
+    <span class="mosaic-legend-item">
+      <span class="domain-dot" style="background:${domainColor(d.domain)}"></span>
+      <span>${escapeHtml(DOMAIN_META[d.domain]?.short || d.domain)} <span class="tabular">${d.minutes}m</span></span>
+    </span>`).join("");
+
+  return `
+    <div class="mosaic-card">
+      <div class="mosaic-grid" aria-label="30-day visual activity mosaic">${cells}</div>
+      <div class="mosaic-stats">
+        <span><strong class="tabular">${recap.activeDays}</strong> active ${recap.activeDays === 1 ? "day" : "days"}</span>
+        <span><strong class="tabular">${recap.sessions}</strong> ${recap.sessions === 1 ? "session" : "sessions"}</span>
+        <span><strong class="tabular">${recap.minutes}m</strong> in ${escapeHtml(recap.monthLabel)}</span>
+        <span>Top: <strong>${escapeHtml(topDomLabel)}</strong></span>
+      </div>
+      ${topDomainsLegend ? `<div class="mosaic-legend">${topDomainsLegend}</div>` : ""}
+    </div>`;
+}
+
+function renderActiveStackHtml(activeHobbies, pausedHobbies, state) {
+  const balance = computeStackBalance(activeHobbies);
+  const softCap = 5;
+  const overCap = activeHobbies.length > softCap;
+
+  const balanceHtml = `
+    <div class="stack-balance-bar">
+      <span class="stack-balance-pill ${balance.calmScreenFree > 0 ? "is-met" : ""}">Calm &amp; screen-free: <strong class="tabular">${balance.calmScreenFree}</strong></span>
+      <span class="stack-balance-pill ${balance.activeOutdoor > 0 ? "is-met" : ""}">Active / outdoor: <strong class="tabular">${balance.activeOutdoor}</strong></span>
+      <span class="stack-balance-pill ${balance.deepCreative > 0 ? "is-met" : ""}">Deep / creative: <strong class="tabular">${balance.deepCreative}</strong></span>
+    </div>`;
+
+  const stackListHtml = activeHobbies.length
+    ? `<div class="hairline-list">${activeHobbies.map((h) => {
+        const momentum = getHobbyMomentum(h);
+        const doneFirst = new Set(state.stepsDone?.[h.id] || []);
+        const doneNext = new Set(state.nextStepsDone?.[h.id] || []);
+        const firstSteps = h.firstTenMinutes || [];
+        let promptLabel = "First step";
+        let promptText = firstSteps[0] || "";
+        let btnHtml = "";
+        const nextFirstIdx = firstSteps.findIndex((_, i) => !doneFirst.has(i));
+        if (nextFirstIdx >= 0) {
+          promptText = firstSteps[nextFirstIdx];
+          btnHtml = `<button type="button" class="btn btn-sm" data-complete-step="${escapeHtml(h.id)}" data-step-idx="${nextFirstIdx}">✓ Step ${nextFirstIdx + 1}</button>`;
+        } else {
+          const nextFollowIdx = momentum.nextSteps.findIndex((_, i) => !doneNext.has(i));
+          if (nextFollowIdx >= 0) {
+            promptLabel = "Next small step";
+            promptText = momentum.nextSteps[nextFollowIdx];
+            btnHtml = `<button type="button" class="btn btn-sm" data-complete-next-step="${escapeHtml(h.id)}" data-next-step-idx="${nextFollowIdx}">✓ Done</button>`;
+          } else {
+            promptLabel = "Week 4+";
+            promptText = momentum.typicalWeek;
+          }
+        }
+        return `
+          <div class="hairline-row bench-row">
+            <div class="hairline-main" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button">
+              <div class="hairline-title-line">
+                ${renderHobbyIconTile(h, "icon-tile-xs")}
+                <span class="hairline-title">${escapeHtml(h.name)}</span>
+                <span class="badge badge-active">Active</span>
+                <span class="hairline-meta">${escapeHtml(momentum.typicalWeek)}</span>
+              </div>
+              ${promptText ? `<span class="hairline-sub"><strong>${escapeHtml(promptLabel)}:</strong> ${escapeHtml(promptText)}</span>` : ""}
+            </div>
+            <div class="hairline-right">
+              ${btnHtml}
+              <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-stack-pause="${escapeHtml(h.id)}" title="Move to Paused">Pause</button>
+            </div>
+          </div>`;
+      }).join("")}</div>`
+    : `<p class="bench-empty">Pick 2–4 hobbies to keep in your active rotation. Open any hobby and click <strong>○ Set Active</strong>.</p>`;
+
+  const pausedHtml = pausedHobbies.length
+    ? `<div class="paused-strip">
+        <span class="spec-k" style="margin-right:4px">Paused (${pausedHobbies.length}):</span>
+        ${pausedHobbies.map((h) => `
+          <span class="paused-chip">
+            <button type="button" class="paused-chip-name" data-open-hobby="${escapeHtml(h.id)}">${escapeHtml(h.name)}</button>
+            <button type="button" class="paused-chip-resume" data-stack-resume="${escapeHtml(h.id)}" title="Resume in Active Stack" aria-label="Resume ${escapeHtml(h.name)}">↺</button>
+          </span>`).join("")}
+      </div>`
+    : "";
+
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head">
+        <h2>Active Stack (<span class="tabular">${activeHobbies.length}/${softCap}</span>)</h2>
+        <span class="bench-note">${overCap ? "Consider pausing one to stay focused" : "Your current rotation + next small steps"}</span>
+      </div>
+      ${balanceHtml}
+      ${stackListHtml}
+      ${pausedHtml}
+    </section>`;
+}
+
+function renderProjectsSectionHtml(allHobbies, state) {
+  const byId = new Map(allHobbies.map((h) => [h.id, h]));
+  const openProjects = (state.projects || []).filter((p) => p.status !== "done");
+  const doneCount = (state.projects || []).filter((p) => p.status === "done").length;
+
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head">
+        <h2>Projects &amp; Milestones (${openProjects.length})</h2>
+        <div class="pill-group">
+          ${doneCount ? `<span class="bench-note tabular">${doneCount} completed</span>` : ""}
+          <button type="button" class="btn btn-sm" data-open-add-project="">+ Add Project</button>
+        </div>
+      </div>
+      ${openProjects.length
+        ? `<div class="hairline-list">${openProjects.map((p) => {
+            const h = byId.get(p.hobbyId);
+            return `
+              <div class="hairline-row bench-row">
+                <div class="hairline-main">
+                  <div class="hairline-title-line">
+                    <button type="button" class="mini-status-chip is-proj-${escapeHtml(p.status)}" data-project-cycle="${escapeHtml(p.id)}" title="Click to advance status">${escapeHtml(PROJECT_STATUS_LABELS[p.status] || p.status)}</button>
+                    <span class="hairline-title">${escapeHtml(p.title)}</span>
+                    ${h ? `<span class="hairline-meta">${escapeHtml(h.name)}</span>` : ""}
+                  </div>
+                  ${p.milestone ? `<span class="hairline-sub"><strong>Milestone:</strong> ${escapeHtml(p.milestone)}</span>` : ""}
+                </div>
+                <div class="hairline-actions">
+                  ${h ? `<button type="button" class="btn btn-sm btn-ghost" data-open-hobby="${escapeHtml(h.id)}">Open</button>` : ""}
+                  <button type="button" class="icon-btn dismiss" data-project-delete="${escapeHtml(p.id)}" title="Delete project" aria-label="Delete project">✕</button>
+                </div>
+              </div>`;
+          }).join("")}</div>`
+        : `<p class="bench-empty">Track small tangible goals (like "Learn 3 chords" or "Finish one linocut print") inside any hobby or with <strong>+ Add Project</strong>.</p>`}
+    </section>`;
+}
+
+function renderGearTrackerHtml(allHobbies, state) {
+  const byId = new Map(allHobbies.map((h) => [h.id, h]));
+  const items = state.gearInventory || [];
+  const owned = items.filter((g) => g.status === "owned");
+  const wishlist = items.filter((g) => g.status === "wishlist");
+  const totalSpent = owned.reduce((sum, g) => sum + (Number(g.price) || 0), 0);
+  const wishlistCost = wishlist.reduce((sum, g) => sum + (Number(g.price) || 0), 0);
+  const budget = state.hobbyBudget;
+  const budgetPct = budget && budget > 0 ? Math.min(100, Math.round((totalSpent / budget) * 100)) : 0;
+
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head">
+        <h2>Gear Inventory &amp; Budget</h2>
+        <div class="pill-group">
+          <button type="button" class="btn btn-sm btn-ghost" data-edit-budget="1">${budget !== null ? `Budget: ${formatEur(budget)}` : "Set Budget"}</button>
+          <button type="button" class="btn btn-sm" data-open-add-gear="">+ Add Gear</button>
+        </div>
+      </div>
+      <div class="gear-summary-strip">
+        <span><strong class="tabular">${owned.length}</strong> owned</span>
+        <span><strong class="tabular">${wishlist.length}</strong> wishlisted${wishlistCost ? ` (${formatEur(wishlistCost)})` : ""}</span>
+        <span>Spent: <strong class="tabular">${formatEur(totalSpent)}</strong>${budget !== null ? ` / ${formatEur(budget)}` : ""}</span>
+      </div>
+      ${budget !== null ? `<div class="progress-track" style="margin-bottom:10px"><div class="progress-fill ${totalSpent > budget ? "is-over" : ""}" style="width:${budgetPct}%"></div></div>` : ""}
+      ${items.length
+        ? `<div class="hairline-list">${items.slice(0, 12).map((g) => {
+            const h = g.hobbyId ? byId.get(g.hobbyId) : null;
+            return `
+              <div class="hairline-row bench-row">
+                <div class="hairline-main">
+                  <div class="hairline-title-line">
+                    <button type="button" class="mini-status-chip ${g.status === "owned" ? "is-owned" : "is-wish"}" data-gear-toggle="${escapeHtml(g.id)}">${g.status === "owned" ? "✓ Owned" : "Wishlist"}</button>
+                    <span class="hairline-title">${escapeHtml(g.name)}</span>
+                    ${h ? `<span class="hairline-meta">${escapeHtml(h.name)}</span>` : ""}
+                  </div>
+                  ${g.note ? `<span class="hairline-sub">${escapeHtml(g.note)}</span>` : ""}
+                </div>
+                <div class="hairline-right">
+                  ${g.price !== null ? `<span class="hairline-meta tabular">${formatEur(g.price)}</span>` : ""}
+                  <button type="button" class="icon-btn dismiss" data-gear-delete="${escapeHtml(g.id)}" title="Remove gear item" aria-label="Remove gear item">✕</button>
+                </div>
+              </div>`;
+          }).join("")}</div>`
+        : `<p class="bench-empty">Log gear you already own or want to buy to unlock <em>Ready with my gear</em> filtering in Explore.</p>`}
+    </section>`;
+}
+
 export function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
+  const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
+  const paused = (state.paused || []).map((id) => byId.get(id)).filter(Boolean);
   const shortlisted = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
   const tried = state.tried.map((id) => byId.get(id)).filter(Boolean);
   const totalMinutes = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
   const stats = computeActivityStats(state.sessions);
+  const recap = computeMonthlyRecap(state.sessions, allHobbies);
+  const cozy = state.cozyMode === true;
   const recs = getTopRecommendations(allHobbies, state, 6);
 
   const renderRows = (items, emptyMsg, { showLog = true } = {}) => {
     if (!items.length) return `<p class="bench-empty">${escapeHtml(emptyMsg)}</p>`;
     return `<div class="hairline-list">${items.map((h) => {
       const rating = state.ratings[h.id] || 0;
+      const isAct = (state.active || []).includes(h.id);
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
       const meta = [COST_LABELS[h.cost] || h.cost, `${h.setupMinutes}m setup`];
       if (sessCount) meta.push(`${sessCount} sess`);
@@ -111,6 +310,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
             <div class="hairline-title-line">
               ${renderHobbyIconTile(h, "icon-tile-xs")}
               <span class="hairline-title">${escapeHtml(h.name)}</span>
+              ${isAct ? `<span class="badge badge-active">Active</span>` : ""}
               ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
             </div>
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
@@ -142,11 +342,12 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const sessionsHtml = visibleSessions.length
     ? `<div class="hairline-list">${visibleSessions.slice(0, 30).map((s) => {
         const h = byId.get(s.hobbyId);
+        const qtyStr = s.quantity && s.unit ? ` · ${escapeHtml(s.quantity)} ${escapeHtml(s.unit)}` : "";
         return `<div class="hairline-row bench-row">
           <div class="hairline-main">
             <div class="hairline-title-line">
               <span class="hairline-title">${escapeHtml(h ? h.name : s.hobbyId)}</span>
-              <span class="hairline-meta tabular">${formatShortDate(s.date)} · ${s.minutes}m</span>
+              <span class="hairline-meta tabular">${formatShortDate(s.date)} · ${s.minutes}m${qtyStr}</span>
               ${s.rating ? `<span class="bench-stars tabular">★ ${s.rating}</span>` : ""}
             </div>
             ${s.note ? `<span class="hairline-sub">${escapeHtml(s.note)}</span>` : ""}
@@ -176,24 +377,32 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
         </div>`).join("")}</div>`
     : `<p class="bench-empty">Shortlist or rate at least one hobby to see related suggestions.</p>`;
 
+  const headerMeta = cozy
+    ? `${recap.activeDays} active ${recap.activeDays === 1 ? "day" : "days"} in ${escapeHtml(recap.monthLabel)} · quiet weeks welcome`
+    : `${stats.currentStreak}d streak · ${stats.last7Minutes}m last 7d`;
+
   container.innerHTML = `
     <div class="bench-wrap">
       <header class="view-bar">
         <div class="view-bar-title">
           <h1>My Bench</h1>
-          <span class="view-bar-meta tabular">${stats.currentStreak}d streak · ${stats.last7Minutes}m last 7d</span>
+          <span class="view-bar-meta tabular">${headerMeta}</span>
         </div>
         <div class="view-bar-actions">
+          <button type="button" class="btn btn-sm ${cozy ? "btn-primary" : ""}" data-toggle-cozy="1" aria-pressed="${cozy}">${cozy ? "Streak-Free: On" : "Streak-Free Mode"}</button>
           <button type="button" class="btn btn-sm" data-export-shortlist="1">Copy Shortlist</button>
         </div>
       </header>
 
       <div class="stat-strip">
+        <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--accent)">${active.length}</span><span class="stat-strip-k">Active</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--star)">${shortlisted.length}</span><span class="stat-strip-k">Shortlisted</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--ok)">${tried.length}</span><span class="stat-strip-k">Tried</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v">${state.sessions.length}</span><span class="stat-strip-k">Sessions</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v">${totalMinutes}m</span><span class="stat-strip-k">Total time</span></div>
       </div>
+
+      ${renderActiveStackHtml(active, paused, state)}
 
       ${renderInProgressHtml(allHobbies, state)}
 
@@ -207,12 +416,16 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
         </section>
         <section class="bench-section">
           <div class="hairline-group-head">
-            <h2>12-Week Activity</h2>
-            <span class="bench-note">Best streak: ${stats.longestStreak}d</span>
+            <h2>${cozy ? "30-Day Hobby Mosaic" : "12-Week Activity"}</h2>
+            <span class="bench-note">${cozy ? `${recap.hobbiesCount} ${recap.hobbiesCount === 1 ? "hobby" : "hobbies"} this month` : `Best streak: ${stats.longestStreak}d`}</span>
           </div>
-          ${renderHeatmapHtml(state.sessions)}
+          ${cozy ? renderMonthlyMosaicHtml(recap) : `${renderHeatmapHtml(state.sessions)}<div style="margin-top:12px">${renderMonthlyMosaicHtml(recap)}</div>`}
         </section>
       </div>
+
+      ${renderProjectsSectionHtml(allHobbies, state)}
+
+      ${renderGearTrackerHtml(allHobbies, state)}
 
       <section class="bench-section">
         <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>

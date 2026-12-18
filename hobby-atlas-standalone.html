@@ -2547,6 +2547,314 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   .back-to-top { right: 12px; bottom: 76px; }
 }
 
+/* --- HobbyStack-inspired enhancements: badges, cost/gear tiers, momentum, quiz feedback, stack, mosaic, projects & gear --- */
+.badge-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: var(--accent-border);
+  font-weight: 600;
+}
+.badge-owned {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+}
+.card.is-active-stack {
+  border-color: var(--accent-border);
+}
+
+.quiz-feedback-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+}
+.quiz-feedback-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+}
+.quiz-feedback-chip {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.quiz-reject-panel {
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quiz-reject-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.quiz-reject-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.cost-breakdown-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.cost-breakdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.86rem;
+}
+.cost-breakdown-note {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.milestone-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+}
+.shared-gear-note {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: var(--ok-soft);
+  border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent);
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.gear-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.gear-tier-box {
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.78rem;
+}
+.gear-tier-box.is-skip { border-top: 2px solid var(--muted); }
+.gear-tier-box.is-starter { border-top: 2px solid var(--ok); }
+.gear-tier-box.is-upgrade { border-top: 2px solid var(--accent); }
+.gear-tier-k {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+.gear-tier-box ul {
+  margin: 0;
+  padding-left: 15px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.drawer-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.drawer-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.drawer-mini-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.drawer-mini-title {
+  font-size: 0.84rem;
+  color: var(--text);
+}
+.drawer-empty-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.mini-status-chip {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mini-status-chip.is-owned,
+.mini-status-chip.is-proj-done {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+}
+.mini-status-chip.is-wish,
+.mini-status-chip.is-proj-idea {
+  background: var(--star-soft);
+  color: var(--star);
+  border-color: color-mix(in srgb, var(--star) 30%, transparent);
+}
+.mini-status-chip.is-proj-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: var(--accent-border);
+}
+
+.stack-balance-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.stack-balance-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.stack-balance-pill.is-met {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+}
+.paused-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.paused-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.76rem;
+}
+.paused-chip-name,
+.paused-chip-resume {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.paused-chip-resume {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+}
+.paused-chip-resume:hover {
+  background: var(--accent-soft);
+}
+
+.mosaic-card {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+.mosaic-cell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  background: var(--heat-0);
+  border: 1px solid var(--border);
+}
+.mosaic-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.mosaic-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.mosaic-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gear-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.progress-fill.is-over {
+  background: var(--danger);
+}
+
+@media (max-width: 720px) {
+  .gear-tiers-grid,
+  .cost-breakdown-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2614,10 +2922,10 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
             </div>
           </div>
           <div class="filter-group"><span class="filter-label">Quick Presets</span><div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div></div>
-          <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="active">Active Stack (●)</option><option value="paused">Paused (⏸)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All Domains</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="owned">Ready with My Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setup">Max Setup Friction</label><select id="filter-setup"><option value="999">Any setup time</option><option value="1">Instant (≤1 min)</option><option value="2">≤2 mins</option><option value="3">≤3 mins</option><option value="5">≤5 mins</option><option value="10">≤10 mins</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-session">Min Session Fits In</label><select id="filter-session"><option value="999">Any session length</option><option value="5">≤5 mins</option><option value="15">≤15 mins</option><option value="30">≤30 mins</option></select></div>
@@ -2707,7 +3015,13 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
         <label class="field">Time available right now<select id="pick-time-select"><option value="10">Up to 10 mins</option><option value="20" selected>Up to 20 mins</option><option value="45">Up to 45 mins</option><option value="999">Any length</option></select></label>
         <label class="field">Current energy<select id="pick-energy-select"><option value="all">Any energy</option><option value="low">Low (chill / seated)</option><option value="medium">Medium</option><option value="high">High (active)</option></select></label>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-free-only" type="checkbox" checked style="width:auto" />Free only (€0)</label>
+      <div class="form-grid-2">
+        <label class="field">Setting right now<select id="pick-setting-select"><option value="all">Any setting</option><option value="indoors">Indoors offline</option><option value="on-screen">On-screen</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></label>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:14px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-prefer-stack" type="checkbox" checked style="width:auto" />Prefer Active &amp; Shortlisted</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-free-only" type="checkbox" style="width:auto" />Free only (€0)</label>
+        </div>
+      </div>
       <div id="pick-result"></div>
     </div>
     <div class="modal-foot"><button id="pick-again-btn" class="btn btn-primary">Roll Another</button><button class="btn" data-close="pick-modal">Close</button></div>
@@ -2764,6 +3078,10 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
           <label class="field">Duration (minutes)<input id="log-minutes" type="number" min="1" max="600" value="15" required /></label>
           <label class="field">Date<input id="log-date" type="date" required /></label>
         </div>
+        <div class="form-grid-2">
+          <label class="field">Custom amount (optional)<input id="log-quantity" type="number" min="0" step="any" placeholder="e.g., 12" /></label>
+          <label class="field">Unit (optional)<input id="log-unit" type="text" maxlength="24" placeholder="e.g., pages, rows, km" /></label>
+        </div>
         <label class="field">Rating (1–5)<select id="log-rating"><option value="5">★★★★★ (5 — Great fit)</option><option value="4" selected>★★★★☆ (4 — Good)</option><option value="3">★★★☆☆ (3 — Okay)</option><option value="2">★★☆☆☆ (2 — Poor fit)</option><option value="1">★☆☆☆☆ (1 — Not for me)</option></select></label>
         <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="What you tried, score achieved, or whether to repeat..."></textarea></label>
       </div>
@@ -2807,6 +3125,51 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
         <label class="field">View Name *<input id="preset-name-input" type="text" required maxlength="36" placeholder="e.g., Rainy Evening Offline" /></label>
       </div>
       <div class="modal-foot"><button type="button" class="btn" data-close="save-preset-modal">Cancel</button><button type="submit" class="btn btn-solid">Save View</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="project-modal" class="modal">
+    <div class="modal-head"><h2>Add Project / Milestone</h2><button class="icon-btn" data-close="project-modal" aria-label="Close">✕</button></div>
+    <form id="project-form">
+      <div class="modal-body">
+        <label class="field">Hobby<select id="proj-hobby" required></select></label>
+        <label class="field">Project Title *<input id="proj-title" type="text" required maxlength="120" placeholder="e.g., Finish 1st miniature squad" /></label>
+        <div class="form-grid-2">
+          <label class="field">Status<select id="proj-status"><option value="idea">Idea</option><option value="active" selected>In progress</option><option value="done">Done</option></select></label>
+          <label class="field">First Milestone (optional)<input id="proj-milestone" type="text" maxlength="120" placeholder="e.g., Basecoat all 3" /></label>
+        </div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="project-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Project</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="gear-modal" class="modal">
+    <div class="modal-head"><h2>Add Gear / Wishlist Item</h2><button class="icon-btn" data-close="gear-modal" aria-label="Close">✕</button></div>
+    <form id="gear-form">
+      <div class="modal-body">
+        <label class="field">Item Name *<input id="gear-name" type="text" required maxlength="100" placeholder="e.g., Plastic V60 dripper" /></label>
+        <div class="form-grid-2">
+          <label class="field">Hobby (optional)<select id="gear-hobby"><option value="">General / shared</option></select></label>
+          <label class="field">Status<select id="gear-status"><option value="owned">Already owned</option><option value="wishlist">Wishlist</option></select></label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">Price (€, optional)<input id="gear-price" type="number" min="0" step="0.01" placeholder="e.g., 15" /></label>
+          <label class="field">Priority<select id="gear-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        </div>
+        <label class="field">Link (optional)<input id="gear-url" type="url" placeholder="https://..." /></label>
+        <label class="field">Note (optional)<input id="gear-note" type="text" maxlength="160" placeholder="Borrowed from a friend, thrift find, etc." /></label>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="gear-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Gear</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="budget-modal" class="modal">
+    <div class="modal-head"><h2>Hobby Gear Budget</h2><button class="icon-btn" data-close="budget-modal" aria-label="Close">✕</button></div>
+    <form id="budget-form">
+      <div class="modal-body">
+        <label class="field">Target Budget (€ — leave blank to clear)<input id="budget-amount" type="number" min="0" step="1" placeholder="e.g., 150" /></label>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="budget-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Budget</button></div>
     </form>
   </dialog>
 
@@ -2867,6 +3230,29 @@ window.__HOBBY_DATA__ = [
       "regex-crossword",
       "turing-complete",
       "bandit-overthewire"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "Completely free in the browser with no account required."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "No books or kits required while starting"
+      ],
+      "starter": [
+        "Any web browser"
+      ],
+      "upgrade": [
+        "Scratch notebook for truth tables and Karnaugh sketches"
+      ]
+    },
+    "typicalWeek": "2–3× 15–30m puzzle breaks",
+    "firstMilestone": "Finish the Logic Gates section and build your first Multi-Bit Adder",
+    "nextSteps": [
+      "Week 2: Build the ALU and double-check edge cases in the truth table tab.",
+      "Week 3: Tackle latches, flip-flops, and RAM to grasp how state persists.",
+      "Week 4: Wire the final programmable CPU and compare your gate count to optimal builds."
     ]
   },
   {
@@ -2917,6 +3303,29 @@ window.__HOBBY_DATA__ = [
       "zetamac",
       "competitive-programming",
       "nandgame"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "Over 800 free problems online forever."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Paid algorithm courses — thread solutions teach you after each solve"
+      ],
+      "starter": [
+        "Browser + any language REPL (or pen & paper)"
+      ],
+      "upgrade": [
+        "A personal Git repo to log clean writeups of your favorite solutions"
+      ]
+    },
+    "typicalWeek": "1–2× 30m problem sessions",
+    "firstMilestone": "Solve Problems 1–10 and read the fastest math solution in each forum thread",
+    "nextSteps": [
+      "Week 2: Solve one problem purely with pen-and-paper math before coding it.",
+      "Week 3: Build a tiny reusable prime sieve helper and benchmark it.",
+      "Week 4: Revisit an early brute-force solve and make it run in under 10ms."
     ]
   },
   {
@@ -3917,6 +4326,29 @@ window.__HOBBY_DATA__ = [
       "cellular-automata",
       "electronics-microcontrollers",
       "retro-computing-emulation"
+    ],
+    "costBreakdown": {
+      "startup": "€15–20",
+      "monthly": "€0",
+      "note": "One-time game purchase; free browser alternative is NandGame."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "No physical electronics needed — test NandGame free first"
+      ],
+      "starter": [
+        "Computer with Steam or itch.io (~€15–20 on sale)"
+      ],
+      "upgrade": [
+        "Second monitor or pen-and-paper scratchpad for register layouts"
+      ]
+    },
+    "typicalWeek": "2× 30–45m puzzle sessions",
+    "firstMilestone": "Wire your first working arithmetic & logic unit (ALU)",
+    "nextSteps": [
+      "Week 2: Revisit an earlier circuit and trim your gate or tick count by 20%.",
+      "Week 3: Build a small memory bank and write a 5-line program on your CPU.",
+      "Week 4: Sketch your instruction set on paper before tackling the next campaign stage."
     ]
   },
   {
@@ -3967,6 +4399,29 @@ window.__HOBBY_DATA__ = [
       "soldering-diy-kits",
       "3d-printing-cad",
       "self-hosting-homelab"
+    ],
+    "costBreakdown": {
+      "startup": "€0–20",
+      "monthly": "€0–10",
+      "note": "Start completely free in Wokwi before buying a board."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Oscilloscope, bench PSU, and giant component assortments"
+      ],
+      "starter": [
+        "Free Wokwi simulator, or €15 ESP32/Arduino starter kit + breadboard"
+      ],
+      "upgrade": [
+        "Digital multimeter (~€20) and temperature-controlled soldering iron"
+      ]
+    },
+    "typicalWeek": "1–2× 45m build sessions",
+    "firstMilestone": "Blink an LED, read a button, and print sensor values to serial",
+    "nextSteps": [
+      "Week 2: Combine a button and an LED with non-blocking timing (no delay).",
+      "Week 3: Wire a cheap sensor (temp/light/ultrasonic) and log readings.",
+      "Week 4: Put a tiny weekend gadget into a cardboard or reused container."
     ]
   },
   {
@@ -4017,6 +4472,29 @@ window.__HOBBY_DATA__ = [
       "bandit-overthewire",
       "electronics-microcontrollers",
       "retro-computing-emulation"
+    ],
+    "costBreakdown": {
+      "startup": "€0–50",
+      "monthly": "€3–12",
+      "note": "Electricity on an idle mini PC or old laptop is usually a few euro/month."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Rack servers, managed switches, and multi-bay NAS units"
+      ],
+      "starter": [
+        "Spare laptop or desktop PC with Docker installed"
+      ],
+      "upgrade": [
+        "Low-power mini PC (N100) + external backup drive + UPS"
+      ]
+    },
+    "typicalWeek": "1× 45m tinkering session + light updates",
+    "firstMilestone": "Run one useful service (like Jellyfin, FreshRSS, or Vaultwarden) locally",
+    "nextSteps": [
+      "Week 2: Put your service in a clean docker-compose.yml and document how to restart it.",
+      "Week 3: Add automated daily backups and test restoring one file.",
+      "Week 4: Set up a reverse proxy or Tailscale for private access away from home."
     ]
   },
   {
@@ -4920,6 +5398,29 @@ window.__HOBBY_DATA__ = [
       "card-sleights",
       "tetris-modern",
       "juggling"
+    ],
+    "costBreakdown": {
+      "startup": "€8–15",
+      "monthly": "€0",
+      "note": "One budget magnetic 3×3 lasts years."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "€50+ flagship cubes, lube bundles, and stackmat timers"
+      ],
+      "starter": [
+        "Budget magnetic 3×3 (e.g. RS3M, ~€8–12) + free phone timer app"
+      ],
+      "upgrade": [
+        "Mid-range cube, silicone lube, and a 2×2 or 4×4 for variety"
+      ]
+    },
+    "typicalWeek": "Daily 10m solves or 4× 15m practice",
+    "firstMilestone": "Solve a 3×3 cleanly from memory without peeking at formulas",
+    "nextSteps": [
+      "Week 2: Time 12 solves (ao12) to set your personal baseline.",
+      "Week 3: Learn intuitive F2L pairing instead of layer-by-layer corners.",
+      "Week 4: Practice slow, smooth turning to cut pauses between steps."
     ]
   },
   {
@@ -5596,6 +6097,29 @@ window.__HOBBY_DATA__ = [
       "running-c25k",
       "juggling",
       "shadowboxing-footwork"
+    ],
+    "costBreakdown": {
+      "startup": "€10–15",
+      "monthly": "€0",
+      "note": "One beaded rope works indoors and outdoors."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Weighted fitness rope sets and expensive branded mats"
+      ],
+      "starter": [
+        "Adjustable €10 beaded or PVC jump rope + supportive sneakers"
+      ],
+      "upgrade": [
+        "Rubber jump mat (saves shins and rope life) + spare short-handle PVC rope"
+      ]
+    },
+    "typicalWeek": "3× 10–15m footwork drills",
+    "firstMilestone": "Hold 60 seconds of relaxed alternate-foot boxer step",
+    "nextSteps": [
+      "Week 2: Link basic bounce → side swing → basic bounce without tripping.",
+      "Week 3: Drill your first crisscross every 4th jump.",
+      "Week 4: Record a 20-second clip to check wrist position and rope arc."
     ]
   },
   {
@@ -5738,6 +6262,29 @@ window.__HOBBY_DATA__ = [
       "juggling",
       "speedcubing",
       "begleri"
+    ],
+    "costBreakdown": {
+      "startup": "€15–20",
+      "monthly": "€2–5",
+      "note": "Strings wear out first; buy a 10-pack when needed."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Bi-metal competition throws and boutique bearings"
+      ],
+      "starter": [
+        "Plastic beginner throw with responsive + unresponsive bearing (~€15)"
+      ],
+      "upgrade": [
+        "Machined aluminum monometal (~€35) + bulk polyester string pack"
+      ]
+    },
+    "typicalWeek": "3–4× 10m skill breaks",
+    "firstMilestone": "Land a clean trapeze and reliable bind return",
+    "nextSteps": [
+      "Week 2: Learn breakaway → trapeze → trapeze and his brother.",
+      "Week 3: Practice double-or-nothing until 5 in a row stick cleanly.",
+      "Week 4: Chain 3 mounts together into your first mini-combo."
     ]
   },
   {
@@ -5784,6 +6331,29 @@ window.__HOBBY_DATA__ = [
       "juggling",
       "begleri",
       "pen-spinning"
+    ],
+    "costBreakdown": {
+      "startup": "€18–25",
+      "monthly": "€0–2",
+      "note": "Replaceable string every few months."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Limited-run exotic woods and collector paint editions"
+      ],
+      "starter": [
+        "Standard beechwood modern-shape kendama (~€20)"
+      ],
+      "upgrade": [
+        "Sticky/rubber-painted tama for easier balance tricks + spare string pack"
+      ]
+    },
+    "typicalWeek": "4× 5–10m breaks between tasks",
+    "firstMilestone": "Land Around the Block (small cup → big cup → base cup → spike)",
+    "nextSteps": [
+      "Week 2: Nail Pull-Up Spike with gentle hole control, 3 times in a row.",
+      "Week 3: Learn Airplane (swap to holding the ball) and practice knee bend.",
+      "Week 4: Attempt your first Lighthouse balance for 3 full seconds."
     ]
   },
   {
@@ -5926,6 +6496,29 @@ window.__HOBBY_DATA__ = [
       "disc-golf",
       "zetamac",
       "juggling"
+    ],
+    "costBreakdown": {
+      "startup": "€40–65",
+      "monthly": "€2–5",
+      "note": "Replacement flights and shafts are cheap consumables."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Pro surround cabinets, smart cameras, and €100 tungsten darts"
+      ],
+      "starter": [
+        "Sisal bristle board + brass/entry tungsten steel-tip darts (~€40–60)"
+      ],
+      "upgrade": [
+        "90% tungsten darts matching your grip + foam wall surround"
+      ]
+    },
+    "typicalWeek": "2–3× 15–20m precision sets",
+    "firstMilestone": "Complete Around the Clock (1–20 + bull) in under 45 darts",
+    "nextSteps": [
+      "Week 2: Practice Bob's 27 doubles drill twice a week.",
+      "Week 3: Memorize 3 common checkouts (e.g. 40, 32, 24) and always aim for singles-to-double.",
+      "Week 4: Play a solo 501 leg tracking your 3-dart average."
     ]
   },
   {
@@ -5976,6 +6569,29 @@ window.__HOBBY_DATA__ = [
       "geocaching",
       "darts-practice",
       "archery"
+    ],
+    "costBreakdown": {
+      "startup": "€12–25",
+      "monthly": "€0",
+      "note": "Most public park courses are completely free to play."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Distance drivers, backpacks, and 15-disc starter bundles"
+      ],
+      "starter": [
+        "1 neutral putter + 1 straight midrange (~€15–20 total)"
+      ],
+      "upgrade": [
+        "One understable fairway driver + small sling bag for water and towels"
+      ]
+    },
+    "typicalWeek": "1× 45–60m casual round or field work",
+    "firstMilestone": "Finish a 9-hole layout throwing straighter than day one",
+    "nextSteps": [
+      "Week 2: Do 15 minutes of standstill putter throws in a park aiming at one tree.",
+      "Week 3: Play a putter-only round to sharpen angle control.",
+      "Week 4: Log your score on the same 9 holes to compare progress."
     ]
   },
   {
@@ -6022,6 +6638,29 @@ window.__HOBBY_DATA__ = [
       "slacklining",
       "mobility-stretching",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€12–20",
+      "monthly": "€45–80",
+      "note": "Try 2–3 day passes with rentals before buying shoes or a membership."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Aggressive downturned shoes, crash pads, and pricey chalk buckets"
+      ],
+      "starter": [
+        "Gym day pass + rental shoes + gym chalk bucket"
+      ],
+      "upgrade": [
+        "Comfortable flat entry climbing shoes (~€65–85) + personal chalk bag"
+      ]
+    },
+    "typicalWeek": "2× 60–75m sessions with rest days",
+    "firstMilestone": "Send 3–5 beginner V0/V1 problems focusing on quiet feet",
+    "nextSteps": [
+      "Week 2: Climb an easy route with straight arms and silent foot placements.",
+      "Week 3: Try a slab/balance problem to trust smears and body weight.",
+      "Week 4: Project one problem slightly above your grade over two sessions."
     ]
   },
   {
@@ -6068,6 +6707,29 @@ window.__HOBBY_DATA__ = [
       "bouldering",
       "juggling",
       "mobility-stretching"
+    ],
+    "costBreakdown": {
+      "startup": "€40–55",
+      "monthly": "€0",
+      "note": "One ratchet kit with tree protectors lasts seasons."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Longlines, highline pulleys, and trickline bounce kits"
+      ],
+      "starter": [
+        "15m 2-inch beginner ratchet slackline kit with tree protectors (~€45)"
+      ],
+      "upgrade": [
+        "1-inch primitive line for lighter pack weight and smoother sway"
+      ]
+    },
+    "typicalWeek": "2× 20–30m park sessions",
+    "firstMilestone": "Stand balanced on one foot for 10 seconds, then walk 5 steps",
+    "nextSteps": [
+      "Week 2: Practice mounting smoothly from a short low line (knee height).",
+      "Week 3: Walk across a 6m span keeping your eyes fixed at the far tree.",
+      "Week 4: Try turning 180° at the middle of the line or walking backwards 3 steps."
     ]
   },
   {
@@ -6118,6 +6780,29 @@ window.__HOBBY_DATA__ = [
       "running-c25k",
       "streetcomplete",
       "geocaching"
+    ],
+    "costBreakdown": {
+      "startup": "€0–40",
+      "monthly": "€0–10",
+      "note": "Uses your existing bike + free Wandrer/Strava accounts."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Carbon frames, power meters, and paid cycling subscriptions"
+      ],
+      "starter": [
+        "Existing bike, helmet, floor pump, and phone in pocket"
+      ],
+      "upgrade": [
+        "Simple bar phone mount, rechargeable lights, and spare tube + levers"
+      ]
+    },
+    "typicalWeek": "1–2× 45–90m neighborhood loops",
+    "firstMilestone": "Unlock 10 new neighborhood streets you've never ridden",
+    "nextSteps": [
+      "Week 2: Plan a winding 10km loop targeting dead-ends and side lanes.",
+      "Week 3: Push your neighborhood completion map up by 5%.",
+      "Week 4: Ride a loop in the opposite direction to discover new cafés or views."
     ]
   },
   {
@@ -6164,6 +6849,29 @@ window.__HOBBY_DATA__ = [
       "disc-golf",
       "breathwork-meditation",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€10–25",
+      "monthly": "€20–60",
+      "note": "Always rent club gear first; avoid buying a bow until form settles."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Personal bows, stabilizers, and sights during your first 2 months"
+      ],
+      "starter": [
+        "Club beginner course or lane session with rental recurve bow"
+      ],
+      "upgrade": [
+        "Own armguard & finger tab (~€20) before ever investing in a bow"
+      ]
+    },
+    "typicalWeek": "1× 60m club session",
+    "firstMilestone": "Group 3 arrows consistently on the target face from 10m",
+    "nextSteps": [
+      "Week 2: Build a repeatable 5-step shot cycle (stance, draw, anchor, aim, release).",
+      "Week 3: Focus on tight groupings rather than bullseye score.",
+      "Week 4: Track your first 30-arrow score at a comfortable distance."
     ]
   },
   {
@@ -6860,6 +7568,29 @@ window.__HOBBY_DATA__ = [
       "streetcomplete",
       "walking-micro-routes",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€0–12",
+      "monthly": "€0",
+      "note": "OpenTopoMap is free; a baseplate compass costs ~€10."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Handheld GPS units and expensive mirror-sighting compasses"
+      ],
+      "starter": [
+        "Printed free topo map of a local park + basic baseplate compass (~€10)"
+      ],
+      "upgrade": [
+        "Waterproof map case and a permanent park orienteering map pack"
+      ]
+    },
+    "typicalWeek": "1× 30–60m outdoor walk",
+    "firstMilestone": "Walk to 3 landmarks using only paper map orientation (no phone GPS)",
+    "nextSteps": [
+      "Week 2: Learn your pace count per 100m on flat ground.",
+      "Week 3: Match contour lines on your map to real hills and trails.",
+      "Week 4: Try a local MapRun / permanent park course for time."
     ]
   },
   {
@@ -7710,6 +8441,29 @@ window.__HOBBY_DATA__ = [
       "rock-mineral-id",
       "zooniverse",
       "terrarium-jar"
+    ],
+    "costBreakdown": {
+      "startup": "€5–55",
+      "monthly": "€0",
+      "note": "Foldscope paper kit is ~€5; pond water specimens are free forever."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Trinocular lab scopes and prepared commercial slide boxes"
+      ],
+      "starter": [
+        "Foldscope (~€5) or basic monocular compound scope (~€50) + glass slides"
+      ],
+      "upgrade": [
+        "Simple phone adapter clip + eye-dropper pipette & coverslips"
+      ]
+    },
+    "typicalWeek": "1× 30m specimen session",
+    "firstMilestone": "Spot moving protozoa or crisp plant cell walls and photograph them",
+    "nextSteps": [
+      "Week 2: Compare onion skin, leaf underside, and pond water in one sitting.",
+      "Week 3: Keep a mini sketch or photo log with magnification notes.",
+      "Week 4: Try collecting rainwater from moss or gutter sediment to hunt tardigrades."
     ]
   },
   {
@@ -8056,6 +8810,29 @@ window.__HOBBY_DATA__ = [
       "astrophotography-phone",
       "satellite-spotting",
       "merlin-bird-id"
+    ],
+    "costBreakdown": {
+      "startup": "€30–60",
+      "monthly": "€0",
+      "note": "Start with naked-eye constellations + free Stellarium before buying optics."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "GoTo equatorial mounts and €400+ refractors on day one"
+      ],
+      "starter": [
+        "7×50 or 10×50 binoculars (~€30–60) + free Stellarium app"
+      ],
+      "upgrade": [
+        "Tabletop Dobsonian reflector (114–130mm) or borrow via a local astronomy club"
+      ]
+    },
+    "typicalWeek": "1–2× 20–40m clear-night windows",
+    "firstMilestone": "Spot lunar craters along the terminator and Jupiter's 4 Galilean moons",
+    "nextSteps": [
+      "Week 2: Sketch the terminator shadows on the Moon across two different phases.",
+      "Week 3: Star-hop from Orion's belt or the Big Dipper to one Messier object.",
+      "Week 4: Visit a public star party to look through larger club telescopes free."
     ]
   },
   {
@@ -8256,6 +9033,29 @@ window.__HOBBY_DATA__ = [
       "watch-tinkering",
       "speedcubing",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€18–30",
+      "monthly": "€0–10",
+      "note": "Only practice on locks you personally own and are not in use."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Huge 30-piece pick sets and clear acrylic locks once you understand pins"
+      ],
+      "starter": [
+        "Short hook + 2 tension wrenches + 1 cheap real padlock (~€20)"
+      ],
+      "upgrade": [
+        "3–4 progressively harder real padlocks + Top-of-Keyway tension bars"
+      ]
+    },
+    "typicalWeek": "2–3× 10–15m tactile desk sessions",
+    "firstMilestone": "Single-pin pick a basic Master/brass padlock cleanly by feel",
+    "nextSteps": [
+      "Week 2: Practice feeling each pin click without peeking at the lock.",
+      "Week 3: Master light vs. heavy tension control to detect binding pins.",
+      "Week 4: Work up to a lock containing spool/security pins for counter-rotation."
     ]
   },
   {
@@ -8398,6 +9198,29 @@ window.__HOBBY_DATA__ = [
       "begleri",
       "clothing-mending",
       "leathercraft"
+    ],
+    "costBreakdown": {
+      "startup": "€5–10",
+      "monthly": "€0–5",
+      "note": "One €5 hank makes 3–5 key fobs, zipper pulls, or bracelets."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Wooden bracelet jigs and bulk 100-color spools"
+      ],
+      "starter": [
+        "10m hank of 550 paracord (~€5), scissors, and a lighter"
+      ],
+      "upgrade": [
+        "A curved lacing fid (~€4) and small pack of plastic side-release buckles"
+      ]
+    },
+    "typicalWeek": "1–2× 20m couch projects",
+    "firstMilestone": "Tie a tight, even Cobra weave keychain fob and finish the ends cleanly",
+    "nextSteps": [
+      "Week 2: Replace a broken backpack zipper pull with a snake-knot lanyard.",
+      "Week 3: Learn a Monkey's Fist or Diamond Knot for decorative ends.",
+      "Week 4: Gift a custom-length bracelet or dog tag lanyard to a friend."
     ]
   },
   {
@@ -8594,6 +9417,29 @@ window.__HOBBY_DATA__ = [
       "electronics-repair",
       "mechanical-keyboards",
       "radio-sdr"
+    ],
+    "costBreakdown": {
+      "startup": "€30–45",
+      "monthly": "€5–15",
+      "note": "Cheap €5 practice kits let you build confidence fast."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Hot-air rework stations and €150 pro irons"
+      ],
+      "starter": [
+        "Basic temperature-controlled iron (~€25), lead-free/rosin solder, and a €5 blink kit"
+      ],
+      "upgrade": [
+        "Brass tip cleaner, flush cutters, solder wick, and a small fume extractor fan"
+      ]
+    },
+    "typicalWeek": "1× 45–60m bench session",
+    "firstMilestone": "Assemble a simple flashing LED PCB with shiny, volcano-shaped joints",
+    "nextSteps": [
+      "Week 2: Practice desoldering one component cleanly using solder wick.",
+      "Week 3: Build a functional mini kit (FM radio, clock, or synth toy).",
+      "Week 4: Inspect an old broken cable or remote to attempt a real repair."
     ]
   },
   {
@@ -8640,6 +9486,29 @@ window.__HOBBY_DATA__ = [
       "scale-models-gunpla",
       "leathercraft",
       "terrarium-jar"
+    ],
+    "costBreakdown": {
+      "startup": "€22–35",
+      "monthly": "€0–5",
+      "note": "A bag of basswood blocks lasts dozens of small carvings."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "20-piece chisel rolls and exotic hardwoods (hard to carve)"
+      ],
+      "starter": [
+        "Detail carving knife + cut-resistant glove + soft basswood blocks (~€25)"
+      ],
+      "upgrade": [
+        "Leather strop + polishing compound to keep the blade razor sharp"
+      ]
+    },
+    "typicalWeek": "1–2× 25–40m calm evening sessions",
+    "firstMilestone": "Carve a clean wooden butter spreader, mushroom, or simple fox",
+    "nextSteps": [
+      "Week 2: Practice push cuts, paring cuts, and stop cuts on scrap wood.",
+      "Week 3: Carve the same simple shape twice — compare symmetry and clean facets.",
+      "Week 4: Finish a favorite carving with food-safe mineral oil or beeswax."
     ]
   },
   {
@@ -8686,6 +9555,29 @@ window.__HOBBY_DATA__ = [
       "3d-printing-cad",
       "watch-tinkering",
       "mechanical-keyboards"
+    ],
+    "costBreakdown": {
+      "startup": "€18–30",
+      "monthly": "€12–30",
+      "note": "High Grade (HG) kits give hours of build time for €12–20."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Airbrush setups, resin kits, and dozens of jars of lacquer paint"
+      ],
+      "starter": [
+        "1 High Grade snap-fit kit (~€15) + entry plastic nippers (~€8)"
+      ],
+      "upgrade": [
+        "Glass sanding file, fine panel-lining marker (~€4), and hobby knife"
+      ]
+    },
+    "typicalWeek": "2× 30–60m desk sessions",
+    "firstMilestone": "Complete your first snap-fit HG kit with clean nub removal",
+    "nextSteps": [
+      "Week 2: Try panel-lining recesses with a thin marker and wiping excess with a cotton bud.",
+      "Week 3: Apply included decals and experiment with dynamic shelf poses.",
+      "Week 4: Try matte topcoat or subtle metallic dry-brushing on one test part."
     ]
   },
   {
@@ -8736,6 +9628,29 @@ window.__HOBBY_DATA__ = [
       "linux-ricing",
       "soldering-diy-kits",
       "electronics-repair"
+    ],
+    "costBreakdown": {
+      "startup": "€45–80",
+      "monthly": "€0–15",
+      "note": "Easy rabbit hole — set a strict cap before browsing custom keycaps."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Group-buy artisan boards, custom solder PCBs, and €100 keycap sets"
+      ],
+      "starter": [
+        "Budget hot-swap keyboard (~€45–65) + included switch puller"
+      ],
+      "upgrade": [
+        "Small switch tester pack, painter's tape/foam mod, and basic switch lube"
+      ]
+    },
+    "typicalWeek": "1× 30–45m tuning tweak",
+    "firstMilestone": "Tune your stabilizers and compare two switch types by typing feel",
+    "nextSteps": [
+      "Week 2: Try the removable tape mod or case foam and record before/after sound.",
+      "Week 3: Swap just 4–5 keys (spacebar/alpha cluster) to sample a new switch feel.",
+      "Week 4: Remap one useful layer (e.g. arrows on Caps+HJKL) using VIA/QMK."
     ]
   },
   {
@@ -8782,6 +9697,29 @@ window.__HOBBY_DATA__ = [
       "wood-whittling",
       "letterboxing",
       "calligraphy-handlettering"
+    ],
+    "costBreakdown": {
+      "startup": "€12–25",
+      "monthly": "€0–8",
+      "note": "Rubber erasers double as free practice blocks before real lino."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Cast-iron printing presses and pricey oil-based ink sets"
+      ],
+      "starter": [
+        "Speedball/rubber carving block, basic U/V gouge, and ink pad (~€15)"
+      ],
+      "upgrade": [
+        "Soft rubber brayer roller + block-printing water-based ink tube"
+      ]
+    },
+    "typicalWeek": "1× 45–60m kitchen-table session",
+    "firstMilestone": "Carve and stamp a crisp 2-color postcard or bookplate ex-libris",
+    "nextSteps": [
+      "Week 2: Test positive vs. negative space using a bold high-contrast silhouette.",
+      "Week 3: Print a set of 5 thank-you cards or gift tags from one stamp.",
+      "Week 4: Try a simple two-layer registration print using corner tape marks."
     ]
   },
   {
@@ -8878,6 +9816,29 @@ window.__HOBBY_DATA__ = [
       "bookbinding",
       "paracord-weaving",
       "wood-whittling"
+    ],
+    "costBreakdown": {
+      "startup": "€30–50",
+      "monthly": "€5–15",
+      "note": "Scrap veg-tan leather bags are cheap and ideal for learning."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Full-side hides, industrial skivers, and huge 60-tool Amazon kits"
+      ],
+      "starter": [
+        "Utility knife, diamond stitching chisels, waxed thread, needles & scrap hide (~€35)"
+      ],
+      "upgrade": [
+        "Wooden edge slicker, Tokonole burnishing gum, and a self-healing cutting mat"
+      ]
+    },
+    "typicalWeek": "1× 45–90m craft session",
+    "firstMilestone": "Cut, saddle-stitch, and burnish a minimalist cardholder",
+    "nextSteps": [
+      "Week 2: Practice straight saddle-stitch tension on two narrow scrap strips.",
+      "Week 3: Make a functional cord wrap, keychain, or notebook sleeve.",
+      "Week 4: Refine edge beveling and water/wax burnishing until edges look glassy."
     ]
   },
   {
@@ -8924,6 +9885,29 @@ window.__HOBBY_DATA__ = [
       "electronics-repair",
       "scale-models-gunpla",
       "soldering-diy-kits"
+    ],
+    "costBreakdown": {
+      "startup": "€40–70",
+      "monthly": "€0–20",
+      "note": "Always start on cheap practice movements, never heirloom watches."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Timegraphers, ultrasonic cleaners, and Bergeon master benches"
+      ],
+      "starter": [
+        "Basic tool kit + cheap ST36 manual-wind practice movement (~€45)"
+      ],
+      "upgrade": [
+        "Quality non-magnetic tweezers, loupe, and silicone parts mat"
+      ]
+    },
+    "typicalWeek": "1× 60m quiet desk session",
+    "firstMilestone": "Swap a watch strap or safely remove/reinstall a movement's back & crown",
+    "nextSteps": [
+      "Week 2: Disassemble and photograph every step of a cheap ST36 practice movement.",
+      "Week 3: Reassemble the gear train without losing a screw.",
+      "Week 4: Practice setting hands cleanly or regulating a budget automatic movement."
     ]
   },
   {
@@ -8974,6 +9958,29 @@ window.__HOBBY_DATA__ = [
       "electronics-repair",
       "knot-tying",
       "lockpicking-locksport"
+    ],
+    "costBreakdown": {
+      "startup": "€10–25",
+      "monthly": "€0–5",
+      "note": "Pays for itself the first time you skip a shop tune-up."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Work stands, torque wrench sets, and wheel truing stands"
+      ],
+      "starter": [
+        "Metric Allen key set, tire levers, chain lube, and old rag (~€10)"
+      ],
+      "upgrade": [
+        "Chain wear checker (~€6), floor pump with gauge, and cable cutters"
+      ]
+    },
+    "typicalWeek": "1× 20–40m weekend tune-up",
+    "firstMilestone": "Clean/lube your drivetrain and fix a flat tube cleanly from scratch",
+    "nextSteps": [
+      "Week 2: Adjust brake pads and check cable tension for crisp stopping.",
+      "Week 3: Index your rear derailleur so every gear shifts quietly.",
+      "Week 4: Build a tiny emergency saddle-bag kit and test every tool in it."
     ]
   },
   {
@@ -9020,6 +10027,29 @@ window.__HOBBY_DATA__ = [
       "geocaching",
       "genealogy-local-history",
       "walking-micro-routes"
+    ],
+    "costBreakdown": {
+      "startup": "€180–280",
+      "monthly": "€0–5",
+      "note": "Check local metal-detecting permits and heritage rules first."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "€800+ multi-frequency flagship detectors before testing local rules"
+      ],
+      "starter": [
+        "Reputable entry detector + basic digging trowel (~€180+)"
+      ],
+      "upgrade": [
+        "Handheld pinpointer (~€60–100) — cuts recovery time in half"
+      ]
+    },
+    "typicalWeek": "1× 60–90m beach or field walk",
+    "firstMilestone": "Identify coin vs. pull-tab tones in a buried backyard test garden",
+    "nextSteps": [
+      "Week 2: Dig clean horseshoe plugs and leave zero trace on turf.",
+      "Week 3: Map out legally permitted beaches/parks in your region.",
+      "Week 4: Start a small finds pouch/jar sorted by date and location."
     ]
   },
   {
@@ -9666,6 +10696,29 @@ window.__HOBBY_DATA__ = [
       "music-theory-interactive",
       "ukulele-guitar",
       "breathwork-meditation"
+    ],
+    "costBreakdown": {
+      "startup": "€8–20",
+      "monthly": "€0",
+      "note": "Fits in a coat pocket; Key of C harmonica or D tin whistle covers most beginner tunes."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Full 12-key sets and expensive custom wooden whistles"
+      ],
+      "starter": [
+        "Key of D brass tin whistle (~€8) or Key of C diatonic harmonica (~€15)"
+      ],
+      "upgrade": [
+        "Better-gapped mid-range harmonica (e.g. Special 20) or tunable whistle"
+      ]
+    },
+    "typicalWeek": "4× 10m relaxed practice breaks",
+    "firstMilestone": "Play clean single notes and one full folk melody from ear or tab",
+    "nextSteps": [
+      "Week 2: Nail clean hole-isolation (no accidental adjacent notes).",
+      "Week 3: Learn a second slow tune and play along with a half-speed backing track.",
+      "Week 4: Experiment with simple breathing rhythm or your first gentle draw bend."
     ]
   },
   {
@@ -9862,6 +10915,29 @@ window.__HOBBY_DATA__ = [
       "ear-training",
       "music-theory-interactive",
       "piano-keyboard"
+    ],
+    "costBreakdown": {
+      "startup": "€35–110",
+      "monthly": "€0–5",
+      "note": "Borrow a friend's guitar if possible; a €35 concert ukulele is the gentlest entry."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Amp stacks, pedalboards, and expensive solid-wood instruments"
+      ],
+      "starter": [
+        "Borrowed guitar or beginner concert ukulele (~€35) + free phone tuner app"
+      ],
+      "upgrade": [
+        "Quality fluorocarbon/phosphor-bronze strings + clip-on tuner & soft gig bag"
+      ]
+    },
+    "typicalWeek": "4× 15m chord drills",
+    "firstMilestone": "Switch smoothly between 4 open chords to play one full song",
+    "nextSteps": [
+      "Week 2: Practice 1-minute chord-change sprints between your two trickiest chords.",
+      "Week 3: Add a second strumming pattern and play along to a slow song.",
+      "Week 4: Record a rough 60-second phone take so you can hear future progress."
     ]
   },
   {
@@ -9908,6 +10984,29 @@ window.__HOBBY_DATA__ = [
       "ear-training",
       "synth-sound-design",
       "ukulele-guitar"
+    ],
+    "costBreakdown": {
+      "startup": "€60–150",
+      "monthly": "€0–10",
+      "note": "Borrow or buy used 61-key MIDI/digital keyboards — resale value holds well."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "88-key weighted consoles and paid monthly lesson apps at first"
+      ],
+      "starter": [
+        "Used 49/61-key keyboard or USB MIDI controller (~€60+) + free web guides"
+      ],
+      "upgrade": [
+        "Simple sustain pedal (~€15) and proper-height keyboard stand"
+      ]
+    },
+    "typicalWeek": "3–4× 15–20m sessions",
+    "firstMilestone": "Play a 4-chord progression with left-hand roots and right-hand melody",
+    "nextSteps": [
+      "Week 2: Learn C major and A minor triads and their inversions.",
+      "Week 3: Loop a simple 2-hand ballad pattern at slow tempo.",
+      "Week 4: Pick out the melody of one favorite song strictly by ear."
     ]
   },
   {
@@ -9954,6 +11053,29 @@ window.__HOBBY_DATA__ = [
       "astrophotography-phone",
       "architecture-spotting",
       "film-analysis"
+    ],
+    "costBreakdown": {
+      "startup": "€0–120",
+      "monthly": "€12–30",
+      "note": "Learn exposure free on phone Pro mode first; 1 roll developed/month keeps film affordable."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Leica/rangefinder hype cameras and home darkroom chemicals initially"
+      ],
+      "starter": [
+        "Phone Pro/manual app (free) or thrift-store 35mm SLR + 1 roll ISO 400"
+      ],
+      "upgrade": [
+        "Light meter app, 50mm f/1.8 prime lens, and consistent local lab scans"
+      ]
+    },
+    "typicalWeek": "1× 45m photo walk (1–2 frames/day pace)",
+    "firstMilestone": "Shoot and develop your first full roll of 36 frames with intentional framing",
+    "nextSteps": [
+      "Week 2: Shoot an entire walk using only Sunny 16 exposure estimates before checking.",
+      "Week 3: Pick one constraint (shadows, doorways, or reflections) for 10 frames.",
+      "Week 4: Review your developed contact sheet and mark the 3 frames that worked best."
     ]
   },
   {
@@ -10150,6 +11272,29 @@ window.__HOBBY_DATA__ = [
       "wood-whittling",
       "electronics-repair",
       "leathercraft"
+    ],
+    "costBreakdown": {
+      "startup": "€18–25",
+      "monthly": "€0",
+      "note": "A single 1000-grit stone handles 90% of kitchen sharpening for years."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Electric pull-through grinders and 5-stone progression stacks"
+      ],
+      "starter": [
+        "1000-grit combo whetstone (~€20) + existing kitchen knife + dish towel"
+      ],
+      "upgrade": [
+        "Leather/denim strop for burr refinement + stone flattening plate"
+      ]
+    },
+    "typicalWeek": "1× 15m monthly/biweekly touch-up",
+    "firstMilestone": "Slice cleanly through printer paper or a ripe tomato skin with zero drag",
+    "nextSteps": [
+      "Week 2: Use the Sharpie-on-the-edge trick to lock in a consistent 15–20° angle.",
+      "Week 3: Feel for a uniform burr across the entire blade before flipping sides.",
+      "Week 4: Try restoring one dull thrift-store or older family knife."
     ]
   },
   {
@@ -10388,6 +11533,29 @@ window.__HOBBY_DATA__ = [
       "meal-optimization",
       "tea-brewing",
       "fermentation-lacto"
+    ],
+    "costBreakdown": {
+      "startup": "€0–10",
+      "monthly": "€3–8",
+      "note": "Uses pantry jars; whole spices keep aroma far longer than pre-ground."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Expensive electric spice mills and giant pre-matched rack sets"
+      ],
+      "starter": [
+        "3–4 existing pantry spices, dry skillet, and small glass jar"
+      ],
+      "upgrade": [
+        "Heavy granite mortar & pestle (~€18) or dedicated cheap blade grinder"
+      ]
+    },
+    "typicalWeek": "1× 15m cooking prep experiment",
+    "firstMilestone": "Toast and mix one signature rub/blend (e.g. dukkah, za'atar, or chili rub)",
+    "nextSteps": [
+      "Week 2: Taste one spice raw vs. dry-toasted 60 seconds to notice the aroma shift.",
+      "Week 3: Write down ratios by teaspoon and tweak heat/acid/salt balance once.",
+      "Week 4: Jar and label a favorite house blend for quick weeknight meals."
     ]
   },
   {
@@ -10434,6 +11602,29 @@ window.__HOBBY_DATA__ = [
       "breathwork-meditation",
       "spice-blending",
       "reading-short-stories"
+    ],
+    "costBreakdown": {
+      "startup": "€5–18",
+      "monthly": "€5–15",
+      "note": "A small 50g pouch of good loose-leaf gives 15–25 multi-steep sessions."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Hand-thrown clay teapots and full bamboo tea trays"
+      ],
+      "starter": [
+        "Existing mug + fine mesh strainer or €5–10 gaiwan + 1 loose-leaf tea"
+      ],
+      "upgrade": [
+        "Small digital scale + temperature-variable kettle"
+      ]
+    },
+    "typicalWeek": "2–3× 15m quiet afternoon breaks",
+    "firstMilestone": "Brew one oolong across 4 sequential infusions and taste how flavor evolves",
+    "nextSteps": [
+      "Week 2: Side-by-side compare water temp (80°C vs. 100°C) on a green or oolong tea.",
+      "Week 3: Keep quick 1-line tasting notes (sweet, floral, roasted, astringent).",
+      "Week 4: Sample one new family (e.g. roasted oolong, white tea, or ripe pu-erh)."
     ]
   },
   {
@@ -10484,6 +11675,29 @@ window.__HOBBY_DATA__ = [
       "sauce-flavor-lab",
       "spice-blending",
       "fermentation-lacto"
+    ],
+    "costBreakdown": {
+      "startup": "€10–35",
+      "monthly": "€12–25",
+      "note": "Plastic V60 outperforms pricier ceramic at retaining heat."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "€200+ electric grinders and copper goosenecks during week one"
+      ],
+      "starter": [
+        "Plastic V60 (~€8) + paper filters + basic kitchen scale (~€10)"
+      ],
+      "upgrade": [
+        "Quality hand burr grinder (~€50–80) — biggest flavor jump possible"
+      ]
+    },
+    "typicalWeek": "Daily or weekend 5m morning ritual",
+    "firstMilestone": "Dial in one repeatable 1:16 brew recipe with sweet, balanced clarity",
+    "nextSteps": [
+      "Week 2: Keep everything identical except grind slightly finer or coarser and compare.",
+      "Week 3: Time your bloom (0:00–0:45) and total drawdown consistently.",
+      "Week 4: Buy two contrasting origin bags and taste them back-to-back."
     ]
   },
   {
@@ -10772,6 +11986,29 @@ window.__HOBBY_DATA__ = [
       "leathercraft",
       "thrift-value-hunting",
       "knife-sharpening"
+    ],
+    "costBreakdown": {
+      "startup": "€5–20",
+      "monthly": "€0–3",
+      "note": "One tin of cream polish or conditioner lasts years."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Luxury cedar valet boxes and full rainbow wax collections"
+      ],
+      "starter": [
+        "Mild soap, microfiber cloth, old toothbrush, and horsehair brush (~€8)"
+      ],
+      "upgrade": [
+        "Cedar shoe trees for leather shoes + neutral cream conditioner"
+      ]
+    },
+    "typicalWeek": "1× 15m Sunday reset",
+    "firstMilestone": "Restore one worn everyday pair (clean midsole, laces, and nourished upper)",
+    "nextSteps": [
+      "Week 2: Refresh cotton laces with a warm soapy soak and learn a cleaner bar-lacing pattern.",
+      "Week 3: Practice conditioning and buffing leather until matte creases regain luster.",
+      "Week 4: Add water-repellent spray on one wet-weather pair."
     ]
   },
   {
@@ -10818,6 +12055,29 @@ window.__HOBBY_DATA__ = [
       "bookbinding",
       "drawabox-perspective",
       "personal-knowledge-vault"
+    ],
+    "costBreakdown": {
+      "startup": "€5–18",
+      "monthly": "€0–6",
+      "note": "Ink samples (~€2) let you try 10 colors before committing to a bottle."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Gold-nib pens and 50ml collector bottles on day one"
+      ],
+      "starter": [
+        "Entry fountain pen (Platinum Preppy / Pilot Kaküno, ~€5–15) + cartridge"
+      ],
+      "upgrade": [
+        "Converter + 2–3 ink sample vials + smooth fountain-pen-friendly notebook"
+      ]
+    },
+    "typicalWeek": "Daily 5m journaling or list-making",
+    "firstMilestone": "Compare how one ink shades/feathers across two different papers",
+    "nextSteps": [
+      "Week 2: Flush and refill your pen cleanly with a new ink sample.",
+      "Week 3: Make a single-page swatch sheet of your pens and favorite everyday inks.",
+      "Week 4: Try a different nib size (e.g. Fine vs. Stub) to feel line variation."
     ]
   },
   {
@@ -11314,6 +12574,29 @@ window.__HOBBY_DATA__ = [
       "origami-modular",
       "thrift-value-hunting",
       "scale-models-gunpla"
+    ],
+    "costBreakdown": {
+      "startup": "€0–10",
+      "monthly": "€0–10",
+      "note": "Thrift stores and local library swaps keep cost nearly zero."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Expensive sorting trays, puzzle tables, and roll-up mats"
+      ],
+      "starter": [
+        "€5 thrift-store 500-piece puzzle (or free online JigsawPlanet) + baking trays"
+      ],
+      "upgrade": [
+        "Dedicated board/felt mat so half-finished puzzles slide under a couch"
+      ]
+    },
+    "typicalWeek": "2–3× 20m wind-down evenings",
+    "firstMilestone": "Finish a 500-piece puzzle smoothly using color/texture sorting",
+    "nextSteps": [
+      "Week 2: Try sorting by shape/orientation on the final monochrome section.",
+      "Week 3: Swap your completed puzzle locally or trade with a friend.",
+      "Week 4: Time a casual 500-piece build just to see your natural pace."
     ]
   },
   {
@@ -11460,6 +12743,29 @@ window.__HOBBY_DATA__ = [
       "bouldering",
       "pen-spinning",
       "mobility-stretching"
+    ],
+    "costBreakdown": {
+      "startup": "€0–18",
+      "monthly": "€0",
+      "note": "Towel hangs, heavy books, and dead hangs require zero spending."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Pro adjustable steel grippers and expensive dyno gauges"
+      ],
+      "starter": [
+        "Heavy books/towel pinch holds (free) or basic €15 hand gripper"
+      ],
+      "upgrade": [
+        "Wooden pinch block + chalk for measurable progressive holds"
+      ]
+    },
+    "typicalWeek": "3× 10m add-on sets",
+    "firstMilestone": "Hold a 60-second dead hang or 20-second thick-book pinch per hand",
+    "nextSteps": [
+      "Week 2: Track your baseline hang or pinch duration cleanly with a timer.",
+      "Week 3: Balance crushing work with simple rubber-band finger extensions.",
+      "Week 4: Re-test your baseline after 3 weeks of consistent light sessions."
     ]
   },
   {
@@ -11506,6 +12812,29 @@ window.__HOBBY_DATA__ = [
       "juggling",
       "darts-practice",
       "disc-golf"
+    ],
+    "costBreakdown": {
+      "startup": "€12–25",
+      "monthly": "€0–15",
+      "note": "Public park concrete tables are free; bring good wind-resistant balls."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Custom carbon blades and pro rubber gluing kits"
+      ],
+      "starter": [
+        "All-round entry paddle (~€12–20) + 3-star balls"
+      ],
+      "upgrade": [
+        "Simple zip paddle case + rubber sponge wipe & occasional club drop-in"
+      ]
+    },
+    "typicalWeek": "1–2× 45m rallies",
+    "firstMilestone": "Keep a 20-shot relaxed forehand rally going with consistent bounce",
+    "nextSteps": [
+      "Week 2: Practice 10 minutes of backhand-to-backhand consistency drills.",
+      "Week 3: Develop one reliable short backspin serve.",
+      "Week 4: Play a friendly best-of-5 to 11 tracking serve points won."
     ]
   },
   {
@@ -11552,6 +12881,29 @@ window.__HOBBY_DATA__ = [
       "jump-rope-tricks",
       "running-c25k",
       "disc-golf"
+    ],
+    "costBreakdown": {
+      "startup": "€18–30",
+      "monthly": "€0–20",
+      "note": "Park play is free; indoor courts split evenly across 2–4 players."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Feather shuttles and high-tension carbon competition rackets"
+      ],
+      "starter": [
+        "Aluminum/entry graphite racket + nylon shuttles (~€20)"
+      ],
+      "upgrade": [
+        "Fresh overgrip tape (~€3) + slightly lighter full-graphite racket"
+      ]
+    },
+    "typicalWeek": "1× 45–60m casual match or rally",
+    "firstMilestone": "Hit high clears cleanly to the backcourt using wrist/forearm snap",
+    "nextSteps": [
+      "Week 2: Practice soft drop shots alternating with deep clears.",
+      "Week 3: Drill your low backhand serve consistently near the front line.",
+      "Week 4: Try rotating doubles court positioning with a partner."
     ]
   },
   {
@@ -11598,6 +12950,29 @@ window.__HOBBY_DATA__ = [
       "calisthenics-skills",
       "juggling",
       "mobility-stretching"
+    ],
+    "costBreakdown": {
+      "startup": "€0–45",
+      "monthly": "€0",
+      "note": "A thick PVC pipe + scrap wooden plank works as a DIY starter."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Pro multi-roller trick decks and branded surf-training mats"
+      ],
+      "starter": [
+        "DIY pipe + deck or entry wooden balance board (~€40) on carpet/rug"
+      ],
+      "upgrade": [
+        "Non-slip stoppers and a slightly taller roller once steady"
+      ]
+    },
+    "typicalWeek": "3–4× 5–10m standing desk breaks",
+    "firstMilestone": "Balance centered for 60 continuous seconds without touching the floor",
+    "nextSteps": [
+      "Week 2: Shift weight slowly left-to-right to kiss the floor gently with control.",
+      "Week 3: Practice tossing/catching a ball or reading a page while balanced.",
+      "Week 4: Try a gentle 30-second squat hold or eyes-closed micro-balance."
     ]
   },
   {
@@ -11836,6 +13211,29 @@ window.__HOBBY_DATA__ = [
       "disc-golf",
       "cloud-spotting",
       "rain-walking-gear-testing"
+    ],
+    "costBreakdown": {
+      "startup": "€20–30",
+      "monthly": "€0",
+      "note": "Pocket dual-line parafoils have no rigid spars to snap when learning."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Framed carbon competition kites (easy to snap on early crashes)"
+      ],
+      "starter": [
+        "Pocket dual-line parafoil stunt kite (~€20–30) with wrist straps"
+      ],
+      "upgrade": [
+        "Wider 2m framed delta kite once landings are consistently gentle"
+      ]
+    },
+    "typicalWeek": "1× 30m breezy weekend walk",
+    "firstMilestone": "Launch, fly controlled figure-8s, and land upright softly",
+    "nextSteps": [
+      "Week 2: Practice holding the kite motionless at the edge of the wind window.",
+      "Week 3: Fly crisp square corners and horizontal passes low across the field.",
+      "Week 4: Learn tip-dragging turns and wind-range awareness."
     ]
   },
   {
@@ -12278,6 +13676,29 @@ window.__HOBBY_DATA__ = [
       "wood-whittling",
       "linocut-stamps",
       "papercraft-pep"
+    ],
+    "costBreakdown": {
+      "startup": "€28–45",
+      "monthly": "€5–20",
+      "note": "1 starter paint set + 3 figures gives 10+ hours of desk sessions."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Airbrushes, 80-bottle racks, and sable €20 brushes on day one"
+      ],
+      "starter": [
+        "Starter acrylic paint set (~€20–25), synthetic #1 brush, and 1–3 minis"
+      ],
+      "upgrade": [
+        "DIY wet palette (damp paper towel + parchment) + matte varnish spray"
+      ]
+    },
+    "typicalWeek": "2× 30–60m desk sessions",
+    "firstMilestone": "Finish one miniature with clean basecoats, dark wash, and simple drybrush",
+    "nextSteps": [
+      "Week 2: Try thinning paints on a DIY wet palette for smoother coverage.",
+      "Week 3: Paint simple textured basing (sand/paint/tuft) to frame your first figure.",
+      "Week 4: Date the bottom of the base and paint a second one with brighter highlights."
     ]
   },
   {
@@ -12324,6 +13745,29 @@ window.__HOBBY_DATA__ = [
       "paracord-weaving",
       "knot-tying",
       "origami-modular"
+    ],
+    "costBreakdown": {
+      "startup": "€6–12",
+      "monthly": "€4–12",
+      "note": "Smooth worsted cotton or acrylic yarn makes stitches easiest to read."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Full hook cases, fluffy chenille yarn, and fancy yarn bowls"
+      ],
+      "starter": [
+        "4mm ergonomic hook (~€3), 1 light-colored yarn ball (~€4), and paperclip markers"
+      ],
+      "upgrade": [
+        "Tapestry needle, stuffing bag, and locking stitch markers (~€5)"
+      ]
+    },
+    "typicalWeek": "2–3× 25m couch sessions",
+    "firstMilestone": "Crochet a clean coaster, pouch, or tiny magic-ring ball with even tension",
+    "nextSteps": [
+      "Week 2: Practice single crochet increases & invisible decreases on a sphere.",
+      "Week 3: Follow one short free pattern start-to-finish (coaster or mini whale).",
+      "Week 4: Try weaving in ends neatly and switching yarn colors mid-row."
     ]
   },
   {
@@ -13777,7 +15221,30 @@ const GEAR_LABELS = {
   everyday: "Everyday items",
   digital: "Computer / phone",
   dedicated: "Starter gear",
+  owned: "Ready with my gear",
 };
+const QUIZ_REJECTION_REASONS = {
+  cost: "Too pricey",
+  setup: "Too much setup/time",
+  vibe: "Wrong energy/vibe",
+  setting: "Not my setting",
+  none: "Just not interested",
+};
+const PROJECT_STATUS_LABELS = {
+  idea: "Idea",
+  active: "In progress",
+  done: "Done",
+};
+const GEAR_PRIORITY_LABELS = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+};
+function formatEur(amount) {
+  const n = Number(amount);
+  if (!Number.isFinite(n)) return "€0";
+  return Number.isInteger(n) ? `€${n}` : `€${n.toFixed(2)}`;
+}
 function escapeHtml(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -14086,13 +15553,22 @@ function createDefaultState() {
     timerSound: true,
     dismissed: [],
     shortlisted: [],
+    active: [],
+    paused: [],
     tried: [],
     skipped: [],
     compare: [],
     savedPresets: [],
+    cozyMode: false,
+    hobbyBudget: null,
     ratings: {},
     notes: {},
     stepsDone: {},
+    nextStepsDone: {},
+    quizRejections: {},
+    projects: [],
+    sessionUnits: {},
+    gearInventory: [],
     sessions: [],
     custom: [],
     quiz: null,
@@ -14140,6 +15616,60 @@ function sanitizeState(raw) {
     dismissed: Array.isArray(rawInt.dismissed) ? [...new Set(rawInt.dismissed.filter((x) => typeof x === "string"))] : [],
     notes: rawInt.notes && typeof rawInt.notes === "object" ? { ...rawInt.notes } : {},
   };
+  const rawRejects = raw.quizRejections && typeof raw.quizRejections === "object" ? raw.quizRejections : {};
+  const validRejectReasons = new Set(["cost", "setup", "vibe", "setting", "none"]);
+  const quizRejections = {};
+  for (const [k, v] of Object.entries(rawRejects)) {
+    if (!k || !v || typeof v !== "object") continue;
+    if (!validRejectReasons.has(v.reason)) continue;
+    quizRejections[k] = {
+      reason: v.reason,
+      cost: typeof v.cost === "string" ? v.cost : undefined,
+      setupMinutes: Number.isFinite(Number(v.setupMinutes)) ? Number(v.setupMinutes) : undefined,
+      setting: typeof v.setting === "string" ? v.setting : undefined,
+      energy: typeof v.energy === "string" ? v.energy : undefined,
+      mentalLoad: typeof v.mentalLoad === "string" ? v.mentalLoad : undefined,
+      domain: typeof v.domain === "string" ? v.domain : undefined,
+    };
+  }
+  const validProjStatus = new Set(["idea", "active", "done"]);
+  const projects = Array.isArray(raw.projects)
+    ? raw.projects
+        .filter((p) => p && typeof p.id === "string" && typeof p.hobbyId === "string" && typeof p.title === "string" && p.title.trim())
+        .map((p) => ({
+          id: p.id,
+          hobbyId: p.hobbyId,
+          title: p.title.trim().slice(0, 120),
+          status: validProjStatus.has(p.status) ? p.status : "idea",
+          milestone: typeof p.milestone === "string" ? p.milestone.trim().slice(0, 120) : "",
+          createdAt: typeof p.createdAt === "string" ? p.createdAt : "",
+        }))
+        .slice(0, 300)
+    : [];
+  const rawUnits = raw.sessionUnits && typeof raw.sessionUnits === "object" ? raw.sessionUnits : {};
+  const sessionUnits = {};
+  for (const [k, v] of Object.entries(rawUnits)) {
+    if (typeof v === "string" && v.trim()) sessionUnits[k] = v.trim().slice(0, 24);
+  }
+  const validGearPriorities = new Set(["low", "medium", "high"]);
+  const gearInventory = Array.isArray(raw.gearInventory)
+    ? raw.gearInventory
+        .filter((g) => g && typeof g.id === "string" && typeof g.name === "string" && g.name.trim())
+        .map((g) => ({
+          id: g.id,
+          hobbyId: typeof g.hobbyId === "string" ? g.hobbyId : "",
+          name: g.name.trim().slice(0, 100),
+          status: g.status === "owned" ? "owned" : "wishlist",
+          price: g.price !== null && g.price !== "" && Number.isFinite(Number(g.price)) && Number(g.price) >= 0 ? Number(g.price) : null,
+          url: typeof g.url === "string" ? g.url.trim() : "",
+          priority: validGearPriorities.has(g.priority) ? g.priority : "medium",
+          note: typeof g.note === "string" ? g.note.trim().slice(0, 160) : "",
+        }))
+        .slice(0, 500)
+    : [];
+  const parsedBudget = raw.hobbyBudget !== null && raw.hobbyBudget !== "" && Number.isFinite(Number(raw.hobbyBudget)) && Number(raw.hobbyBudget) >= 0
+    ? Number(raw.hobbyBudget)
+    : null;
   return {
     version: 2,
     theme: raw.theme === "dark" ? "dark" : "light",
@@ -14147,13 +15677,22 @@ function sanitizeState(raw) {
     timerSound: raw.timerSound !== false,
     dismissed: Array.isArray(raw.dismissed) ? [...new Set(raw.dismissed)] : [],
     shortlisted: Array.isArray(raw.shortlisted) ? [...new Set(raw.shortlisted)] : [],
+    active: Array.isArray(raw.active) ? [...new Set(raw.active.filter((x) => typeof x === "string"))] : [],
+    paused: Array.isArray(raw.paused) ? [...new Set(raw.paused.filter((x) => typeof x === "string"))] : [],
     tried: Array.isArray(raw.tried) ? [...new Set(raw.tried)] : [],
     skipped: Array.isArray(raw.skipped) ? [...new Set(raw.skipped)] : [],
     compare: Array.isArray(raw.compare) ? [...new Set(raw.compare)].slice(0, 4) : [],
     savedPresets,
+    cozyMode: raw.cozyMode === true,
+    hobbyBudget: parsedBudget,
     ratings: raw.ratings && typeof raw.ratings === "object" ? { ...raw.ratings } : {},
     notes: raw.notes && typeof raw.notes === "object" ? { ...raw.notes } : {},
     stepsDone: raw.stepsDone && typeof raw.stepsDone === "object" ? { ...raw.stepsDone } : {},
+    nextStepsDone: raw.nextStepsDone && typeof raw.nextStepsDone === "object" ? { ...raw.nextStepsDone } : {},
+    quizRejections,
+    projects,
+    sessionUnits,
+    gearInventory,
     sessions: Array.isArray(raw.sessions) ? raw.sessions.slice(0, 1000) : [],
     custom: Array.isArray(raw.custom) ? raw.custom : [],
     quiz: raw.quiz && typeof raw.quiz === "object" ? raw.quiz : null,
@@ -14271,7 +15810,7 @@ function classifyGear(hobby) {
   }
   return "dedicated";
 }
-function scoreHobbyForQuiz(hobby, quiz) {
+function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   if (!quiz) return { score: 0, reasons: [] };
   let points = 0, maxPoints = 0;
   const reasons = [];
@@ -14318,7 +15857,287 @@ function scoreHobbyForQuiz(hobby, quiz) {
     if (quiz.domains.includes(hobby.domain)) { points += 16; reasons.push(hobby.domain.split(",")[0]); }
   }
 
-  return { score: Math.round((points / maxPoints) * 100), reasons: reasons.slice(0, 3) };
+  let penalty = 0;
+  if (quizRejections && typeof quizRejections === "object") {
+    const rejEntries = Object.values(quizRejections);
+    if (rejEntries.length > 0) {
+      let costHits = 0;
+      let setupHits = 0;
+      let vibeHits = 0;
+      let settingHits = 0;
+      for (const rej of rejEntries) {
+        if (!rej || rej.reason === "none") continue;
+        if (rej.reason === "cost" && hobbyCostRank > 0) {
+          const rejCostRank = COST_ORDER[rej.cost] ?? 1;
+          if (hobbyCostRank >= rejCostRank) costHits += 1;
+        } else if (rej.reason === "setup") {
+          const rejSetup = Number(rej.setupMinutes) || 0;
+          if (hobby.setupMinutes >= Math.max(2, rejSetup)) setupHits += 1;
+        } else if (rej.reason === "vibe") {
+          if (rej.domain && hobby.domain === rej.domain) vibeHits += 1;
+          else if (rej.energy && rej.mentalLoad && hobby.energy === rej.energy && hobby.mentalLoad === rej.mentalLoad) vibeHits += 0.6;
+        } else if (rej.reason === "setting") {
+          if (rej.setting && hobby.setting === rej.setting) settingHits += 1;
+        }
+      }
+      penalty = Math.min(28, costHits * 10 + setupHits * 8 + vibeHits * 8 + settingHits * 10);
+    }
+  }
+
+  const rawPct = Math.round((points / maxPoints) * 100) - Math.round(penalty);
+  return { score: Math.max(0, Math.min(100, rawPct)), reasons: reasons.slice(0, 3) };
+}
+function getHobbyCostBreakdown(hobby) {
+  if (hobby?.costBreakdown && typeof hobby.costBreakdown === "object") {
+    return {
+      startup: hobby.costBreakdown.startup || "€0",
+      monthly: hobby.costBreakdown.monthly || "€0",
+      note: hobby.costBreakdown.note || "",
+    };
+  }
+  const map = {
+    free: { startup: "€0", monthly: "€0", note: "Uses what you already own or free online tools." },
+    low: { startup: "€10–30", monthly: "€0–5", note: "One small starter purchase; minimal ongoing spend." },
+    moderate: { startup: "€30–150", monthly: "€5–25", note: "Entry kit or occasional pass/consumables." },
+    high: { startup: "€150+", monthly: "€10–40", note: "Bigger upfront gear; rent or borrow first if unsure." },
+  };
+  return map[hobby?.cost] || map.free;
+}
+function getHobbyGearTiers(hobby) {
+  if (hobby?.gearTiers && typeof hobby.gearTiers === "object") {
+    return {
+      skipOrBorrow: Array.isArray(hobby.gearTiers.skipOrBorrow) ? hobby.gearTiers.skipOrBorrow : [],
+      starter: Array.isArray(hobby.gearTiers.starter) ? hobby.gearTiers.starter : [],
+      upgrade: Array.isArray(hobby.gearTiers.upgrade) ? hobby.gearTiers.upgrade : [],
+    };
+  }
+  const baseGear = Array.isArray(hobby?.gear) && hobby.gear.length ? hobby.gear : ["None"];
+  if (hobby?.cost === "free") {
+    return {
+      skipOrBorrow: ["Paid courses, premium apps, and specialized gear — skip until week 3+"],
+      starter: baseGear,
+      upgrade: ["Optional notebook, reference book, or comfort upgrade once you know you enjoy it"],
+    };
+  }
+  return {
+    skipOrBorrow: ["Top-tier kits and bulk supplies — borrow or test a single basic session first"],
+    starter: baseGear,
+    upgrade: ["Dedicated mid-range gear once you finish a few weeks consistently"],
+  };
+}
+function getHobbyMomentum(hobby) {
+  const minS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[0] : 15;
+  const maxS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[1] : 30;
+  const typicalWeek = hobby?.typicalWeek
+    || (hobby?.commitment === "ongoing"
+      ? `3× ${minS}–${maxS}m sessions`
+      : hobby?.commitment === "light"
+        ? `2× ${minS}–${maxS}m sessions`
+        : `1–2× ${Math.min(maxS, Math.max(10, minS))}m drop-ins`);
+  const firstMilestone = hobby?.firstMilestone
+    || (hobby?.skillCeiling === "infinite"
+      ? `Complete 3 relaxed sessions and note one small technique improvement`
+      : `Finish your first complete mini-session without checking instructions`);
+  const nextSteps = Array.isArray(hobby?.nextSteps) && hobby.nextSteps.length
+    ? hobby.nextSteps
+    : [
+        `Week 2: Do a ${Math.min(maxS, Math.max(10, minS))}m repeat session and change one small constraint or variation.`,
+        `Week 3: Try a fresh prompt, pattern, or mini-challenge from the community link.`,
+        `Week 4: Keep a tiny note on what felt effortless vs. fiddly, then decide whether to keep it active or pause.`,
+      ];
+  return { typicalWeek, firstMilestone, nextSteps };
+}
+
+const GENERIC_GEAR_STOPWORDS = new Set([
+  "none", "free", "existing", "gear", "basic", "entry", "starter", "kit", "small", "open",
+  "space", "floor", "any", "optional", "or", "and", "with", "for", "the", "a", "an", "to",
+  "of", "in", "on", "diy", "plus", "check", "local", "law", "mode", "pro", "thrift", "old",
+]);
+
+function extractGearTokens(text) {
+  const clean = String(text || "")
+    .toLowerCase()
+    .replace(/[€$]\d+[+–\-€$\d]*/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ");
+  const out = new Set();
+  for (const w of clean.split(/\s+/)) {
+    if (w.length < 3 || GENERIC_GEAR_STOPWORDS.has(w)) continue;
+    if (/^\d+$/.test(w)) continue;
+    out.add(w);
+  }
+  return out;
+}
+
+const TRIVIAL_DIGITAL_TOKENS = new Set(["web", "browser", "computer", "phone", "smartphone", "laptop", "app", "online", "simulator"]);
+function getOwnedGearContext(allHobbies, state) {
+  const ownedTokens = new Set();
+  const explicitOwnedHobbyIds = new Set();
+  for (const item of state?.gearInventory || []) {
+    if (item?.status !== "owned") continue;
+    if (item.hobbyId) explicitOwnedHobbyIds.add(item.hobbyId);
+    for (const t of extractGearTokens(item.name)) ownedTokens.add(t);
+  }
+  const experienceIds = new Set([...(state?.active || []), ...(state?.tried || [])]);
+  for (const h of allHobbies || []) {
+    if (!experienceIds.has(h.id)) continue;
+    for (const g of h.gear || []) {
+      for (const t of extractGearTokens(g)) {
+        if (!TRIVIAL_DIGITAL_TOKENS.has(t)) ownedTokens.add(t);
+      }
+    }
+  }
+  return { ownedTokens, explicitOwnedHobbyIds };
+}
+function findSharedGearMatches(hobby, allHobbies, state, ctx = null) {
+  if (!hobby) return { matched: [], ownedReady: false, hasExplicitOwned: false };
+  const gearClass = classifyGear(hobby);
+  const { ownedTokens, explicitOwnedHobbyIds } = ctx || getOwnedGearContext(allHobbies, state);
+  const hasExplicitOwned = explicitOwnedHobbyIds.has(hobby.id);
+  const matched = [];
+  for (const g of hobby.gear || []) {
+    const toks = extractGearTokens(g);
+    const meaningful = [...toks].filter((t) => !TRIVIAL_DIGITAL_TOKENS.has(t) && ownedTokens.has(t));
+    if (meaningful.length > 0) matched.push(g);
+  }
+  const ownedReady = gearClass === "none" || gearClass === "digital" || hasExplicitOwned || (gearClass === "everyday" && matched.length > 0) || (gearClass === "dedicated" && matched.length > 0);
+  return { matched: [...new Set(matched)].slice(0, 3), ownedReady, hasExplicitOwned };
+}
+function computeStackBalance(activeHobbies) {
+  let calmScreenFree = 0;
+  let activeOutdoor = 0;
+  let deepCreative = 0;
+  for (const h of activeHobbies || []) {
+    if (h.energy === "low" && h.setting !== "on-screen") calmScreenFree += 1;
+    if (h.energy === "medium" || h.energy === "high" || h.setting === "outdoors") activeOutdoor += 1;
+    if (
+      h.mentalLoad === "high"
+      || ["Making, Fixing & Craft", "Visual, Audio & Expression", "Logic, Math & Computing"].includes(h.domain)
+    ) {
+      deepCreative += 1;
+    }
+  }
+  return { calmScreenFree, activeOutdoor, deepCreative };
+}
+function computeMonthlyRecap(sessions, allHobbies, referenceDate = new Date()) {
+  const byId = new Map((allHobbies || []).map((h) => [h.id, h]));
+  const ref = new Date(referenceDate);
+  ref.setHours(0, 0, 0, 0);
+  const curYear = ref.getFullYear();
+  const curMonth = ref.getMonth();
+  const monthPrefix = `${curYear}-${String(curMonth + 1).padStart(2, "0")}-`;
+  const monthLabel = ref.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+
+  let monthSessions = 0;
+  let monthMinutes = 0;
+  const monthActiveDates = new Set();
+  const monthHobbies = new Set();
+  const minsByDomain = new Map();
+  const topDomainByDate = new Map();
+  const minsByDateAndDom = new Map();
+
+  for (const s of sessions || []) {
+    if (!s?.date) continue;
+    const h = byId.get(s.hobbyId);
+    const dom = h?.domain || "Other";
+    const mins = Number(s.minutes) || 0;
+
+    if (!minsByDateAndDom.has(s.date)) minsByDateAndDom.set(s.date, new Map());
+    const dm = minsByDateAndDom.get(s.date);
+    dm.set(dom, (dm.get(dom) || 0) + mins);
+
+    if (s.date.startsWith(monthPrefix)) {
+      monthSessions += 1;
+      monthMinutes += mins;
+      monthActiveDates.add(s.date);
+      monthHobbies.add(s.hobbyId);
+      minsByDomain.set(dom, (minsByDomain.get(dom) || 0) + mins);
+    }
+  }
+
+  for (const [date, dm] of minsByDateAndDom.entries()) {
+    let bestDom = null;
+    let bestMins = -1;
+    let total = 0;
+    for (const [dom, m] of dm.entries()) {
+      total += m;
+      if (m > bestMins) { bestMins = m; bestDom = dom; }
+    }
+    topDomainByDate.set(date, { domain: bestDom, totalMinutes: total });
+  }
+
+  const byDomain = [...minsByDomain.entries()]
+    .map(([domain, minutes]) => ({ domain, minutes }))
+    .sort((a, b) => b.minutes - a.minutes);
+
+  const mosaicCells = [];
+  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  for (let i = 29; i >= 0; i--) {
+    const dt = new Date(ref);
+    dt.setDate(ref.getDate() - i);
+    const iso = toIso(dt);
+    const info = topDomainByDate.get(iso) || null;
+    mosaicCells.push({
+      date: iso,
+      dayNum: dt.getDate(),
+      domain: info?.domain || null,
+      minutes: info?.totalMinutes || 0,
+    });
+  }
+
+  return {
+    monthLabel,
+    sessions: monthSessions,
+    minutes: monthMinutes,
+    activeDays: monthActiveDates.size,
+    hobbiesCount: monthHobbies.size,
+    topDomain: byDomain[0]?.domain || null,
+    byDomain,
+    mosaicCells,
+  };
+}
+function pickContextHobby(allHobbies, state, filters, opts = {}) {
+  const maxTime = Number(opts.maxTime) || 999;
+  const energy = opts.energy || "all";
+  const setting = opts.setting || "all";
+  const freeOnly = Boolean(opts.freeOnly);
+  const preferStack = opts.preferStack !== false;
+  const excludeId = opts.excludeId || null;
+  const dismissed = new Set(state?.dismissed || []);
+  const stackIds = new Set([...(state?.active || []), ...(state?.shortlisted || [])]);
+
+  const fits = (h) => {
+    if (dismissed.has(h.id)) return false;
+    if (freeOnly && h.cost !== "free") return false;
+    if (energy !== "all" && h.energy !== energy) return false;
+    if (setting !== "all" && h.setting !== setting && !(setting === "indoors" && h.setting === "hybrid")) return false;
+    if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
+    return true;
+  };
+
+  let pool = [];
+  let source = "catalog";
+  if (preferStack && stackIds.size > 0) {
+    const stackPool = (allHobbies || []).filter((h) => stackIds.has(h.id) && fits(h));
+    if (stackPool.length > 0) {
+      pool = stackPool;
+      source = "stack";
+    }
+  }
+  if (pool.length === 0) {
+    const filteredPool = filterAndSortHobbies(allHobbies || [], state, filters || {}).map((it) => it.hobby).filter(fits);
+    if (filteredPool.length > 0) {
+      pool = filteredPool;
+      source = "filtered";
+    }
+  }
+  if (pool.length === 0) {
+    pool = (allHobbies || []).filter(fits);
+    source = "catalog";
+  }
+  if (pool.length === 0) return { hobby: null, source, poolSize: 0 };
+  const candidates = pool.length > 1 && excludeId ? pool.filter((h) => h.id !== excludeId) : pool;
+  const choice = candidates[Math.floor(Math.random() * candidates.length)];
+  return { hobby: choice, source, poolSize: pool.length };
 }
 function computeAffinityMap(allHobbies, state) {
   const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
@@ -14444,6 +16263,7 @@ function filterAndSortHobbies(allHobbies, state, filters) {
   const q = (filters.query || "").trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const affinity = computeAffinityMap(allHobbies, state);
+  const ownedGearCtx = filters.gear === "owned" ? getOwnedGearContext(allHobbies, state) : null;
   const similarTarget = filters.similarTo ? allHobbies.find((h) => h.id === filters.similarTo) : null;
   const similarity = similarTarget ? computeSimilarityMap(similarTarget, allHobbies) : null;
   const filtered = [];
@@ -14451,10 +16271,14 @@ function filterAndSortHobbies(allHobbies, state, filters) {
   for (const h of allHobbies) {
     const isDismissed = state.dismissed.includes(h.id);
     const isShortlisted = state.shortlisted.includes(h.id);
+    const isActive = (state.active || []).includes(h.id);
+    const isPaused = (state.paused || []).includes(h.id);
     const isTried = state.tried.includes(h.id);
 
     if (filters.status === "remaining" && isDismissed) continue;
     if (filters.status === "all-active" && isDismissed) continue;
+    if (filters.status === "active" && (!isActive || isDismissed)) continue;
+    if (filters.status === "paused" && (!isPaused || isDismissed)) continue;
     if (filters.status === "shortlisted" && (!isShortlisted || isDismissed)) continue;
     if (filters.status === "tried" && (!isTried || isDismissed)) continue;
     if (filters.status === "untried" && (isTried || isDismissed)) continue;
@@ -14466,7 +16290,11 @@ function filterAndSortHobbies(allHobbies, state, filters) {
     if (filters.cost === "moderate-or-less" && h.cost === "high") continue;
     if (["low", "moderate", "high"].includes(filters.cost) && h.cost !== filters.cost) continue;
 
-    if (filters.gear && filters.gear !== "all" && classifyGear(h) !== filters.gear) continue;
+    if (filters.gear && filters.gear !== "all") {
+      if (filters.gear === "owned") {
+        if (!findSharedGearMatches(h, allHobbies, state, ownedGearCtx).ownedReady) continue;
+      } else if (classifyGear(h) !== filters.gear) continue;
+    }
 
     if (filters.social === "solo" && h.social === "group") continue;
     if (filters.social === "group" && h.social === "solo") continue;
@@ -14492,7 +16320,7 @@ function filterAndSortHobbies(allHobbies, state, filters) {
 
     filtered.push({
       hobby: h,
-      quizMatch: state.quiz ? scoreHobbyForQuiz(h, state.quiz) : null,
+      quizMatch: state.quiz ? scoreHobbyForQuiz(h, state.quiz, state.quizRejections) : null,
       affinity: simEntry || affinity.get(h.id) || null,
       simScore: simEntry ? simEntry.sim : 0,
     });
@@ -14577,20 +16405,26 @@ function renderActiveFilterPills(container, filters, allHobbies = []) {
     : "";
   container.innerHTML = pillsHtml + saveBtn;
 }
-function renderCardHtml(item, state) {
+function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
   const { hobby: h, quizMatch, affinity } = item;
   const isStarred = state.shortlisted.includes(h.id);
+  const isActive = (state.active || []).includes(h.id);
   const isTried = state.tried.includes(h.id);
   const isCompared = (state.compare || []).includes(h.id);
   const rating = state.ratings[h.id] || 0;
   const domShort = DOMAIN_META[h.domain]?.short || h.domain;
 
   const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}%</span>` : "";
+  const activeBadge = isActive ? `<span class="badge badge-active">Active</span>` : "";
   const costBadge = h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
-  const reasonBanner = affinity && !isStarred ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
+  const shared = gearCtx ? findSharedGearMatches(h, allHobbies || [], state, gearCtx) : null;
+  const ownedGearBadge = shared && (shared.hasExplicitOwned || shared.matched.length > 0)
+    ? `<span class="badge badge-owned" title="Shared gear: ${escapeHtml(shared.matched.join(", ") || "owned")}">Gear ready</span>`
+    : "";
+  const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
 
   return `
-    <article class="card ${isStarred ? "shortlisted" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+    <article class="card ${isStarred ? "shortlisted" : ""} ${isActive ? "is-active-stack" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
       <div class="card-body">
         <div class="card-top">
           <div class="card-identity">
@@ -14598,6 +16432,7 @@ function renderCardHtml(item, state) {
             <span class="card-domain">${escapeHtml(domShort)}</span>
           </div>
           <div class="card-top-right">
+            ${activeBadge}
             ${matchBadge}
             <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
           </div>
@@ -14612,6 +16447,7 @@ function renderCardHtml(item, state) {
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
             <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
+            ${ownedGearBadge}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
           </div>
           <div class="card-actions">
@@ -14656,7 +16492,7 @@ function renderTableHtml(items, state) {
 
   return `<div class="table-wrap"><table class="hobby-table"><thead><tr><th>Hobby</th><th>Domain</th><th>Cost</th><th>Setting</th><th>Setup</th><th>Session</th><th>Match</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
-function renderCatalog(gridEl, emptyEl, items, state) {
+function renderCatalog(gridEl, emptyEl, items, state, allHobbies = []) {
   if (items.length === 0) {
     gridEl.innerHTML = "";
     gridEl.className = "hobby-grid";
@@ -14669,8 +16505,10 @@ function renderCatalog(gridEl, emptyEl, items, state) {
     gridEl.innerHTML = renderTableHtml(items, state);
     return;
   }
+  const hasGearSignals = (state.gearInventory || []).some((g) => g.status === "owned") || (state.active || []).length > 0 || (state.tried || []).length > 0;
+  const gearCtx = hasGearSignals ? getOwnedGearContext(allHobbies.length ? allHobbies : items.map((x) => x.hobby), state) : null;
   gridEl.className = state.viewLayout === "compact" ? "hobby-grid compact" : "hobby-grid";
-  gridEl.innerHTML = items.map((it) => renderCardHtml(it, state)).join("");
+  gridEl.innerHTML = items.map((it) => renderCardHtml(it, state, gearCtx, allHobbies)).join("");
 }
 function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   const headerEl = document.getElementById("drawer-header-content");
@@ -14679,6 +16517,8 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   if (!hobby || !headerEl || !bodyEl || !footerEl) return;
 
   const isStarred = state.shortlisted.includes(hobby.id);
+  const isActive = (state.active || []).includes(hobby.id);
+  const isPaused = (state.paused || []).includes(hobby.id);
   const isTried = state.tried.includes(hobby.id);
   const isDismissed = state.dismissed.includes(hobby.id);
   const isCompared = (state.compare || []).includes(hobby.id);
@@ -14686,13 +16526,23 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   const rating = state.ratings[hobby.id] || 0;
   const note = state.notes[hobby.id] || "";
   const doneSteps = new Set(state.stepsDone[hobby.id] || []);
+  const doneNextSteps = new Set(state.nextStepsDone?.[hobby.id] || []);
   const sessions = state.sessions.filter((s) => s.hobbyId === hobby.id);
+  const projects = (state.projects || []).filter((p) => p.hobbyId === hobby.id);
+  const gearItems = (state.gearInventory || []).filter((g) => g.hobbyId === hobby.id);
+  const costInfo = getHobbyCostBreakdown(hobby);
+  const gearTiers = getHobbyGearTiers(hobby);
+  const momentum = getHobbyMomentum(hobby);
+  const shared = findSharedGearMatches(hobby, allHobbies, state);
 
   headerEl.innerHTML = `
     <div class="drawer-head-row">
       ${renderHobbyIconTile(hobby, "icon-tile-lg")}
       <div class="drawer-head-text">
-        <div class="card-domain" style="margin-bottom:3px"><span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}</div>
+        <div class="card-domain" style="margin-bottom:3px">
+          <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}
+          ${isActive ? ` <span class="badge badge-active">Active</span>` : (isPaused ? ` <span class="badge">Paused</span>` : "")}
+        </div>
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
       </div>
@@ -14703,7 +16553,59 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
     return `<li class="step-item" style="${checked ? "opacity:0.65;text-decoration:line-through" : ""}"><input type="checkbox" data-step-idx="${idx}" ${checked ? "checked" : ""} aria-label="Step ${idx + 1}" style="width:auto;margin-top:3px;cursor:pointer" /><span><strong>Step ${idx + 1}:</strong> ${escapeHtml(step)}</span></li>`;
   }).join("");
 
+  const nextStepsHtml = momentum.nextSteps.map((step, idx) => {
+    const checked = doneNextSteps.has(idx);
+    return `<li class="step-item" style="${checked ? "opacity:0.65;text-decoration:line-through" : ""}"><input type="checkbox" data-next-step-idx="${idx}" ${checked ? "checked" : ""} aria-label="Follow-up step ${idx + 1}" style="width:auto;margin-top:3px;cursor:pointer" /><span>${escapeHtml(step)}</span></li>`;
+  }).join("");
+
   const gearHtml = (hobby.gear || []).map((g) => `<span class="badge">${escapeHtml(g)}</span>`).join("");
+  const sharedHintHtml = shared.matched.length > 0
+    ? `<div class="shared-gear-note">Uses gear overlapping your owned/tried hobbies: <strong>${escapeHtml(shared.matched.join(", "))}</strong></div>`
+    : "";
+
+  const gearTiersHtml = `
+    <div class="gear-tiers-grid">
+      <div class="gear-tier-box is-skip">
+        <div class="gear-tier-k">Skip or borrow first</div>
+        <ul>${gearTiers.skipOrBorrow.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None</li>"}</ul>
+      </div>
+      <div class="gear-tier-box is-starter">
+        <div class="gear-tier-k">Budget starter</div>
+        <ul>${gearTiers.starter.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None</li>"}</ul>
+      </div>
+      <div class="gear-tier-box is-upgrade">
+        <div class="gear-tier-k">Worth upgrading later</div>
+        <ul>${gearTiers.upgrade.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>Optional</li>"}</ul>
+      </div>
+    </div>`;
+
+  const gearInvHtml = gearItems.length
+    ? `<div class="drawer-mini-list">${gearItems.map((g) => {
+        const href = safeUrl(g.url);
+        const nameHtml = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)} ↗</a>` : escapeHtml(g.name);
+        return `
+          <div class="drawer-mini-row">
+            <div class="drawer-mini-main">
+              <button type="button" class="mini-status-chip ${g.status === "owned" ? "is-owned" : "is-wish"}" data-gear-toggle="${escapeHtml(g.id)}" title="Toggle owned / wishlist">${g.status === "owned" ? "✓ Owned" : "Wishlist"}</button>
+              <span class="drawer-mini-title">${nameHtml}</span>
+              ${g.price !== null ? `<span class="hairline-meta tabular">${formatEur(g.price)}</span>` : ""}
+            </div>
+            <button type="button" class="icon-btn dismiss" data-gear-delete="${escapeHtml(g.id)}" title="Remove gear item" aria-label="Remove gear item">✕</button>
+          </div>`;
+      }).join("")}</div>`
+    : `<p class="drawer-empty-hint">Track tools you already own or want to buy.</p>`;
+
+  const projectsHtml = projects.length
+    ? `<div class="drawer-mini-list">${projects.map((p) => `
+        <div class="drawer-mini-row">
+          <div class="drawer-mini-main">
+            <button type="button" class="mini-status-chip is-proj-${escapeHtml(p.status)}" data-project-cycle="${escapeHtml(p.id)}" title="Cycle status">${escapeHtml(PROJECT_STATUS_LABELS[p.status] || p.status)}</button>
+            <span class="drawer-mini-title">${escapeHtml(p.title)}${p.milestone ? ` <span class="hairline-meta">· ${escapeHtml(p.milestone)}</span>` : ""}</span>
+          </div>
+          <button type="button" class="icon-btn dismiss" data-project-delete="${escapeHtml(p.id)}" title="Delete project" aria-label="Delete project">✕</button>
+        </div>`).join("")}</div>`
+    : `<p class="drawer-empty-hint">Add a concrete mini-project or milestone to work toward.</p>`;
+
   const resourcesHtml = (hobby.resources || []).map((r) => {
     const href = safeUrl(r.url);
     return href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : "";
@@ -14722,22 +16624,36 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
 
   const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars">★</button>`).join("");
   const sessionHistoryHtml = sessions.length
-    ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
+    ? sessions.slice(0, 5).map((s) => {
+        const qtyStr = s.quantity && s.unit ? ` · ${escapeHtml(s.quantity)} ${escapeHtml(s.unit)}` : "";
+        return `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${qtyStr} ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`;
+      }).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
 
   bodyEl.innerHTML = `
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
-      <div class="spec-box"><div class="spec-k">Cost</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
+      <div class="spec-box"><div class="spec-k">Cost Tier</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
       <div class="spec-box"><div class="spec-k">Setup Friction</div><div class="spec-v tabular">${hobby.setupMinutes} min</div></div>
       <div class="spec-box"><div class="spec-k">Session Length</div><div class="spec-v tabular">${formatSession(hobby.sessionMinutes)}</div></div>
       <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
       <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(hobby.commitment)}</div></div>
       <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(hobby.skillCeiling)}</div></div>
     </div>
+    <div class="cost-breakdown-bar">
+      <div class="cost-breakdown-item"><span class="spec-k">Est. startup</span><strong class="tabular">${escapeHtml(costInfo.startup)}</strong></div>
+      <div class="cost-breakdown-item"><span class="spec-k">Est. monthly</span><strong class="tabular">${escapeHtml(costInfo.monthly)}</strong></div>
+      <div class="cost-breakdown-item cost-breakdown-wide"><span class="spec-k">Typical week</span><span>${escapeHtml(momentum.typicalWeek)}</span></div>
+      ${costInfo.note ? `<p class="cost-breakdown-note">${escapeHtml(costInfo.note)}</p>` : ""}
+    </div>
     <div class="drawer-section">
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>First 10 Minutes (Action Plan)</h3><span class="tabular" style="font-size:0.75rem;color:var(--muted)">${doneSteps.size}/${(hobby.firstTenMinutes || []).length} done</span></div>
       <ul class="step-list">${stepsHtml}</ul>
+    </div>
+    <div class="drawer-section">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Beyond Day One (Weeks 2–4)</h3><span class="tabular" style="font-size:0.75rem;color:var(--muted)">${doneNextSteps.size}/${momentum.nextSteps.length} done</span></div>
+      <div class="milestone-callout"><span class="spec-k">First milestone</span><strong>${escapeHtml(momentum.firstMilestone)}</strong></div>
+      <ul class="step-list">${nextStepsHtml}</ul>
     </div>
     <div class="drawer-section">
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Timer</h3><button type="button" class="btn btn-ghost btn-sm" data-toggle-sound="1">${state.timerSound !== false ? "Sound: On" : "Sound: Off"}</button></div>
@@ -14754,7 +16670,20 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
         </div>
       </div>
     </div>
-    <div class="drawer-section"><h3>Gear Needed</h3><div class="pill-group">${gearHtml}</div></div>
+    <div class="drawer-section">
+      <h3>Gear Breakdown</h3>
+      <div class="pill-group" style="margin-bottom:8px">${gearHtml}</div>
+      ${sharedHintHtml}
+      ${gearTiersHtml}
+    </div>
+    <div class="drawer-section">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>My Gear &amp; Wishlist (${gearItems.length})</h3><button type="button" class="btn btn-sm" data-open-add-gear="${escapeHtml(hobby.id)}">+ Add Gear</button></div>
+      ${gearInvHtml}
+    </div>
+    <div class="drawer-section">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Projects &amp; Milestones (${projects.length})</h3><button type="button" class="btn btn-sm" data-open-add-project="${escapeHtml(hobby.id)}">+ Add Project</button></div>
+      ${projectsHtml}
+    </div>
     ${resourcesHtml ? `<div class="drawer-section"><h3>Links &amp; References</h3><div class="pill-group">${resourcesHtml}</div></div>` : ""}
     <div class="drawer-section">
       <h3>Rating &amp; Notes</h3>
@@ -14773,6 +16702,8 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
 
   footerEl.innerHTML = `
     <div class="pill-group">
+      <button class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack (3–5 hobbies)">${isActive ? "● Active" : "○ Set Active"}</button>
+      <button class="btn btn-sm ${isPaused ? "btn-primary" : ""}" data-drawer-action="paused">${isPaused ? "⏸ Paused" : "Pause"}</button>
       <button class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
       <button class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
       <button class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
@@ -14816,11 +16747,14 @@ function renderCompareModalBody(container, hobbies, state) {
             const best = (COST_ORDER[h.cost] ?? 9) === minCost && hobbies.length > 1;
             return `<td class="${best ? "compare-best" : ""}">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>`;
           })}
+          ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
+          ${row("Monthly Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).monthly)}</td>`)}
           ${row("Setup Time", (h) => {
             const best = Number(h.setupMinutes) === minSetup && hobbies.length > 1;
             return `<td class="tabular ${best ? "compare-best" : ""}">${Number(h.setupMinutes)} min</td>`;
           })}
           ${row("Session", (h) => `<td class="tabular">${formatSession(h.sessionMinutes)}</td>`)}
+          ${row("Typical Week", (h) => `<td>${escapeHtml(getHobbyMomentum(h).typicalWeek)}</td>`)}
           ${row("Setting", (h) => `<td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>`)}
           ${row("Commitment", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.commitment)}</td>`)}
           ${row("Physical Energy", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.energy)}</td>`)}
@@ -14828,7 +16762,9 @@ function renderCompareModalBody(container, hobbies, state) {
           ${row("Social Mode", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.social)}</td>`)}
           ${row("Skill Ceiling", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.skillCeiling)}</td>`)}
           ${row("Gear", (h) => `<td>${escapeHtml((h.gear || []).join(", "))}</td>`)}
+          ${row("Skip / Borrow", (h) => `<td>${escapeHtml(getHobbyGearTiers(h).skipOrBorrow[0] || "—")}</td>`)}
           ${row("First Step", (h) => `<td>${escapeHtml(h.firstTenMinutes?.[0] || "—")}</td>`)}
+          ${row("First Milestone", (h) => `<td>${escapeHtml(getHobbyMomentum(h).firstMilestone)}</td>`)}
           ${row("Actions", (h) => `
             <td>
               <div class="pill-group">
@@ -15048,9 +16984,10 @@ function getQuizDraft(state) {
 
 function rankHobbies(allHobbies, draft, state) {
   const dismissed = new Set(Array.isArray(state?.dismissed) ? state.dismissed : []);
+  const rejections = state?.quizRejections || null;
   return (allHobbies || [])
     .filter((h) => !dismissed.has(h.id))
-    .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft) }))
+    .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
     .sort((a, b) => b.score - a.score || a.hobby.setupMinutes - b.hobby.setupMinutes);
 }
 
@@ -15144,10 +17081,25 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds) {
     </div>`;
 }
 
-function renderResultsView(draft, ranked, topThreeIds, state) {
+function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
   const topSix = ranked.slice(0, 6);
   const shortlisted = new Set(Array.isArray(state?.shortlisted) ? state.shortlisted : []);
   const totalRemaining = ranked.length;
+  const rejectingId = ui?.rejectingId || null;
+  const rejectionEntries = Object.entries(state?.quizRejections || {}).filter(([, v]) => v && v.reason && v.reason !== "none");
+  const reasonCounts = new Map();
+  for (const [, v] of rejectionEntries) reasonCounts.set(v.reason, (reasonCounts.get(v.reason) || 0) + 1);
+
+  const feedbackBannerHtml = rejectionEntries.length > 0
+    ? `
+      <div class="quiz-feedback-strip" role="status">
+        <div class="quiz-feedback-copy">
+          <strong>Re-ranked from your feedback:</strong>
+          ${[...reasonCounts.entries()].map(([r, n]) => `<span class="quiz-feedback-chip">${escapeHtml(QUIZ_REJECTION_REASONS[r] || r)} ×${n}</span>`).join("")}
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" data-quiz-reset-feedback="1">Reset feedback</button>
+      </div>`
+    : "";
 
   const prefChipsHtml = QUIZ_STEPS.map((step, i) => `
     <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${i}" title="Edit ${escapeHtml(step.shortLabel)}">
@@ -15165,6 +17117,7 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
     : topSix.map(({ hobby: h, score, reasons }, idx) => {
       const isTop = idx === 0;
       const isStarred = shortlisted.has(h.id);
+      const isRejecting = rejectingId === h.id;
       const domShort = DOMAIN_META[h.domain]?.short || h.domain;
       const costBadge = h.cost === "free"
         ? `<span class="badge badge-free">Free</span>`
@@ -15183,6 +17136,21 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
           <div class="quiz-result-start">
             <span class="quiz-result-label">First 10 minutes</span>
             <p>${escapeHtml(h.firstTenMinutes[0])}</p>
+          </div>`
+        : "";
+
+      const rejectPickerHtml = isRejecting
+        ? `
+          <div class="quiz-reject-panel" role="group" aria-label="Why is this not for you?">
+            <span class="quiz-reject-label">Why skip? (re-ranks remaining matches)</span>
+            <div class="quiz-reject-chips">
+              <button type="button" class="chip" data-quiz-reject-reason="cost" data-hobby-id="${escapeHtml(h.id)}">Too pricey</button>
+              <button type="button" class="chip" data-quiz-reject-reason="setup" data-hobby-id="${escapeHtml(h.id)}">Too much setup</button>
+              <button type="button" class="chip" data-quiz-reject-reason="vibe" data-hobby-id="${escapeHtml(h.id)}">Wrong vibe</button>
+              <button type="button" class="chip" data-quiz-reject-reason="setting" data-hobby-id="${escapeHtml(h.id)}">Not my setting</button>
+              <button type="button" class="chip" data-quiz-reject-reason="none" data-hobby-id="${escapeHtml(h.id)}">Just hide</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-quiz-reject-cancel="1">Cancel</button>
+            </div>
           </div>`
         : "";
 
@@ -15213,10 +17181,12 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
 
           ${firstStep}
 
+          ${rejectPickerHtml}
+
           <div class="quiz-result-actions">
             <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}">Open</button>
             <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
-            <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}">✕ Not for me</button>
+            <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}" aria-expanded="${isRejecting}">✕ Not for me</button>
           </div>
         </article>`;
     }).join("");
@@ -15239,6 +17209,8 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
       <div class="quiz-pref-chips" aria-label="Your quiz preferences">
         ${prefChipsHtml}
       </div>
+
+      ${feedbackBannerHtml}
 
       <div class="quiz-results-grid">
         ${cardsHtml}
@@ -15264,7 +17236,7 @@ function renderQuizView(container, draft, allHobbies, state, ui = {}) {
   const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
 
   container.innerHTML = phase === "results"
-    ? renderResultsView(draft, ranked, topThreeIds, state)
+    ? renderResultsView(draft, ranked, topThreeIds, state, ui)
     : renderStepView(QUIZ_STEPS[stepIndex], stepIndex, draft, ranked, topThreeIds);
 }
 
@@ -15355,18 +17327,214 @@ function renderInProgressHtml(allHobbies, state) {
       </div>
     </section>`;
 }
+
+function renderMonthlyMosaicHtml(recap) {
+  const cells = (recap.mosaicCells || []).map((c) => {
+    const color = c.domain && c.minutes > 0 ? domainColor(c.domain) : "";
+    const title = c.minutes > 0 ? `${c.date}: ${c.minutes}m (${c.domain})` : `${c.date}: Quiet day`;
+    const style = color ? `style="background:${color};border-color:transparent"` : "";
+    return `<div class="mosaic-cell ${c.minutes > 0 ? "is-active" : ""}" ${style} title="${escapeHtml(title)}"></div>`;
+  }).join("");
+  const topDomLabel = recap.topDomain ? (DOMAIN_META[recap.topDomain]?.short || recap.topDomain) : "—";
+  const topDomainsLegend = (recap.byDomain || []).slice(0, 4).map((d) => `
+    <span class="mosaic-legend-item">
+      <span class="domain-dot" style="background:${domainColor(d.domain)}"></span>
+      <span>${escapeHtml(DOMAIN_META[d.domain]?.short || d.domain)} <span class="tabular">${d.minutes}m</span></span>
+    </span>`).join("");
+
+  return `
+    <div class="mosaic-card">
+      <div class="mosaic-grid" aria-label="30-day visual activity mosaic">${cells}</div>
+      <div class="mosaic-stats">
+        <span><strong class="tabular">${recap.activeDays}</strong> active ${recap.activeDays === 1 ? "day" : "days"}</span>
+        <span><strong class="tabular">${recap.sessions}</strong> ${recap.sessions === 1 ? "session" : "sessions"}</span>
+        <span><strong class="tabular">${recap.minutes}m</strong> in ${escapeHtml(recap.monthLabel)}</span>
+        <span>Top: <strong>${escapeHtml(topDomLabel)}</strong></span>
+      </div>
+      ${topDomainsLegend ? `<div class="mosaic-legend">${topDomainsLegend}</div>` : ""}
+    </div>`;
+}
+
+function renderActiveStackHtml(activeHobbies, pausedHobbies, state) {
+  const balance = computeStackBalance(activeHobbies);
+  const softCap = 5;
+  const overCap = activeHobbies.length > softCap;
+
+  const balanceHtml = `
+    <div class="stack-balance-bar">
+      <span class="stack-balance-pill ${balance.calmScreenFree > 0 ? "is-met" : ""}">Calm &amp; screen-free: <strong class="tabular">${balance.calmScreenFree}</strong></span>
+      <span class="stack-balance-pill ${balance.activeOutdoor > 0 ? "is-met" : ""}">Active / outdoor: <strong class="tabular">${balance.activeOutdoor}</strong></span>
+      <span class="stack-balance-pill ${balance.deepCreative > 0 ? "is-met" : ""}">Deep / creative: <strong class="tabular">${balance.deepCreative}</strong></span>
+    </div>`;
+
+  const stackListHtml = activeHobbies.length
+    ? `<div class="hairline-list">${activeHobbies.map((h) => {
+        const momentum = getHobbyMomentum(h);
+        const doneFirst = new Set(state.stepsDone?.[h.id] || []);
+        const doneNext = new Set(state.nextStepsDone?.[h.id] || []);
+        const firstSteps = h.firstTenMinutes || [];
+        let promptLabel = "First step";
+        let promptText = firstSteps[0] || "";
+        let btnHtml = "";
+        const nextFirstIdx = firstSteps.findIndex((_, i) => !doneFirst.has(i));
+        if (nextFirstIdx >= 0) {
+          promptText = firstSteps[nextFirstIdx];
+          btnHtml = `<button type="button" class="btn btn-sm" data-complete-step="${escapeHtml(h.id)}" data-step-idx="${nextFirstIdx}">✓ Step ${nextFirstIdx + 1}</button>`;
+        } else {
+          const nextFollowIdx = momentum.nextSteps.findIndex((_, i) => !doneNext.has(i));
+          if (nextFollowIdx >= 0) {
+            promptLabel = "Next small step";
+            promptText = momentum.nextSteps[nextFollowIdx];
+            btnHtml = `<button type="button" class="btn btn-sm" data-complete-next-step="${escapeHtml(h.id)}" data-next-step-idx="${nextFollowIdx}">✓ Done</button>`;
+          } else {
+            promptLabel = "Week 4+";
+            promptText = momentum.typicalWeek;
+          }
+        }
+        return `
+          <div class="hairline-row bench-row">
+            <div class="hairline-main" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button">
+              <div class="hairline-title-line">
+                ${renderHobbyIconTile(h, "icon-tile-xs")}
+                <span class="hairline-title">${escapeHtml(h.name)}</span>
+                <span class="badge badge-active">Active</span>
+                <span class="hairline-meta">${escapeHtml(momentum.typicalWeek)}</span>
+              </div>
+              ${promptText ? `<span class="hairline-sub"><strong>${escapeHtml(promptLabel)}:</strong> ${escapeHtml(promptText)}</span>` : ""}
+            </div>
+            <div class="hairline-right">
+              ${btnHtml}
+              <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-stack-pause="${escapeHtml(h.id)}" title="Move to Paused">Pause</button>
+            </div>
+          </div>`;
+      }).join("")}</div>`
+    : `<p class="bench-empty">Pick 2–4 hobbies to keep in your active rotation. Open any hobby and click <strong>○ Set Active</strong>.</p>`;
+
+  const pausedHtml = pausedHobbies.length
+    ? `<div class="paused-strip">
+        <span class="spec-k" style="margin-right:4px">Paused (${pausedHobbies.length}):</span>
+        ${pausedHobbies.map((h) => `
+          <span class="paused-chip">
+            <button type="button" class="paused-chip-name" data-open-hobby="${escapeHtml(h.id)}">${escapeHtml(h.name)}</button>
+            <button type="button" class="paused-chip-resume" data-stack-resume="${escapeHtml(h.id)}" title="Resume in Active Stack" aria-label="Resume ${escapeHtml(h.name)}">↺</button>
+          </span>`).join("")}
+      </div>`
+    : "";
+
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head">
+        <h2>Active Stack (<span class="tabular">${activeHobbies.length}/${softCap}</span>)</h2>
+        <span class="bench-note">${overCap ? "Consider pausing one to stay focused" : "Your current rotation + next small steps"}</span>
+      </div>
+      ${balanceHtml}
+      ${stackListHtml}
+      ${pausedHtml}
+    </section>`;
+}
+
+function renderProjectsSectionHtml(allHobbies, state) {
+  const byId = new Map(allHobbies.map((h) => [h.id, h]));
+  const openProjects = (state.projects || []).filter((p) => p.status !== "done");
+  const doneCount = (state.projects || []).filter((p) => p.status === "done").length;
+
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head">
+        <h2>Projects &amp; Milestones (${openProjects.length})</h2>
+        <div class="pill-group">
+          ${doneCount ? `<span class="bench-note tabular">${doneCount} completed</span>` : ""}
+          <button type="button" class="btn btn-sm" data-open-add-project="">+ Add Project</button>
+        </div>
+      </div>
+      ${openProjects.length
+        ? `<div class="hairline-list">${openProjects.map((p) => {
+            const h = byId.get(p.hobbyId);
+            return `
+              <div class="hairline-row bench-row">
+                <div class="hairline-main">
+                  <div class="hairline-title-line">
+                    <button type="button" class="mini-status-chip is-proj-${escapeHtml(p.status)}" data-project-cycle="${escapeHtml(p.id)}" title="Click to advance status">${escapeHtml(PROJECT_STATUS_LABELS[p.status] || p.status)}</button>
+                    <span class="hairline-title">${escapeHtml(p.title)}</span>
+                    ${h ? `<span class="hairline-meta">${escapeHtml(h.name)}</span>` : ""}
+                  </div>
+                  ${p.milestone ? `<span class="hairline-sub"><strong>Milestone:</strong> ${escapeHtml(p.milestone)}</span>` : ""}
+                </div>
+                <div class="hairline-actions">
+                  ${h ? `<button type="button" class="btn btn-sm btn-ghost" data-open-hobby="${escapeHtml(h.id)}">Open</button>` : ""}
+                  <button type="button" class="icon-btn dismiss" data-project-delete="${escapeHtml(p.id)}" title="Delete project" aria-label="Delete project">✕</button>
+                </div>
+              </div>`;
+          }).join("")}</div>`
+        : `<p class="bench-empty">Track small tangible goals (like "Learn 3 chords" or "Finish one linocut print") inside any hobby or with <strong>+ Add Project</strong>.</p>`}
+    </section>`;
+}
+
+function renderGearTrackerHtml(allHobbies, state) {
+  const byId = new Map(allHobbies.map((h) => [h.id, h]));
+  const items = state.gearInventory || [];
+  const owned = items.filter((g) => g.status === "owned");
+  const wishlist = items.filter((g) => g.status === "wishlist");
+  const totalSpent = owned.reduce((sum, g) => sum + (Number(g.price) || 0), 0);
+  const wishlistCost = wishlist.reduce((sum, g) => sum + (Number(g.price) || 0), 0);
+  const budget = state.hobbyBudget;
+  const budgetPct = budget && budget > 0 ? Math.min(100, Math.round((totalSpent / budget) * 100)) : 0;
+
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head">
+        <h2>Gear Inventory &amp; Budget</h2>
+        <div class="pill-group">
+          <button type="button" class="btn btn-sm btn-ghost" data-edit-budget="1">${budget !== null ? `Budget: ${formatEur(budget)}` : "Set Budget"}</button>
+          <button type="button" class="btn btn-sm" data-open-add-gear="">+ Add Gear</button>
+        </div>
+      </div>
+      <div class="gear-summary-strip">
+        <span><strong class="tabular">${owned.length}</strong> owned</span>
+        <span><strong class="tabular">${wishlist.length}</strong> wishlisted${wishlistCost ? ` (${formatEur(wishlistCost)})` : ""}</span>
+        <span>Spent: <strong class="tabular">${formatEur(totalSpent)}</strong>${budget !== null ? ` / ${formatEur(budget)}` : ""}</span>
+      </div>
+      ${budget !== null ? `<div class="progress-track" style="margin-bottom:10px"><div class="progress-fill ${totalSpent > budget ? "is-over" : ""}" style="width:${budgetPct}%"></div></div>` : ""}
+      ${items.length
+        ? `<div class="hairline-list">${items.slice(0, 12).map((g) => {
+            const h = g.hobbyId ? byId.get(g.hobbyId) : null;
+            return `
+              <div class="hairline-row bench-row">
+                <div class="hairline-main">
+                  <div class="hairline-title-line">
+                    <button type="button" class="mini-status-chip ${g.status === "owned" ? "is-owned" : "is-wish"}" data-gear-toggle="${escapeHtml(g.id)}">${g.status === "owned" ? "✓ Owned" : "Wishlist"}</button>
+                    <span class="hairline-title">${escapeHtml(g.name)}</span>
+                    ${h ? `<span class="hairline-meta">${escapeHtml(h.name)}</span>` : ""}
+                  </div>
+                  ${g.note ? `<span class="hairline-sub">${escapeHtml(g.note)}</span>` : ""}
+                </div>
+                <div class="hairline-right">
+                  ${g.price !== null ? `<span class="hairline-meta tabular">${formatEur(g.price)}</span>` : ""}
+                  <button type="button" class="icon-btn dismiss" data-gear-delete="${escapeHtml(g.id)}" title="Remove gear item" aria-label="Remove gear item">✕</button>
+                </div>
+              </div>`;
+          }).join("")}</div>`
+        : `<p class="bench-empty">Log gear you already own or want to buy to unlock <em>Ready with my gear</em> filtering in Explore.</p>`}
+    </section>`;
+}
 function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
+  const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
+  const paused = (state.paused || []).map((id) => byId.get(id)).filter(Boolean);
   const shortlisted = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
   const tried = state.tried.map((id) => byId.get(id)).filter(Boolean);
   const totalMinutes = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
   const stats = computeActivityStats(state.sessions);
+  const recap = computeMonthlyRecap(state.sessions, allHobbies);
+  const cozy = state.cozyMode === true;
   const recs = getTopRecommendations(allHobbies, state, 6);
 
   const renderRows = (items, emptyMsg, { showLog = true } = {}) => {
     if (!items.length) return `<p class="bench-empty">${escapeHtml(emptyMsg)}</p>`;
     return `<div class="hairline-list">${items.map((h) => {
       const rating = state.ratings[h.id] || 0;
+      const isAct = (state.active || []).includes(h.id);
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
       const meta = [COST_LABELS[h.cost] || h.cost, `${h.setupMinutes}m setup`];
       if (sessCount) meta.push(`${sessCount} sess`);
@@ -15376,6 +17544,7 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
             <div class="hairline-title-line">
               ${renderHobbyIconTile(h, "icon-tile-xs")}
               <span class="hairline-title">${escapeHtml(h.name)}</span>
+              ${isAct ? `<span class="badge badge-active">Active</span>` : ""}
               ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
             </div>
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
@@ -15407,11 +17576,12 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
   const sessionsHtml = visibleSessions.length
     ? `<div class="hairline-list">${visibleSessions.slice(0, 30).map((s) => {
         const h = byId.get(s.hobbyId);
+        const qtyStr = s.quantity && s.unit ? ` · ${escapeHtml(s.quantity)} ${escapeHtml(s.unit)}` : "";
         return `<div class="hairline-row bench-row">
           <div class="hairline-main">
             <div class="hairline-title-line">
               <span class="hairline-title">${escapeHtml(h ? h.name : s.hobbyId)}</span>
-              <span class="hairline-meta tabular">${formatShortDate(s.date)} · ${s.minutes}m</span>
+              <span class="hairline-meta tabular">${formatShortDate(s.date)} · ${s.minutes}m${qtyStr}</span>
               ${s.rating ? `<span class="bench-stars tabular">★ ${s.rating}</span>` : ""}
             </div>
             ${s.note ? `<span class="hairline-sub">${escapeHtml(s.note)}</span>` : ""}
@@ -15441,24 +17611,32 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
         </div>`).join("")}</div>`
     : `<p class="bench-empty">Shortlist or rate at least one hobby to see related suggestions.</p>`;
 
+  const headerMeta = cozy
+    ? `${recap.activeDays} active ${recap.activeDays === 1 ? "day" : "days"} in ${escapeHtml(recap.monthLabel)} · quiet weeks welcome`
+    : `${stats.currentStreak}d streak · ${stats.last7Minutes}m last 7d`;
+
   container.innerHTML = `
     <div class="bench-wrap">
       <header class="view-bar">
         <div class="view-bar-title">
           <h1>My Bench</h1>
-          <span class="view-bar-meta tabular">${stats.currentStreak}d streak · ${stats.last7Minutes}m last 7d</span>
+          <span class="view-bar-meta tabular">${headerMeta}</span>
         </div>
         <div class="view-bar-actions">
+          <button type="button" class="btn btn-sm ${cozy ? "btn-primary" : ""}" data-toggle-cozy="1" aria-pressed="${cozy}">${cozy ? "Streak-Free: On" : "Streak-Free Mode"}</button>
           <button type="button" class="btn btn-sm" data-export-shortlist="1">Copy Shortlist</button>
         </div>
       </header>
 
       <div class="stat-strip">
+        <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--accent)">${active.length}</span><span class="stat-strip-k">Active</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--star)">${shortlisted.length}</span><span class="stat-strip-k">Shortlisted</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v" style="color:var(--ok)">${tried.length}</span><span class="stat-strip-k">Tried</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v">${state.sessions.length}</span><span class="stat-strip-k">Sessions</span></div>
         <div class="stat-strip-item"><span class="stat-strip-v">${totalMinutes}m</span><span class="stat-strip-k">Total time</span></div>
       </div>
+
+      ${renderActiveStackHtml(active, paused, state)}
 
       ${renderInProgressHtml(allHobbies, state)}
 
@@ -15472,12 +17650,16 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all") {
         </section>
         <section class="bench-section">
           <div class="hairline-group-head">
-            <h2>12-Week Activity</h2>
-            <span class="bench-note">Best streak: ${stats.longestStreak}d</span>
+            <h2>${cozy ? "30-Day Hobby Mosaic" : "12-Week Activity"}</h2>
+            <span class="bench-note">${cozy ? `${recap.hobbiesCount} ${recap.hobbiesCount === 1 ? "hobby" : "hobbies"} this month` : `Best streak: ${stats.longestStreak}d`}</span>
           </div>
-          ${renderHeatmapHtml(state.sessions)}
+          ${cozy ? renderMonthlyMosaicHtml(recap) : `${renderHeatmapHtml(state.sessions)}<div style="margin-top:12px">${renderMonthlyMosaicHtml(recap)}</div>`}
         </section>
       </div>
+
+      ${renderProjectsSectionHtml(allHobbies, state)}
+
+      ${renderGearTrackerHtml(allHobbies, state)}
 
       <section class="bench-section">
         <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
@@ -16223,7 +18405,7 @@ let activeView = initialUrlCtx.view;
 let openHobbyId = null;
 let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
-let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 };
+let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
 let cmdSelectedIndex = 0;
 const undoStack = new UndoStack();
 
@@ -16356,6 +18538,113 @@ function dismissHobby(hobbyId) {
   );
 }
 
+function setStackStatus(hobbyId, targetStatus) {
+  const h = getHobbyById(hobbyId);
+  const name = h ? h.name : hobbyId;
+  const inActive = (state.active || []).includes(hobbyId);
+  const inPaused = (state.paused || []).includes(hobbyId);
+  if (targetStatus === "active") {
+    const label = inActive ? `Removed "${name}" from Active Stack` : `Added "${name}" to Active Stack`;
+    mutateState(
+      label,
+      (s) => {
+        s.active = (s.active || []).filter((x) => x !== hobbyId);
+        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
+        if (!inActive) {
+          s.active.push(hobbyId);
+          s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
+        }
+      },
+      { toast: label }
+    );
+    return;
+  }
+  if (targetStatus === "paused") {
+    const label = inPaused ? `Unpaused "${name}"` : `Paused "${name}"`;
+    mutateState(
+      label,
+      (s) => {
+        s.active = (s.active || []).filter((x) => x !== hobbyId);
+        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
+        if (!inPaused) s.paused.push(hobbyId);
+      },
+      { toast: label }
+    );
+  }
+}
+
+function rejectQuizHobby(hobbyId, reason) {
+  const h = getHobbyById(hobbyId);
+  const name = h ? h.name : hobbyId;
+  const reasonLabel = QUIZ_REJECTION_REASONS[reason] || "Skipped";
+  quizUi = { ...quizUi, rejectingId: null };
+  mutateState(
+    `Skip ${name} (${reasonLabel})`,
+    (s) => {
+      if (!s.dismissed.includes(hobbyId)) s.dismissed.push(hobbyId);
+      s.compare = (s.compare || []).filter((x) => x !== hobbyId);
+      if (!s.quizRejections || typeof s.quizRejections !== "object") s.quizRejections = {};
+      s.quizRejections[hobbyId] = {
+        reason,
+        cost: h?.cost,
+        setupMinutes: h?.setupMinutes,
+        setting: h?.setting,
+        energy: h?.energy,
+        mentalLoad: h?.mentalLoad,
+        domain: h?.domain,
+      };
+    },
+    { toast: reason === "none" ? `Hidden "${name}"` : `Re-ranked away from "${reasonLabel}"` }
+  );
+}
+
+function cycleProjectStatus(projectId) {
+  const order = { idea: "active", active: "done", done: "idea" };
+  mutateState("Update project status", (s) => {
+    const p = (s.projects || []).find((x) => x.id === projectId);
+    if (p) p.status = order[p.status] || "active";
+  }, { allowUndo: false });
+}
+
+function toggleGearStatus(gearId) {
+  mutateState("Toggle gear status", (s) => {
+    const g = (s.gearInventory || []).find((x) => x.id === gearId);
+    if (g) g.status = g.status === "owned" ? "wishlist" : "owned";
+  }, { allowUndo: false });
+}
+
+function populateHobbySelect(selectId, preselectId = "", includeEmpty = false) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  const sorted = [...allHobbies()].sort((a, b) => a.name.localeCompare(b.name));
+  sel.innerHTML = (includeEmpty ? `<option value="">General / shared</option>` : "")
+    + sorted.map((h) => `<option value="${escapeHtml(h.id)}">${escapeHtml(h.name)}</option>`).join("");
+  if (preselectId) sel.value = preselectId;
+}
+
+function openProjectModal(hobbyId = "") {
+  const form = document.getElementById("project-form");
+  form.reset();
+  populateHobbySelect("proj-hobby", hobbyId || (state.active?.[0] || state.shortlisted?.[0] || allHobbies()[0]?.id || ""), false);
+  document.getElementById("project-modal").showModal();
+  document.getElementById("proj-title")?.focus();
+}
+
+function openGearModal(hobbyId = "") {
+  const form = document.getElementById("gear-form");
+  form.reset();
+  populateHobbySelect("gear-hobby", hobbyId, true);
+  document.getElementById("gear-modal").showModal();
+  document.getElementById("gear-name")?.focus();
+}
+
+function openBudgetModal() {
+  const inp = document.getElementById("budget-amount");
+  if (inp) inp.value = state.hobbyBudget !== null && state.hobbyBudget !== undefined ? String(state.hobbyBudget) : "";
+  document.getElementById("budget-modal").showModal();
+  inp?.focus();
+}
+
 function renderMiniTimer() {
   const bar = document.getElementById("mini-timer");
   const clock = document.getElementById("mini-timer-clock");
@@ -16428,7 +18717,6 @@ function startOrPauseTimer(hobbyId) {
   }, 1000);
   renderMiniTimer();
   refreshDrawerIfOpen();
-  restoreFocusSelector(focusSel);
 }
 
 function resetTimer() {
@@ -16438,7 +18726,6 @@ function resetTimer() {
   timerState.remaining = timerState.totalSeconds;
   renderMiniTimer();
   refreshDrawerIfOpen();
-  restoreFocusSelector(focusSel);
 }
 
 function countActiveDrawerFilters(f) {
@@ -16644,7 +18931,7 @@ function renderAll() {
 
   const elBench = document.getElementById("badge-bench");
   const elDis = document.getElementById("dismissed-count");
-  if (elBench) elBench.textContent = String(state.shortlisted.length);
+  if (elBench) elBench.textContent = String(new Set([...(state.active || []), ...state.shortlisted]).size);
   if (elDis) elDis.textContent = String(state.dismissed.length);
 
   const heroEyebrow = document.getElementById("hero-eyebrow");
@@ -16672,7 +18959,7 @@ function renderAll() {
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
-    renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state);
+    renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state, catalog);
   } else if (activeView === "triage") {
     renderTriageView(document.getElementById("triage-root"), filtered, catalog, state, hasActiveFilters(filters));
     bindTriageTouchGestures();
@@ -16775,36 +19062,26 @@ let currentPickId = null;
 function rollPickForMe() {
   const maxTime = Number(document.getElementById("pick-time-select").value) || 999;
   const energy = document.getElementById("pick-energy-select").value || "all";
+  const setting = document.getElementById("pick-setting-select")?.value || "all";
+  const preferStack = document.getElementById("pick-prefer-stack")?.checked !== false;
   const freeOnly = document.getElementById("pick-free-only").checked;
 
-  let pool = filterAndSortHobbies(allHobbies(), state, filters).map((it) => it.hobby).filter((h) => {
-    if (freeOnly && h.cost !== "free") return false;
-    if (energy !== "all" && h.energy !== energy) return false;
-    if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
-    return true;
+  const { hobby: choice, source, poolSize } = pickContextHobby(allHobbies(), state, filters, {
+    maxTime, energy, setting, freeOnly, preferStack, excludeId: currentPickId,
   });
-  if (pool.length === 0) {
-    pool = allHobbies().filter((h) => {
-      if (state.dismissed.includes(h.id)) return false;
-      if (freeOnly && h.cost !== "free") return false;
-      if (energy !== "all" && h.energy !== energy) return false;
-      if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
-      return true;
-    });
-  }
   const out = document.getElementById("pick-result");
-  if (pool.length === 0) {
+  if (!choice) {
     currentPickId = null;
-    out.innerHTML = `<div class="empty-state">No hobbies fit these time and energy limits. Relax one constraint above.</div>`;
+    out.innerHTML = `<div class="empty-state">No hobbies fit these constraints. Relax time, energy, or setting above.</div>`;
     return;
   }
-  const candidates = pool.length > 1 ? pool.filter((h) => h.id !== currentPickId) : pool;
-  const choice = candidates[Math.floor(Math.random() * candidates.length)];
   currentPickId = choice.id;
+  const sourceLabel = source === "stack" ? `From your stack (${poolSize})` : source === "filtered" ? `From filtered view (${poolSize})` : `From full catalog (${poolSize})`;
 
   out.innerHTML = `
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px">
       <div class="pill-group">
+        <span class="badge badge-match">${escapeHtml(sourceLabel)}</span>
         ${choice.cost === "free" ? '<span class="badge badge-free">Free</span>' : `<span class="badge">${escapeHtml(COST_LABELS[choice.cost] || choice.cost)}</span>`}
         <span class="badge">${escapeHtml(SETTING_LABELS[choice.setting] || choice.setting)}</span>
         <span class="badge tabular">${choice.setupMinutes}m setup</span>
@@ -16858,6 +19135,9 @@ function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null
   document.getElementById("log-hobby-name").textContent = h ? h.name : (existingSession?.hobbyId || "");
   document.getElementById("log-minutes").value = String(existingSession ? existingSession.minutes : presetMinutes);
   document.getElementById("log-date").value = existingSession ? existingSession.date : todayIso();
+  document.getElementById("log-quantity").value = existingSession && existingSession.quantity !== undefined && existingSession.quantity !== null ? String(existingSession.quantity) : "";
+  const targetHid = existingSession ? existingSession.hobbyId : h.id;
+  document.getElementById("log-unit").value = existingSession?.unit || state.sessionUnits?.[targetHid] || "";
   document.getElementById("log-rating").value = String(existingSession ? (existingSession.rating || 4) : (state.ratings[h.id] || 4));
   document.getElementById("log-note").value = existingSession ? (existingSession.note || "") : "";
   document.getElementById("log-modal").showModal();
@@ -16891,7 +19171,7 @@ function buildMarkdownExport(hobbiesList, heading = "Hobby Atlas Export") {
 
 function buildSessionsCsv() {
   const byId = new Map(allHobbies().map((h) => [h.id, h]));
-  const header = ["date", "hobby_id", "hobby_name", "domain", "minutes", "rating", "note"].join(",");
+  const header = ["date", "hobby_id", "hobby_name", "domain", "minutes", "quantity", "unit", "rating", "note"].join(",");
   const rows = state.sessions.map((s) => {
     const h = byId.get(s.hobbyId);
     return [
@@ -16900,6 +19180,8 @@ function buildSessionsCsv() {
       csvCell(h ? h.name : s.hobbyId),
       csvCell(h ? h.domain : ""),
       csvCell(s.minutes),
+      csvCell(s.quantity ?? ""),
+      csvCell(s.unit || ""),
       csvCell(s.rating || ""),
       csvCell(s.note || ""),
     ].join(",");
@@ -16917,6 +19199,10 @@ function getCommandItems(query) {
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Explore Interests (Passive Topics)", sub: "View" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
+    { type: "cmd", id: "add-project", label: "Add Project / Milestone", sub: "Action" },
+    { type: "cmd", id: "add-gear", label: "Add Gear / Wishlist Item", sub: "Action" },
+    { type: "cmd", id: "toggle-cozy", label: `${state.cozyMode ? "Disable" : "Enable"} Streak-Free Mode`, sub: "Preference" },
+    { type: "cmd", id: "set-budget", label: "Set Hobby Gear Budget", sub: "Preference" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },
     { type: "cmd", id: "shortcuts", label: "Show Keyboard Shortcuts", sub: "Help" },
@@ -16959,6 +19245,15 @@ function executeCommandItem(item) {
     case "view-bench": switchView("bench"); break;
     case "view-interests": switchView("interests"); break;
     case "compare": openCompareModal(); break;
+    case "add-project": openProjectModal(); break;
+    case "add-gear": openGearModal(); break;
+    case "toggle-cozy":
+      mutateState("Toggle streak-free mode", (s) => { s.cozyMode = !s.cozyMode; }, {
+        toast: state.cozyMode ? "Streak mode restored" : "Streak-free mode on",
+        allowUndo: false,
+      });
+      break;
+    case "set-budget": openBudgetModal(); break;
     case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
     case "add-custom": openAddModal(); break;
     case "shortcuts": document.getElementById("shortcuts-modal").showModal(); break;
@@ -17211,6 +19506,26 @@ function wireEvents() {
     }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { openLogSessionModal(logBtn.dataset.openLog, 15); return; }
+    const addGearBtn = e.target.closest("[data-open-add-gear]");
+    if (addGearBtn) { openGearModal(addGearBtn.dataset.openAddGear || openHobbyId); return; }
+    const toggleGearBtn = e.target.closest("[data-gear-toggle]");
+    if (toggleGearBtn) { toggleGearStatus(toggleGearBtn.dataset.gearToggle); return; }
+    const delGearBtn = e.target.closest("[data-gear-delete]");
+    if (delGearBtn) {
+      const id = delGearBtn.dataset.gearDelete;
+      mutateState("Remove gear item", (s) => { s.gearInventory = (s.gearInventory || []).filter((g) => g.id !== id); }, { toast: "Removed gear item" });
+      return;
+    }
+    const addProjBtn = e.target.closest("[data-open-add-project]");
+    if (addProjBtn) { openProjectModal(addProjBtn.dataset.openAddProject || openHobbyId); return; }
+    const cycleProjBtn = e.target.closest("[data-project-cycle]");
+    if (cycleProjBtn) { cycleProjectStatus(cycleProjBtn.dataset.projectCycle); return; }
+    const delProjBtn = e.target.closest("[data-project-delete]");
+    if (delProjBtn) {
+      const id = delProjBtn.dataset.projectDelete;
+      mutateState("Delete project", (s) => { s.projects = (s.projects || []).filter((p) => p.id !== id); }, { toast: "Removed project" });
+      return;
+    }
     if (e.target.closest("[data-toggle-sound]")) {
       state.timerSound = state.timerSound === false;
       persistState();
@@ -17251,6 +19566,17 @@ function wireEvents() {
         if (cb.checked) cur.add(idx); else cur.delete(idx);
         s.stepsDone[openHobbyId] = [...cur];
       }, { allowUndo: false });
+      return;
+    }
+    const nextCb = e.target.closest("[data-next-step-idx]");
+    if (nextCb) {
+      const idx = Number(nextCb.dataset.nextStepIdx);
+      mutateState("Toggle follow-up step", (s) => {
+        if (!s.nextStepsDone || typeof s.nextStepsDone !== "object") s.nextStepsDone = {};
+        const cur = new Set(s.nextStepsDone[openHobbyId] || []);
+        if (nextCb.checked) cur.add(idx); else cur.delete(idx);
+        s.nextStepsDone[openHobbyId] = [...cur];
+      }, { allowUndo: false });
     }
   });
 
@@ -17274,6 +19600,8 @@ function wireEvents() {
     const btn = e.target.closest("[data-drawer-action]");
     if (!btn || !openHobbyId) return;
     const act = btn.dataset.drawerAction;
+    if (act === "active") setStackStatus(openHobbyId, "active");
+    if (act === "paused") setStackStatus(openHobbyId, "paused");
     if (act === "star") toggleListMember("shortlisted", openHobbyId, "Shortlisted", "Removed from shortlist");
     if (act === "tried") toggleListMember("tried", openHobbyId, "Marked tried", "Unmarked tried");
     if (act === "compare") toggleCompare(openHobbyId);
@@ -17370,9 +19698,25 @@ function wireEvents() {
       toggleListMember("shortlisted", starBtn.dataset.quizStar, "Shortlisted", "Removed from shortlist");
       return;
     }
+    const rejReasonBtn = e.target.closest("[data-quiz-reject-reason]");
+    if (rejReasonBtn) {
+      rejectQuizHobby(rejReasonBtn.dataset.hobbyId, rejReasonBtn.dataset.quizRejectReason);
+      return;
+    }
+    if (e.target.closest("[data-quiz-reject-cancel]")) {
+      quizUi = { ...quizUi, rejectingId: null };
+      renderAll();
+      return;
+    }
+    if (e.target.closest("[data-quiz-reset-feedback]")) {
+      mutateState("Reset quiz feedback", (s) => { s.quizRejections = {}; }, { toast: "Cleared quiz feedback" });
+      return;
+    }
     const disBtn = e.target.closest("[data-quiz-dismiss]");
     if (disBtn) {
-      dismissHobby(disBtn.dataset.quizDismiss);
+      const targetId = disBtn.dataset.quizDismiss;
+      quizUi = { ...quizUi, rejectingId: quizUi.rejectingId === targetId ? null : targetId };
+      renderAll();
       return;
     }
     const cmpTop = e.target.closest("[data-quiz-compare-top]");
@@ -17424,6 +19768,55 @@ function wireEvents() {
   });
 
   document.getElementById("bench-root").addEventListener("click", async (e) => {
+    if (e.target.closest("[data-toggle-cozy]")) {
+      const next = !state.cozyMode;
+      mutateState("Toggle streak-free mode", (s) => { s.cozyMode = next; }, {
+        toast: next ? "Streak-free mode on" : "Streak mode restored",
+        allowUndo: false,
+      });
+      return;
+    }
+    const pauseBtn = e.target.closest("[data-stack-pause]");
+    if (pauseBtn) { e.stopPropagation(); setStackStatus(pauseBtn.dataset.stackPause, "paused"); return; }
+    const resumeBtn = e.target.closest("[data-stack-resume]");
+    if (resumeBtn) { e.stopPropagation(); setStackStatus(resumeBtn.dataset.stackResume, "active"); return; }
+    const nextStepBtn = e.target.closest("[data-complete-next-step]");
+    if (nextStepBtn) {
+      const hid = nextStepBtn.dataset.completeNextStep;
+      const idx = Number(nextStepBtn.dataset.nextStepIdx);
+      const h = getHobbyById(hid);
+      mutateState(`Complete follow-up step for ${h ? h.name : hid}`, (s) => {
+        if (!s.nextStepsDone || typeof s.nextStepsDone !== "object") s.nextStepsDone = {};
+        const cur = new Set(s.nextStepsDone[hid] || []);
+        cur.add(idx);
+        s.nextStepsDone[hid] = [...cur];
+      }, { toast: "Checked off next small step" });
+      return;
+    }
+    const addProjBtn = e.target.closest("[data-open-add-project]");
+    if (addProjBtn) { openProjectModal(addProjBtn.dataset.openAddProject || ""); return; }
+    const cycleProjBtn = e.target.closest("[data-project-cycle]");
+    if (cycleProjBtn) { e.stopPropagation(); cycleProjectStatus(cycleProjBtn.dataset.projectCycle); return; }
+    const delProjBtn = e.target.closest("[data-project-delete]");
+    if (delProjBtn) {
+      e.stopPropagation();
+      const id = delProjBtn.dataset.projectDelete;
+      mutateState("Delete project", (s) => { s.projects = (s.projects || []).filter((p) => p.id !== id); }, { toast: "Removed project" });
+      return;
+    }
+    const editBudgetBtn = e.target.closest("[data-edit-budget]");
+    if (editBudgetBtn) { openBudgetModal(); return; }
+    const addGearBtn = e.target.closest("[data-open-add-gear]");
+    if (addGearBtn) { openGearModal(addGearBtn.dataset.openAddGear || ""); return; }
+    const toggleGearBtn = e.target.closest("[data-gear-toggle]");
+    if (toggleGearBtn) { e.stopPropagation(); toggleGearStatus(toggleGearBtn.dataset.gearToggle); return; }
+    const delGearBtn = e.target.closest("[data-gear-delete]");
+    if (delGearBtn) {
+      e.stopPropagation();
+      const id = delGearBtn.dataset.gearDelete;
+      mutateState("Remove gear item", (s) => { s.gearInventory = (s.gearInventory || []).filter((g) => g.id !== id); }, { toast: "Removed gear item" });
+      return;
+    }
     const domCov = e.target.closest("[data-bench-domain]");
     if (domCov) {
       filters = createDefaultFilters();
@@ -17638,7 +20031,7 @@ function wireEvents() {
     });
   }
 
-  ["pick-time-select", "pick-energy-select", "pick-free-only"].forEach((id) => document.getElementById(id).addEventListener("change", rollPickForMe));
+  ["pick-time-select", "pick-energy-select", "pick-setting-select", "pick-prefer-stack", "pick-free-only"].forEach((id) => document.getElementById(id)?.addEventListener("change", rollPickForMe));
   document.getElementById("pick-again-btn").addEventListener("click", rollPickForMe);
   document.getElementById("pick-result").addEventListener("click", (e) => {
     const openBtn = e.target.closest("[data-pick-open]");
@@ -17711,6 +20104,9 @@ function wireEvents() {
     const hobbyId = document.getElementById("log-hobby-id").value;
     const minutes = Math.max(1, Number(document.getElementById("log-minutes").value) || 10);
     const date = document.getElementById("log-date").value || todayIso();
+    const rawQty = document.getElementById("log-quantity").value.trim();
+    const quantity = rawQty !== "" && Number.isFinite(Number(rawQty)) ? Number(rawQty) : null;
+    const unit = document.getElementById("log-unit").value.trim().slice(0, 24);
     const rating = Number(document.getElementById("log-rating").value) || 0;
     const note = document.getElementById("log-note").value.trim();
     const h = getHobbyById(hobbyId);
@@ -17718,18 +20114,63 @@ function wireEvents() {
     if (editId) {
       mutateState(`Edit session for ${h ? h.name : hobbyId}`, (s) => {
         const idx = s.sessions.findIndex((x) => x.id === editId);
-        if (idx >= 0) s.sessions[idx] = { ...s.sessions[idx], date, minutes, rating, note };
+        if (idx >= 0) s.sessions[idx] = { ...s.sessions[idx], date, minutes, quantity, unit, rating, note };
         if (rating > 0) s.ratings[hobbyId] = rating;
+        if (unit) { if (!s.sessionUnits) s.sessionUnits = {}; s.sessionUnits[hobbyId] = unit; }
       }, { toast: "Updated session" });
     } else {
       mutateState(`Log session for ${h ? h.name : hobbyId}`, (s) => {
-        s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, rating, note });
+        s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, quantity, unit, rating, note });
         if (!s.tried.includes(hobbyId)) s.tried.push(hobbyId);
         if (rating > 0) s.ratings[hobbyId] = rating;
+        if (unit) { if (!s.sessionUnits) s.sessionUnits = {}; s.sessionUnits[hobbyId] = unit; }
       }, { toast: `Logged ${minutes}m session` });
     }
     document.getElementById("log-edit-id").value = "";
     document.getElementById("log-modal").close();
+  });
+
+  document.getElementById("project-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const hobbyId = document.getElementById("proj-hobby").value;
+    const title = document.getElementById("proj-title").value.trim();
+    const status = document.getElementById("proj-status").value || "active";
+    const milestone = document.getElementById("proj-milestone").value.trim();
+    if (!hobbyId || !title) return;
+    mutateState(`Add project "${title}"`, (s) => {
+      if (!Array.isArray(s.projects)) s.projects = [];
+      s.projects.unshift({ id: `proj-${Date.now()}`, hobbyId, title, status, milestone, createdAt: todayIso() });
+    }, { toast: `Added project "${title}"` });
+    document.getElementById("project-modal").close();
+  });
+
+  document.getElementById("gear-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("gear-name").value.trim();
+    const hobbyId = document.getElementById("gear-hobby").value || "";
+    const status = document.getElementById("gear-status").value === "owned" ? "owned" : "wishlist";
+    const rawPrice = document.getElementById("gear-price").value.trim();
+    const price = rawPrice !== "" && Number.isFinite(Number(rawPrice)) && Number(rawPrice) >= 0 ? Number(rawPrice) : null;
+    const priority = document.getElementById("gear-priority").value || "medium";
+    const url = safeUrl(document.getElementById("gear-url").value.trim());
+    const note = document.getElementById("gear-note").value.trim();
+    if (!name) return;
+    mutateState(`Add gear "${name}"`, (s) => {
+      if (!Array.isArray(s.gearInventory)) s.gearInventory = [];
+      s.gearInventory.unshift({ id: `gear-${Date.now()}`, hobbyId, name, status, price, url, priority, note });
+    }, { toast: `Saved "${name}" to ${status === "owned" ? "owned gear" : "wishlist"}` });
+    document.getElementById("gear-modal").close();
+  });
+
+  document.getElementById("budget-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = document.getElementById("budget-amount").value.trim();
+    const amount = raw !== "" && Number.isFinite(Number(raw)) && Number(raw) >= 0 ? Number(raw) : null;
+    mutateState("Update hobby budget", (s) => { s.hobbyBudget = amount; }, {
+      toast: amount !== null ? `Budget set to €${amount}` : "Budget cleared",
+      allowUndo: false,
+    });
+    document.getElementById("budget-modal").close();
   });
 
   document.getElementById("dismissed-search").addEventListener("input", openDismissedModal);

@@ -1,9 +1,12 @@
 import {
   DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS, COMMITMENT_LABELS, GEAR_LABELS,
-  escapeHtml, safeUrl, domainColor, formatSession, formatTimer, formatShortDate,
+  PROJECT_STATUS_LABELS, escapeHtml, safeUrl, domainColor, formatSession, formatTimer, formatShortDate, formatEur,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
-import { QUICK_PRESETS } from "../engine.js";
+import {
+  QUICK_PRESETS, getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum,
+  getOwnedGearContext, findSharedGearMatches,
+} from "../engine.js";
 
 export function renderPresets(container, activePresetId, savedPresets = []) {
   const builtInHtml = QUICK_PRESETS.map(
@@ -65,20 +68,26 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   container.innerHTML = pillsHtml + saveBtn;
 }
 
-export function renderCardHtml(item, state) {
+export function renderCardHtml(item, state, gearCtx = null, allHobbies = null) {
   const { hobby: h, quizMatch, affinity } = item;
   const isStarred = state.shortlisted.includes(h.id);
+  const isActive = (state.active || []).includes(h.id);
   const isTried = state.tried.includes(h.id);
   const isCompared = (state.compare || []).includes(h.id);
   const rating = state.ratings[h.id] || 0;
   const domShort = DOMAIN_META[h.domain]?.short || h.domain;
 
   const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}%</span>` : "";
+  const activeBadge = isActive ? `<span class="badge badge-active">Active</span>` : "";
   const costBadge = h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
-  const reasonBanner = affinity && !isStarred ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
+  const shared = gearCtx ? findSharedGearMatches(h, allHobbies || [], state, gearCtx) : null;
+  const ownedGearBadge = shared && (shared.hasExplicitOwned || shared.matched.length > 0)
+    ? `<span class="badge badge-owned" title="Shared gear: ${escapeHtml(shared.matched.join(", ") || "owned")}">Gear ready</span>`
+    : "";
+  const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
 
   return `
-    <article class="card ${isStarred ? "shortlisted" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+    <article class="card ${isStarred ? "shortlisted" : ""} ${isActive ? "is-active-stack" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
       <div class="card-body">
         <div class="card-top">
           <div class="card-identity">
@@ -86,6 +95,7 @@ export function renderCardHtml(item, state) {
             <span class="card-domain">${escapeHtml(domShort)}</span>
           </div>
           <div class="card-top-right">
+            ${activeBadge}
             ${matchBadge}
             <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
           </div>
@@ -100,6 +110,7 @@ export function renderCardHtml(item, state) {
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
             <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
+            ${ownedGearBadge}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
           </div>
           <div class="card-actions">
@@ -146,7 +157,7 @@ export function renderTableHtml(items, state) {
   return `<div class="table-wrap"><table class="hobby-table"><thead><tr><th>Hobby</th><th>Domain</th><th>Cost</th><th>Setting</th><th>Setup</th><th>Session</th><th>Match</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-export function renderCatalog(gridEl, emptyEl, items, state) {
+export function renderCatalog(gridEl, emptyEl, items, state, allHobbies = []) {
   if (items.length === 0) {
     gridEl.innerHTML = "";
     gridEl.className = "hobby-grid";
@@ -159,8 +170,10 @@ export function renderCatalog(gridEl, emptyEl, items, state) {
     gridEl.innerHTML = renderTableHtml(items, state);
     return;
   }
+  const hasGearSignals = (state.gearInventory || []).some((g) => g.status === "owned") || (state.active || []).length > 0 || (state.tried || []).length > 0;
+  const gearCtx = hasGearSignals ? getOwnedGearContext(allHobbies.length ? allHobbies : items.map((x) => x.hobby), state) : null;
   gridEl.className = state.viewLayout === "compact" ? "hobby-grid compact" : "hobby-grid";
-  gridEl.innerHTML = items.map((it) => renderCardHtml(it, state)).join("");
+  gridEl.innerHTML = items.map((it) => renderCardHtml(it, state, gearCtx, allHobbies)).join("");
 }
 
 export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
@@ -170,6 +183,8 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   if (!hobby || !headerEl || !bodyEl || !footerEl) return;
 
   const isStarred = state.shortlisted.includes(hobby.id);
+  const isActive = (state.active || []).includes(hobby.id);
+  const isPaused = (state.paused || []).includes(hobby.id);
   const isTried = state.tried.includes(hobby.id);
   const isDismissed = state.dismissed.includes(hobby.id);
   const isCompared = (state.compare || []).includes(hobby.id);
@@ -177,13 +192,23 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
   const rating = state.ratings[hobby.id] || 0;
   const note = state.notes[hobby.id] || "";
   const doneSteps = new Set(state.stepsDone[hobby.id] || []);
+  const doneNextSteps = new Set(state.nextStepsDone?.[hobby.id] || []);
   const sessions = state.sessions.filter((s) => s.hobbyId === hobby.id);
+  const projects = (state.projects || []).filter((p) => p.hobbyId === hobby.id);
+  const gearItems = (state.gearInventory || []).filter((g) => g.hobbyId === hobby.id);
+  const costInfo = getHobbyCostBreakdown(hobby);
+  const gearTiers = getHobbyGearTiers(hobby);
+  const momentum = getHobbyMomentum(hobby);
+  const shared = findSharedGearMatches(hobby, allHobbies, state);
 
   headerEl.innerHTML = `
     <div class="drawer-head-row">
       ${renderHobbyIconTile(hobby, "icon-tile-lg")}
       <div class="drawer-head-text">
-        <div class="card-domain" style="margin-bottom:3px"><span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}</div>
+        <div class="card-domain" style="margin-bottom:3px">
+          <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}
+          ${isActive ? ` <span class="badge badge-active">Active</span>` : (isPaused ? ` <span class="badge">Paused</span>` : "")}
+        </div>
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
       </div>
@@ -194,7 +219,59 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
     return `<li class="step-item" style="${checked ? "opacity:0.65;text-decoration:line-through" : ""}"><input type="checkbox" data-step-idx="${idx}" ${checked ? "checked" : ""} aria-label="Step ${idx + 1}" style="width:auto;margin-top:3px;cursor:pointer" /><span><strong>Step ${idx + 1}:</strong> ${escapeHtml(step)}</span></li>`;
   }).join("");
 
+  const nextStepsHtml = momentum.nextSteps.map((step, idx) => {
+    const checked = doneNextSteps.has(idx);
+    return `<li class="step-item" style="${checked ? "opacity:0.65;text-decoration:line-through" : ""}"><input type="checkbox" data-next-step-idx="${idx}" ${checked ? "checked" : ""} aria-label="Follow-up step ${idx + 1}" style="width:auto;margin-top:3px;cursor:pointer" /><span>${escapeHtml(step)}</span></li>`;
+  }).join("");
+
   const gearHtml = (hobby.gear || []).map((g) => `<span class="badge">${escapeHtml(g)}</span>`).join("");
+  const sharedHintHtml = shared.matched.length > 0
+    ? `<div class="shared-gear-note">Uses gear overlapping your owned/tried hobbies: <strong>${escapeHtml(shared.matched.join(", "))}</strong></div>`
+    : "";
+
+  const gearTiersHtml = `
+    <div class="gear-tiers-grid">
+      <div class="gear-tier-box is-skip">
+        <div class="gear-tier-k">Skip or borrow first</div>
+        <ul>${gearTiers.skipOrBorrow.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None</li>"}</ul>
+      </div>
+      <div class="gear-tier-box is-starter">
+        <div class="gear-tier-k">Budget starter</div>
+        <ul>${gearTiers.starter.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>None</li>"}</ul>
+      </div>
+      <div class="gear-tier-box is-upgrade">
+        <div class="gear-tier-k">Worth upgrading later</div>
+        <ul>${gearTiers.upgrade.map((x) => `<li>${escapeHtml(x)}</li>`).join("") || "<li>Optional</li>"}</ul>
+      </div>
+    </div>`;
+
+  const gearInvHtml = gearItems.length
+    ? `<div class="drawer-mini-list">${gearItems.map((g) => {
+        const href = safeUrl(g.url);
+        const nameHtml = href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(g.name)} ↗</a>` : escapeHtml(g.name);
+        return `
+          <div class="drawer-mini-row">
+            <div class="drawer-mini-main">
+              <button type="button" class="mini-status-chip ${g.status === "owned" ? "is-owned" : "is-wish"}" data-gear-toggle="${escapeHtml(g.id)}" title="Toggle owned / wishlist">${g.status === "owned" ? "✓ Owned" : "Wishlist"}</button>
+              <span class="drawer-mini-title">${nameHtml}</span>
+              ${g.price !== null ? `<span class="hairline-meta tabular">${formatEur(g.price)}</span>` : ""}
+            </div>
+            <button type="button" class="icon-btn dismiss" data-gear-delete="${escapeHtml(g.id)}" title="Remove gear item" aria-label="Remove gear item">✕</button>
+          </div>`;
+      }).join("")}</div>`
+    : `<p class="drawer-empty-hint">Track tools you already own or want to buy.</p>`;
+
+  const projectsHtml = projects.length
+    ? `<div class="drawer-mini-list">${projects.map((p) => `
+        <div class="drawer-mini-row">
+          <div class="drawer-mini-main">
+            <button type="button" class="mini-status-chip is-proj-${escapeHtml(p.status)}" data-project-cycle="${escapeHtml(p.id)}" title="Cycle status">${escapeHtml(PROJECT_STATUS_LABELS[p.status] || p.status)}</button>
+            <span class="drawer-mini-title">${escapeHtml(p.title)}${p.milestone ? ` <span class="hairline-meta">· ${escapeHtml(p.milestone)}</span>` : ""}</span>
+          </div>
+          <button type="button" class="icon-btn dismiss" data-project-delete="${escapeHtml(p.id)}" title="Delete project" aria-label="Delete project">✕</button>
+        </div>`).join("")}</div>`
+    : `<p class="drawer-empty-hint">Add a concrete mini-project or milestone to work toward.</p>`;
+
   const resourcesHtml = (hobby.resources || []).map((r) => {
     const href = safeUrl(r.url);
     return href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : "";
@@ -213,22 +290,36 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
 
   const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars">★</button>`).join("");
   const sessionHistoryHtml = sessions.length
-    ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
+    ? sessions.slice(0, 5).map((s) => {
+        const qtyStr = s.quantity && s.unit ? ` · ${escapeHtml(s.quantity)} ${escapeHtml(s.unit)}` : "";
+        return `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${qtyStr} ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`;
+      }).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
 
   bodyEl.innerHTML = `
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
-      <div class="spec-box"><div class="spec-k">Cost</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
+      <div class="spec-box"><div class="spec-k">Cost Tier</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
       <div class="spec-box"><div class="spec-k">Setup Friction</div><div class="spec-v tabular">${hobby.setupMinutes} min</div></div>
       <div class="spec-box"><div class="spec-k">Session Length</div><div class="spec-v tabular">${formatSession(hobby.sessionMinutes)}</div></div>
       <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
       <div class="spec-box"><div class="spec-k">Commitment</div><div class="spec-v">${escapeHtml(hobby.commitment)}</div></div>
       <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(hobby.skillCeiling)}</div></div>
     </div>
+    <div class="cost-breakdown-bar">
+      <div class="cost-breakdown-item"><span class="spec-k">Est. startup</span><strong class="tabular">${escapeHtml(costInfo.startup)}</strong></div>
+      <div class="cost-breakdown-item"><span class="spec-k">Est. monthly</span><strong class="tabular">${escapeHtml(costInfo.monthly)}</strong></div>
+      <div class="cost-breakdown-item cost-breakdown-wide"><span class="spec-k">Typical week</span><span>${escapeHtml(momentum.typicalWeek)}</span></div>
+      ${costInfo.note ? `<p class="cost-breakdown-note">${escapeHtml(costInfo.note)}</p>` : ""}
+    </div>
     <div class="drawer-section">
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>First 10 Minutes (Action Plan)</h3><span class="tabular" style="font-size:0.75rem;color:var(--muted)">${doneSteps.size}/${(hobby.firstTenMinutes || []).length} done</span></div>
       <ul class="step-list">${stepsHtml}</ul>
+    </div>
+    <div class="drawer-section">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Beyond Day One (Weeks 2–4)</h3><span class="tabular" style="font-size:0.75rem;color:var(--muted)">${doneNextSteps.size}/${momentum.nextSteps.length} done</span></div>
+      <div class="milestone-callout"><span class="spec-k">First milestone</span><strong>${escapeHtml(momentum.firstMilestone)}</strong></div>
+      <ul class="step-list">${nextStepsHtml}</ul>
     </div>
     <div class="drawer-section">
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Timer</h3><button type="button" class="btn btn-ghost btn-sm" data-toggle-sound="1">${state.timerSound !== false ? "Sound: On" : "Sound: Off"}</button></div>
@@ -245,7 +336,20 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
         </div>
       </div>
     </div>
-    <div class="drawer-section"><h3>Gear Needed</h3><div class="pill-group">${gearHtml}</div></div>
+    <div class="drawer-section">
+      <h3>Gear Breakdown</h3>
+      <div class="pill-group" style="margin-bottom:8px">${gearHtml}</div>
+      ${sharedHintHtml}
+      ${gearTiersHtml}
+    </div>
+    <div class="drawer-section">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>My Gear &amp; Wishlist (${gearItems.length})</h3><button type="button" class="btn btn-sm" data-open-add-gear="${escapeHtml(hobby.id)}">+ Add Gear</button></div>
+      ${gearInvHtml}
+    </div>
+    <div class="drawer-section">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Projects &amp; Milestones (${projects.length})</h3><button type="button" class="btn btn-sm" data-open-add-project="${escapeHtml(hobby.id)}">+ Add Project</button></div>
+      ${projectsHtml}
+    </div>
     ${resourcesHtml ? `<div class="drawer-section"><h3>Links &amp; References</h3><div class="pill-group">${resourcesHtml}</div></div>` : ""}
     <div class="drawer-section">
       <h3>Rating &amp; Notes</h3>
@@ -264,6 +368,8 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
 
   footerEl.innerHTML = `
     <div class="pill-group">
+      <button class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack (3–5 hobbies)">${isActive ? "● Active" : "○ Set Active"}</button>
+      <button class="btn btn-sm ${isPaused ? "btn-primary" : ""}" data-drawer-action="paused">${isPaused ? "⏸ Paused" : "Pause"}</button>
       <button class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
       <button class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
       <button class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
@@ -308,11 +414,14 @@ export function renderCompareModalBody(container, hobbies, state) {
             const best = (COST_ORDER[h.cost] ?? 9) === minCost && hobbies.length > 1;
             return `<td class="${best ? "compare-best" : ""}">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>`;
           })}
+          ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
+          ${row("Monthly Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).monthly)}</td>`)}
           ${row("Setup Time", (h) => {
             const best = Number(h.setupMinutes) === minSetup && hobbies.length > 1;
             return `<td class="tabular ${best ? "compare-best" : ""}">${Number(h.setupMinutes)} min</td>`;
           })}
           ${row("Session", (h) => `<td class="tabular">${formatSession(h.sessionMinutes)}</td>`)}
+          ${row("Typical Week", (h) => `<td>${escapeHtml(getHobbyMomentum(h).typicalWeek)}</td>`)}
           ${row("Setting", (h) => `<td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>`)}
           ${row("Commitment", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.commitment)}</td>`)}
           ${row("Physical Energy", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.energy)}</td>`)}
@@ -320,7 +429,9 @@ export function renderCompareModalBody(container, hobbies, state) {
           ${row("Social Mode", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.social)}</td>`)}
           ${row("Skill Ceiling", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.skillCeiling)}</td>`)}
           ${row("Gear", (h) => `<td>${escapeHtml((h.gear || []).join(", "))}</td>`)}
+          ${row("Skip / Borrow", (h) => `<td>${escapeHtml(getHobbyGearTiers(h).skipOrBorrow[0] || "—")}</td>`)}
           ${row("First Step", (h) => `<td>${escapeHtml(h.firstTenMinutes?.[0] || "—")}</td>`)}
+          ${row("First Milestone", (h) => `<td>${escapeHtml(getHobbyMomentum(h).firstMilestone)}</td>`)}
           ${row("Actions", (h) => `
             <td>
               <div class="pill-group">

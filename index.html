@@ -80,10 +80,10 @@
             </div>
           </div>
           <div class="filter-group"><span class="filter-label">Quick Presets</span><div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div></div>
-          <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="active">Active Stack (●)</option><option value="paused">Paused (⏸)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All Domains</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="owned">Ready with My Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setup">Max Setup Friction</label><select id="filter-setup"><option value="999">Any setup time</option><option value="1">Instant (≤1 min)</option><option value="2">≤2 mins</option><option value="3">≤3 mins</option><option value="5">≤5 mins</option><option value="10">≤10 mins</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-session">Min Session Fits In</label><select id="filter-session"><option value="999">Any session length</option><option value="5">≤5 mins</option><option value="15">≤15 mins</option><option value="30">≤30 mins</option></select></div>
@@ -173,7 +173,13 @@
         <label class="field">Time available right now<select id="pick-time-select"><option value="10">Up to 10 mins</option><option value="20" selected>Up to 20 mins</option><option value="45">Up to 45 mins</option><option value="999">Any length</option></select></label>
         <label class="field">Current energy<select id="pick-energy-select"><option value="all">Any energy</option><option value="low">Low (chill / seated)</option><option value="medium">Medium</option><option value="high">High (active)</option></select></label>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-free-only" type="checkbox" checked style="width:auto" />Free only (€0)</label>
+      <div class="form-grid-2">
+        <label class="field">Setting right now<select id="pick-setting-select"><option value="all">Any setting</option><option value="indoors">Indoors offline</option><option value="on-screen">On-screen</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></label>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:14px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-prefer-stack" type="checkbox" checked style="width:auto" />Prefer Active &amp; Shortlisted</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer"><input id="pick-free-only" type="checkbox" style="width:auto" />Free only (€0)</label>
+        </div>
+      </div>
       <div id="pick-result"></div>
     </div>
     <div class="modal-foot"><button id="pick-again-btn" class="btn btn-primary">Roll Another</button><button class="btn" data-close="pick-modal">Close</button></div>
@@ -230,6 +236,10 @@
           <label class="field">Duration (minutes)<input id="log-minutes" type="number" min="1" max="600" value="15" required /></label>
           <label class="field">Date<input id="log-date" type="date" required /></label>
         </div>
+        <div class="form-grid-2">
+          <label class="field">Custom amount (optional)<input id="log-quantity" type="number" min="0" step="any" placeholder="e.g., 12" /></label>
+          <label class="field">Unit (optional)<input id="log-unit" type="text" maxlength="24" placeholder="e.g., pages, rows, km" /></label>
+        </div>
         <label class="field">Rating (1–5)<select id="log-rating"><option value="5">★★★★★ (5 — Great fit)</option><option value="4" selected>★★★★☆ (4 — Good)</option><option value="3">★★★☆☆ (3 — Okay)</option><option value="2">★★☆☆☆ (2 — Poor fit)</option><option value="1">★☆☆☆☆ (1 — Not for me)</option></select></label>
         <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="What you tried, score achieved, or whether to repeat..."></textarea></label>
       </div>
@@ -273,6 +283,51 @@
         <label class="field">View Name *<input id="preset-name-input" type="text" required maxlength="36" placeholder="e.g., Rainy Evening Offline" /></label>
       </div>
       <div class="modal-foot"><button type="button" class="btn" data-close="save-preset-modal">Cancel</button><button type="submit" class="btn btn-solid">Save View</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="project-modal" class="modal">
+    <div class="modal-head"><h2>Add Project / Milestone</h2><button class="icon-btn" data-close="project-modal" aria-label="Close">✕</button></div>
+    <form id="project-form">
+      <div class="modal-body">
+        <label class="field">Hobby<select id="proj-hobby" required></select></label>
+        <label class="field">Project Title *<input id="proj-title" type="text" required maxlength="120" placeholder="e.g., Finish 1st miniature squad" /></label>
+        <div class="form-grid-2">
+          <label class="field">Status<select id="proj-status"><option value="idea">Idea</option><option value="active" selected>In progress</option><option value="done">Done</option></select></label>
+          <label class="field">First Milestone (optional)<input id="proj-milestone" type="text" maxlength="120" placeholder="e.g., Basecoat all 3" /></label>
+        </div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="project-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Project</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="gear-modal" class="modal">
+    <div class="modal-head"><h2>Add Gear / Wishlist Item</h2><button class="icon-btn" data-close="gear-modal" aria-label="Close">✕</button></div>
+    <form id="gear-form">
+      <div class="modal-body">
+        <label class="field">Item Name *<input id="gear-name" type="text" required maxlength="100" placeholder="e.g., Plastic V60 dripper" /></label>
+        <div class="form-grid-2">
+          <label class="field">Hobby (optional)<select id="gear-hobby"><option value="">General / shared</option></select></label>
+          <label class="field">Status<select id="gear-status"><option value="owned">Already owned</option><option value="wishlist">Wishlist</option></select></label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">Price (€, optional)<input id="gear-price" type="number" min="0" step="0.01" placeholder="e.g., 15" /></label>
+          <label class="field">Priority<select id="gear-priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        </div>
+        <label class="field">Link (optional)<input id="gear-url" type="url" placeholder="https://..." /></label>
+        <label class="field">Note (optional)<input id="gear-note" type="text" maxlength="160" placeholder="Borrowed from a friend, thrift find, etc." /></label>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="gear-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Gear</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="budget-modal" class="modal">
+    <div class="modal-head"><h2>Hobby Gear Budget</h2><button class="icon-btn" data-close="budget-modal" aria-label="Close">✕</button></div>
+    <form id="budget-form">
+      <div class="modal-body">
+        <label class="field">Target Budget (€ — leave blank to clear)<input id="budget-amount" type="number" min="0" step="1" placeholder="e.g., 150" /></label>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="budget-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Budget</button></div>
     </form>
   </dialog>
 

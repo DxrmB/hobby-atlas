@@ -1,4 +1,4 @@
-import { DOMAIN_META, COST_LABELS, SETTING_LABELS, escapeHtml, formatSession } from "../utils.js";
+import { DOMAIN_META, COST_LABELS, SETTING_LABELS, QUIZ_REJECTION_REASONS, escapeHtml, formatSession } from "../utils.js";
 import { scoreHobbyForQuiz } from "../engine.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
@@ -114,9 +114,10 @@ export function getQuizDraft(state) {
 
 function rankHobbies(allHobbies, draft, state) {
   const dismissed = new Set(Array.isArray(state?.dismissed) ? state.dismissed : []);
+  const rejections = state?.quizRejections || null;
   return (allHobbies || [])
     .filter((h) => !dismissed.has(h.id))
-    .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft) }))
+    .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
     .sort((a, b) => b.score - a.score || a.hobby.setupMinutes - b.hobby.setupMinutes);
 }
 
@@ -210,10 +211,25 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds) {
     </div>`;
 }
 
-function renderResultsView(draft, ranked, topThreeIds, state) {
+function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
   const topSix = ranked.slice(0, 6);
   const shortlisted = new Set(Array.isArray(state?.shortlisted) ? state.shortlisted : []);
   const totalRemaining = ranked.length;
+  const rejectingId = ui?.rejectingId || null;
+  const rejectionEntries = Object.entries(state?.quizRejections || {}).filter(([, v]) => v && v.reason && v.reason !== "none");
+  const reasonCounts = new Map();
+  for (const [, v] of rejectionEntries) reasonCounts.set(v.reason, (reasonCounts.get(v.reason) || 0) + 1);
+
+  const feedbackBannerHtml = rejectionEntries.length > 0
+    ? `
+      <div class="quiz-feedback-strip" role="status">
+        <div class="quiz-feedback-copy">
+          <strong>Re-ranked from your feedback:</strong>
+          ${[...reasonCounts.entries()].map(([r, n]) => `<span class="quiz-feedback-chip">${escapeHtml(QUIZ_REJECTION_REASONS[r] || r)} ×${n}</span>`).join("")}
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" data-quiz-reset-feedback="1">Reset feedback</button>
+      </div>`
+    : "";
 
   const prefChipsHtml = QUIZ_STEPS.map((step, i) => `
     <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${i}" title="Edit ${escapeHtml(step.shortLabel)}">
@@ -231,6 +247,7 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
     : topSix.map(({ hobby: h, score, reasons }, idx) => {
       const isTop = idx === 0;
       const isStarred = shortlisted.has(h.id);
+      const isRejecting = rejectingId === h.id;
       const domShort = DOMAIN_META[h.domain]?.short || h.domain;
       const costBadge = h.cost === "free"
         ? `<span class="badge badge-free">Free</span>`
@@ -249,6 +266,21 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
           <div class="quiz-result-start">
             <span class="quiz-result-label">First 10 minutes</span>
             <p>${escapeHtml(h.firstTenMinutes[0])}</p>
+          </div>`
+        : "";
+
+      const rejectPickerHtml = isRejecting
+        ? `
+          <div class="quiz-reject-panel" role="group" aria-label="Why is this not for you?">
+            <span class="quiz-reject-label">Why skip? (re-ranks remaining matches)</span>
+            <div class="quiz-reject-chips">
+              <button type="button" class="chip" data-quiz-reject-reason="cost" data-hobby-id="${escapeHtml(h.id)}">Too pricey</button>
+              <button type="button" class="chip" data-quiz-reject-reason="setup" data-hobby-id="${escapeHtml(h.id)}">Too much setup</button>
+              <button type="button" class="chip" data-quiz-reject-reason="vibe" data-hobby-id="${escapeHtml(h.id)}">Wrong vibe</button>
+              <button type="button" class="chip" data-quiz-reject-reason="setting" data-hobby-id="${escapeHtml(h.id)}">Not my setting</button>
+              <button type="button" class="chip" data-quiz-reject-reason="none" data-hobby-id="${escapeHtml(h.id)}">Just hide</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-quiz-reject-cancel="1">Cancel</button>
+            </div>
           </div>`
         : "";
 
@@ -279,10 +311,12 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
 
           ${firstStep}
 
+          ${rejectPickerHtml}
+
           <div class="quiz-result-actions">
             <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}">Open</button>
             <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
-            <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}">✕ Not for me</button>
+            <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}" aria-expanded="${isRejecting}">✕ Not for me</button>
           </div>
         </article>`;
     }).join("");
@@ -305,6 +339,8 @@ function renderResultsView(draft, ranked, topThreeIds, state) {
       <div class="quiz-pref-chips" aria-label="Your quiz preferences">
         ${prefChipsHtml}
       </div>
+
+      ${feedbackBannerHtml}
 
       <div class="quiz-results-grid">
         ${cardsHtml}
@@ -331,6 +367,6 @@ export function renderQuizView(container, draft, allHobbies, state, ui = {}) {
   const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
 
   container.innerHTML = phase === "results"
-    ? renderResultsView(draft, ranked, topThreeIds, state)
+    ? renderResultsView(draft, ranked, topThreeIds, state, ui)
     : renderStepView(QUIZ_STEPS[stepIndex], stepIndex, draft, ranked, topThreeIds);
 }

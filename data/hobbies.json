@@ -47,6 +47,29 @@
       "regex-crossword",
       "turing-complete",
       "bandit-overthewire"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "Completely free in the browser with no account required."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "No books or kits required while starting"
+      ],
+      "starter": [
+        "Any web browser"
+      ],
+      "upgrade": [
+        "Scratch notebook for truth tables and Karnaugh sketches"
+      ]
+    },
+    "typicalWeek": "2–3× 15–30m puzzle breaks",
+    "firstMilestone": "Finish the Logic Gates section and build your first Multi-Bit Adder",
+    "nextSteps": [
+      "Week 2: Build the ALU and double-check edge cases in the truth table tab.",
+      "Week 3: Tackle latches, flip-flops, and RAM to grasp how state persists.",
+      "Week 4: Wire the final programmable CPU and compare your gate count to optimal builds."
     ]
   },
   {
@@ -97,6 +120,29 @@
       "zetamac",
       "competitive-programming",
       "nandgame"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "Over 800 free problems online forever."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Paid algorithm courses — thread solutions teach you after each solve"
+      ],
+      "starter": [
+        "Browser + any language REPL (or pen & paper)"
+      ],
+      "upgrade": [
+        "A personal Git repo to log clean writeups of your favorite solutions"
+      ]
+    },
+    "typicalWeek": "1–2× 30m problem sessions",
+    "firstMilestone": "Solve Problems 1–10 and read the fastest math solution in each forum thread",
+    "nextSteps": [
+      "Week 2: Solve one problem purely with pen-and-paper math before coding it.",
+      "Week 3: Build a tiny reusable prime sieve helper and benchmark it.",
+      "Week 4: Revisit an early brute-force solve and make it run in under 10ms."
     ]
   },
   {
@@ -1097,6 +1143,29 @@
       "cellular-automata",
       "electronics-microcontrollers",
       "retro-computing-emulation"
+    ],
+    "costBreakdown": {
+      "startup": "€15–20",
+      "monthly": "€0",
+      "note": "One-time game purchase; free browser alternative is NandGame."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "No physical electronics needed — test NandGame free first"
+      ],
+      "starter": [
+        "Computer with Steam or itch.io (~€15–20 on sale)"
+      ],
+      "upgrade": [
+        "Second monitor or pen-and-paper scratchpad for register layouts"
+      ]
+    },
+    "typicalWeek": "2× 30–45m puzzle sessions",
+    "firstMilestone": "Wire your first working arithmetic & logic unit (ALU)",
+    "nextSteps": [
+      "Week 2: Revisit an earlier circuit and trim your gate or tick count by 20%.",
+      "Week 3: Build a small memory bank and write a 5-line program on your CPU.",
+      "Week 4: Sketch your instruction set on paper before tackling the next campaign stage."
     ]
   },
   {
@@ -1147,6 +1216,29 @@
       "soldering-diy-kits",
       "3d-printing-cad",
       "self-hosting-homelab"
+    ],
+    "costBreakdown": {
+      "startup": "€0–20",
+      "monthly": "€0–10",
+      "note": "Start completely free in Wokwi before buying a board."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Oscilloscope, bench PSU, and giant component assortments"
+      ],
+      "starter": [
+        "Free Wokwi simulator, or €15 ESP32/Arduino starter kit + breadboard"
+      ],
+      "upgrade": [
+        "Digital multimeter (~€20) and temperature-controlled soldering iron"
+      ]
+    },
+    "typicalWeek": "1–2× 45m build sessions",
+    "firstMilestone": "Blink an LED, read a button, and print sensor values to serial",
+    "nextSteps": [
+      "Week 2: Combine a button and an LED with non-blocking timing (no delay).",
+      "Week 3: Wire a cheap sensor (temp/light/ultrasonic) and log readings.",
+      "Week 4: Put a tiny weekend gadget into a cardboard or reused container."
     ]
   },
   {
@@ -1197,6 +1289,29 @@
       "bandit-overthewire",
       "electronics-microcontrollers",
       "retro-computing-emulation"
+    ],
+    "costBreakdown": {
+      "startup": "€0–50",
+      "monthly": "€3–12",
+      "note": "Electricity on an idle mini PC or old laptop is usually a few euro/month."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Rack servers, managed switches, and multi-bay NAS units"
+      ],
+      "starter": [
+        "Spare laptop or desktop PC with Docker installed"
+      ],
+      "upgrade": [
+        "Low-power mini PC (N100) + external backup drive + UPS"
+      ]
+    },
+    "typicalWeek": "1× 45m tinkering session + light updates",
+    "firstMilestone": "Run one useful service (like Jellyfin, FreshRSS, or Vaultwarden) locally",
+    "nextSteps": [
+      "Week 2: Put your service in a clean docker-compose.yml and document how to restart it.",
+      "Week 3: Add automated daily backups and test restoring one file.",
+      "Week 4: Set up a reverse proxy or Tailscale for private access away from home."
     ]
   },
   {
@@ -2100,6 +2215,29 @@
       "card-sleights",
       "tetris-modern",
       "juggling"
+    ],
+    "costBreakdown": {
+      "startup": "€8–15",
+      "monthly": "€0",
+      "note": "One budget magnetic 3×3 lasts years."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "€50+ flagship cubes, lube bundles, and stackmat timers"
+      ],
+      "starter": [
+        "Budget magnetic 3×3 (e.g. RS3M, ~€8–12) + free phone timer app"
+      ],
+      "upgrade": [
+        "Mid-range cube, silicone lube, and a 2×2 or 4×4 for variety"
+      ]
+    },
+    "typicalWeek": "Daily 10m solves or 4× 15m practice",
+    "firstMilestone": "Solve a 3×3 cleanly from memory without peeking at formulas",
+    "nextSteps": [
+      "Week 2: Time 12 solves (ao12) to set your personal baseline.",
+      "Week 3: Learn intuitive F2L pairing instead of layer-by-layer corners.",
+      "Week 4: Practice slow, smooth turning to cut pauses between steps."
     ]
   },
   {
@@ -2776,6 +2914,29 @@
       "running-c25k",
       "juggling",
       "shadowboxing-footwork"
+    ],
+    "costBreakdown": {
+      "startup": "€10–15",
+      "monthly": "€0",
+      "note": "One beaded rope works indoors and outdoors."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Weighted fitness rope sets and expensive branded mats"
+      ],
+      "starter": [
+        "Adjustable €10 beaded or PVC jump rope + supportive sneakers"
+      ],
+      "upgrade": [
+        "Rubber jump mat (saves shins and rope life) + spare short-handle PVC rope"
+      ]
+    },
+    "typicalWeek": "3× 10–15m footwork drills",
+    "firstMilestone": "Hold 60 seconds of relaxed alternate-foot boxer step",
+    "nextSteps": [
+      "Week 2: Link basic bounce → side swing → basic bounce without tripping.",
+      "Week 3: Drill your first crisscross every 4th jump.",
+      "Week 4: Record a 20-second clip to check wrist position and rope arc."
     ]
   },
   {
@@ -2918,6 +3079,29 @@
       "juggling",
       "speedcubing",
       "begleri"
+    ],
+    "costBreakdown": {
+      "startup": "€15–20",
+      "monthly": "€2–5",
+      "note": "Strings wear out first; buy a 10-pack when needed."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Bi-metal competition throws and boutique bearings"
+      ],
+      "starter": [
+        "Plastic beginner throw with responsive + unresponsive bearing (~€15)"
+      ],
+      "upgrade": [
+        "Machined aluminum monometal (~€35) + bulk polyester string pack"
+      ]
+    },
+    "typicalWeek": "3–4× 10m skill breaks",
+    "firstMilestone": "Land a clean trapeze and reliable bind return",
+    "nextSteps": [
+      "Week 2: Learn breakaway → trapeze → trapeze and his brother.",
+      "Week 3: Practice double-or-nothing until 5 in a row stick cleanly.",
+      "Week 4: Chain 3 mounts together into your first mini-combo."
     ]
   },
   {
@@ -2964,6 +3148,29 @@
       "juggling",
       "begleri",
       "pen-spinning"
+    ],
+    "costBreakdown": {
+      "startup": "€18–25",
+      "monthly": "€0–2",
+      "note": "Replaceable string every few months."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Limited-run exotic woods and collector paint editions"
+      ],
+      "starter": [
+        "Standard beechwood modern-shape kendama (~€20)"
+      ],
+      "upgrade": [
+        "Sticky/rubber-painted tama for easier balance tricks + spare string pack"
+      ]
+    },
+    "typicalWeek": "4× 5–10m breaks between tasks",
+    "firstMilestone": "Land Around the Block (small cup → big cup → base cup → spike)",
+    "nextSteps": [
+      "Week 2: Nail Pull-Up Spike with gentle hole control, 3 times in a row.",
+      "Week 3: Learn Airplane (swap to holding the ball) and practice knee bend.",
+      "Week 4: Attempt your first Lighthouse balance for 3 full seconds."
     ]
   },
   {
@@ -3106,6 +3313,29 @@
       "disc-golf",
       "zetamac",
       "juggling"
+    ],
+    "costBreakdown": {
+      "startup": "€40–65",
+      "monthly": "€2–5",
+      "note": "Replacement flights and shafts are cheap consumables."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Pro surround cabinets, smart cameras, and €100 tungsten darts"
+      ],
+      "starter": [
+        "Sisal bristle board + brass/entry tungsten steel-tip darts (~€40–60)"
+      ],
+      "upgrade": [
+        "90% tungsten darts matching your grip + foam wall surround"
+      ]
+    },
+    "typicalWeek": "2–3× 15–20m precision sets",
+    "firstMilestone": "Complete Around the Clock (1–20 + bull) in under 45 darts",
+    "nextSteps": [
+      "Week 2: Practice Bob's 27 doubles drill twice a week.",
+      "Week 3: Memorize 3 common checkouts (e.g. 40, 32, 24) and always aim for singles-to-double.",
+      "Week 4: Play a solo 501 leg tracking your 3-dart average."
     ]
   },
   {
@@ -3156,6 +3386,29 @@
       "geocaching",
       "darts-practice",
       "archery"
+    ],
+    "costBreakdown": {
+      "startup": "€12–25",
+      "monthly": "€0",
+      "note": "Most public park courses are completely free to play."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Distance drivers, backpacks, and 15-disc starter bundles"
+      ],
+      "starter": [
+        "1 neutral putter + 1 straight midrange (~€15–20 total)"
+      ],
+      "upgrade": [
+        "One understable fairway driver + small sling bag for water and towels"
+      ]
+    },
+    "typicalWeek": "1× 45–60m casual round or field work",
+    "firstMilestone": "Finish a 9-hole layout throwing straighter than day one",
+    "nextSteps": [
+      "Week 2: Do 15 minutes of standstill putter throws in a park aiming at one tree.",
+      "Week 3: Play a putter-only round to sharpen angle control.",
+      "Week 4: Log your score on the same 9 holes to compare progress."
     ]
   },
   {
@@ -3202,6 +3455,29 @@
       "slacklining",
       "mobility-stretching",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€12–20",
+      "monthly": "€45–80",
+      "note": "Try 2–3 day passes with rentals before buying shoes or a membership."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Aggressive downturned shoes, crash pads, and pricey chalk buckets"
+      ],
+      "starter": [
+        "Gym day pass + rental shoes + gym chalk bucket"
+      ],
+      "upgrade": [
+        "Comfortable flat entry climbing shoes (~€65–85) + personal chalk bag"
+      ]
+    },
+    "typicalWeek": "2× 60–75m sessions with rest days",
+    "firstMilestone": "Send 3–5 beginner V0/V1 problems focusing on quiet feet",
+    "nextSteps": [
+      "Week 2: Climb an easy route with straight arms and silent foot placements.",
+      "Week 3: Try a slab/balance problem to trust smears and body weight.",
+      "Week 4: Project one problem slightly above your grade over two sessions."
     ]
   },
   {
@@ -3248,6 +3524,29 @@
       "bouldering",
       "juggling",
       "mobility-stretching"
+    ],
+    "costBreakdown": {
+      "startup": "€40–55",
+      "monthly": "€0",
+      "note": "One ratchet kit with tree protectors lasts seasons."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Longlines, highline pulleys, and trickline bounce kits"
+      ],
+      "starter": [
+        "15m 2-inch beginner ratchet slackline kit with tree protectors (~€45)"
+      ],
+      "upgrade": [
+        "1-inch primitive line for lighter pack weight and smoother sway"
+      ]
+    },
+    "typicalWeek": "2× 20–30m park sessions",
+    "firstMilestone": "Stand balanced on one foot for 10 seconds, then walk 5 steps",
+    "nextSteps": [
+      "Week 2: Practice mounting smoothly from a short low line (knee height).",
+      "Week 3: Walk across a 6m span keeping your eyes fixed at the far tree.",
+      "Week 4: Try turning 180° at the middle of the line or walking backwards 3 steps."
     ]
   },
   {
@@ -3298,6 +3597,29 @@
       "running-c25k",
       "streetcomplete",
       "geocaching"
+    ],
+    "costBreakdown": {
+      "startup": "€0–40",
+      "monthly": "€0–10",
+      "note": "Uses your existing bike + free Wandrer/Strava accounts."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Carbon frames, power meters, and paid cycling subscriptions"
+      ],
+      "starter": [
+        "Existing bike, helmet, floor pump, and phone in pocket"
+      ],
+      "upgrade": [
+        "Simple bar phone mount, rechargeable lights, and spare tube + levers"
+      ]
+    },
+    "typicalWeek": "1–2× 45–90m neighborhood loops",
+    "firstMilestone": "Unlock 10 new neighborhood streets you've never ridden",
+    "nextSteps": [
+      "Week 2: Plan a winding 10km loop targeting dead-ends and side lanes.",
+      "Week 3: Push your neighborhood completion map up by 5%.",
+      "Week 4: Ride a loop in the opposite direction to discover new cafés or views."
     ]
   },
   {
@@ -3344,6 +3666,29 @@
       "disc-golf",
       "breathwork-meditation",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€10–25",
+      "monthly": "€20–60",
+      "note": "Always rent club gear first; avoid buying a bow until form settles."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Personal bows, stabilizers, and sights during your first 2 months"
+      ],
+      "starter": [
+        "Club beginner course or lane session with rental recurve bow"
+      ],
+      "upgrade": [
+        "Own armguard & finger tab (~€20) before ever investing in a bow"
+      ]
+    },
+    "typicalWeek": "1× 60m club session",
+    "firstMilestone": "Group 3 arrows consistently on the target face from 10m",
+    "nextSteps": [
+      "Week 2: Build a repeatable 5-step shot cycle (stance, draw, anchor, aim, release).",
+      "Week 3: Focus on tight groupings rather than bullseye score.",
+      "Week 4: Track your first 30-arrow score at a comfortable distance."
     ]
   },
   {
@@ -4040,6 +4385,29 @@
       "streetcomplete",
       "walking-micro-routes",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€0–12",
+      "monthly": "€0",
+      "note": "OpenTopoMap is free; a baseplate compass costs ~€10."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Handheld GPS units and expensive mirror-sighting compasses"
+      ],
+      "starter": [
+        "Printed free topo map of a local park + basic baseplate compass (~€10)"
+      ],
+      "upgrade": [
+        "Waterproof map case and a permanent park orienteering map pack"
+      ]
+    },
+    "typicalWeek": "1× 30–60m outdoor walk",
+    "firstMilestone": "Walk to 3 landmarks using only paper map orientation (no phone GPS)",
+    "nextSteps": [
+      "Week 2: Learn your pace count per 100m on flat ground.",
+      "Week 3: Match contour lines on your map to real hills and trails.",
+      "Week 4: Try a local MapRun / permanent park course for time."
     ]
   },
   {
@@ -4890,6 +5258,29 @@
       "rock-mineral-id",
       "zooniverse",
       "terrarium-jar"
+    ],
+    "costBreakdown": {
+      "startup": "€5–55",
+      "monthly": "€0",
+      "note": "Foldscope paper kit is ~€5; pond water specimens are free forever."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Trinocular lab scopes and prepared commercial slide boxes"
+      ],
+      "starter": [
+        "Foldscope (~€5) or basic monocular compound scope (~€50) + glass slides"
+      ],
+      "upgrade": [
+        "Simple phone adapter clip + eye-dropper pipette & coverslips"
+      ]
+    },
+    "typicalWeek": "1× 30m specimen session",
+    "firstMilestone": "Spot moving protozoa or crisp plant cell walls and photograph them",
+    "nextSteps": [
+      "Week 2: Compare onion skin, leaf underside, and pond water in one sitting.",
+      "Week 3: Keep a mini sketch or photo log with magnification notes.",
+      "Week 4: Try collecting rainwater from moss or gutter sediment to hunt tardigrades."
     ]
   },
   {
@@ -5236,6 +5627,29 @@
       "astrophotography-phone",
       "satellite-spotting",
       "merlin-bird-id"
+    ],
+    "costBreakdown": {
+      "startup": "€30–60",
+      "monthly": "€0",
+      "note": "Start with naked-eye constellations + free Stellarium before buying optics."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "GoTo equatorial mounts and €400+ refractors on day one"
+      ],
+      "starter": [
+        "7×50 or 10×50 binoculars (~€30–60) + free Stellarium app"
+      ],
+      "upgrade": [
+        "Tabletop Dobsonian reflector (114–130mm) or borrow via a local astronomy club"
+      ]
+    },
+    "typicalWeek": "1–2× 20–40m clear-night windows",
+    "firstMilestone": "Spot lunar craters along the terminator and Jupiter's 4 Galilean moons",
+    "nextSteps": [
+      "Week 2: Sketch the terminator shadows on the Moon across two different phases.",
+      "Week 3: Star-hop from Orion's belt or the Big Dipper to one Messier object.",
+      "Week 4: Visit a public star party to look through larger club telescopes free."
     ]
   },
   {
@@ -5436,6 +5850,29 @@
       "watch-tinkering",
       "speedcubing",
       "knot-tying"
+    ],
+    "costBreakdown": {
+      "startup": "€18–30",
+      "monthly": "€0–10",
+      "note": "Only practice on locks you personally own and are not in use."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Huge 30-piece pick sets and clear acrylic locks once you understand pins"
+      ],
+      "starter": [
+        "Short hook + 2 tension wrenches + 1 cheap real padlock (~€20)"
+      ],
+      "upgrade": [
+        "3–4 progressively harder real padlocks + Top-of-Keyway tension bars"
+      ]
+    },
+    "typicalWeek": "2–3× 10–15m tactile desk sessions",
+    "firstMilestone": "Single-pin pick a basic Master/brass padlock cleanly by feel",
+    "nextSteps": [
+      "Week 2: Practice feeling each pin click without peeking at the lock.",
+      "Week 3: Master light vs. heavy tension control to detect binding pins.",
+      "Week 4: Work up to a lock containing spool/security pins for counter-rotation."
     ]
   },
   {
@@ -5578,6 +6015,29 @@
       "begleri",
       "clothing-mending",
       "leathercraft"
+    ],
+    "costBreakdown": {
+      "startup": "€5–10",
+      "monthly": "€0–5",
+      "note": "One €5 hank makes 3–5 key fobs, zipper pulls, or bracelets."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Wooden bracelet jigs and bulk 100-color spools"
+      ],
+      "starter": [
+        "10m hank of 550 paracord (~€5), scissors, and a lighter"
+      ],
+      "upgrade": [
+        "A curved lacing fid (~€4) and small pack of plastic side-release buckles"
+      ]
+    },
+    "typicalWeek": "1–2× 20m couch projects",
+    "firstMilestone": "Tie a tight, even Cobra weave keychain fob and finish the ends cleanly",
+    "nextSteps": [
+      "Week 2: Replace a broken backpack zipper pull with a snake-knot lanyard.",
+      "Week 3: Learn a Monkey's Fist or Diamond Knot for decorative ends.",
+      "Week 4: Gift a custom-length bracelet or dog tag lanyard to a friend."
     ]
   },
   {
@@ -5774,6 +6234,29 @@
       "electronics-repair",
       "mechanical-keyboards",
       "radio-sdr"
+    ],
+    "costBreakdown": {
+      "startup": "€30–45",
+      "monthly": "€5–15",
+      "note": "Cheap €5 practice kits let you build confidence fast."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Hot-air rework stations and €150 pro irons"
+      ],
+      "starter": [
+        "Basic temperature-controlled iron (~€25), lead-free/rosin solder, and a €5 blink kit"
+      ],
+      "upgrade": [
+        "Brass tip cleaner, flush cutters, solder wick, and a small fume extractor fan"
+      ]
+    },
+    "typicalWeek": "1× 45–60m bench session",
+    "firstMilestone": "Assemble a simple flashing LED PCB with shiny, volcano-shaped joints",
+    "nextSteps": [
+      "Week 2: Practice desoldering one component cleanly using solder wick.",
+      "Week 3: Build a functional mini kit (FM radio, clock, or synth toy).",
+      "Week 4: Inspect an old broken cable or remote to attempt a real repair."
     ]
   },
   {
@@ -5820,6 +6303,29 @@
       "scale-models-gunpla",
       "leathercraft",
       "terrarium-jar"
+    ],
+    "costBreakdown": {
+      "startup": "€22–35",
+      "monthly": "€0–5",
+      "note": "A bag of basswood blocks lasts dozens of small carvings."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "20-piece chisel rolls and exotic hardwoods (hard to carve)"
+      ],
+      "starter": [
+        "Detail carving knife + cut-resistant glove + soft basswood blocks (~€25)"
+      ],
+      "upgrade": [
+        "Leather strop + polishing compound to keep the blade razor sharp"
+      ]
+    },
+    "typicalWeek": "1–2× 25–40m calm evening sessions",
+    "firstMilestone": "Carve a clean wooden butter spreader, mushroom, or simple fox",
+    "nextSteps": [
+      "Week 2: Practice push cuts, paring cuts, and stop cuts on scrap wood.",
+      "Week 3: Carve the same simple shape twice — compare symmetry and clean facets.",
+      "Week 4: Finish a favorite carving with food-safe mineral oil or beeswax."
     ]
   },
   {
@@ -5866,6 +6372,29 @@
       "3d-printing-cad",
       "watch-tinkering",
       "mechanical-keyboards"
+    ],
+    "costBreakdown": {
+      "startup": "€18–30",
+      "monthly": "€12–30",
+      "note": "High Grade (HG) kits give hours of build time for €12–20."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Airbrush setups, resin kits, and dozens of jars of lacquer paint"
+      ],
+      "starter": [
+        "1 High Grade snap-fit kit (~€15) + entry plastic nippers (~€8)"
+      ],
+      "upgrade": [
+        "Glass sanding file, fine panel-lining marker (~€4), and hobby knife"
+      ]
+    },
+    "typicalWeek": "2× 30–60m desk sessions",
+    "firstMilestone": "Complete your first snap-fit HG kit with clean nub removal",
+    "nextSteps": [
+      "Week 2: Try panel-lining recesses with a thin marker and wiping excess with a cotton bud.",
+      "Week 3: Apply included decals and experiment with dynamic shelf poses.",
+      "Week 4: Try matte topcoat or subtle metallic dry-brushing on one test part."
     ]
   },
   {
@@ -5916,6 +6445,29 @@
       "linux-ricing",
       "soldering-diy-kits",
       "electronics-repair"
+    ],
+    "costBreakdown": {
+      "startup": "€45–80",
+      "monthly": "€0–15",
+      "note": "Easy rabbit hole — set a strict cap before browsing custom keycaps."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Group-buy artisan boards, custom solder PCBs, and €100 keycap sets"
+      ],
+      "starter": [
+        "Budget hot-swap keyboard (~€45–65) + included switch puller"
+      ],
+      "upgrade": [
+        "Small switch tester pack, painter's tape/foam mod, and basic switch lube"
+      ]
+    },
+    "typicalWeek": "1× 30–45m tuning tweak",
+    "firstMilestone": "Tune your stabilizers and compare two switch types by typing feel",
+    "nextSteps": [
+      "Week 2: Try the removable tape mod or case foam and record before/after sound.",
+      "Week 3: Swap just 4–5 keys (spacebar/alpha cluster) to sample a new switch feel.",
+      "Week 4: Remap one useful layer (e.g. arrows on Caps+HJKL) using VIA/QMK."
     ]
   },
   {
@@ -5962,6 +6514,29 @@
       "wood-whittling",
       "letterboxing",
       "calligraphy-handlettering"
+    ],
+    "costBreakdown": {
+      "startup": "€12–25",
+      "monthly": "€0–8",
+      "note": "Rubber erasers double as free practice blocks before real lino."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Cast-iron printing presses and pricey oil-based ink sets"
+      ],
+      "starter": [
+        "Speedball/rubber carving block, basic U/V gouge, and ink pad (~€15)"
+      ],
+      "upgrade": [
+        "Soft rubber brayer roller + block-printing water-based ink tube"
+      ]
+    },
+    "typicalWeek": "1× 45–60m kitchen-table session",
+    "firstMilestone": "Carve and stamp a crisp 2-color postcard or bookplate ex-libris",
+    "nextSteps": [
+      "Week 2: Test positive vs. negative space using a bold high-contrast silhouette.",
+      "Week 3: Print a set of 5 thank-you cards or gift tags from one stamp.",
+      "Week 4: Try a simple two-layer registration print using corner tape marks."
     ]
   },
   {
@@ -6058,6 +6633,29 @@
       "bookbinding",
       "paracord-weaving",
       "wood-whittling"
+    ],
+    "costBreakdown": {
+      "startup": "€30–50",
+      "monthly": "€5–15",
+      "note": "Scrap veg-tan leather bags are cheap and ideal for learning."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Full-side hides, industrial skivers, and huge 60-tool Amazon kits"
+      ],
+      "starter": [
+        "Utility knife, diamond stitching chisels, waxed thread, needles & scrap hide (~€35)"
+      ],
+      "upgrade": [
+        "Wooden edge slicker, Tokonole burnishing gum, and a self-healing cutting mat"
+      ]
+    },
+    "typicalWeek": "1× 45–90m craft session",
+    "firstMilestone": "Cut, saddle-stitch, and burnish a minimalist cardholder",
+    "nextSteps": [
+      "Week 2: Practice straight saddle-stitch tension on two narrow scrap strips.",
+      "Week 3: Make a functional cord wrap, keychain, or notebook sleeve.",
+      "Week 4: Refine edge beveling and water/wax burnishing until edges look glassy."
     ]
   },
   {
@@ -6104,6 +6702,29 @@
       "electronics-repair",
       "scale-models-gunpla",
       "soldering-diy-kits"
+    ],
+    "costBreakdown": {
+      "startup": "€40–70",
+      "monthly": "€0–20",
+      "note": "Always start on cheap practice movements, never heirloom watches."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Timegraphers, ultrasonic cleaners, and Bergeon master benches"
+      ],
+      "starter": [
+        "Basic tool kit + cheap ST36 manual-wind practice movement (~€45)"
+      ],
+      "upgrade": [
+        "Quality non-magnetic tweezers, loupe, and silicone parts mat"
+      ]
+    },
+    "typicalWeek": "1× 60m quiet desk session",
+    "firstMilestone": "Swap a watch strap or safely remove/reinstall a movement's back & crown",
+    "nextSteps": [
+      "Week 2: Disassemble and photograph every step of a cheap ST36 practice movement.",
+      "Week 3: Reassemble the gear train without losing a screw.",
+      "Week 4: Practice setting hands cleanly or regulating a budget automatic movement."
     ]
   },
   {
@@ -6154,6 +6775,29 @@
       "electronics-repair",
       "knot-tying",
       "lockpicking-locksport"
+    ],
+    "costBreakdown": {
+      "startup": "€10–25",
+      "monthly": "€0–5",
+      "note": "Pays for itself the first time you skip a shop tune-up."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Work stands, torque wrench sets, and wheel truing stands"
+      ],
+      "starter": [
+        "Metric Allen key set, tire levers, chain lube, and old rag (~€10)"
+      ],
+      "upgrade": [
+        "Chain wear checker (~€6), floor pump with gauge, and cable cutters"
+      ]
+    },
+    "typicalWeek": "1× 20–40m weekend tune-up",
+    "firstMilestone": "Clean/lube your drivetrain and fix a flat tube cleanly from scratch",
+    "nextSteps": [
+      "Week 2: Adjust brake pads and check cable tension for crisp stopping.",
+      "Week 3: Index your rear derailleur so every gear shifts quietly.",
+      "Week 4: Build a tiny emergency saddle-bag kit and test every tool in it."
     ]
   },
   {
@@ -6200,6 +6844,29 @@
       "geocaching",
       "genealogy-local-history",
       "walking-micro-routes"
+    ],
+    "costBreakdown": {
+      "startup": "€180–280",
+      "monthly": "€0–5",
+      "note": "Check local metal-detecting permits and heritage rules first."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "€800+ multi-frequency flagship detectors before testing local rules"
+      ],
+      "starter": [
+        "Reputable entry detector + basic digging trowel (~€180+)"
+      ],
+      "upgrade": [
+        "Handheld pinpointer (~€60–100) — cuts recovery time in half"
+      ]
+    },
+    "typicalWeek": "1× 60–90m beach or field walk",
+    "firstMilestone": "Identify coin vs. pull-tab tones in a buried backyard test garden",
+    "nextSteps": [
+      "Week 2: Dig clean horseshoe plugs and leave zero trace on turf.",
+      "Week 3: Map out legally permitted beaches/parks in your region.",
+      "Week 4: Start a small finds pouch/jar sorted by date and location."
     ]
   },
   {
@@ -6846,6 +7513,29 @@
       "music-theory-interactive",
       "ukulele-guitar",
       "breathwork-meditation"
+    ],
+    "costBreakdown": {
+      "startup": "€8–20",
+      "monthly": "€0",
+      "note": "Fits in a coat pocket; Key of C harmonica or D tin whistle covers most beginner tunes."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Full 12-key sets and expensive custom wooden whistles"
+      ],
+      "starter": [
+        "Key of D brass tin whistle (~€8) or Key of C diatonic harmonica (~€15)"
+      ],
+      "upgrade": [
+        "Better-gapped mid-range harmonica (e.g. Special 20) or tunable whistle"
+      ]
+    },
+    "typicalWeek": "4× 10m relaxed practice breaks",
+    "firstMilestone": "Play clean single notes and one full folk melody from ear or tab",
+    "nextSteps": [
+      "Week 2: Nail clean hole-isolation (no accidental adjacent notes).",
+      "Week 3: Learn a second slow tune and play along with a half-speed backing track.",
+      "Week 4: Experiment with simple breathing rhythm or your first gentle draw bend."
     ]
   },
   {
@@ -7042,6 +7732,29 @@
       "ear-training",
       "music-theory-interactive",
       "piano-keyboard"
+    ],
+    "costBreakdown": {
+      "startup": "€35–110",
+      "monthly": "€0–5",
+      "note": "Borrow a friend's guitar if possible; a €35 concert ukulele is the gentlest entry."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Amp stacks, pedalboards, and expensive solid-wood instruments"
+      ],
+      "starter": [
+        "Borrowed guitar or beginner concert ukulele (~€35) + free phone tuner app"
+      ],
+      "upgrade": [
+        "Quality fluorocarbon/phosphor-bronze strings + clip-on tuner & soft gig bag"
+      ]
+    },
+    "typicalWeek": "4× 15m chord drills",
+    "firstMilestone": "Switch smoothly between 4 open chords to play one full song",
+    "nextSteps": [
+      "Week 2: Practice 1-minute chord-change sprints between your two trickiest chords.",
+      "Week 3: Add a second strumming pattern and play along to a slow song.",
+      "Week 4: Record a rough 60-second phone take so you can hear future progress."
     ]
   },
   {
@@ -7088,6 +7801,29 @@
       "ear-training",
       "synth-sound-design",
       "ukulele-guitar"
+    ],
+    "costBreakdown": {
+      "startup": "€60–150",
+      "monthly": "€0–10",
+      "note": "Borrow or buy used 61-key MIDI/digital keyboards — resale value holds well."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "88-key weighted consoles and paid monthly lesson apps at first"
+      ],
+      "starter": [
+        "Used 49/61-key keyboard or USB MIDI controller (~€60+) + free web guides"
+      ],
+      "upgrade": [
+        "Simple sustain pedal (~€15) and proper-height keyboard stand"
+      ]
+    },
+    "typicalWeek": "3–4× 15–20m sessions",
+    "firstMilestone": "Play a 4-chord progression with left-hand roots and right-hand melody",
+    "nextSteps": [
+      "Week 2: Learn C major and A minor triads and their inversions.",
+      "Week 3: Loop a simple 2-hand ballad pattern at slow tempo.",
+      "Week 4: Pick out the melody of one favorite song strictly by ear."
     ]
   },
   {
@@ -7134,6 +7870,29 @@
       "astrophotography-phone",
       "architecture-spotting",
       "film-analysis"
+    ],
+    "costBreakdown": {
+      "startup": "€0–120",
+      "monthly": "€12–30",
+      "note": "Learn exposure free on phone Pro mode first; 1 roll developed/month keeps film affordable."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Leica/rangefinder hype cameras and home darkroom chemicals initially"
+      ],
+      "starter": [
+        "Phone Pro/manual app (free) or thrift-store 35mm SLR + 1 roll ISO 400"
+      ],
+      "upgrade": [
+        "Light meter app, 50mm f/1.8 prime lens, and consistent local lab scans"
+      ]
+    },
+    "typicalWeek": "1× 45m photo walk (1–2 frames/day pace)",
+    "firstMilestone": "Shoot and develop your first full roll of 36 frames with intentional framing",
+    "nextSteps": [
+      "Week 2: Shoot an entire walk using only Sunny 16 exposure estimates before checking.",
+      "Week 3: Pick one constraint (shadows, doorways, or reflections) for 10 frames.",
+      "Week 4: Review your developed contact sheet and mark the 3 frames that worked best."
     ]
   },
   {
@@ -7330,6 +8089,29 @@
       "wood-whittling",
       "electronics-repair",
       "leathercraft"
+    ],
+    "costBreakdown": {
+      "startup": "€18–25",
+      "monthly": "€0",
+      "note": "A single 1000-grit stone handles 90% of kitchen sharpening for years."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Electric pull-through grinders and 5-stone progression stacks"
+      ],
+      "starter": [
+        "1000-grit combo whetstone (~€20) + existing kitchen knife + dish towel"
+      ],
+      "upgrade": [
+        "Leather/denim strop for burr refinement + stone flattening plate"
+      ]
+    },
+    "typicalWeek": "1× 15m monthly/biweekly touch-up",
+    "firstMilestone": "Slice cleanly through printer paper or a ripe tomato skin with zero drag",
+    "nextSteps": [
+      "Week 2: Use the Sharpie-on-the-edge trick to lock in a consistent 15–20° angle.",
+      "Week 3: Feel for a uniform burr across the entire blade before flipping sides.",
+      "Week 4: Try restoring one dull thrift-store or older family knife."
     ]
   },
   {
@@ -7568,6 +8350,29 @@
       "meal-optimization",
       "tea-brewing",
       "fermentation-lacto"
+    ],
+    "costBreakdown": {
+      "startup": "€0–10",
+      "monthly": "€3–8",
+      "note": "Uses pantry jars; whole spices keep aroma far longer than pre-ground."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Expensive electric spice mills and giant pre-matched rack sets"
+      ],
+      "starter": [
+        "3–4 existing pantry spices, dry skillet, and small glass jar"
+      ],
+      "upgrade": [
+        "Heavy granite mortar & pestle (~€18) or dedicated cheap blade grinder"
+      ]
+    },
+    "typicalWeek": "1× 15m cooking prep experiment",
+    "firstMilestone": "Toast and mix one signature rub/blend (e.g. dukkah, za'atar, or chili rub)",
+    "nextSteps": [
+      "Week 2: Taste one spice raw vs. dry-toasted 60 seconds to notice the aroma shift.",
+      "Week 3: Write down ratios by teaspoon and tweak heat/acid/salt balance once.",
+      "Week 4: Jar and label a favorite house blend for quick weeknight meals."
     ]
   },
   {
@@ -7614,6 +8419,29 @@
       "breathwork-meditation",
       "spice-blending",
       "reading-short-stories"
+    ],
+    "costBreakdown": {
+      "startup": "€5–18",
+      "monthly": "€5–15",
+      "note": "A small 50g pouch of good loose-leaf gives 15–25 multi-steep sessions."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Hand-thrown clay teapots and full bamboo tea trays"
+      ],
+      "starter": [
+        "Existing mug + fine mesh strainer or €5–10 gaiwan + 1 loose-leaf tea"
+      ],
+      "upgrade": [
+        "Small digital scale + temperature-variable kettle"
+      ]
+    },
+    "typicalWeek": "2–3× 15m quiet afternoon breaks",
+    "firstMilestone": "Brew one oolong across 4 sequential infusions and taste how flavor evolves",
+    "nextSteps": [
+      "Week 2: Side-by-side compare water temp (80°C vs. 100°C) on a green or oolong tea.",
+      "Week 3: Keep quick 1-line tasting notes (sweet, floral, roasted, astringent).",
+      "Week 4: Sample one new family (e.g. roasted oolong, white tea, or ripe pu-erh)."
     ]
   },
   {
@@ -7664,6 +8492,29 @@
       "sauce-flavor-lab",
       "spice-blending",
       "fermentation-lacto"
+    ],
+    "costBreakdown": {
+      "startup": "€10–35",
+      "monthly": "€12–25",
+      "note": "Plastic V60 outperforms pricier ceramic at retaining heat."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "€200+ electric grinders and copper goosenecks during week one"
+      ],
+      "starter": [
+        "Plastic V60 (~€8) + paper filters + basic kitchen scale (~€10)"
+      ],
+      "upgrade": [
+        "Quality hand burr grinder (~€50–80) — biggest flavor jump possible"
+      ]
+    },
+    "typicalWeek": "Daily or weekend 5m morning ritual",
+    "firstMilestone": "Dial in one repeatable 1:16 brew recipe with sweet, balanced clarity",
+    "nextSteps": [
+      "Week 2: Keep everything identical except grind slightly finer or coarser and compare.",
+      "Week 3: Time your bloom (0:00–0:45) and total drawdown consistently.",
+      "Week 4: Buy two contrasting origin bags and taste them back-to-back."
     ]
   },
   {
@@ -7952,6 +8803,29 @@
       "leathercraft",
       "thrift-value-hunting",
       "knife-sharpening"
+    ],
+    "costBreakdown": {
+      "startup": "€5–20",
+      "monthly": "€0–3",
+      "note": "One tin of cream polish or conditioner lasts years."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Luxury cedar valet boxes and full rainbow wax collections"
+      ],
+      "starter": [
+        "Mild soap, microfiber cloth, old toothbrush, and horsehair brush (~€8)"
+      ],
+      "upgrade": [
+        "Cedar shoe trees for leather shoes + neutral cream conditioner"
+      ]
+    },
+    "typicalWeek": "1× 15m Sunday reset",
+    "firstMilestone": "Restore one worn everyday pair (clean midsole, laces, and nourished upper)",
+    "nextSteps": [
+      "Week 2: Refresh cotton laces with a warm soapy soak and learn a cleaner bar-lacing pattern.",
+      "Week 3: Practice conditioning and buffing leather until matte creases regain luster.",
+      "Week 4: Add water-repellent spray on one wet-weather pair."
     ]
   },
   {
@@ -7998,6 +8872,29 @@
       "bookbinding",
       "drawabox-perspective",
       "personal-knowledge-vault"
+    ],
+    "costBreakdown": {
+      "startup": "€5–18",
+      "monthly": "€0–6",
+      "note": "Ink samples (~€2) let you try 10 colors before committing to a bottle."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Gold-nib pens and 50ml collector bottles on day one"
+      ],
+      "starter": [
+        "Entry fountain pen (Platinum Preppy / Pilot Kaküno, ~€5–15) + cartridge"
+      ],
+      "upgrade": [
+        "Converter + 2–3 ink sample vials + smooth fountain-pen-friendly notebook"
+      ]
+    },
+    "typicalWeek": "Daily 5m journaling or list-making",
+    "firstMilestone": "Compare how one ink shades/feathers across two different papers",
+    "nextSteps": [
+      "Week 2: Flush and refill your pen cleanly with a new ink sample.",
+      "Week 3: Make a single-page swatch sheet of your pens and favorite everyday inks.",
+      "Week 4: Try a different nib size (e.g. Fine vs. Stub) to feel line variation."
     ]
   },
   {
@@ -8494,6 +9391,29 @@
       "origami-modular",
       "thrift-value-hunting",
       "scale-models-gunpla"
+    ],
+    "costBreakdown": {
+      "startup": "€0–10",
+      "monthly": "€0–10",
+      "note": "Thrift stores and local library swaps keep cost nearly zero."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Expensive sorting trays, puzzle tables, and roll-up mats"
+      ],
+      "starter": [
+        "€5 thrift-store 500-piece puzzle (or free online JigsawPlanet) + baking trays"
+      ],
+      "upgrade": [
+        "Dedicated board/felt mat so half-finished puzzles slide under a couch"
+      ]
+    },
+    "typicalWeek": "2–3× 20m wind-down evenings",
+    "firstMilestone": "Finish a 500-piece puzzle smoothly using color/texture sorting",
+    "nextSteps": [
+      "Week 2: Try sorting by shape/orientation on the final monochrome section.",
+      "Week 3: Swap your completed puzzle locally or trade with a friend.",
+      "Week 4: Time a casual 500-piece build just to see your natural pace."
     ]
   },
   {
@@ -8640,6 +9560,29 @@
       "bouldering",
       "pen-spinning",
       "mobility-stretching"
+    ],
+    "costBreakdown": {
+      "startup": "€0–18",
+      "monthly": "€0",
+      "note": "Towel hangs, heavy books, and dead hangs require zero spending."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Pro adjustable steel grippers and expensive dyno gauges"
+      ],
+      "starter": [
+        "Heavy books/towel pinch holds (free) or basic €15 hand gripper"
+      ],
+      "upgrade": [
+        "Wooden pinch block + chalk for measurable progressive holds"
+      ]
+    },
+    "typicalWeek": "3× 10m add-on sets",
+    "firstMilestone": "Hold a 60-second dead hang or 20-second thick-book pinch per hand",
+    "nextSteps": [
+      "Week 2: Track your baseline hang or pinch duration cleanly with a timer.",
+      "Week 3: Balance crushing work with simple rubber-band finger extensions.",
+      "Week 4: Re-test your baseline after 3 weeks of consistent light sessions."
     ]
   },
   {
@@ -8686,6 +9629,29 @@
       "juggling",
       "darts-practice",
       "disc-golf"
+    ],
+    "costBreakdown": {
+      "startup": "€12–25",
+      "monthly": "€0–15",
+      "note": "Public park concrete tables are free; bring good wind-resistant balls."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Custom carbon blades and pro rubber gluing kits"
+      ],
+      "starter": [
+        "All-round entry paddle (~€12–20) + 3-star balls"
+      ],
+      "upgrade": [
+        "Simple zip paddle case + rubber sponge wipe & occasional club drop-in"
+      ]
+    },
+    "typicalWeek": "1–2× 45m rallies",
+    "firstMilestone": "Keep a 20-shot relaxed forehand rally going with consistent bounce",
+    "nextSteps": [
+      "Week 2: Practice 10 minutes of backhand-to-backhand consistency drills.",
+      "Week 3: Develop one reliable short backspin serve.",
+      "Week 4: Play a friendly best-of-5 to 11 tracking serve points won."
     ]
   },
   {
@@ -8732,6 +9698,29 @@
       "jump-rope-tricks",
       "running-c25k",
       "disc-golf"
+    ],
+    "costBreakdown": {
+      "startup": "€18–30",
+      "monthly": "€0–20",
+      "note": "Park play is free; indoor courts split evenly across 2–4 players."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Feather shuttles and high-tension carbon competition rackets"
+      ],
+      "starter": [
+        "Aluminum/entry graphite racket + nylon shuttles (~€20)"
+      ],
+      "upgrade": [
+        "Fresh overgrip tape (~€3) + slightly lighter full-graphite racket"
+      ]
+    },
+    "typicalWeek": "1× 45–60m casual match or rally",
+    "firstMilestone": "Hit high clears cleanly to the backcourt using wrist/forearm snap",
+    "nextSteps": [
+      "Week 2: Practice soft drop shots alternating with deep clears.",
+      "Week 3: Drill your low backhand serve consistently near the front line.",
+      "Week 4: Try rotating doubles court positioning with a partner."
     ]
   },
   {
@@ -8778,6 +9767,29 @@
       "calisthenics-skills",
       "juggling",
       "mobility-stretching"
+    ],
+    "costBreakdown": {
+      "startup": "€0–45",
+      "monthly": "€0",
+      "note": "A thick PVC pipe + scrap wooden plank works as a DIY starter."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Pro multi-roller trick decks and branded surf-training mats"
+      ],
+      "starter": [
+        "DIY pipe + deck or entry wooden balance board (~€40) on carpet/rug"
+      ],
+      "upgrade": [
+        "Non-slip stoppers and a slightly taller roller once steady"
+      ]
+    },
+    "typicalWeek": "3–4× 5–10m standing desk breaks",
+    "firstMilestone": "Balance centered for 60 continuous seconds without touching the floor",
+    "nextSteps": [
+      "Week 2: Shift weight slowly left-to-right to kiss the floor gently with control.",
+      "Week 3: Practice tossing/catching a ball or reading a page while balanced.",
+      "Week 4: Try a gentle 30-second squat hold or eyes-closed micro-balance."
     ]
   },
   {
@@ -9016,6 +10028,29 @@
       "disc-golf",
       "cloud-spotting",
       "rain-walking-gear-testing"
+    ],
+    "costBreakdown": {
+      "startup": "€20–30",
+      "monthly": "€0",
+      "note": "Pocket dual-line parafoils have no rigid spars to snap when learning."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Framed carbon competition kites (easy to snap on early crashes)"
+      ],
+      "starter": [
+        "Pocket dual-line parafoil stunt kite (~€20–30) with wrist straps"
+      ],
+      "upgrade": [
+        "Wider 2m framed delta kite once landings are consistently gentle"
+      ]
+    },
+    "typicalWeek": "1× 30m breezy weekend walk",
+    "firstMilestone": "Launch, fly controlled figure-8s, and land upright softly",
+    "nextSteps": [
+      "Week 2: Practice holding the kite motionless at the edge of the wind window.",
+      "Week 3: Fly crisp square corners and horizontal passes low across the field.",
+      "Week 4: Learn tip-dragging turns and wind-range awareness."
     ]
   },
   {
@@ -9458,6 +10493,29 @@
       "wood-whittling",
       "linocut-stamps",
       "papercraft-pep"
+    ],
+    "costBreakdown": {
+      "startup": "€28–45",
+      "monthly": "€5–20",
+      "note": "1 starter paint set + 3 figures gives 10+ hours of desk sessions."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Airbrushes, 80-bottle racks, and sable €20 brushes on day one"
+      ],
+      "starter": [
+        "Starter acrylic paint set (~€20–25), synthetic #1 brush, and 1–3 minis"
+      ],
+      "upgrade": [
+        "DIY wet palette (damp paper towel + parchment) + matte varnish spray"
+      ]
+    },
+    "typicalWeek": "2× 30–60m desk sessions",
+    "firstMilestone": "Finish one miniature with clean basecoats, dark wash, and simple drybrush",
+    "nextSteps": [
+      "Week 2: Try thinning paints on a DIY wet palette for smoother coverage.",
+      "Week 3: Paint simple textured basing (sand/paint/tuft) to frame your first figure.",
+      "Week 4: Date the bottom of the base and paint a second one with brighter highlights."
     ]
   },
   {
@@ -9504,6 +10562,29 @@
       "paracord-weaving",
       "knot-tying",
       "origami-modular"
+    ],
+    "costBreakdown": {
+      "startup": "€6–12",
+      "monthly": "€4–12",
+      "note": "Smooth worsted cotton or acrylic yarn makes stitches easiest to read."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Full hook cases, fluffy chenille yarn, and fancy yarn bowls"
+      ],
+      "starter": [
+        "4mm ergonomic hook (~€3), 1 light-colored yarn ball (~€4), and paperclip markers"
+      ],
+      "upgrade": [
+        "Tapestry needle, stuffing bag, and locking stitch markers (~€5)"
+      ]
+    },
+    "typicalWeek": "2–3× 25m couch sessions",
+    "firstMilestone": "Crochet a clean coaster, pouch, or tiny magic-ring ball with even tension",
+    "nextSteps": [
+      "Week 2: Practice single crochet increases & invisible decreases on a sphere.",
+      "Week 3: Follow one short free pattern start-to-finish (coaster or mini whale).",
+      "Week 4: Try weaving in ends neatly and switching yarn colors mid-row."
     ]
   },
   {

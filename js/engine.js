@@ -29,7 +29,7 @@ export function classifyGear(hobby) {
   return "dedicated";
 }
 
-export function scoreHobbyForQuiz(hobby, quiz) {
+export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   if (!quiz) return { score: 0, reasons: [] };
   let points = 0, maxPoints = 0;
   const reasons = [];
@@ -76,7 +76,295 @@ export function scoreHobbyForQuiz(hobby, quiz) {
     if (quiz.domains.includes(hobby.domain)) { points += 16; reasons.push(hobby.domain.split(",")[0]); }
   }
 
-  return { score: Math.round((points / maxPoints) * 100), reasons: reasons.slice(0, 3) };
+  let penalty = 0;
+  if (quizRejections && typeof quizRejections === "object") {
+    const rejEntries = Object.values(quizRejections);
+    if (rejEntries.length > 0) {
+      let costHits = 0;
+      let setupHits = 0;
+      let vibeHits = 0;
+      let settingHits = 0;
+      for (const rej of rejEntries) {
+        if (!rej || rej.reason === "none") continue;
+        if (rej.reason === "cost" && hobbyCostRank > 0) {
+          const rejCostRank = COST_ORDER[rej.cost] ?? 1;
+          if (hobbyCostRank >= rejCostRank) costHits += 1;
+        } else if (rej.reason === "setup") {
+          const rejSetup = Number(rej.setupMinutes) || 0;
+          if (hobby.setupMinutes >= Math.max(2, rejSetup)) setupHits += 1;
+        } else if (rej.reason === "vibe") {
+          if (rej.domain && hobby.domain === rej.domain) vibeHits += 1;
+          else if (rej.energy && rej.mentalLoad && hobby.energy === rej.energy && hobby.mentalLoad === rej.mentalLoad) vibeHits += 0.6;
+        } else if (rej.reason === "setting") {
+          if (rej.setting && hobby.setting === rej.setting) settingHits += 1;
+        }
+      }
+      penalty = Math.min(28, costHits * 10 + setupHits * 8 + vibeHits * 8 + settingHits * 10);
+    }
+  }
+
+  const rawPct = Math.round((points / maxPoints) * 100) - Math.round(penalty);
+  return { score: Math.max(0, Math.min(100, rawPct)), reasons: reasons.slice(0, 3) };
+}
+
+export function getHobbyCostBreakdown(hobby) {
+  if (hobby?.costBreakdown && typeof hobby.costBreakdown === "object") {
+    return {
+      startup: hobby.costBreakdown.startup || "€0",
+      monthly: hobby.costBreakdown.monthly || "€0",
+      note: hobby.costBreakdown.note || "",
+    };
+  }
+  const map = {
+    free: { startup: "€0", monthly: "€0", note: "Uses what you already own or free online tools." },
+    low: { startup: "€10–30", monthly: "€0–5", note: "One small starter purchase; minimal ongoing spend." },
+    moderate: { startup: "€30–150", monthly: "€5–25", note: "Entry kit or occasional pass/consumables." },
+    high: { startup: "€150+", monthly: "€10–40", note: "Bigger upfront gear; rent or borrow first if unsure." },
+  };
+  return map[hobby?.cost] || map.free;
+}
+
+export function getHobbyGearTiers(hobby) {
+  if (hobby?.gearTiers && typeof hobby.gearTiers === "object") {
+    return {
+      skipOrBorrow: Array.isArray(hobby.gearTiers.skipOrBorrow) ? hobby.gearTiers.skipOrBorrow : [],
+      starter: Array.isArray(hobby.gearTiers.starter) ? hobby.gearTiers.starter : [],
+      upgrade: Array.isArray(hobby.gearTiers.upgrade) ? hobby.gearTiers.upgrade : [],
+    };
+  }
+  const baseGear = Array.isArray(hobby?.gear) && hobby.gear.length ? hobby.gear : ["None"];
+  if (hobby?.cost === "free") {
+    return {
+      skipOrBorrow: ["Paid courses, premium apps, and specialized gear — skip until week 3+"],
+      starter: baseGear,
+      upgrade: ["Optional notebook, reference book, or comfort upgrade once you know you enjoy it"],
+    };
+  }
+  return {
+    skipOrBorrow: ["Top-tier kits and bulk supplies — borrow or test a single basic session first"],
+    starter: baseGear,
+    upgrade: ["Dedicated mid-range gear once you finish a few weeks consistently"],
+  };
+}
+
+export function getHobbyMomentum(hobby) {
+  const minS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[0] : 15;
+  const maxS = Array.isArray(hobby?.sessionMinutes) ? hobby.sessionMinutes[1] : 30;
+  const typicalWeek = hobby?.typicalWeek
+    || (hobby?.commitment === "ongoing"
+      ? `3× ${minS}–${maxS}m sessions`
+      : hobby?.commitment === "light"
+        ? `2× ${minS}–${maxS}m sessions`
+        : `1–2× ${Math.min(maxS, Math.max(10, minS))}m drop-ins`);
+  const firstMilestone = hobby?.firstMilestone
+    || (hobby?.skillCeiling === "infinite"
+      ? `Complete 3 relaxed sessions and note one small technique improvement`
+      : `Finish your first complete mini-session without checking instructions`);
+  const nextSteps = Array.isArray(hobby?.nextSteps) && hobby.nextSteps.length
+    ? hobby.nextSteps
+    : [
+        `Week 2: Do a ${Math.min(maxS, Math.max(10, minS))}m repeat session and change one small constraint or variation.`,
+        `Week 3: Try a fresh prompt, pattern, or mini-challenge from the community link.`,
+        `Week 4: Keep a tiny note on what felt effortless vs. fiddly, then decide whether to keep it active or pause.`,
+      ];
+  return { typicalWeek, firstMilestone, nextSteps };
+}
+
+const GENERIC_GEAR_STOPWORDS = new Set([
+  "none", "free", "existing", "gear", "basic", "entry", "starter", "kit", "small", "open",
+  "space", "floor", "any", "optional", "or", "and", "with", "for", "the", "a", "an", "to",
+  "of", "in", "on", "diy", "plus", "check", "local", "law", "mode", "pro", "thrift", "old",
+]);
+
+function extractGearTokens(text) {
+  const clean = String(text || "")
+    .toLowerCase()
+    .replace(/[€$]\d+[+–\-€$\d]*/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ");
+  const out = new Set();
+  for (const w of clean.split(/\s+/)) {
+    if (w.length < 3 || GENERIC_GEAR_STOPWORDS.has(w)) continue;
+    if (/^\d+$/.test(w)) continue;
+    out.add(w);
+  }
+  return out;
+}
+
+const TRIVIAL_DIGITAL_TOKENS = new Set(["web", "browser", "computer", "phone", "smartphone", "laptop", "app", "online", "simulator"]);
+
+export function getOwnedGearContext(allHobbies, state) {
+  const ownedTokens = new Set();
+  const explicitOwnedHobbyIds = new Set();
+  for (const item of state?.gearInventory || []) {
+    if (item?.status !== "owned") continue;
+    if (item.hobbyId) explicitOwnedHobbyIds.add(item.hobbyId);
+    for (const t of extractGearTokens(item.name)) ownedTokens.add(t);
+  }
+  const experienceIds = new Set([...(state?.active || []), ...(state?.tried || [])]);
+  for (const h of allHobbies || []) {
+    if (!experienceIds.has(h.id)) continue;
+    for (const g of h.gear || []) {
+      for (const t of extractGearTokens(g)) {
+        if (!TRIVIAL_DIGITAL_TOKENS.has(t)) ownedTokens.add(t);
+      }
+    }
+  }
+  return { ownedTokens, explicitOwnedHobbyIds };
+}
+
+export function findSharedGearMatches(hobby, allHobbies, state, ctx = null) {
+  if (!hobby) return { matched: [], ownedReady: false, hasExplicitOwned: false };
+  const gearClass = classifyGear(hobby);
+  const { ownedTokens, explicitOwnedHobbyIds } = ctx || getOwnedGearContext(allHobbies, state);
+  const hasExplicitOwned = explicitOwnedHobbyIds.has(hobby.id);
+  const matched = [];
+  for (const g of hobby.gear || []) {
+    const toks = extractGearTokens(g);
+    const meaningful = [...toks].filter((t) => !TRIVIAL_DIGITAL_TOKENS.has(t) && ownedTokens.has(t));
+    if (meaningful.length > 0) matched.push(g);
+  }
+  const ownedReady = gearClass === "none" || gearClass === "digital" || hasExplicitOwned || (gearClass === "everyday" && matched.length > 0) || (gearClass === "dedicated" && matched.length > 0);
+  return { matched: [...new Set(matched)].slice(0, 3), ownedReady, hasExplicitOwned };
+}
+
+export function computeStackBalance(activeHobbies) {
+  let calmScreenFree = 0;
+  let activeOutdoor = 0;
+  let deepCreative = 0;
+  for (const h of activeHobbies || []) {
+    if (h.energy === "low" && h.setting !== "on-screen") calmScreenFree += 1;
+    if (h.energy === "medium" || h.energy === "high" || h.setting === "outdoors") activeOutdoor += 1;
+    if (
+      h.mentalLoad === "high"
+      || ["Making, Fixing & Craft", "Visual, Audio & Expression", "Logic, Math & Computing"].includes(h.domain)
+    ) {
+      deepCreative += 1;
+    }
+  }
+  return { calmScreenFree, activeOutdoor, deepCreative };
+}
+
+export function computeMonthlyRecap(sessions, allHobbies, referenceDate = new Date()) {
+  const byId = new Map((allHobbies || []).map((h) => [h.id, h]));
+  const ref = new Date(referenceDate);
+  ref.setHours(0, 0, 0, 0);
+  const curYear = ref.getFullYear();
+  const curMonth = ref.getMonth();
+  const monthPrefix = `${curYear}-${String(curMonth + 1).padStart(2, "0")}-`;
+  const monthLabel = ref.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+
+  let monthSessions = 0;
+  let monthMinutes = 0;
+  const monthActiveDates = new Set();
+  const monthHobbies = new Set();
+  const minsByDomain = new Map();
+  const topDomainByDate = new Map();
+  const minsByDateAndDom = new Map();
+
+  for (const s of sessions || []) {
+    if (!s?.date) continue;
+    const h = byId.get(s.hobbyId);
+    const dom = h?.domain || "Other";
+    const mins = Number(s.minutes) || 0;
+
+    if (!minsByDateAndDom.has(s.date)) minsByDateAndDom.set(s.date, new Map());
+    const dm = minsByDateAndDom.get(s.date);
+    dm.set(dom, (dm.get(dom) || 0) + mins);
+
+    if (s.date.startsWith(monthPrefix)) {
+      monthSessions += 1;
+      monthMinutes += mins;
+      monthActiveDates.add(s.date);
+      monthHobbies.add(s.hobbyId);
+      minsByDomain.set(dom, (minsByDomain.get(dom) || 0) + mins);
+    }
+  }
+
+  for (const [date, dm] of minsByDateAndDom.entries()) {
+    let bestDom = null;
+    let bestMins = -1;
+    let total = 0;
+    for (const [dom, m] of dm.entries()) {
+      total += m;
+      if (m > bestMins) { bestMins = m; bestDom = dom; }
+    }
+    topDomainByDate.set(date, { domain: bestDom, totalMinutes: total });
+  }
+
+  const byDomain = [...minsByDomain.entries()]
+    .map(([domain, minutes]) => ({ domain, minutes }))
+    .sort((a, b) => b.minutes - a.minutes);
+
+  const mosaicCells = [];
+  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  for (let i = 29; i >= 0; i--) {
+    const dt = new Date(ref);
+    dt.setDate(ref.getDate() - i);
+    const iso = toIso(dt);
+    const info = topDomainByDate.get(iso) || null;
+    mosaicCells.push({
+      date: iso,
+      dayNum: dt.getDate(),
+      domain: info?.domain || null,
+      minutes: info?.totalMinutes || 0,
+    });
+  }
+
+  return {
+    monthLabel,
+    sessions: monthSessions,
+    minutes: monthMinutes,
+    activeDays: monthActiveDates.size,
+    hobbiesCount: monthHobbies.size,
+    topDomain: byDomain[0]?.domain || null,
+    byDomain,
+    mosaicCells,
+  };
+}
+
+export function pickContextHobby(allHobbies, state, filters, opts = {}) {
+  const maxTime = Number(opts.maxTime) || 999;
+  const energy = opts.energy || "all";
+  const setting = opts.setting || "all";
+  const freeOnly = Boolean(opts.freeOnly);
+  const preferStack = opts.preferStack !== false;
+  const excludeId = opts.excludeId || null;
+  const dismissed = new Set(state?.dismissed || []);
+  const stackIds = new Set([...(state?.active || []), ...(state?.shortlisted || [])]);
+
+  const fits = (h) => {
+    if (dismissed.has(h.id)) return false;
+    if (freeOnly && h.cost !== "free") return false;
+    if (energy !== "all" && h.energy !== energy) return false;
+    if (setting !== "all" && h.setting !== setting && !(setting === "indoors" && h.setting === "hybrid")) return false;
+    if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
+    return true;
+  };
+
+  let pool = [];
+  let source = "catalog";
+  if (preferStack && stackIds.size > 0) {
+    const stackPool = (allHobbies || []).filter((h) => stackIds.has(h.id) && fits(h));
+    if (stackPool.length > 0) {
+      pool = stackPool;
+      source = "stack";
+    }
+  }
+  if (pool.length === 0) {
+    const filteredPool = filterAndSortHobbies(allHobbies || [], state, filters || {}).map((it) => it.hobby).filter(fits);
+    if (filteredPool.length > 0) {
+      pool = filteredPool;
+      source = "filtered";
+    }
+  }
+  if (pool.length === 0) {
+    pool = (allHobbies || []).filter(fits);
+    source = "catalog";
+  }
+  if (pool.length === 0) return { hobby: null, source, poolSize: 0 };
+  const candidates = pool.length > 1 && excludeId ? pool.filter((h) => h.id !== excludeId) : pool;
+  const choice = candidates[Math.floor(Math.random() * candidates.length)];
+  return { hobby: choice, source, poolSize: pool.length };
 }
 
 export function computeAffinityMap(allHobbies, state) {
@@ -207,6 +495,7 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
   const q = (filters.query || "").trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const affinity = computeAffinityMap(allHobbies, state);
+  const ownedGearCtx = filters.gear === "owned" ? getOwnedGearContext(allHobbies, state) : null;
   const similarTarget = filters.similarTo ? allHobbies.find((h) => h.id === filters.similarTo) : null;
   const similarity = similarTarget ? computeSimilarityMap(similarTarget, allHobbies) : null;
   const filtered = [];
@@ -214,10 +503,14 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
   for (const h of allHobbies) {
     const isDismissed = state.dismissed.includes(h.id);
     const isShortlisted = state.shortlisted.includes(h.id);
+    const isActive = (state.active || []).includes(h.id);
+    const isPaused = (state.paused || []).includes(h.id);
     const isTried = state.tried.includes(h.id);
 
     if (filters.status === "remaining" && isDismissed) continue;
     if (filters.status === "all-active" && isDismissed) continue;
+    if (filters.status === "active" && (!isActive || isDismissed)) continue;
+    if (filters.status === "paused" && (!isPaused || isDismissed)) continue;
     if (filters.status === "shortlisted" && (!isShortlisted || isDismissed)) continue;
     if (filters.status === "tried" && (!isTried || isDismissed)) continue;
     if (filters.status === "untried" && (isTried || isDismissed)) continue;
@@ -229,7 +522,11 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
     if (filters.cost === "moderate-or-less" && h.cost === "high") continue;
     if (["low", "moderate", "high"].includes(filters.cost) && h.cost !== filters.cost) continue;
 
-    if (filters.gear && filters.gear !== "all" && classifyGear(h) !== filters.gear) continue;
+    if (filters.gear && filters.gear !== "all") {
+      if (filters.gear === "owned") {
+        if (!findSharedGearMatches(h, allHobbies, state, ownedGearCtx).ownedReady) continue;
+      } else if (classifyGear(h) !== filters.gear) continue;
+    }
 
     if (filters.social === "solo" && h.social === "group") continue;
     if (filters.social === "group" && h.social === "solo") continue;
@@ -255,7 +552,7 @@ export function filterAndSortHobbies(allHobbies, state, filters) {
 
     filtered.push({
       hobby: h,
-      quizMatch: state.quiz ? scoreHobbyForQuiz(h, state.quiz) : null,
+      quizMatch: state.quiz ? scoreHobbyForQuiz(h, state.quiz, state.quizRejections) : null,
       affinity: simEntry || affinity.get(h.id) || null,
       simScore: simEntry ? simEntry.sim : 0,
     });

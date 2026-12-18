@@ -18,7 +18,31 @@ export const GEAR_LABELS = {
   everyday: "Everyday items",
   digital: "Computer / phone",
   dedicated: "Starter gear",
+  owned: "Ready with my gear",
 };
+export const QUIZ_REJECTION_REASONS = {
+  cost: "Too pricey",
+  setup: "Too much setup/time",
+  vibe: "Wrong energy/vibe",
+  setting: "Not my setting",
+  none: "Just not interested",
+};
+export const PROJECT_STATUS_LABELS = {
+  idea: "Idea",
+  active: "In progress",
+  done: "Done",
+};
+export const GEAR_PRIORITY_LABELS = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+};
+
+export function formatEur(amount) {
+  const n = Number(amount);
+  if (!Number.isFinite(n)) return "€0";
+  return Number.isInteger(n) ? `€${n}` : `€${n.toFixed(2)}`;
+}
 
 export function escapeHtml(value) {
   return String(value ?? "")

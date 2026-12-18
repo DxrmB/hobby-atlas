@@ -1,5 +1,5 @@
 import {
-  DOMAIN_META, COST_LABELS, SETTING_LABELS, escapeHtml, csvCell, safeUrl,
+  DOMAIN_META, COST_LABELS, SETTING_LABELS, QUIZ_REJECTION_REASONS, escapeHtml, csvCell, safeUrl,
   formatSession, formatTimer, todayIso, playTimerChime, showToast, triggerToastUndo,
   copyToClipboard, downloadTextFile,
 } from "./utils.js";
@@ -8,7 +8,7 @@ import {
   createDefaultState, createDefaultFilters, sanitizeState, loadState,
   saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl,
 } from "./state.js";
-import { QUICK_PRESETS, filterAndSortHobbies } from "./engine.js";
+import { QUICK_PRESETS, filterAndSortHobbies, pickContextHobby } from "./engine.js";
 import {
   renderPresets, renderDomainStrip, renderTagCloud, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderCompareModalBody,
@@ -40,7 +40,7 @@ let activeView = initialUrlCtx.view;
 let openHobbyId = null;
 let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
-let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 };
+let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
 let cmdSelectedIndex = 0;
 const undoStack = new UndoStack();
 
@@ -173,6 +173,113 @@ function dismissHobby(hobbyId) {
   );
 }
 
+function setStackStatus(hobbyId, targetStatus) {
+  const h = getHobbyById(hobbyId);
+  const name = h ? h.name : hobbyId;
+  const inActive = (state.active || []).includes(hobbyId);
+  const inPaused = (state.paused || []).includes(hobbyId);
+  if (targetStatus === "active") {
+    const label = inActive ? `Removed "${name}" from Active Stack` : `Added "${name}" to Active Stack`;
+    mutateState(
+      label,
+      (s) => {
+        s.active = (s.active || []).filter((x) => x !== hobbyId);
+        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
+        if (!inActive) {
+          s.active.push(hobbyId);
+          s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
+        }
+      },
+      { toast: label }
+    );
+    return;
+  }
+  if (targetStatus === "paused") {
+    const label = inPaused ? `Unpaused "${name}"` : `Paused "${name}"`;
+    mutateState(
+      label,
+      (s) => {
+        s.active = (s.active || []).filter((x) => x !== hobbyId);
+        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
+        if (!inPaused) s.paused.push(hobbyId);
+      },
+      { toast: label }
+    );
+  }
+}
+
+function rejectQuizHobby(hobbyId, reason) {
+  const h = getHobbyById(hobbyId);
+  const name = h ? h.name : hobbyId;
+  const reasonLabel = QUIZ_REJECTION_REASONS[reason] || "Skipped";
+  quizUi = { ...quizUi, rejectingId: null };
+  mutateState(
+    `Skip ${name} (${reasonLabel})`,
+    (s) => {
+      if (!s.dismissed.includes(hobbyId)) s.dismissed.push(hobbyId);
+      s.compare = (s.compare || []).filter((x) => x !== hobbyId);
+      if (!s.quizRejections || typeof s.quizRejections !== "object") s.quizRejections = {};
+      s.quizRejections[hobbyId] = {
+        reason,
+        cost: h?.cost,
+        setupMinutes: h?.setupMinutes,
+        setting: h?.setting,
+        energy: h?.energy,
+        mentalLoad: h?.mentalLoad,
+        domain: h?.domain,
+      };
+    },
+    { toast: reason === "none" ? `Hidden "${name}"` : `Re-ranked away from "${reasonLabel}"` }
+  );
+}
+
+function cycleProjectStatus(projectId) {
+  const order = { idea: "active", active: "done", done: "idea" };
+  mutateState("Update project status", (s) => {
+    const p = (s.projects || []).find((x) => x.id === projectId);
+    if (p) p.status = order[p.status] || "active";
+  }, { allowUndo: false });
+}
+
+function toggleGearStatus(gearId) {
+  mutateState("Toggle gear status", (s) => {
+    const g = (s.gearInventory || []).find((x) => x.id === gearId);
+    if (g) g.status = g.status === "owned" ? "wishlist" : "owned";
+  }, { allowUndo: false });
+}
+
+function populateHobbySelect(selectId, preselectId = "", includeEmpty = false) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  const sorted = [...allHobbies()].sort((a, b) => a.name.localeCompare(b.name));
+  sel.innerHTML = (includeEmpty ? `<option value="">General / shared</option>` : "")
+    + sorted.map((h) => `<option value="${escapeHtml(h.id)}">${escapeHtml(h.name)}</option>`).join("");
+  if (preselectId) sel.value = preselectId;
+}
+
+function openProjectModal(hobbyId = "") {
+  const form = document.getElementById("project-form");
+  form.reset();
+  populateHobbySelect("proj-hobby", hobbyId || (state.active?.[0] || state.shortlisted?.[0] || allHobbies()[0]?.id || ""), false);
+  document.getElementById("project-modal").showModal();
+  document.getElementById("proj-title")?.focus();
+}
+
+function openGearModal(hobbyId = "") {
+  const form = document.getElementById("gear-form");
+  form.reset();
+  populateHobbySelect("gear-hobby", hobbyId, true);
+  document.getElementById("gear-modal").showModal();
+  document.getElementById("gear-name")?.focus();
+}
+
+function openBudgetModal() {
+  const inp = document.getElementById("budget-amount");
+  if (inp) inp.value = state.hobbyBudget !== null && state.hobbyBudget !== undefined ? String(state.hobbyBudget) : "";
+  document.getElementById("budget-modal").showModal();
+  inp?.focus();
+}
+
 function renderMiniTimer() {
   const bar = document.getElementById("mini-timer");
   const clock = document.getElementById("mini-timer-clock");
@@ -245,7 +352,6 @@ function startOrPauseTimer(hobbyId) {
   }, 1000);
   renderMiniTimer();
   refreshDrawerIfOpen();
-  restoreFocusSelector(focusSel);
 }
 
 function resetTimer() {
@@ -255,7 +361,6 @@ function resetTimer() {
   timerState.remaining = timerState.totalSeconds;
   renderMiniTimer();
   refreshDrawerIfOpen();
-  restoreFocusSelector(focusSel);
 }
 
 function countActiveDrawerFilters(f) {
@@ -461,7 +566,7 @@ function renderAll() {
 
   const elBench = document.getElementById("badge-bench");
   const elDis = document.getElementById("dismissed-count");
-  if (elBench) elBench.textContent = String(state.shortlisted.length);
+  if (elBench) elBench.textContent = String(new Set([...(state.active || []), ...state.shortlisted]).size);
   if (elDis) elDis.textContent = String(state.dismissed.length);
 
   const heroEyebrow = document.getElementById("hero-eyebrow");
@@ -489,7 +594,7 @@ function renderAll() {
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
-    renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state);
+    renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state, catalog);
   } else if (activeView === "triage") {
     renderTriageView(document.getElementById("triage-root"), filtered, catalog, state, hasActiveFilters(filters));
     bindTriageTouchGestures();
@@ -592,36 +697,26 @@ let currentPickId = null;
 function rollPickForMe() {
   const maxTime = Number(document.getElementById("pick-time-select").value) || 999;
   const energy = document.getElementById("pick-energy-select").value || "all";
+  const setting = document.getElementById("pick-setting-select")?.value || "all";
+  const preferStack = document.getElementById("pick-prefer-stack")?.checked !== false;
   const freeOnly = document.getElementById("pick-free-only").checked;
 
-  let pool = filterAndSortHobbies(allHobbies(), state, filters).map((it) => it.hobby).filter((h) => {
-    if (freeOnly && h.cost !== "free") return false;
-    if (energy !== "all" && h.energy !== energy) return false;
-    if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
-    return true;
+  const { hobby: choice, source, poolSize } = pickContextHobby(allHobbies(), state, filters, {
+    maxTime, energy, setting, freeOnly, preferStack, excludeId: currentPickId,
   });
-  if (pool.length === 0) {
-    pool = allHobbies().filter((h) => {
-      if (state.dismissed.includes(h.id)) return false;
-      if (freeOnly && h.cost !== "free") return false;
-      if (energy !== "all" && h.energy !== energy) return false;
-      if (h.setupMinutes + (h.sessionMinutes?.[0] || 5) > maxTime) return false;
-      return true;
-    });
-  }
   const out = document.getElementById("pick-result");
-  if (pool.length === 0) {
+  if (!choice) {
     currentPickId = null;
-    out.innerHTML = `<div class="empty-state">No hobbies fit these time and energy limits. Relax one constraint above.</div>`;
+    out.innerHTML = `<div class="empty-state">No hobbies fit these constraints. Relax time, energy, or setting above.</div>`;
     return;
   }
-  const candidates = pool.length > 1 ? pool.filter((h) => h.id !== currentPickId) : pool;
-  const choice = candidates[Math.floor(Math.random() * candidates.length)];
   currentPickId = choice.id;
+  const sourceLabel = source === "stack" ? `From your stack (${poolSize})` : source === "filtered" ? `From filtered view (${poolSize})` : `From full catalog (${poolSize})`;
 
   out.innerHTML = `
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px">
       <div class="pill-group">
+        <span class="badge badge-match">${escapeHtml(sourceLabel)}</span>
         ${choice.cost === "free" ? '<span class="badge badge-free">Free</span>' : `<span class="badge">${escapeHtml(COST_LABELS[choice.cost] || choice.cost)}</span>`}
         <span class="badge">${escapeHtml(SETTING_LABELS[choice.setting] || choice.setting)}</span>
         <span class="badge tabular">${choice.setupMinutes}m setup</span>
@@ -675,6 +770,9 @@ function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null
   document.getElementById("log-hobby-name").textContent = h ? h.name : (existingSession?.hobbyId || "");
   document.getElementById("log-minutes").value = String(existingSession ? existingSession.minutes : presetMinutes);
   document.getElementById("log-date").value = existingSession ? existingSession.date : todayIso();
+  document.getElementById("log-quantity").value = existingSession && existingSession.quantity !== undefined && existingSession.quantity !== null ? String(existingSession.quantity) : "";
+  const targetHid = existingSession ? existingSession.hobbyId : h.id;
+  document.getElementById("log-unit").value = existingSession?.unit || state.sessionUnits?.[targetHid] || "";
   document.getElementById("log-rating").value = String(existingSession ? (existingSession.rating || 4) : (state.ratings[h.id] || 4));
   document.getElementById("log-note").value = existingSession ? (existingSession.note || "") : "";
   document.getElementById("log-modal").showModal();
@@ -708,7 +806,7 @@ function buildMarkdownExport(hobbiesList, heading = "Hobby Atlas Export") {
 
 function buildSessionsCsv() {
   const byId = new Map(allHobbies().map((h) => [h.id, h]));
-  const header = ["date", "hobby_id", "hobby_name", "domain", "minutes", "rating", "note"].join(",");
+  const header = ["date", "hobby_id", "hobby_name", "domain", "minutes", "quantity", "unit", "rating", "note"].join(",");
   const rows = state.sessions.map((s) => {
     const h = byId.get(s.hobbyId);
     return [
@@ -717,6 +815,8 @@ function buildSessionsCsv() {
       csvCell(h ? h.name : s.hobbyId),
       csvCell(h ? h.domain : ""),
       csvCell(s.minutes),
+      csvCell(s.quantity ?? ""),
+      csvCell(s.unit || ""),
       csvCell(s.rating || ""),
       csvCell(s.note || ""),
     ].join(",");
@@ -734,6 +834,10 @@ function getCommandItems(query) {
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Explore Interests (Passive Topics)", sub: "View" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
+    { type: "cmd", id: "add-project", label: "Add Project / Milestone", sub: "Action" },
+    { type: "cmd", id: "add-gear", label: "Add Gear / Wishlist Item", sub: "Action" },
+    { type: "cmd", id: "toggle-cozy", label: `${state.cozyMode ? "Disable" : "Enable"} Streak-Free Mode`, sub: "Preference" },
+    { type: "cmd", id: "set-budget", label: "Set Hobby Gear Budget", sub: "Preference" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },
     { type: "cmd", id: "shortcuts", label: "Show Keyboard Shortcuts", sub: "Help" },
@@ -776,6 +880,15 @@ function executeCommandItem(item) {
     case "view-bench": switchView("bench"); break;
     case "view-interests": switchView("interests"); break;
     case "compare": openCompareModal(); break;
+    case "add-project": openProjectModal(); break;
+    case "add-gear": openGearModal(); break;
+    case "toggle-cozy":
+      mutateState("Toggle streak-free mode", (s) => { s.cozyMode = !s.cozyMode; }, {
+        toast: state.cozyMode ? "Streak mode restored" : "Streak-free mode on",
+        allowUndo: false,
+      });
+      break;
+    case "set-budget": openBudgetModal(); break;
     case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
     case "add-custom": openAddModal(); break;
     case "shortcuts": document.getElementById("shortcuts-modal").showModal(); break;
@@ -1028,6 +1141,26 @@ function wireEvents() {
     }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { openLogSessionModal(logBtn.dataset.openLog, 15); return; }
+    const addGearBtn = e.target.closest("[data-open-add-gear]");
+    if (addGearBtn) { openGearModal(addGearBtn.dataset.openAddGear || openHobbyId); return; }
+    const toggleGearBtn = e.target.closest("[data-gear-toggle]");
+    if (toggleGearBtn) { toggleGearStatus(toggleGearBtn.dataset.gearToggle); return; }
+    const delGearBtn = e.target.closest("[data-gear-delete]");
+    if (delGearBtn) {
+      const id = delGearBtn.dataset.gearDelete;
+      mutateState("Remove gear item", (s) => { s.gearInventory = (s.gearInventory || []).filter((g) => g.id !== id); }, { toast: "Removed gear item" });
+      return;
+    }
+    const addProjBtn = e.target.closest("[data-open-add-project]");
+    if (addProjBtn) { openProjectModal(addProjBtn.dataset.openAddProject || openHobbyId); return; }
+    const cycleProjBtn = e.target.closest("[data-project-cycle]");
+    if (cycleProjBtn) { cycleProjectStatus(cycleProjBtn.dataset.projectCycle); return; }
+    const delProjBtn = e.target.closest("[data-project-delete]");
+    if (delProjBtn) {
+      const id = delProjBtn.dataset.projectDelete;
+      mutateState("Delete project", (s) => { s.projects = (s.projects || []).filter((p) => p.id !== id); }, { toast: "Removed project" });
+      return;
+    }
     if (e.target.closest("[data-toggle-sound]")) {
       state.timerSound = state.timerSound === false;
       persistState();
@@ -1068,6 +1201,17 @@ function wireEvents() {
         if (cb.checked) cur.add(idx); else cur.delete(idx);
         s.stepsDone[openHobbyId] = [...cur];
       }, { allowUndo: false });
+      return;
+    }
+    const nextCb = e.target.closest("[data-next-step-idx]");
+    if (nextCb) {
+      const idx = Number(nextCb.dataset.nextStepIdx);
+      mutateState("Toggle follow-up step", (s) => {
+        if (!s.nextStepsDone || typeof s.nextStepsDone !== "object") s.nextStepsDone = {};
+        const cur = new Set(s.nextStepsDone[openHobbyId] || []);
+        if (nextCb.checked) cur.add(idx); else cur.delete(idx);
+        s.nextStepsDone[openHobbyId] = [...cur];
+      }, { allowUndo: false });
     }
   });
 
@@ -1091,6 +1235,8 @@ function wireEvents() {
     const btn = e.target.closest("[data-drawer-action]");
     if (!btn || !openHobbyId) return;
     const act = btn.dataset.drawerAction;
+    if (act === "active") setStackStatus(openHobbyId, "active");
+    if (act === "paused") setStackStatus(openHobbyId, "paused");
     if (act === "star") toggleListMember("shortlisted", openHobbyId, "Shortlisted", "Removed from shortlist");
     if (act === "tried") toggleListMember("tried", openHobbyId, "Marked tried", "Unmarked tried");
     if (act === "compare") toggleCompare(openHobbyId);
@@ -1187,9 +1333,25 @@ function wireEvents() {
       toggleListMember("shortlisted", starBtn.dataset.quizStar, "Shortlisted", "Removed from shortlist");
       return;
     }
+    const rejReasonBtn = e.target.closest("[data-quiz-reject-reason]");
+    if (rejReasonBtn) {
+      rejectQuizHobby(rejReasonBtn.dataset.hobbyId, rejReasonBtn.dataset.quizRejectReason);
+      return;
+    }
+    if (e.target.closest("[data-quiz-reject-cancel]")) {
+      quizUi = { ...quizUi, rejectingId: null };
+      renderAll();
+      return;
+    }
+    if (e.target.closest("[data-quiz-reset-feedback]")) {
+      mutateState("Reset quiz feedback", (s) => { s.quizRejections = {}; }, { toast: "Cleared quiz feedback" });
+      return;
+    }
     const disBtn = e.target.closest("[data-quiz-dismiss]");
     if (disBtn) {
-      dismissHobby(disBtn.dataset.quizDismiss);
+      const targetId = disBtn.dataset.quizDismiss;
+      quizUi = { ...quizUi, rejectingId: quizUi.rejectingId === targetId ? null : targetId };
+      renderAll();
       return;
     }
     const cmpTop = e.target.closest("[data-quiz-compare-top]");
@@ -1241,6 +1403,55 @@ function wireEvents() {
   });
 
   document.getElementById("bench-root").addEventListener("click", async (e) => {
+    if (e.target.closest("[data-toggle-cozy]")) {
+      const next = !state.cozyMode;
+      mutateState("Toggle streak-free mode", (s) => { s.cozyMode = next; }, {
+        toast: next ? "Streak-free mode on" : "Streak mode restored",
+        allowUndo: false,
+      });
+      return;
+    }
+    const pauseBtn = e.target.closest("[data-stack-pause]");
+    if (pauseBtn) { e.stopPropagation(); setStackStatus(pauseBtn.dataset.stackPause, "paused"); return; }
+    const resumeBtn = e.target.closest("[data-stack-resume]");
+    if (resumeBtn) { e.stopPropagation(); setStackStatus(resumeBtn.dataset.stackResume, "active"); return; }
+    const nextStepBtn = e.target.closest("[data-complete-next-step]");
+    if (nextStepBtn) {
+      const hid = nextStepBtn.dataset.completeNextStep;
+      const idx = Number(nextStepBtn.dataset.nextStepIdx);
+      const h = getHobbyById(hid);
+      mutateState(`Complete follow-up step for ${h ? h.name : hid}`, (s) => {
+        if (!s.nextStepsDone || typeof s.nextStepsDone !== "object") s.nextStepsDone = {};
+        const cur = new Set(s.nextStepsDone[hid] || []);
+        cur.add(idx);
+        s.nextStepsDone[hid] = [...cur];
+      }, { toast: "Checked off next small step" });
+      return;
+    }
+    const addProjBtn = e.target.closest("[data-open-add-project]");
+    if (addProjBtn) { openProjectModal(addProjBtn.dataset.openAddProject || ""); return; }
+    const cycleProjBtn = e.target.closest("[data-project-cycle]");
+    if (cycleProjBtn) { e.stopPropagation(); cycleProjectStatus(cycleProjBtn.dataset.projectCycle); return; }
+    const delProjBtn = e.target.closest("[data-project-delete]");
+    if (delProjBtn) {
+      e.stopPropagation();
+      const id = delProjBtn.dataset.projectDelete;
+      mutateState("Delete project", (s) => { s.projects = (s.projects || []).filter((p) => p.id !== id); }, { toast: "Removed project" });
+      return;
+    }
+    const editBudgetBtn = e.target.closest("[data-edit-budget]");
+    if (editBudgetBtn) { openBudgetModal(); return; }
+    const addGearBtn = e.target.closest("[data-open-add-gear]");
+    if (addGearBtn) { openGearModal(addGearBtn.dataset.openAddGear || ""); return; }
+    const toggleGearBtn = e.target.closest("[data-gear-toggle]");
+    if (toggleGearBtn) { e.stopPropagation(); toggleGearStatus(toggleGearBtn.dataset.gearToggle); return; }
+    const delGearBtn = e.target.closest("[data-gear-delete]");
+    if (delGearBtn) {
+      e.stopPropagation();
+      const id = delGearBtn.dataset.gearDelete;
+      mutateState("Remove gear item", (s) => { s.gearInventory = (s.gearInventory || []).filter((g) => g.id !== id); }, { toast: "Removed gear item" });
+      return;
+    }
     const domCov = e.target.closest("[data-bench-domain]");
     if (domCov) {
       filters = createDefaultFilters();
@@ -1455,7 +1666,7 @@ function wireEvents() {
     });
   }
 
-  ["pick-time-select", "pick-energy-select", "pick-free-only"].forEach((id) => document.getElementById(id).addEventListener("change", rollPickForMe));
+  ["pick-time-select", "pick-energy-select", "pick-setting-select", "pick-prefer-stack", "pick-free-only"].forEach((id) => document.getElementById(id)?.addEventListener("change", rollPickForMe));
   document.getElementById("pick-again-btn").addEventListener("click", rollPickForMe);
   document.getElementById("pick-result").addEventListener("click", (e) => {
     const openBtn = e.target.closest("[data-pick-open]");
@@ -1528,6 +1739,9 @@ function wireEvents() {
     const hobbyId = document.getElementById("log-hobby-id").value;
     const minutes = Math.max(1, Number(document.getElementById("log-minutes").value) || 10);
     const date = document.getElementById("log-date").value || todayIso();
+    const rawQty = document.getElementById("log-quantity").value.trim();
+    const quantity = rawQty !== "" && Number.isFinite(Number(rawQty)) ? Number(rawQty) : null;
+    const unit = document.getElementById("log-unit").value.trim().slice(0, 24);
     const rating = Number(document.getElementById("log-rating").value) || 0;
     const note = document.getElementById("log-note").value.trim();
     const h = getHobbyById(hobbyId);
@@ -1535,18 +1749,63 @@ function wireEvents() {
     if (editId) {
       mutateState(`Edit session for ${h ? h.name : hobbyId}`, (s) => {
         const idx = s.sessions.findIndex((x) => x.id === editId);
-        if (idx >= 0) s.sessions[idx] = { ...s.sessions[idx], date, minutes, rating, note };
+        if (idx >= 0) s.sessions[idx] = { ...s.sessions[idx], date, minutes, quantity, unit, rating, note };
         if (rating > 0) s.ratings[hobbyId] = rating;
+        if (unit) { if (!s.sessionUnits) s.sessionUnits = {}; s.sessionUnits[hobbyId] = unit; }
       }, { toast: "Updated session" });
     } else {
       mutateState(`Log session for ${h ? h.name : hobbyId}`, (s) => {
-        s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, rating, note });
+        s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, quantity, unit, rating, note });
         if (!s.tried.includes(hobbyId)) s.tried.push(hobbyId);
         if (rating > 0) s.ratings[hobbyId] = rating;
+        if (unit) { if (!s.sessionUnits) s.sessionUnits = {}; s.sessionUnits[hobbyId] = unit; }
       }, { toast: `Logged ${minutes}m session` });
     }
     document.getElementById("log-edit-id").value = "";
     document.getElementById("log-modal").close();
+  });
+
+  document.getElementById("project-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const hobbyId = document.getElementById("proj-hobby").value;
+    const title = document.getElementById("proj-title").value.trim();
+    const status = document.getElementById("proj-status").value || "active";
+    const milestone = document.getElementById("proj-milestone").value.trim();
+    if (!hobbyId || !title) return;
+    mutateState(`Add project "${title}"`, (s) => {
+      if (!Array.isArray(s.projects)) s.projects = [];
+      s.projects.unshift({ id: `proj-${Date.now()}`, hobbyId, title, status, milestone, createdAt: todayIso() });
+    }, { toast: `Added project "${title}"` });
+    document.getElementById("project-modal").close();
+  });
+
+  document.getElementById("gear-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("gear-name").value.trim();
+    const hobbyId = document.getElementById("gear-hobby").value || "";
+    const status = document.getElementById("gear-status").value === "owned" ? "owned" : "wishlist";
+    const rawPrice = document.getElementById("gear-price").value.trim();
+    const price = rawPrice !== "" && Number.isFinite(Number(rawPrice)) && Number(rawPrice) >= 0 ? Number(rawPrice) : null;
+    const priority = document.getElementById("gear-priority").value || "medium";
+    const url = safeUrl(document.getElementById("gear-url").value.trim());
+    const note = document.getElementById("gear-note").value.trim();
+    if (!name) return;
+    mutateState(`Add gear "${name}"`, (s) => {
+      if (!Array.isArray(s.gearInventory)) s.gearInventory = [];
+      s.gearInventory.unshift({ id: `gear-${Date.now()}`, hobbyId, name, status, price, url, priority, note });
+    }, { toast: `Saved "${name}" to ${status === "owned" ? "owned gear" : "wishlist"}` });
+    document.getElementById("gear-modal").close();
+  });
+
+  document.getElementById("budget-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = document.getElementById("budget-amount").value.trim();
+    const amount = raw !== "" && Number.isFinite(Number(raw)) && Number(raw) >= 0 ? Number(raw) : null;
+    mutateState("Update hobby budget", (s) => { s.hobbyBudget = amount; }, {
+      toast: amount !== null ? `Budget set to €${amount}` : "Budget cleared",
+      allowUndo: false,
+    });
+    document.getElementById("budget-modal").close();
   });
 
   document.getElementById("dismissed-search").addEventListener("input", openDismissedModal);

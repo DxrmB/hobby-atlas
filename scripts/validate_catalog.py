@@ -81,6 +81,24 @@ def main():
         for res in h.get("resources", []):
             if not str(res.get("url", "")).startswith(("http://", "https://")):
                 errors.append(f"{hid}: invalid resource URL {res}")
+        if "costBreakdown" in h:
+            cb = h["costBreakdown"]
+            if not isinstance(cb, dict) or not str(cb.get("startup", "")).strip() or not str(cb.get("monthly", "")).strip():
+                errors.append(f"{hid}: costBreakdown needs non-empty startup and monthly strings")
+        if "gearTiers" in h:
+            gt = h["gearTiers"]
+            if not isinstance(gt, dict):
+                errors.append(f"{hid}: gearTiers must be an object")
+            else:
+                for key in ("skipOrBorrow", "starter", "upgrade"):
+                    if key in gt and (not isinstance(gt[key], list) or not all(isinstance(x, str) and x.strip() for x in gt[key])):
+                        errors.append(f"{hid}: gearTiers.{key} must be a list of non-empty strings")
+        if "typicalWeek" in h and (not isinstance(h["typicalWeek"], str) or not h["typicalWeek"].strip()):
+            errors.append(f"{hid}: typicalWeek must be a non-empty string")
+        if "firstMilestone" in h and (not isinstance(h["firstMilestone"], str) or not h["firstMilestone"].strip()):
+            errors.append(f"{hid}: firstMilestone must be a non-empty string")
+        if "nextSteps" in h and (not isinstance(h["nextSteps"], list) or len(h["nextSteps"]) < 1 or not all(isinstance(x, str) and x.strip() for x in h["nextSteps"])):
+            errors.append(f"{hid}: nextSteps must be a non-empty list of strings")
 
     interests_count = 0
     if INTERESTS_DATA.exists():
