@@ -411,6 +411,8 @@ function renderAll() {
   }
   if (elDis) elDis.textContent = String(state.dismissed.length);
 
+  const heroEyebrow = document.getElementById("hero-eyebrow");
+  if (heroEyebrow) heroEyebrow.textContent = `${catalog.length} hobbies · ${Object.keys(DOMAIN_META).length} domains · stored locally`;
   const statTotal = document.getElementById("stat-total");
   const statFree = document.getElementById("stat-free");
   const statQuick = document.getElementById("stat-quick");
@@ -691,7 +693,7 @@ function getCommandItems(query) {
     { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Explore Interests (Passive Topics)", sub: "View" },
-    { type: "cmd", id: "view-directory", label: "Browse Full Hobby Directory (866)", sub: "View" },
+    { type: "cmd", id: "view-directory", label: directoryData?.stats?.count ? `Browse Full Hobby Directory (${directoryData.stats.count})` : "Browse Full Hobby Directory", sub: "View" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },

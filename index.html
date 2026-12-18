@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hobby Atlas — Local-first catalog of 200 hobbies with faceted filters, swipe triage, weighted matching, 10-minute action steps, side-by-side comparison, and session logging." />
+  <meta name="description" content="Hobby Atlas — Local-first catalog of practical hobbies with faceted filters, swipe triage, weighted matching, 10-minute action steps, side-by-side comparison, and session logging." />
   <meta name="theme-color" content="#f7f1e5" />
   <title>Hobby Atlas</title>
   <link rel="manifest" href="./manifest.json" />
@@ -27,8 +27,8 @@
         <button class="nav-tab" data-view-tab="triage">Triage <span id="badge-triage" class="nav-pill">0</span></button>
         <button class="nav-tab" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
-        <button class="nav-tab" data-view-tab="interests">Interests <span id="badge-interests" class="nav-pill">32</span></button>
-        <button class="nav-tab" data-view-tab="directory">Directory <span id="badge-directory" class="nav-pill">866</span></button>
+        <button class="nav-tab" data-view-tab="interests">Interests <span id="badge-interests" class="nav-pill">—</span></button>
+        <button class="nav-tab" data-view-tab="directory">Directory <span id="badge-directory" class="nav-pill">—</span></button>
       </nav>
     </div>
     <div class="topbar-right">
@@ -49,13 +49,13 @@
       <section class="hero">
         <div class="hero-top">
           <div class="hero-copy">
-            <p class="eyebrow">200 hobbies · 8 domains · stored locally</p>
+            <p id="hero-eyebrow" class="eyebrow">Active hobbies · 8 domains · stored locally</p>
             <h1>An atlas of <span class="accent-em">practical</span> hobbies.</h1>
             <p class="hero-sub">Filter by budget, setup time, and physical or mental load. Compare candidates side by side, test one with a timer, and log sessions offline.</p>
           </div>
           <div class="hero-controls">
             <div id="hero-stats" class="hero-stats" aria-label="Catalog counts">
-              <div class="hero-stat"><div id="stat-total" class="hero-stat-v">200</div><div class="hero-stat-k">Active</div></div>
+              <div class="hero-stat"><div id="stat-total" class="hero-stat-v">—</div><div class="hero-stat-k">Active</div></div>
               <div class="hero-stat"><div id="stat-free" class="hero-stat-v">—</div><div class="hero-stat-k">Free (€0)</div></div>
               <div class="hero-stat"><div id="stat-quick" class="hero-stat-v">—</div><div class="hero-stat-k">≤3m Setup</div></div>
             </div>

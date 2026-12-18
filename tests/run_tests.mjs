@@ -36,8 +36,8 @@ const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"),
 const interests = JSON.parse(fs.readFileSync(path.join(ROOT, "data/interests.json"), "utf8"));
 const directory = JSON.parse(fs.readFileSync(path.join(ROOT, "data/directory.json"), "utf8"));
 
-test("catalog has 200 hobbies with unique ids", () => {
-  assert.equal(hobbies.length, 200);
+test("catalog has unique ids and expected scale", () => {
+  assert.ok(hobbies.length >= 200, `expected >= 200 hobbies, got ${hobbies.length}`);
   const ids = new Set();
   for (const h of hobbies) {
     assert.ok(h.id && !ids.has(h.id), `duplicate or missing id: ${h.id}`);
@@ -212,7 +212,7 @@ test("every static getElementById in JS exists in index.html and standalone HTML
   assert.ok(standalone.includes("directory-root"));
 
   const out = execFileSync("python3", ["scripts/validate_catalog.py"], { cwd: ROOT, encoding: "utf8" });
-  assert.match(out, /OK: 200 hobbies and 32 interests validated/);
+  assert.match(out, new RegExp(`OK: ${hobbies.length} hobbies and ${interests.interests.length} interests validated`));
 });
 
 test("interests dataset includes must-haves, valid cross-links, filtering, and rendering", () => {
@@ -221,7 +221,7 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   const intIds = new Set(interests.interests.map((it) => it.id));
 
   assert.equal(interests.themes.length, 6);
-  assert.equal(interests.interests.length, 32);
+  assert.ok(interests.interests.length >= 32, `expected >= 32 interests, got ${interests.interests.length}`);
   assert.ok(intIds.has("navajo-folklore"), "missing Navajo folklore entry");
   assert.ok(intIds.has("cryptids"), "missing Cryptids entry");
   assert.ok(intIds.has("horror-umbrella"), "missing Horror umbrella entry");
@@ -284,7 +284,8 @@ test("directory dataset, filtering, custom conversion, and view rendering", () =
   const hobbyIds = new Set(hobbies.map((h) => h.id));
   const catIds = new Set(directory.categories.map((c) => c.id));
   const tierIds = new Set(directory.tiers.map((t) => t.id));
-  assert.equal(directory.hobbies.length, 866);
+  assert.ok(directory.hobbies.length >= 866, `expected >= 866 directory hobbies, got ${directory.hobbies.length}`);
+  assert.equal(directory.stats.count, directory.hobbies.length);
   assert.equal(directory.categories.length, 11);
   assert.equal(directory.personas.length, 8);
   assert.equal(directory.stats.free, 229);

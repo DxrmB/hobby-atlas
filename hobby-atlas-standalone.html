@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hobby Atlas — Local-first catalog of 200 hobbies with faceted filters, swipe triage, weighted matching, 10-minute action steps, side-by-side comparison, and session logging." />
+  <meta name="description" content="Hobby Atlas — Local-first catalog of practical hobbies with faceted filters, swipe triage, weighted matching, 10-minute action steps, side-by-side comparison, and session logging." />
   <meta name="theme-color" content="#f7f1e5" />
   <title>Hobby Atlas</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b05226'/%3E%3Cpath d='M9 9h4v14H9zm10 0h4v14h-4zm-6 5h6v4h-6z' fill='%23fffdf9'/%3E%3C/svg%3E" />
@@ -1906,8 +1906,8 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
         <button class="nav-tab" data-view-tab="triage">Triage <span id="badge-triage" class="nav-pill">0</span></button>
         <button class="nav-tab" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
-        <button class="nav-tab" data-view-tab="interests">Interests <span id="badge-interests" class="nav-pill">32</span></button>
-        <button class="nav-tab" data-view-tab="directory">Directory <span id="badge-directory" class="nav-pill">866</span></button>
+        <button class="nav-tab" data-view-tab="interests">Interests <span id="badge-interests" class="nav-pill">—</span></button>
+        <button class="nav-tab" data-view-tab="directory">Directory <span id="badge-directory" class="nav-pill">—</span></button>
       </nav>
     </div>
     <div class="topbar-right">
@@ -1928,13 +1928,13 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
       <section class="hero">
         <div class="hero-top">
           <div class="hero-copy">
-            <p class="eyebrow">200 hobbies · 8 domains · stored locally</p>
+            <p id="hero-eyebrow" class="eyebrow">Active hobbies · 8 domains · stored locally</p>
             <h1>An atlas of <span class="accent-em">practical</span> hobbies.</h1>
             <p class="hero-sub">Filter by budget, setup time, and physical or mental load. Compare candidates side by side, test one with a timer, and log sessions offline.</p>
           </div>
           <div class="hero-controls">
             <div id="hero-stats" class="hero-stats" aria-label="Catalog counts">
-              <div class="hero-stat"><div id="stat-total" class="hero-stat-v">200</div><div class="hero-stat-k">Active</div></div>
+              <div class="hero-stat"><div id="stat-total" class="hero-stat-v">—</div><div class="hero-stat-k">Active</div></div>
               <div class="hero-stat"><div id="stat-free" class="hero-stat-v">—</div><div class="hero-stat-k">Free (€0)</div></div>
               <div class="hero-stat"><div id="stat-quick" class="hero-stat-v">—</div><div class="hero-stat-k">≤3m Setup</div></div>
             </div>
@@ -15095,6 +15095,8 @@ function renderAll() {
   }
   if (elDis) elDis.textContent = String(state.dismissed.length);
 
+  const heroEyebrow = document.getElementById("hero-eyebrow");
+  if (heroEyebrow) heroEyebrow.textContent = `${catalog.length} hobbies · ${Object.keys(DOMAIN_META).length} domains · stored locally`;
   const statTotal = document.getElementById("stat-total");
   const statFree = document.getElementById("stat-free");
   const statQuick = document.getElementById("stat-quick");
@@ -15375,7 +15377,7 @@ function getCommandItems(query) {
     { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Session Log", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Explore Interests (Passive Topics)", sub: "View" },
-    { type: "cmd", id: "view-directory", label: "Browse Full Hobby Directory (866)", sub: "View" },
+    { type: "cmd", id: "view-directory", label: directoryData?.stats?.count ? `Browse Full Hobby Directory (${directoryData.stats.count})` : "Browse Full Hobby Directory", sub: "View" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "add-custom", label: "Add Custom Hobby", sub: "Action" },
