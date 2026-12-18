@@ -237,7 +237,7 @@
       "reverse-engineering",
       "computing"
     ],
-    "summary": "Year-round practice gym of cryptography, web inspection, forensics, and binary puzzles built by Carnegie Mellon.",
+    "summary": "Year-round practice gym built by Carnegie Mellon packed with beginner-friendly cryptography, web inspection, forensics, and binary exploitation challenges. Each flag teaches a real security concept hands-on without requiring expensive labs or prior pentesting experience.",
     "firstTenMinutes": [
       "Visit play.picoctf.org and filter by 'Easy' and 'General Skills'.",
       "Launch the built-in browser webshell—no local VM needed.",
@@ -248,8 +248,8 @@
     ],
     "resources": [
       {
-        "label": "picoCTF Gym",
-        "url": "https://play.picoctf.org/practice"
+        "label": "picoCTF",
+        "url": "https://picoctf.org/"
       },
       {
         "label": "r/picoCTF",
@@ -533,7 +533,7 @@
       "quick",
       "skill"
     ],
-    "summary": "Ultra-clean typing tests with live WPM graphs, per-key accuracy heatmaps, code-syntax modes, and custom word lists.",
+    "summary": "Minimal, distraction-free typing practice featuring live WPM graphs, per-key error heatmaps, code-syntax drills, and customizable word lists. Five minutes a day turns raw speed and accuracy into an effortless, quantifiable upgrade you feel everywhere.",
     "firstTenMinutes": [
       "Open monkeytype.com and run a 30-second test.",
       "Switch to 'english 1k' or punctuation mode for realistic practice.",
@@ -829,7 +829,7 @@
       "competitive",
       "measurable"
     ],
-    "summary": "Solve graded algorithmic problems with automated test suites, runtime benchmarks, and ELO-style rating progression.",
+    "summary": "Solve graded algorithmic puzzles under tight runtime and memory budgets using automated test suites and ELO-style rating progression. Along the way you sharpen data structures, graph search, dynamic programming, and clear bug-free coding under pressure.",
     "firstTenMinutes": [
       "Open codeforces.com/problemset and sort by easiest rating (800).",
       "Solve 'Watermelon' (4A) and submit for instant judge feedback.",
@@ -1199,7 +1199,7 @@
       "systems",
       "design"
     ],
-    "summary": "Craft cohesive, keyboard-driven desktop environments, status bars, terminal palettes, and reproducible configs.",
+    "summary": "Craft cohesive, keyboard-driven Linux desktops with tiling window managers, minimal status bars, custom terminal palettes, and reproducible dotfiles. Part practical productivity craft, part visual design puzzle—your daily workspace becomes something you built deliberately.",
     "firstTenMinutes": [
       "Pick one tiny element to refine—like your shell prompt or terminal color scheme.",
       "Back up your config file before editing.",
@@ -1495,7 +1495,7 @@
       "measurable",
       "computing"
     ],
-    "summary": "Use free open-source Plover software on any NKRO keyboard to learn court-reporter chorded typing—capable of 200+ WPM.",
+    "summary": "Run free open-source Plover software on an N-key rollover keyboard to learn court-reporter chorded typing—pressing whole syllables at once rather than single letters. Steep upfront, deeply ergonomic, and capable of calm, effortless 180–200+ WPM speeds.",
     "firstTenMinutes": [
       "Open art of chording or Typey Type's browser lessons.",
       "Learn the home-row chord layout (STPH / FPRL).",
@@ -1506,8 +1506,8 @@
     ],
     "resources": [
       {
-        "label": "Open Steno / Plover",
-        "url": "https://www.openstenoproject.org/plover/"
+        "label": "Open Steno Project",
+        "url": "https://www.openstenoproject.org/"
       },
       {
         "label": "Typey Type",
@@ -1711,7 +1711,7 @@
       "privacy",
       "systems"
     ],
-    "summary": "Turn an old laptop or mini-PC into a personal server hosting ad-blocking DNS, file sync, RSS readers, or local wikis.",
+    "summary": "Repurpose an idle laptop or tiny mini-PC into a quiet personal server running ad-blocking DNS, encrypted file sync, RSS readers, or a local wiki. You learn real networking, backups, and Docker while reclaiming ownership of your everyday digital tools.",
     "firstTenMinutes": [
       "Browse the awesome-selfhosted list and pick one useful tiny service (like FreshRSS).",
       "Run it locally in a container or VM for 10 minutes to test the UI.",
@@ -2669,7 +2669,7 @@
       "puzzles",
       "relaxing"
     ],
-    "summary": "Pure deductive reasoning matrices where a handful of indirect statements uniquely pin down every relationship.",
+    "summary": "Pure deductive reasoning matrices where a handful of indirect clues uniquely pin down every relationship across names, times, and items. Zero guessing, no timers required, and deeply rewarding when one final contradiction locks the entire grid into place.",
     "firstTenMinutes": [
       "Open logic.puzzlebaron.com and start a 3x4 grid.",
       "Mark direct 'is' facts with green checks and eliminate the rest of their row/column.",
@@ -3484,7 +3484,7 @@
       "systems",
       "hands-on"
     ],
-    "summary": "Design tight games constrained to just 18 index cards or 3 dice—testing rules loops, balance, and edge cases rapidly.",
+    "summary": "Prototype tight tabletop games constrained to 18 index cards or a handful of dice, then rapidly playtest rules loops, player incentives, and edge cases. Stripping away production polish keeps the creative cycle fast, playful, and brutally honest.",
     "firstTenMinutes": [
       "Cut 9 slips of paper and write one simple rule goal (e.g., push-your-luck set collection).",
       "Playtest a mock 2-player round against yourself immediately.",
@@ -3574,7 +3574,7 @@
       },
       {
         "label": "Hybrid Calisthenics",
-        "url": "https://www.hybridcalisthenics.com/routines"
+        "url": "https://www.hybridcalisthenics.com/"
       }
     ],
     "related": [
@@ -3706,7 +3706,7 @@
       "no-gear",
       "offline"
     ],
-    "summary": "Walk a large coin smoothly across the backs of your fingers, plus classic sleight-of-hand palms and vanishes.",
+    "summary": "Walk a heavy coin seamlessly across the backs of your knuckles, then branch into classic sleight-of-hand palms, vanishes, and retention passes. It costs almost nothing, slips right into a pocket, and turns idle moments into quiet tactile practice.",
     "firstTenMinutes": [
       "Grab a larger coin (€2, 50c, or half-dollar size works best).",
       "Balance it on the flat of your index finger and tip it cleanly onto your middle finger.",
@@ -4017,8 +4017,8 @@
         "url": "https://www.reddit.com/r/breathwork/"
       },
       {
-        "label": "Breathwork (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Breathwork"
+        "label": "Pranayama (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pranayama"
       }
     ],
     "related": [
@@ -4147,7 +4147,7 @@
       "no-gear",
       "cardio"
     ],
-    "summary": "Practice stance, weight transfer, jab-cross mechanics, slips, and pivots in 2-minute rounds—zero equipment required.",
+    "summary": "Build crisp stance, balanced weight transfer, jab-cross mechanics, slips, and angled pivots in focused 2-minute rounds—no heavy bag or gloves required. It doubles as sharp cardio and full-body coordination training in almost any spare floor space.",
     "firstTenMinutes": [
       "Set a 2-minute timer and focus strictly on stance and moving forward/back without crossing feet.",
       "Round 2: throw slow, crisp 1-2 (jab-cross) combinations rotating your hips.",
@@ -4295,7 +4295,7 @@
       "offline",
       "measurable"
     ],
-    "summary": "Modern ball-bearing yo-yos spin for minutes, letting you build intricate string trapezes, whips, and Slack combos.",
+    "summary": "Modern unresponsive ball-bearing yo-yos spin silently for minutes, letting you build intricate string trapezes, whips, slacks, and multi-step flow combos. Small enough for a jacket pocket, it rewards brief 10-minute focus bursts with crisp physical progress.",
     "firstTenMinutes": [
       "Start with a €15 plastic convertible yo-yo (like a Replay or Fizz).",
       "Nail a straight 'sleeper' throw and clean return.",
@@ -4437,7 +4437,7 @@
       "measurable",
       "outdoors"
     ],
-    "summary": "Walk-run intervals that steadily build cardiovascular fitness with crystal-clear metrics (pace, distance, 5K PR).",
+    "summary": "Structured walk-run intervals that build aerobic fitness gently over nine weeks without burning out your joints or lungs. With crystal-clear milestones—pace, distance, and your first continuous 5K—it gives beginners unmistakable, measurable momentum.",
     "firstTenMinutes": [
       "Lace up any sneakers and walk 5 minutes to warm up.",
       "Alternate 60 seconds easy jog with 90 seconds walk for 15 minutes.",
@@ -4585,7 +4585,7 @@
       "measurable",
       "social"
     ],
-    "summary": "Repeatable throwing mechanics paired with 501 checkout arithmetic—easy to throw 10 minutes between tasks.",
+    "summary": "Repeatable throwing mechanics paired with crisp 501 checkout arithmetic—easy to throw ten focused minutes between tasks. Because every millimeter of grip, stance, and release shows up instantly on the board, small tweaks deliver deeply satisfying feedback.",
     "firstTenMinutes": [
       "Stand squarely at the oche and keep your elbow still—pivot only the forearm.",
       "Play 'Around the Clock' (hit 1 through 20 in order) to log your dart count.",
@@ -4855,7 +4855,7 @@
     "icon": "bike",
     "setting": "outdoors",
     "social": "solo",
-    "cost": "high",
+    "cost": "moderate",
     "setup": "prep",
     "session": "block",
     "learningCurve": "easy",
@@ -4869,7 +4869,7 @@
       "mapping",
       "exploration"
     ],
-    "summary": "Pair any bicycle with Wandrer or Squadrats to turn every ride into a fog-of-war map completion game.",
+    "summary": "Pair any bicycle with Wandrer or Squadrats to turn ordinary rides into a fog-of-war map completion game. Every forgotten side street, canal path, and rural lane adds percentage points to your local map—giving cardio rides a built-in sense of discovery.",
     "firstTenMinutes": [
       "Pick one nearby road or lane you have never ridden down.",
       "Ride a 20-minute loop connecting 2 new side roads.",
@@ -4940,7 +4940,7 @@
       "measurable",
       "outdoors"
     ],
-    "summary": "A meditative, quantifiable skill sport—most local clubs run cheap beginner taster courses with all bows provided.",
+    "summary": "A calm, meditative, quantifiable target sport that blends postural consistency, breath control, and repeatable release mechanics. Almost every local club runs affordable beginner taster courses with recurve bows, arrows, and arm guards provided.",
     "firstTenMinutes": [
       "Search for a local archery club beginner session (gear included).",
       "Focus on consistent anchor point (finger touching jaw) rather than aiming.",
@@ -6725,8 +6725,8 @@
     ],
     "resources": [
       {
-        "label": "Seterra Flag Quizzes",
-        "url": "https://www.geoguessr.com/seterra/en/l/fl"
+        "label": "Flags of the World",
+        "url": "https://www.fotw.info/flags/"
       },
       {
         "label": "r/vexillology",
@@ -8341,8 +8341,8 @@
     ],
     "resources": [
       {
-        "label": "Sea Lemon Tutorials",
-        "url": "https://www.youtube.com/@SeaLemon"
+        "label": "Sea Lemon DIY",
+        "url": "https://www.youtube.com/c/SeaLemonDIY"
       },
       {
         "label": "r/bookbinding",
@@ -13574,8 +13574,8 @@
     ],
     "resources": [
       {
-        "label": "r/physics",
-        "url": "https://www.reddit.com/r/physics/"
+        "label": "World Stone Skimming Championships",
+        "url": "https://www.stoneskimming.com/"
       },
       {
         "label": "Stone skipping (Wikipedia)",
@@ -14432,12 +14432,12 @@
     ],
     "resources": [
       {
-        "label": "r/functionalprint",
-        "url": "https://www.reddit.com/r/functionalprint/"
+        "label": "Instructables",
+        "url": "https://www.instructables.com/"
       },
       {
-        "label": "Architectural model (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Architectural_model"
+        "label": "Paper model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Paper_model"
       }
     ],
     "related": [
@@ -16365,8 +16365,8 @@
     ],
     "resources": [
       {
-        "label": "MIT Mystery Hunt Archive",
-        "url": "https://puzzles.mit.edu/"
+        "label": "MIT Mystery Hunt",
+        "url": "https://mysteryhunt.com/"
       },
       {
         "label": "r/puzzlehunt",
@@ -17595,8 +17595,8 @@
         "url": "https://www.reddit.com/r/crystalgrowing/"
       },
       {
-        "label": "Crystal Growing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Crystal_growing"
+        "label": "Crystal growth (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Crystal_growth"
       }
     ],
     "related": [
@@ -18991,8 +18991,8 @@
     ],
     "resources": [
       {
-        "label": "National Archives Palaeography",
-        "url": "https://www.nationalarchives.gov.uk/palaeography/"
+        "label": "National Archives: Reading Old Documents",
+        "url": "https://www.nationalarchives.gov.uk/help-with-your-research/reading-old-documents/"
       },
       {
         "label": "Palaeography (Wikipedia)",
@@ -19582,12 +19582,12 @@
     ],
     "resources": [
       {
-        "label": "Befriending (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Befriending"
+        "label": "Friendship (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Friendship"
       },
       {
-        "label": "VolunteerMatch",
-        "url": "https://www.volunteermatch.org/"
+        "label": "Meetup",
+        "url": "https://www.meetup.com/"
       }
     ],
     "related": [
@@ -19728,8 +19728,8 @@
     ],
     "resources": [
       {
-        "label": "Cold-water immersion (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Cold-water_immersion"
+        "label": "Ice bath (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ice_bath"
       },
       {
         "label": "Sauna (Wikipedia)",
@@ -20590,8 +20590,8 @@
     ],
     "resources": [
       {
-        "label": "Repair Café",
-        "url": "https://www.repaircafe.org/en/"
+        "label": "Repair Café (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Repair_Caf%C3%A9"
       },
       {
         "label": "iFixit Repair Guides",
@@ -20877,8 +20877,8 @@
     ],
     "resources": [
       {
-        "label": "VolunteerMatch",
-        "url": "https://www.volunteermatch.org/"
+        "label": "Idealist Volunteer",
+        "url": "https://www.idealist.org/en/volunteer"
       },
       {
         "label": "r/volunteer",
@@ -21680,8 +21680,8 @@
         "url": "https://www.reddit.com/r/chocolate/"
       },
       {
-        "label": "Bean-to-bar chocolate (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Bean-to-bar_chocolate"
+        "label": "Chocolate (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Chocolate"
       }
     ],
     "related": [
@@ -21976,8 +21976,8 @@
     ],
     "resources": [
       {
-        "label": "SCA Coffee Flavor Wheel",
-        "url": "https://sca.coffee/research/coffee-flavor-wheel"
+        "label": "Interactive Coffee Flavor Wheel",
+        "url": "https://notbadcoffee.com/flavor-wheel-en/"
       },
       {
         "label": "r/pourover",
@@ -22240,7 +22240,7 @@
     "icon": "sun",
     "setting": "indoors",
     "social": "solo",
-    "cost": "free",
+    "cost": "low",
     "setup": "prep",
     "session": "block",
     "learningCurve": "easy",
@@ -22457,7 +22457,7 @@
     "icon": "jar",
     "setting": "indoors",
     "social": "solo",
-    "cost": "free",
+    "cost": "low",
     "setup": "prep",
     "session": "block",
     "learningCurve": "easy",
@@ -22921,7 +22921,7 @@
       },
       {
         "label": "AmazingRibs Two-Zone Setup",
-        "url": "https://amazingribs.com/more-technique-and-science/grill-and-smoker-setup-and-firing/how-to-set-up-a-two-zone-fire/"
+        "url": "https://amazingribs.com/more-technique-and-science/grill-and-smoker-setup-and-firing/2-zone-setup/"
       }
     ],
     "related": [
@@ -23209,8 +23209,8 @@
         "url": "https://www.reddit.com/r/Cooking/"
       },
       {
-        "label": "Dinner party (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Dinner_party"
+        "label": "Hospitality (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hospitality"
       }
     ],
     "related": [
@@ -23644,8 +23644,8 @@
         "url": "https://www.reddit.com/r/mead/"
       },
       {
-        "label": "Mead Wiki (r/mead)",
-        "url": "https://meadmaking.wiki/"
+        "label": "GotMead",
+        "url": "https://gotmead.com/"
       }
     ],
     "related": [
@@ -37544,8 +37544,8 @@
         "url": "https://course.fast.ai/"
       },
       {
-        "label": "Kaggle Learn",
-        "url": "https://www.kaggle.com/learn"
+        "label": "Google ML Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
       }
     ],
     "related": [
@@ -43505,8 +43505,8 @@
         "url": "https://en.wikipedia.org/wiki/Grafting"
       },
       {
-        "label": "RHS — Grafting",
-        "url": "https://www.rhs.org.uk/propagation/grafting"
+        "label": "RHS — Plant Propagation",
+        "url": "https://www.rhs.org.uk/propagation"
       }
     ],
     "related": [
@@ -45109,8 +45109,8 @@
     ],
     "resources": [
       {
-        "label": "John Muir Laws — Nature Journaling",
-        "url": "https://johnmuirlaws.com/nature-journaling-starting-points/"
+        "label": "Wild Wonder Foundation",
+        "url": "https://wildwonder.org/"
       },
       {
         "label": "r/naturejournaling",
@@ -46134,8 +46134,8 @@
     ],
     "resources": [
       {
-        "label": "Saltwater fishing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Saltwater_fishing"
+        "label": "Surf fishing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Surf_fishing"
       },
       {
         "label": "r/SurfFishing",
@@ -46353,8 +46353,8 @@
     ],
     "resources": [
       {
-        "label": "RHS — Soft Fruit",
-        "url": "https://www.rhs.org.uk/fruit/soft-fruit"
+        "label": "RHS — Growing Fruit",
+        "url": "https://www.rhs.org.uk/fruit"
       },
       {
         "label": "r/gardening",
@@ -49218,8 +49218,8 @@
         "url": "https://www.reddit.com/r/PourPainting/"
       },
       {
-        "label": "Acrylic pouring (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Fluid_art"
+        "label": "Action painting (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Action_painting"
       }
     ],
     "related": [
@@ -54172,7 +54172,7 @@
     "icon": "activity",
     "setting": "indoors",
     "social": "either",
-    "cost": "low",
+    "cost": "moderate",
     "setup": "quick",
     "session": "block",
     "learningCurve": "steep",
@@ -54245,7 +54245,7 @@
     "icon": "move",
     "setting": "indoors",
     "social": "group",
-    "cost": "low",
+    "cost": "moderate",
     "setup": "quick",
     "session": "block",
     "learningCurve": "moderate",
@@ -54391,7 +54391,7 @@
     "icon": "heart-pulse",
     "setting": "indoors",
     "social": "group",
-    "cost": "free",
+    "cost": "low",
     "setup": "quick",
     "session": "block",
     "learningCurve": "steep",
@@ -54828,7 +54828,7 @@
     "icon": "move",
     "setting": "indoors",
     "social": "group",
-    "cost": "free",
+    "cost": "low",
     "setup": "quick",
     "session": "block",
     "learningCurve": "moderate",
@@ -55451,7 +55451,7 @@
       },
       {
         "label": "Breakdancing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Breaking_(dance)"
+        "url": "https://en.wikipedia.org/wiki/Breakdancing"
       }
     ],
     "related": [
@@ -56477,8 +56477,8 @@
         "url": "https://www.reddit.com/r/djing/"
       },
       {
-        "label": "r/DJSetups",
-        "url": "https://www.reddit.com/r/DJSetups/"
+        "label": "Mixxx (Free DJ Software)",
+        "url": "https://mixxx.org/"
       }
     ],
     "related": [
@@ -57761,7 +57761,7 @@
     "icon": "zap",
     "setting": "indoors",
     "social": "group",
-    "cost": "low",
+    "cost": "moderate",
     "setup": "quick",
     "session": "block",
     "learningCurve": "moderate",
@@ -58999,7 +58999,7 @@
     "icon": "dumbbell",
     "setting": "indoors",
     "social": "either",
-    "cost": "free",
+    "cost": "moderate",
     "setup": "quick",
     "session": "block",
     "learningCurve": "steep",
@@ -65337,7 +65337,7 @@
     "icon": "swords",
     "setting": "indoors",
     "social": "group",
-    "cost": "low",
+    "cost": "moderate",
     "setup": "prep",
     "session": "block",
     "learningCurve": "steep",
@@ -66359,7 +66359,7 @@
     "icon": "circle-dot",
     "setting": "indoors",
     "social": "either",
-    "cost": "free",
+    "cost": "low",
     "setup": "quick",
     "session": "block",
     "learningCurve": "easy",
@@ -66651,7 +66651,7 @@
     "icon": "mountain",
     "setting": "hybrid",
     "social": "group",
-    "cost": "low",
+    "cost": "moderate",
     "setup": "prep",
     "session": "block",
     "learningCurve": "moderate",
