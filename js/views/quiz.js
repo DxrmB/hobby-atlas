@@ -36,7 +36,7 @@ export function renderQuizView(container, draft, allHobbies, state) {
       <header class="view-bar">
         <div class="view-bar-title">
           <h1>Match Quiz</h1>
-          <span class="view-bar-meta tabular">Scores ${allHobbies.length} hobbies across 7 criteria</span>
+          <span class="view-bar-meta">Weighted match across your preferences</span>
         </div>
         <div class="view-bar-actions">
           ${state.quiz ? `<button class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear profile</button>` : ""}

@@ -45,7 +45,7 @@ function renderDomainCoverageHtml(allHobbies, state) {
       <button type="button" class="domain-cov-row" data-bench-domain="${escapeHtml(dom)}">
         <span class="domain-cov-name"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</span>
         <span class="domain-cov-track"><span class="domain-cov-fill" style="width:${pct}%;background:${meta.color}"></span></span>
-        <span class="hairline-meta tabular">${triedCount}/${items.length}${starCount ? ` · ★${starCount}` : ""}${mins ? ` · ${mins}m` : ""}</span>
+        <span class="hairline-meta tabular">${pct}%${starCount ? ` · ★${starCount}` : ""}${mins ? ` · ${mins}m` : ""}</span>
       </button>`;
   }).join("");
 }

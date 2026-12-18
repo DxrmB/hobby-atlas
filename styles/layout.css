@@ -427,7 +427,7 @@
 .hobby-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
-  gap: var(--space-6) var(--space-4);
+  gap: var(--space-4);
 }
 .hobby-grid.compact { grid-template-columns: 1fr; gap: 6px; }
 

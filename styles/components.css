@@ -304,130 +304,39 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   border-color: var(--accent);
 }
 
-.card-cover {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(110% 80% at var(--x, 30%) var(--y, 20%), color-mix(in srgb, var(--c, var(--accent-raw)) var(--cover-glow), transparent), transparent 62%),
-    radial-gradient(90% 70% at var(--x2, 75%) var(--y2, 90%), color-mix(in srgb, var(--c, var(--accent-raw)) 32%, transparent), transparent 65%),
-    var(--cover-base);
-  border-bottom: 1px solid var(--border);
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
 }
-
-.card-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(to bottom, rgba(20, 14, 10, 0.16), transparent 40%, rgba(20, 14, 10, 0.25));
-  pointer-events: none;
-}
-
-.cover-glyph {
-  position: absolute;
-  right: -4%;
-  bottom: -14%;
-  z-index: 0;
-  font-family: var(--font-display);
-  font-size: 7.5rem;
-  line-height: 1;
-  color: color-mix(in srgb, var(--c, var(--accent-raw)) 35%, transparent);
-  user-select: none;
-  pointer-events: none;
-}
-
-.cover-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
-}
-.card:hover .cover-img { transform: scale(1.03); }
-.card-cover:has(.cover-img) .cover-glyph { display: none; }
-
-.card-cover .card-domain {
-  position: absolute;
-  top: 9px;
-  left: 9px;
-  z-index: 1;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--text);
-  max-width: calc(100% - 18px);
+.card-top .card-domain {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.cover-badges {
-  position: absolute;
-  left: 9px;
-  bottom: 9px;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  max-width: calc(100% - 18px);
+.card-top .badge-match {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 0.66rem;
 }
-.cover-badges .badge {
-  background: var(--glass);
-  border-color: var(--glass-border);
-  color: var(--text);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.cover-badges .badge-free { color: var(--ok); }
-.cover-badges .badge-match { color: var(--accent); }
 
 .card-actions {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 2px;
-  padding: 2px;
-  border-radius: var(--radius-md);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  transform: translateY(-2px);
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  padding: 3px 8px;
+  border-top: 1px solid var(--border);
+  background: transparent;
 }
-.card-actions .icon-btn { width: 26px; height: 26px; font-size: 0.82rem; color: var(--text); }
-.card:hover .card-actions,
-.card:focus-within .card-actions,
-.card-actions:has(.starred, .tried, .compared) {
-  opacity: 1;
-  transform: none;
-}
-@media (hover: none) { .card-actions { opacity: 1; transform: none; } }
+.card-actions .icon-btn { width: 28px; height: 28px; font-size: 0.82rem; color: var(--muted); }
 @media (max-width: 760px) {
   .hobby-grid:not(.compact) .card-actions {
-    position: static;
-    order: 2;
-    opacity: 1;
-    transform: none;
-    background: transparent;
-    border: none;
-    border-top: 1px solid var(--border);
-    border-radius: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    padding: 4px 8px;
     justify-content: space-between;
+    padding: 4px 8px;
   }
   .hobby-grid:not(.compact) .card-actions .icon-btn {
     width: 34px;
@@ -435,7 +344,6 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
     min-width: 34px;
     min-height: 34px;
     font-size: 0.9rem;
-    color: var(--muted);
   }
 }
 
@@ -498,6 +406,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   font-size: 0.72rem;
 }
 .card-meta .badge + .badge::before { content: "·"; margin-right: 5px; opacity: 0.55; }
+.card-meta .badge-free { color: var(--ok); }
 
 .card-reason {
   font-family: var(--font-mono);
@@ -535,18 +444,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   box-shadow: inset 3px 0 0 var(--accent);
 }
 .hobby-grid.compact .card:hover { transform: none; background: var(--surface-2); box-shadow: none; }
-.hobby-grid.compact .card-cover {
-  width: 34px;
-  height: 34px;
-  aspect-ratio: auto;
-  border-radius: 6px;
-  border-bottom: none;
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.hobby-grid.compact .card-cover .card-domain,
-.hobby-grid.compact .cover-badges { display: none; }
-.hobby-grid.compact .cover-glyph { font-size: 2rem; right: -3px; bottom: -7px; }
+.hobby-grid.compact .card-top { display: none; }
 .hobby-grid.compact .card-body {
   flex: 1;
   flex-direction: row;
@@ -567,16 +465,10 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 .hobby-grid.compact .card-meta { margin: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
 .hobby-grid.compact .card-reason { display: none; }
 .hobby-grid.compact .card-actions {
-  position: static;
-  opacity: 1;
-  transform: none;
-  background: transparent;
-  border-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  border-top: none;
+  padding: 0;
   order: 3;
 }
-.hobby-grid.compact .card-actions .icon-btn { color: var(--muted); }
 
 /* Table layout */
 .table-wrap {
@@ -1040,11 +932,6 @@ dialog.cmd-modal {
   margin-bottom: 14px;
 }
 
-.drawer-photo { margin: 0; flex-shrink: 0; }
-.drawer-photo img { position: static; display: block; aspect-ratio: 16 / 9; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
-.drawer-photo figcaption { margin-top: 6px; font-size: 0.74rem; color: var(--muted); }
-.triage-photo { margin: -26px -26px 0; height: 215px; position: relative; border-bottom: 1px solid var(--border); }
-.triage-photo:empty { display: none; }
 .photo-note { margin: 12px 0 0; text-align: center; font-size: 0.76rem; color: var(--muted); }
 
 .shortcut-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }

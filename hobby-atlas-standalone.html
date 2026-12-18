@@ -645,7 +645,7 @@ kbd {
 .hobby-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
-  gap: var(--space-6) var(--space-4);
+  gap: var(--space-4);
 }
 .hobby-grid.compact { grid-template-columns: 1fr; gap: 6px; }
 
@@ -1055,130 +1055,39 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   border-color: var(--accent);
 }
 
-.card-cover {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  isolation: isolate;
-  background:
-    radial-gradient(110% 80% at var(--x, 30%) var(--y, 20%), color-mix(in srgb, var(--c, var(--accent-raw)) var(--cover-glow), transparent), transparent 62%),
-    radial-gradient(90% 70% at var(--x2, 75%) var(--y2, 90%), color-mix(in srgb, var(--c, var(--accent-raw)) 32%, transparent), transparent 65%),
-    var(--cover-base);
-  border-bottom: 1px solid var(--border);
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
 }
-
-.card-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(to bottom, rgba(20, 14, 10, 0.16), transparent 40%, rgba(20, 14, 10, 0.25));
-  pointer-events: none;
-}
-
-.cover-glyph {
-  position: absolute;
-  right: -4%;
-  bottom: -14%;
-  z-index: 0;
-  font-family: var(--font-display);
-  font-size: 7.5rem;
-  line-height: 1;
-  color: color-mix(in srgb, var(--c, var(--accent-raw)) 35%, transparent);
-  user-select: none;
-  pointer-events: none;
-}
-
-.cover-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
-}
-.card:hover .cover-img { transform: scale(1.03); }
-.card-cover:has(.cover-img) .cover-glyph { display: none; }
-
-.card-cover .card-domain {
-  position: absolute;
-  top: 9px;
-  left: 9px;
-  z-index: 1;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--text);
-  max-width: calc(100% - 18px);
+.card-top .card-domain {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.cover-badges {
-  position: absolute;
-  left: 9px;
-  bottom: 9px;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  max-width: calc(100% - 18px);
+.card-top .badge-match {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 0.66rem;
 }
-.cover-badges .badge {
-  background: var(--glass);
-  border-color: var(--glass-border);
-  color: var(--text);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.cover-badges .badge-free { color: var(--ok); }
-.cover-badges .badge-match { color: var(--accent); }
 
 .card-actions {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 2px;
-  padding: 2px;
-  border-radius: var(--radius-md);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  transform: translateY(-2px);
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  padding: 3px 8px;
+  border-top: 1px solid var(--border);
+  background: transparent;
 }
-.card-actions .icon-btn { width: 26px; height: 26px; font-size: 0.82rem; color: var(--text); }
-.card:hover .card-actions,
-.card:focus-within .card-actions,
-.card-actions:has(.starred, .tried, .compared) {
-  opacity: 1;
-  transform: none;
-}
-@media (hover: none) { .card-actions { opacity: 1; transform: none; } }
+.card-actions .icon-btn { width: 28px; height: 28px; font-size: 0.82rem; color: var(--muted); }
 @media (max-width: 760px) {
   .hobby-grid:not(.compact) .card-actions {
-    position: static;
-    order: 2;
-    opacity: 1;
-    transform: none;
-    background: transparent;
-    border: none;
-    border-top: 1px solid var(--border);
-    border-radius: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    padding: 4px 8px;
     justify-content: space-between;
+    padding: 4px 8px;
   }
   .hobby-grid:not(.compact) .card-actions .icon-btn {
     width: 34px;
@@ -1186,7 +1095,6 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
     min-width: 34px;
     min-height: 34px;
     font-size: 0.9rem;
-    color: var(--muted);
   }
 }
 
@@ -1249,6 +1157,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   font-size: 0.72rem;
 }
 .card-meta .badge + .badge::before { content: "·"; margin-right: 5px; opacity: 0.55; }
+.card-meta .badge-free { color: var(--ok); }
 
 .card-reason {
   font-family: var(--font-mono);
@@ -1286,18 +1195,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   box-shadow: inset 3px 0 0 var(--accent);
 }
 .hobby-grid.compact .card:hover { transform: none; background: var(--surface-2); box-shadow: none; }
-.hobby-grid.compact .card-cover {
-  width: 34px;
-  height: 34px;
-  aspect-ratio: auto;
-  border-radius: 6px;
-  border-bottom: none;
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.hobby-grid.compact .card-cover .card-domain,
-.hobby-grid.compact .cover-badges { display: none; }
-.hobby-grid.compact .cover-glyph { font-size: 2rem; right: -3px; bottom: -7px; }
+.hobby-grid.compact .card-top { display: none; }
 .hobby-grid.compact .card-body {
   flex: 1;
   flex-direction: row;
@@ -1318,16 +1216,10 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 .hobby-grid.compact .card-meta { margin: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
 .hobby-grid.compact .card-reason { display: none; }
 .hobby-grid.compact .card-actions {
-  position: static;
-  opacity: 1;
-  transform: none;
-  background: transparent;
-  border-color: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  border-top: none;
+  padding: 0;
   order: 3;
 }
-.hobby-grid.compact .card-actions .icon-btn { color: var(--muted); }
 
 /* Table layout */
 .table-wrap {
@@ -1791,11 +1683,6 @@ dialog.cmd-modal {
   margin-bottom: 14px;
 }
 
-.drawer-photo { margin: 0; flex-shrink: 0; }
-.drawer-photo img { position: static; display: block; aspect-ratio: 16 / 9; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
-.drawer-photo figcaption { margin-top: 6px; font-size: 0.74rem; color: var(--muted); }
-.triage-photo { margin: -26px -26px 0; height: 215px; position: relative; border-bottom: 1px solid var(--border); }
-.triage-photo:empty { display: none; }
 .photo-note { margin: 12px 0 0; text-align: center; font-size: 0.76rem; color: var(--muted); }
 
 .shortcut-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
@@ -2183,12 +2070,12 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
         <span>Hobby Atlas</span>
       </div>
       <nav class="mode-nav" aria-label="Primary Views">
-        <button class="nav-tab active" data-view-tab="explore">Explore <span id="badge-explore" class="nav-pill">0</span></button>
-        <button class="nav-tab" data-view-tab="triage">Triage <span id="badge-triage" class="nav-pill">0</span></button>
+        <button class="nav-tab active" data-view-tab="explore">Explore</button>
+        <button class="nav-tab" data-view-tab="triage">Triage</button>
         <button class="nav-tab" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
-        <button class="nav-tab" data-view-tab="interests">Interests <span id="badge-interests" class="nav-pill">—</span></button>
-        <button class="nav-tab" data-view-tab="directory">Directory <span id="badge-directory" class="nav-pill">—</span></button>
+        <button class="nav-tab" data-view-tab="interests">Interests</button>
+        <button class="nav-tab" data-view-tab="directory">Directory</button>
       </nav>
     </div>
     <div class="topbar-right">
@@ -2210,14 +2097,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
         <div class="view-bar explore-view-bar">
           <div class="view-bar-title">
             <h1>Explore</h1>
-            <span id="hero-eyebrow" class="sr-only">Active hobbies · 8 domains · stored locally</span>
-            <div id="hero-stats" class="inline-stats tabular" aria-label="Catalog counts">
-              <span><strong id="stat-total">—</strong> active</span>
-              <span class="dot-sep" aria-hidden="true">·</span>
-              <span><strong id="stat-free">—</strong> free</span>
-              <span class="dot-sep" aria-hidden="true">·</span>
-              <span><strong id="stat-quick">—</strong> ≤3m setup</span>
-            </div>
+            <span id="hero-eyebrow" class="sr-only">Stored locally</span>
           </div>
           <div class="view-bar-actions">
             <div class="search-wrap view-search">
@@ -2235,7 +2115,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
         <aside id="filter-rail" class="filter-rail" aria-label="Faceted Filters">
           <div class="rail-head"><h2>Filters</h2><button id="reset-all-filters" class="btn btn-ghost btn-sm">Clear all</button></div>
           <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All 8 Domains</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All Domains</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
@@ -2251,9 +2131,6 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
 
         <div class="explore-content">
           <div class="toolbar-row">
-            <div class="meta-strip">
-              <span id="results-meta" class="tabular">Loading catalog...</span>
-            </div>
             <div class="toolbar-controls">
               <button id="mobile-filter-btn" class="btn mobile-filter-btn">Filters</button>
               <select id="sort-select" class="select-inline select-compact" aria-label="Sort by">
@@ -13211,14 +13088,6 @@ function safeUrl(url) {
   } catch { return ""; }
 }
 function domainColor(domain) { return DOMAIN_META[domain]?.color || "var(--accent)"; }
-function coverStyle(h) {
-  let n = 7;
-  for (const ch of String(h.id)) n = (n * 31 + ch.charCodeAt(0)) >>> 0;
-  const x = 12 + (n % 62), y = 8 + ((n >>> 6) % 46);
-  return `--c:${domainColor(h.domain)};--x:${x}%;--y:${y}%;--x2:${100 - x}%;--y2:${100 - y + 10}%`;
-}
-function coverGlyph(h) { return escapeHtml(String(h.name || "?").trim().charAt(0).toUpperCase()); }
-function coverImg() { return ""; }
 function formatSession(range) { return Array.isArray(range) && range.length >= 2 ? `${range[0]}–${range[1]}m` : "10–30m"; }
 function formatTimer(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));
@@ -13749,19 +13618,11 @@ function renderPresets(container, activePresetId, savedPresets = []) {
   ).join("");
   container.innerHTML = builtInHtml + savedHtml + `<button class="btn btn-ghost btn-sm" id="reset-filters-inline">Reset</button>`;
 }
-function renderDomainStrip(container, allHobbies, state, activeDomain) {
+function renderDomainStrip(container, _allHobbies, _state, activeDomain) {
   if (!container) return;
-  const counts = new Map();
-  let activeTotal = 0;
-  for (const h of allHobbies) {
-    if (state.dismissed.includes(h.id)) continue;
-    activeTotal += 1;
-    counts.set(h.domain, (counts.get(h.domain) || 0) + 1);
-  }
-  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all">All domains <span class="tabular" style="opacity:.65">${activeTotal}</span></button>`;
+  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all">All domains</button>`;
   const domChips = Object.entries(DOMAIN_META).map(([dom, meta]) => {
-    const n = counts.get(dom) || 0;
-    return `<button class="chip ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)} <span class="tabular" style="opacity:.65">${n}</span></button>`;
+    return `<button class="chip ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</button>`;
   }).join("");
   container.innerHTML = allChip + domChips;
 }
@@ -13773,7 +13634,7 @@ function renderTagCloud(container, allHobbies, state, activeTag) {
   }
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 42);
   container.innerHTML = top.map(
-    ([tag, count]) => `<button class="chip ${activeTag === tag ? "active" : ""}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)} <span class="tabular" style="opacity:.65">${count}</span></button>`
+    ([tag]) => `<button class="chip ${activeTag === tag ? "active" : ""}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`
   ).join("");
 }
 function renderActiveFilterPills(container, filters, allHobbies = []) {
@@ -13818,30 +13679,29 @@ function renderCardHtml(item, state) {
 
   return `
     <article class="card ${isStarred ? "shortlisted" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-      <div class="card-cover" style="${coverStyle(h)}">
-        <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>${coverImg(h)}
-        <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
-        <div class="cover-badges">${matchBadge}${h.cost === "free" ? costBadge : ""}</div>
-      </div>
-      <div class="card-actions">
-        <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
-        <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
-        <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
-        <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
-      </div>
       <div class="card-body">
+        <div class="card-top">
+          <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
+          ${matchBadge}
+        </div>
         <div class="card-heading">
           <h3 class="card-title">${escapeHtml(h.name)}</h3>
           <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
         ${reasonBanner}
         <div class="card-meta">
-          ${h.cost === "free" ? "" : costBadge}
+          ${costBadge}
           <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
           <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
           <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
           ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
         </div>
+      </div>
+      <div class="card-actions">
+        <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
+        <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
+        <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
+        <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
       </div>
     </article>`;
 }
@@ -13937,10 +13797,7 @@ function renderDetailDrawer(hobby, allHobbies, state, timerState) {
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
 
-  const photoHtml = "";
-
   bodyEl.innerHTML = `
-    ${photoHtml}
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
       <div class="spec-box"><div class="spec-k">Cost</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>
@@ -14070,7 +13927,7 @@ function renderTriageView(container, filteredItems, allHobbies, state, hasActive
         <header class="view-bar triage-bar">
           <div class="view-bar-title">
             <h1>Triage</h1>
-            <span class="view-bar-meta tabular">${decided} / ${totalPool} sorted (${pct}%)</span>
+            <span class="view-bar-meta tabular">${pct}% sorted</span>
           </div>
           <div class="view-bar-actions">
             ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
@@ -14105,7 +13962,7 @@ function renderTriageView(container, filteredItems, allHobbies, state, hasActive
       <header class="view-bar triage-bar">
         <div class="view-bar-title">
           <h1>Triage</h1>
-          <span class="view-bar-meta tabular">${queue.length} left · ${decided}/${totalPool} sorted (${pct}%)</span>
+          <span class="view-bar-meta tabular">${pct}% sorted</span>
         </div>
         <div class="view-bar-actions">
           ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
@@ -14117,7 +13974,6 @@ function renderTriageView(container, filteredItems, allHobbies, state, hasActive
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="triage-stage">
         <article id="triage-card" class="triage-card" data-triage-id="${escapeHtml(current.id)}">
-          <div class="triage-photo">${coverImg(current)}</div>
           <div class="triage-top-line">
             <span class="card-domain"><span class="domain-dot" style="background:${domainColor(current.domain)}"></span>${escapeHtml(current.domain)}</span>
             <span class="triage-meta-inline tabular">${metaItems.join(' <span class="dot-sep">·</span> ')}</span>
@@ -14181,7 +14037,7 @@ function renderQuizView(container, draft, allHobbies, state) {
       <header class="view-bar">
         <div class="view-bar-title">
           <h1>Match Quiz</h1>
-          <span class="view-bar-meta tabular">Scores ${allHobbies.length} hobbies across 7 criteria</span>
+          <span class="view-bar-meta">Weighted match across your preferences</span>
         </div>
         <div class="view-bar-actions">
           ${state.quiz ? `<button class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear profile</button>` : ""}
@@ -14268,7 +14124,7 @@ function renderDomainCoverageHtml(allHobbies, state) {
       <button type="button" class="domain-cov-row" data-bench-domain="${escapeHtml(dom)}">
         <span class="domain-cov-name"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</span>
         <span class="domain-cov-track"><span class="domain-cov-fill" style="width:${pct}%;background:${meta.color}"></span></span>
-        <span class="hairline-meta tabular">${triedCount}/${items.length}${starCount ? ` · ★${starCount}` : ""}${mins ? ` · ${mins}m` : ""}</span>
+        <span class="hairline-meta tabular">${pct}%${starCount ? ` · ★${starCount}` : ""}${mins ? ` · ${mins}m` : ""}</span>
       </button>`;
   }).join("");
 }
@@ -14655,7 +14511,7 @@ function renderInterestsResults(root, data, f, state) {
   const layout = f.layout === "grid" ? "grid" : "list";
 
   if (summaryEl) {
-    summaryEl.textContent = `${items.length} of ${activeCount} active · ${is.following.length} following · ${is.curious.length} curious`;
+    summaryEl.textContent = `${is.following.length} following · ${is.curious.length} curious`;
   }
   if (gridEl) {
     if (layout === "grid") {
@@ -14675,7 +14531,6 @@ function renderInterestsResults(root, data, f, state) {
             <div class="hairline-group-head">
               <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
               <h3>${escapeHtml(theme?.name || tid)}</h3>
-              <span class="hairline-group-count tabular">${list.length}</span>
             </div>
             <div class="hairline-list">
               ${list.map((it) => renderInterestRowHtml(it, themeMap, state, false)).join("")}
@@ -14714,11 +14569,10 @@ function renderInterestsView(root, data, f, state) {
   };
 
   const themeChips = [
-    `<button type="button" class="chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All <span class="chip-count tabular">${activeCount}</span></button>`,
+    `<button type="button" class="chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All</button>`,
     ...data.themes.map((t) => {
-      const cnt = data.interests.filter((it) => it.theme === t.id && !dismissedSet.has(it.id)).length;
       const active = f.theme === t.id;
-      return `<button type="button" class="chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)} <span class="chip-count tabular">${cnt}</span></button>`;
+      return `<button type="button" class="chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)}</button>`;
     }),
   ].join("");
 
@@ -14733,7 +14587,7 @@ function renderInterestsView(root, data, f, state) {
       <header class="view-bar">
         <div class="view-bar-title">
           <h1>Interests</h1>
-          <span class="view-bar-meta tabular">${activeCount} topics · ${data.themes.length} themes · passive curiosity</span>
+          <span class="view-bar-meta">Passive curiosity &amp; rabbit holes</span>
         </div>
         <div class="view-bar-actions">
           <div class="search-wrap view-search">
@@ -15005,10 +14859,9 @@ function costBarsHtml(dir, items, activeTier) {
   return dir.tiers.map((t) => {
     const n = counts.get(t.id) || 0;
     const pct = Math.round((n / max) * 100);
-    return `<button type="button" class="dir-bar ${activeTier === t.id ? "active" : ""}" data-dir-tier="${escapeHtml(t.id)}" aria-pressed="${activeTier === t.id}" title="${n} hobbies · ${escapeHtml(t.label)}">
+    return `<button type="button" class="dir-bar ${activeTier === t.id ? "active" : ""}" data-dir-tier="${escapeHtml(t.id)}" aria-pressed="${activeTier === t.id}" title="${escapeHtml(t.label)}">
       <span class="dir-bar-row">
         <span class="dir-bar-l">${escapeHtml(t.label)}</span>
-        <span class="dir-bar-n tabular">${n}</span>
       </span>
       <span class="dir-bar-track"><span class="dir-bar-fill" style="width:${Math.max(pct, n ? 4 : 0)}%"></span></span>
     </button>`;
@@ -15075,7 +14928,7 @@ function renderDirectoryResults(container, dir, filters, state) {
     bars.innerHTML = costBarsHtml(dir, barItems, filters.tier);
   }
   const summary = container.querySelector("[data-dir-summary]");
-  if (summary) summary.textContent = `Showing ${shown.length} of ${items.length} hobbies`;
+  if (summary) summary.textContent = "";
   const grid = container.querySelector("[data-dir-grid]");
   if (grid) {
     if (!shown.length) {
@@ -15092,7 +14945,7 @@ function renderDirectoryResults(container, dir, filters, state) {
   const more = container.querySelector("[data-dir-more-wrap]");
   if (more) {
     more.innerHTML = items.length > shown.length
-      ? `<button type="button" class="btn btn-sm" data-dir-more>Show ${Math.min(DIRECTORY_PAGE_SIZE, items.length - shown.length)} more</button>`
+      ? `<button type="button" class="btn btn-sm" data-dir-more>Show more</button>`
       : "";
   }
 }
@@ -15101,13 +14954,12 @@ function renderDirectoryView(container, dir, filters, state) {
     container.innerHTML = `<div class="empty-state">Loading the directory…</div>`;
     return;
   }
-  const s = dir.stats;
   const layout = filters.layout === "grid" ? "grid" : "list";
   const personaChips = dir.personas.map((p) =>
     `<button type="button" class="chip ${filters.persona === p.name ? "active" : ""}" data-dir-persona="${escapeHtml(p.name)}">${escapeHtml(p.name.replace(/^The /, ""))}</button>`
   ).join("");
   const catChips = dir.categories.map((c) =>
-    `<button type="button" class="chip ${filters.cats.includes(c.id) ? "active" : ""}" data-dir-cat="${escapeHtml(c.id)}" title="${escapeHtml(c.description)}"><span class="domain-dot" style="background:${c.color}"></span>${escapeHtml(c.name)} <span class="tabular" style="opacity:.65">${c.count}</span></button>`
+    `<button type="button" class="chip ${filters.cats.includes(c.id) ? "active" : ""}" data-dir-cat="${escapeHtml(c.id)}" title="${escapeHtml(c.description)}"><span class="domain-dot" style="background:${c.color}"></span>${escapeHtml(c.name)}</button>`
   ).join("");
   // Cost bars reflect every filter except tier so they stay useful as a selector.
   const barItems = filterDirectory(dir, { ...filters, tier: null });
@@ -15119,12 +14971,12 @@ function renderDirectoryView(container, dir, filters, state) {
     <header class="view-bar">
       <div class="view-bar-title">
         <h1>Directory</h1>
-        <span class="view-bar-meta tabular">${s.count} hobbies · ${s.free} free · $${s.medianUsd} median · $${Math.round(s.meanUsd)} mean</span>
+        <span class="view-bar-meta">Browse by persona, category, or startup cost</span>
       </div>
       <div class="view-bar-actions">
         <div class="search-wrap view-search">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="dir-search" type="search" placeholder="Search ${s.count} hobbies…" value="${escapeHtml(filters.query)}" autocomplete="off" aria-label="Search the directory" />
+          <input id="dir-search" type="search" placeholder="Search directory…" value="${escapeHtml(filters.query)}" autocomplete="off" aria-label="Search the directory" />
           <kbd class="search-hint">/</kbd>
         </div>
         <button type="button" class="btn btn-sm" data-dir-random title="Jump to a random hobby from these results">Surprise me</button>
@@ -15537,32 +15389,14 @@ function renderAll() {
   const focusSel = captureFocusSelector();
   const catalog = allHobbies();
   const filtered = filterAndSortHobbies(catalog, state, filters);
-  const activePool = catalog.filter((h) => !state.dismissed.includes(h.id));
-  const remainingCount = activePool.length;
-  const triageQueue = getTriageQueue(filtered, state);
 
-  const elRem = document.getElementById("badge-explore");
-  const elTri = document.getElementById("badge-triage");
   const elBench = document.getElementById("badge-bench");
-  const elInt = document.getElementById("badge-interests");
   const elDis = document.getElementById("dismissed-count");
-  if (elRem) elRem.textContent = String(remainingCount);
-  if (elTri) elTri.textContent = String(triageQueue.length);
   if (elBench) elBench.textContent = String(state.shortlisted.length);
-  if (elInt && interestsData?.interests) {
-    const intDis = new Set(getInterestState(state).dismissed);
-    elInt.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-  }
   if (elDis) elDis.textContent = String(state.dismissed.length);
 
   const heroEyebrow = document.getElementById("hero-eyebrow");
-  if (heroEyebrow) heroEyebrow.textContent = `${catalog.length} hobbies · ${Object.keys(DOMAIN_META).length} domains · stored locally`;
-  const statTotal = document.getElementById("stat-total");
-  const statFree = document.getElementById("stat-free");
-  const statQuick = document.getElementById("stat-quick");
-  if (statTotal) statTotal.textContent = String(remainingCount);
-  if (statFree) statFree.textContent = String(activePool.filter((h) => h.cost === "free").length);
-  if (statQuick) statQuick.textContent = String(activePool.filter((h) => Number(h.setupMinutes) <= 3).length);
+  if (heroEyebrow) heroEyebrow.textContent = "Stored locally";
 
   syncFilterInputsFromState();
   syncFiltersToUrl(filters, activeView, openHobbyId);
@@ -15576,8 +15410,6 @@ function renderAll() {
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
     renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state);
-    const meta = document.getElementById("results-meta");
-    if (meta) meta.textContent = `Showing ${filtered.length} of ${remainingCount} active hobbies (${state.dismissed.length} dismissed)`;
   } else if (activeView === "triage") {
     renderTriageView(document.getElementById("triage-root"), filtered, catalog, state, hasActiveFilters(filters));
     bindTriageTouchGestures();
@@ -15602,11 +15434,6 @@ async function ensureInterestsLoaded() {
   if (interestsData || interestsLoading) return;
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
     return;
   }
   interestsLoading = true;
@@ -15614,11 +15441,6 @@ async function ensureInterestsLoaded() {
     const res = await fetch("./data/interests.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     interestsData = await res.json();
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
     if (activeView === "interests") renderInterestsView(document.getElementById("interests-root"), interestsData, interestFilters, state);
   } catch {
     const intRoot = document.getElementById("interests-root");
@@ -15634,18 +15456,11 @@ async function ensureDirectoryLoaded() {
   if (directoryData || directoryLoading) return;
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
   } else {
     ensureInterestsLoaded();
   }
   if (window.__DIRECTORY_DATA__ && Array.isArray(window.__DIRECTORY_DATA__.hobbies)) {
     directoryData = window.__DIRECTORY_DATA__;
-    const badge = document.getElementById("badge-directory");
-    if (badge) badge.textContent = String(directoryData.stats.count);
     return;
   }
   directoryLoading = true;
@@ -15653,8 +15468,6 @@ async function ensureDirectoryLoaded() {
     const res = await fetch("./data/directory.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     directoryData = await res.json();
-    const badge = document.getElementById("badge-directory");
-    if (badge) badge.textContent = String(directoryData.stats.count);
     if (activeView === "directory") renderDirectoryView(document.getElementById("directory-root"), directoryData, directoryFilters, state);
   } catch {
     const dirRoot = document.getElementById("directory-root");
@@ -16662,18 +16475,11 @@ async function init() {
   }
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
   } else {
     ensureInterestsLoaded();
   }
   if (window.__DIRECTORY_DATA__ && Array.isArray(window.__DIRECTORY_DATA__.hobbies)) {
     directoryData = window.__DIRECTORY_DATA__;
-    const badge = document.getElementById("badge-directory");
-    if (badge) badge.textContent = String(directoryData.stats.count);
   }
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));

@@ -23,12 +23,12 @@
         <span>Hobby Atlas</span>
       </div>
       <nav class="mode-nav" aria-label="Primary Views">
-        <button class="nav-tab active" data-view-tab="explore">Explore <span id="badge-explore" class="nav-pill">0</span></button>
-        <button class="nav-tab" data-view-tab="triage">Triage <span id="badge-triage" class="nav-pill">0</span></button>
+        <button class="nav-tab active" data-view-tab="explore">Explore</button>
+        <button class="nav-tab" data-view-tab="triage">Triage</button>
         <button class="nav-tab" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
-        <button class="nav-tab" data-view-tab="interests">Interests <span id="badge-interests" class="nav-pill">—</span></button>
-        <button class="nav-tab" data-view-tab="directory">Directory <span id="badge-directory" class="nav-pill">—</span></button>
+        <button class="nav-tab" data-view-tab="interests">Interests</button>
+        <button class="nav-tab" data-view-tab="directory">Directory</button>
       </nav>
     </div>
     <div class="topbar-right">
@@ -50,14 +50,7 @@
         <div class="view-bar explore-view-bar">
           <div class="view-bar-title">
             <h1>Explore</h1>
-            <span id="hero-eyebrow" class="sr-only">Active hobbies · 8 domains · stored locally</span>
-            <div id="hero-stats" class="inline-stats tabular" aria-label="Catalog counts">
-              <span><strong id="stat-total">—</strong> active</span>
-              <span class="dot-sep" aria-hidden="true">·</span>
-              <span><strong id="stat-free">—</strong> free</span>
-              <span class="dot-sep" aria-hidden="true">·</span>
-              <span><strong id="stat-quick">—</strong> ≤3m setup</span>
-            </div>
+            <span id="hero-eyebrow" class="sr-only">Stored locally</span>
           </div>
           <div class="view-bar-actions">
             <div class="search-wrap view-search">
@@ -75,7 +68,7 @@
         <aside id="filter-rail" class="filter-rail" aria-label="Faceted Filters">
           <div class="rail-head"><h2>Filters</h2><button id="reset-all-filters" class="btn btn-ghost btn-sm">Clear all</button></div>
           <div class="filter-group"><label class="filter-label" for="filter-status">Status</label><select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All 8 Domains</option></select></div>
+          <div class="filter-group"><label class="filter-label" for="filter-domain">Domain</label><select id="filter-domain"><option value="all">All Domains</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-cost">Budget</label><select id="filter-cost"><option value="all">Any Cost</option><option value="free">Strictly Free (€0)</option><option value="low-or-free">Free or Low (&lt;€30)</option><option value="moderate-or-less">Under €150</option><option value="low">Low Only (&lt;€30)</option><option value="moderate">Moderate Only</option><option value="high">High Only (€150+)</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-gear">Gear</label><select id="filter-gear"><option value="all">Any Gear</option><option value="none">No Gear Needed</option><option value="everyday">Everyday / Pen &amp; Paper</option><option value="digital">Computer / Phone</option><option value="dedicated">Starter Gear</option></select></div>
           <div class="filter-group"><label class="filter-label" for="filter-setting">Setting</label><select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select></div>
@@ -91,9 +84,6 @@
 
         <div class="explore-content">
           <div class="toolbar-row">
-            <div class="meta-strip">
-              <span id="results-meta" class="tabular">Loading catalog...</span>
-            </div>
             <div class="toolbar-controls">
               <button id="mobile-filter-btn" class="btn mobile-filter-btn">Filters</button>
               <select id="sort-select" class="select-inline select-compact" aria-label="Sort by">

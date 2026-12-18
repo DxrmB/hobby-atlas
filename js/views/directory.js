@@ -119,10 +119,9 @@ function costBarsHtml(dir, items, activeTier) {
   return dir.tiers.map((t) => {
     const n = counts.get(t.id) || 0;
     const pct = Math.round((n / max) * 100);
-    return `<button type="button" class="dir-bar ${activeTier === t.id ? "active" : ""}" data-dir-tier="${escapeHtml(t.id)}" aria-pressed="${activeTier === t.id}" title="${n} hobbies · ${escapeHtml(t.label)}">
+    return `<button type="button" class="dir-bar ${activeTier === t.id ? "active" : ""}" data-dir-tier="${escapeHtml(t.id)}" aria-pressed="${activeTier === t.id}" title="${escapeHtml(t.label)}">
       <span class="dir-bar-row">
         <span class="dir-bar-l">${escapeHtml(t.label)}</span>
-        <span class="dir-bar-n tabular">${n}</span>
       </span>
       <span class="dir-bar-track"><span class="dir-bar-fill" style="width:${Math.max(pct, n ? 4 : 0)}%"></span></span>
     </button>`;
@@ -190,7 +189,7 @@ export function renderDirectoryResults(container, dir, filters, state) {
     bars.innerHTML = costBarsHtml(dir, barItems, filters.tier);
   }
   const summary = container.querySelector("[data-dir-summary]");
-  if (summary) summary.textContent = `Showing ${shown.length} of ${items.length} hobbies`;
+  if (summary) summary.textContent = "";
   const grid = container.querySelector("[data-dir-grid]");
   if (grid) {
     if (!shown.length) {
@@ -207,7 +206,7 @@ export function renderDirectoryResults(container, dir, filters, state) {
   const more = container.querySelector("[data-dir-more-wrap]");
   if (more) {
     more.innerHTML = items.length > shown.length
-      ? `<button type="button" class="btn btn-sm" data-dir-more>Show ${Math.min(DIRECTORY_PAGE_SIZE, items.length - shown.length)} more</button>`
+      ? `<button type="button" class="btn btn-sm" data-dir-more>Show more</button>`
       : "";
   }
 }
@@ -217,13 +216,12 @@ export function renderDirectoryView(container, dir, filters, state) {
     container.innerHTML = `<div class="empty-state">Loading the directory…</div>`;
     return;
   }
-  const s = dir.stats;
   const layout = filters.layout === "grid" ? "grid" : "list";
   const personaChips = dir.personas.map((p) =>
     `<button type="button" class="chip ${filters.persona === p.name ? "active" : ""}" data-dir-persona="${escapeHtml(p.name)}">${escapeHtml(p.name.replace(/^The /, ""))}</button>`
   ).join("");
   const catChips = dir.categories.map((c) =>
-    `<button type="button" class="chip ${filters.cats.includes(c.id) ? "active" : ""}" data-dir-cat="${escapeHtml(c.id)}" title="${escapeHtml(c.description)}"><span class="domain-dot" style="background:${c.color}"></span>${escapeHtml(c.name)} <span class="tabular" style="opacity:.65">${c.count}</span></button>`
+    `<button type="button" class="chip ${filters.cats.includes(c.id) ? "active" : ""}" data-dir-cat="${escapeHtml(c.id)}" title="${escapeHtml(c.description)}"><span class="domain-dot" style="background:${c.color}"></span>${escapeHtml(c.name)}</button>`
   ).join("");
   // Cost bars reflect every filter except tier so they stay useful as a selector.
   const barItems = filterDirectory(dir, { ...filters, tier: null });
@@ -235,12 +233,12 @@ export function renderDirectoryView(container, dir, filters, state) {
     <header class="view-bar">
       <div class="view-bar-title">
         <h1>Directory</h1>
-        <span class="view-bar-meta tabular">${s.count} hobbies · ${s.free} free · $${s.medianUsd} median · $${Math.round(s.meanUsd)} mean</span>
+        <span class="view-bar-meta">Browse by persona, category, or startup cost</span>
       </div>
       <div class="view-bar-actions">
         <div class="search-wrap view-search">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="dir-search" type="search" placeholder="Search ${s.count} hobbies…" value="${escapeHtml(filters.query)}" autocomplete="off" aria-label="Search the directory" />
+          <input id="dir-search" type="search" placeholder="Search directory…" value="${escapeHtml(filters.query)}" autocomplete="off" aria-label="Search the directory" />
           <kbd class="search-hint">/</kbd>
         </div>
         <button type="button" class="btn btn-sm" data-dir-random title="Jump to a random hobby from these results">Surprise me</button>

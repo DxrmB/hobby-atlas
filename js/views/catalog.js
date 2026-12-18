@@ -1,6 +1,6 @@
 import {
   DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS, COMMITMENT_LABELS, GEAR_LABELS,
-  escapeHtml, safeUrl, domainColor, coverStyle, coverGlyph, coverImg, formatSession, formatTimer, formatShortDate,
+  escapeHtml, safeUrl, domainColor, formatSession, formatTimer, formatShortDate,
 } from "../utils.js";
 import { QUICK_PRESETS } from "../engine.js";
 
@@ -14,19 +14,11 @@ export function renderPresets(container, activePresetId, savedPresets = []) {
   container.innerHTML = builtInHtml + savedHtml + `<button class="btn btn-ghost btn-sm" id="reset-filters-inline">Reset</button>`;
 }
 
-export function renderDomainStrip(container, allHobbies, state, activeDomain) {
+export function renderDomainStrip(container, _allHobbies, _state, activeDomain) {
   if (!container) return;
-  const counts = new Map();
-  let activeTotal = 0;
-  for (const h of allHobbies) {
-    if (state.dismissed.includes(h.id)) continue;
-    activeTotal += 1;
-    counts.set(h.domain, (counts.get(h.domain) || 0) + 1);
-  }
-  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all">All domains <span class="tabular" style="opacity:.65">${activeTotal}</span></button>`;
+  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all">All domains</button>`;
   const domChips = Object.entries(DOMAIN_META).map(([dom, meta]) => {
-    const n = counts.get(dom) || 0;
-    return `<button class="chip ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)} <span class="tabular" style="opacity:.65">${n}</span></button>`;
+    return `<button class="chip ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}"><span class="domain-dot" style="background:${meta.color}"></span>${escapeHtml(meta.short)}</button>`;
   }).join("");
   container.innerHTML = allChip + domChips;
 }
@@ -39,7 +31,7 @@ export function renderTagCloud(container, allHobbies, state, activeTag) {
   }
   const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 42);
   container.innerHTML = top.map(
-    ([tag, count]) => `<button class="chip ${activeTag === tag ? "active" : ""}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)} <span class="tabular" style="opacity:.65">${count}</span></button>`
+    ([tag]) => `<button class="chip ${activeTag === tag ? "active" : ""}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`
   ).join("");
 }
 
@@ -86,30 +78,29 @@ export function renderCardHtml(item, state) {
 
   return `
     <article class="card ${isStarred ? "shortlisted" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
-      <div class="card-cover" style="${coverStyle(h)}">
-        <span class="cover-glyph" aria-hidden="true">${coverGlyph(h)}</span>${coverImg(h)}
-        <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
-        <div class="cover-badges">${matchBadge}${h.cost === "free" ? costBadge : ""}</div>
-      </div>
-      <div class="card-actions">
-        <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
-        <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
-        <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
-        <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
-      </div>
       <div class="card-body">
+        <div class="card-top">
+          <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
+          ${matchBadge}
+        </div>
         <div class="card-heading">
           <h3 class="card-title">${escapeHtml(h.name)}</h3>
           <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
         ${reasonBanner}
         <div class="card-meta">
-          ${h.cost === "free" ? "" : costBadge}
+          ${costBadge}
           <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
           <span class="badge tabular">${Number(h.setupMinutes)}m setup</span>
           <span class="badge tabular">${formatSession(h.sessionMinutes)}</span>
           ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
         </div>
+      </div>
+      <div class="card-actions">
+        <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
+        <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
+        <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
+        <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
       </div>
     </article>`;
 }
@@ -208,10 +199,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, timerState) {
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m ${s.note ? `— ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
 
-  const photoHtml = "";
-
   bodyEl.innerHTML = `
-    ${photoHtml}
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
     <div class="spec-grid">
       <div class="spec-box"><div class="spec-k">Cost</div><div class="spec-v">${escapeHtml(COST_LABELS[hobby.cost] || hobby.cost)}</div></div>

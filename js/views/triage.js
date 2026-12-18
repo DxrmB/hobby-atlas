@@ -1,4 +1,4 @@
-import { COST_LABELS, SETTING_LABELS, escapeHtml, domainColor, formatSession, coverImg } from "../utils.js";
+import { COST_LABELS, SETTING_LABELS, escapeHtml, domainColor, formatSession } from "../utils.js";
 
 export function getTriageQueue(filteredItems, state) {
   return filteredItems.map((it) => it.hobby).filter(
@@ -18,7 +18,7 @@ export function renderTriageView(container, filteredItems, allHobbies, state, ha
         <header class="view-bar triage-bar">
           <div class="view-bar-title">
             <h1>Triage</h1>
-            <span class="view-bar-meta tabular">${decided} / ${totalPool} sorted (${pct}%)</span>
+            <span class="view-bar-meta tabular">${pct}% sorted</span>
           </div>
           <div class="view-bar-actions">
             ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
@@ -53,7 +53,7 @@ export function renderTriageView(container, filteredItems, allHobbies, state, ha
       <header class="view-bar triage-bar">
         <div class="view-bar-title">
           <h1>Triage</h1>
-          <span class="view-bar-meta tabular">${queue.length} left · ${decided}/${totalPool} sorted (${pct}%)</span>
+          <span class="view-bar-meta tabular">${pct}% sorted</span>
         </div>
         <div class="view-bar-actions">
           ${hasActiveFilters ? `<button class="btn btn-sm" data-triage-clear-filters="1">Clear Filters</button>` : ""}
@@ -65,7 +65,6 @@ export function renderTriageView(container, filteredItems, allHobbies, state, ha
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="triage-stage">
         <article id="triage-card" class="triage-card" data-triage-id="${escapeHtml(current.id)}">
-          <div class="triage-photo">${coverImg(current)}</div>
           <div class="triage-top-line">
             <span class="card-domain"><span class="domain-dot" style="background:${domainColor(current.domain)}"></span>${escapeHtml(current.domain)}</span>
             <span class="triage-meta-inline tabular">${metaItems.join(' <span class="dot-sep">·</span> ')}</span>

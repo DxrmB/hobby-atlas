@@ -205,7 +205,7 @@ export function renderInterestsResults(root, data, f, state) {
   const layout = f.layout === "grid" ? "grid" : "list";
 
   if (summaryEl) {
-    summaryEl.textContent = `${items.length} of ${activeCount} active · ${is.following.length} following · ${is.curious.length} curious`;
+    summaryEl.textContent = `${is.following.length} following · ${is.curious.length} curious`;
   }
   if (gridEl) {
     if (layout === "grid") {
@@ -225,7 +225,6 @@ export function renderInterestsResults(root, data, f, state) {
             <div class="hairline-group-head">
               <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
               <h3>${escapeHtml(theme?.name || tid)}</h3>
-              <span class="hairline-group-count tabular">${list.length}</span>
             </div>
             <div class="hairline-list">
               ${list.map((it) => renderInterestRowHtml(it, themeMap, state, false)).join("")}
@@ -265,11 +264,10 @@ export function renderInterestsView(root, data, f, state) {
   };
 
   const themeChips = [
-    `<button type="button" class="chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All <span class="chip-count tabular">${activeCount}</span></button>`,
+    `<button type="button" class="chip ${f.theme === "all" ? "active" : ""}" data-int-theme="all" aria-pressed="${f.theme === "all"}">All</button>`,
     ...data.themes.map((t) => {
-      const cnt = data.interests.filter((it) => it.theme === t.id && !dismissedSet.has(it.id)).length;
       const active = f.theme === t.id;
-      return `<button type="button" class="chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)} <span class="chip-count tabular">${cnt}</span></button>`;
+      return `<button type="button" class="chip ${active ? "active" : ""}" data-int-theme="${escapeHtml(t.id)}" aria-pressed="${active}"><span class="domain-dot" style="background:${t.color}"></span>${escapeHtml(t.short)}</button>`;
     }),
   ].join("");
 
@@ -284,7 +282,7 @@ export function renderInterestsView(root, data, f, state) {
       <header class="view-bar">
         <div class="view-bar-title">
           <h1>Interests</h1>
-          <span class="view-bar-meta tabular">${activeCount} topics · ${data.themes.length} themes · passive curiosity</span>
+          <span class="view-bar-meta">Passive curiosity &amp; rabbit holes</span>
         </div>
         <div class="view-bar-actions">
           <div class="search-wrap view-search">

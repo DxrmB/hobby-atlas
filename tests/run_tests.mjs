@@ -164,6 +164,8 @@ test("views render cleanly and escape untrusted content", () => {
   const card = renderCardHtml(firstHobbyItem, state);
   assert.ok(card.includes('data-action="compare"'));
   assert.ok(card.includes('aria-pressed="true"'));
+  assert.ok(!card.includes("card-cover"), "card should not render removed cover placeholder");
+  assert.ok(!card.includes("cover-glyph"), "card should not render removed cover glyph");
 
   const table = renderTableHtml(items.slice(0, 3), state);
   assert.ok(table.includes("hobby-table"));
@@ -279,7 +281,9 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   assert.ok(intBox.innerHTML.includes("data-int-status-tab"));
   assert.ok(intBox.innerHTML.includes("data-int-layout"));
   assert.ok(nodes["[data-int-grid]"].innerHTML.includes("Navajo Folklore"));
+  assert.ok(!intBox.innerHTML.includes("topics ·"));
   assert.ok(nodes["[data-int-grid]"].innerHTML.includes("hairline-group-head"));
+  assert.ok(!nodes["[data-int-grid]"].innerHTML.includes("hairline-group-count"));
   assert.ok(nodes["[data-int-summary]"].textContent.includes("1 following"));
 
   renderInterestsView(intBox, interests, { ...f, layout: "grid" }, san);
@@ -340,7 +344,10 @@ test("directory dataset, filtering, custom conversion, and view rendering", () =
   assert.ok(dirBox.innerHTML.includes("The Maker"));
   assert.ok(dirBox.innerHTML.includes("Offsets"));
   assert.ok(dirBox.innerHTML.includes("data-dir-layout"));
-  assert.ok(nodes["[data-dir-summary]"].textContent.includes("of 177 hobbies"));
+  assert.equal(filterDirectory(directory, { ...f, persona: "The Maker", cats: ["craft", "maker"] }).length, 177);
+  assert.equal(nodes["[data-dir-summary]"].textContent, "");
+  assert.ok(!dirBox.innerHTML.includes("hobbies ·"));
+  assert.ok(!dirBox.innerHTML.includes("dir-bar-n"));
   assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("dir-row"));
   assert.ok(nodes["[data-dir-grid]"].innerHTML.includes("data-dir-add"));
   assert.ok(nodes["[data-dir-more-wrap]"].innerHTML.includes("data-dir-more"));

@@ -12,7 +12,7 @@ import {
   renderPresets, renderDomainStrip, renderTagCloud, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderCompareModalBody,
 } from "./views/catalog.js";
-import { getTriageQueue, renderTriageView } from "./views/triage.js";
+import { renderTriageView } from "./views/triage.js";
 import { getQuizDraft, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
@@ -393,32 +393,14 @@ function renderAll() {
   const focusSel = captureFocusSelector();
   const catalog = allHobbies();
   const filtered = filterAndSortHobbies(catalog, state, filters);
-  const activePool = catalog.filter((h) => !state.dismissed.includes(h.id));
-  const remainingCount = activePool.length;
-  const triageQueue = getTriageQueue(filtered, state);
 
-  const elRem = document.getElementById("badge-explore");
-  const elTri = document.getElementById("badge-triage");
   const elBench = document.getElementById("badge-bench");
-  const elInt = document.getElementById("badge-interests");
   const elDis = document.getElementById("dismissed-count");
-  if (elRem) elRem.textContent = String(remainingCount);
-  if (elTri) elTri.textContent = String(triageQueue.length);
   if (elBench) elBench.textContent = String(state.shortlisted.length);
-  if (elInt && interestsData?.interests) {
-    const intDis = new Set(getInterestState(state).dismissed);
-    elInt.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-  }
   if (elDis) elDis.textContent = String(state.dismissed.length);
 
   const heroEyebrow = document.getElementById("hero-eyebrow");
-  if (heroEyebrow) heroEyebrow.textContent = `${catalog.length} hobbies · ${Object.keys(DOMAIN_META).length} domains · stored locally`;
-  const statTotal = document.getElementById("stat-total");
-  const statFree = document.getElementById("stat-free");
-  const statQuick = document.getElementById("stat-quick");
-  if (statTotal) statTotal.textContent = String(remainingCount);
-  if (statFree) statFree.textContent = String(activePool.filter((h) => h.cost === "free").length);
-  if (statQuick) statQuick.textContent = String(activePool.filter((h) => Number(h.setupMinutes) <= 3).length);
+  if (heroEyebrow) heroEyebrow.textContent = "Stored locally";
 
   syncFilterInputsFromState();
   syncFiltersToUrl(filters, activeView, openHobbyId);
@@ -432,8 +414,6 @@ function renderAll() {
     renderTagCloud(document.getElementById("tag-cloud"), catalog, state, filters.tag);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
     renderCatalog(document.getElementById("hobby-grid"), document.getElementById("empty-state"), filtered, state);
-    const meta = document.getElementById("results-meta");
-    if (meta) meta.textContent = `Showing ${filtered.length} of ${remainingCount} active hobbies (${state.dismissed.length} dismissed)`;
   } else if (activeView === "triage") {
     renderTriageView(document.getElementById("triage-root"), filtered, catalog, state, hasActiveFilters(filters));
     bindTriageTouchGestures();
@@ -458,11 +438,6 @@ async function ensureInterestsLoaded() {
   if (interestsData || interestsLoading) return;
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
     return;
   }
   interestsLoading = true;
@@ -470,11 +445,6 @@ async function ensureInterestsLoaded() {
     const res = await fetch("./data/interests.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     interestsData = await res.json();
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
     if (activeView === "interests") renderInterestsView(document.getElementById("interests-root"), interestsData, interestFilters, state);
   } catch {
     const intRoot = document.getElementById("interests-root");
@@ -490,18 +460,11 @@ async function ensureDirectoryLoaded() {
   if (directoryData || directoryLoading) return;
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
   } else {
     ensureInterestsLoaded();
   }
   if (window.__DIRECTORY_DATA__ && Array.isArray(window.__DIRECTORY_DATA__.hobbies)) {
     directoryData = window.__DIRECTORY_DATA__;
-    const badge = document.getElementById("badge-directory");
-    if (badge) badge.textContent = String(directoryData.stats.count);
     return;
   }
   directoryLoading = true;
@@ -509,8 +472,6 @@ async function ensureDirectoryLoaded() {
     const res = await fetch("./data/directory.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     directoryData = await res.json();
-    const badge = document.getElementById("badge-directory");
-    if (badge) badge.textContent = String(directoryData.stats.count);
     if (activeView === "directory") renderDirectoryView(document.getElementById("directory-root"), directoryData, directoryFilters, state);
   } catch {
     const dirRoot = document.getElementById("directory-root");
@@ -1518,18 +1479,11 @@ async function init() {
   }
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
-    const badge = document.getElementById("badge-interests");
-    if (badge) {
-      const intDis = new Set(getInterestState(state).dismissed);
-      badge.textContent = String(interestsData.interests.filter((it) => !intDis.has(it.id)).length);
-    }
   } else {
     ensureInterestsLoaded();
   }
   if (window.__DIRECTORY_DATA__ && Array.isArray(window.__DIRECTORY_DATA__.hobbies)) {
     directoryData = window.__DIRECTORY_DATA__;
-    const badge = document.getElementById("badge-directory");
-    if (badge) badge.textContent = String(directoryData.stats.count);
   }
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
