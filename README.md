@@ -1,8 +1,8 @@
 # Hobby Atlas
 
-Local-first catalog of **950 active hobbies** across 8 domains and **64 passive interests** across 6 themes — focused on helping you discover hobbies, jump to curated **off-app guides**, jot down **quick personal notes**, and **find nearby venues** for location-based activities. Zero accounts and offline-capable.
+Local-first catalog of **942 active hobbies** across 8 domains and **64 passive interests** across 6 themes — focused on helping you discover hobbies, jump to curated **off-app guides**, jot down **quick personal notes**, and **find nearby venues** for location-based activities. Zero accounts and offline-capable.
 
-> **Current focus**: Adding new hobbies is **paused** while we deepen external documentation links and add local venue metadata for the existing 950 hobbies.
+> **Current focus**: Adding new hobbies is **paused** while we deepen external documentation links and add local venue metadata for the existing 942 hobbies.
 
 ## Features
 - **Explore**: Search, focused filter drawer (status, domain, budget, **venue / location**, setting, setup, session, learning curve, commitment, energy, mental load, social mode), quick toggles (`Free`, `Flexible`, `Do anywhere`), **Pick for Me**, similarity search (`Find Similar`), pagination, bidirectional interest links, and grid/list layouts.

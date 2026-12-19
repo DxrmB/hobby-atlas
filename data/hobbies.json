@@ -7516,7 +7516,7 @@
       "phone-macro-photo",
       "reading-short-stories",
       "music-theory-interactive",
-      "video-editing-micro"
+      "short-form-video-making"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -8361,7 +8361,7 @@
   },
   {
     "id": "bookbinding",
-    "name": "Minimalist Bookbinding & Zines",
+    "name": "Minimalist Bookbinding",
     "tagline": "Sew custom pocket notebooks from scrap paper",
     "domain": "Making, Fixing & Craft",
     "icon": "book",
@@ -9789,7 +9789,7 @@
       "creative-coding-shaders",
       "typography-type-design",
       "voxel-art",
-      "clay-sculpting"
+      "sculpture"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -10408,80 +10408,6 @@
     ]
   },
   {
-    "id": "video-editing-micro",
-    "name": "Short-Form Video & Montage Editing",
-    "tagline": "Cut tight 30-second edits in free DaVinci Resolve / Kdenlive",
-    "domain": "Visual, Audio & Expression",
-    "icon": "video",
-    "setting": "on-screen",
-    "social": "solo",
-    "cost": "free",
-    "setup": "quick",
-    "session": "short",
-    "learningCurve": "moderate",
-    "commitment": "zero",
-    "energy": "low",
-    "mentalLoad": "medium",
-    "skillCeiling": "infinite",
-    "tags": [
-      "visual",
-      "audio",
-      "editing",
-      "open-source"
-    ],
-    "summary": "Learn pacing, J-cuts/L-cuts, audio ducking, and color grading by editing 30-second game clips, walk montages, or short explainer clips in Kdenlive or DaVinci Resolve.",
-    "firstTenMinutes": [
-      "Install Kdenlive (open-source, lightweight on Linux) or DaVinci Resolve Free.",
-      "Drop 5 short phone clips plus 1 music track onto the timeline.",
-      "Cut strictly on the beat and trim every clip 1 second tighter than feels comfortable."
-    ],
-    "gear": [
-      "Computer"
-    ],
-    "resources": [
-      {
-        "label": "Kdenlive",
-        "url": "https://kdenlive.org/"
-      },
-      {
-        "label": "r/VideoEditing",
-        "url": "https://www.reddit.com/r/VideoEditing/"
-      }
-    ],
-    "related": [
-      "film-analysis",
-      "phone-macro-photo",
-      "field-recording",
-      "blender-3d"
-    ],
-    "costBreakdown": {
-      "startup": "€0",
-      "monthly": "€0",
-      "note": "Kdenlive (open-source) and DaVinci Resolve Free give pro-grade timelines for zero cost; stock-music subscriptions aren't needed with royalty-free libraries."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "Paid Adobe Premiere Pro / Final Cut subscriptions while learning pacing and cuts",
-        "Action cams, gimbals, or €200 transition plugin packs before mastering clean straight cuts"
-      ],
-      "starter": [
-        "Existing computer running Kdenlive or DaVinci Resolve Free",
-        "5–10 short clips already recorded on your phone plus one free music track (e.g. Pixabay/Free Music Archive)"
-      ],
-      "upgrade": [
-        "Fast external SSD (500GB–1TB) for scratch files and raw phone footage (€45–70)",
-        "Comfortable over-ear headphones for catching subtle audio pops and room tone"
-      ]
-    },
-    "typicalWeek": "1× 45–60m session turning weekly phone clips into one crisp 30s edit",
-    "firstMilestone": "Assemble and export a tight 30-second montage from 6–10 phone clips with cuts locked to the beat, smooth audio fades, and zero dead air.",
-    "nextSteps": [
-      "Week 2: Practice J-cuts and L-cuts—let the ambient sound of the next clip arrive 0.5–1 second before the picture cuts so transitions feel cinematic without tacky wipes.",
-      "Week 3: Balance audio layers properly: normalize ambient clips, add gentle music ducking under any foreground sound/voice, and cut hard on action movement.",
-      "Week 4: Apply a subtle unified color balance (matching exposure and white balance across clips first, then adding slight warmth/contrast) and learn proxy editing if playback stutters."
-    ]
-  },
-  {
     "id": "ukulele-guitar",
     "name": "Acoustic Guitar or Ukulele",
     "tagline": "Learn 4 foundational chords to play hundreds of songs",
@@ -10810,7 +10736,7 @@
       }
     ],
     "related": [
-      "fermentation-lacto",
+      "fermenting-preserving",
       "bread-sourdough",
       "spice-blending",
       "knife-skills"
@@ -10988,80 +10914,6 @@
     ]
   },
   {
-    "id": "fermentation-lacto",
-    "name": "Lacto-Fermentation & Quick Pickles",
-    "tagline": "Controlled microbiology using only veggies, salt, and water",
-    "domain": "Food, Home & Practical",
-    "icon": "pepper",
-    "setting": "indoors",
-    "social": "solo",
-    "cost": "free",
-    "setup": "prep",
-    "session": "short",
-    "learningCurve": "easy",
-    "commitment": "light",
-    "energy": "low",
-    "mentalLoad": "low",
-    "skillCeiling": "deep",
-    "tags": [
-      "cooking",
-      "science",
-      "practical",
-      "chemistry"
-    ],
-    "summary": "Weigh vegetables + water, add 2% salt by weight, and let beneficial Lactobacillus bacteria transform ordinary cabbage, carrots, or chilies into tangy probiotics.",
-    "firstTenMinutes": [
-      "Try a 5-minute vinegar quick-pickle first (thin red onions + 50/50 vinegar/water + pinch of salt).",
-      "Next, weigh shredded cabbage in a clean jar and massage with exactly 2% salt by weight.",
-      "Keep submerged under brine at room temp for 5–7 days, burping the lid daily."
-    ],
-    "gear": [
-      "Glass jar, digital scale, salt, vegetables"
-    ],
-    "resources": [
-      {
-        "label": "r/fermentation",
-        "url": "https://www.reddit.com/r/fermentation/"
-      },
-      {
-        "label": "Lacto-fermentation (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Lactic_acid_fermentation"
-      }
-    ],
-    "related": [
-      "bread-sourdough",
-      "hot-sauce-making",
-      "yogurt-kefir-culturing",
-      "herb-windowsill-gardening"
-    ],
-    "costBreakdown": {
-      "startup": "€0",
-      "monthly": "€0",
-      "note": "Salt, cabbage/carrots, and reused glass jars come straight from normal grocery shopping; optional silicone airlocks or glass weights cost €10–18."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "German ceramic fermentation crocks (€50+) before tasting your first home kraut",
-        "Specialty probiotic starter capsules (wild veggies carry Lactobacillus naturally)"
-      ],
-      "starter": [
-        "Clean recycled wide-mouth jam jar, kitchen scale, and non-iodized sea salt",
-        "Clean cabbage leaf or zip-bag filled with brine as a free submersion weight"
-      ],
-      "upgrade": [
-        "Glass fermentation weights sized for Mason/Kilner jars (€10–15 for a 4-pack)",
-        "Basic pH test strips or dedicated flip-top/airlock lids for hands-off bubbling (€10–18)"
-      ]
-    },
-    "typicalWeek": "1× 20m weekend jar start plus 1m daily burp-and-check",
-    "firstMilestone": "Complete both a 15-minute vinegar quick-pickle of red onions and a 7-day 2%-salt lacto-fermented sauerkraut or carrot sticks jar that tastes crisp, tangy, and clean.",
-    "nextSteps": [
-      "Week 2: Test the difference between dry-salting (massaging shredded veggies for self-brine) versus wet-brining (submerging carrot batons or cauliflower florets in 2–2.5% salt water).",
-      "Week 3: Layer aromatics into your brine—garlic cloves, peppercorns, bay leaf, ginger, or fresh chili—and note how acidity deepens from day 4 to day 10 at room temperature.",
-      "Week 4: Ferment a small batch of chilies, garlic, and onion for 10 days, then blend with a splash of brine and vinegar for your own living lacto-fermented hot sauce."
-    ]
-  },
-  {
     "id": "bread-sourdough",
     "name": "No-Knead & High-Hydration Baking",
     "tagline": "Bake crusty artisan bread with 4 ingredients and math",
@@ -11103,7 +10955,7 @@
       }
     ],
     "related": [
-      "fermentation-lacto",
+      "fermenting-preserving",
       "sauce-flavor-lab",
       "pizza-dough-craft",
       "meal-optimization"
@@ -11183,7 +11035,7 @@
     "related": [
       "bread-sourdough",
       "sauce-flavor-lab",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "meal-optimization"
     ],
     "costBreakdown": {
@@ -11332,7 +11184,7 @@
       "dehydrating-and-jerky",
       "meal-optimization",
       "tea-brewing",
-      "fermentation-lacto"
+      "fermenting-preserving"
     ],
     "costBreakdown": {
       "startup": "€0–10",
@@ -11474,7 +11326,7 @@
       "tea-brewing",
       "sauce-flavor-lab",
       "spice-blending",
-      "fermentation-lacto"
+      "fermenting-preserving"
     ],
     "costBreakdown": {
       "startup": "€10–35",
@@ -11545,7 +11397,7 @@
       "terrarium-jar",
       "foraging-id",
       "sauce-flavor-lab",
-      "fermentation-lacto"
+      "fermenting-preserving"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -11616,7 +11468,7 @@
       }
     ],
     "related": [
-      "fermentation-lacto",
+      "fermenting-preserving",
       "meal-optimization",
       "bread-sourdough",
       "sauce-flavor-lab"
@@ -13411,79 +13263,6 @@
     ]
   },
   {
-    "id": "rain-walking-gear-testing",
-    "name": "All-Weather Walking & Micro-Hikes",
-    "tagline": "Embrace misty/rainy trails when crowds vanish",
-    "domain": "Outdoors & Nature",
-    "icon": "umbrella",
-    "setting": "outdoors",
-    "social": "solo",
-    "cost": "free",
-    "setup": "quick",
-    "session": "short",
-    "learningCurve": "easy",
-    "commitment": "zero",
-    "energy": "medium",
-    "mentalLoad": "low",
-    "skillCeiling": "casual",
-    "tags": [
-      "walking",
-      "outdoors",
-      "relaxing",
-      "resilience"
-    ],
-    "summary": "Empty trails, crisp air, heightened scents, and rhythmic rain sounds—turn gloomy weather days into a reliable solo reset with a good hood and boots.",
-    "firstTenMinutes": [
-      "Pick a 20-minute sheltered loop (woods or quiet lanes) you usually skip in rain.",
-      "Leave headphones off for the first 5 minutes and listen to the acoustic shift.",
-      "Pair with hot tea or a quick shower immediately on return."
-    ],
-    "gear": [
-      "Waterproof jacket & sturdy shoes"
-    ],
-    "resources": [
-      {
-        "label": "AllTrails",
-        "url": "https://www.alltrails.com/"
-      },
-      {
-        "label": "r/hiking",
-        "url": "https://www.reddit.com/r/hiking/"
-      }
-    ],
-    "related": [
-      "walking-micro-routes",
-      "rucking",
-      "field-recording",
-      "cloud-spotting"
-    ],
-    "costBreakdown": {
-      "startup": "€0",
-      "monthly": "€0",
-      "note": "Use the waterproof jacket and everyday boots you already own; rainy trails are completely free."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "€300+ Gore-Tex Pro alpine hardshells before you know how often you actually walk in downpours"
-      ],
-      "starter": [
-        "Any hooded rain jacket and closed-toe shoes with decent grip",
-        "Dry pair of socks waiting in a bag or at home"
-      ],
-      "upgrade": [
-        "Lightweight merino wool socks that stay warm even when damp (€15–22)",
-        "Compact storm umbrella or waxed-brim cap to keep rain off your eyes (€15–35)"
-      ]
-    },
-    "typicalWeek": "1–2× 25–45m deliberate drizzle walks",
-    "firstMilestone": "Complete three intentional rain walks on trails you normally skip in wet weather and note one clothing tweak that kept you comfortable",
-    "nextSteps": [
-      "Week 2: Test hood brim and sleeve cuffs in steady rain, noticing where water creeps in or condensation builds up.",
-      "Week 3: Swap cotton base layers for synthetic or wool on a breezy wet walk and feel the difference when you stop for five minutes.",
-      "Week 4: Walk the exact same route on a dry day and a soaked day to compare how streams, bird calls, and trail scents transform."
-    ]
-  },
-  {
     "id": "kite-flying-stunt",
     "name": "Dual-Line Stunt Kite Flying",
     "tagline": "Carve precision loops and figure-eights in coastal wind",
@@ -13528,7 +13307,7 @@
       "paper-airplanes",
       "disc-golf",
       "cloud-spotting",
-      "rain-walking-gear-testing"
+      "daily-walking"
     ],
     "costBreakdown": {
       "startup": "€20–30",
@@ -14601,7 +14380,7 @@
     "related": [
       "sauce-flavor-lab",
       "meal-optimization",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "spice-blending"
     ],
     "costBreakdown": {
@@ -17727,7 +17506,7 @@
     "related": [
       "rock-mineral-id",
       "microscopy-foldscope",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "terrarium-jar"
     ],
     "costBreakdown": {
@@ -20345,7 +20124,7 @@
   },
   {
     "id": "mentoring",
-    "name": "Mentoring & Tutoring",
+    "name": "Mentoring",
     "tagline": "Guide someone one step behind you in work or craft",
     "domain": "Science, Observation & Learning",
     "icon": "graduation-cap",
@@ -21093,9 +20872,11 @@
       "walking",
       "habit",
       "health",
-      "outdoors"
+      "outdoors",
+      "relaxing",
+      "resilience"
     ],
-    "summary": "No weighted pack, route spreadsheet, or rain-gear testing—just step outside for 15–40 minutes a day on whatever street or park loop lies past your front door. Great as a morning anchor, lunch break reset, or phone-call companion.",
+    "summary": "No weighted pack or route spreadsheet—just step outside for 15–40 minutes a day on whatever street or park loop lies past your front door. Great as a morning anchor, lunch break reset, or phone-call companion, and with a hood and decent shoes it works on rainy days too.",
     "firstTenMinutes": [
       "Put on whatever shoes are by the door and pick a turning point 5 minutes away.",
       "Leave podcasts off for the first few blocks to let busy thoughts settle.",
@@ -21112,13 +20893,22 @@
       {
         "label": "r/walking",
         "url": "https://www.reddit.com/r/walking/"
+      },
+      {
+        "label": "AllTrails",
+        "url": "https://www.alltrails.com/"
+      },
+      {
+        "label": "r/hiking",
+        "url": "https://www.reddit.com/r/hiking/"
       }
     ],
     "related": [
       "pilgrimage-trails",
       "forest-bathing",
       "rucking",
-      "sunrise-sunset-chasing"
+      "sunrise-sunset-chasing",
+      "walking-micro-routes"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -21570,7 +21360,7 @@
     "related": [
       "sausage-making",
       "cold-smoking",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "spice-blending"
     ],
     "costBreakdown": {
@@ -21647,7 +21437,7 @@
     "related": [
       "cheese-tasting",
       "yogurt-kefir-culturing",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "miso-and-koji"
     ],
     "costBreakdown": {
@@ -22671,9 +22461,12 @@
       "preservation",
       "pantry",
       "science",
-      "seasonal"
+      "seasonal",
+      "cooking",
+      "practical",
+      "chemistry"
     ],
-    "summary": "Beyond simple quick-pickles, this covers the full home-larder toolkit—classic sauerkraut, napa kimchi, salted preserved lemons, spiced chutneys, vinegar shrubs, and water-bath pickled beets—turning seasonal gluts into bright jars that last months.",
+    "summary": "Start with lacto-fermentation (vegetables, 2% salt by weight, and a jar) for tangy quick pickles, sauerkraut and kimchi, then build out the home larder with salted preserved lemons, spiced chutneys, vinegar shrubs, and water-bath pickled beets, turning seasonal gluts into bright jars that last months.",
     "firstTenMinutes": [
       "Inventory 3 clean glass jars with tight lids and inspect your fridge for produce nearing its peak.",
       "Salt 1kg quartered lemons with ~100g salt in a jar—pack tightly for easy Moroccan preserved lemons.",
@@ -22691,13 +22484,18 @@
       {
         "label": "NCHFP Preserving Guides",
         "url": "https://nchfp.uga.edu/"
+      },
+      {
+        "label": "Lacto-fermentation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lactic_acid_fermentation"
       }
     ],
     "related": [
-      "fermentation-lacto",
       "jam-and-preserves",
       "pressure-canning",
-      "vinegar-making"
+      "vinegar-making",
+      "bread-sourdough",
+      "hot-sauce-making"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -23493,7 +23291,7 @@
     ],
     "related": [
       "sauce-flavor-lab",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "spice-blending",
       "herb-windowsill-gardening"
     ],
@@ -23709,7 +23507,7 @@
       }
     ],
     "related": [
-      "fermentation-lacto",
+      "fermenting-preserving",
       "tea-brewing",
       "soda-making",
       "vinegar-making"
@@ -23928,7 +23726,6 @@
       }
     ],
     "related": [
-      "fermentation-lacto",
       "fermenting-preserving",
       "cheese-making",
       "sauce-flavor-lab"
@@ -24725,7 +24522,7 @@
     ],
     "related": [
       "bread-sourdough",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "pizza-dough-craft",
       "home-baking"
     ],
@@ -28778,8 +28575,8 @@
   },
   {
     "id": "stamps-and-postcards",
-    "name": "Stamps & Postcards",
-    "tagline": "Collect philately, postmarks, and postal history",
+    "name": "Stamp Collecting",
+    "tagline": "Collect stamps, postmarks, and postal history",
     "domain": "Science, Observation & Learning",
     "icon": "stamp",
     "setting": "indoors",
@@ -28799,7 +28596,7 @@
       "covers",
       "mail"
     ],
-    "summary": "Explore philately and postal history—distinct from linocut stamp carving—by sorting world postage stamps, postmarks, first-day covers, and traveled postcards, examining perforations, watermarks, and historic routes.",
+    "summary": "Explore philately and postal history by sorting world postage stamps, postmarks, and first-day covers, examining perforations, watermarks, and historic routes.",
     "firstTenMinutes": [
       "Save the next few stamped envelopes from your mailbox and inspect their cancellation marks and perforation edges.",
       "Look up an unfamiliar country stamp on StampWorld or Colnect to see its issue date and theme.",
@@ -29913,7 +29710,7 @@
       "jewellery-making",
       "kumihimo",
       "cross-stitch",
-      "lampwork-beads"
+      "glassblowing-and-lampwork"
     ],
     "costBreakdown": {
       "startup": "€15–25",
@@ -31213,7 +31010,7 @@
       "silversmithing",
       "fused-glass",
       "jewellery-making",
-      "lampwork-beads"
+      "glassblowing-and-lampwork"
     ],
     "costBreakdown": {
       "startup": "€140–250",
@@ -31500,7 +31297,7 @@
     "related": [
       "stained-and-fused-glass",
       "enamelling",
-      "lampwork-beads",
+      "glassblowing-and-lampwork",
       "mosaic"
     ],
     "costBreakdown": {
@@ -31548,9 +31345,11 @@
       "hot-shop",
       "torch",
       "studio",
-      "craft"
+      "craft",
+      "beads",
+      "jewelry"
     ],
-    "summary": "Shape molten glass at a 1,100 °C furnace (hot-shop glassblowing) or melt glass rods in a bench torch (lampworking). Entry costs €0 when visiting free open-house studio demos and galleries—paid hands-on classes run €60–120+ later. Safety: always wear proper eyewear (didymium glasses for sodium flare at a torch), cotton clothing (never synthetic melt-risk fabrics), closed-toe shoes, and respect ventilation/heat zones.",
+    "summary": "Shape molten glass at a 1,100 °C furnace (hot-shop glassblowing) or melt glass rods in a bench torch (lampworking), including winding custom beads onto steel mandrels. Entry costs €0 when visiting free open-house studio demos and galleries—paid hands-on classes run €60–120+ later. Safety: always wear proper eyewear (didymium glasses for sodium flare at a torch), cotton clothing (never synthetic melt-risk fabrics), closed-toe shoes, and respect ventilation/heat zones.",
     "firstTenMinutes": [
       "Search nearby glass studios for free open-shop demo nights or gallery viewing balconies.",
       "Watch how makers constantly rotate the blowpipe/mandrel so gravity keeps the molten gather centered.",
@@ -31567,13 +31366,22 @@
       {
         "label": "r/glassblowing",
         "url": "https://www.reddit.com/r/glassblowing/"
+      },
+      {
+        "label": "Lampworking (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lampworking"
+      },
+      {
+        "label": "r/lampwork",
+        "url": "https://www.reddit.com/r/lampwork/"
       }
     ],
     "related": [
-      "lampwork-beads",
       "fused-glass",
       "silversmithing",
-      "pottery"
+      "pottery",
+      "beading",
+      "enamelling"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -32253,78 +32061,6 @@
       "Week 2: Distinguish cloth stitch (C-T-C-T) from half stitch (C-T) visually without checking notes.",
       "Week 3: Add simple picot edge loops for delicate bookmark borders.",
       "Week 4: Tie off threads securely in reef knots and starch-block gently off the pillow."
-    ]
-  },
-  {
-    "id": "lampwork-beads",
-    "name": "Lampwork Beads",
-    "tagline": "Melt colorful glass rods into custom swirled beads on a torch",
-    "domain": "Making, Fixing & Craft",
-    "icon": "flame",
-    "setting": "indoors",
-    "social": "solo",
-    "cost": "moderate",
-    "setup": "heavy",
-    "session": "block",
-    "learningCurve": "steep",
-    "commitment": "ongoing",
-    "energy": "medium",
-    "mentalLoad": "high",
-    "skillCeiling": "infinite",
-    "tags": [
-      "glass",
-      "torch",
-      "beads",
-      "jewelry",
-      "craft"
-    ],
-    "summary": "Spin molten soft glass rods onto clay-coated steel mandrels over a bench torch to sculpt custom swirled, dotted, and floral glass beads. Safety: dedicated exhaust ventilation, didymium safety glasses (blocks bright sodium flare), heat-proof bench surface, cotton clothes, and an annealing blanket/kiln are mandatory.",
-    "firstTenMinutes": [
-      "Take a 1-session torch bead workshop first to test ventilation, torch hiss, and rotating coordination.",
-      "Dip clean stainless mandrels into bead-release dip and let dry thoroughly so glass doesn't fuse permanently.",
-      "Warm the glass rod at the edge of the flame slowly to prevent thermal shock pops."
-    ],
-    "gear": [
-      "Entry hot-head torch, didymium glasses, mandrels, release & rods (~€120)"
-    ],
-    "resources": [
-      {
-        "label": "Lampworking (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Lampworking"
-      },
-      {
-        "label": "r/lampwork",
-        "url": "https://www.reddit.com/r/lampwork/"
-      }
-    ],
-    "related": [
-      "glassblowing-and-lampwork",
-      "beading",
-      "fused-glass",
-      "enamelling"
-    ],
-    "costBreakdown": {
-      "startup": "€110–150",
-      "monthly": "€15–30",
-      "note": "A starter propane/MAPP hot-head setup runs around €120 (verify local ventilation/fire safety rules); soft glass COE 104 rods are affordable."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "Dual-fuel oxygen concentrators and full digital annealing kilns on day one"
-      ],
-      "starter": [
-        "Didymium eyewear, hot-head torch, steel mandrels, bead release, COE 104 glass rods, and vermiculite cooling bucket"
-      ],
-      "upgrade": [
-        "Dedicated exhaust hood, brass shaping marver, oxygen/propane Minor burner, and bead kiln"
-      ]
-    },
-    "typicalWeek": "1× 2h dedicated studio bench session",
-    "firstMilestone": "Roll a centered, symmetrical spacer bead with clean dots cooled slowly without cracking",
-    "nextSteps": [
-      "Week 2: Keep both hands rotating smoothly at matched speed so gravity shapes a round barrel.",
-      "Week 3: Practice melting raised dots flush into the glass surface (polka-dot beads).",
-      "Week 4: Pull thin glass stringers to drag delicate feather or wave swirls around a bead."
     ]
   },
   {
@@ -34141,7 +33877,7 @@
   },
   {
     "id": "soap-and-skincare",
-    "name": "Soap & Skincare",
+    "name": "Soap Making",
     "tagline": "Craft cold-process or melt-and-pour bar soaps with botanical oils",
     "domain": "Food, Home & Practical",
     "icon": "droplet",
@@ -36148,7 +35884,7 @@
   },
   {
     "id": "cnc-laser-cutting",
-    "name": "CNC & Laser Cutting",
+    "name": "Laser Cutting",
     "tagline": "Cut crisp plywood joints, signs, and acrylic layers",
     "domain": "Making, Fixing & Craft",
     "icon": "layers",
@@ -36646,7 +36382,7 @@
     "related": [
       "fpv-drones",
       "phone-macro-photo",
-      "video-editing-micro",
+      "short-form-video-making",
       "sunrise-sunset-chasing"
     ],
     "costBreakdown": {
@@ -39268,7 +39004,7 @@
       "rc-cars-and-planes",
       "rc-boats",
       "walking-micro-routes",
-      "rain-walking-gear-testing"
+      "daily-walking"
     ],
     "costBreakdown": {
       "startup": "€160–300",
@@ -44275,7 +44011,7 @@
     "related": [
       "backpacking",
       "peak-bagging",
-      "rain-walking-gear-testing",
+      "daily-walking",
       "orient-map-compass"
     ],
     "costBreakdown": {
@@ -45370,7 +45106,7 @@
     ],
     "related": [
       "mushroom-identification",
-      "fermentation-lacto",
+      "fermenting-preserving",
       "home-cooking",
       "microgreens"
     ],
@@ -48078,7 +47814,7 @@
     ],
     "related": [
       "oil-painting",
-      "gouache",
+      "watercolour-gouache",
       "plein-air-painting",
       "fluid-art"
     ],
@@ -48405,81 +48141,8 @@
     ]
   },
   {
-    "id": "clay-sculpting",
-    "name": "Clay Sculpting",
-    "tagline": "Shape figures, reliefs, and tactile objects by hand",
-    "domain": "Making, Fixing & Craft",
-    "icon": "hand",
-    "setting": "indoors",
-    "social": "solo",
-    "cost": "low",
-    "setup": "quick",
-    "session": "block",
-    "learningCurve": "easy",
-    "commitment": "zero",
-    "energy": "low",
-    "mentalLoad": "low",
-    "skillCeiling": "infinite",
-    "tags": [
-      "sculpting",
-      "clay",
-      "hands-on",
-      "figures",
-      "tactile"
-    ],
-    "summary": "Distinct from wheel-thrown pottery and oven-bake miniatures, hand-built clay sculpting uses cheap air-dry or oil-based plastilina clay to model busts, animals, reliefs, and maquettes right at your kitchen table—zero kiln needed.",
-    "firstTenMinutes": [
-      "Pinch a walnut-sized lump of clay and roll it into a sphere, coil, and teardrop between your palms.",
-      "Build a simple seated animal or stylized face using only those three basic shapes and a toothpick for marks.",
-      "Smooth seams with a damp fingertip (water-based clay) or gentle thumb strokes (oil clay)."
-    ],
-    "gear": [
-      "Pack of air-dry clay or reusable oil-based plastilina",
-      "Basic wooden ribs, toothpick & small water cup"
-    ],
-    "resources": [
-      {
-        "label": "r/Sculpture",
-        "url": "https://www.reddit.com/r/Sculpture/"
-      },
-      {
-        "label": "Sculpture (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Sculpture"
-      }
-    ],
-    "related": [
-      "polymer-clay",
-      "pottery",
-      "sculpture",
-      "soap-carving"
-    ],
-    "costBreakdown": {
-      "startup": "€6–15",
-      "monthly": "€5–10",
-      "note": "A 500g–1kg block of air-dry or reusable plastilina clay costs under €10; improvised kitchen tools work fine to begin."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "Kiln studio memberships or expensive steel calipers before sculpting 5 small figures"
-      ],
-      "starter": [
-        "1 kg block of air-dry clay (or non-drying plastilina) + wooden skewers and butter knife (~€8)"
-      ],
-      "upgrade": [
-        "Wire loop sculpting tool set, turntable banding wheel, and aluminum armature wire"
-      ]
-    },
-    "typicalWeek": "1–2× 45–60m table sculpting sessions",
-    "firstMilestone": "Finish and dry one palm-sized animal figure, dish, or stylized head bust",
-    "nextSteps": [
-      "Week 2: Build a crumpled foil core inside larger shapes so pieces stay light, dry evenly, and use less clay.",
-      "Week 3: Try a shallow bas-relief tile pressed with botanical textures or carved geometric lines.",
-      "Week 4: Sand a cured air-dry sculpture smooth and finish it with acrylic paint and matte varnish."
-    ]
-  },
-  {
     "id": "collage-decoupage",
-    "name": "Collage & Decoupage",
+    "name": "Mixed-Media Collage",
     "tagline": "Cut, remix, and compose surreal mixed-media paper art",
     "domain": "Visual, Audio & Expression",
     "icon": "scissors",
@@ -48553,7 +48216,7 @@
   },
   {
     "id": "comics-zines",
-    "name": "Comics & Zines",
+    "name": "Comic Making",
     "tagline": "Tell sequential stories in inked panels and mini-books",
     "domain": "Visual, Audio & Expression",
     "icon": "book-open",
@@ -48916,80 +48579,6 @@
       "Week 2: Do 15-minute master studies (colour and value blocks only) following channels like Art with Flo or Brad's Art School.",
       "Week 3: Lock your canvas in greyscale first, then apply colour subtly using Overlay or Color layers.",
       "Week 4: Practice soft vs. hard edges (following Marco Bucci's shape-first advice) so paintings look painterly instead of muddy."
-    ]
-  },
-  {
-    "id": "digital-photography",
-    "name": "Digital Photography",
-    "tagline": "Master interchangeable lenses, raw files, and manual control",
-    "domain": "Visual, Audio & Expression",
-    "icon": "camera",
-    "setting": "hybrid",
-    "social": "solo",
-    "cost": "high",
-    "setup": "prep",
-    "session": "half-day",
-    "learningCurve": "moderate",
-    "commitment": "ongoing",
-    "energy": "medium",
-    "mentalLoad": "medium",
-    "skillCeiling": "infinite",
-    "tags": [
-      "photography",
-      "mirrorless",
-      "dslr",
-      "raw",
-      "editing"
-    ],
-    "summary": "Go beyond smartphone snaps with a dedicated DSLR or mirrorless sensor, physical dials for aperture/shutter/ISO, interchangeable lenses, and full RAW colour grading in Darktable or Lightroom—giving real depth-of-field and low-light flexibility.",
-    "firstTenMinutes": [
-      "Set your camera dial to Aperture Priority (A/Av), ISO Auto (cap 3200), and shoot RAW+JPEG.",
-      "Photograph the exact same mug or houseplant at f/2.8 (or widest), f/5.6, and f/11 to see background blur shift live.",
-      "Import into free Darktable or RawTherapee and recover bright highlights and deep shadow detail from the RAW file."
-    ],
-    "gear": [
-      "Used entry DSLR or mirrorless body + kit or 35mm/50mm prime lens",
-      "SD card, spare battery & neck/wrist strap",
-      "Free RAW editor (Darktable / RawTherapee)"
-    ],
-    "resources": [
-      {
-        "label": "r/photography",
-        "url": "https://www.reddit.com/r/photography/"
-      },
-      {
-        "label": "Darktable (Free RAW Editor)",
-        "url": "https://www.darktable.org/"
-      }
-    ],
-    "related": [
-      "photography",
-      "street-photography",
-      "wildlife-photography",
-      "analog-film-photo"
-    ],
-    "costBreakdown": {
-      "startup": "€300–480",
-      "monthly": "€0",
-      "note": "Buying a used 5-to-8-year-old mirrorless or DSLR body with one fast prime lens offers tremendous image quality far below retail prices."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "Brand-new full-frame flagship bodies or triple-zoom lens bags before learning natural light"
-      ],
-      "starter": [
-        "Used APS-C DSLR/mirrorless kit (Sony a6000, Nikon D3500, Canon M50/EOS) + 32GB SD + Darktable (~€360)"
-      ],
-      "upgrade": [
-        "Fast f/1.8 prime lens, lightweight tripod, circular polarizer filter, and calibrated monitor"
-      ]
-    },
-    "typicalWeek": "1× weekend 2h photowalk + 30m culling & RAW editing",
-    "firstMilestone": "Shoot and edit a tight cohesive series of 10 manual/aperture-priority frames in one lighting mood",
-    "nextSteps": [
-      "Week 2: Shoot exclusively in Shutter Priority (S/Tv) to freeze motion at 1/1000s and blur motion at 1/15s.",
-      "Week 3: Shoot one entire walk using a single focal length (e.g., 35mm/50mm equivalent) to learn framing with your feet.",
-      "Week 4: Practice disciplined culling—delete 90% of shots and edit your strongest 5 with restrained, consistent colour."
     ]
   },
   {
@@ -49552,7 +49141,7 @@
     ],
     "related": [
       "film-analysis",
-      "video-editing-micro",
+      "short-form-video-making",
       "screenwriting",
       "making-videos"
     ],
@@ -49874,80 +49463,6 @@
       "Week 2: Experiment with flat gradient blending by gently touching two wet translucent colours inside one outlined shape.",
       "Week 3: Try 'reverse glass painting' on a flat photo frame (highlights and outlines first, backgrounds last) for crisp display shine.",
       "Week 4: Always cure water-based enamels per label instructions—and keep painted designs below drinking rims."
-    ]
-  },
-  {
-    "id": "gouache",
-    "name": "Gouache",
-    "tagline": "Velvety matte opaque paint loved by illustrators",
-    "domain": "Visual, Audio & Expression",
-    "icon": "palette",
-    "setting": "hybrid",
-    "social": "solo",
-    "cost": "moderate",
-    "setup": "quick",
-    "session": "block",
-    "learningCurve": "moderate",
-    "commitment": "light",
-    "energy": "low",
-    "mentalLoad": "medium",
-    "skillCeiling": "infinite",
-    "tags": [
-      "gouache",
-      "painting",
-      "matte",
-      "illustration",
-      "sketchbook"
-    ],
-    "summary": "Opaque watercolour that dries dead-matte and photographable, letting you layer bright highlights cleanly over dark backgrounds and re-wet areas to adjust—favourite travel medium of film visual-development artists and storybook painters.",
-    "firstTenMinutes": [
-      "Squeeze primary red, yellow, blue, black, and lots of opaque white onto a shallow plastic palette.",
-      "Test 3 thicknesses on scrap cardstock: watery tea wash, creamy milk layer, and buttery opaque highlight.",
-      "Paint a quick flat sky gradient, then pop bright crisp clouds right on top after 60 seconds."
-    ],
-    "gear": [
-      "Student/artist matte gouache set (5–12 tubes, extra white)",
-      "Heavy watercolour/mixed-media sketchbook (200–300 gsm)",
-      "2–3 synthetic flat/round brushes & spray mist bottle"
-    ],
-    "resources": [
-      {
-        "label": "r/Gouache",
-        "url": "https://www.reddit.com/r/Gouache/"
-      },
-      {
-        "label": "Gouache (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Gouache"
-      }
-    ],
-    "related": [
-      "watercolour-gouache",
-      "acrylic-painting",
-      "plein-air-painting",
-      "urban-sketching"
-    ],
-    "costBreakdown": {
-      "startup": "€45–80",
-      "monthly": "€5–10",
-      "note": "Traditional matte designer gouache stays workable longer when kept misted; you can reactivate dried dabs just like watercolour."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "56-cup jelly gouache tubs (they mold easily if left damp!) before mastering 5 primary tubes"
-      ],
-      "starter": [
-        "5–6 tube designer gouache set + extra white, mixed-media sketchbook, and 3 synthetic brushes (~€60)"
-      ],
-      "upgrade": [
-        "Artist-grade Holbein/Winsor & Newton gouache, airtight palette, and 100% cotton sketchbook"
-      ]
-    },
-    "typicalWeek": "2× 45m sketchbook colour studies",
-    "firstMilestone": "Paint a crisp postcard-sized sunset or storefront study with flat velvety shapes and zero mud",
-    "nextSteps": [
-      "Week 2: Notice the 'value shift'—dark colours dry slightly lighter and light colours slightly darker, so test swatches.",
-      "Week 3: Work dark-to-light with opaque layering: lay thin washes first, then finish thick creamy lights last.",
-      "Week 4: Pack your tiny palette outdoors for a 20-minute golden-hour thumbnail study."
     ]
   },
   {
@@ -50804,7 +50319,7 @@
     "related": [
       "making-videos",
       "podcasting",
-      "video-editing-micro",
+      "short-form-video-making",
       "competitive-gaming"
     ],
     "costBreakdown": {
@@ -50949,7 +50464,6 @@
       }
     ],
     "related": [
-      "video-editing-micro",
       "short-form-video-making",
       "video-essays",
       "filmmaking"
@@ -51024,7 +50538,7 @@
     ],
     "related": [
       "calligraphy-handlettering",
-      "gouache",
+      "watercolour-gouache",
       "botanical-illustration",
       "bookbinding"
     ],
@@ -51241,7 +50755,7 @@
     "related": [
       "graphic-design",
       "2d-animation",
-      "video-editing-micro",
+      "short-form-video-making",
       "typography-type-design"
     ],
     "costBreakdown": {
@@ -51462,7 +50976,7 @@
       "acrylic-painting",
       "plein-air-painting",
       "drawing",
-      "gouache"
+      "watercolour-gouache"
     ],
     "costBreakdown": {
       "startup": "€35–65",
@@ -51606,9 +51120,8 @@
       }
     ],
     "related": [
-      "clay-sculpting",
-      "found-object-sculpture",
       "sculpture",
+      "found-object-sculpture",
       "cosplay"
     ],
     "costBreakdown": {
@@ -51683,7 +51196,7 @@
       "drawing",
       "plein-air-painting",
       "pavement-chalk-art",
-      "gouache"
+      "watercolour-gouache"
     ],
     "costBreakdown": {
       "startup": "€30–50",
@@ -51877,9 +51390,13 @@
       "composition",
       "light",
       "smartphone",
-      "visual"
+      "visual",
+      "mirrorless",
+      "dslr",
+      "raw",
+      "editing"
     ],
-    "summary": "Core composition, light reading, and visual storytelling—distinct from macro phone constraints, manual 35mm film, or astrophotography. Use your smartphone camera before investing in an expensive camera! Watch classic visual breakdowns from creators like Peter McKinnon and Mango Street.",
+    "summary": "Core composition, light reading, and visual storytelling. Start on the smartphone you already carry; if you want more depth-of-field and low-light flexibility later, move to a used DSLR or mirrorless body with manual aperture/shutter/ISO and RAW editing in Darktable. Watch classic visual breakdowns from creators like Peter McKinnon and Mango Street.",
     "firstTenMinutes": [
       "Turn on the 3×3 rule-of-thirds grid in your smartphone camera settings and wipe the lens clean with your shirt.",
       "Take 5 photos of one ordinary object near a sunny window from 5 radically different heights (floor-level, eye-level, straight overhead).",
@@ -51897,13 +51414,17 @@
       {
         "label": "Composition (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+      },
+      {
+        "label": "Darktable (Free RAW Editor)",
+        "url": "https://www.darktable.org/"
       }
     ],
     "related": [
-      "digital-photography",
       "street-photography",
       "phone-macro-photo",
-      "analog-film-photo"
+      "analog-film-photo",
+      "wildlife-photography"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -52120,7 +51641,6 @@
     ],
     "related": [
       "urban-sketching",
-      "gouache",
       "watercolour-gouache",
       "oil-painting"
     ],
@@ -52633,7 +52153,6 @@
     ],
     "related": [
       "ice-sculpting",
-      "clay-sculpting",
       "sculpture",
       "tide-pool-exploring"
     ],
@@ -52902,9 +52421,14 @@
       "3d",
       "form",
       "armature",
-      "fine-art"
+      "fine-art",
+      "sculpting",
+      "clay",
+      "hands-on",
+      "figures",
+      "tactile"
     ],
-    "summary": "Explore true sculptural principles across additive modeling (wire armature + clay/plaster) and subtractive carving (plaster blocks, soft soap, foam)—learning silhouette flow, weight distribution, balance, and shadow across 360 degrees. SAFETY: wear eye protection and a P100 dust mask whenever sanding dry plaster or carving brittle materials.",
+    "summary": "Explore true sculptural principles across additive modeling (air-dry or plastilina clay, wire armature, plaster) and subtractive carving (plaster blocks, soft soap, foam), from small figures and reliefs on the kitchen table to forms that work from all 360 degrees. No kiln needed. SAFETY: wear eye protection and a P100 dust mask whenever sanding dry plaster or carving brittle materials.",
     "firstTenMinutes": [
       "Mount a small wooden base block with a short twisted loop of aluminum armature wire.",
       "Pack crumpled aluminum foil tightly inside the core to lock balance and keep clay weight light.",
@@ -52926,10 +52450,11 @@
       }
     ],
     "related": [
-      "clay-sculpting",
       "wire-sculpture",
       "found-object-sculpture",
-      "stone-carving"
+      "stone-carving",
+      "polymer-clay",
+      "pottery"
     ],
     "costBreakdown": {
       "startup": "€45–75",
@@ -52957,7 +52482,7 @@
   },
   {
     "id": "short-form-video-making",
-    "name": "Short-Form Video Making",
+    "name": "Short-Form Video Making & Editing",
     "tagline": "Tell punchy 30-to-60-second vertical visual stories",
     "domain": "Visual, Audio & Expression",
     "icon": "video",
@@ -52976,9 +52501,12 @@
       "shorts",
       "tiktok",
       "editing",
-      "vertical-video"
+      "vertical-video",
+      "visual",
+      "audio",
+      "open-source"
     ],
-    "summary": "Master razor-tight pacing, 2-second visual hooks, crisp audio cuts, and match-cut transitions inside vertical 9:16 frames—making tiny playful vignettes, recipe clips, or micro-tutorials directly on your phone for zero budget.",
+    "summary": "Master tight pacing, 2-second visual hooks, J-cuts/L-cuts, and audio ducking in 30-to-60-second edits—vertical vignettes and micro-tutorials on your phone, or game clips and montages in Kdenlive or DaVinci Resolve.",
     "firstTenMinutes": [
       "Set your phone to vertical 9:16 (1080p or 4K) and shoot 6 brisk 2-second shots of one simple task (making tea, sketching a line, lacing shoes).",
       "Open CapCut or Edits/DaVinci Resolve and trim every single clip right down to its peak motion beat.",
@@ -52995,13 +52523,18 @@
       {
         "label": "Short-form video (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Short-form_video"
+      },
+      {
+        "label": "Kdenlive",
+        "url": "https://kdenlive.org/"
       }
     ],
     "related": [
-      "video-editing-micro",
       "making-videos",
       "timelapse-filming",
-      "photography"
+      "photography",
+      "film-analysis",
+      "phone-macro-photo"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -53221,9 +52754,8 @@
     ],
     "related": [
       "wood-whittling",
-      "clay-sculpting",
-      "ice-sculpting",
-      "sculpture"
+      "sculpture",
+      "ice-sculpting"
     ],
     "costBreakdown": {
       "startup": "€2–8",
@@ -53440,7 +52972,7 @@
     ],
     "related": [
       "2d-animation",
-      "clay-sculpting",
+      "sculpture",
       "lego-building",
       "filmmaking"
     ],
@@ -53587,7 +53119,6 @@
     ],
     "related": [
       "photography",
-      "digital-photography",
       "analog-film-photo",
       "walking-micro-routes"
     ],
@@ -53999,7 +53530,9 @@
       "gouache",
       "painting",
       "sketchbook",
-      "travel-kit"
+      "travel-kit",
+      "matte",
+      "illustration"
     ],
     "summary": "Classic hybrid illustration pairing: lay airy sunlit watercolour skies and misty shadows first, then drop crisp creamy white or bright opaque gouache highlights right on top—giving you forgiving brilliance without losing luminous transparent glow.",
     "firstTenMinutes": [
@@ -54020,13 +53553,22 @@
       {
         "label": "Watercolor painting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Watercolor_painting"
+      },
+      {
+        "label": "r/Gouache",
+        "url": "https://www.reddit.com/r/Gouache/"
+      },
+      {
+        "label": "Gouache (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gouache"
       }
     ],
     "related": [
-      "gouache",
       "plein-air-painting",
       "botanical-illustration",
-      "ink-wash-painting"
+      "ink-wash-painting",
+      "acrylic-painting",
+      "urban-sketching"
     ],
     "costBreakdown": {
       "startup": "€25–40",
@@ -54243,10 +53785,9 @@
       }
     ],
     "related": [
-      "digital-photography",
+      "photography",
       "merlin-bird-id",
-      "inaturalist",
-      "photography"
+      "inaturalist"
     ],
     "costBreakdown": {
       "startup": "€320–500",
@@ -58890,7 +58431,7 @@
   },
   {
     "id": "magic-and-cardistry",
-    "name": "Magic & Cardistry",
+    "name": "Close-Up Magic",
     "tagline": "Astound friends with close-up sleight of hand and misdirection",
     "domain": "Physical & Dexterity",
     "icon": "wand",
@@ -60262,7 +59803,7 @@
     "related": [
       "improv-comedy",
       "stand-up-comedy",
-      "video-editing-micro",
+      "short-form-video-making",
       "amateur-theatre"
     ],
     "costBreakdown": {
@@ -62431,88 +61972,6 @@
     ]
   },
   {
-    "id": "canoeing",
-    "name": "Canoeing",
-    "tagline": "Open-boat paddling, J-strokes, and quiet lake touring",
-    "domain": "Outdoors & Nature",
-    "icon": "anchor",
-    "setting": "outdoors",
-    "social": "either",
-    "cost": "moderate",
-    "setup": "prep",
-    "session": "half-day",
-    "learningCurve": "easy",
-    "commitment": "light",
-    "energy": "medium",
-    "mentalLoad": "low",
-    "skillCeiling": "deep",
-    "tags": [
-      "water",
-      "paddling",
-      "outdoors",
-      "touring",
-      "safety"
-    ],
-    "summary": "Calm, gear-friendly open-deck boat paddling using a single-blade paddle—ideal for flat lakes, slow rivers, and multi-day camping trips. Safety reminder: always wear a properly fitted PFD (buoyancy aid), check wind and water temperature, tell someone your float plan, and learn basic capsize recovery before leaving sheltered water.",
-    "firstTenMinutes": [
-      "Rent a tandem open canoe at a sheltered lake or river club with PFDs and paddles included.",
-      "Keep your weight low and centered when stepping in; sit or kneel with knees wide for stability.",
-      "Practice forward strokes and a gentle J-stroke correction at the tail end to track straight."
-    ],
-    "gear": [
-      "Rental canoe, single-blade paddle, and fitted PFD",
-      "Dry bag for phone, layers, and water"
-    ],
-    "resources": [
-      {
-        "label": "Canoeing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Canoeing"
-      },
-      {
-        "label": "r/canoeing",
-        "url": "https://www.reddit.com/r/canoeing/"
-      }
-    ],
-    "related": [
-      "kayaking-and-canoeing",
-      "paddleboarding",
-      "rowing",
-      "knot-tying"
-    ],
-    "costBreakdown": {
-      "startup": "€25–45",
-      "monthly": "€20–60",
-      "note": "Club memberships and hourly lake rentals beat buying, transporting, and storing a 5-meter hull."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "Personal Kevlar hulls and car roof racks until you know what water you paddle most"
-      ],
-      "starter": [
-        "Rental canoe, club PFD, dry bag, sun hat, and secure water shoes"
-      ],
-      "upgrade": [
-        "Personal ergonomic wooden bent-shaft paddle, comfortable PFD, and waterproof map case"
-      ]
-    },
-    "typicalWeek": "1× half-day sheltered lake or slow-river paddle",
-    "firstMilestone": "Paddle a calm 2 km loop tracking straight with coordinated bow and stern strokes",
-    "nextSteps": [
-      "Week 2: Learn draw strokes and sweeps to pivot the canoe sideways cleanly.",
-      "Week 3: Practice a supervised shallow-water capsize and boat-emptying drill.",
-      "Week 4: Plan a relaxed picnic float or overnight canoe-camping route on flat water."
-    ],
-    "location": {
-      "required": true,
-      "venue": "Canoe rental, river, or lake",
-      "search": "canoe rental launch",
-      "osmTags": [
-        "sport=canoe",
-        "amenity=boat_rental"
-      ]
-    }
-  },
-  {
     "id": "canyoning",
     "name": "Canyoning",
     "tagline": "Descending gorges via rappels, slides, swims, and jumps",
@@ -63733,7 +63192,6 @@
     ],
     "related": [
       "rowing",
-      "canoeing",
       "kayaking-and-canoeing",
       "paddleboarding"
     ],
@@ -65552,7 +65010,7 @@
   {
     "id": "kayaking-and-canoeing",
     "name": "Kayaking & Canoeing",
-    "tagline": "Double-blade kayaks and calm coastal or river club paddling",
+    "tagline": "Calm lake, river, and coastal paddling by kayak or canoe",
     "domain": "Outdoors & Nature",
     "icon": "anchor",
     "setting": "outdoors",
@@ -65570,9 +65028,10 @@
       "paddling",
       "outdoors",
       "nature",
-      "safety"
+      "safety",
+      "touring"
     ],
-    "summary": "Explore sheltered coves, estuaries, canals, and calm rivers—distinct from open-boat canoeing by focusing on nimble sit-on-top or sit-in kayaks with double-blade paddles and paddle-sport club fleets. Safety reminder: wear a properly fitted PFD, check wind/tide/river flow, never paddle alone in cold or moving water, and practice wet exits safely.",
+    "summary": "Explore lakes, rivers, canals, estuaries, and sheltered coves, either in a nimble sit-on-top or sit-in kayak with a double-blade paddle or in an open-deck canoe with a single blade, which suits multi-day camping trips. Safety reminder: always wear a properly fitted PFD (buoyancy aid), check wind, tide, river flow and water temperature, never paddle alone in cold or moving water, and practise capsize recovery first.",
     "firstTenMinutes": [
       "Rent a stable sit-on-top kayak or join a club beginner session with PFD and paddle included.",
       "Hold the double-blade paddle slightly wider than shoulders and push with your top hand while rotating your torso.",
@@ -65590,13 +65049,22 @@
       {
         "label": "r/Kayaking",
         "url": "https://www.reddit.com/r/Kayaking/"
+      },
+      {
+        "label": "Canoeing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Canoeing"
+      },
+      {
+        "label": "r/canoeing",
+        "url": "https://www.reddit.com/r/canoeing/"
       }
     ],
     "related": [
-      "canoeing",
       "paddleboarding",
       "dragon-boat-racing",
-      "white-water-rafting"
+      "white-water-rafting",
+      "rowing",
+      "knot-tying"
     ],
     "costBreakdown": {
       "startup": "€30–60",
@@ -66860,7 +66328,6 @@
     ],
     "related": [
       "kayaking-and-canoeing",
-      "canoeing",
       "surfing",
       "balance-board"
     ],
@@ -68077,7 +67544,6 @@
     ],
     "related": [
       "dragon-boat-racing",
-      "canoeing",
       "kayaking-and-canoeing",
       "swimming"
     ],
@@ -68976,7 +68442,7 @@
     "related": [
       "cross-country-skiing",
       "wildlife-tracking",
-      "rain-walking-gear-testing",
+      "daily-walking",
       "ski-touring"
     ],
     "costBreakdown": {
@@ -70778,7 +70244,6 @@
     "related": [
       "kayaking-and-canoeing",
       "canyoning",
-      "canoeing",
       "dragon-boat-racing"
     ],
     "costBreakdown": {

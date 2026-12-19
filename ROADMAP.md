@@ -18,4 +18,4 @@ Living plan for **Hobby Atlas**.
 2. **Expand `location` metadata** across the remaining real-world venue, park, club, and community-space hobbies in `data/hobbies.json`, and refine OSM tags where venues are sparse.
 3. **Polish Find Nearby UX**: add configurable search radius (10 km / 25 km / 50 km) if helpful, and optional distance units (km / mi).
 4. **Periodic link health audit**: verify existing external URLs remain live (200 OK) and remove dead/disambig links.
-5. **Deepen Interests starter picks**: keep starter links specific and cross-linked to the existing 950 hobbies.
+5. **Deepen Interests starter picks**: keep starter links specific and cross-linked to the existing 942 hobbies.

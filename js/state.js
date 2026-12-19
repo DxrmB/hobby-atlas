@@ -105,7 +105,17 @@ export function createDefaultFilters() {
 }
 
 // Hobbies merged into another entry; saved data follows them.
-const MERGED_HOBBY_IDS = { "3d-modelling": "blender-3d" };
+const MERGED_HOBBY_IDS = {
+  "3d-modelling": "blender-3d",
+  "canoeing": "kayaking-and-canoeing",
+  "lampwork-beads": "glassblowing-and-lampwork",
+  "fermentation-lacto": "fermenting-preserving",
+  "digital-photography": "photography",
+  "gouache": "watercolour-gouache",
+  "video-editing-micro": "short-form-video-making",
+  "rain-walking-gear-testing": "daily-walking",
+  "clay-sculpting": "sculpture",
+};
 
 function remapMergedIds(raw) {
   if (!raw || typeof raw !== "object") return raw;
