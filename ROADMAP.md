@@ -11,7 +11,7 @@ Living plan for **Hobby Atlas**.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 536 link only to Reddit or Wikipedia. 20 are labelled Daily-life skill.
+- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 536 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill.
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 296 starter picks.
 - **Directory** (`data/directory.json`): 866 entries, all linked to Explore; used only by `make audit`.
 

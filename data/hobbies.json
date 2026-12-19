@@ -1325,7 +1325,8 @@
       "Week 2: Drill the classic factor-decomposition loop (volume, density, turnover rate) on 5 real-world objects you spot around your city.",
       "Week 3: Memorize 10 versatile anchor constants (like π×10⁷ seconds/year and 3×10⁸ m/s) to cut lookup guessing out of chains.",
       "Week 4: Check every estimate two independent ways (top-down vs. bottom-up) and track your average log-error shrinking over 15 new questions."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "forecasting-metaculus",
@@ -6064,7 +6065,8 @@
       "Week 2: Learn your pace count per 100m on flat ground.",
       "Week 3: Match contour lines on your map to real hills and trails.",
       "Week 4: Try a local MapRun / permanent park course for time."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "letterboxing",
@@ -7472,7 +7474,8 @@
       "Week 2: Drill receptive reading (decoding someone else's moving hand) on asl.ms or regional videos—start slow and focus on whole-word shapes, not letters.",
       "Week 3: Separate easily confused handshape pairs (e.g., M/N, U/V, G/H in ASL; or tricky vowel-hand pairings in BSL/ISL) until transitions stay fluid.",
       "Week 4: Add 15 everyday survival signs (hello, please, thank you, coffee, help, understand) and practice pairing signs with eyebrow cues (questions)."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "film-analysis",
@@ -11147,7 +11150,8 @@
       "Week 2: Benchmark 'volume and crunch' swaps—test roasted cruciferous veg, shredded cabbage slaws, or Greek-yogurt sauces against heavy mayo/oil bases on the exact same dish.",
       "Week 3: Optimize cleanup friction—redesign your winning recipe into a single-pan or 15-minute version without dropping flavor punch or protein density.",
       "Week 4: Build a personal core matrix of 3 dialed, gram-exact weekday formulas (breakfast, lunch, dinner) balanced across protein, fiber, flavor acid, and cost per serving."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "spice-blending",
@@ -11730,7 +11734,8 @@
       "Week 2: Run one ultra-thin oven seasoning layer on cast iron or carbon steel (wipe oil on, wipe it completely 'dry' with a clean towel, bake upside down 1 hour at 230°C) to avoid sticky pooling.",
       "Week 3: Master natural protein release—stop nudging food early; listen and watch golden Maillard edges lift effortlessly when seared properly.",
       "Week 4: Learn fast deglazing cleanup while the pan is warm, turning leftover browned fond into a 60-second vinegar/stock pan sauce and finishing with a whisper of warm oil."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "shoe-care-polishing",
@@ -15669,7 +15674,8 @@
       "Week 2: Compare stocks vs. bonds vs. cash across one historic crash (e.g., 2008 or 2020) and sketch how a 60/40 vs. 80/20 split behaved.",
       "Week 3: Learn the difference between accumulating and distributing ETFs, currency exposure, and your country's tax-advantaged account rules.",
       "Week 4: Write a calm 1-page mock Investment Policy Statement explaining your risk tolerance, rebalancing schedule, and what you would never panic-sell."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "larp",
@@ -18435,7 +18441,8 @@
       "Week 2: Switch Anki cards from isolated words to full short sentences mined directly from your podcast transcripts, keeping new cards under 10 per day.",
       "Week 3: Record a 60-second voice memo summarizing your day in the target language, listen back, and log the 3 missing verbs or connectors you reached for.",
       "Week 4: Book one low-pressure 20-minute language exchange (50/50 split) using a prepared topic list of five everyday questions."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "literary-translation",
@@ -19099,7 +19106,8 @@
       "Week 2: Drill stroke-proportion contrasts (small vs medium vs long curves, tiny vs large circles) so 'n/m' and 'k/g' stay unmistakable at speed.",
       "Week 3: Memorize the top 40 high-frequency brief forms and practice joining common phrase blends ('I-can', 'in-the', 'to-be', 'you-will').",
       "Week 4: Time a relaxed 1-minute self-dictation from a slow podcast sentence, transcribe it immediately, and circle the 3 awkward joins to drill tomorrow."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "solar-observing",
@@ -21321,7 +21329,8 @@
       "Week 2: Bake skillet cornbread or a crispy pan pizza starting on high oven heat.",
       "Week 3: Dial preheat timing for a deeply crusted steak with butter-herb basting.",
       "Week 4: Tackle a slow braised ragu or chili in a heavy lidded pot."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "charcuterie-curing",
@@ -23042,7 +23051,8 @@
       "Week 2: Test the muffin method (fold wet into dry) and stop right when streaks vanish.",
       "Week 3: Try browning butter before mixing it into cookies or blondies for nutty depth.",
       "Week 4: Bake a simple single-layer sponge and notice how pan color changes browning."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "home-cooking",
@@ -29820,7 +29830,8 @@
       "Week 2: Test one lightweight collection page (books read, project ideas, or media queue).",
       "Week 3: Tune your weekly layout down to only the boxes you actually look at.",
       "Week 4: Run your first end-of-month migration and drop any spread that felt like a chore."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "candle-making",
@@ -31499,7 +31510,8 @@
       "Week 2: Train finger transitions so you keep equal tension even on slippery or fine hair.",
       "Week 3: Try a four-strand ribbon braid or crown halo wrap.",
       "Week 4: Practice neat edge tucking and scalp-level cornrow feeding without pulling too tight."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "hat-making",
@@ -35530,7 +35542,8 @@
       "Week 2: Deep-clean wheel barrels, tires, and crisp streak-free glass inside and out.",
       "Week 3: Brush dust out of interior vents and dress faded exterior plastics.",
       "Week 4: Test a gentle hand polish on hazy headlights or minor door-handle scratches."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "car-restoration",
@@ -38387,7 +38400,8 @@
       "Week 2: Bleed fresh brake fluid and inspect pad thickness on both front and rear calipers.",
       "Week 3: Test battery resting and charging voltage to catch failing regulator/rectifiers early.",
       "Week 4: Always mark torqued brake/axle bolts with a paint pen as a quick visual sanity check."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "pc-building",
@@ -39553,7 +39567,8 @@
       "Week 2: Check air filter foam and fresh engine oil level after warming the engine briefly.",
       "Week 3: Practice diagnosing 2-stroke fuel-line cracks and primer bulbs on string trimmers.",
       "Week 4: Always stabilize fuel or drain tanks before winter storage so jets stay crystal clean."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "solar-projects",
@@ -42162,7 +42177,8 @@
       "Week 2: If it smells sour, add torn brown cardboard and fork in air.",
       "Week 3: If it sits cold and dry, water gently like a wrung-out sponge and add coffee grounds.",
       "Week 4: Top-dress a garden bed or pot with finished screened compost."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "conservation-work",
@@ -44634,7 +44650,8 @@
       "Week 2: Raise your mower deck one notch higher to shade soil and deepen grass roots.",
       "Week 3: Rake out thatch from one problem strip and overseed lightly with a thin compost dusting.",
       "Week 4: Try mowing 'No Mow May' strips or edging crisp curves to frame existing flower beds."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "lighthouse-hunting",
@@ -47268,7 +47285,8 @@
       "Week 2: Thin crowded radish/carrot rows cleanly so survivors actually swell into fat roots.",
       "Week 3: Succession-sow a tiny pinch of lettuce every 2 weeks instead of dumping the whole packet at once.",
       "Week 4: Mulch bare soil with grass clippings or straw to lock in moisture and block slugs."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "volcano-watching",
@@ -51463,7 +51481,8 @@
       "Week 2: Hunt hard light vs. soft shade—watch Mango Street or Peter McKinnon breakdowns on finding flattering window light.",
       "Week 3: Look for leading lines (fences, railings, shadows) and 'frame within a frame' doorways before tapping the shutter.",
       "Week 4: Print your single favourite photo on matte paper—seeing shots physically changes how you compose."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "picture-book-writing",
@@ -65433,7 +65452,8 @@
       "Week 2: Practice scanning rooms calmly and creating conversational distance instinctively.",
       "Week 3: Drill pad combinations keeping chin tucked, hands returning high, and balanced base.",
       "Week 4: Cross-check one simple ground-escape drill so getting knocked down never causes panic."
-    ]
+    ],
+    "dailyLife": true
   },
   {
     "id": "kung-fu",
