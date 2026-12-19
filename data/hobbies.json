@@ -14377,6 +14377,10 @@
     ],
     "resources": [
       {
+        "label": "Exploratorium: Cardboard slot construction",
+        "url": "https://www.exploratorium.edu/tinkering/our-work/creative-constructions/slotted-construction"
+      },
+      {
         "label": "Instructables: Cardboard drawer organiser",
         "url": "https://www.instructables.com/Custom-Fit-Decorative-Drawer-Organizer-From-Cardbo/"
       },
@@ -22852,6 +22856,10 @@
     ],
     "resources": [
       {
+        "label": "Migrationology: Eating like a local when you travel (Mark Wiens)",
+        "url": "https://migrationology.com/how-to-be-a-food-travel-traveler/"
+      },
+      {
         "label": "Rick Steves: Food tours and cooking classes",
         "url": "https://www.ricksteves.com/watch-read-listen/read/articles/food-tours-europe-movable-feasts"
       },
@@ -24510,8 +24518,8 @@
     ],
     "resources": [
       {
-        "label": "The Daily Meal: How to write a restaurant review",
-        "url": "https://www.thedailymeal.com/how-review-restaurant"
+        "label": "HuffPost: How to write better restaurant reviews (Hanna Raskin)",
+        "url": "https://www.huffpost.com/entry/yelp-help_b_3599914"
       },
       {
         "label": "Food critic (Wikipedia)",
@@ -27146,8 +27154,8 @@
     ],
     "resources": [
       {
-        "label": "The Perfume Shop: How to test perfume",
-        "url": "https://www.theperfumeshop.com/blog/expertise/how-to-test-perfume-properly"
+        "label": "The Perfume Society: Finding a new fragrance",
+        "url": "https://perfumesociety.org/3-simples-steps-to-finding-a-new-favourite-fragrance/"
       },
       {
         "label": "Parfumo",
