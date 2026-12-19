@@ -29,6 +29,9 @@ make serve     # python3 -m http.server 8000
 - **`data/interests.json`** entries must have unique `id`, valid `theme` from `themes`, `cadence` (`timeless` or `news-driven`), valid `formats`, at least 2 `rabbitHoles`, valid `http(s)` `starterPicks` URLs, valid `relatedInterests`, and valid `relatedHobbies` IDs in `data/hobbies.json`.
 - **No hardcoded counts**: Drive UI counts from loaded JSON (`#hero-eyebrow`, `#stat-total`, `#badge-*`) rather than baking totals into HTML or tests.
 
+## Keeping Docs Current
+After any change to the data, features or direction, and whenever a domain is finished, update `README.md` and `ROADMAP.md` in the same commit. Recount from `data/*.json` (hobbies, `location` entries, Reddit/Wikipedia-only hobbies, interests, starter picks); never copy old numbers.
+
 ## Conventions
 - **CSS tokens**: Only use variables defined in `styles/tokens.css` (tests fail on undefined `var(--...)`).
 - **XSS safety**: Escape user/data strings with `escapeHtml()` and validate external URLs with `safeUrl()`.

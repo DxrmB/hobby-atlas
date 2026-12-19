@@ -6,7 +6,7 @@ import {
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 import { isValidLocation, buildMapLinks, formatDistance } from "../location.js";
-import { getHobbyCostBreakdown } from "../engine.js";
+import { getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum } from "../engine.js";
 
 export const EXPLORE_PAGE_SIZE = 48;
 
@@ -328,9 +328,24 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
     return href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : "";
   }).join("");
 
-  const gearHtml = (hobby.gear || []).map((g) => `<span class="badge">${escapeHtml(g)}</span>`).join("");
+  const gearTiers = getHobbyGearTiers(hobby);
+  const gearHtml = [["Start with", gearTiers.starter], ["Skip or borrow", gearTiers.skipOrBorrow], ["Upgrade later", gearTiers.upgrade]]
+    .filter(([, items]) => items.length)
+    .map(([label, items]) => `<h4 class="drawer-subhead">${label}</h4><ul class="drawer-list">${items.map((g) => `<li>${escapeHtml(g)}</li>`).join("")}</ul>`)
+    .join("");
 
-  const quickPeekSteps = (hobby.firstTenMinutes || []).slice(0, 3);
+  const momentum = getHobbyMomentum(hobby);
+  const goingHtml = `<div class="drawer-section">
+      <h3>Getting Going</h3>
+      <h4 class="drawer-subhead">Typical week</h4>
+      <p class="drawer-text">${escapeHtml(momentum.typicalWeek)}</p>
+      <h4 class="drawer-subhead">First milestone</h4>
+      <p class="drawer-text">${escapeHtml(momentum.firstMilestone)}</p>
+      <h4 class="drawer-subhead">Next steps</h4>
+      <ul class="drawer-list">${momentum.nextSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+    </div>`;
+
+  const quickPeekSteps = hobby.firstTenMinutes || [];
   const quickPeekHtml = quickPeekSteps.length
     ? `<details class="drawer-peek">
         <summary>Quick start peek (${quickPeekSteps.length} steps)</summary>
@@ -382,10 +397,12 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <div class="spec-box"><div class="spec-k">Learning Curve</div><div class="spec-v">${escapeHtml(LEARNING_CURVE_LABELS[hobby.learningCurve] || hobby.learningCurve || "Easy")}</div></div>
       <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(CEILING_LABELS[hobby.skillCeiling] || hobby.skillCeiling)}</div></div>
     </div>
+    <p class="drawer-text"><strong>Monthly:</strong> ${escapeHtml(costInfo.monthly)}${costInfo.note ? ` · ${escapeHtml(costInfo.note)}` : ""}</p>
     ${nearbyHtml}
     ${resourcesHtml ? `<div class="drawer-section"><h3>Guides &amp; Links</h3><div class="pill-group">${resourcesHtml}</div></div>` : ""}
-    ${gearHtml ? `<div class="drawer-section"><h3>Typical Gear</h3><div class="pill-group">${gearHtml}</div></div>` : ""}
+    ${gearHtml ? `<div class="drawer-section"><h3>Gear</h3>${gearHtml}</div>` : ""}
     ${quickPeekHtml}
+    ${goingHtml}
     <div class="drawer-section">
       <h3>Rating &amp; Notes</h3>
       <div class="rating-row">${starsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>

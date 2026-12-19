@@ -20,6 +20,7 @@ import {
   computeStackBalance, computeMonthlyRecap, pickContextHobby,
 } from "../js/engine.js";
 import {
+  renderDetailDrawer,
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
   renderCardHtml, renderListHtml, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
@@ -153,6 +154,20 @@ test("state defaults, sanitization, and undo stack", () => {
   const popped = undo.pop();
   assert.equal(popped.label, "one");
   assert.equal(undo.pop(), null);
+});
+
+test("hobby drawer shows all per-hobby data", () => {
+  const els = {};
+  const prevDocument = globalThis.document;
+  globalThis.document = { getElementById: (id) => (els[id] ||= { innerHTML: "" }) };
+  const hobby = hobbies.find((h) => h.id === "nandgame");
+  renderDetailDrawer(hobby, hobbies, createDefaultState());
+  globalThis.document = prevDocument;
+  const html = els["drawer-body"].innerHTML;
+  const { gearTiers: g, costBreakdown: c } = hobby;
+  for (const text of [...g.starter, ...g.skipOrBorrow, ...g.upgrade, c.monthly, c.note, hobby.typicalWeek, hobby.firstMilestone, ...hobby.nextSteps, ...hobby.firstTenMinutes]) {
+    assert.ok(html.includes(escapeHtml(text)), `drawer should show: ${text}`);
+  }
 });
 
 test("views render cleanly and escape untrusted content", () => {

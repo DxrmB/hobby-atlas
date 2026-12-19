@@ -2271,6 +2271,19 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   line-height: 1.45;
 }
 
+.drawer-subhead { margin: 4px 0 0; font-size: 0.8rem; font-weight: 600; color: var(--text); }
+.drawer-text { margin: 0; font-size: 0.84rem; line-height: 1.45; color: var(--text-secondary); }
+.drawer-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
 .location-current {
   padding: 8px 11px;
   background: var(--ok-soft);
