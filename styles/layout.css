@@ -713,7 +713,8 @@
   .hero { padding: 12px 0 10px; }
   .view-bar { align-items: stretch; }
   .view-bar-actions { width: 100%; }
-  .view-search { width: 100%; min-width: 0; }
+  .view-search { flex-basis: 100%; width: 100%; min-width: 0; }
+  .view-bar-actions { flex-wrap: wrap; }
   .hero-stats { grid-template-columns: repeat(3, 1fr); }
   .hobby-grid { grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 16px 12px; }
   .btn, .icon-btn { min-height: 40px; }

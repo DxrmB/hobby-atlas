@@ -442,6 +442,11 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   gap: 9px;
   min-width: 0;
 }
+@media (max-width: 480px) {
+  .card-identity { gap: 6px; }
+  .card-top .card-domain { font-size: 0.66rem; letter-spacing: 0; }
+  .card-top .hobby-icon-tile { width: 26px; height: 26px; }
+}
 .card-top-right {
   display: inline-flex;
   align-items: center;
@@ -472,6 +477,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
   padding-top: 8px;
@@ -479,6 +485,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 
 .card-actions {
   display: flex;
+  margin-left: auto;
   align-items: center;
   justify-content: flex-end;
   gap: 1px;
@@ -1347,6 +1354,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  width: max-content;
   max-width: min(920px, calc(100vw - 24px));
   padding: 10px 14px;
   background: var(--bg-elevated);
@@ -1876,6 +1884,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
 }
 .picker-result-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;

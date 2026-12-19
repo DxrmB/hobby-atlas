@@ -555,6 +555,19 @@ export function computeActivityStats(sessions, referenceDate = new Date()) {
   return { currentStreak, longestStreak, last7Minutes, activeDays: activeDates.length };
 }
 
+// Name hits outrank tag and description hits, so "climb" lists climbing before Parkour.
+export function searchRelevance(hobby, q, terms) {
+  const name = hobby.name.toLowerCase();
+  if (name === q) return 5;
+  if (name.startsWith(q)) return 4;
+  const words = name.split(/[^a-z0-9]+/);
+  if (terms.every((t) => words.some((w) => w.startsWith(t)))) return 3;
+  const tags = (hobby.tags || []).join(" ").toLowerCase();
+  if (terms.every((t) => name.includes(t) || tags.includes(t))) return 2;
+  const tagline = String(hobby.tagline || "").toLowerCase();
+  return terms.every((t) => name.includes(t) || tags.includes(t) || tagline.includes(t)) ? 1 : 0;
+}
+
 export function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) {
   const q = (filters.query || "").trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
@@ -641,6 +654,10 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     }
     if (filters.sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || sa - sb || ta - tb;
     if (filters.sort === "recommended") {
+      if (terms.length > 0) {
+        const byRelevance = searchRelevance(hb, q, terms) - searchRelevance(ha, q, terms);
+        if (byRelevance) return byRelevance;
+      }
       const scoreA = (a.quizMatch?.score || 0) * 1.2 + (a.affinity?.sim || 0) * 4 - sa * 1.5;
       const scoreB = (b.quizMatch?.score || 0) * 1.2 + (b.affinity?.sim || 0) * 4 - sb * 1.5;
       if (Math.abs(scoreB - scoreA) > 0.01) return scoreB - scoreA;

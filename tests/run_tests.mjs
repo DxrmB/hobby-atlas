@@ -703,3 +703,11 @@ test("local static HTTP server serves core app assets with HTTP 200", async () =
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test("search ranks name matches above tag and description matches", async () => {
+  const hobbies = JSON.parse(fs.readFileSync(new URL("../data/hobbies.json", import.meta.url), "utf8"));
+  const list = Array.isArray(hobbies) ? hobbies : hobbies.hobbies;
+  const names = filterAndSortHobbies(list, createDefaultState(), { ...createDefaultFilters(), query: "climb" })
+    .map((r) => r.hobby.name);
+  assert.ok(names.indexOf("Rock Climbing") < names.indexOf("Parkour"));
+});
