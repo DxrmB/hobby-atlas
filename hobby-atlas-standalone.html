@@ -3359,10 +3359,6 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
                   <label class="filter-label" for="filter-social">Social Mode</label>
                   <select id="filter-social"><option value="all">Any</option><option value="solo">Solo-Friendly</option><option value="group">Social / Group</option></select>
                 </div>
-                <div class="filter-group">
-                  <label class="filter-label" for="filter-ceiling">Skill Ceiling</label>
-                  <select id="filter-ceiling"><option value="all">Any</option><option value="casual">Casual</option><option value="deep">Deep</option><option value="infinite">Infinite</option></select>
-                </div>
               </div>
             </section>
           </div>
@@ -4180,7 +4176,6 @@ const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
 const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
 const VALID_LEVELS = new Set(["low", "medium", "high"]);
-const VALID_CEILINGS = new Set(["casual", "deep", "infinite"]);
 const VALID_LOCATION_MODES = new Set(["all", "anywhere", "venue", "has-nearby"]);
 
 function setupMinutesToBucket(mins) {
@@ -4271,7 +4266,6 @@ function createDefaultFilters() {
     setup: "all",
     session: "all",
     learningCurve: "all",
-    ceiling: "all",
     status: "remaining",
     tag: null,
     similarTo: null,
@@ -4534,8 +4528,6 @@ function applyUrlToFilters(filters) {
     if (sessionParam && VALID_SESSION.has(sessionParam)) filters.session = sessionParam;
     const curveParam = params.get("learningCurve");
     if (curveParam && VALID_LEARNING_CURVE.has(curveParam)) filters.learningCurve = curveParam;
-    const ceilingParam = params.get("ceiling");
-    if (ceilingParam && VALID_CEILINGS.has(ceilingParam)) filters.ceiling = ceilingParam;
     if (params.get("status")) filters.status = params.get("status");
     if (params.get("tag")) filters.tag = params.get("tag");
     if (params.get("similar")) filters.similarTo = params.get("similar");
@@ -4574,7 +4566,6 @@ function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null) {
     if (filters.setup && filters.setup !== "all") params.set("setup", filters.setup);
     if (filters.session && filters.session !== "all") params.set("session", filters.session);
     if (filters.learningCurve && filters.learningCurve !== "all") params.set("learningCurve", filters.learningCurve);
-    if (filters.ceiling && filters.ceiling !== "all") params.set("ceiling", filters.ceiling);
     if (filters.status !== "remaining") params.set("status", filters.status);
     if (filters.tag) params.set("tag", filters.tag);
     if (filters.similarTo) params.set("similar", filters.similarTo);
@@ -5212,7 +5203,6 @@ function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) 
     if (filters.commitment !== "all" && h.commitment !== filters.commitment) continue;
     if (filters.energy !== "all" && h.energy !== filters.energy) continue;
     if (filters.mentalLoad !== "all" && h.mentalLoad !== filters.mentalLoad) continue;
-    if (filters.ceiling !== "all" && h.skillCeiling !== filters.ceiling) continue;
     if (filters.setup && filters.setup !== "all" && h.setup !== filters.setup) continue;
     if (filters.session && filters.session !== "all" && h.session !== filters.session) continue;
     if (filters.learningCurve && filters.learningCurve !== "all" && h.learningCurve !== filters.learningCurve) continue;
@@ -5306,7 +5296,6 @@ function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
   if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Session: ${SESSION_SHORT[filters.session] || filters.session}` });
   if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: `Curve: ${LEARNING_CURVE_LABELS[filters.learningCurve] || filters.learningCurve}` });
-  if (filters.ceiling !== "all") pills.push({ key: "ceiling", label: `Ceiling: ${CEILING_LABELS[filters.ceiling] || filters.ceiling}` });
   if (filters.tag) pills.push({ key: "tag", label: `#${filters.tag}` });
   if (filters.similarTo) {
     const src = allHobbies.find((h) => h.id === filters.similarTo);
@@ -7076,7 +7065,7 @@ async function runNearbyLookup(hobbyId) {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo"];
+  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -7250,7 +7239,6 @@ function syncFilterInputsFromState() {
   setVal("filter-setup", filters.setup);
   setVal("filter-session", filters.session);
   setVal("filter-learning", filters.learningCurve);
-  setVal("filter-ceiling", filters.ceiling);
   setVal("filter-status", filters.status);
   setVal("sort-select", filters.sort);
   document.querySelectorAll("[data-layout]").forEach((btn) => {
@@ -7271,7 +7259,6 @@ function syncFilterInputsFromState() {
     "filter-setup": "setup",
     "filter-session": "session",
     "filter-learning": "learningCurve",
-    "filter-ceiling": "ceiling",
     "filter-status": "status",
   };
   for (const [id, key] of Object.entries(selectMap)) {
@@ -7782,7 +7769,7 @@ function wireEvents() {
   bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
   bindFilter("filter-setup", "setup"); bindFilter("filter-session", "session");
   bindFilter("filter-learning", "learningCurve");
-  bindFilter("filter-ceiling", "ceiling"); bindFilter("filter-status", "status");
+  bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
 
   document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });

@@ -48,7 +48,6 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
   if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Session: ${SESSION_SHORT[filters.session] || filters.session}` });
   if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: `Curve: ${LEARNING_CURVE_LABELS[filters.learningCurve] || filters.learningCurve}` });
-  if (filters.ceiling !== "all") pills.push({ key: "ceiling", label: `Ceiling: ${CEILING_LABELS[filters.ceiling] || filters.ceiling}` });
   if (filters.tag) pills.push({ key: "tag", label: `#${filters.tag}` });
   if (filters.similarTo) {
     const src = allHobbies.find((h) => h.id === filters.similarTo);

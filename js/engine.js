@@ -644,7 +644,6 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (filters.commitment !== "all" && h.commitment !== filters.commitment) continue;
     if (filters.energy !== "all" && h.energy !== filters.energy) continue;
     if (filters.mentalLoad !== "all" && h.mentalLoad !== filters.mentalLoad) continue;
-    if (filters.ceiling !== "all" && h.skillCeiling !== filters.ceiling) continue;
     if (filters.setup && filters.setup !== "all" && h.setup !== filters.setup) continue;
     if (filters.session && filters.session !== "all" && h.session !== filters.session) continue;
     if (filters.learningCurve && filters.learningCurve !== "all" && h.learningCurve !== filters.learningCurve) continue;

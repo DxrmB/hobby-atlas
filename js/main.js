@@ -292,7 +292,7 @@ async function runNearbyLookup(hobbyId) {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo"];
+  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -466,7 +466,6 @@ function syncFilterInputsFromState() {
   setVal("filter-setup", filters.setup);
   setVal("filter-session", filters.session);
   setVal("filter-learning", filters.learningCurve);
-  setVal("filter-ceiling", filters.ceiling);
   setVal("filter-status", filters.status);
   setVal("sort-select", filters.sort);
   document.querySelectorAll("[data-layout]").forEach((btn) => {
@@ -487,7 +486,6 @@ function syncFilterInputsFromState() {
     "filter-setup": "setup",
     "filter-session": "session",
     "filter-learning": "learningCurve",
-    "filter-ceiling": "ceiling",
     "filter-status": "status",
   };
   for (const [id, key] of Object.entries(selectMap)) {
@@ -998,7 +996,7 @@ function wireEvents() {
   bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
   bindFilter("filter-setup", "setup"); bindFilter("filter-session", "session");
   bindFilter("filter-learning", "learningCurve");
-  bindFilter("filter-ceiling", "ceiling"); bindFilter("filter-status", "status");
+  bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
 
   document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
