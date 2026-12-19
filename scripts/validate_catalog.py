@@ -179,14 +179,6 @@ def main():
                 if hid_ref not in id_set:
                     errors.append(f"interest {iid}: broken relatedHobbies ID '{hid_ref}'")
 
-    dir_path = ROOT / "data" / "directory.json"
-    if dir_path.exists():
-        dir_doc = json.loads(dir_path.read_text(encoding="utf-8"))
-        for entry in dir_doc.get("hobbies", []):
-            aid = entry.get("atlasId")
-            if aid and aid not in id_set:
-                errors.append(f"directory '{entry.get('name')}': broken atlasId '{aid}'")
-
     if errors:
         print("VALIDATION FAILED:")
         for e in errors:

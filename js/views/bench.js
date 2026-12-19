@@ -158,7 +158,6 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
         </div>
         <div class="view-bar-actions">
           <button type="button" class="btn btn-sm btn-primary" data-open-picker="1">Pick for Me</button>
-          <button type="button" class="btn btn-sm" data-export-shortlist="1">Copy Shortlist</button>
         </div>
       </header>
 

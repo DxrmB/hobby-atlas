@@ -7,17 +7,15 @@ import { execFileSync } from "node:child_process";
 
 import {
   DOMAIN_META, SETUP_LABELS, SESSION_LABELS, LEARNING_CURVE_LABELS,
-  escapeHtml, csvCell, safeUrl, formatTimer,
+  escapeHtml, safeUrl,
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup,
 } from "../js/state.js";
 import {
-  classifyGear, scoreHobbyForQuiz, computeSimilarityMap,
-  computeAffinityMap, computeActivityStats, filterAndSortHobbies, getHobbyCostBreakdown,
-  getHobbyGearTiers, getHobbyMomentum, findSharedGearMatches,
-  computeStackBalance, computeMonthlyRecap, pickContextHobby,
+  scoreHobbyForQuiz, computeSimilarityMap, computeAffinityMap, filterAndSortHobbies,
+  getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum, pickContextHobby,
 } from "../js/engine.js";
 import {
   renderDetailDrawer,
@@ -28,7 +26,7 @@ import { renderBenchView } from "../js/views/bench.js";
 import { getQuizDraft, renderQuizView } from "../js/views/quiz.js";
 import {
   createInterestFilters, getInterestStatus, filterInterests,
-  renderInterestCardHtml, renderInterestsView,
+  renderInterestCardHtml, renderInterestsView, countKnown,
 } from "../js/views/interests.js";
 import {
   isValidLocation, haversineKm, formatDistance, buildOverpassQuery,
@@ -38,7 +36,6 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..");
 const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"), "utf8"));
 const interests = JSON.parse(fs.readFileSync(path.join(ROOT, "data/interests.json"), "utf8"));
-const directory = JSON.parse(fs.readFileSync(path.join(ROOT, "data/directory.json"), "utf8"));
 
 test("catalog has unique ids, expected scale, and bucketed timing/curve schema", () => {
   assert.ok(hobbies.length >= 200, `expected >= 200 hobbies, got ${hobbies.length}`);
@@ -57,38 +54,18 @@ test("catalog has unique ids, expected scale, and bucketed timing/curve schema",
   }
 });
 
-test("utils escapeHtml, csvCell, safeUrl, and formatters", () => {
+test("utils escapeHtml, safeUrl, and labels", () => {
   assert.equal(escapeHtml(`<img src="x" onerror='alert(1)'> &`), "&lt;img src=&quot;x&quot; onerror=&#39;alert(1)&#39;&gt; &amp;");
-  assert.equal(csvCell('hello, "world"'), '"hello, ""world"""');
   assert.equal(safeUrl("https://example.com/a?b=1"), "https://example.com/a?b=1");
   assert.equal(safeUrl("javascript:alert(1)"), "");
   assert.equal(safeUrl("data:text/html,test"), "");
-  assert.equal(formatTimer(65), "01:05");
   assert.ok(SETUP_LABELS.quick && SETUP_LABELS.prep && SETUP_LABELS.heavy);
   assert.ok(SESSION_LABELS.flexible && SESSION_LABELS.short && SESSION_LABELS.block && SESSION_LABELS["half-day"] && SESSION_LABELS["full-day"]);
   assert.ok(LEARNING_CURVE_LABELS.easy && LEARNING_CURVE_LABELS.moderate && LEARNING_CURVE_LABELS.steep);
 });
 
-test("classifyGear categorizes representative hobbies accurately", () => {
-  const byId = new Map(hobbies.map((h) => [h.id, h]));
-  assert.equal(classifyGear(byId.get("monkeytype")), "digital");
-  assert.equal(classifyGear(byId.get("nandgame")), "digital");
-  assert.equal(classifyGear(byId.get("calisthenics-skills")), "none");
-  assert.equal(classifyGear(byId.get("naked-eye-astronomy")), "none");
-  assert.equal(classifyGear(byId.get("pen-spinning")), "everyday");
-  assert.equal(classifyGear(byId.get("calligraphy-handlettering")), "everyday");
-  assert.equal(classifyGear(byId.get("speedcubing")), "dedicated");
-
-  const counts = { none: 0, everyday: 0, digital: 0, dedicated: 0 };
-  for (const h of hobbies) counts[classifyGear(h)] += 1;
-  assert.ok(counts.none > 15 && counts.everyday > 20 && counts.digital > 80 && counts.dedicated > 35);
-});
-
-test("engine filtering, gear filter, similarity ranking, and activity stats", () => {
+test("engine filtering and similarity ranking", () => {
   const state = createDefaultState();
-
-  const noGear = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), gear: "none" });
-  assert.ok(noGear.length > 10 && noGear.every((x) => classifyGear(x.hobby) === "none"));
 
   const flexibleOnly = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), session: "flexible" });
   assert.ok(flexibleOnly.some((x) => x.hobby.id === "lichess"), "flexible filter should include Chess");
@@ -104,19 +81,6 @@ test("engine filtering, gear filter, similarity ranking, and activity stats", ()
   const scored = scoreHobbyForQuiz(hobbies[0], quiz);
   assert.ok(scored.score >= 0 && scored.score <= 100);
 
-  const refDate = new Date(2026, 11, 18); // Dec 18, 2026
-  const stats = computeActivityStats([
-    { date: "2026-12-18", minutes: 20 },
-    { date: "2026-12-17", minutes: 15 },
-    { date: "2026-12-16", minutes: 10 },
-    { date: "2026-12-01", minutes: 30 },
-    { date: "2026-12-02", minutes: 30 },
-    { date: "2026-12-03", minutes: 30 },
-    { date: "2026-12-04", minutes: 30 },
-  ], refDate);
-  assert.equal(stats.currentStreak, 3);
-  assert.equal(stats.longestStreak, 4);
-  assert.equal(stats.last7Minutes, 45);
 });
 
 test("state defaults, sanitization, and undo stack", () => {
@@ -254,7 +218,7 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(quizBox.innerHTML.includes("hobby-icon-tile"));
 });
 
-test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack, cozy recap, projects, gear, and context picker", () => {
+test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, saved legacy data, and context picker", () => {
   const byId = new Map(hobbies.map((h) => [h.id, h]));
 
   // All non-free hobbies carry enriched cost/gear/momentum metadata
@@ -314,28 +278,12 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack
   assert.ok(qBox.innerHTML.includes("quiz-feedback-strip"));
   assert.ok(qBox.innerHTML.includes("data-quiz-reject-reason=\"cost\""));
 
-  // Shared-gear matching and "owned" gear filter
-  const coffee = byId.get("coffee-pour-over");
-  const gearMatch = findSharedGearMatches(coffee, hobbies, san);
-  assert.equal(gearMatch.ownedReady, true);
-  assert.equal(gearMatch.hasExplicitOwned, true);
-  const ownedItems = filterAndSortHobbies(hobbies, san, { ...createDefaultFilters(), gear: "owned" });
-  assert.ok(ownedItems.some((x) => x.hobby.id === "coffee-pour-over"));
-
-  // Active stack balance & bench rendering (cozy mode, mosaic, projects, gear tracker, custom unit)
+  // Bench rendering with older saved data
   const benchState = {
     ...san,
     active: ["nandgame", "speedcubing"],
     sessions: [{ id: "s1", hobbyId: "nandgame", date: "2026-12-18", minutes: 30, quantity: 3, unit: "levels", rating: 5, note: "ALU done" }],
   };
-  const balance = computeStackBalance([byId.get("nandgame"), byId.get("speedcubing")]);
-  assert.ok(balance.deepCreative >= 1);
-
-  const recap = computeMonthlyRecap(benchState.sessions, hobbies, new Date(2026, 11, 18));
-  assert.equal(recap.sessions, 1);
-  assert.equal(recap.minutes, 30);
-  assert.equal(recap.mosaicCells.length, 30);
-
   const bBox = { innerHTML: "" };
   renderBenchView(bBox, hobbies, benchState, "all");
   assert.ok(bBox.innerHTML.includes("Active ("));
@@ -527,7 +475,6 @@ test("explore pagination, interest-boosted recommendations, saved queue, and zer
   renderInterestsView(qBox, interests, { ...createInterestFilters(), status: "queue" }, withQueue);
   assert.ok(qNodes["[data-int-grid]"].innerHTML.includes("data-int-link-done"));
   assert.ok(qNodes["[data-int-grid]"].innerHTML.includes("data-int-queue-mark-all"));
-  assert.ok(qNodes["[data-int-grid]"].innerHTML.includes("data-int-queue-export-md"));
   assert.ok(qNodes["[data-int-summary]"].textContent.includes("1 to check out"));
 
   // Symmetrized relatedInterests & fixed dead/disambig URLs
@@ -544,24 +491,19 @@ test("explore pagination, interest-boosted recommendations, saved queue, and zer
   const falHobby = hobbies.find((h) => h.id === "falconry");
   assert.ok(falHobby.resources.some((r) => r.url.includes("iaf.org")));
 
-  // Interest ratings boost recommendations + custom interests sanitize & merge
-  const ratedState = sanitizeState({
+  // Old ratings and custom topics stay saved but no longer show or count
+  const oldState = sanitizeState({
     interests: {
-      following: [],
+      following: ["custom-int-1"],
       ratings: { [intTarget.id]: 5, "bad-rate": 9 },
-      custom: [
-        { id: "custom-int-1", name: "Brutalist Parks", tagline: "Concrete landscapes", theme: "design", starterPicks: [{ title: "Essay", url: "javascript:bad()", format: "article" }] },
-        { id: "bad-no-name", tagline: "ignored" },
-      ],
+      custom: [{ id: "custom-int-1", name: "Brutalist Parks" }, { id: "bad-no-name" }],
     },
   });
-  assert.equal(ratedState.interests.ratings[intTarget.id], 5);
-  assert.equal(ratedState.interests.ratings["bad-rate"], undefined);
-  assert.equal(ratedState.interests.custom.length, 1);
-  assert.equal(ratedState.interests.custom[0].starterPicks[0].url, "");
-  assert.equal(ratedState.interests.custom[0].isCustom, true);
-  const ratedAffinity = computeAffinityMap(hobbies, ratedState, interests);
-  assert.ok(ratedAffinity.has(boostedId), "5-star rated interest should boost related hobby even when not followed");
+  assert.equal(oldState.interests.ratings[intTarget.id], 5);
+  assert.equal(oldState.interests.ratings["bad-rate"], undefined);
+  assert.equal(oldState.interests.custom.length, 1);
+  assert.equal(countKnown(interests, oldState.interests.following), 0);
+  assert.equal(computeAffinityMap(hobbies, oldState, interests).has(boostedId), false);
 
   // pickContextHobby freeOnly + energy + excludeId
   const freeLowPick = pickContextHobby(hobbies, createDefaultState(), createDefaultFilters(), {
@@ -629,20 +571,6 @@ test("location-based venue finder helpers, filtering, metadata, and sanitization
   assert.ok(nearbyHtml.includes("Wall &lt;Test&gt;"));
   assert.ok(!nearbyHtml.includes("javascript:alert(1)"));
   assert.ok(nearbyHtml.includes("2.3 km"));
-});
-
-test("directory reference dataset maintains 100% atlasId coverage", () => {
-  const hobbyIds = new Set(hobbies.map((h) => h.id));
-  const catIds = new Set(directory.categories.map((c) => c.id));
-  const tierIds = new Set(directory.tiers.map((t) => t.id));
-  assert.ok(directory.hobbies.length >= 866, `expected >= 866 directory hobbies, got ${directory.hobbies.length}`);
-  assert.equal(directory.stats.count, directory.hobbies.length);
-  for (const h of directory.hobbies) {
-    assert.ok(catIds.has(h.cat), `invalid category ${h.cat} for ${h.name}`);
-    assert.ok(tierIds.has(h.tier), `invalid tier ${h.tier} for ${h.name}`);
-    assert.ok(typeof h.usd === "number" && h.usd >= 0, `invalid usd for ${h.name}`);
-    assert.ok(h.atlasId && hobbyIds.has(h.atlasId), `missing or broken atlasId ${h.atlasId} on ${h.name}`);
-  }
 });
 
 test("all CSS custom properties and service worker assets are valid", () => {
@@ -775,4 +703,11 @@ test("undo keeps later edits, imports are checked, offline and standalone are co
   for (const key of ["gearTiers", "typicalWeek", "firstMilestone", "nextSteps"]) {
     assert.ok(bundle.includes(`"${key}":`), `standalone bundle dropped ${key}`);
   }
+});
+
+test("logging never pre-picks a rating, and the Daily-life chip has no built-in tick", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(indexHtml.includes('<input id="log-rating" type="hidden" />'));
+  assert.equal((indexHtml.match(/data-log-rate=/g) || []).length, 5);
+  assert.ok(!indexHtml.includes("✓ Daily-life"));
 });

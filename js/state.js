@@ -88,7 +88,6 @@ export function createDefaultFilters() {
     domain: "all",
     setting: "all",
     cost: "all",
-    gear: "all",
     location: "all",
     dailyLife: false,
     social: "all",
@@ -445,7 +444,6 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.domain !== "all") params.set("domain", filters.domain);
     if (filters.setting !== "all") params.set("setting", filters.setting);
     if (filters.cost !== "all") params.set("cost", filters.cost);
-    if (filters.gear && filters.gear !== "all") params.set("gear", filters.gear);
     if (filters.location && filters.location !== "all") params.set("loc", filters.location);
     if (filters.dailyLife) params.set("daily", "1");
     if (filters.social !== "all") params.set("social", filters.social);
@@ -460,6 +458,6 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.similarTo) params.set("similar", filters.similarTo);
     if (filters.sort !== "recommended") params.set("sort", filters.sort);
     const qs = params.toString();
-    window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+    window.history.replaceState(window.history.state, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
   } catch {}
 }

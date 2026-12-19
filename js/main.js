@@ -1,7 +1,7 @@
 import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, escapeHtml, csvCell, safeUrl,
-  todayIso, showToast, triggerToastUndo, copyToClipboard, downloadTextFile, DAILY_LIFE_BADGE,
+  QUIZ_REJECTION_REASONS, escapeHtml, safeUrl,
+  todayIso, showToast, triggerToastUndo, downloadTextFile, DAILY_LIFE_BADGE,
 } from "./utils.js";
 import { renderIcon, renderHobbyIconTile } from "./icons.js";
 import {
@@ -20,7 +20,7 @@ import { QUIZ_STEPS, getQuizDraft, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
-  renderInterestsView, renderInterestDrawer, getInterestState,
+  renderInterestsView, renderInterestDrawer, getInterestState, countKnown,
 } from "./views/interests.js";
 
 let baseHobbies = [];
@@ -40,18 +40,14 @@ let quizDraft = getQuizDraft(state);
 let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
 let cmdSelectedIndex = 0;
 let drawerOpener = null;
+let panelBackPending = false;
 let nearbyCache = new Map();
 let nearbyState = null;
 const undoStack = new UndoStack();
 
 function allHobbies() { return [...state.custom, ...baseHobbies]; }
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
-function mergedInterestsData() {
-  if (!interestsData) return null;
-  const custom = Array.isArray(state.interests?.custom) ? state.interests.custom : [];
-  return custom.length ? { ...interestsData, interests: [...custom, ...interestsData.interests] } : interestsData;
-}
-function getInterestById(id) { return mergedInterestsData()?.interests?.find((it) => it.id === id) || null; }
+function getInterestById(id) { return interestsData?.interests?.find((it) => it.id === id) || null; }
 
 function persistState() {
   saveState(state, () => {
@@ -384,22 +380,30 @@ function currentNearbyFor(hobbyId) {
   return null;
 }
 
-function showDrawer() {
+// The side panel gets its own history entry so the Back button closes it.
+function pushPanelEntry() {
+  window.history.pushState({ panel: true }, "");
+}
+
+function showDrawer(push) {
   const drawer = document.getElementById("detail-drawer");
-  if (!drawer.classList.contains("open")) drawerOpener = document.activeElement;
+  if (!drawer.classList.contains("open")) {
+    drawerOpener = document.activeElement;
+    if (push && !panelBackPending && !window.history.state?.panel) pushPanelEntry();
+  }
   document.getElementById("drawer-backdrop").classList.add("open");
   drawer.classList.add("open");
   document.getElementById("drawer-close").focus({ preventScroll: true });
 }
 
-function openDrawer(hobbyId) {
+function openDrawer(hobbyId, { push = true } = {}) {
   const h = getHobbyById(hobbyId);
   if (!h) return;
   openInterestId = null;
   openHobbyId = hobbyId;
   nearbyState = currentNearbyFor(hobbyId);
-  renderDetailDrawer(h, allHobbies(), state, nearbyState, mergedInterestsData());
-  showDrawer();
+  renderDetailDrawer(h, allHobbies(), state, nearbyState, interestsData);
+  showDrawer(push);
   syncFiltersToUrl(filters, activeView, openHobbyId);
 }
 
@@ -408,12 +412,34 @@ function openInterestDrawer(interestId) {
   if (!it) return;
   openHobbyId = null;
   openInterestId = interestId;
-  renderInterestDrawer(it, mergedInterestsData(), allHobbies(), state);
-  showDrawer();
+  renderInterestDrawer(it, interestsData, allHobbies(), state);
+  showDrawer(true);
   syncFiltersToUrl(filters, activeView, null);
 }
 
 function closeDrawer() {
+  hideDrawer();
+  if (window.history.state?.panel && !panelBackPending) {
+    panelBackPending = true;
+    window.history.back();
+  }
+}
+
+function onHistoryMove(e) {
+  if (panelBackPending) {
+    // Our own back() from closeDrawer; give a panel opened meanwhile its entry again.
+    panelBackPending = false;
+    if (openHobbyId || openInterestId) pushPanelEntry();
+  } else if (openHobbyId || openInterestId) {
+    hideDrawer();
+  } else if (e.state?.panel) {
+    const { hobbyId } = readUrlContext();
+    if (hobbyId) openDrawer(hobbyId, { push: false });
+  }
+  syncFiltersToUrl(filters, activeView, openHobbyId);
+}
+
+function hideDrawer() {
   openHobbyId = null;
   openInterestId = null;
   document.getElementById("drawer-backdrop").classList.remove("open");
@@ -426,13 +452,13 @@ function closeDrawer() {
 function refreshDrawerIfOpen() {
   if (openInterestId) {
     const it = getInterestById(openInterestId);
-    if (it) renderInterestDrawer(it, mergedInterestsData(), allHobbies(), state);
+    if (it) renderInterestDrawer(it, interestsData, allHobbies(), state);
     else closeDrawer();
     return;
   }
   if (!openHobbyId) return;
   const h = getHobbyById(openHobbyId);
-  if (h) renderDetailDrawer(h, allHobbies(), state, currentNearbyFor(openHobbyId), mergedInterestsData());
+  if (h) renderDetailDrawer(h, allHobbies(), state, currentNearbyFor(openHobbyId), interestsData);
   else closeDrawer();
 }
 
@@ -549,7 +575,7 @@ function restoreFocusSelector(selector) {
 function renderAll() {
   const focusSel = captureFocusSelector();
   const catalog = allHobbies();
-  const intDoc = mergedInterestsData();
+  const intDoc = interestsData;
   const filtered = filterAndSortHobbies(catalog, state, filters, intDoc);
 
   const elBench = document.getElementById("badge-bench");
@@ -637,11 +663,21 @@ async function ensureInterestsLoaded() {
   } catch {
     const intRoot = document.getElementById("interests-root");
     if (intRoot && activeView === "interests") {
-      intRoot.innerHTML = `<div class="empty-state">Could not load data/interests.json. Serve this folder via a local HTTP server or open hobby-atlas-standalone.html directly.</div>`;
+      intRoot.innerHTML = `<div class="empty-state">Could not load data/interests.json. Serve this folder via a local HTTP server.</div>`;
     }
   } finally {
     interestsLoading = false;
   }
+}
+
+// Rating a session is optional: nothing is picked unless a star is tapped.
+function setLogRating(value) {
+  document.getElementById("log-rating").value = value ? String(value) : "";
+  document.querySelectorAll("[data-log-rate]").forEach((btn) => {
+    const n = Number(btn.dataset.logRate);
+    btn.classList.toggle("filled", n <= value);
+    btn.setAttribute("aria-pressed", String(n === value));
+  });
 }
 
 function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null) {
@@ -653,7 +689,7 @@ function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null
   document.getElementById("log-hobby-name").textContent = h ? h.name : (existingSession?.hobbyId || "");
   document.getElementById("log-minutes").value = String(existingSession ? existingSession.minutes : presetMinutes);
   document.getElementById("log-date").value = existingSession ? existingSession.date : todayIso();
-  document.getElementById("log-rating").value = String(existingSession ? (existingSession.rating || 4) : (state.ratings[h.id] || 4));
+  setLogRating(existingSession?.rating || 0);
   document.getElementById("log-note").value = existingSession ? (existingSession.note || "") : "";
   document.getElementById("log-modal").showModal();
 }
@@ -725,112 +761,25 @@ function openPickerModal() {
   if (dlg && !dlg.open) dlg.showModal();
 }
 
-function openCustomInterestModal() {
-  const form = document.getElementById("interest-form");
-  const themeSel = document.getElementById("int-new-theme");
-  if (form) form.reset();
-  if (themeSel && interestsData?.themes) {
-    themeSel.innerHTML = interestsData.themes
-      .map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`)
-      .join("");
-  }
-  const dlg = document.getElementById("interest-modal");
-  if (dlg && !dlg.open) dlg.showModal();
-  document.getElementById("int-new-name")?.focus();
-}
-
-function buildInterestsMarkdown() {
-  const doc = mergedInterestsData();
-  const is = getInterestState(state);
-  const byId = new Map((doc?.interests || []).map((it) => [it.id, it]));
-  const sections = [];
-  const formatGroup = (title, ids) => {
-    const items = ids.map((id) => byId.get(id)).filter(Boolean);
-    if (!items.length) return;
-    const lines = [`## ${title}`, ""];
-    for (const it of items) {
-      const rating = is.ratings[it.id] ? ` · ★${is.ratings[it.id]}/5` : "";
-      const note = is.notes[it.id]?.trim() ? `\n  - Note: ${is.notes[it.id].trim()}` : "";
-      lines.push(`- **${it.name}**${rating} — ${it.tagline}${note}`);
-    }
-    sections.push(lines.join("\n"));
-  };
-  formatGroup("Following", is.following);
-  formatGroup("Curious", is.curious);
-  if (is.savedLinks.length) {
-    const lines = ["## Reading & Watch Queue", ""];
-    for (const l of is.savedLinks) {
-      const mark = l.done ? "x" : " ";
-      lines.push(`- [${mark}] [${l.title}](${l.url}) (${l.format})`);
-    }
-    sections.push(lines.join("\n"));
-  }
-  return sections.length ? `# My Interests\n\n${sections.join("\n\n")}` : "# My Interests\n\nNo followed, curious, or queued topics yet.";
-}
-
-function buildQueueMarkdown() {
-  const is = getInterestState(state);
-  if (!is.savedLinks.length) return "# Reading & Watch Queue\n\nEmpty.";
-  const lines = ["# Reading & Watch Queue", ""];
-  for (const l of is.savedLinks) {
-    const mark = l.done ? "x" : " ";
-    lines.push(`- [${mark}] [${l.title}](${l.url}) (${l.format})`);
-  }
-  return lines.join("\n");
-}
-
 function openIoModal() {
   const sumEl = document.getElementById("io-summary");
   if (sumEl) {
     const is = getInterestState(state);
     const totalMins = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
-    const ratingCount = Object.values(is.ratings || {}).filter((n) => n > 0).length;
+    const count = (ids) => (interestsData ? countKnown(interestsData, ids) : ids.length);
     const parts = [
       `<span><strong class="tabular">${(state.active || []).length}</strong> active</span>`,
       `<span><strong class="tabular">${state.shortlisted.length}</strong> shortlisted</span>`,
       `<span><strong class="tabular">${state.tried.length}</strong> tried</span>`,
       `<span><strong class="tabular">${state.dismissed.length}</strong> dismissed</span>`,
       `<span><strong class="tabular">${state.sessions.length}</strong> sessions (${totalMins}m)</span>`,
-      `<span><strong class="tabular">${is.following.length}</strong> following · <strong class="tabular">${is.curious.length}</strong> curious</span>`,
+      `<span><strong class="tabular">${count(is.following)}</strong> following · <strong class="tabular">${count(is.curious)}</strong> curious</span>`,
       `<span><strong class="tabular">${is.savedLinks.length}</strong> queued</span>`,
-      ...(is.custom.length ? [`<span><strong class="tabular">${is.custom.length}</strong> custom interests</span>`] : []),
-      ...(ratingCount ? [`<span><strong class="tabular">${ratingCount}</strong> rated interests</span>`] : []),
     ];
     sumEl.innerHTML = parts.join("");
   }
   document.getElementById("io-textarea").value = JSON.stringify(state, null, 2);
   document.getElementById("io-modal").showModal();
-}
-
-function buildMarkdownExport(hobbiesList, heading = "Hobby Atlas Export") {
-  const lines = [`# ${heading}`, ""];
-  for (const h of hobbiesList) {
-    const rating = state.ratings[h.id] ? ` · ★${state.ratings[h.id]}/5` : "";
-    const note = state.notes[h.id] ? `\n  - Note: ${state.notes[h.id]}` : "";
-    const setupPart = h.setup && h.setup !== "quick" ? `, ${SETUP_SHORT[h.setup] || h.setup}` : "";
-    const sessPart = h.session && h.session !== "flexible" ? `, ${SESSION_SHORT[h.session] || h.session}` : "";
-    const curvePart = h.learningCurve ? `, ${LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve} start` : "";
-    lines.push(`- **${h.name}** (${COST_LABELS[h.cost] || h.cost}, ${SETTING_LABELS[h.setting] || h.setting}${setupPart}${sessPart}${curvePart}${rating}) — ${h.tagline}${note}`);
-  }
-  return lines.join("\n");
-}
-
-function buildSessionsCsv() {
-  const byId = new Map(allHobbies().map((h) => [h.id, h]));
-  const header = ["date", "hobby_id", "hobby_name", "domain", "minutes", "rating", "note"].join(",");
-  const rows = state.sessions.map((s) => {
-    const h = byId.get(s.hobbyId);
-    return [
-      csvCell(s.date),
-      csvCell(s.hobbyId),
-      csvCell(h ? h.name : s.hobbyId),
-      csvCell(h ? h.domain : ""),
-      csvCell(s.minutes),
-      csvCell(s.rating || ""),
-      csvCell(s.note || ""),
-    ].join(",");
-  });
-  return [header, ...rows].join("\n");
 }
 
 function getCommandItems(query) {
@@ -843,7 +792,6 @@ function getCommandItems(query) {
     { type: "cmd", id: "location", label: isValidLocation(state.location) ? `Location: ${state.location.label}` : "Set Location (Find Nearby)", sub: "Action" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "picker", label: "Pick a Hobby for Right Now", sub: "Action" },
-    { type: "cmd", id: "add-interest", label: "Create Custom Interest", sub: "Action" },
     { type: "cmd", id: "shortcuts", label: "Show Keyboard Shortcuts", sub: "Help" },
     { type: "cmd", id: "toggle-theme", label: "Toggle Light / Dark Theme", sub: "Theme" },
     { type: "cmd", id: "undo", label: "Undo Last Action", sub: "Action" },
@@ -853,7 +801,7 @@ function getCommandItems(query) {
     .sort((a, b) => (q ? searchRelevance(b, q, q.split(/\s+/)) - searchRelevance(a, q, q.split(/\s+/)) : 0))
     .slice(0, q ? 10 : 5)
     .map((h) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost}${h.location?.required ? " · Venue" : ""}` }));
-  const interestMatches = (mergedInterestsData()?.interests || [])
+  const interestMatches = (interestsData?.interests || [])
     .filter((it) => q && `${it.name} ${it.tagline} ${(it.rabbitHoles || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, 6)
     .map((it) => ({ type: "interest", id: it.id, label: it.name, sub: `Interest · ${it.theme}` }));
@@ -885,7 +833,6 @@ function executeCommandItem(item) {
     case "location": openLocationModal(); break;
     case "compare": openCompareModal(); break;
     case "picker": openPickerModal(); break;
-    case "add-interest": openCustomInterestModal(); break;
     case "shortcuts": document.getElementById("shortcuts-modal").showModal(); break;
     case "toggle-theme": toggleTheme(); break;
     case "undo": performUndo(); break;
@@ -1137,14 +1084,6 @@ function wireEvents() {
 
   document.getElementById("drawer-body").addEventListener("click", (e) => {
     if (openInterestId) {
-      const intRateBtn = e.target.closest("[data-int-rate]");
-      if (intRateBtn) {
-        const val = Number(intRateBtn.dataset.intRate);
-        const id = openInterestId;
-        const next = state.interests.ratings[id] === val ? 0 : val;
-        mutateState(`Rate interest ${val}/5`, (s) => { s.interests.ratings[id] = next; }, { allowUndo: false });
-        return;
-      }
       const savePick = e.target.closest("[data-int-save-pick]");
       if (savePick) {
         const interestId = savePick.dataset.intSavePick;
@@ -1230,22 +1169,6 @@ function wireEvents() {
 
   document.getElementById("drawer-footer").addEventListener("click", (e) => {
     if (openInterestId) {
-      const delCustom = e.target.closest("[data-int-delete-custom]");
-      if (delCustom) {
-        const cid = delCustom.dataset.intDeleteCustom;
-        mutateState("Delete custom interest", (s) => {
-          if (!s.interests) return;
-          s.interests.custom = (s.interests.custom || []).filter((it) => it.id !== cid);
-          s.interests.following = (s.interests.following || []).filter((id) => id !== cid);
-          s.interests.curious = (s.interests.curious || []).filter((id) => id !== cid);
-          s.interests.dismissed = (s.interests.dismissed || []).filter((id) => id !== cid);
-          s.interests.savedLinks = (s.interests.savedLinks || []).filter((l) => l.interestId !== cid);
-          if (s.interests.notes) delete s.interests.notes[cid];
-          if (s.interests.ratings) delete s.interests.ratings[cid];
-        }, { toast: "Deleted custom interest" });
-        closeDrawer();
-        return;
-      }
       const intBtn = e.target.closest("[data-int-status]");
       if (intBtn) setInterestStatus(intBtn.dataset.intId, intBtn.dataset.intStatus);
       return;
@@ -1324,7 +1247,7 @@ function wireEvents() {
     if (e.target.id === "bench-session-filter") { benchSessionFilter = e.target.value; renderAll(); }
   });
 
-  document.getElementById("bench-root").addEventListener("click", async (e) => {
+  document.getElementById("bench-root").addEventListener("click", (e) => {
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { e.stopPropagation(); openLogSessionModal(logBtn.dataset.openLog, 15); return; }
     const editSess = e.target.closest("[data-edit-session]");
@@ -1335,14 +1258,6 @@ function wireEvents() {
     }
     const delSess = e.target.closest("[data-delete-session]");
     if (delSess) { mutateState("Delete session log", (s) => { s.sessions = s.sessions.filter((x) => x.id !== delSess.dataset.deleteSession); }, { toast: "Removed session" }); return; }
-    if (e.target.closest("[data-export-shortlist]")) {
-      const byId = new Map(allHobbies().map((h) => [h.id, h]));
-      const items = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
-      const md = buildMarkdownExport(items, "My Shortlisted Hobbies");
-      try { await copyToClipboard(md); showToast(`Copied ${items.length} shortlisted hobbies as Markdown`); }
-      catch { openIoModal(); document.getElementById("io-textarea").value = md; }
-      return;
-    }
     if (e.target.closest("[data-open-picker]")) { openPickerModal(); return; }
     const openH = e.target.closest("[data-open-hobby]");
     if (openH) openDrawer(openH.dataset.openHobby);
@@ -1363,7 +1278,7 @@ function wireEvents() {
     intRoot.addEventListener("input", (e) => {
       if (e.target.id === "int-search" && interestsData) {
         interestFilters.query = e.target.value;
-        renderInterestsResults(intRoot, mergedInterestsData(), interestFilters, state);
+        renderInterestsResults(intRoot, interestsData, interestFilters, state);
       }
     });
     intRoot.addEventListener("change", (e) => {
@@ -1373,29 +1288,16 @@ function wireEvents() {
       else if (e.target.id === "int-format") interestFilters.format = e.target.value;
       else if (e.target.id === "int-sort") interestFilters.sort = e.target.value;
       else return;
-      renderInterestsView(intRoot, mergedInterestsData(), interestFilters, state);
+      renderInterestsView(intRoot, interestsData, interestFilters, state);
     });
-    intRoot.addEventListener("click", async (e) => {
+    intRoot.addEventListener("click", (e) => {
       if (!interestsData) return;
-      if (e.target.closest("[data-int-new]")) { openCustomInterestModal(); return; }
-      if (e.target.closest("[data-int-export-md]")) {
-        const md = buildInterestsMarkdown();
-        try { await copyToClipboard(md); showToast("Copied Interests as Markdown"); }
-        catch { openIoModal(); document.getElementById("io-textarea").value = md; }
-        return;
-      }
       if (e.target.closest("[data-int-queue-mark-all]")) {
         mutateState("Mark all queued links done", (s) => { for (const l of s.interests?.savedLinks || []) l.done = true; }, { toast: "Marked all queued links done" });
         return;
       }
       if (e.target.closest("[data-int-queue-clear-done]")) {
         mutateState("Clear completed queued links", (s) => { if (s.interests?.savedLinks) s.interests.savedLinks = s.interests.savedLinks.filter((l) => !l.done); }, { toast: "Cleared completed links" });
-        return;
-      }
-      if (e.target.closest("[data-int-queue-export-md]")) {
-        const md = buildQueueMarkdown();
-        try { await copyToClipboard(md); showToast("Copied Queue as Markdown"); }
-        catch { openIoModal(); document.getElementById("io-textarea").value = md; }
         return;
       }
       const doneLinkBtn = e.target.closest("[data-int-link-done]");
@@ -1412,16 +1314,16 @@ function wireEvents() {
         return;
       }
       const statusTab = e.target.closest("[data-int-status-tab]");
-      if (statusTab) { interestFilters.status = statusTab.dataset.intStatusTab; renderInterestsView(intRoot, mergedInterestsData(), interestFilters, state); return; }
+      if (statusTab) { interestFilters.status = statusTab.dataset.intStatusTab; renderInterestsView(intRoot, interestsData, interestFilters, state); return; }
       const layoutBtn = e.target.closest("[data-int-layout]");
-      if (layoutBtn) { interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list"; renderInterestsView(intRoot, mergedInterestsData(), interestFilters, state); return; }
+      if (layoutBtn) { interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list"; renderInterestsView(intRoot, interestsData, interestFilters, state); return; }
       const statusBtn = e.target.closest("[data-int-status]");
       if (statusBtn) { e.stopPropagation(); setInterestStatus(statusBtn.dataset.intId, statusBtn.dataset.intStatus); return; }
       const themeBtn = e.target.closest("[data-int-theme]");
       if (themeBtn) { const nextTheme = themeBtn.dataset.intTheme; interestFilters.theme = interestFilters.theme === nextTheme && nextTheme !== "all" ? "all" : nextTheme; renderAll(); return; }
       if (e.target.closest("[data-int-reset]")) { interestFilters = createInterestFilters(); renderAll(); return; }
       if (e.target.closest("[data-int-random]")) {
-        const pool = filterInterests(mergedInterestsData(), interestFilters, state);
+        const pool = filterInterests(interestsData, interestFilters, state);
         if (!pool.length) { showToast("No interests match those filters"); return; }
         openInterestDrawer(pool[Math.floor(Math.random() * pool.length)].id);
         return;
@@ -1439,6 +1341,12 @@ function wireEvents() {
     });
   }
 
+  document.getElementById("log-form").addEventListener("click", (e) => {
+    const star = e.target.closest("[data-log-rate]");
+    if (!star) return;
+    const value = Number(star.dataset.logRate);
+    setLogRating(Number(document.getElementById("log-rating").value) === value ? 0 : value);
+  });
   document.getElementById("log-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const editId = document.getElementById("log-edit-id").value.trim();
@@ -1478,34 +1386,6 @@ function wireEvents() {
     document.getElementById("dismissed-modal").close();
   });
 
-  document.getElementById("interest-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("int-new-name").value.trim();
-    const theme = document.getElementById("int-new-theme").value || "science";
-    const tagline = document.getElementById("int-new-tagline").value.trim();
-    const summary = document.getElementById("int-new-summary").value.trim() || tagline;
-    const rabbits = document.getElementById("int-new-rabbits").value.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-    const pickTitle = document.getElementById("int-new-pick-title").value.trim();
-    const pickFormat = document.getElementById("int-new-pick-format").value || "article";
-    const pickUrl = safeUrl(document.getElementById("int-new-pick-url").value.trim());
-    if (!name || !tagline) return;
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "topic";
-    const id = `custom-int-${slug}-${Date.now().toString(36).slice(-4)}`;
-    const starterPicks = pickTitle ? [{ title: pickTitle, format: pickFormat, url: pickUrl, note: "" }] : [];
-    const formats = starterPicks.length ? [pickFormat] : ["article"];
-    mutateState(`Create interest "${name}"`, (s) => {
-      if (!s.interests) s.interests = { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [] };
-      if (!Array.isArray(s.interests.custom)) s.interests.custom = [];
-      s.interests.custom.unshift({
-        id, name, tagline, summary, theme, cadence: "timeless", tones: [], formats,
-        rabbitHoles: rabbits, starterPicks, relatedInterests: [], relatedHobbies: [], isCustom: true,
-      });
-      if (!s.interests.following.includes(id)) s.interests.following.unshift(id);
-    }, { toast: `Created "${name}"` });
-    document.getElementById("interest-modal").close();
-    openInterestDrawer(id);
-  });
-
   document.getElementById("export-json-btn").addEventListener("click", () => { downloadTextFile(`hobby-atlas-backup-${todayIso()}.json`, JSON.stringify(state, null, 2)); showToast("Downloaded JSON backup"); });
   document.getElementById("import-file-btn")?.addEventListener("click", () => { document.getElementById("import-file-input")?.click(); });
   document.getElementById("import-file-input")?.addEventListener("change", async (e) => {
@@ -1521,21 +1401,6 @@ function wireEvents() {
       document.getElementById("io-modal").close();
       showToast(`Imported ${file.name}`, () => performUndo());
     } catch { showToast("That file is not a Hobby Atlas backup — nothing changed"); }
-  });
-  document.getElementById("export-int-md-btn")?.addEventListener("click", async () => {
-    const md = buildInterestsMarkdown();
-    try { await copyToClipboard(md); showToast("Copied Interests as Markdown"); }
-    catch { document.getElementById("io-textarea").value = md; showToast("Clipboard blocked — Markdown placed in box below"); }
-  });
-  document.getElementById("export-csv-btn").addEventListener("click", () => {
-    downloadTextFile(`hobby-atlas-sessions-${todayIso()}.csv`, buildSessionsCsv(), "text/csv;charset=utf-8");
-    showToast(`Downloaded ${state.sessions.length} session${state.sessions.length === 1 ? "" : "s"} as CSV`);
-  });
-  document.getElementById("export-md-btn").addEventListener("click", async () => {
-    const items = filterAndSortHobbies(allHobbies(), state, filters).map((x) => x.hobby);
-    const md = buildMarkdownExport(items, "Hobby Atlas Filtered Catalog");
-    try { await copyToClipboard(md); showToast(`Copied ${items.length} hobbies as Markdown`); }
-    catch { document.getElementById("io-textarea").value = md; showToast("Clipboard blocked — Markdown placed in box below"); }
   });
   document.getElementById("import-apply-btn").addEventListener("click", () => {
     try {
@@ -1616,6 +1481,8 @@ function wireEvents() {
 
 async function init() {
   applyTheme();
+  window.history.scrollRestoration = "manual";
+  window.addEventListener("popstate", onHistoryMove);
   const domainSelect = document.getElementById("filter-domain");
   if (domainSelect) {
     for (const dom of Object.keys(DOMAIN_META)) {
@@ -1633,7 +1500,7 @@ async function init() {
     }
   } catch {
     const err = document.getElementById("error-banner");
-    err.textContent = "Could not load data/hobbies.json. Serve this folder via a local HTTP server (e.g., python3 -m http.server 8000) or open hobby-atlas-standalone.html directly.";
+    err.textContent = "Could not load data/hobbies.json. Serve this folder via a local HTTP server (e.g., python3 -m http.server 8000).";
     err.classList.remove("hidden");
   }
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
@@ -1644,7 +1511,8 @@ async function init() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
   renderAll();
-  if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId);
+  // A shared link gets no extra entry, so Back still leaves the site.
+  if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

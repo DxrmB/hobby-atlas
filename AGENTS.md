@@ -1,20 +1,18 @@
 # Hobby Atlas — Development Guide
 
-Local-first vanilla JS catalog (no build step, no bundler, no accounts). Runs over a static HTTP server or via the single-file bundle `hobby-atlas-standalone.html`.
+Local-first vanilla JS catalog (no build step, no bundler, no accounts). Runs over a static HTTP server; `make build` also makes a single-file copy, `hobby-atlas-standalone.html` (not committed).
 
 ## Quick Commands
 ```bash
-make check     # Validate catalogs, rebuild standalone HTML, run tests
+make check     # Validate catalogs, build standalone HTML, run tests
 make validate  # python3 scripts/validate_catalog.py
 make build     # python3 scripts/build_standalone.py
 make test      # node --test tests/run_tests.mjs
-make audit     # python3 scripts/audit_directory.py (--json, --limit N)
 make serve     # python3 -m http.server 8000
 ```
 
 ## Key Files
 - `data/hobbies.json` — Active, practical hobbies shown in Explore, Quiz, and My Bench. Adding new hobbies is paused (see `ROADMAP.md`).
-- `data/directory.json` — Broad 866-hobby reference map (cost tiers, personas, `atlasId` links to Explore).
 - `data/interests.json` — Passive topics/curiosity browser shown in the separate **Interests** tab.
 - `js/state.js` — `localStorage` persistence (`hobby_atlas_state_v2`), sanitization, undo stack, URL sync.
 - `js/engine.js` — Filtering, gear classification, quiz scoring, similarity/affinity maps.
@@ -35,7 +33,7 @@ After any change to the data, features or direction, and whenever a domain is fi
 ## Conventions
 - **CSS tokens**: Only use variables defined in `styles/tokens.css` (tests fail on undefined `var(--...)`).
 - **XSS safety**: Escape user/data strings with `escapeHtml()` and validate external URLs with `safeUrl()`.
-- **Standalone bundle**: Whenever HTML, CSS, JS, or `data/*.json` changes, run `make build` and commit `hobby-atlas-standalone.html`. If you add a new JS/CSS/data file, add it to `scripts/build_standalone.py`, `sw.js`, and bump `CACHE_NAME` in `sw.js`.
+- **New files**: if you add a JS/CSS/data file, add it to `scripts/build_standalone.py` and `sw.js`, and bump `CACHE_NAME` in `sw.js`. Do not commit `hobby-atlas-standalone.html`.
 - **Local state**: Keep `sanitizeState()` in `js/state.js` backwards-compatible so older JSON backups import cleanly.
-- **Run `make check`** before committing. CI runs the same checks plus verifies `hobby-atlas-standalone.html` is up to date.
+- **Run `make check`** before committing. CI runs the same checks.
 - **Merge and push**: Always merge changes into `main` and push to `origin/main` (which deploys the GitHub Pages site) unless intentionally working on a separate workspace/branch.

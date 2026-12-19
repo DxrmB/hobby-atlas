@@ -13,7 +13,6 @@ Living plan for **Hobby Atlas**.
 ## Current Snapshot
 - **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 536 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill.
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 296 starter picks.
-- **Directory** (`data/directory.json`): 866 entries, all linked to Explore; used only by `make audit`.
 
 ## Next Milestones
 In order:

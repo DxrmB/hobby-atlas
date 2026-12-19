@@ -8,13 +8,12 @@ Local-first catalog of **945 active hobbies** across 8 domains and **64 passive 
 - **Explore**: Search, focused filter drawer (status, domain, budget, **venue / location**, setting, setup, session, learning curve, commitment, energy, mental load, social mode), quick toggles (`Free`, `Flexible`, `Do anywhere`), **Pick for Me**, similarity search (`Find Similar`), pagination, bidirectional interest links, and grid/list layouts.
 - **Daily-life skills**: 40 hobbies you would use in ordinary life (typing, cooking, first aid) carry a badge on cards and hobby pages, with a one-tap filter button on Explore. Answering "Yes" in the Match Quiz ranks them higher and hides nothing.
 - **Find Nearby (Location-Based)**: **139 real-world venue hobbies** (climbing walls, bouldering gyms, archery ranges, pottery studios, courts, dojos, etc.) include structured `location` metadata. Set a city or use browser geolocation (saved in your browser; searches send it to OpenStreetMap) to search nearby OpenStreetMap venues sorted by distance, with instant Google Maps and OpenStreetMap links.
-- **Off-App Documentation & Light Notes**: Hobby drawers prioritize external **Guides & Links** over long in-app walkthroughs, with cost, gear tiers, typical week, first milestone, next steps, a collapsible quick-start peek, clickable tags and a **Rating & Notes** box.
+- **Off-App Documentation & Light Notes**: Hobby drawers prioritize external **Guides & Links** over long in-app walkthroughs, with cost, gear tiers, typical week, first milestone, next steps, a collapsible quick-start peek, clickable tags and a **Rating & Notes** box. Rating a logged session is optional.
 - **Compare**: Select up to 4 hobbies (`⇄`) for side-by-side comparison across cost, venue needs, setup, session length, load, and gear.
 - **Match Quiz**: Client-side weighted scorer (eight questions, including whether you want a daily-life skill) with rejection feedback and direct top-3 comparison.
 - **My Bench**: Calm overview of your active rotation, shortlisted and tried hobbies, related suggestions, recent sessions, and a gentle 12-week activity strip.
-- **Interests**: Passive curiosity browser with 64 topics across 6 themes, 296 multi-format starter picks, follow/curious/dismiss tracking, 1–5 star ratings, custom topics, notes, bookmarkable **Queue**, and cross-links to active hobbies.
-- **Local Data & Backup**: Download or file-import JSON backups, copy filtered hobbies or interests as Markdown, or export logged sessions to CSV. Imports are checked before they replace anything, and Reset asks first.
-- **Reference Dataset**: `data/directory.json` (866 entries across 11 categories) remains in the repo for `make audit` (**100% `atlasId` coverage**), without adding UI or bundle bloat.
+- **Interests**: Passive curiosity browser with 64 topics across 6 themes, 296 multi-format starter picks, follow/curious/dismiss tracking, notes, bookmarkable **Queue**, and cross-links to active hobbies.
+- **Local Data & Backup**: Download or file-import JSON backups. Imports are checked before they replace anything, and Reset asks first.
 
 ## Planned
 See [ROADMAP.md](ROADMAP.md).
@@ -24,12 +23,11 @@ See [ROADMAP.md](ROADMAP.md).
 ```bash
 make serve   # python3 -m http.server 8000
 ```
-Open `http://localhost:8000` (or open `hobby-atlas-standalone.html` directly).
+Open `http://localhost:8000`. For a copy that opens without a server, run `make build` and open `hobby-atlas-standalone.html`.
 
 ## Validate, Test & Bundle
 ```bash
-make check   # Validate catalogs, rebuild standalone HTML, run tests
-make audit   # Check Directory → Explore coverage
+make check   # Validate catalogs, build standalone HTML, run tests
 ```
 
 ## Deploy to GitHub Pages

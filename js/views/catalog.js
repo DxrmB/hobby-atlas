@@ -19,18 +19,6 @@ export function renderDomainStrip(container, _allHobbies, _state, activeDomain) 
   container.innerHTML = allChip + domChips;
 }
 
-export function renderTagCloud(container, allHobbies, state, activeTag) {
-  const counts = new Map();
-  for (const h of allHobbies) {
-    if (state.dismissed.includes(h.id)) continue;
-    for (const t of h.tags || []) counts.set(t, (counts.get(t) || 0) + 1);
-  }
-  const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 42);
-  container.innerHTML = top.map(
-    ([tag]) => `<button class="chip ${activeTag === tag ? "active" : ""}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`
-  ).join("");
-}
-
 const COST_FILTER_LABELS = { free: "Free", "low-or-free": "≤ €30", "moderate-or-less": "≤ €150", low: "Low (<€30)", moderate: "Moderate", high: "High (€150+)" };
 const SOCIAL_FILTER_LABELS = { solo: "Solo-friendly", group: "Social / group" };
 const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1);

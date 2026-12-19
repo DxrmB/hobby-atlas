@@ -16,26 +16,6 @@ function normalizeQuizSetupRank(val) {
   return 3;
 }
 
-export function classifyGear(hobby) {
-  if (!hobby || !Array.isArray(hobby.gear) || hobby.gear.length === 0) return "none";
-  const raw = hobby.gear.join(" ").toLowerCase().trim();
-  const core = raw.replace(/\((?:optional|browsing)[^)]*\)/g, "").trim();
-  if (/^none\b/.test(core) && !/\b(or browser|or pen)\b/.test(core)) return "none";
-  if (/\b(none|floor space|small floor space|open space|walking shoes|running shoes|flat stones|grippy shoes|waterproof jacket)\b/.test(core) && !/\b(browser|computer|phone|app)\b/.test(core)) {
-    return "none";
-  }
-  const hasFreeAlt = /\b(free|diy|socks|browser|online|simulator)\b/.test(core) && /\b(or|diy)\b/.test(core);
-  const needsDedicated = /\b(kit|rental|club|dartboard|balance board|speedcube|cube|padlock|microscope|telescope|binoculars|whistle|harmonica|ukulele|guitar|whetstone|dripper|detector|slackline|racket|paddle|discs|gouge|nippers|paints|yarn|crochet)\b/.test(core) || /[€$]/.test(core);
-  if (needsDedicated && !hasFreeAlt) return "dedicated";
-  if (/\b(browser|computer|pc|laptop|phone|smartphone|terminal|editor|anki|wokwi|simulator|keyboard|game you already own)\b/.test(core)) {
-    return "digital";
-  }
-  if (/\b(pen|paper|pencil|notebook|card|cards|dice|coin|shoelace|socks|kitchen|knife|pan|pot|jar|flour|tea|milk|spices|brush|cloth|backpack|screwdriver|scissors|bicycle|topo map)\b/.test(core)) {
-    return "everyday";
-  }
-  return "dedicated";
-}
-
 const VIBE_TAGS = {
   "sharp-logic": ["puzzles", "logic", "strategy", "deduction", "math", "coding", "computing", "systems", "optimization"],
   "chill-unwind": ["relaxing", "low-impact", "patience", "nature", "observation", "reading", "sensory", "offline"],
@@ -205,158 +185,6 @@ export function getHobbyMomentum(hobby) {
   return { typicalWeek, firstMilestone, nextSteps };
 }
 
-const GENERIC_GEAR_STOPWORDS = new Set([
-  "none", "free", "existing", "gear", "basic", "entry", "starter", "kit", "small", "open",
-  "space", "floor", "any", "optional", "or", "and", "with", "for", "the", "a", "an", "to",
-  "of", "in", "on", "diy", "plus", "check", "local", "law", "mode", "pro", "thrift", "old",
-]);
-
-function extractGearTokens(text) {
-  const clean = String(text || "")
-    .toLowerCase()
-    .replace(/[€$]\d+[+–\-€$\d]*/g, " ")
-    .replace(/[^a-z0-9\s]/g, " ");
-  const out = new Set();
-  for (const w of clean.split(/\s+/)) {
-    if (w.length < 3 || GENERIC_GEAR_STOPWORDS.has(w)) continue;
-    if (/^\d+$/.test(w)) continue;
-    out.add(w);
-  }
-  return out;
-}
-
-const TRIVIAL_DIGITAL_TOKENS = new Set(["web", "browser", "computer", "phone", "smartphone", "laptop", "app", "online", "simulator"]);
-
-export function getOwnedGearContext(allHobbies, state) {
-  const ownedTokens = new Set();
-  const explicitOwnedHobbyIds = new Set();
-  for (const item of state?.gearInventory || []) {
-    if (item?.status !== "owned") continue;
-    if (item.hobbyId) explicitOwnedHobbyIds.add(item.hobbyId);
-    for (const t of extractGearTokens(item.name)) ownedTokens.add(t);
-  }
-  const experienceIds = new Set([...(state?.active || []), ...(state?.tried || [])]);
-  for (const h of allHobbies || []) {
-    if (!experienceIds.has(h.id)) continue;
-    for (const g of h.gear || []) {
-      for (const t of extractGearTokens(g)) {
-        if (!TRIVIAL_DIGITAL_TOKENS.has(t)) ownedTokens.add(t);
-      }
-    }
-  }
-  return { ownedTokens, explicitOwnedHobbyIds };
-}
-
-export function findSharedGearMatches(hobby, allHobbies, state, ctx = null) {
-  if (!hobby) return { matched: [], ownedReady: false, hasExplicitOwned: false };
-  const gearClass = classifyGear(hobby);
-  const { ownedTokens, explicitOwnedHobbyIds } = ctx || getOwnedGearContext(allHobbies, state);
-  const hasExplicitOwned = explicitOwnedHobbyIds.has(hobby.id);
-  const matched = [];
-  for (const g of hobby.gear || []) {
-    const toks = extractGearTokens(g);
-    const meaningful = [...toks].filter((t) => !TRIVIAL_DIGITAL_TOKENS.has(t) && ownedTokens.has(t));
-    if (meaningful.length > 0) matched.push(g);
-  }
-  const ownedReady = gearClass === "none" || gearClass === "digital" || hasExplicitOwned || (gearClass === "everyday" && matched.length > 0) || (gearClass === "dedicated" && matched.length > 0);
-  return { matched: [...new Set(matched)].slice(0, 3), ownedReady, hasExplicitOwned };
-}
-
-export function computeStackBalance(activeHobbies) {
-  let calmScreenFree = 0;
-  let activeOutdoor = 0;
-  let deepCreative = 0;
-  for (const h of activeHobbies || []) {
-    if (h.energy === "low" && h.setting !== "on-screen") calmScreenFree += 1;
-    if (h.energy === "medium" || h.energy === "high" || h.setting === "outdoors") activeOutdoor += 1;
-    if (
-      h.mentalLoad === "high"
-      || ["Making, Fixing & Craft", "Visual, Audio & Expression", "Logic, Math & Computing"].includes(h.domain)
-    ) {
-      deepCreative += 1;
-    }
-  }
-  return { calmScreenFree, activeOutdoor, deepCreative };
-}
-
-export function computeMonthlyRecap(sessions, allHobbies, referenceDate = new Date()) {
-  const byId = new Map((allHobbies || []).map((h) => [h.id, h]));
-  const ref = new Date(referenceDate);
-  ref.setHours(0, 0, 0, 0);
-  const curYear = ref.getFullYear();
-  const curMonth = ref.getMonth();
-  const monthPrefix = `${curYear}-${String(curMonth + 1).padStart(2, "0")}-`;
-  const monthLabel = ref.toLocaleDateString(undefined, { month: "long", year: "numeric" });
-
-  let monthSessions = 0;
-  let monthMinutes = 0;
-  const monthActiveDates = new Set();
-  const monthHobbies = new Set();
-  const minsByDomain = new Map();
-  const topDomainByDate = new Map();
-  const minsByDateAndDom = new Map();
-
-  for (const s of sessions || []) {
-    if (!s?.date) continue;
-    const h = byId.get(s.hobbyId);
-    const dom = h?.domain || "Other";
-    const mins = Number(s.minutes) || 0;
-
-    if (!minsByDateAndDom.has(s.date)) minsByDateAndDom.set(s.date, new Map());
-    const dm = minsByDateAndDom.get(s.date);
-    dm.set(dom, (dm.get(dom) || 0) + mins);
-
-    if (s.date.startsWith(monthPrefix)) {
-      monthSessions += 1;
-      monthMinutes += mins;
-      monthActiveDates.add(s.date);
-      monthHobbies.add(s.hobbyId);
-      minsByDomain.set(dom, (minsByDomain.get(dom) || 0) + mins);
-    }
-  }
-
-  for (const [date, dm] of minsByDateAndDom.entries()) {
-    let bestDom = null;
-    let bestMins = -1;
-    let total = 0;
-    for (const [dom, m] of dm.entries()) {
-      total += m;
-      if (m > bestMins) { bestMins = m; bestDom = dom; }
-    }
-    topDomainByDate.set(date, { domain: bestDom, totalMinutes: total });
-  }
-
-  const byDomain = [...minsByDomain.entries()]
-    .map(([domain, minutes]) => ({ domain, minutes }))
-    .sort((a, b) => b.minutes - a.minutes);
-
-  const mosaicCells = [];
-  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-  for (let i = 29; i >= 0; i--) {
-    const dt = new Date(ref);
-    dt.setDate(ref.getDate() - i);
-    const iso = toIso(dt);
-    const info = topDomainByDate.get(iso) || null;
-    mosaicCells.push({
-      date: iso,
-      dayNum: dt.getDate(),
-      domain: info?.domain || null,
-      minutes: info?.totalMinutes || 0,
-    });
-  }
-
-  return {
-    monthLabel,
-    sessions: monthSessions,
-    minutes: monthMinutes,
-    activeDays: monthActiveDates.size,
-    hobbiesCount: monthHobbies.size,
-    topDomain: byDomain[0]?.domain || null,
-    byDomain,
-    mosaicCells,
-  };
-}
-
 function maxSessionRankFromOpt(maxTime) {
   if (maxTime === undefined || maxTime === null || maxTime === "any" || maxTime === "all") return 4;
   if (typeof maxTime === "string" && Object.hasOwn(SESSION_ORDER, maxTime)) return SESSION_ORDER[maxTime];
@@ -432,13 +260,10 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
   const interestBoosts = new Map();
   const followingSet = new Set(state.interests?.following || []);
   const curiousSet = new Set(state.interests?.curious || []);
-  const intRatings = state.interests?.ratings && typeof state.interests.ratings === "object" ? state.interests.ratings : {};
-  if (interestsData?.interests && (followingSet.size > 0 || curiousSet.size > 0 || Object.keys(intRatings).length > 0)) {
+  if (interestsData?.interests && (followingSet.size > 0 || curiousSet.size > 0)) {
     for (const it of interestsData.interests) {
-      const rating = Number(intRatings[it.id]) || 0;
-      const baseWeight = followingSet.has(it.id) ? 6.5 : curiousSet.has(it.id) ? 3.5 : (rating >= 4 ? 4.5 : 0);
-      if (!baseWeight) continue;
-      const weight = baseWeight * (rating > 0 ? rating / 3 : 1);
+      const weight = followingSet.has(it.id) ? 6.5 : curiousSet.has(it.id) ? 3.5 : 0;
+      if (!weight) continue;
       for (const hid of it.relatedHobbies || []) {
         if (!hobbyById.has(hid)) continue;
         if (!interestBoosts.has(hid)) interestBoosts.set(hid, { score: 0, names: [] });
@@ -525,49 +350,6 @@ export function getTopRecommendations(allHobbies, state, limit = 6, interestsDat
   return allHobbies.filter((h) => map.has(h.id)).map((h) => ({ hobby: h, ...map.get(h.id) })).sort((a, b) => b.sim - a.sim).slice(0, limit);
 }
 
-export function computeActivityStats(sessions, referenceDate = new Date()) {
-  const minsByDate = new Map();
-  for (const s of sessions || []) {
-    if (!s?.date) continue;
-    minsByDate.set(s.date, (minsByDate.get(s.date) || 0) + (Number(s.minutes) || 0));
-  }
-  const activeDates = [...minsByDate.keys()].filter((d) => (minsByDate.get(d) || 0) > 0).sort();
-
-  const today = new Date(referenceDate);
-  today.setHours(0, 0, 0, 0);
-  const toIso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-
-  let last7Minutes = 0;
-  for (let i = 0; i < 7; i++) {
-    const dt = new Date(today);
-    dt.setDate(today.getDate() - i);
-    last7Minutes += minsByDate.get(toIso(dt)) || 0;
-  }
-
-  let currentStreak = 0;
-  const check = new Date(today);
-  if (!minsByDate.get(toIso(check))) check.setDate(check.getDate() - 1);
-  while ((minsByDate.get(toIso(check)) || 0) > 0) {
-    currentStreak += 1;
-    check.setDate(check.getDate() - 1);
-  }
-
-  let longestStreak = 0;
-  let run = 0;
-  let prevMs = null;
-  for (const iso of activeDates) {
-    const [y, m, d] = iso.split("-").map(Number);
-    if (!y || !m || !d) continue;
-    const ms = new Date(y, m - 1, d).getTime();
-    if (prevMs !== null && Math.round((ms - prevMs) / 86400000) === 1) run += 1;
-    else run = 1;
-    if (run > longestStreak) longestStreak = run;
-    prevMs = ms;
-  }
-
-  return { currentStreak, longestStreak, last7Minutes, activeDays: activeDates.length };
-}
-
 // Name hits outrank tag and description hits, so "climb" lists climbing before Parkour.
 export function searchRelevance(hobby, q, terms) {
   const name = hobby.name.toLowerCase();
@@ -607,7 +389,6 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
   const q = (filters.query || "").trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const affinity = computeAffinityMap(allHobbies, state, interestsData);
-  const ownedGearCtx = filters.gear === "owned" ? getOwnedGearContext(allHobbies, state) : null;
   const similarTarget = filters.similarTo ? allHobbies.find((h) => h.id === filters.similarTo) : null;
   const similarity = similarTarget ? computeSimilarityMap(similarTarget, allHobbies) : null;
   const dismissedSet = new Set(state.dismissed || []);
@@ -637,11 +418,6 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (filters.cost === "moderate-or-less" && h.cost === "high") continue;
     if (["low", "moderate", "high"].includes(filters.cost) && h.cost !== filters.cost) continue;
 
-    if (filters.gear && filters.gear !== "all") {
-      if (filters.gear === "owned") {
-        if (!findSharedGearMatches(h, allHobbies, state, ownedGearCtx).ownedReady) continue;
-      } else if (classifyGear(h) !== filters.gear) continue;
-    }
     if (filters.dailyLife && !h.dailyLife) continue;
     if (filters.location && filters.location !== "all" && !matchesLocationFilter(h, filters.location)) continue;
 

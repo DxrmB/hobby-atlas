@@ -36,6 +36,11 @@ export const INTEREST_STATUS_OPTIONS = [
   { id: "dismissed", label: "Dismissed" },
 ];
 
+export function countKnown(data, ids) {
+  const known = new Set(data.interests.map((it) => it.id));
+  return ids.filter((id) => known.has(id)).length;
+}
+
 export function createInterestFilters() {
   return {
     query: "",
@@ -143,7 +148,6 @@ export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false)
   const status = getInterestStatus(it.id, state);
   const is = getInterestState(state);
   const hasNote = Boolean(is.notes[it.id]?.trim());
-  const rating = Number(is.ratings[it.id]) || 0;
   const fmtCount = (it.formats || []).length;
   const hobbyCount = (it.relatedHobbies || []).length;
   const metaParts = [];
@@ -157,8 +161,6 @@ export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false)
           ${showThemeDot ? `<span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>` : ""}
           <span class="hairline-title">${escapeHtml(it.name)}</span>
           ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
-          ${it.isCustom ? '<span class="micro-badge">Custom</span>' : ""}
-          ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
           ${hasNote ? '<span class="micro-dot" title="Has note" aria-label="Has note"></span>' : ""}
         </div>
         <span class="hairline-sub">${escapeHtml(it.tagline)}</span>
@@ -175,7 +177,6 @@ export function renderInterestCardHtml(it, themeMap, state) {
   const status = getInterestStatus(it.id, state);
   const is = getInterestState(state);
   const hasNote = Boolean(is.notes[it.id]?.trim());
-  const rating = Number(is.ratings[it.id]) || 0;
   const hobbyCount = (it.relatedHobbies || []).length;
   const fmtCount = (it.formats || []).length;
   const metaParts = [];
@@ -189,8 +190,6 @@ export function renderInterestCardHtml(it, themeMap, state) {
           <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
           ${escapeHtml(theme?.short || it.theme)}
           ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
-          ${it.isCustom ? '<span class="micro-badge">Custom</span>' : ""}
-          ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
           ${hasNote ? '<span class="micro-dot" title="Has note"></span>' : ""}
         </span>
         <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
@@ -236,7 +235,6 @@ export function renderInterestsResults(root, data, f, state) {
             <div class="pill-group">
               ${openCount > 0 ? '<button type="button" class="btn btn-sm" data-int-queue-mark-all>Mark all done</button>' : ""}
               ${doneCount > 0 ? '<button type="button" class="btn btn-sm btn-ghost" data-int-queue-clear-done>Clear done</button>' : ""}
-              <button type="button" class="btn btn-sm btn-ghost" data-int-queue-export-md>Copy Markdown</button>
             </div>
           </div>`
         : "";
@@ -278,7 +276,7 @@ export function renderInterestsResults(root, data, f, state) {
   const layout = f.layout === "grid" ? "grid" : "list";
 
   if (summaryEl) {
-    summaryEl.textContent = `${is.following.length} following · ${is.curious.length} curious · ${is.savedLinks.length} saved`;
+    summaryEl.textContent = `${countKnown(data, is.following)} following · ${countKnown(data, is.curious)} curious · ${is.savedLinks.length} saved`;
   }
   if (gridEl) {
     if (layout === "grid") {
@@ -332,10 +330,10 @@ export function renderInterestsView(root, data, f, state) {
 
   const statusCounts = {
     active: activeCount,
-    following: is.following.length,
-    curious: is.curious.length,
+    following: countKnown(data, is.following),
+    curious: countKnown(data, is.curious),
     queue: is.savedLinks.filter((l) => !l.done).length,
-    dismissed: is.dismissed.length,
+    dismissed: countKnown(data, is.dismissed),
   };
 
   const themeChips = [
@@ -366,8 +364,6 @@ export function renderInterestsView(root, data, f, state) {
             <kbd class="search-hint">/</kbd>
           </div>
           <button type="button" class="btn btn-sm" data-int-random>Surprise me</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-int-export-md title="Copy followed & curious interests as Markdown">Copy</button>
-          <button type="button" class="btn btn-sm btn-primary" data-int-new>+ New</button>
         </div>
       </header>
 
@@ -488,12 +484,9 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
       </div>`
     : "";
 
-  const rating = Number(is.ratings[interest.id]) || 0;
-  const intStarsHtml = [1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= rating ? "filled" : ""}" data-int-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars">★</button>`).join("");
-
   body.innerHTML = `
     <div class="drawer-section">
-      <div class="pill-group" style="margin-bottom:6px">${toneBadges}${interest.isCustom ? '<span class="micro-badge">Custom</span>' : ""}</div>
+      <div class="pill-group" style="margin-bottom:6px">${toneBadges}</div>
       <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.58">${escapeHtml(interest.summary)}</p>
     </div>
 
@@ -504,8 +497,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
     ${picksHtml ? `<div class="drawer-section"><h3>Starter Picks</h3><div class="int-picks-list">${picksHtml}</div></div>` : ""}
 
     <div class="drawer-section">
-      <h3>Interest Rating &amp; Notes</h3>
-      <div class="rating-row">${intStarsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
+      <h3>Notes</h3>
       <textarea id="int-note-input" rows="3" placeholder="Jot down a podcast, book, theory, or thread to check out later..." data-int-note-id="${escapeHtml(interest.id)}">${escapeHtml(noteVal)}</textarea>
     </div>
 
@@ -518,7 +510,6 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
       <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "curious"}">${status === "curious" ? "★ Curious" : "☆ Curious"}</button>
     </div>
     <div class="pill-group">
-      ${interest.isCustom ? `<button type="button" class="btn btn-sm btn-danger" data-int-delete-custom="${escapeHtml(interest.id)}">Delete</button>` : ""}
       <button type="button" class="btn btn-sm ${status === "dismissed" ? "" : "btn-danger"}" data-int-status="dismissed" data-int-id="${escapeHtml(interest.id)}">${status === "dismissed" ? "Restore" : "Dismiss"}</button>
     </div>`;
 }

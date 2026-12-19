@@ -36,14 +36,6 @@ export const LEARNING_CURVE_LABELS = { easy: "Easy", moderate: "Moderate", steep
 export const LEARNING_CURVE_ORDER = { easy: 0, moderate: 1, steep: 2 };
 export const CEILING_LABELS = { casual: "Casual", deep: "Deep", infinite: "Infinite" };
 export const SETTING_LABELS = { "on-screen": "On-screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Hybrid" };
-export const COMMITMENT_LABELS = { zero: "Zero commitment", light: "Light routine", ongoing: "Ongoing" };
-export const GEAR_LABELS = {
-  none: "No gear needed",
-  everyday: "Everyday items",
-  digital: "Computer / phone",
-  dedicated: "Starter gear",
-  owned: "Ready with my gear",
-};
 export const QUIZ_REJECTION_REASONS = {
   cost: "Too pricey",
   setup: "Too much setup/time",
@@ -51,22 +43,6 @@ export const QUIZ_REJECTION_REASONS = {
   setting: "Not my setting",
   none: "Just not interested",
 };
-export const PROJECT_STATUS_LABELS = {
-  idea: "Idea",
-  active: "In progress",
-  done: "Done",
-};
-export const GEAR_PRIORITY_LABELS = {
-  low: "Low",
-  medium: "Medium",
-  high: "High",
-};
-
-export function formatEur(amount) {
-  const n = Number(amount);
-  if (!Number.isFinite(n)) return "€0";
-  return Number.isInteger(n) ? `€${n}` : `€${n.toFixed(2)}`;
-}
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -75,11 +51,6 @@ export function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-}
-
-export function csvCell(value) {
-  const str = String(value ?? "").replaceAll('"', '""');
-  return `"${str}"`;
 }
 
 export function safeUrl(url) {
@@ -91,10 +62,6 @@ export function safeUrl(url) {
 }
 
 export function domainColor(domain) { return DOMAIN_META[domain]?.color || "var(--accent)"; }
-export function formatTimer(totalSeconds) {
-  const s = Math.max(0, Math.floor(totalSeconds));
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-}
 export function todayIso() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -104,29 +71,6 @@ export function formatShortDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
   if (!y || !m || !d) return iso;
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-}
-
-export function playTimerChime() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-    [523.25, 659.25].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now + idx * 0.16);
-      gain.gain.setValueAtTime(0.001, now + idx * 0.16);
-      gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.16 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.45);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + idx * 0.16);
-      osc.stop(now + idx * 0.16 + 0.48);
-    });
-    setTimeout(() => { ctx.close().catch(() => {}); }, 900);
-  } catch {}
 }
 
 let toastTimer = null;
@@ -154,11 +98,6 @@ export function triggerToastUndo() {
   }
   const toast = document.getElementById("toast");
   if (toast) toast.classList.add("hidden");
-}
-
-export async function copyToClipboard(text) {
-  if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
-  throw new Error("Clipboard unavailable");
 }
 
 export function downloadTextFile(filename, content, mime = "application/json") {
