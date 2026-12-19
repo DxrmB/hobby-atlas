@@ -315,7 +315,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 }
 .stat-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   background: var(--surface);
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -1862,7 +1862,9 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   .bench-overview-grid { grid-template-columns: 1fr; }
   .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-strip-item:nth-child(2) { border-right: none; }
-  .stat-strip-item:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .stat-strip-item:nth-child(4) { border-right: none; }
+  .stat-strip-item:nth-child(-n+4) { border-bottom: 1px solid var(--border); }
+  .stat-strip-item:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
@@ -2309,4 +2311,9 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
 }
 .location-status.is-err {
   color: var(--danger);
+}
+
+/* Give topic names the room on narrow screens. */
+@media (max-width: 600px) {
+  .int-row .hairline-meta { display: none; }
 }

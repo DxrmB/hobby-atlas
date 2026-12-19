@@ -11,7 +11,7 @@ import {
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
-  createDefaultState, createDefaultFilters, sanitizeState, UndoStack,
+  createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup,
 } from "../js/state.js";
 import {
   classifyGear, scoreHobbyForQuiz, computeSimilarityMap,
@@ -746,4 +746,33 @@ test("daily-life skills: filter, badge, and quiz question rank without hiding", 
   assert.equal(scoreHobbyForQuiz(skill, quiz).reasons[0], "Daily-life skill");
   assert.equal(filterAndSortHobbies(hobbies, { ...state, quiz }, createDefaultFilters()).length, hobbies.length);
   assert.equal(getQuizDraft({ quiz: { maxCost: "low" } }).dailyLife, "any", "old profiles default to Don't mind");
+});
+
+test("undo keeps later edits, imports are checked, offline and standalone are complete", () => {
+  const undo = new UndoStack();
+  const state = createDefaultState();
+  undo.push("Shortlist", state);
+  undo.patch((snap) => { snap.notes.monkeytype = "keep me"; });
+  assert.equal(undo.pop().state.notes.monkeytype, "keep me");
+
+  const clean = sanitizeState({
+    sessions: [{ id: "a", hobbyId: "monkeytype", date: "<b>", minutes: "<img>", rating: "<img>" }],
+    ratings: { monkeytype: "<img>", nandgame: 4 },
+  });
+  assert.deepEqual(clean.sessions[0], { id: "a", hobbyId: "monkeytype", date: "", minutes: 0, rating: 0, note: "" });
+  assert.deepEqual(clean.ratings, { nandgame: 4 });
+
+  for (const bad of [null, 5, [], {}, { name: "package", version: "1" }]) assert.equal(isBackup(bad), false);
+  assert.equal(isBackup(createDefaultState()), true);
+  assert.equal(isBackup({ shortlisted: ["monkeytype"] }), true);
+
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  for (const file of fs.readdirSync(path.join(ROOT, "js"), { recursive: true })) {
+    if (file.endsWith(".js")) assert.ok(sw.includes(`"./js/${file}"`), `sw.js is missing js/${file}`);
+  }
+
+  const bundle = fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8");
+  for (const key of ["gearTiers", "typicalWeek", "firstMilestone", "nextSteps"]) {
+    assert.ok(bundle.includes(`"${key}":`), `standalone bundle dropped ${key}`);
+  }
 });

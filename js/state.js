@@ -125,6 +125,40 @@ function remapMergedIds(raw) {
   return JSON.parse(json);
 }
 
+function sanitizeRatings(raw) {
+  const out = {};
+  for (const [k, v] of Object.entries(raw && typeof raw === "object" ? raw : {})) {
+    const n = Number(v);
+    if (k && Number.isInteger(n) && n >= 1 && n <= 5) out[k] = n;
+  }
+  return out;
+}
+
+function sanitizeSessions(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((s) => s && typeof s === "object" && typeof s.hobbyId === "string")
+    .slice(0, 1000)
+    .map((s, i) => {
+      const rating = Number(s.rating);
+      return {
+        ...s,
+        id: typeof s.id === "string" && s.id ? s.id : `sess-import-${i}`,
+        date: /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : "",
+        minutes: Math.max(0, Number(s.minutes) || 0),
+        rating: Number.isInteger(rating) && rating >= 1 && rating <= 5 ? rating : 0,
+        note: typeof s.note === "string" ? s.note : "",
+      };
+    });
+}
+
+// Any JSON parses, so check it looks like a backup before it replaces saved data.
+export function isBackup(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  const keys = Object.keys(createDefaultState()).filter((k) => k !== "version");
+  return keys.some((k) => Object.hasOwn(raw, k));
+}
+
 export function sanitizeState(raw) {
   raw = remapMergedIds(raw);
   const def = createDefaultState();
@@ -156,12 +190,7 @@ export function sanitizeState(raw) {
     });
     if (savedLinks.length >= 300) break;
   }
-  const rawIntRatings = rawInt.ratings && typeof rawInt.ratings === "object" ? rawInt.ratings : {};
-  const intRatings = {};
-  for (const [k, v] of Object.entries(rawIntRatings)) {
-    const n = Number(v);
-    if (k && Number.isInteger(n) && n >= 1 && n <= 5) intRatings[k] = n;
-  }
+  const intRatings = sanitizeRatings(rawInt.ratings);
   const rawIntCustom = Array.isArray(rawInt.custom) ? rawInt.custom : [];
   const intCustom = rawIntCustom
     .filter((it) => it && typeof it === "object" && typeof it.id === "string" && typeof it.name === "string" && it.name.trim())
@@ -301,7 +330,7 @@ export function sanitizeState(raw) {
     cozyMode: raw.cozyMode === true,
     hobbyBudget: parsedBudget,
     location,
-    ratings: raw.ratings && typeof raw.ratings === "object" ? { ...raw.ratings } : {},
+    ratings: sanitizeRatings(raw.ratings),
     notes: raw.notes && typeof raw.notes === "object" ? { ...raw.notes } : {},
     stepsDone: raw.stepsDone && typeof raw.stepsDone === "object" ? { ...raw.stepsDone } : {},
     nextStepsDone: raw.nextStepsDone && typeof raw.nextStepsDone === "object" ? { ...raw.nextStepsDone } : {},
@@ -309,7 +338,7 @@ export function sanitizeState(raw) {
     projects,
     sessionUnits,
     gearInventory,
-    sessions: Array.isArray(raw.sessions) ? raw.sessions.slice(0, 1000) : [],
+    sessions: sanitizeSessions(raw.sessions),
     custom: Array.isArray(raw.custom) ? raw.custom.map(migrateCustomHobby) : [],
     quiz: raw.quiz && typeof raw.quiz === "object"
       ? {
@@ -347,6 +376,15 @@ export class UndoStack {
   push(label, snapshot) {
     this.stack.push({ label, data: JSON.stringify(snapshot) });
     if (this.stack.length > MAX_UNDO) this.stack.shift();
+  }
+  // Edits that have no undo step of their own are applied to every snapshot,
+  // so undoing an older action does not throw them away.
+  patch(mutator) {
+    for (const entry of this.stack) {
+      const snapshot = sanitizeState(JSON.parse(entry.data));
+      mutator(snapshot);
+      entry.data = JSON.stringify(snapshot);
+    }
   }
   pop() {
     const entry = this.stack.pop();

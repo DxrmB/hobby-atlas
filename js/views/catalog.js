@@ -31,20 +31,24 @@ export function renderTagCloud(container, allHobbies, state, activeTag) {
   ).join("");
 }
 
+const COST_FILTER_LABELS = { free: "Free", "low-or-free": "≤ €30", "moderate-or-less": "≤ €150", low: "Low (<€30)", moderate: "Moderate", high: "High (€150+)" };
+const SOCIAL_FILTER_LABELS = { solo: "Solo-friendly", group: "Social / group" };
+const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export function renderActiveFilterPills(container, filters, allHobbies = []) {
   const pills = [];
   if (filters.query) pills.push({ key: "query", label: `Search: "${filters.query}"` });
   if (filters.domain !== "all") pills.push({ key: "domain", label: filters.domain });
   if (filters.setting !== "all") pills.push({ key: "setting", label: SETTING_LABELS[filters.setting] || filters.setting });
-  if (filters.cost !== "all") pills.push({ key: "cost", label: `Cost: ${filters.cost}` });
+  if (filters.cost !== "all") pills.push({ key: "cost", label: `Budget: ${COST_FILTER_LABELS[filters.cost] || filters.cost}` });
   if (filters.location && filters.location !== "all") {
     const locLabels = { anywhere: "Do anywhere", venue: "Needs a venue", "has-nearby": "Find Nearby ready" };
     pills.push({ key: "location", label: locLabels[filters.location] || filters.location });
   }
-  if (filters.social !== "all") pills.push({ key: "social", label: `Social: ${filters.social}` });
-  if (filters.commitment !== "all") pills.push({ key: "commitment", label: `Commitment: ${filters.commitment}` });
-  if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${filters.energy}` });
-  if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Mental: ${filters.mentalLoad}` });
+  if (filters.social !== "all") pills.push({ key: "social", label: SOCIAL_FILTER_LABELS[filters.social] || filters.social });
+  if (filters.commitment !== "all") pills.push({ key: "commitment", label: `Commitment: ${capitalise(filters.commitment)}` });
+  if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${capitalise(filters.energy)}` });
+  if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Mental load: ${capitalise(filters.mentalLoad)}` });
   if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
   if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Session: ${SESSION_SHORT[filters.session] || filters.session}` });
   if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: `Curve: ${LEARNING_CURVE_LABELS[filters.learningCurve] || filters.learningCurve}` });
@@ -420,7 +424,9 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <div class="related-grid">${relatedHtml}</div>
     </div>
     ${relatedInterestsHtml}
-    <div class="drawer-section"><h3>Tags</h3><div class="pill-group">${(hobby.tags || []).map((t) => `<span class="badge">#${escapeHtml(t)}</span>`).join("")}</div></div>`;
+    <div class="drawer-section"><h3>Tags</h3><div class="pill-group">${(hobby.tags || []).map((t) => allHobbies.some((o) => o.id !== hobby.id && (o.tags || []).includes(t))
+      ? `<button type="button" class="chip" data-filter-tag="${escapeHtml(t)}" title="Show all hobbies tagged ${escapeHtml(t)}">#${escapeHtml(t)}</button>`
+      : `<span class="badge">#${escapeHtml(t)}</span>`).join("")}</div></div>`;
 
   footerEl.innerHTML = `
     <div class="pill-group">

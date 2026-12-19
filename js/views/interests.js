@@ -147,7 +147,7 @@ export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false)
   const fmtCount = (it.formats || []).length;
   const hobbyCount = (it.relatedHobbies || []).length;
   const metaParts = [];
-  if (fmtCount) metaParts.push(`${fmtCount} fmt`);
+  if (fmtCount) metaParts.push(`${fmtCount} format${fmtCount === 1 ? "" : "s"}`);
   if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
 
   return `
@@ -179,7 +179,7 @@ export function renderInterestCardHtml(it, themeMap, state) {
   const hobbyCount = (it.relatedHobbies || []).length;
   const fmtCount = (it.formats || []).length;
   const metaParts = [];
-  if (fmtCount) metaParts.push(`${fmtCount} fmt`);
+  if (fmtCount) metaParts.push(`${fmtCount} format${fmtCount === 1 ? "" : "s"}`);
   if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
 
   return `

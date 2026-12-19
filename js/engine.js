@@ -675,6 +675,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     });
   }
 
+  const sort = filters.sort === "match" && !state.quiz ? "recommended" : filters.sort;
   const rank = (x) => (x.quizMatch?.score || 0) * 1.2 + (x.affinity?.sim || 0) * 4 - (SETUP_ORDER[x.hobby.setup] ?? 9) * 1.5;
   filtered.sort((a, b) => {
     const ha = a.hobby, hb = b.hobby;
@@ -685,23 +686,23 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
       if (Math.abs(b.simScore - a.simScore) > 0.01) return b.simScore - a.simScore;
       return sa - sb || la - lb;
     }
-    if (filters.sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || sa - sb || ta - tb;
-    if (filters.sort === "recommended") {
+    if (sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || sa - sb || ta - tb;
+    if (sort === "recommended") {
       if (terms.length > 0) {
         const byRelevance = searchRelevance(hb, q, terms) - searchRelevance(ha, q, terms);
         if (byRelevance) return byRelevance;
       }
       return rank(b) - rank(a);
     }
-    if (filters.sort === "setup") return sa - sb || ta - tb || ha.name.localeCompare(hb.name);
-    if (filters.sort === "session") return ta - tb || sa - sb || ha.name.localeCompare(hb.name);
-    if (filters.sort === "learning") return la - lb || sa - sb || ha.name.localeCompare(hb.name);
-    if (filters.sort === "cost") return (COST_ORDER[ha.cost] ?? 9) - (COST_ORDER[hb.cost] ?? 9) || sa - sb || la - lb;
-    if (filters.sort === "alpha") return ha.name.localeCompare(hb.name);
+    if (sort === "setup") return sa - sb || ta - tb || ha.name.localeCompare(hb.name);
+    if (sort === "session") return ta - tb || sa - sb || ha.name.localeCompare(hb.name);
+    if (sort === "learning") return la - lb || sa - sb || ha.name.localeCompare(hb.name);
+    if (sort === "cost") return (COST_ORDER[ha.cost] ?? 9) - (COST_ORDER[hb.cost] ?? 9) || sa - sb || la - lb;
+    if (sort === "alpha") return ha.name.localeCompare(hb.name);
     return 0;
   });
 
-  if (filters.sort === "recommended" && !similarTarget && terms.length === 0) {
+  if (sort === "recommended" && !similarTarget && terms.length === 0) {
     return spreadByDomain(filtered, rank, (x) => x.hobby.domain);
   }
   return filtered;

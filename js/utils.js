@@ -138,6 +138,7 @@ export function showToast(message, onUndo = null) {
   const undoBtn = document.getElementById("toast-undo");
   if (!toast || !msg || !undoBtn) return;
   clearTimeout(toastTimer);
+  (document.querySelector?.("dialog[open]") || document.body)?.appendChild(toast);
   msg.textContent = message;
   activeUndoFn = onUndo;
   undoBtn.classList.toggle("hidden", !onUndo);
@@ -157,7 +158,7 @@ export function triggerToastUndo() {
 
 export async function copyToClipboard(text) {
   if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
-  return false;
+  throw new Error("Clipboard unavailable");
 }
 
 export function downloadTextFile(filename, content, mime = "application/json") {

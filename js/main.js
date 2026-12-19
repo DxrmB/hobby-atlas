@@ -9,9 +9,9 @@ import {
 } from "./location.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, loadState,
-  saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl,
+  saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl, isBackup,
 } from "./state.js";
-import { filterAndSortHobbies, pickContextHobby } from "./engine.js";
+import { filterAndSortHobbies, pickContextHobby, searchRelevance } from "./engine.js";
 import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
@@ -39,6 +39,7 @@ let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
 let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
 let cmdSelectedIndex = 0;
+let drawerOpener = null;
 let nearbyCache = new Map();
 let nearbyState = null;
 const undoStack = new UndoStack();
@@ -58,6 +59,13 @@ function persistState() {
   });
 }
 
+// For edits without their own undo step: apply now and carry into older snapshots.
+function keepThroughUndo(mutator) {
+  mutator(state);
+  undoStack.patch(mutator);
+  persistState();
+}
+
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   const btn = document.getElementById("theme-toggle");
@@ -71,9 +79,13 @@ function applyTheme() {
 }
 
 function mutateState(label, mutator, { toast = null, allowUndo = true } = {}) {
-  if (allowUndo) undoStack.push(label, state);
-  mutator(state);
-  persistState();
+  if (allowUndo) {
+    undoStack.push(label, state);
+    mutator(state);
+    persistState();
+  } else {
+    keepThroughUndo(mutator);
+  }
   renderAll();
   if (toast) showToast(toast, allowUndo ? () => performUndo() : null);
 }
@@ -350,6 +362,7 @@ function renderQuizBanner() {
 
 function switchView(nextView) {
   activeView = nextView;
+  if (openHobbyId || openInterestId) closeDrawer();
   setMoreMenuOpen(false);
   setFilterDrawerOpen(false);
   if (nextView === "quiz" && !quizUi.phase) {
@@ -371,6 +384,14 @@ function currentNearbyFor(hobbyId) {
   return null;
 }
 
+function showDrawer() {
+  const drawer = document.getElementById("detail-drawer");
+  if (!drawer.classList.contains("open")) drawerOpener = document.activeElement;
+  document.getElementById("drawer-backdrop").classList.add("open");
+  drawer.classList.add("open");
+  document.getElementById("drawer-close").focus({ preventScroll: true });
+}
+
 function openDrawer(hobbyId) {
   const h = getHobbyById(hobbyId);
   if (!h) return;
@@ -378,8 +399,7 @@ function openDrawer(hobbyId) {
   openHobbyId = hobbyId;
   nearbyState = currentNearbyFor(hobbyId);
   renderDetailDrawer(h, allHobbies(), state, nearbyState, mergedInterestsData());
-  document.getElementById("drawer-backdrop").classList.add("open");
-  document.getElementById("detail-drawer").classList.add("open");
+  showDrawer();
   syncFiltersToUrl(filters, activeView, openHobbyId);
 }
 
@@ -389,8 +409,7 @@ function openInterestDrawer(interestId) {
   openHobbyId = null;
   openInterestId = interestId;
   renderInterestDrawer(it, mergedInterestsData(), allHobbies(), state);
-  document.getElementById("drawer-backdrop").classList.add("open");
-  document.getElementById("detail-drawer").classList.add("open");
+  showDrawer();
   syncFiltersToUrl(filters, activeView, null);
 }
 
@@ -399,6 +418,8 @@ function closeDrawer() {
   openInterestId = null;
   document.getElementById("drawer-backdrop").classList.remove("open");
   document.getElementById("detail-drawer").classList.remove("open");
+  if (drawerOpener?.isConnected) drawerOpener.focus({ preventScroll: true });
+  drawerOpener = null;
   syncFiltersToUrl(filters, activeView, null);
 }
 
@@ -468,6 +489,11 @@ function syncFilterInputsFromState() {
   setVal("filter-learning", filters.learningCurve);
   setVal("filter-status", filters.status);
   setVal("sort-select", filters.sort);
+  const matchOpt = document.querySelector('#sort-select option[value="match"]');
+  if (matchOpt) {
+    matchOpt.disabled = !state.quiz;
+    matchOpt.textContent = state.quiz ? "Sort: Quiz Match %" : "Sort: Quiz Match % (take quiz)";
+  }
   document.querySelectorAll("[data-layout]").forEach((btn) => {
     const active = btn.dataset.layout === state.viewLayout;
     btn.classList.toggle("active", active);
@@ -607,7 +633,7 @@ async function ensureInterestsLoaded() {
     const res = await fetch("./data/interests.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     interestsData = await res.json();
-    if (activeView === "interests") renderInterestsView(document.getElementById("interests-root"), mergedInterestsData(), interestFilters, state);
+    renderAll();
   } catch {
     const intRoot = document.getElementById("interests-root");
     if (intRoot && activeView === "interests") {
@@ -824,6 +850,7 @@ function getCommandItems(query) {
   ];
   const hobbyMatches = allHobbies()
     .filter((h) => !q || `${h.name} ${h.tagline} ${(h.tags || []).join(" ")}`.toLowerCase().includes(q))
+    .sort((a, b) => (q ? searchRelevance(b, q, q.split(/\s+/)) - searchRelevance(a, q, q.split(/\s+/)) : 0))
     .slice(0, q ? 10 : 5)
     .map((h) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost}${h.location?.required ? " · Venue" : ""}` }));
   const interestMatches = (mergedInterestsData()?.interests || [])
@@ -865,7 +892,16 @@ function executeCommandItem(item) {
   }
 }
 
-function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; persistState(); applyTheme(); }
+function toggleTheme() {
+  const theme = state.theme === "dark" ? "light" : "dark";
+  keepThroughUndo((s) => { s.theme = theme; });
+  applyTheme();
+}
+
+function saveQuiz() {
+  const quiz = structuredClone(quizDraft);
+  keepThroughUndo((s) => { s.quiz = quiz; });
+}
 
 function wireEvents() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.viewTab)));
@@ -1013,7 +1049,7 @@ function wireEvents() {
   bindFilter("sort-select", "sort");
 
   document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
-  document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { state.viewLayout = btn.dataset.layout; persistState(); renderAll(); }));
+  document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { keepThroughUndo((s) => { s.viewLayout = btn.dataset.layout; }); renderAll(); }));
 
   document.getElementById("domain-strip").addEventListener("click", (e) => {
     const domBtn = e.target.closest("[data-domain-chip]");
@@ -1104,11 +1140,9 @@ function wireEvents() {
       const intRateBtn = e.target.closest("[data-int-rate]");
       if (intRateBtn) {
         const val = Number(intRateBtn.dataset.intRate);
-        mutateState(`Rate interest ${val}/5`, (s) => {
-          if (!s.interests) s.interests = { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [] };
-          if (!s.interests.ratings) s.interests.ratings = {};
-          s.interests.ratings[openInterestId] = s.interests.ratings[openInterestId] === val ? 0 : val;
-        }, { allowUndo: false });
+        const id = openInterestId;
+        const next = state.interests.ratings[id] === val ? 0 : val;
+        mutateState(`Rate interest ${val}/5`, (s) => { s.interests.ratings[id] = next; }, { allowUndo: false });
         return;
       }
       const savePick = e.target.closest("[data-int-save-pick]");
@@ -1150,9 +1184,24 @@ function wireEvents() {
     const relInterest = e.target.closest("[data-open-interest]");
     if (relInterest) { openInterestDrawer(relInterest.dataset.openInterest); return; }
     const rateBtn = e.target.closest("[data-rate]");
-    if (rateBtn) { const val = Number(rateBtn.dataset.rate); mutateState(`Rate hobby ${val}/5`, (s) => { s.ratings[openHobbyId] = s.ratings[openHobbyId] === val ? 0 : val; }, { allowUndo: false }); return; }
+    if (rateBtn) {
+      const val = Number(rateBtn.dataset.rate);
+      const id = openHobbyId;
+      const next = state.ratings[id] === val ? 0 : val;
+      mutateState(`Rate hobby ${val}/5`, (s) => { s.ratings[id] = next; }, { allowUndo: false });
+      return;
+    }
     const relBtn = e.target.closest("[data-open-related]");
     if (relBtn) { openDrawer(relBtn.dataset.openRelated); return; }
+    const tagBtn = e.target.closest("[data-filter-tag]");
+    if (tagBtn) {
+      closeDrawer();
+      filters = createDefaultFilters();
+      filters.tag = tagBtn.dataset.filterTag;
+      exploreLimit = EXPLORE_PAGE_SIZE;
+      switchView("explore");
+      return;
+    }
     const simBtn = e.target.closest("[data-find-similar]");
     if (simBtn) {
       const targetId = simBtn.dataset.findSimilar;
@@ -1168,13 +1217,14 @@ function wireEvents() {
   });
 
   document.getElementById("drawer-body").addEventListener("input", (e) => {
-    if (e.target.id === "drawer-note-input" && openHobbyId) { state.notes[openHobbyId] = e.target.value; persistState(); }
+    const text = e.target.value;
+    if (e.target.id === "drawer-note-input" && openHobbyId) {
+      const id = openHobbyId;
+      keepThroughUndo((s) => { s.notes[id] = text; });
+    }
     if (e.target.id === "int-note-input" && openInterestId) {
-      if (!state.interests || typeof state.interests !== "object") {
-        state.interests = { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [] };
-      }
-      state.interests.notes[openInterestId] = e.target.value;
-      persistState();
+      const id = openInterestId;
+      keepThroughUndo((s) => { s.interests.notes[id] = text; });
     }
   });
 
@@ -1230,13 +1280,13 @@ function wireEvents() {
     if (e.target.closest("[data-quiz-next]")) {
       const next = (quizUi.stepIndex || 0) + 1;
       if (next >= QUIZ_STEPS.length) {
-        state.quiz = structuredClone(quizDraft); persistState();
+        saveQuiz();
         quizUi = { phase: "results", stepIndex: QUIZ_STEPS.length - 1 };
       } else quizUi = { phase: "step", stepIndex: next };
       renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     if (e.target.closest("[data-quiz-show-results]")) {
-      state.quiz = structuredClone(quizDraft); persistState();
+      saveQuiz();
       quizUi = { phase: "results", stepIndex: quizUi.stepIndex || 0 };
       renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
@@ -1256,12 +1306,12 @@ function wireEvents() {
       return;
     }
     if (e.target.closest("[data-quiz-apply]")) {
-      state.quiz = structuredClone(quizDraft); persistState();
+      saveQuiz();
       filters = createDefaultFilters(); filters.sort = "match";
       showToast("Match profile applied"); switchView("explore"); return;
     }
     if (e.target.closest("[data-quiz-clear]")) {
-      state.quiz = null; persistState(); quizDraft = getQuizDraft(state); quizUi = { phase: "step", stepIndex: 0 };
+      keepThroughUndo((s) => { s.quiz = null; }); quizDraft = getQuizDraft(state); quizUi = { phase: "step", stepIndex: 0 };
       if (filters.sort === "match") filters.sort = "recommended";
       showToast("Cleared match profile"); renderAll(); return;
     }
@@ -1351,7 +1401,8 @@ function wireEvents() {
       const doneLinkBtn = e.target.closest("[data-int-link-done]");
       if (doneLinkBtn) {
         const lid = doneLinkBtn.dataset.intLinkDone;
-        mutateState("Toggle queued link done", (s) => { const item = (s.interests?.savedLinks || []).find((l) => l.id === lid); if (item) item.done = !item.done; }, { allowUndo: false });
+        const done = !(state.interests?.savedLinks || []).find((l) => l.id === lid)?.done;
+        mutateState("Toggle queued link done", (s) => { const item = (s.interests?.savedLinks || []).find((l) => l.id === lid); if (item) item.done = done; }, { allowUndo: false });
         return;
       }
       const remLinkBtn = e.target.closest("[data-int-link-remove]");
@@ -1463,12 +1514,13 @@ function wireEvents() {
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
+      if (!isBackup(parsed)) throw new Error("not a backup");
       undoStack.push("Import backup file", state);
       state = sanitizeState(parsed);
       persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
       showToast(`Imported ${file.name}`, () => performUndo());
-    } catch { showToast("Could not read valid JSON from that file"); }
+    } catch { showToast("That file is not a Hobby Atlas backup — nothing changed"); }
   });
   document.getElementById("export-int-md-btn")?.addEventListener("click", async () => {
     const md = buildInterestsMarkdown();
@@ -1488,14 +1540,16 @@ function wireEvents() {
   document.getElementById("import-apply-btn").addEventListener("click", () => {
     try {
       const parsed = JSON.parse(document.getElementById("io-textarea").value);
+      if (!isBackup(parsed)) throw new Error("not a backup");
       undoStack.push("Import state", state);
       state = sanitizeState(parsed);
       persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
       showToast("Backup imported", () => performUndo());
-    } catch { showToast("Invalid JSON — could not import"); }
+    } catch { showToast("That is not a Hobby Atlas backup — nothing changed"); }
   });
   document.getElementById("reset-state-btn").addEventListener("click", () => {
+    if (!window.confirm("Reset all saved hobbies, notes, ratings and sessions? Download a backup first if you want to keep them.")) return;
     undoStack.push("Reset all state", state);
     state = createDefaultState(); filters = createDefaultFilters(); quizDraft = getQuizDraft(state); quizUi = { phase: "step", stepIndex: 0 }; benchSessionFilter = "all";
     nearbyCache.clear(); nearbyState = null;
@@ -1519,6 +1573,11 @@ function wireEvents() {
 
   document.querySelectorAll("dialog").forEach((dlg) => {
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    // A toast shown inside a pop-up moves back out so it survives the close.
+    dlg.addEventListener("close", () => {
+      const toast = document.getElementById("toast");
+      if (dlg.contains(toast)) document.body.appendChild(toast);
+    });
   });
 
   const topBtn = document.getElementById("back-to-top");

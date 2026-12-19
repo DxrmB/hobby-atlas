@@ -52,7 +52,7 @@ export function buildOverpassQuery(osmTags, lat, lon, radiusMeters = 25000) {
     const clause = v === "*" ? `["${k}"]` : k === "sport" ? `["${k}"~"(^|;)${v}(;|$)"]` : `["${k}"="${v}"]`;
     return `  nwr${clause}(around:${r},${latNum},${lonNum});`;
   });
-  return `[out:json][timeout:12];\n(\n${lines.join("\n")}\n);\nout center tags 500;`;
+  return `[out:json][timeout:12];\n(\n${lines.join("\n")}\n);\nout center tags 2000;`;
 }
 
 export function buildMapLinks(hobbyLocation, userLoc = null) {

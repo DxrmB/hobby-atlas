@@ -22,13 +22,7 @@ def build(output_path: Path = OUT):
     def minify_json(path: Path) -> str:
         return json.dumps(json.loads(path.read_text(encoding="utf-8")), separators=(",", ":"), ensure_ascii=False)
 
-    # Fields no view renders any more; kept in data/ but not shipped in the bundle.
-    unused = ("gearTiers", "typicalWeek", "firstMilestone", "nextSteps")
-    hobbies = json.loads((ROOT / "data" / "hobbies.json").read_text(encoding="utf-8"))
-    for hobby in hobbies if isinstance(hobbies, list) else hobbies["hobbies"]:
-        for key in unused:
-            hobby.pop(key, None)
-    data_json = json.dumps(hobbies, separators=(",", ":"), ensure_ascii=False)
+    data_json = minify_json(ROOT / "data" / "hobbies.json")
     interests_json = minify_json(ROOT / "data" / "interests.json")
 
     js_order = [
