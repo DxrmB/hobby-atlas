@@ -605,13 +605,6 @@ kbd {
   pointer-events: none;
 }
 
-.preset-strip {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
 .domain-strip {
   display: flex;
   align-items: center;
@@ -770,10 +763,6 @@ kbd {
 }
 [data-theme="dark"] .filter-rail select.is-active-filter {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23df8252' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-}
-
-.filter-rail .preset-strip {
-  gap: 6px;
 }
 
 .filter-rail .tag-cloud {
@@ -2355,17 +2344,6 @@ dialog.cmd-modal {
 .shortcut-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
 .shortcut-row:last-child { border-bottom: none; }
 
-.saved-preset-chip { padding-right: 6px; }
-.preset-del {
-  background: none;
-  border: none;
-  color: var(--muted);
-  cursor: pointer;
-  padding: 0 3px;
-  font-size: 0.78rem;
-  line-height: 1;
-}
-.preset-del:hover { color: var(--danger); }
 
 .mini-timer {
   position: fixed;
@@ -3045,40 +3023,6 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   color: var(--ok);
   border-color: color-mix(in srgb, var(--ok) 30%, transparent);
 }
-.paused-strip {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-.paused-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px 2px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 0.76rem;
-}
-.paused-chip-name,
-.paused-chip-resume {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--text-secondary);
-}
-.paused-chip-resume {
-  width: 20px;
-  height: 20px;
-  border-radius: var(--radius-pill);
-  color: var(--accent);
-}
-.paused-chip-resume:hover {
-  background: var(--accent-soft);
-}
 
 .mosaic-card {
   padding: 12px;
@@ -3349,15 +3293,10 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
 
           <div class="filter-rail-body">
             <section class="filter-section">
-              <h3 class="filter-section-title">Quick Presets</h3>
-              <div id="preset-strip" class="preset-strip" aria-label="Quick Presets"></div>
-            </section>
-
-            <section class="filter-section">
               <h3 class="filter-section-title">Status &amp; Domain</h3>
               <div class="filter-group">
                 <label class="filter-label" for="filter-status">Status</label>
-                <select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="active">Active Stack (●)</option><option value="paused">Paused (⏸)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select>
+                <select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="active">Active Stack (●)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select>
               </div>
               <div class="filter-group">
                 <label class="filter-label" for="filter-domain">Domain</label>
@@ -3647,7 +3586,7 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   </dialog>
 
   <dialog id="cmd-modal" class="cmd-modal">
-    <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a hobby, view, preset, or action..." autocomplete="off" />
+    <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a hobby, view, or action..." autocomplete="off" />
     <div id="cmd-list" class="cmd-list"></div>
   </dialog>
 
@@ -4337,7 +4276,6 @@ function createDefaultFilters() {
     tag: null,
     similarTo: null,
     sort: "recommended",
-    preset: null,
   };
 }
 
@@ -4512,9 +4450,13 @@ function sanitizeState(raw) {
     viewLayout,
     timerSound: raw.timerSound !== false,
     dismissed: Array.isArray(raw.dismissed) ? [...new Set(raw.dismissed)] : [],
-    shortlisted: Array.isArray(raw.shortlisted) ? [...new Set(raw.shortlisted)] : [],
+    // Pause was removed; anything paused stays on the Bench as shortlisted.
+    shortlisted: [...new Set([
+      ...(Array.isArray(raw.shortlisted) ? raw.shortlisted : []),
+      ...(Array.isArray(raw.paused) ? raw.paused.filter((x) => typeof x === "string") : []),
+    ])],
     active: Array.isArray(raw.active) ? [...new Set(raw.active.filter((x) => typeof x === "string"))] : [],
-    paused: Array.isArray(raw.paused) ? [...new Set(raw.paused.filter((x) => typeof x === "string"))] : [],
+    paused: [],
     tried: Array.isArray(raw.tried) ? [...new Set(raw.tried)] : [],
     skipped: Array.isArray(raw.skipped) ? [...new Set(raw.skipped)] : [],
     compare: Array.isArray(raw.compare) ? [...new Set(raw.compare)].slice(0, 4) : [],
@@ -4641,15 +4583,6 @@ function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null) {
     window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
   } catch {}
 }
-
-const QUICK_PRESETS = [
-  { id: "zero-barrier", label: "Zero-Barrier & Free", desc: "Free, zero commitment, quick setup", patch: { cost: "free", commitment: "zero", setup: "quick", session: "all", learningCurve: "all", setting: "all", energy: "all", ceiling: "all" } },
-  { id: "five-min", label: "Quick Drop-In", desc: "Free flexible sessions with quick setup", patch: { cost: "free", setup: "quick", session: "flexible", learningCurve: "all", setting: "all", energy: "all", commitment: "zero" } },
-  { id: "offline-home", label: "Offline at Home", desc: "Screen-free indoor hobbies", patch: { setting: "indoors", cost: "low-or-free", commitment: "all", setup: "all", session: "all", learningCurve: "all" } },
-  { id: "get-outside", label: "Get Outside", desc: "Outdoor solo & nature hobbies", patch: { setting: "outdoors", cost: "low-or-free", setup: "all", session: "all", learningCurve: "all" } },
-  { id: "deep-skill", label: "Infinite Skill Tree", desc: "High-ceiling skills to master long-term", patch: { ceiling: "infinite", cost: "all", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
-  { id: "wind-down", label: "Low-Energy Wind Down", desc: "Relaxed, low mental & physical load", patch: { energy: "low", mentalLoad: "low", commitment: "zero", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
-];
 
 function normalizeQuizSetupRank(val) {
   if (val === "quick") return 0;
@@ -5242,7 +5175,6 @@ function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) 
   const dismissedSet = new Set(state.dismissed || []);
   const shortlistedSet = new Set(state.shortlisted || []);
   const activeSet = new Set(state.active || []);
-  const pausedSet = new Set(state.paused || []);
   const triedSet = new Set(state.tried || []);
   const filtered = [];
 
@@ -5250,14 +5182,12 @@ function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) 
     const isDismissed = dismissedSet.has(h.id);
     const isShortlisted = shortlistedSet.has(h.id);
     const isActive = activeSet.has(h.id);
-    const isPaused = pausedSet.has(h.id);
     const isTried = triedSet.has(h.id);
 
     if (filters.status === "dismissed" && !isDismissed) continue;
     if (filters.status === "remaining" && isDismissed) continue;
     if (filters.status === "all-active" && isDismissed) continue;
     if (filters.status === "active" && (!isActive || isDismissed)) continue;
-    if (filters.status === "paused" && (!isPaused || isDismissed)) continue;
     if (filters.status === "shortlisted" && (!isShortlisted || isDismissed)) continue;
     if (filters.status === "tried" && (!isTried || isDismissed)) continue;
     if (filters.status === "untried" && (isTried || isDismissed)) continue;
@@ -5340,12 +5270,6 @@ function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) 
 }
 
 const EXPLORE_PAGE_SIZE = 48;
-function renderPresets(container, activePresetId, _savedPresets = []) {
-  const builtInHtml = QUICK_PRESETS.map(
-    (p) => `<button class="chip ${activePresetId === p.id ? "active" : ""}" data-preset="${escapeHtml(p.id)}" title="${escapeHtml(p.desc)}">${escapeHtml(p.label)}</button>`
-  ).join("");
-  container.innerHTML = builtInHtml + `<button class="btn btn-ghost btn-sm" id="reset-filters-inline">Reset</button>`;
-}
 function renderDomainStrip(container, _allHobbies, _state, activeDomain) {
   if (!container) return;
   const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all">All domains</button>`;
@@ -5603,7 +5527,6 @@ function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, intere
 
   const isStarred = state.shortlisted.includes(hobby.id);
   const isActive = (state.active || []).includes(hobby.id);
-  const isPaused = (state.paused || []).includes(hobby.id);
   const isTried = state.tried.includes(hobby.id);
   const isDismissed = state.dismissed.includes(hobby.id);
   const isCompared = (state.compare || []).includes(hobby.id);
@@ -5618,7 +5541,7 @@ function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, intere
       <div class="drawer-head-text">
         <div class="card-domain" style="margin-bottom:3px">
           <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}
-          ${isActive ? ` <span class="badge badge-active">Active</span>` : (isPaused ? ` <span class="badge">Paused</span>` : "")}
+          ${isActive ? ` <span class="badge badge-active">Active</span>` : ""}
         </div>
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
@@ -5736,7 +5659,6 @@ function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, intere
   footerEl.innerHTML = `
     <div class="pill-group">
       <button class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack">${isActive ? "● Active" : "○ Set Active"}</button>
-      <button class="btn btn-sm ${isPaused ? "btn-primary" : ""}" data-drawer-action="paused">${isPaused ? "⏸ Paused" : "Pause"}</button>
       <button class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
       <button class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
       <button class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
@@ -6199,7 +6121,7 @@ function renderHeatmapHtml(sessions) {
   return `<div class="heatmap" aria-label="12-week session activity heatmap">${cols.join("")}</div>`;
 }
 
-function renderActiveStackHtml(activeHobbies, pausedHobbies) {
+function renderActiveStackHtml(activeHobbies) {
   const stackListHtml = activeHobbies.length
     ? `<div class="hairline-list">${activeHobbies.map((h) => `
         <div class="hairline-row bench-row">
@@ -6213,21 +6135,9 @@ function renderActiveStackHtml(activeHobbies, pausedHobbies) {
           </div>
           <div class="hairline-right">
             <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-stack-pause="${escapeHtml(h.id)}" title="Move to Paused">Pause</button>
           </div>
         </div>`).join("")}</div>`
     : `<p class="bench-empty">Pick a few hobbies to keep in your current rotation. Open any hobby and click <strong>○ Set Active</strong>.</p>`;
-
-  const pausedHtml = pausedHobbies.length
-    ? `<div class="paused-strip">
-        <span class="spec-k" style="margin-right:4px">Paused (${pausedHobbies.length}):</span>
-        ${pausedHobbies.map((h) => `
-          <span class="paused-chip">
-            <button type="button" class="paused-chip-name" data-open-hobby="${escapeHtml(h.id)}">${escapeHtml(h.name)}</button>
-            <button type="button" class="paused-chip-resume" data-stack-resume="${escapeHtml(h.id)}" title="Resume in Active Stack" aria-label="Resume ${escapeHtml(h.name)}">↺</button>
-          </span>`).join("")}
-      </div>`
-    : "";
 
   return `
     <section class="bench-section">
@@ -6236,13 +6146,11 @@ function renderActiveStackHtml(activeHobbies, pausedHobbies) {
         <span class="bench-note">What you're currently exploring</span>
       </div>
       ${stackListHtml}
-      ${pausedHtml}
     </section>`;
 }
 function renderBenchView(container, allHobbies, state, sessionFilter = "all", interestsData = null) {
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
   const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
-  const paused = (state.paused || []).map((id) => byId.get(id)).filter(Boolean);
   const shortlisted = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
   const tried = state.tried.map((id) => byId.get(id)).filter(Boolean);
   const totalMinutes = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
@@ -6352,7 +6260,7 @@ function renderBenchView(container, allHobbies, state, sessionFilter = "all", in
         <div class="stat-strip-item"><span class="stat-strip-v">${totalMinutes}m</span><span class="stat-strip-k">Total time</span></div>
       </div>
 
-      ${renderActiveStackHtml(active, paused)}
+      ${renderActiveStackHtml(active)}
 
       <section class="bench-section">
         <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
@@ -7014,39 +6922,21 @@ function dismissHobby(hobbyId) {
   );
 }
 
-function setStackStatus(hobbyId, targetStatus) {
-  const h = getHobbyById(hobbyId);
-  const name = h ? h.name : hobbyId;
+function toggleActive(hobbyId) {
+  const name = getHobbyById(hobbyId)?.name || hobbyId;
   const inActive = (state.active || []).includes(hobbyId);
-  const inPaused = (state.paused || []).includes(hobbyId);
-  if (targetStatus === "active") {
-    const label = inActive ? `Removed "${name}" from Active` : `Added "${name}" to Active`;
-    mutateState(
-      label,
-      (s) => {
-        s.active = (s.active || []).filter((x) => x !== hobbyId);
-        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
-        if (!inActive) {
-          s.active.push(hobbyId);
-          s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
-        }
-      },
-      { toast: label }
-    );
-    return;
-  }
-  if (targetStatus === "paused") {
-    const label = inPaused ? `Unpaused "${name}"` : `Paused "${name}"`;
-    mutateState(
-      label,
-      (s) => {
-        s.active = (s.active || []).filter((x) => x !== hobbyId);
-        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
-        if (!inPaused) s.paused.push(hobbyId);
-      },
-      { toast: label }
-    );
-  }
+  const label = inActive ? `Removed "${name}" from Active` : `Added "${name}" to Active`;
+  mutateState(
+    label,
+    (s) => {
+      s.active = (s.active || []).filter((x) => x !== hobbyId);
+      if (!inActive) {
+        s.active.push(hobbyId);
+        s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
+      }
+    },
+    { toast: label }
+  );
 }
 
 function setInterestStatus(interestId, nextStatus) {
@@ -7186,7 +7076,7 @@ async function runNearbyLookup(hobbyId) {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo", "preset"];
+  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -7394,7 +7284,7 @@ function captureFocusSelector() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
   if (el.id) return `#${CSS.escape(el.id)}`;
-  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout"];
+  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout"];
   for (const attr of attrs) {
     if (el.hasAttribute(attr)) {
       const v = el.getAttribute(attr);
@@ -7462,7 +7352,6 @@ function renderAll() {
     if (freeBtn) freeBtn.classList.toggle("active", filters.cost === "free");
     if (fastBtn) fastBtn.classList.toggle("active", filters.session === "flexible");
     if (anyBtn) anyBtn.classList.toggle("active", filters.location === "anywhere");
-    renderPresets(document.getElementById("preset-strip"), filters.preset);
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
     renderCatalog(
@@ -7708,7 +7597,6 @@ function getCommandItems(query) {
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "picker", label: "Pick a Hobby for Right Now", sub: "Action" },
     { type: "cmd", id: "add-interest", label: "Create Custom Interest", sub: "Action" },
-    { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "shortcuts", label: "Show Keyboard Shortcuts", sub: "Help" },
     { type: "cmd", id: "toggle-theme", label: "Toggle Light / Dark Theme", sub: "Theme" },
     { type: "cmd", id: "undo", label: "Undo Last Action", sub: "Action" },
@@ -7750,7 +7638,6 @@ function executeCommandItem(item) {
     case "compare": openCompareModal(); break;
     case "picker": openPickerModal(); break;
     case "add-interest": openCustomInterestModal(); break;
-    case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
     case "shortcuts": document.getElementById("shortcuts-modal").showModal(); break;
     case "toggle-theme": toggleTheme(); break;
     case "undo": performUndo(); break;
@@ -7758,14 +7645,6 @@ function executeCommandItem(item) {
 }
 
 function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; persistState(); applyTheme(); }
-
-function applyPreset(presetId) {
-  const preset = QUICK_PRESETS.find((p) => p.id === presetId);
-  if (!preset) return;
-  exploreLimit = EXPLORE_PAGE_SIZE;
-  filters = filters.preset === presetId ? createDefaultFilters() : { ...createDefaultFilters(), ...preset.patch, preset: presetId };
-  renderAll();
-}
 
 function wireEvents() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.viewTab)));
@@ -7864,21 +7743,21 @@ function wireEvents() {
   document.getElementById("quick-toggles").addEventListener("click", (e) => {
     if (e.target.closest("[data-quick-free]")) {
       filters.cost = filters.cost === "free" ? "all" : "free";
-      filters.preset = null;
+     
       exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
       return;
     }
     if (e.target.closest("[data-quick-fast]")) {
       filters.session = filters.session === "flexible" ? "all" : "flexible";
-      filters.preset = null;
+     
       exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
       return;
     }
     if (e.target.closest("[data-quick-anywhere]")) {
       filters.location = filters.location === "anywhere" ? "all" : "anywhere";
-      filters.preset = null;
+     
       exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
     }
@@ -7896,7 +7775,7 @@ function wireEvents() {
 
   const bindFilter = (id, key, transform = (v) => v) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); filters.preset = null; exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
+    if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   };
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
   bindFilter("filter-cost", "cost"); bindFilter("filter-location", "location"); bindFilter("filter-social", "social");
@@ -7909,18 +7788,12 @@ function wireEvents() {
   document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { state.viewLayout = btn.dataset.layout; persistState(); renderAll(); }));
 
-  document.getElementById("preset-strip").addEventListener("click", (e) => {
-    const presetBtn = e.target.closest("[data-preset]");
-    if (presetBtn) { applyPreset(presetBtn.dataset.preset); return; }
-    if (e.target.closest("#reset-filters-inline")) { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); }
-  });
-
   document.getElementById("domain-strip").addEventListener("click", (e) => {
     const domBtn = e.target.closest("[data-domain-chip]");
     if (!domBtn) return;
     const dom = domBtn.dataset.domainChip;
     filters.domain = filters.domain === dom && dom !== "all" ? "all" : dom;
-    filters.preset = null;
+   
     exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });
@@ -7930,7 +7803,7 @@ function wireEvents() {
     if (!btn) return;
     const def = createDefaultFilters();
     filters[btn.dataset.clearFilter] = def[btn.dataset.clearFilter];
-    filters.preset = null;
+   
     exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });
@@ -8103,8 +7976,7 @@ function wireEvents() {
     const btn = e.target.closest("[data-drawer-action]");
     if (!btn || !openHobbyId) return;
     const act = btn.dataset.drawerAction;
-    if (act === "active") setStackStatus(openHobbyId, "active");
-    if (act === "paused") setStackStatus(openHobbyId, "paused");
+    if (act === "active") toggleActive(openHobbyId);
     if (act === "star") toggleListMember("shortlisted", openHobbyId, "Shortlisted", "Removed from shortlist");
     if (act === "tried") toggleListMember("tried", openHobbyId, "Marked tried", "Unmarked tried");
     if (act === "compare") toggleCompare(openHobbyId);
@@ -8176,10 +8048,6 @@ function wireEvents() {
   });
 
   document.getElementById("bench-root").addEventListener("click", async (e) => {
-    const pauseBtn = e.target.closest("[data-stack-pause]");
-    if (pauseBtn) { e.stopPropagation(); setStackStatus(pauseBtn.dataset.stackPause, "paused"); return; }
-    const resumeBtn = e.target.closest("[data-stack-resume]");
-    if (resumeBtn) { e.stopPropagation(); setStackStatus(resumeBtn.dataset.stackResume, "active"); return; }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { e.stopPropagation(); openLogSessionModal(logBtn.dataset.openLog, 15); return; }
     const editSess = e.target.closest("[data-edit-session]");

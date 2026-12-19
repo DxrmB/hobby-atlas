@@ -103,7 +103,6 @@ export function createDefaultFilters() {
     tag: null,
     similarTo: null,
     sort: "recommended",
-    preset: null,
   };
 }
 
@@ -279,9 +278,13 @@ export function sanitizeState(raw) {
     viewLayout,
     timerSound: raw.timerSound !== false,
     dismissed: Array.isArray(raw.dismissed) ? [...new Set(raw.dismissed)] : [],
-    shortlisted: Array.isArray(raw.shortlisted) ? [...new Set(raw.shortlisted)] : [],
+    // Pause was removed; anything paused stays on the Bench as shortlisted.
+    shortlisted: [...new Set([
+      ...(Array.isArray(raw.shortlisted) ? raw.shortlisted : []),
+      ...(Array.isArray(raw.paused) ? raw.paused.filter((x) => typeof x === "string") : []),
+    ])],
     active: Array.isArray(raw.active) ? [...new Set(raw.active.filter((x) => typeof x === "string"))] : [],
-    paused: Array.isArray(raw.paused) ? [...new Set(raw.paused.filter((x) => typeof x === "string"))] : [],
+    paused: [],
     tried: Array.isArray(raw.tried) ? [...new Set(raw.tried)] : [],
     skipped: Array.isArray(raw.skipped) ? [...new Set(raw.skipped)] : [],
     compare: Array.isArray(raw.compare) ? [...new Set(raw.compare)].slice(0, 4) : [],

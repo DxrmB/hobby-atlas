@@ -14,13 +14,13 @@ import {
   createDefaultState, createDefaultFilters, sanitizeState, UndoStack,
 } from "../js/state.js";
 import {
-  QUICK_PRESETS, classifyGear, scoreHobbyForQuiz, computeSimilarityMap,
+  classifyGear, scoreHobbyForQuiz, computeSimilarityMap,
   computeAffinityMap, computeActivityStats, filterAndSortHobbies, getHobbyCostBreakdown,
   getHobbyGearTiers, getHobbyMomentum, findSharedGearMatches,
   computeStackBalance, computeMonthlyRecap, pickContextHobby,
 } from "../js/engine.js";
 import {
-  EXPLORE_PAGE_SIZE, renderPresets, renderDomainStrip, renderActiveFilterPills,
+  EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
   renderCardHtml, renderListHtml, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
@@ -85,10 +85,6 @@ test("classifyGear categorizes representative hobbies accurately", () => {
 
 test("engine filtering, gear filter, similarity ranking, and activity stats", () => {
   const state = createDefaultState();
-  for (const preset of QUICK_PRESETS) {
-    const items = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), ...preset.patch });
-    assert.ok(items.length > 0, `preset ${preset.id} should match > 0 hobbies`);
-  }
 
   const noGear = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), gear: "none" });
   assert.ok(noGear.length > 10 && noGear.every((x) => classifyGear(x.hobby) === "none"));
@@ -170,11 +166,6 @@ test("views render cleanly and escape untrusted content", () => {
     ratings: { [hobbies[0].id]: 5 },
     sessions: [{ id: "s1", hobbyId: hobbies[0].id, date: "2026-12-18", minutes: 25, rating: 5, note: "<script>xss</script>" }],
   };
-
-  const presetBox = { innerHTML: "" };
-  renderPresets(presetBox, "zero-barrier");
-  assert.ok(presetBox.innerHTML.includes("Zero-Barrier &amp; Free"));
-  assert.ok(!presetBox.innerHTML.includes("My &lt;Preset&gt;"), "removed saved presets should not render");
 
   const domBox = { innerHTML: "" };
   renderDomainStrip(domBox, hobbies, state, "all");
@@ -282,7 +273,8 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack
     gearInventory: [{ id: "g1", hobbyId: "coffee-pour-over", name: "V60 dripper", status: "owned", price: 8, url: "https://example.com", priority: "high" }],
   });
   assert.deepEqual(san.active, ["nandgame"]);
-  assert.deepEqual(san.paused, ["speedcubing"]);
+  assert.deepEqual(san.paused, []);
+  assert.ok(san.shortlisted.includes("speedcubing"), "paused hobbies move to the shortlist");
   assert.equal(san.cozyMode, true);
   assert.equal(san.hobbyBudget, 120);
   assert.deepEqual(san.quizRejections.speedcubing.reason, "cost");

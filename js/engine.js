@@ -1,15 +1,6 @@
 import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, LEARNING_CURVE_ORDER } from "./utils.js";
 import { matchesLocationFilter } from "./location.js";
 
-export const QUICK_PRESETS = [
-  { id: "zero-barrier", label: "Zero-Barrier & Free", desc: "Free, zero commitment, quick setup", patch: { cost: "free", commitment: "zero", setup: "quick", session: "all", learningCurve: "all", setting: "all", energy: "all", ceiling: "all" } },
-  { id: "five-min", label: "Quick Drop-In", desc: "Free flexible sessions with quick setup", patch: { cost: "free", setup: "quick", session: "flexible", learningCurve: "all", setting: "all", energy: "all", commitment: "zero" } },
-  { id: "offline-home", label: "Offline at Home", desc: "Screen-free indoor hobbies", patch: { setting: "indoors", cost: "low-or-free", commitment: "all", setup: "all", session: "all", learningCurve: "all" } },
-  { id: "get-outside", label: "Get Outside", desc: "Outdoor solo & nature hobbies", patch: { setting: "outdoors", cost: "low-or-free", setup: "all", session: "all", learningCurve: "all" } },
-  { id: "deep-skill", label: "Infinite Skill Tree", desc: "High-ceiling skills to master long-term", patch: { ceiling: "infinite", cost: "all", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
-  { id: "wind-down", label: "Low-Energy Wind Down", desc: "Relaxed, low mental & physical load", patch: { energy: "low", mentalLoad: "low", commitment: "zero", setting: "all", setup: "all", session: "all", learningCurve: "all" } },
-];
-
 function normalizeQuizSetupRank(val) {
   if (val === "quick") return 0;
   if (val === "prep") return 1;
@@ -616,7 +607,6 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
   const dismissedSet = new Set(state.dismissed || []);
   const shortlistedSet = new Set(state.shortlisted || []);
   const activeSet = new Set(state.active || []);
-  const pausedSet = new Set(state.paused || []);
   const triedSet = new Set(state.tried || []);
   const filtered = [];
 
@@ -624,14 +614,12 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     const isDismissed = dismissedSet.has(h.id);
     const isShortlisted = shortlistedSet.has(h.id);
     const isActive = activeSet.has(h.id);
-    const isPaused = pausedSet.has(h.id);
     const isTried = triedSet.has(h.id);
 
     if (filters.status === "dismissed" && !isDismissed) continue;
     if (filters.status === "remaining" && isDismissed) continue;
     if (filters.status === "all-active" && isDismissed) continue;
     if (filters.status === "active" && (!isActive || isDismissed)) continue;
-    if (filters.status === "paused" && (!isPaused || isDismissed)) continue;
     if (filters.status === "shortlisted" && (!isShortlisted || isDismissed)) continue;
     if (filters.status === "tried" && (!isTried || isDismissed)) continue;
     if (filters.status === "untried" && (isTried || isDismissed)) continue;

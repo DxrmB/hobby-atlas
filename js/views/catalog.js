@@ -6,16 +6,9 @@ import {
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 import { isValidLocation, buildMapLinks, formatDistance } from "../location.js";
-import { QUICK_PRESETS, getHobbyCostBreakdown } from "../engine.js";
+import { getHobbyCostBreakdown } from "../engine.js";
 
 export const EXPLORE_PAGE_SIZE = 48;
-
-export function renderPresets(container, activePresetId, _savedPresets = []) {
-  const builtInHtml = QUICK_PRESETS.map(
-    (p) => `<button class="chip ${activePresetId === p.id ? "active" : ""}" data-preset="${escapeHtml(p.id)}" title="${escapeHtml(p.desc)}">${escapeHtml(p.label)}</button>`
-  ).join("");
-  container.innerHTML = builtInHtml + `<button class="btn btn-ghost btn-sm" id="reset-filters-inline">Reset</button>`;
-}
 
 export function renderDomainStrip(container, _allHobbies, _state, activeDomain) {
   if (!container) return;
@@ -281,7 +274,6 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
 
   const isStarred = state.shortlisted.includes(hobby.id);
   const isActive = (state.active || []).includes(hobby.id);
-  const isPaused = (state.paused || []).includes(hobby.id);
   const isTried = state.tried.includes(hobby.id);
   const isDismissed = state.dismissed.includes(hobby.id);
   const isCompared = (state.compare || []).includes(hobby.id);
@@ -296,7 +288,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <div class="drawer-head-text">
         <div class="card-domain" style="margin-bottom:3px">
           <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}
-          ${isActive ? ` <span class="badge badge-active">Active</span>` : (isPaused ? ` <span class="badge">Paused</span>` : "")}
+          ${isActive ? ` <span class="badge badge-active">Active</span>` : ""}
         </div>
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
@@ -414,7 +406,6 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
   footerEl.innerHTML = `
     <div class="pill-group">
       <button class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack">${isActive ? "● Active" : "○ Set Active"}</button>
-      <button class="btn btn-sm ${isPaused ? "btn-primary" : ""}" data-drawer-action="paused">${isPaused ? "⏸ Paused" : "Pause"}</button>
       <button class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
       <button class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
       <button class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>

@@ -11,9 +11,9 @@ import {
   createDefaultState, createDefaultFilters, sanitizeState, loadState,
   saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl,
 } from "./state.js";
-import { QUICK_PRESETS, filterAndSortHobbies, pickContextHobby } from "./engine.js";
+import { filterAndSortHobbies, pickContextHobby } from "./engine.js";
 import {
-  EXPLORE_PAGE_SIZE, renderPresets, renderDomainStrip, renderActiveFilterPills,
+  EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
 import { QUIZ_STEPS, getQuizDraft, renderQuizView } from "./views/quiz.js";
@@ -138,39 +138,21 @@ function dismissHobby(hobbyId) {
   );
 }
 
-function setStackStatus(hobbyId, targetStatus) {
-  const h = getHobbyById(hobbyId);
-  const name = h ? h.name : hobbyId;
+function toggleActive(hobbyId) {
+  const name = getHobbyById(hobbyId)?.name || hobbyId;
   const inActive = (state.active || []).includes(hobbyId);
-  const inPaused = (state.paused || []).includes(hobbyId);
-  if (targetStatus === "active") {
-    const label = inActive ? `Removed "${name}" from Active` : `Added "${name}" to Active`;
-    mutateState(
-      label,
-      (s) => {
-        s.active = (s.active || []).filter((x) => x !== hobbyId);
-        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
-        if (!inActive) {
-          s.active.push(hobbyId);
-          s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
-        }
-      },
-      { toast: label }
-    );
-    return;
-  }
-  if (targetStatus === "paused") {
-    const label = inPaused ? `Unpaused "${name}"` : `Paused "${name}"`;
-    mutateState(
-      label,
-      (s) => {
-        s.active = (s.active || []).filter((x) => x !== hobbyId);
-        s.paused = (s.paused || []).filter((x) => x !== hobbyId);
-        if (!inPaused) s.paused.push(hobbyId);
-      },
-      { toast: label }
-    );
-  }
+  const label = inActive ? `Removed "${name}" from Active` : `Added "${name}" to Active`;
+  mutateState(
+    label,
+    (s) => {
+      s.active = (s.active || []).filter((x) => x !== hobbyId);
+      if (!inActive) {
+        s.active.push(hobbyId);
+        s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
+      }
+    },
+    { toast: label }
+  );
 }
 
 function setInterestStatus(interestId, nextStatus) {
@@ -310,7 +292,7 @@ async function runNearbyLookup(hobbyId) {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo", "preset"];
+  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "ceiling", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -518,7 +500,7 @@ function captureFocusSelector() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
   if (el.id) return `#${CSS.escape(el.id)}`;
-  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-preset", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout"];
+  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout"];
   for (const attr of attrs) {
     if (el.hasAttribute(attr)) {
       const v = el.getAttribute(attr);
@@ -586,7 +568,6 @@ function renderAll() {
     if (freeBtn) freeBtn.classList.toggle("active", filters.cost === "free");
     if (fastBtn) fastBtn.classList.toggle("active", filters.session === "flexible");
     if (anyBtn) anyBtn.classList.toggle("active", filters.location === "anywhere");
-    renderPresets(document.getElementById("preset-strip"), filters.preset);
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
     renderCatalog(
@@ -832,7 +813,6 @@ function getCommandItems(query) {
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "picker", label: "Pick a Hobby for Right Now", sub: "Action" },
     { type: "cmd", id: "add-interest", label: "Create Custom Interest", sub: "Action" },
-    { type: "cmd", id: "preset-zero", label: "Filter: Zero-Barrier & Free", sub: "Preset" },
     { type: "cmd", id: "shortcuts", label: "Show Keyboard Shortcuts", sub: "Help" },
     { type: "cmd", id: "toggle-theme", label: "Toggle Light / Dark Theme", sub: "Theme" },
     { type: "cmd", id: "undo", label: "Undo Last Action", sub: "Action" },
@@ -874,7 +854,6 @@ function executeCommandItem(item) {
     case "compare": openCompareModal(); break;
     case "picker": openPickerModal(); break;
     case "add-interest": openCustomInterestModal(); break;
-    case "preset-zero": applyPreset("zero-barrier"); switchView("explore"); break;
     case "shortcuts": document.getElementById("shortcuts-modal").showModal(); break;
     case "toggle-theme": toggleTheme(); break;
     case "undo": performUndo(); break;
@@ -882,14 +861,6 @@ function executeCommandItem(item) {
 }
 
 function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; persistState(); applyTheme(); }
-
-function applyPreset(presetId) {
-  const preset = QUICK_PRESETS.find((p) => p.id === presetId);
-  if (!preset) return;
-  exploreLimit = EXPLORE_PAGE_SIZE;
-  filters = filters.preset === presetId ? createDefaultFilters() : { ...createDefaultFilters(), ...preset.patch, preset: presetId };
-  renderAll();
-}
 
 function wireEvents() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.viewTab)));
@@ -988,21 +959,21 @@ function wireEvents() {
   document.getElementById("quick-toggles").addEventListener("click", (e) => {
     if (e.target.closest("[data-quick-free]")) {
       filters.cost = filters.cost === "free" ? "all" : "free";
-      filters.preset = null;
+     
       exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
       return;
     }
     if (e.target.closest("[data-quick-fast]")) {
       filters.session = filters.session === "flexible" ? "all" : "flexible";
-      filters.preset = null;
+     
       exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
       return;
     }
     if (e.target.closest("[data-quick-anywhere]")) {
       filters.location = filters.location === "anywhere" ? "all" : "anywhere";
-      filters.preset = null;
+     
       exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();
     }
@@ -1020,7 +991,7 @@ function wireEvents() {
 
   const bindFilter = (id, key, transform = (v) => v) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); filters.preset = null; exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
+    if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   };
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
   bindFilter("filter-cost", "cost"); bindFilter("filter-location", "location"); bindFilter("filter-social", "social");
@@ -1033,18 +1004,12 @@ function wireEvents() {
   document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { state.viewLayout = btn.dataset.layout; persistState(); renderAll(); }));
 
-  document.getElementById("preset-strip").addEventListener("click", (e) => {
-    const presetBtn = e.target.closest("[data-preset]");
-    if (presetBtn) { applyPreset(presetBtn.dataset.preset); return; }
-    if (e.target.closest("#reset-filters-inline")) { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); }
-  });
-
   document.getElementById("domain-strip").addEventListener("click", (e) => {
     const domBtn = e.target.closest("[data-domain-chip]");
     if (!domBtn) return;
     const dom = domBtn.dataset.domainChip;
     filters.domain = filters.domain === dom && dom !== "all" ? "all" : dom;
-    filters.preset = null;
+   
     exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });
@@ -1054,7 +1019,7 @@ function wireEvents() {
     if (!btn) return;
     const def = createDefaultFilters();
     filters[btn.dataset.clearFilter] = def[btn.dataset.clearFilter];
-    filters.preset = null;
+   
     exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });
@@ -1227,8 +1192,7 @@ function wireEvents() {
     const btn = e.target.closest("[data-drawer-action]");
     if (!btn || !openHobbyId) return;
     const act = btn.dataset.drawerAction;
-    if (act === "active") setStackStatus(openHobbyId, "active");
-    if (act === "paused") setStackStatus(openHobbyId, "paused");
+    if (act === "active") toggleActive(openHobbyId);
     if (act === "star") toggleListMember("shortlisted", openHobbyId, "Shortlisted", "Removed from shortlist");
     if (act === "tried") toggleListMember("tried", openHobbyId, "Marked tried", "Unmarked tried");
     if (act === "compare") toggleCompare(openHobbyId);
@@ -1300,10 +1264,6 @@ function wireEvents() {
   });
 
   document.getElementById("bench-root").addEventListener("click", async (e) => {
-    const pauseBtn = e.target.closest("[data-stack-pause]");
-    if (pauseBtn) { e.stopPropagation(); setStackStatus(pauseBtn.dataset.stackPause, "paused"); return; }
-    const resumeBtn = e.target.closest("[data-stack-resume]");
-    if (resumeBtn) { e.stopPropagation(); setStackStatus(resumeBtn.dataset.stackResume, "active"); return; }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { e.stopPropagation(); openLogSessionModal(logBtn.dataset.openLog, 15); return; }
     const editSess = e.target.closest("[data-edit-session]");

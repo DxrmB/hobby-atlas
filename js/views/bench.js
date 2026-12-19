@@ -30,7 +30,7 @@ function renderHeatmapHtml(sessions) {
   return `<div class="heatmap" aria-label="12-week session activity heatmap">${cols.join("")}</div>`;
 }
 
-function renderActiveStackHtml(activeHobbies, pausedHobbies) {
+function renderActiveStackHtml(activeHobbies) {
   const stackListHtml = activeHobbies.length
     ? `<div class="hairline-list">${activeHobbies.map((h) => `
         <div class="hairline-row bench-row">
@@ -44,21 +44,9 @@ function renderActiveStackHtml(activeHobbies, pausedHobbies) {
           </div>
           <div class="hairline-right">
             <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-stack-pause="${escapeHtml(h.id)}" title="Move to Paused">Pause</button>
           </div>
         </div>`).join("")}</div>`
     : `<p class="bench-empty">Pick a few hobbies to keep in your current rotation. Open any hobby and click <strong>○ Set Active</strong>.</p>`;
-
-  const pausedHtml = pausedHobbies.length
-    ? `<div class="paused-strip">
-        <span class="spec-k" style="margin-right:4px">Paused (${pausedHobbies.length}):</span>
-        ${pausedHobbies.map((h) => `
-          <span class="paused-chip">
-            <button type="button" class="paused-chip-name" data-open-hobby="${escapeHtml(h.id)}">${escapeHtml(h.name)}</button>
-            <button type="button" class="paused-chip-resume" data-stack-resume="${escapeHtml(h.id)}" title="Resume in Active Stack" aria-label="Resume ${escapeHtml(h.name)}">↺</button>
-          </span>`).join("")}
-      </div>`
-    : "";
 
   return `
     <section class="bench-section">
@@ -67,14 +55,12 @@ function renderActiveStackHtml(activeHobbies, pausedHobbies) {
         <span class="bench-note">What you're currently exploring</span>
       </div>
       ${stackListHtml}
-      ${pausedHtml}
     </section>`;
 }
 
 export function renderBenchView(container, allHobbies, state, sessionFilter = "all", interestsData = null) {
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
   const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
-  const paused = (state.paused || []).map((id) => byId.get(id)).filter(Boolean);
   const shortlisted = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
   const tried = state.tried.map((id) => byId.get(id)).filter(Boolean);
   const totalMinutes = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
@@ -184,7 +170,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
         <div class="stat-strip-item"><span class="stat-strip-v">${totalMinutes}m</span><span class="stat-strip-k">Total time</span></div>
       </div>
 
-      ${renderActiveStackHtml(active, paused)}
+      ${renderActiveStackHtml(active)}
 
       <section class="bench-section">
         <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
