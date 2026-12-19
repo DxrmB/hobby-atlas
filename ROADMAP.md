@@ -5,7 +5,11 @@ Living plan for **Hobby Atlas**.
 ## Current Direction
 - **Improve before adding**: No new hobbies in `data/hobbies.json` until the existing ones are finished. Interests can be added any time.
 - **A finished hobby**: its page shows all of its data, and it links to at least one **proper beginner guide** (see below). Where bad advice could hurt someone (food safety, water, heights, flying), it has been fact-checked.
-- **Link standard**: every hobby needs a beginner guide backed by reputation in that hobby's community: a recognised person (a well-known teacher, maker or competitor) or organisation (a federation or established club). Check that the reputation is real and the link works. Reddit and Wikipedia can be extras but do not count.
+- **Link standard**: every link that counts is backed by reputation in that hobby's community: a recognised person (a well-known teacher, maker or competitor) or organisation (a federation or established club). Check that the reputation is real and the link works. Reddit and Wikipedia can be extras but do not count.
+- **Strict guide standard** (set by Charlie, 19 Dec 2026): you should be able to get into any hobby from its page alone. Each hobby needs all three:
+  1. **Start here**: a starter guide comprehensive enough to give a basic understanding of the whole hobby. A single trick, move or short clip is not enough.
+  2. **Go further**: where to gain more understanding, such as respected content creators to follow, courses, books or community hubs.
+  3. **Advanced**: something that shows what an advanced version of the hobby or topic looks like.
 - **Interest source standard**: at least 8 reputable sources per interest (12 for the 15 deeper ones), at least one of them a directory or reading list that leads to more (`"hub": true`). Wikipedia and Reddit are extras and do not count. No guide text in the app.
 - **Off-app documentation**: detailed tutorials live in curated **Guides & Links**; the app holds concise specs, gear, first steps and personal **Rating & Notes**.
 - **Lean, uncluttered UI**: no heavy trackers (projects, gear inventory, session timer). Legacy JSON backups still import via `sanitizeState()`.
@@ -17,10 +21,11 @@ Living plan for **Hobby Atlas**.
 
 ## Next Milestones
 In order:
-1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: add a guide that meets the link standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
-   - Food, Home & Practical: done (123 of 123), and enforced by `make validate`.
-   - Physical & Dexterity: done (153 of 153), and enforced by `make validate`.
-   - Next domain: not chosen yet.
+1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: meet the strict guide standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
+   - Food, Home & Practical: has a beginner guide for all 123 (enforced by `make validate`); not yet checked against the strict standard.
+   - Physical & Dexterity: has a beginner guide for all 153 (enforced by `make validate`); not yet checked against the strict standard. Videos were not watched. Weakest picks: pen spinning, balloon modelling, VR, paintball, line dancing, kizomba, aerial silks, acrobatics, jazz dance.
+   - Other six domains: not started.
+   - **To decide** before the next pass: how the three levels are labelled and shown on a hobby page, and whether Interests need the same three levels on top of their source standard.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
 3. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
 4. **Link health check** every so often; remove dead links (last run 19 Dec 2026; Reddit blocks automated checks).
