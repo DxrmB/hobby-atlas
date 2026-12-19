@@ -16,14 +16,17 @@ Living plan for **Hobby Atlas**.
 - **Directory** (`data/directory.json`): 866 entries, all linked to Explore; used only by `make audit`.
 
 ## Next Milestones
-1. **Finish hobbies one domain at a time**: add a guide that meets the link standard, fact-check the advice, starting with hobbies Charlie would actually try. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
-2. **Expand `location` metadata** for remaining venue, park and club hobbies.
-3. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
-4. **Link health check** every so often; remove dead links.
-5. **More interests**, with specific starter links cross-linked to hobbies.
+In order:
+1. **Daily-life skills** (below): draft the list for Charlie to check, then build the label, button and quiz question.
+2. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: add a guide that meets the link standard, fact-check the advice, starting with hobbies Charlie would actually try. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
+3. **Expand `location` metadata** for remaining venue, park and club hobbies.
+4. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
+5. **Link health check** every so often; remove dead links.
+6. **More interests**, with specific starter links cross-linked to hobbies.
 
 ## Planned Feature: Daily-Life Skills
 - A **"Daily-life skill" label and filter on hobbies**, not a third category. Interests stay separate.
 - It must be **very noticeable and easy to filter**: a one-tap button on Explore (not buried in the filter drawer) and a visible badge on cards and hobby pages.
 - **In the Match Quiz**: ask "Do you want your hobby to be practical in daily life?"
+- **What counts**: you would use it in ordinary life without setting out to do the hobby (typing, cooking, first aid count; chess does not). Party tricks such as bottle flipping: still to be decided.
 - Label existing hobbies first (e.g. touch typing). Small new skill entries (e.g. bottle flipping) are an exception to the pause on new hobbies.
