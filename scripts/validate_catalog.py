@@ -168,6 +168,12 @@ def main():
             for fmt in it.get("formats", []):
                 if fmt not in VALID_INTEREST_FORMATS:
                     errors.append(f"interest {iid}: invalid format '{fmt}'")
+            picks = it.get("starterPicks", [])
+            solid = [p for p in picks if not re.search(r"wikipedia\.org|reddit\.com", str(p.get("url", "")))]
+            if len(solid) < 8:
+                errors.append(f"interest {iid}: needs at least 8 starterPicks outside Wikipedia/Reddit")
+            if not any(p.get("hub") is True for p in solid):
+                errors.append(f"interest {iid}: needs a starterPick with \"hub\": true (leads to more sources)")
             for pick in it.get("starterPicks", []):
                 if pick.get("format") not in VALID_INTEREST_FORMATS:
                     errors.append(f"interest {iid}: invalid starterPick format '{pick.get('format')}'")

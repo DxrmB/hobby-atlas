@@ -445,6 +445,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
         <div class="int-pick-top">
           ${titleHtml}
           <div class="int-pick-actions">
+            ${p.hub ? '<span class="micro-badge">More sources</span>' : ""}
             <span class="badge">${escapeHtml(fmt)}</span>
             ${saveBtnHtml}
           </div>

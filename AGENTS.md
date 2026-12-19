@@ -24,7 +24,7 @@ make serve     # python3 -m http.server 8000
 
 ## Data Schemas & Rules
 - **`data/hobbies.json`** entries must have unique `id`, valid `domain` (8 domains in `validate_catalog.py`), `setting`, `social`, `cost`, `commitment`, `energy`, `mentalLoad`, `skillCeiling`, at least 2 `firstTenMinutes` steps, valid `http(s)` resource URLs, and valid `related` hobby IDs.
-- **`data/interests.json`** entries must have unique `id`, valid `theme` from `themes`, `cadence` (`timeless` or `news-driven`), valid `formats`, at least 2 `rabbitHoles`, valid `http(s)` `starterPicks` URLs, valid `relatedInterests`, and valid `relatedHobbies` IDs in `data/hobbies.json`.
+- **`data/interests.json`** entries must have unique `id`, valid `theme` from `themes`, `cadence` (`timeless` or `news-driven`), valid `formats`, at least 2 `rabbitHoles`, valid `http(s)` `starterPicks` URLs, at least 8 picks outside Wikipedia/Reddit (12 for deeper topics) including one `"hub": true` (leads to more sources), valid `relatedInterests`, and valid `relatedHobbies` IDs in `data/hobbies.json`.
 - **No hardcoded counts**: Drive UI counts from loaded JSON (`#hero-eyebrow`, `#stat-total`, `#badge-*`) rather than baking totals into HTML or tests.
 
 ## Keeping Docs Current

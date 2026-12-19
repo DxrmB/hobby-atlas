@@ -60,7 +60,8 @@
         "film",
         "book",
         "podcast",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -71,12 +72,6 @@
         "Why audiences seek out safe fear through fiction"
       ],
       "starterPicks": [
-        {
-          "title": "Horror fiction overview",
-          "format": "article",
-          "note": "Big-picture history and subgenre map from Gothic roots to modern horror.",
-          "url": "https://en.wikipedia.org/wiki/Horror_fiction"
-        },
         {
           "title": "Ryan Hollinger",
           "format": "video-essay",
@@ -94,6 +89,37 @@
           "format": "video-essay",
           "note": "Accessible retrospectives, behind-the-scenes production stories, and subgenre history.",
           "url": "https://www.youtube.com/@DeadMeat"
+        },
+        {
+          "title": "Danse Macabre",
+          "format": "book",
+          "note": "King's own tour of horror in books, film and radio.",
+          "url": "https://openlibrary.org/works/OL81605W"
+        },
+        {
+          "title": "Supernatural Horror in Literature",
+          "format": "book",
+          "note": "Short classic history of the genre up to the 1920s.",
+          "url": "https://openlibrary.org/works/OL30234073W"
+        },
+        {
+          "title": "The Philosophy of Horror",
+          "format": "book",
+          "note": "Why we enjoy being frightened, argued properly.",
+          "url": "https://openlibrary.org/works/OL2683034W"
+        },
+        {
+          "title": "The Faculty of Horror",
+          "format": "podcast",
+          "note": "Two writers analyse horror films with research behind it.",
+          "url": "https://www.facultyofhorror.com/"
+        },
+        {
+          "title": "The Bram Stoker Awards",
+          "format": "article",
+          "note": "Horror Writers Association winners and nominees: years of reading lists.",
+          "url": "https://www.thebramstokerawards.com/",
+          "hub": true
         },
         {
           "title": "r/horror",
@@ -140,7 +166,9 @@
         "film",
         "book",
         "podcast",
-        "video-essay"
+        "video-essay",
+        "community",
+        "essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -151,12 +179,6 @@
         "Appalachian and frontier folk horror audio dramas"
       ],
       "starterPicks": [
-        {
-          "title": "Folk horror overview",
-          "format": "article",
-          "note": "Origins of the term, core tropes, and landmark films and novels.",
-          "url": "https://en.wikipedia.org/wiki/Folk_horror"
-        },
         {
           "title": "Old Gods of Appalachia",
           "format": "podcast",
@@ -174,6 +196,38 @@
           "format": "podcast",
           "note": "Deep dives into the dark historical roots of folk rituals, monsters, and seasonal lore.",
           "url": "https://www.boneandsickle.com/"
+        },
+        {
+          "title": "Folk Horror (Hours Dreadful and Things Strange)",
+          "format": "book",
+          "note": "The standard introduction to the genre.",
+          "url": "https://openlibrary.org/works/OL21146534W"
+        },
+        {
+          "title": "Ritual",
+          "format": "book",
+          "note": "The 1967 novel often linked to The Wicker Man.",
+          "url": "https://openlibrary.org/works/OL11882447W"
+        },
+        {
+          "title": "Celluloid Wicker Man",
+          "format": "essay",
+          "note": "Adam Scovell on landscape, film and television.",
+          "url": "https://celluloidwickerman.com/"
+        },
+        {
+          "title": "A Year in the Country",
+          "format": "essay",
+          "note": "Years of posts linking folk horror books, records and TV.",
+          "url": "https://ayearinthecountry.co.uk/",
+          "hub": true
+        },
+        {
+          "title": "Folk Horror Revival",
+          "format": "community",
+          "note": "The revival project's site: interviews, books and further reading.",
+          "url": "https://folkhorrorrevival.com/",
+          "hub": true
         },
         {
           "title": "The Folk Horror Revival",
@@ -215,7 +269,9 @@
         "book",
         "podcast",
         "film",
-        "video-essay"
+        "video-essay",
+        "article",
+        "essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -226,18 +282,6 @@
         "Unreliable science and 'impossible' biology in sci-fi horror"
       ],
       "starterPicks": [
-        {
-          "title": "Weird fiction",
-          "format": "article",
-          "note": "The broader literary tradition spanning Algernon Blackwood to Jeff VanderMeer.",
-          "url": "https://en.wikipedia.org/wiki/Weird_fiction"
-        },
-        {
-          "title": "Annihilation (Southern Reach)",
-          "format": "book",
-          "note": "Modern New Weird landmark following an expedition into an uncanny, mutating coastal zone.",
-          "url": "https://en.wikipedia.org/wiki/Annihilation_(VanderMeer_novel)"
-        },
         {
           "title": "The Exploring Series",
           "format": "video-essay",
@@ -251,10 +295,42 @@
           "url": "https://www.youtube.com/@JacobGeller"
         },
         {
-          "title": "Lovecraftian & cosmic horror",
+          "title": "Annihilation",
+          "format": "book",
+          "note": "The modern weird novel to start with.",
+          "url": "https://openlibrary.org/works/OL17268007W"
+        },
+        {
+          "title": "The Weird",
+          "format": "book",
+          "note": "Huge anthology covering a century of weird fiction.",
+          "url": "https://openlibrary.org/works/OL16476127W"
+        },
+        {
+          "title": "The Weird and the Eerie",
+          "format": "book",
+          "note": "Short, sharp essays on what makes something uncanny.",
+          "url": "https://openlibrary.org/works/OL23884794W"
+        },
+        {
+          "title": "H.P. Lovecraft Literary Podcast",
+          "format": "podcast",
+          "note": "Story-by-story readings of Lovecraft and his influences.",
+          "url": "https://www.hppodcraft.com/"
+        },
+        {
+          "title": "Weird Fiction Review",
+          "format": "essay",
+          "note": "Stories, interviews and recommendations edited from the VanderMeers' circle.",
+          "url": "https://weirdfictionreview.com/",
+          "hub": true
+        },
+        {
+          "title": "The H.P. Lovecraft Archive",
           "format": "article",
-          "note": "Core themes of cosmicism, forbidden knowledge, and how modern writers remixed it.",
-          "url": "https://en.wikipedia.org/wiki/Lovecraftian_horror"
+          "note": "Bibliography, biography and links for further study.",
+          "url": "https://www.hplovecraft.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -291,7 +367,9 @@
         "video-essay",
         "podcast",
         "community",
-        "film"
+        "film",
+        "article",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -302,12 +380,6 @@
         "Why low resolution lets the viewer's brain finish the scare"
       ],
       "starterPicks": [
-        {
-          "title": "Analog horror overview",
-          "format": "article",
-          "note": "How low-fi video aesthetics and implied storytelling built a YouTube genre.",
-          "url": "https://en.wikipedia.org/wiki/Analog_horror"
-        },
         {
           "title": "SCP Foundation Wiki",
           "format": "community",
@@ -331,6 +403,32 @@
           "format": "film",
           "note": "Pioneering found-footage analog horror shorts rooted in architectural unease.",
           "url": "https://www.youtube.com/@KanePixels"
+        },
+        {
+          "title": "LOCAL58TV",
+          "format": "video-essay",
+          "note": "Kris Straub's series that set the analog horror template.",
+          "url": "https://www.youtube.com/@LOCAL58TV"
+        },
+        {
+          "title": "Slender Man Is Coming",
+          "format": "book",
+          "note": "Folklorists on how creepypasta spreads.",
+          "url": "https://openlibrary.org/works/OL20171698W"
+        },
+        {
+          "title": "Know Your Meme",
+          "format": "article",
+          "note": "Traces where internet legends started and links the originals.",
+          "url": "https://knowyourmeme.com/",
+          "hub": true
+        },
+        {
+          "title": "ARGNet",
+          "format": "article",
+          "note": "News and archive for alternate reality games and internet mysteries.",
+          "url": "https://www.argn.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -366,7 +464,8 @@
         "book",
         "film",
         "podcast",
-        "essay"
+        "essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -378,28 +477,60 @@
       ],
       "starterPicks": [
         {
-          "title": "Gothic fiction",
-          "format": "article",
-          "note": "Key conventions, authors, and branches like Southern Gothic.",
-          "url": "https://en.wikipedia.org/wiki/Gothic_fiction"
-        },
-        {
-          "title": "House of Leaves",
-          "format": "book",
-          "note": "Labyrinthine modern haunted-house novel built around an impossibly larger interior.",
-          "url": "https://en.wikipedia.org/wiki/House_of_Leaves"
-        },
-        {
           "title": "The Public Domain Review: Gothic & Weird",
           "format": "essay",
           "note": "Illustrated essays on forgotten 19th-century macabre art, ghosts, and odd literature.",
           "url": "https://publicdomainreview.org/"
         },
         {
-          "title": "Project Gutenberg",
+          "title": "The Haunting of Hill House",
           "format": "book",
-          "note": "Free public-domain classics from Mary Shelley and Poe to M.R. James and Sheridan Le Fanu.",
-          "url": "https://www.gutenberg.org/"
+          "note": "The haunted house novel most later ones answer to.",
+          "url": "https://openlibrary.org/works/OL3171069W"
+        },
+        {
+          "title": "Dracula",
+          "format": "book",
+          "note": "Free full text on Project Gutenberg.",
+          "url": "https://www.gutenberg.org/ebooks/345"
+        },
+        {
+          "title": "The Castle of Otranto",
+          "format": "book",
+          "note": "Usually called the first Gothic novel; free and short.",
+          "url": "https://www.gutenberg.org/ebooks/696"
+        },
+        {
+          "title": "Rebecca",
+          "format": "book",
+          "note": "A house haunted by memory rather than ghosts.",
+          "url": "https://openlibrary.org/works/OL36633W"
+        },
+        {
+          "title": "PseudoPod",
+          "format": "podcast",
+          "note": "Weekly short horror fiction, read aloud.",
+          "url": "https://pseudopod.org/"
+        },
+        {
+          "title": "Gutenberg Gothic Fiction shelf",
+          "format": "book",
+          "note": "Hundreds of free Gothic novels and stories.",
+          "url": "https://www.gutenberg.org/ebooks/bookshelf/39",
+          "hub": true
+        },
+        {
+          "title": "Five Books: horror",
+          "format": "article",
+          "note": "Writers each pick five books and explain why.",
+          "url": "https://fivebooks.com/category/fiction/horror-books",
+          "hub": true
+        },
+        {
+          "title": "House of Leaves",
+          "format": "book",
+          "note": "Labyrinthine modern haunted-house novel built around an impossibly larger interior.",
+          "url": "https://en.wikipedia.org/wiki/House_of_Leaves"
         },
         {
           "title": "r/horrorlit",
@@ -440,7 +571,8 @@
         "film",
         "book",
         "video-essay",
-        "article"
+        "article",
+        "podcast"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -452,10 +584,54 @@
       ],
       "starterPicks": [
         {
-          "title": "Japanese horror overview",
+          "title": "Linfamy",
+          "format": "video-essay",
+          "note": "Accessible deep dives into Japanese history, folklore, and eerie Edo-era tales.",
+          "url": "https://www.youtube.com/@Linfamy"
+        },
+        {
+          "title": "Kwaidan: Stories and Studies of Strange Things",
+          "format": "book",
+          "note": "Lafcadio Hearn's ghost tales, free.",
+          "url": "https://www.gutenberg.org/ebooks/1210"
+        },
+        {
+          "title": "Ring",
+          "format": "book",
+          "note": "The novel behind Ringu.",
+          "url": "https://openlibrary.org/works/OL26294496W"
+        },
+        {
+          "title": "Uzumaki",
+          "format": "book",
+          "note": "Manga horror at its strangest.",
+          "url": "https://openlibrary.org/works/OL19720088W"
+        },
+        {
+          "title": "Yokai.com",
           "format": "article",
-          "note": "Historical arc from classical kaidan theater to modern psychological horror.",
-          "url": "https://en.wikipedia.org/wiki/Japanese_horror"
+          "note": "Illustrated database of ghosts and yokai.",
+          "url": "https://yokai.com/"
+        },
+        {
+          "title": "Uncanny Japan",
+          "format": "podcast",
+          "note": "Thersa Matsuura on folktales and superstitions, from Japan.",
+          "url": "https://uncannyjapan.com/"
+        },
+        {
+          "title": "Hyakumonogatari Kaidankai",
+          "format": "article",
+          "note": "Zack Davisson's translations and source notes on kaidan.",
+          "url": "https://hyakumonogatari.com/",
+          "hub": true
+        },
+        {
+          "title": "Midnight Eye",
+          "format": "article",
+          "note": "Archive of reviews and interviews on Japanese film.",
+          "url": "https://www.midnighteye.com/",
+          "hub": true
         },
         {
           "title": "Kwaidan (1964)",
@@ -468,12 +644,6 @@
           "format": "film",
           "note": "Landmark film fusing traditional yūrei vengeance with cursed VHS technology.",
           "url": "https://en.wikipedia.org/wiki/Ring_(1998_film)"
-        },
-        {
-          "title": "Linfamy",
-          "format": "video-essay",
-          "note": "Accessible deep dives into Japanese history, folklore, and eerie Edo-era tales.",
-          "url": "https://www.youtube.com/@Linfamy"
         },
         {
           "title": "r/japanesehorror",
@@ -514,7 +684,9 @@
         "video-essay",
         "article",
         "community",
-        "essay"
+        "essay",
+        "book",
+        "film"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -526,18 +698,6 @@
       ],
       "starterPicks": [
         {
-          "title": "Liminal space (aesthetic)",
-          "format": "article",
-          "note": "Origins of the internet aesthetic, psychology of transitional spaces, and key influences.",
-          "url": "https://en.wikipedia.org/wiki/Liminal_space_(aesthetic)"
-        },
-        {
-          "title": "The Backrooms",
-          "format": "article",
-          "note": "How an anonymous 2019 image sparked a huge collaborative fiction and video universe.",
-          "url": "https://en.wikipedia.org/wiki/The_Backrooms"
-        },
-        {
           "title": "Solar Sands",
           "format": "video-essay",
           "note": "Meditative essays on uncanny aesthetics, liminal art, and strange visual design.",
@@ -548,6 +708,49 @@
           "format": "video-essay",
           "note": "Mini-documentaries exploring vanished theme parks, strange spaces, and nostalgia.",
           "url": "https://www.youtube.com/@Defunctland"
+        },
+        {
+          "title": "Non-Places",
+          "format": "book",
+          "note": "The anthropology of airports, motorways and other in-between places.",
+          "url": "https://openlibrary.org/works/OL587340W"
+        },
+        {
+          "title": "The Poetics of Space",
+          "format": "book",
+          "note": "How rooms and houses feel from the inside.",
+          "url": "https://openlibrary.org/works/OL1304839W"
+        },
+        {
+          "title": "The Architectural Uncanny",
+          "format": "book",
+          "note": "Why buildings can feel unhomely.",
+          "url": "https://openlibrary.org/works/OL2518090W"
+        },
+        {
+          "title": "Kane Pixels",
+          "format": "film",
+          "note": "The Backrooms found-footage series.",
+          "url": "https://www.youtube.com/@kanepixels"
+        },
+        {
+          "title": "Jacob Geller",
+          "format": "video-essay",
+          "note": "Essays on unsettling spaces in games and art.",
+          "url": "https://www.youtube.com/@JacobGeller"
+        },
+        {
+          "title": "Aesthetics Wiki: Liminal Space",
+          "format": "article",
+          "note": "Related aesthetics and media to follow up.",
+          "url": "https://aesthetics.fandom.com/wiki/Liminal_Space",
+          "hub": true
+        },
+        {
+          "title": "The Backrooms",
+          "format": "article",
+          "note": "How an anonymous 2019 image sparked a huge collaborative fiction and video universe.",
+          "url": "https://en.wikipedia.org/wiki/The_Backrooms"
         },
         {
           "title": "r/LiminalSpace",
@@ -588,7 +791,9 @@
         "film",
         "book",
         "documentary",
-        "podcast"
+        "podcast",
+        "article",
+        "video-essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -599,18 +804,6 @@
         "Bottle-episode tension and dwindling-resource storytelling"
       ],
       "starterPicks": [
-        {
-          "title": "The Thing (1982)",
-          "format": "film",
-          "note": "Gold-standard Arctic isolation horror pairing practical effects with airtight paranoia.",
-          "url": "https://en.wikipedia.org/wiki/The_Thing_(1982_film)"
-        },
-        {
-          "title": "The Descent (2005)",
-          "format": "film",
-          "note": "Subterranean survival horror that taps straight into deep-cave claustrophobia.",
-          "url": "https://en.wikipedia.org/wiki/The_Descent"
-        },
         {
           "title": "Fascinating Horror",
           "format": "video-essay",
@@ -624,10 +817,53 @@
           "url": "https://www.youtube.com/@BedtimeStoriesChannel"
         },
         {
-          "title": "Scott Polar Research Institute Museum",
+          "title": "Who Goes There?",
+          "format": "book",
+          "note": "The novella behind The Thing.",
+          "url": "https://openlibrary.org/works/OL3892381W"
+        },
+        {
+          "title": "The Terror",
+          "format": "book",
+          "note": "Historical horror aboard a lost Arctic expedition.",
+          "url": "https://openlibrary.org/works/OL1963316W"
+        },
+        {
+          "title": "Endurance",
+          "format": "book",
+          "note": "Shackleton's crew, stranded on the ice.",
+          "url": "https://openlibrary.org/works/OL874159W"
+        },
+        {
+          "title": "Into Thin Air",
+          "format": "book",
+          "note": "First-hand account of the 1996 Everest disaster.",
+          "url": "https://openlibrary.org/works/OL1974548W"
+        },
+        {
+          "title": "The White Vault",
+          "format": "podcast",
+          "note": "Found-footage audio drama at a remote outpost.",
+          "url": "https://www.foolandscholar.com/the-white-vault-1"
+        },
+        {
+          "title": "Five Books: Arctic & Antarctica",
           "format": "article",
-          "note": "Real artifacts and diaries from extreme Arctic and Antarctic endurance expeditions.",
-          "url": "https://www.spri.cam.ac.uk/museum/"
+          "note": "Expert reading lists on polar survival and disaster.",
+          "url": "https://fivebooks.com/category/world/arctic-antarctica/",
+          "hub": true
+        },
+        {
+          "title": "The Thing (1982)",
+          "format": "film",
+          "note": "Gold-standard Arctic isolation horror pairing practical effects with airtight paranoia.",
+          "url": "https://en.wikipedia.org/wiki/The_Thing_(1982_film)"
+        },
+        {
+          "title": "The Descent (2005)",
+          "format": "film",
+          "note": "Subterranean survival horror that taps straight into deep-cave claustrophobia.",
+          "url": "https://en.wikipedia.org/wiki/The_Descent"
         }
       ],
       "relatedInterests": [
@@ -663,7 +899,8 @@
         "film",
         "video-essay",
         "podcast",
-        "book"
+        "book",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -674,18 +911,6 @@
         "Why 'the uncanny valley' triggers involuntary discomfort"
       ],
       "starterPicks": [
-        {
-          "title": "Body horror overview",
-          "format": "article",
-          "note": "Subgenre definitions, themes of transformation, and landmark creators.",
-          "url": "https://en.wikipedia.org/wiki/Body_horror"
-        },
-        {
-          "title": "Videodrome (1983)",
-          "format": "film",
-          "note": "Cronenberg's prophetic fusion of media addiction, screens, and physical transformation.",
-          "url": "https://en.wikipedia.org/wiki/Videodrome"
-        },
         {
           "title": "Chubbyemu",
           "format": "video-essay",
@@ -703,6 +928,43 @@
           "format": "podcast",
           "note": "Engaging deep dives into diseases, parasites, and medical history by disease ecologists.",
           "url": "https://thispodcastwillkillyou.com/"
+        },
+        {
+          "title": "Frankenstein",
+          "format": "book",
+          "note": "Where much of body horror begins; free.",
+          "url": "https://www.gutenberg.org/ebooks/84"
+        },
+        {
+          "title": "The Metamorphosis",
+          "format": "book",
+          "note": "Kafka's man-turned-insect; free.",
+          "url": "https://www.gutenberg.org/ebooks/5200"
+        },
+        {
+          "title": "Stiff",
+          "format": "book",
+          "note": "What happens to bodies donated to science.",
+          "url": "https://openlibrary.org/works/OL7986135W"
+        },
+        {
+          "title": "Sawbones",
+          "format": "podcast",
+          "note": "The odd and grim history of medical treatment.",
+          "url": "https://maximumfun.org/podcasts/sawbones/"
+        },
+        {
+          "title": "NLM exhibitions",
+          "format": "article",
+          "note": "US National Library of Medicine online exhibitions with further reading.",
+          "url": "https://www.nlm.nih.gov/exhibition/index.html",
+          "hub": true
+        },
+        {
+          "title": "Videodrome (1983)",
+          "format": "film",
+          "note": "Cronenberg's prophetic fusion of media addiction, screens, and physical transformation.",
+          "url": "https://en.wikipedia.org/wiki/Videodrome"
         }
       ],
       "relatedInterests": [
@@ -736,7 +998,8 @@
         "podcast",
         "documentary",
         "book",
-        "essay"
+        "essay",
+        "article"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -770,6 +1033,31 @@
           "format": "essay",
           "note": "Long-form essays spanning real-world mysteries, heists, forensics, and crime history.",
           "url": "https://crimereads.com/"
+        },
+        {
+          "title": "In Cold Blood",
+          "format": "book",
+          "note": "The book that shaped the genre.",
+          "url": "https://openlibrary.org/works/OL1992198W"
+        },
+        {
+          "title": "Say Nothing",
+          "format": "book",
+          "note": "A disappearance during the Troubles.",
+          "url": "https://openlibrary.org/works/OL20153382W"
+        },
+        {
+          "title": "I'll Be Gone in the Dark",
+          "format": "book",
+          "note": "The hunt for the Golden State Killer.",
+          "url": "https://openlibrary.org/works/OL18195597W"
+        },
+        {
+          "title": "Five Books: true crime",
+          "format": "article",
+          "note": "Expert-picked true crime reading lists.",
+          "url": "https://fivebooks.com/category/nonfiction-books/true-crime/",
+          "hub": true
         },
         {
           "title": "r/UnresolvedMysteries",
@@ -810,7 +1098,8 @@
         "podcast",
         "documentary",
         "book",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -822,28 +1111,53 @@
       ],
       "starterPicks": [
         {
-          "title": "Cryptozoology overview",
-          "format": "article",
-          "note": "History of cryptid lore, famous cases, and how scientists approach sightings.",
-          "url": "https://en.wikipedia.org/wiki/Cryptozoology"
-        },
-        {
-          "title": "List of cryptids",
-          "format": "article",
-          "note": "Browse regional creatures from around the world by origin and era.",
-          "url": "https://en.wikipedia.org/wiki/List_of_cryptids"
-        },
-        {
           "title": "Skeptoid",
           "format": "podcast",
           "note": "Concise, evidence-based episodes unpacking famous monster sightings and mysteries.",
           "url": "https://skeptoid.com/"
         },
         {
-          "title": "Atlas Obscura",
+          "title": "Abominable Science!",
+          "format": "book",
+          "note": "Where Bigfoot, Nessie and others really came from.",
+          "url": "https://openlibrary.org/works/OL17827780W"
+        },
+        {
+          "title": "Hunting Monsters",
+          "format": "book",
+          "note": "A zoologist on sea serpents and lake monsters.",
+          "url": "https://openlibrary.org/works/OL20890109W"
+        },
+        {
+          "title": "Tracking the Chupacabra",
+          "format": "book",
+          "note": "A five-year investigation of one legend.",
+          "url": "https://openlibrary.org/works/OL16189001W"
+        },
+        {
+          "title": "MonsterTalk",
+          "format": "podcast",
+          "note": "Science-based interviews about monsters.",
+          "url": "https://www.monstertalk.org/"
+        },
+        {
+          "title": "Tetrapod Zoology",
           "format": "article",
-          "note": "Travel guide to regional oddities, monster museums, and folklore landmarks.",
-          "url": "https://www.atlasobscura.com/"
+          "note": "Naish's blog on animals, real and reported.",
+          "url": "https://tetzoo.com/"
+        },
+        {
+          "title": "TREY the Explainer",
+          "format": "video-essay",
+          "note": "Cryptids weighed against natural history.",
+          "url": "https://www.youtube.com/@TREYtheExplainer"
+        },
+        {
+          "title": "Skeptical Inquirer",
+          "format": "article",
+          "note": "Investigations with references to chase.",
+          "url": "https://skepticalinquirer.org/",
+          "hub": true
         },
         {
           "title": "r/Cryptozoology",
@@ -885,7 +1199,9 @@
         "podcast",
         "video-essay",
         "documentary",
-        "article"
+        "article",
+        "book",
+        "essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -909,16 +1225,42 @@
           "url": "https://www.unexplainedpodcast.com/"
         },
         {
-          "title": "Numbers stations",
-          "format": "article",
-          "note": "Mysterious shortwave radio broadcasts believed to serve espionage networks.",
-          "url": "https://en.wikipedia.org/wiki/Numbers_station"
-        },
-        {
           "title": "Barely Sociable",
           "format": "video-essay",
           "note": "Calm investigative dives into bizarre online puzzles, lost artifacts, and cold mysteries.",
           "url": "https://www.youtube.com/@BarelySociable"
+        },
+        {
+          "title": "The Book of the Damned",
+          "format": "book",
+          "note": "Charles Fort's original collection of anomalies; free.",
+          "url": "https://www.gutenberg.org/ebooks/22472"
+        },
+        {
+          "title": "The Demon-Haunted World",
+          "format": "book",
+          "note": "How to test an extraordinary claim.",
+          "url": "https://openlibrary.org/works/OL2950942W"
+        },
+        {
+          "title": "Fortean Times",
+          "format": "essay",
+          "note": "The long-running magazine of strange phenomena.",
+          "url": "https://www.forteantimes.com/"
+        },
+        {
+          "title": "Priyom",
+          "format": "article",
+          "note": "Tracks numbers stations with schedules and links.",
+          "url": "https://priyom.org/",
+          "hub": true
+        },
+        {
+          "title": "The Black Vault",
+          "format": "article",
+          "note": "Archive of declassified documents to read yourself.",
+          "url": "https://www.theblackvault.com/",
+          "hub": true
         },
         {
           "title": "r/HighStrangeness",
@@ -961,7 +1303,9 @@
         "book",
         "oral-history",
         "essay",
-        "podcast"
+        "podcast",
+        "article",
+        "video-essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -973,24 +1317,6 @@
       ],
       "starterPicks": [
         {
-          "title": "Navajo mythology overview",
-          "format": "article",
-          "note": "Introductory reference on core figures, cosmology, and traditional stories.",
-          "url": "https://en.wikipedia.org/wiki/Navajo_mythology"
-        },
-        {
-          "title": "Diné Bahaneʼ",
-          "format": "article",
-          "note": "Overview of the Navajo creation story and its Four Worlds structure.",
-          "url": "https://en.wikipedia.org/wiki/Din%C3%A9_Bahane%CA%BC"
-        },
-        {
-          "title": "Navajo Nation Council",
-          "format": "article",
-          "note": "Official civic portal of the Navajo Nation with cultural and community context.",
-          "url": "https://www.navajonationcouncil.org/"
-        },
-        {
           "title": "Canyon de Chelly — NPS History & Culture",
           "format": "oral-history",
           "note": "National Park Service guide to Diné history, sacred landscapes, and living traditions.",
@@ -1001,6 +1327,49 @@
           "format": "video-essay",
           "note": "Thoughtful, source-backed documentaries on Indigenous history across North and South America.",
           "url": "https://www.youtube.com/@AncientAmericas"
+        },
+        {
+          "title": "Diné Bahane'",
+          "format": "book",
+          "note": "A full English telling of the Navajo creation story.",
+          "url": "https://openlibrary.org/works/OL3519660W"
+        },
+        {
+          "title": "Navaho Indian Myths",
+          "format": "book",
+          "note": "Accounts told by Sandoval, a Diné elder, in the 1920s.",
+          "url": "https://openlibrary.org/works/OL19216431W"
+        },
+        {
+          "title": "Wisdom Sits in Places",
+          "format": "book",
+          "note": "How Western Apache stories attach to land; a close neighbouring tradition.",
+          "url": "https://openlibrary.org/works/OL2961038W"
+        },
+        {
+          "title": "Navajo Times",
+          "format": "article",
+          "note": "The Nation's newspaper, including culture reporting.",
+          "url": "https://navajotimes.com/"
+        },
+        {
+          "title": "Heard Museum",
+          "format": "article",
+          "note": "American Indian art and history, Southwest focus.",
+          "url": "https://heard.org/"
+        },
+        {
+          "title": "National Museum of the American Indian: Native Knowledge 360",
+          "format": "article",
+          "note": "Smithsonian teaching resources built with Native communities.",
+          "url": "https://americanindian.si.edu/nk360",
+          "hub": true
+        },
+        {
+          "title": "Diné Bahaneʼ",
+          "format": "article",
+          "note": "Overview of the Navajo creation story and its Four Worlds structure.",
+          "url": "https://en.wikipedia.org/wiki/Din%C3%A9_Bahane%CA%BC"
         }
       ],
       "relatedInterests": [
@@ -1036,7 +1405,8 @@
         "book",
         "podcast",
         "video-essay",
-        "essay"
+        "essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1072,10 +1442,54 @@
           "url": "https://www.youtube.com/@Crecganford"
         },
         {
-          "title": "Comparative mythology",
+          "title": "The Hero with a Thousand Faces",
+          "format": "book",
+          "note": "The famous (and argued over) shared-pattern theory.",
+          "url": "https://openlibrary.org/works/OL2497175W"
+        },
+        {
+          "title": "The Power of Myth",
+          "format": "book",
+          "note": "Conversations, an easier way in.",
+          "url": "https://openlibrary.org/works/OL2497171W"
+        },
+        {
+          "title": "The Epic of Gilgamesh",
+          "format": "book",
+          "note": "The oldest great story, translated by a leading scholar.",
+          "url": "https://openlibrary.org/works/OL31259411W"
+        },
+        {
+          "title": "Myths and Legends",
+          "format": "podcast",
+          "note": "Retellings from many cultures.",
+          "url": "https://www.mythpodcast.com/"
+        },
+        {
+          "title": "Theoi Greek Mythology",
           "format": "article",
-          "note": "Recurring patterns and structural links between world mythic systems.",
-          "url": "https://en.wikipedia.org/wiki/Comparative_mythology"
+          "note": "Greek gods and creatures with quoted ancient sources.",
+          "url": "https://www.theoi.com/"
+        },
+        {
+          "title": "In Our Time: Religion",
+          "format": "podcast",
+          "note": "Scholars discuss myths and beliefs.",
+          "url": "https://www.bbc.co.uk/programmes/p01gvqlg"
+        },
+        {
+          "title": "Mythopoeia and Encyclopedia Mythica",
+          "format": "article",
+          "note": "Encyclopedia of myth with entries by region.",
+          "url": "https://pantheon.org/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: mythology",
+          "format": "article",
+          "note": "Expert reading lists on myths.",
+          "url": "https://fivebooks.com/books/mythology/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1113,7 +1527,8 @@
         "book",
         "article",
         "video-essay",
-        "oral-history"
+        "oral-history",
+        "podcast"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1131,16 +1546,47 @@
           "url": "https://yokai.com/"
         },
         {
-          "title": "Yōkai overview",
-          "format": "article",
-          "note": "Historical origins from Shinto animism and Edo woodblocks to modern pop culture.",
-          "url": "https://en.wikipedia.org/wiki/Y%C5%8Dkai"
-        },
-        {
           "title": "Linfamy",
           "format": "video-essay",
           "note": "Story-driven explorations of Edo-era folklore, spirits, and strange Japanese customs.",
           "url": "https://www.youtube.com/@Linfamy"
+        },
+        {
+          "title": "The Book of Yokai",
+          "format": "book",
+          "note": "The best scholarly introduction.",
+          "url": "https://openlibrary.org/works/OL21083262W"
+        },
+        {
+          "title": "Japanese Tales",
+          "format": "book",
+          "note": "Over two hundred medieval tales.",
+          "url": "https://openlibrary.org/works/OL17865022W"
+        },
+        {
+          "title": "The Legends of Tono",
+          "format": "book",
+          "note": "The founding collection of Japanese folklore studies.",
+          "url": "https://openlibrary.org/works/OL19640465W"
+        },
+        {
+          "title": "Uncanny Japan",
+          "format": "podcast",
+          "note": "Folktales and superstitions, from Japan.",
+          "url": "https://uncannyjapan.com/"
+        },
+        {
+          "title": "Hyakumonogatari Kaidankai",
+          "format": "article",
+          "note": "Translated kaidan with source notes.",
+          "url": "https://hyakumonogatari.com/"
+        },
+        {
+          "title": "International Research Center for Japanese Studies: yokai database",
+          "format": "article",
+          "note": "Kyoto research database of strange-phenomenon records.",
+          "url": "https://www.nichibun.ac.jp/YoukaiDB/",
+          "hub": true
         },
         {
           "title": "r/yokai",
@@ -1180,7 +1626,8 @@
         "oral-history",
         "podcast",
         "book",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1198,22 +1645,47 @@
           "url": "https://www.duchas.ie/en"
         },
         {
-          "title": "Fabulous Folklore with Icy Sedgwick",
-          "format": "podcast",
-          "note": "Accessible, well-cited episodes on British Isles legends, ghosts, and superstitions.",
-          "url": "https://www.fabulousfolklore.com/"
-        },
-        {
           "title": "Fortress of Lugh",
           "format": "video-essay",
           "note": "Deep, scholarly dives into Irish and Celtic mythology, deities, and medieval texts.",
           "url": "https://www.youtube.com/@FortressOfLugh"
         },
         {
-          "title": "Celtic mythology overview",
+          "title": "The Táin",
+          "format": "book",
+          "note": "Ireland's great epic in a fine translation.",
+          "url": "https://openlibrary.org/works/OL7998451W"
+        },
+        {
+          "title": "The Mabinogion",
+          "format": "book",
+          "note": "The central Welsh tales.",
+          "url": "https://openlibrary.org/works/OL18729835W"
+        },
+        {
+          "title": "The Schools' Collection",
           "format": "article",
-          "note": "Map of Irish, Welsh, Scottish, and continental Celtic mythic traditions.",
-          "url": "https://en.wikipedia.org/wiki/Celtic_mythology"
+          "note": "1930s stories gathered by Irish schoolchildren; search your own parish.",
+          "url": "https://www.duchas.ie/en/cbes"
+        },
+        {
+          "title": "Candlelit Tales",
+          "format": "podcast",
+          "note": "Irish storytellers performing the myths.",
+          "url": "https://www.candlelittales.ie/"
+        },
+        {
+          "title": "School of Scottish Studies: Tobar an Dualchais",
+          "format": "article",
+          "note": "Recordings of Scottish stories and songs.",
+          "url": "https://www.tobarandualchais.co.uk/"
+        },
+        {
+          "title": "CELT: Corpus of Electronic Texts",
+          "format": "article",
+          "note": "University College Cork's free Irish sources and bibliographies.",
+          "url": "https://celt.ucc.ie/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1266,22 +1738,47 @@
           "url": "https://www.youtube.com/@JacksonCrawford"
         },
         {
-          "title": "Norse mythology overview",
-          "format": "article",
-          "note": "Guide to the Nine Worlds, Eddas, gods, and major narrative cycles.",
-          "url": "https://en.wikipedia.org/wiki/Norse_mythology"
-        },
-        {
-          "title": "Slavic mythology overview",
-          "format": "article",
-          "note": "Overview of pre-Christian deities, folk spirits, and regional Slavic traditions.",
-          "url": "https://en.wikipedia.org/wiki/Slavic_mythology"
-        },
-        {
           "title": "Pitt Folklore & Mythology Electronic Texts",
           "format": "book",
           "note": "Curated university archive of classic translated folktales from across Europe.",
           "url": "https://sites.pitt.edu/~dash/folktexts.html"
+        },
+        {
+          "title": "The Poetic Edda",
+          "format": "book",
+          "note": "The main source poems for Norse myth.",
+          "url": "https://openlibrary.org/works/OL20373498W"
+        },
+        {
+          "title": "Norse Mythology",
+          "format": "book",
+          "note": "Easy, lively retelling.",
+          "url": "https://openlibrary.org/works/OL17619634W"
+        },
+        {
+          "title": "Norse Mythology for Smart People",
+          "format": "article",
+          "note": "Clear entries by Daniel McCoy with sources.",
+          "url": "https://norse-mythology.org/"
+        },
+        {
+          "title": "Slavic Saturday and Brendan Noble",
+          "format": "podcast",
+          "note": "Slavic myth and folklore series.",
+          "url": "https://brendan-noble.com/slavic-saturday/"
+        },
+        {
+          "title": "Arith Härger",
+          "format": "video-essay",
+          "note": "Archaeology-informed talks on Norse and Slavic belief.",
+          "url": "https://www.youtube.com/@ArithHarger"
+        },
+        {
+          "title": "Skaldic Project",
+          "format": "article",
+          "note": "Academic database of medieval Norse poetry and references.",
+          "url": "https://skaldic.org/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1327,12 +1824,6 @@
       ],
       "starterPicks": [
         {
-          "title": "Mesoamerican mythology overview",
-          "format": "article",
-          "note": "Shared gods, calendars, creation cycles, and regional branches across antiquity.",
-          "url": "https://en.wikipedia.org/wiki/Mesoamerican_mythology"
-        },
-        {
           "title": "Ancient Americas",
           "format": "video-essay",
           "note": "Deep, respectful documentaries covering Maya, Inca, Mexica, and ancestral cultures.",
@@ -1349,6 +1840,37 @@
           "format": "video-essay",
           "note": "First-hand historical accounts read verbatim from primary colonial and ancient records.",
           "url": "https://www.youtube.com/@VoicesofthePast"
+        },
+        {
+          "title": "Popol Vuh",
+          "format": "book",
+          "note": "The K'iche' Maya creation story.",
+          "url": "https://openlibrary.org/works/OL35215W"
+        },
+        {
+          "title": "The Huarochirí Manuscript",
+          "format": "book",
+          "note": "Andean myths recorded around 1600.",
+          "url": "https://openlibrary.org/works/OL18228858W"
+        },
+        {
+          "title": "1491",
+          "format": "book",
+          "note": "The Americas before Columbus.",
+          "url": "https://openlibrary.org/works/OL3494320W"
+        },
+        {
+          "title": "Mesoweb",
+          "format": "article",
+          "note": "Maya research, articles and texts.",
+          "url": "https://www.mesoweb.com/"
+        },
+        {
+          "title": "FAMSI",
+          "format": "article",
+          "note": "Foundation archive of Mesoamerican research, bibliographies and links.",
+          "url": "http://www.famsi.org/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1394,12 +1916,6 @@
       ],
       "starterPicks": [
         {
-          "title": "Urban legend overview",
-          "format": "article",
-          "note": "Structure, spread, and folkloristic study of modern legends.",
-          "url": "https://en.wikipedia.org/wiki/Urban_legend"
-        },
-        {
           "title": "Snopes (Legend Archive)",
           "format": "article",
           "note": "Long-running archive tracing the origins of viral rumors and classic urban myths.",
@@ -1416,6 +1932,37 @@
           "format": "video-essay",
           "note": "Fascinating, understated video essays on strange rumors, cults, and internet lore.",
           "url": "https://www.youtube.com/@AtrocityGuide"
+        },
+        {
+          "title": "The Vanishing Hitchhiker",
+          "format": "book",
+          "note": "The book that made urban legends a subject.",
+          "url": "https://openlibrary.org/works/OL66187W"
+        },
+        {
+          "title": "Encyclopedia of Urban Legends",
+          "format": "book",
+          "note": "A reference for hundreds of them.",
+          "url": "https://openlibrary.org/works/OL66181W"
+        },
+        {
+          "title": "Snap Judgment: Spooked",
+          "format": "podcast",
+          "note": "First-person accounts of the unexplained.",
+          "url": "https://snapjudgment.org/spooked/"
+        },
+        {
+          "title": "MonsterTalk",
+          "format": "podcast",
+          "note": "Legends about creatures, tested.",
+          "url": "https://www.monstertalk.org/"
+        },
+        {
+          "title": "International Society for Contemporary Legend Research",
+          "format": "article",
+          "note": "Researchers, publications and bibliographies.",
+          "url": "https://contemporarylegend.org/",
+          "hub": true
         },
         {
           "title": "r/folklore",
@@ -1455,7 +2002,8 @@
         "book",
         "podcast",
         "essay",
-        "oral-history"
+        "oral-history",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1473,12 +2021,6 @@
           "url": "https://sites.pitt.edu/~dash/folktexts.html"
         },
         {
-          "title": "Aarne–Thompson–Uther Index",
-          "format": "article",
-          "note": "How folklorists classify tale types and recurring motifs globally.",
-          "url": "https://en.wikipedia.org/wiki/Aarne%E2%80%93Thompson%E2%80%93Uther_Index"
-        },
-        {
           "title": "Bone and Sickle",
           "format": "podcast",
           "note": "Explores the gritty, carnival-like historical world behind classic fairy stories.",
@@ -1489,6 +2031,37 @@
           "format": "essay",
           "note": "Richly illustrated essays on vintage fairy-tale art, chapbooks, and forgotten authors.",
           "url": "https://publicdomainreview.org/"
+        },
+        {
+          "title": "Grimms' Fairy Tales",
+          "format": "book",
+          "note": "The collection itself, free.",
+          "url": "https://www.gutenberg.org/ebooks/2591"
+        },
+        {
+          "title": "The Uses of Enchantment",
+          "format": "book",
+          "note": "The famous psychological reading, now disputed.",
+          "url": "https://openlibrary.org/works/OL3598345W"
+        },
+        {
+          "title": "SurLaLune Fairy Tales",
+          "format": "article",
+          "note": "Annotated tales and their variants.",
+          "url": "https://www.surlalunefairytales.com/"
+        },
+        {
+          "title": "Myths and Legends",
+          "format": "podcast",
+          "note": "Includes the unsanitised fairy tales.",
+          "url": "https://www.mythpodcast.com/"
+        },
+        {
+          "title": "Lang's Fairy Books",
+          "format": "book",
+          "note": "Free collections from around the world to work through.",
+          "url": "https://www.gutenberg.org/ebooks/search/?query=andrew+lang+fairy+book",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1524,7 +2097,8 @@
         "podcast",
         "book",
         "documentary",
-        "article"
+        "article",
+        "video-essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1536,12 +2110,6 @@
       ],
       "starterPicks": [
         {
-          "title": "Ghost story traditions",
-          "format": "article",
-          "note": "History of haunting tales from ancient Mesopotamia to M.R. James and modern media.",
-          "url": "https://en.wikipedia.org/wiki/Ghost_story"
-        },
-        {
           "title": "Ask A Mortician",
           "format": "video-essay",
           "note": "Thoughtful, witty history of death customs, spiritualism, cemeteries, and grief lore.",
@@ -1552,6 +2120,43 @@
           "format": "podcast",
           "note": "Long-form audio deep dives into historic hauntings, folklore, and strange accounts.",
           "url": "https://astonishinglegends.com/"
+        },
+        {
+          "title": "A Natural History of Ghosts",
+          "format": "book",
+          "note": "Five hundred years of hunting for proof.",
+          "url": "https://openlibrary.org/works/OL17484566W"
+        },
+        {
+          "title": "Spook",
+          "format": "book",
+          "note": "Science looks for the afterlife.",
+          "url": "https://openlibrary.org/works/OL7986134W"
+        },
+        {
+          "title": "The Haunting of Hill House",
+          "format": "book",
+          "note": "The model haunted house novel.",
+          "url": "https://openlibrary.org/works/OL3171069W"
+        },
+        {
+          "title": "Society for Psychical Research",
+          "format": "article",
+          "note": "Studying claimed hauntings since 1882.",
+          "url": "https://www.spr.ac.uk/"
+        },
+        {
+          "title": "Uncanny",
+          "format": "podcast",
+          "note": "Danny Robins weighs real accounts.",
+          "url": "https://podcasts.apple.com/us/podcast/uncanny/id1589938734"
+        },
+        {
+          "title": "Psi Encyclopedia",
+          "format": "article",
+          "note": "SPR's referenced entries; believers' angle, good bibliographies.",
+          "url": "https://psi-encyclopedia.spr.ac.uk/",
+          "hub": true
         },
         {
           "title": "r/Ghosts",
@@ -1591,7 +2196,8 @@
         "video-essay",
         "book",
         "essay",
-        "article"
+        "article",
+        "podcast"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1615,10 +2221,41 @@
           "url": "https://www.youtube.com/@LetsTalkReligion"
         },
         {
-          "title": "Western esotericism overview",
+          "title": "Western Esotericism (A Guide for the Perplexed)",
+          "format": "book",
+          "note": "The best short academic introduction.",
+          "url": "https://openlibrary.org/works/OL16688270W"
+        },
+        {
+          "title": "The Occult",
+          "format": "book",
+          "note": "A popular history, to read with caution.",
+          "url": "https://openlibrary.org/works/OL7923336W"
+        },
+        {
+          "title": "Giordano Bruno and the Hermetic Tradition",
+          "format": "book",
+          "note": "A landmark study of Renaissance magic.",
+          "url": "https://openlibrary.org/works/OL14861579W"
+        },
+        {
+          "title": "SHWEP: Secret History of Western Esotericism",
+          "format": "podcast",
+          "note": "Scholarly, chronological, with reading lists.",
+          "url": "https://shwep.net/"
+        },
+        {
+          "title": "Museum of Freemasonry",
           "format": "article",
-          "note": "Historical map from Neoplatonism and alchemy to the modern occult revival.",
-          "url": "https://en.wikipedia.org/wiki/Western_esotericism"
+          "note": "London museum, library and archive.",
+          "url": "https://museumfreemasonry.org.uk/"
+        },
+        {
+          "title": "ESSWE",
+          "format": "article",
+          "note": "European society for the academic study of esotericism; publications and links.",
+          "url": "https://www.esswe.org/",
+          "hub": true
         },
         {
           "title": "r/occult",
@@ -1658,7 +2295,9 @@
         "documentary",
         "video-essay",
         "podcast",
-        "newsletter"
+        "newsletter",
+        "article",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -1698,6 +2337,50 @@
           "format": "video-essay",
           "note": "High-resolution visual documentaries touring moons, planets, and deep-space probes.",
           "url": "https://www.youtube.com/@Astrumspace"
+        },
+        {
+          "title": "Cosmos",
+          "format": "book",
+          "note": "Still the best invitation to the whole subject.",
+          "url": "https://openlibrary.org/works/OL15829966W"
+        },
+        {
+          "title": "A Brief History of Time",
+          "format": "book",
+          "note": "Black holes and the big bang, briefly.",
+          "url": "https://openlibrary.org/works/OL1892617W"
+        },
+        {
+          "title": "The First Three Minutes",
+          "format": "book",
+          "note": "What happened right after the big bang.",
+          "url": "https://openlibrary.org/works/OL3398958W"
+        },
+        {
+          "title": "Astronomy Cast",
+          "format": "podcast",
+          "note": "Topic-by-topic astronomy course in audio.",
+          "url": "https://astronomycast.com/"
+        },
+        {
+          "title": "Astronomy Ireland",
+          "format": "article",
+          "note": "Irish society with talks and observing alerts.",
+          "url": "https://astronomy.ie/"
+        },
+        {
+          "title": "AstroBites",
+          "format": "article",
+          "note": "Research papers explained by students, with links to the originals.",
+          "url": "https://astrobites.org/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: astronomy",
+          "format": "article",
+          "note": "Astronomers pick their reading.",
+          "url": "https://fivebooks.com/category/science/astronomy/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1735,7 +2418,8 @@
         "documentary",
         "video-essay",
         "live-feed",
-        "article"
+        "article",
+        "book"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1771,10 +2455,29 @@
           "url": "https://www.youtube.com/@NaturalWorldFacts"
         },
         {
-          "title": "Deep sea overview",
+          "title": "The Brilliant Abyss",
+          "format": "book",
+          "note": "What lives down there and what threatens it.",
+          "url": "https://openlibrary.org/works/OL24837383W"
+        },
+        {
+          "title": "The Silent Deep",
+          "format": "book",
+          "note": "Discovery and ecology of the deep sea.",
+          "url": "https://openlibrary.org/works/OL9174650W"
+        },
+        {
+          "title": "Schmidt Ocean Institute",
           "format": "article",
-          "note": "Ocean depth zones, pressure physics, and extreme biology.",
-          "url": "https://en.wikipedia.org/wiki/Deep_sea"
+          "note": "Research cruises with live dive streams.",
+          "url": "https://schmidtocean.org/"
+        },
+        {
+          "title": "Deep-Sea News",
+          "format": "article",
+          "note": "Marine biologists' blog with links onward.",
+          "url": "https://deepseanews.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1810,7 +2513,8 @@
         "documentary",
         "video-essay",
         "book",
-        "podcast"
+        "podcast",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1840,10 +2544,60 @@
           "url": "https://www.nhm.ac.uk/discover.html"
         },
         {
-          "title": "Geological time scale",
+          "title": "On the Origin of Species",
+          "format": "book",
+          "note": "Darwin's own argument, free.",
+          "url": "https://www.gutenberg.org/ebooks/1228"
+        },
+        {
+          "title": "Your Inner Fish",
+          "format": "book",
+          "note": "Our bodies as fossil record.",
+          "url": "https://openlibrary.org/works/OL8036314W"
+        },
+        {
+          "title": "The Rise and Fall of the Dinosaurs",
+          "format": "book",
+          "note": "A readable modern account.",
+          "url": "https://openlibrary.org/works/OL20152885W"
+        },
+        {
+          "title": "The Selfish Gene",
+          "format": "book",
+          "note": "Evolution from the gene's point of view.",
+          "url": "https://openlibrary.org/works/OL1966488W"
+        },
+        {
+          "title": "Palaeocast",
+          "format": "podcast",
+          "note": "Interviews with working palaeontologists.",
+          "url": "https://www.palaeocast.com/"
+        },
+        {
+          "title": "Ben G Thomas",
+          "format": "video-essay",
+          "note": "Weekly palaeontology news.",
+          "url": "https://www.youtube.com/@BenGThomas"
+        },
+        {
+          "title": "Understanding Evolution",
           "format": "article",
-          "note": "Navigate eons, eras, and mass extinction events in one map.",
-          "url": "https://en.wikipedia.org/wiki/Geologic_time_scale"
+          "note": "Berkeley's clear teaching site.",
+          "url": "https://evolution.berkeley.edu/"
+        },
+        {
+          "title": "Palaeontology Online",
+          "format": "article",
+          "note": "Specialists' articles with further reading.",
+          "url": "https://www.palaeontologyonline.com/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: evolution",
+          "format": "article",
+          "note": "Biologists pick their reading.",
+          "url": "https://fivebooks.com/category/science/evolution/",
+          "hub": true
         },
         {
           "title": "r/Paleontology",
@@ -1885,7 +2639,8 @@
         "book",
         "podcast",
         "video-essay",
-        "essay"
+        "essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -1921,10 +2676,54 @@
           "url": "https://nautil.us/"
         },
         {
-          "title": "Neuroscience overview",
+          "title": "The Man Who Mistook His Wife for a Hat",
+          "format": "book",
+          "note": "Case stories that show how the brain can fail.",
+          "url": "https://openlibrary.org/works/OL1811898W"
+        },
+        {
+          "title": "The Brain (The Story of You)",
+          "format": "book",
+          "note": "A short modern tour.",
+          "url": "https://openlibrary.org/works/OL19662511W"
+        },
+        {
+          "title": "Behave",
+          "format": "book",
+          "note": "Why we do what we do, from neurons to culture.",
+          "url": "https://openlibrary.org/works/OL17835813W"
+        },
+        {
+          "title": "Phantoms in the Brain",
+          "format": "book",
+          "note": "Odd syndromes and what they reveal.",
+          "url": "https://openlibrary.org/works/OL1808314W"
+        },
+        {
+          "title": "BrainFacts.org",
           "format": "article",
-          "note": "Broad map of brain systems, cognition, and modern research areas.",
-          "url": "https://en.wikipedia.org/wiki/Neuroscience"
+          "note": "Public site from the Society for Neuroscience.",
+          "url": "https://www.brainfacts.org/"
+        },
+        {
+          "title": "Huberman Lab",
+          "format": "podcast",
+          "note": "Long neuroscience talks; check claims against papers.",
+          "url": "https://www.hubermanlab.com/"
+        },
+        {
+          "title": "Neuroscience Online",
+          "format": "article",
+          "note": "A free university textbook to go deeper.",
+          "url": "https://nba.uth.tmc.edu/neuroscience/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: neuroscience",
+          "format": "article",
+          "note": "Researchers pick their reading.",
+          "url": "https://fivebooks.com/category/science/neuroscience/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -1958,7 +2757,9 @@
         "documentary",
         "live-feed",
         "video-essay",
-        "article"
+        "article",
+        "book",
+        "community"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -1982,16 +2783,41 @@
           "url": "https://www.youtube.com/@PecosHank"
         },
         {
-          "title": "NOAA Weather & Atmosphere",
-          "format": "article",
-          "note": "Clean educational collections on clouds, hurricanes, fronts, and climate science.",
-          "url": "https://www.noaa.gov/education/resource-collections/weather-atmosphere"
+          "title": "The Cloudspotter's Guide",
+          "format": "book",
+          "note": "Clouds, explained with delight.",
+          "url": "https://openlibrary.org/works/OL7918345W"
         },
         {
-          "title": "Extreme weather overview",
+          "title": "The Weather Makers",
+          "format": "book",
+          "note": "How climate works and why it is changing.",
+          "url": "https://openlibrary.org/works/OL1957418W"
+        },
+        {
+          "title": "Isaac's Storm",
+          "format": "book",
+          "note": "The 1900 Galveston hurricane.",
+          "url": "https://openlibrary.org/works/OL26729907W"
+        },
+        {
+          "title": "Met Éireann",
           "format": "article",
-          "note": "Taxonomy of record-breaking atmospheric events and meteorological physics.",
-          "url": "https://en.wikipedia.org/wiki/Extreme_weather"
+          "note": "Irish forecasts, radar and explainers.",
+          "url": "https://www.met.ie/"
+        },
+        {
+          "title": "Skip Talbot",
+          "format": "video-essay",
+          "note": "Storm chasing with careful meteorology.",
+          "url": "https://www.youtube.com/@skiptalbot"
+        },
+        {
+          "title": "UCAR Center for Science Education",
+          "format": "article",
+          "note": "Explainers and links on atmosphere and climate.",
+          "url": "https://scied.ucar.edu/",
+          "hub": true
         },
         {
           "title": "r/weather",
@@ -2031,7 +2857,8 @@
         "documentary",
         "video-essay",
         "article",
-        "community"
+        "community",
+        "book"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -2042,12 +2869,6 @@
         "Historical mushroom dyes, tinder fungi, and medicinal myths"
       ],
       "starterPicks": [
-        {
-          "title": "MushroomExpert.com",
-          "format": "article",
-          "note": "In-depth, clear field guide keys and essays on North American fungi.",
-          "url": "https://www.mushroomexpert.com/"
-        },
         {
           "title": "Crime Pays But Botany Doesn't",
           "format": "video-essay",
@@ -2061,10 +2882,42 @@
           "url": "https://www.inaturalist.org/"
         },
         {
-          "title": "Mycology overview",
+          "title": "Entangled Life",
+          "format": "book",
+          "note": "The popular book on how fungi run the world.",
+          "url": "https://openlibrary.org/works/OL20758206W"
+        },
+        {
+          "title": "The Mushroom at the End of the World",
+          "format": "book",
+          "note": "Matsutake, forests and economies.",
+          "url": "https://openlibrary.org/works/OL20015789W"
+        },
+        {
+          "title": "Finding the Mother Tree",
+          "format": "book",
+          "note": "Forest networks, by the researcher behind the idea.",
+          "url": "https://openlibrary.org/works/OL23768406W"
+        },
+        {
+          "title": "Kew Science",
           "format": "article",
-          "note": "Biology, taxonomy, ecology, and cultural history of the fungal kingdom.",
-          "url": "https://en.wikipedia.org/wiki/Mycology"
+          "note": "Royal Botanic Gardens research on plants and fungi.",
+          "url": "https://www.kew.org/science"
+        },
+        {
+          "title": "National Biodiversity Data Centre",
+          "format": "article",
+          "note": "National Biodiversity Data Centre: records and links to Irish groups.",
+          "url": "https://www.biodiversityireland.ie/",
+          "hub": true
+        },
+        {
+          "title": "Tom Volk's Fungi",
+          "format": "article",
+          "note": "Fungus-of-the-month archive with references.",
+          "url": "https://archive.botany.wisc.edu/tvolk/",
+          "hub": true
         },
         {
           "title": "r/mycology",
@@ -2105,7 +2958,9 @@
         "video-essay",
         "documentary",
         "article",
-        "community"
+        "community",
+        "book",
+        "live-feed"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -2129,10 +2984,41 @@
           "url": "https://www.usgs.gov/natural-hazards/volcano-hazards"
         },
         {
-          "title": "List of volcanoes",
+          "title": "Krakatoa",
+          "format": "book",
+          "note": "The 1883 eruption and its effects.",
+          "url": "https://openlibrary.org/works/OL1839993W"
+        },
+        {
+          "title": "Annals of the Former World",
+          "format": "book",
+          "note": "Geology told across America.",
+          "url": "https://openlibrary.org/works/OL11293225W"
+        },
+        {
+          "title": "Smithsonian Global Volcanism Program",
           "format": "article",
-          "note": "Global directory of active, dormant, and historic eruptions across tectonic zones.",
-          "url": "https://en.wikipedia.org/wiki/List_of_volcanoes"
+          "note": "The database of world eruptions.",
+          "url": "https://volcano.si.edu/"
+        },
+        {
+          "title": "Geological Survey Ireland",
+          "format": "article",
+          "note": "Maps and the story of Irish rocks.",
+          "url": "https://www.gsi.ie/"
+        },
+        {
+          "title": "Nick Zentner",
+          "format": "video-essay",
+          "note": "A geology lecturer who is great to listen to.",
+          "url": "https://www.youtube.com/@GeologyNick"
+        },
+        {
+          "title": "IRIS / EarthScope",
+          "format": "article",
+          "note": "Seismology data, animations and links.",
+          "url": "https://www.earthscope.org/",
+          "hub": true
         },
         {
           "title": "r/geology",
@@ -2172,7 +3058,8 @@
         "video-essay",
         "book",
         "podcast",
-        "essay"
+        "essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -2202,10 +3089,60 @@
           "url": "https://www.youtube.com/@veritasium"
         },
         {
-          "title": "Quantum mechanics overview",
+          "title": "QED",
+          "format": "book",
+          "note": "Feynman explains light and electrons without maths.",
+          "url": "https://openlibrary.org/works/OL271757W"
+        },
+        {
+          "title": "What Is Real?",
+          "format": "book",
+          "note": "The fight over what quantum theory means.",
+          "url": "https://openlibrary.org/works/OL19738323W"
+        },
+        {
+          "title": "Something Deeply Hidden",
+          "format": "book",
+          "note": "The case for many worlds.",
+          "url": "https://openlibrary.org/works/OL20128006W"
+        },
+        {
+          "title": "Helgoland",
+          "format": "book",
+          "note": "A short, poetic take on the relational view.",
+          "url": "https://openlibrary.org/works/OL24513723W"
+        },
+        {
+          "title": "The Feynman Lectures",
           "format": "article",
-          "note": "Foundations, key experiments, and mathematical/philosophical interpretations.",
-          "url": "https://en.wikipedia.org/wiki/Quantum_mechanics"
+          "note": "The full Caltech lectures, free.",
+          "url": "https://www.feynmanlectures.caltech.edu/"
+        },
+        {
+          "title": "Looking Glass Universe",
+          "format": "video-essay",
+          "note": "Slow, honest explanations of quantum ideas.",
+          "url": "https://www.youtube.com/@LookingGlassUniverse"
+        },
+        {
+          "title": "Mindscape (Sean Carroll)",
+          "format": "podcast",
+          "note": "Long interviews, often on foundations of physics.",
+          "url": "https://www.preposterousuniverse.com/podcast/"
+        },
+        {
+          "title": "Stanford Encyclopedia: quantum mechanics",
+          "format": "article",
+          "note": "The philosophical problems, with a deep bibliography.",
+          "url": "https://plato.stanford.edu/entries/qm/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: quantum physics",
+          "format": "article",
+          "note": "Physicists pick their reading.",
+          "url": "https://fivebooks.com/category/science/physics/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2237,7 +3174,8 @@
         "documentary",
         "podcast",
         "article",
-        "video-essay"
+        "video-essay",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -2261,16 +3199,41 @@
           "url": "https://www.youtube.com/@CoolWorldsLab"
         },
         {
-          "title": "Astrobiology overview",
-          "format": "article",
-          "note": "Interdisciplinary map linking extremophiles, planetary habitability, and SETI.",
-          "url": "https://en.wikipedia.org/wiki/Astrobiology"
+          "title": "The Eerie Silence",
+          "format": "book",
+          "note": "Why we have heard nothing yet.",
+          "url": "https://openlibrary.org/works/OL15535835W"
         },
         {
-          "title": "Anton Petrov",
+          "title": "Five Billion Years of Solitude",
+          "format": "book",
+          "note": "The search for other Earths.",
+          "url": "https://openlibrary.org/works/OL17582812W"
+        },
+        {
+          "title": "The Vital Question",
+          "format": "book",
+          "note": "How life could have started.",
+          "url": "https://openlibrary.org/works/OL19663289W"
+        },
+        {
+          "title": "SETI Institute",
+          "format": "article",
+          "note": "The search for life and intelligence.",
+          "url": "https://www.seti.org/"
+        },
+        {
+          "title": "Dr. Becky",
           "format": "video-essay",
-          "note": "Daily calm summaries of fresh peer-reviewed space and biology papers.",
-          "url": "https://www.youtube.com/@AntonPetrov"
+          "note": "Exoplanet and telescope news in context.",
+          "url": "https://www.youtube.com/@DrBecky"
+        },
+        {
+          "title": "Astrobiology Web",
+          "format": "article",
+          "note": "Daily feed linking new papers.",
+          "url": "https://astrobiology.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2334,10 +3297,35 @@
           "url": "https://www.youtube.com/@PracticalEngineeringChannel"
         },
         {
-          "title": "Materials science overview",
+          "title": "Stuff Matters",
+          "format": "book",
+          "note": "The materials around one rooftop photo.",
+          "url": "https://openlibrary.org/works/OL17778974W"
+        },
+        {
+          "title": "Liquid Rules",
+          "format": "book",
+          "note": "The same treatment for liquids.",
+          "url": "https://openlibrary.org/works/OL21843112W"
+        },
+        {
+          "title": "The Disappearing Spoon",
+          "format": "book",
+          "note": "Stories from the periodic table.",
+          "url": "https://openlibrary.org/works/OL15368067W"
+        },
+        {
+          "title": "Compound Interest",
           "format": "article",
-          "note": "How atomic structure shapes strength, flexibility, conductivity, and durability.",
-          "url": "https://en.wikipedia.org/wiki/Materials_science"
+          "note": "Infographics on everyday chemistry.",
+          "url": "https://www.compoundchem.com/"
+        },
+        {
+          "title": "Chemistry World",
+          "format": "article",
+          "note": "The RSC magazine, with reviews and reading.",
+          "url": "https://www.chemistryworld.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2376,7 +3364,8 @@
         "podcast",
         "documentary",
         "book",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -2410,6 +3399,56 @@
           "format": "podcast",
           "note": "Engaging narrative history focused on how ordinary people experienced huge shifts.",
           "url": "https://www.tidesofhistory.com/"
+        },
+        {
+          "title": "The Histories",
+          "format": "book",
+          "note": "Where history writing starts.",
+          "url": "https://openlibrary.org/works/OL15678067W"
+        },
+        {
+          "title": "SPQR",
+          "format": "book",
+          "note": "Rome, questioned as much as told.",
+          "url": "https://openlibrary.org/works/OL17340134W"
+        },
+        {
+          "title": "1177 B.C.",
+          "format": "book",
+          "note": "The Bronze Age collapse.",
+          "url": "https://openlibrary.org/works/OL17323768W"
+        },
+        {
+          "title": "The Silk Roads",
+          "format": "book",
+          "note": "World history centred on Asia.",
+          "url": "https://openlibrary.org/works/OL19666939W"
+        },
+        {
+          "title": "The Dawn of Everything",
+          "format": "book",
+          "note": "A challenge to the usual story of civilisation.",
+          "url": "https://openlibrary.org/works/OL24663287W"
+        },
+        {
+          "title": "The British Museum",
+          "format": "article",
+          "note": "Search the objects themselves.",
+          "url": "https://www.britishmuseum.org/collection"
+        },
+        {
+          "title": "Perseus Digital Library",
+          "format": "article",
+          "note": "Greek and Latin sources with translations.",
+          "url": "https://www.perseus.tufts.edu/hopper/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: ancient history",
+          "format": "article",
+          "note": "Historians pick their reading.",
+          "url": "https://fivebooks.com/category/history-books/ancient-history/",
+          "hub": true
         },
         {
           "title": "r/AskHistorians",
@@ -2454,7 +3493,9 @@
         "newsletter",
         "podcast",
         "video-essay",
-        "essay"
+        "essay",
+        "article",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -2465,12 +3506,6 @@
         "River basins, water treaties, and food-export corridors"
       ],
       "starterPicks": [
-        {
-          "title": "OpenFactBook",
-          "format": "article",
-          "note": "Open, community-maintained successor to the retired CIA World Factbook covering 260+ profiles.",
-          "url": "https://openfactbook.org/"
-        },
         {
           "title": "Our World in Data",
           "format": "article",
@@ -2490,10 +3525,59 @@
           "url": "https://www.youtube.com/@CaspianReport"
         },
         {
-          "title": "Geopolitics overview",
+          "title": "Prisoners of Geography",
+          "format": "book",
+          "note": "How mountains and rivers shape politics.",
+          "url": "https://openlibrary.org/works/OL20010115W"
+        },
+        {
+          "title": "The Silk Roads",
+          "format": "book",
+          "note": "The long view of the world's centre of gravity.",
+          "url": "https://openlibrary.org/works/OL19666939W"
+        },
+        {
+          "title": "Chip War",
+          "format": "book",
+          "note": "The fight over semiconductors.",
+          "url": "https://openlibrary.org/works/OL27846746W"
+        },
+        {
+          "title": "Factfulness",
+          "format": "book",
+          "note": "A check on what you think you know about the world.",
+          "url": "https://openlibrary.org/works/OL17877260W"
+        },
+        {
+          "title": "BBC World",
           "format": "article",
-          "note": "Core concepts linking geography, economics, and international relations.",
-          "url": "https://en.wikipedia.org/wiki/Geopolitics"
+          "note": "Daily international news.",
+          "url": "https://www.bbc.com/news/world"
+        },
+        {
+          "title": "RTÉ World News",
+          "format": "article",
+          "note": "The Irish view.",
+          "url": "https://www.rte.ie/news/world/"
+        },
+        {
+          "title": "The Rest Is Politics",
+          "format": "podcast",
+          "note": "Two former political insiders disagreeing agreeably.",
+          "url": "https://therestispolitics.com/"
+        },
+        {
+          "title": "Chatham House",
+          "format": "article",
+          "note": "London think tank on international affairs.",
+          "url": "https://www.chathamhouse.org/"
+        },
+        {
+          "title": "Five Books: geopolitics",
+          "format": "article",
+          "note": "Expert reading on geopolitics.",
+          "url": "https://fivebooks.com/category/politics-and-society/foreign-policy-international-relations/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2529,7 +3613,9 @@
         "podcast",
         "book",
         "documentary",
-        "essay"
+        "essay",
+        "article",
+        "video-essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -2541,22 +3627,10 @@
       ],
       "starterPicks": [
         {
-          "title": "International Spy Museum",
-          "format": "article",
-          "note": "Exhibits, case files, and historical essays on intelligence tradecraft and gadgets.",
-          "url": "https://www.spymuseum.org/"
-        },
-        {
           "title": "National Security Archive",
           "format": "article",
           "note": "Thousands of declassified primary documents covering Cold War crises and diplomacy.",
           "url": "https://nsarchive.gwu.edu/"
-        },
-        {
-          "title": "History of espionage",
-          "format": "article",
-          "note": "Overview of intelligence tradecraft from ancient messengers to the Cold War.",
-          "url": "https://en.wikipedia.org/wiki/Espionage"
         },
         {
           "title": "Dark Docs",
@@ -2565,10 +3639,42 @@
           "url": "https://www.youtube.com/@DarkDocs"
         },
         {
-          "title": "Cold War overview",
+          "title": "The Spy and the Traitor",
+          "format": "book",
+          "note": "The Gordievsky story; reads like a thriller.",
+          "url": "https://openlibrary.org/works/OL19749410W"
+        },
+        {
+          "title": "Legacy of Ashes",
+          "format": "book",
+          "note": "A critical history of the CIA.",
+          "url": "https://openlibrary.org/works/OL3236899W"
+        },
+        {
+          "title": "The Cold War (A New History)",
+          "format": "book",
+          "note": "The standard short history.",
+          "url": "https://openlibrary.org/works/OL2865967W"
+        },
+        {
+          "title": "SpyCast",
+          "format": "podcast",
+          "note": "The International Spy Museum's interviews.",
+          "url": "https://thecyberwire.com/podcasts/spycast"
+        },
+        {
+          "title": "CIA Reading Room",
           "format": "article",
-          "note": "Anchor dates, alliances, and flashpoints from 1947 to 1991.",
-          "url": "https://en.wikipedia.org/wiki/Cold_War"
+          "note": "Declassified files, searchable.",
+          "url": "https://www.cia.gov/readingroom/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: spy books",
+          "format": "article",
+          "note": "Writers and historians pick their reading.",
+          "url": "https://fivebooks.com/books/spy-books/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2602,7 +3708,8 @@
         "podcast",
         "documentary",
         "video-essay",
-        "book"
+        "book",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -2632,16 +3739,35 @@
           "url": "https://www.rmg.co.uk/"
         },
         {
-          "title": "Franklin's lost expedition",
-          "format": "article",
-          "note": "Classic Arctic mystery solved nearly 170 years later.",
-          "url": "https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition"
+          "title": "A Night to Remember",
+          "format": "book",
+          "note": "The classic account of the Titanic.",
+          "url": "https://openlibrary.org/works/OL1843664W"
         },
         {
-          "title": "Imperial Trans-Antarctic Expedition",
+          "title": "In the Heart of the Sea",
+          "format": "book",
+          "note": "The wreck of the whaleship Essex.",
+          "url": "https://openlibrary.org/works/OL800722W"
+        },
+        {
+          "title": "Endurance",
+          "format": "book",
+          "note": "Shackleton's ship in the ice.",
+          "url": "https://openlibrary.org/works/OL874159W"
+        },
+        {
+          "title": "National Maritime Museum of Ireland",
           "format": "article",
-          "note": "Shackleton's Endurance—arguably the greatest survival story in maritime history.",
-          "url": "https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition"
+          "note": "Ireland's seafaring history.",
+          "url": "https://www.mariner.ie/"
+        },
+        {
+          "title": "Wreck Viewer: Ireland's wrecks",
+          "format": "article",
+          "note": "National Monuments Service map of wrecks around Ireland.",
+          "url": "https://www.archaeology.ie/underwater-archaeology/wreck-viewer",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2676,7 +3802,8 @@
         "video-essay",
         "article",
         "podcast",
-        "newsletter"
+        "newsletter",
+        "book"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -2712,10 +3839,29 @@
           "url": "https://www.youtube.com/@Asianometry"
         },
         {
-          "title": "History of the Internet",
+          "title": "Where Wizards Stay Up Late",
+          "format": "book",
+          "note": "How the internet was first built.",
+          "url": "https://openlibrary.org/works/OL3270089W"
+        },
+        {
+          "title": "The Innovators",
+          "format": "book",
+          "note": "The people behind computers and the net.",
+          "url": "https://openlibrary.org/works/OL17074268W"
+        },
+        {
+          "title": "Internet History Podcast",
+          "format": "podcast",
+          "note": "Interviews with people who built the web.",
+          "url": "https://www.internethistorypodcast.com/"
+        },
+        {
+          "title": "Internet Society: history of the internet",
           "format": "article",
-          "note": "From ARPANET and email to the early web and modern platforms.",
-          "url": "https://en.wikipedia.org/wiki/History_of_the_Internet"
+          "note": "The builders' own account with references.",
+          "url": "https://www.internetsociety.org/internet/history-internet/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2781,10 +3927,59 @@
           "url": "https://wellcomecollection.org/"
         },
         {
-          "title": "History of medicine overview",
+          "title": "The Ghost Map",
+          "format": "book",
+          "note": "Cholera in London and the birth of epidemiology.",
+          "url": "https://openlibrary.org/works/OL2668651W"
+        },
+        {
+          "title": "The Emperor of All Maladies",
+          "format": "book",
+          "note": "A history of cancer.",
+          "url": "https://openlibrary.org/works/OL15540668W"
+        },
+        {
+          "title": "Pale Rider",
+          "format": "book",
+          "note": "The 1918 flu.",
+          "url": "https://openlibrary.org/works/OL19751298W"
+        },
+        {
+          "title": "The Butchering Art",
+          "format": "book",
+          "note": "Lister and antiseptic surgery.",
+          "url": "https://openlibrary.org/works/OL19718770W"
+        },
+        {
+          "title": "The Immortal Life of Henrietta Lacks",
+          "format": "book",
+          "note": "Cells, consent and research.",
+          "url": "https://openlibrary.org/works/OL13850788W"
+        },
+        {
+          "title": "Old Operating Theatre Museum",
           "format": "article",
-          "note": "Broad timeline from prehistoric trepanation to modern genomics.",
-          "url": "https://en.wikipedia.org/wiki/History_of_medicine"
+          "note": "A surviving 19th century theatre.",
+          "url": "https://oldoperatingtheatre.com/"
+        },
+        {
+          "title": "Medlife Crisis",
+          "format": "video-essay",
+          "note": "A cardiologist on medicine's history and oddities.",
+          "url": "https://www.youtube.com/@MedlifeCrisis"
+        },
+        {
+          "title": "Wellcome Collection Stories",
+          "format": "article",
+          "note": "Illustrated essays on health and history.",
+          "url": "https://wellcomecollection.org/stories"
+        },
+        {
+          "title": "NLM History of Medicine",
+          "format": "article",
+          "note": "World's largest medical history collection and guides.",
+          "url": "https://www.nlm.nih.gov/hmd/index.html",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -2816,7 +4011,8 @@
         "video-essay",
         "documentary",
         "article",
-        "podcast"
+        "podcast",
+        "book"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -2840,16 +4036,42 @@
           "url": "https://www.youtube.com/@BaumgartnerRestoration"
         },
         {
-          "title": "Gardner Museum Theft",
-          "format": "article",
-          "note": "Overview of the world's largest unsolved museum art heist and missing works.",
-          "url": "https://en.wikipedia.org/wiki/Isabella_Stewart_Gardner_Museum_theft"
+          "title": "The Story of Art",
+          "format": "book",
+          "note": "The classic first book on art.",
+          "url": "https://openlibrary.org/works/OL686193W"
         },
         {
-          "title": "Art forgery overview",
+          "title": "Ways of Seeing",
+          "format": "book",
+          "note": "How we look at pictures.",
+          "url": "https://openlibrary.org/works/OL1980231W"
+        },
+        {
+          "title": "The Rescue Artist",
+          "format": "book",
+          "note": "Recovering Munch's The Scream.",
+          "url": "https://openlibrary.org/works/OL1901282W"
+        },
+        {
+          "title": "National Gallery of Ireland",
           "format": "article",
-          "note": "Famous fakes, scientific detection tools, and how attribution works.",
-          "url": "https://en.wikipedia.org/wiki/Art_forgery"
+          "note": "Ireland's collection.",
+          "url": "https://www.nationalgallery.ie/"
+        },
+        {
+          "title": "The Art Newspaper",
+          "format": "article",
+          "note": "Art world news, theft and restitution included.",
+          "url": "https://www.theartnewspaper.com/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: art history",
+          "format": "article",
+          "note": "Experts pick their reading.",
+          "url": "https://fivebooks.com/category/nonfiction-books/art-books/",
+          "hub": true
         },
         {
           "title": "r/ArtHistory",
@@ -2913,10 +4135,41 @@
           "url": "https://gastropod.com/"
         },
         {
-          "title": "Food history overview",
+          "title": "Salt (A World History)",
+          "format": "book",
+          "note": "One ingredient across history.",
+          "url": "https://openlibrary.org/works/OL16026786W"
+        },
+        {
+          "title": "Consider the Fork",
+          "format": "book",
+          "note": "How kitchen tools changed eating.",
+          "url": "https://openlibrary.org/works/OL16671669W"
+        },
+        {
+          "title": "On Food and Cooking",
+          "format": "book",
+          "note": "The science and history of ingredients.",
+          "url": "https://openlibrary.org/works/OL4110479W"
+        },
+        {
+          "title": "The Food Programme",
+          "format": "podcast",
+          "note": "Long-running BBC Radio 4 series.",
+          "url": "https://www.bbc.co.uk/programmes/b006qnx3"
+        },
+        {
+          "title": "The Old Foodie",
           "format": "article",
-          "note": "Global arc from foraging and grain domestication to industrial preservation.",
-          "url": "https://en.wikipedia.org/wiki/Food_history"
+          "note": "Old recipes and their stories.",
+          "url": "http://www.theoldfoodie.com/"
+        },
+        {
+          "title": "Food Timeline",
+          "format": "article",
+          "note": "Librarian-built guide with sources for nearly every food.",
+          "url": "https://www.foodtimeline.org/",
+          "hub": true
         },
         {
           "title": "r/FoodHistory",
@@ -2969,28 +4222,53 @@
       ],
       "starterPicks": [
         {
-          "title": "Silk Road overview",
-          "format": "article",
-          "note": "Key overland and maritime trade corridors linking East Asia, Persia, and the Mediterranean.",
-          "url": "https://en.wikipedia.org/wiki/Silk_Road"
-        },
-        {
           "title": "In Our Time (BBC Radio 4)",
           "format": "podcast",
           "note": "Authoritative roundtable discussions covering medieval history, science, and culture.",
           "url": "https://www.bbc.co.uk/programmes/b006qykl"
         },
         {
-          "title": "British Library Collections",
-          "format": "article",
-          "note": "Digitized medieval manuscripts, maps, and historical treasures.",
-          "url": "https://www.bl.uk/"
-        },
-        {
           "title": "Kings and Generals",
           "format": "video-essay",
           "note": "Animated map histories unpacking trade empires, campaigns, and medieval politics.",
           "url": "https://www.youtube.com/@KingsandGenerals"
+        },
+        {
+          "title": "The Silk Roads",
+          "format": "book",
+          "note": "The wide view.",
+          "url": "https://openlibrary.org/works/OL19666939W"
+        },
+        {
+          "title": "The Travels of Marco Polo",
+          "format": "book",
+          "note": "The famous traveller's account.",
+          "url": "https://openlibrary.org/works/OL15584860W"
+        },
+        {
+          "title": "Life Along the Silk Road",
+          "format": "book",
+          "note": "Lives of merchants, monks and soldiers.",
+          "url": "https://openlibrary.org/works/OL12000266W"
+        },
+        {
+          "title": "The History of Byzantium",
+          "format": "podcast",
+          "note": "The eastern Roman story, episode by episode.",
+          "url": "https://thehistoryofbyzantium.com/"
+        },
+        {
+          "title": "International Dunhuang Programme",
+          "format": "article",
+          "note": "Manuscripts and objects from Silk Road sites.",
+          "url": "https://idp.bl.uk/"
+        },
+        {
+          "title": "Internet Medieval Sourcebook",
+          "format": "article",
+          "note": "Fordham's collection of medieval primary sources.",
+          "url": "https://sourcebooks.web.fordham.edu/sbook.asp",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3026,7 +4304,8 @@
         "book",
         "documentary",
         "podcast",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -3038,28 +4317,53 @@
       ],
       "starterPicks": [
         {
-          "title": "Scott Polar Research Institute Museum",
-          "format": "article",
-          "note": "Cambridge archive holding polar expedition journals, gear, and photographs.",
-          "url": "https://www.spri.cam.ac.uk/museum/"
-        },
-        {
-          "title": "Polar exploration overview",
-          "format": "article",
-          "note": "Timeline from Pytheas and Viking voyages to modern Antarctic stations.",
-          "url": "https://en.wikipedia.org/wiki/Polar_exploration"
-        },
-        {
-          "title": "History Time",
-          "format": "video-essay",
-          "note": "Atmospheric, long-form documentaries on forgotten voyages and vanished worlds.",
-          "url": "https://www.youtube.com/@HistoryTime"
-        },
-        {
           "title": "Royal Museums Greenwich",
           "format": "article",
           "note": "Stories of chronometers, navigation breakthroughs, and historic sea journeys.",
           "url": "https://www.rmg.co.uk/"
+        },
+        {
+          "title": "The Worst Journey in the World",
+          "format": "book",
+          "note": "Cherry-Garrard on Scott's last expedition; free.",
+          "url": "https://www.gutenberg.org/ebooks/14363"
+        },
+        {
+          "title": "South",
+          "format": "book",
+          "note": "Shackleton's own account, free.",
+          "url": "https://www.gutenberg.org/ebooks/5199"
+        },
+        {
+          "title": "The Last Place on Earth",
+          "format": "book",
+          "note": "Scott and Amundsen compared.",
+          "url": "https://openlibrary.org/works/OL11334611W"
+        },
+        {
+          "title": "The Ice Master",
+          "format": "book",
+          "note": "The doomed 1913 Karluk voyage.",
+          "url": "https://openlibrary.org/works/OL8571399W"
+        },
+        {
+          "title": "Shackleton Museum",
+          "format": "article",
+          "note": "In Athy, County Kildare.",
+          "url": "https://shackletonmuseum.com/"
+        },
+        {
+          "title": "Cool Antarctica",
+          "format": "article",
+          "note": "Plain guide to Antarctic history and life.",
+          "url": "https://www.coolantarctica.com/"
+        },
+        {
+          "title": "Five Books: polar exploration",
+          "format": "article",
+          "note": "Huntford picks the key reading.",
+          "url": "https://fivebooks.com/best-books/polar-exploration-roland-huntford/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3106,18 +4410,6 @@
       ],
       "starterPicks": [
         {
-          "title": "Cabinet of curiosities overview",
-          "format": "article",
-          "note": "History of Wunderkammern and how private wonder rooms grew into public museums.",
-          "url": "https://en.wikipedia.org/wiki/Cabinet_of_curiosities"
-        },
-        {
-          "title": "Field Museum",
-          "format": "article",
-          "note": "Collections, expedition stories, and natural-history discoveries across Earth's past.",
-          "url": "https://www.fieldmuseum.org/"
-        },
-        {
           "title": "Natural History Museum (London)",
           "format": "article",
           "note": "Iconic botanical plates, mineral specimens, and extinction archives.",
@@ -3128,6 +4420,43 @@
           "format": "essay",
           "note": "High-res scans and stories of eccentric naturalists and historic atlases.",
           "url": "https://publicdomainreview.org/"
+        },
+        {
+          "title": "The Invention of Nature",
+          "format": "book",
+          "note": "Humboldt and how we came to see nature.",
+          "url": "https://openlibrary.org/works/OL17323380W"
+        },
+        {
+          "title": "Dry Store Room No. 1",
+          "format": "book",
+          "note": "Behind the scenes at London's Natural History Museum.",
+          "url": "https://openlibrary.org/works/OL2749228W"
+        },
+        {
+          "title": "Mr. Wilson's Cabinet of Wonder",
+          "format": "book",
+          "note": "A very strange real museum.",
+          "url": "https://openlibrary.org/works/OL2027559W"
+        },
+        {
+          "title": "National Museum of Ireland: Natural History",
+          "format": "article",
+          "note": "Dublin's Victorian \"dead zoo\".",
+          "url": "https://www.museum.ie/en-IE/Museums/Natural-History"
+        },
+        {
+          "title": "Pitt Rivers Museum",
+          "format": "article",
+          "note": "Oxford's dense cabinet-style displays.",
+          "url": "https://www.prm.ox.ac.uk/"
+        },
+        {
+          "title": "Biodiversity Heritage Library",
+          "format": "article",
+          "note": "Free historic natural history books and illustrations.",
+          "url": "https://www.biodiversitylibrary.org/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3161,7 +4490,8 @@
         "book",
         "podcast",
         "essay",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -3185,10 +4515,66 @@
           "url": "https://youarenotsosmart.com/"
         },
         {
-          "title": "Social psychology overview",
+          "title": "Thinking, Fast and Slow",
+          "format": "book",
+          "note": "Two systems of thought and their mistakes.",
+          "url": "https://openlibrary.org/works/OL15992072W"
+        },
+        {
+          "title": "The Man Who Mistook His Wife for a Hat",
+          "format": "book",
+          "note": "Case studies with humanity.",
+          "url": "https://openlibrary.org/works/OL1811898W"
+        },
+        {
+          "title": "Influence",
+          "format": "book",
+          "note": "Why people say yes.",
+          "url": "https://openlibrary.org/works/OL3902892W"
+        },
+        {
+          "title": "Stumbling on Happiness",
+          "format": "book",
+          "note": "Why we guess wrong about our own feelings.",
+          "url": "https://openlibrary.org/works/OL15840192W"
+        },
+        {
+          "title": "Mistakes Were Made (But Not by Me)",
+          "format": "book",
+          "note": "Self-justification explained.",
+          "url": "https://openlibrary.org/works/OL20882195W"
+        },
+        {
+          "title": "BPS Research Digest",
           "format": "article",
-          "note": "Map of core ideas about conformity, attribution, and group behavior.",
-          "url": "https://en.wikipedia.org/wiki/Social_psychology"
+          "note": "New studies summarised by the British Psychological Society.",
+          "url": "https://www.bps.org.uk/research-digest"
+        },
+        {
+          "title": "Association for Psychological Science",
+          "format": "article",
+          "note": "Research news from the field's scientists.",
+          "url": "https://www.psychologicalscience.org/"
+        },
+        {
+          "title": "Speaking of Psychology",
+          "format": "podcast",
+          "note": "The American Psychological Association's interviews.",
+          "url": "https://www.apa.org/news/podcasts/speaking-of-psychology"
+        },
+        {
+          "title": "Noba Project",
+          "format": "article",
+          "note": "Free textbook modules written by researchers.",
+          "url": "https://nobaproject.com/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: psychology",
+          "format": "article",
+          "note": "Psychologists pick their reading.",
+          "url": "https://fivebooks.com/category/science/psychology/",
+          "hub": true
         },
         {
           "title": "Replication crisis in psychology",
@@ -3229,7 +4615,8 @@
         "podcast",
         "book",
         "essay",
-        "newsletter"
+        "newsletter",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -3259,16 +4646,60 @@
           "url": "https://worksinprogress.co/"
         },
         {
-          "title": "Behavioral economics overview",
-          "format": "article",
-          "note": "Core principles, loss aversion, nudges, and key experiments.",
-          "url": "https://en.wikipedia.org/wiki/Behavioral_economics"
+          "title": "Nudge",
+          "format": "book",
+          "note": "How choice design steers people.",
+          "url": "https://openlibrary.org/works/OL3936258W"
         },
         {
-          "title": "Game theory overview",
+          "title": "Misbehaving",
+          "format": "book",
+          "note": "How the field was born.",
+          "url": "https://openlibrary.org/works/OL17940527W"
+        },
+        {
+          "title": "Thinking, Fast and Slow",
+          "format": "book",
+          "note": "The psychology underneath it.",
+          "url": "https://openlibrary.org/works/OL15992072W"
+        },
+        {
+          "title": "Predictably Irrational",
+          "format": "book",
+          "note": "Popular but some of the author's research is disputed.",
+          "url": "https://openlibrary.org/works/OL20366709W"
+        },
+        {
+          "title": "The Undercover Economist",
+          "format": "book",
+          "note": "Everyday economics.",
+          "url": "https://openlibrary.org/works/OL8005105W"
+        },
+        {
+          "title": "The Decision Lab",
           "format": "article",
-          "note": "Classic strategic dilemmas explained conceptually.",
-          "url": "https://en.wikipedia.org/wiki/Game_theory"
+          "note": "Glossary of biases and applications.",
+          "url": "https://thedecisionlab.com/"
+        },
+        {
+          "title": "Behavioral Scientist",
+          "format": "article",
+          "note": "Magazine by and for researchers.",
+          "url": "https://behavioralscientist.org/"
+        },
+        {
+          "title": "BehavioralEconomics.com",
+          "format": "article",
+          "note": "Encyclopedia of concepts and yearly guide with reading.",
+          "url": "https://www.behavioraleconomics.com/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: behavioural economics",
+          "format": "article",
+          "note": "Economists pick their reading.",
+          "url": "https://fivebooks.com/books/behavioural-economics/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3303,7 +4734,8 @@
         "podcast",
         "book",
         "essay",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -3339,10 +4771,54 @@
           "url": "https://aeon.co/"
         },
         {
-          "title": "List of paradoxes",
+          "title": "Sophie's World",
+          "format": "book",
+          "note": "The history of philosophy as a novel.",
+          "url": "https://openlibrary.org/works/OL19671516W"
+        },
+        {
+          "title": "The Problems of Philosophy",
+          "format": "book",
+          "note": "Russell's short classic, free.",
+          "url": "https://www.gutenberg.org/ebooks/5827"
+        },
+        {
+          "title": "Think",
+          "format": "book",
+          "note": "A clear modern introduction.",
+          "url": "https://openlibrary.org/works/OL1807609W"
+        },
+        {
+          "title": "What Does It All Mean?",
+          "format": "book",
+          "note": "Nine questions in under 100 pages.",
+          "url": "https://openlibrary.org/works/OL2901922W"
+        },
+        {
+          "title": "Internet Encyclopedia of Philosophy",
           "format": "article",
-          "note": "A classic rabbit hole of logic, probability, and identity puzzles.",
-          "url": "https://en.wikipedia.org/wiki/List_of_paradoxes"
+          "note": "Peer-reviewed and easier than Stanford.",
+          "url": "https://iep.utm.edu/"
+        },
+        {
+          "title": "Wireless Philosophy",
+          "format": "video-essay",
+          "note": "Short lessons by philosophy lecturers.",
+          "url": "https://www.youtube.com/@WirelessPhilosophy"
+        },
+        {
+          "title": "Daily Nous",
+          "format": "article",
+          "note": "The profession's news site, linking to much more.",
+          "url": "https://dailynous.com/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: philosophy",
+          "format": "article",
+          "note": "Philosophers pick their reading.",
+          "url": "https://fivebooks.com/category/philosophy/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3405,16 +4881,60 @@
           "url": "https://www.youtube.com/@NativLang"
         },
         {
-          "title": "Omniglot",
-          "format": "article",
-          "note": "Enormous reference encyclopedia of writing systems, alphabets, and phrases.",
-          "url": "https://omniglot.com/"
-        },
-        {
           "title": "Etymonline",
           "format": "article",
           "note": "Addictive search engine for tracing English word histories back millennia.",
           "url": "https://www.etymonline.com/"
+        },
+        {
+          "title": "The Language Instinct",
+          "format": "book",
+          "note": "The case that language is innate.",
+          "url": "https://openlibrary.org/works/OL477832W"
+        },
+        {
+          "title": "Through the Language Glass",
+          "format": "book",
+          "note": "Does your language shape your thought?",
+          "url": "https://openlibrary.org/works/OL15413083W"
+        },
+        {
+          "title": "The Unfolding of Language",
+          "format": "book",
+          "note": "How languages change.",
+          "url": "https://openlibrary.org/works/OL5738437W"
+        },
+        {
+          "title": "RobWords",
+          "format": "video-essay",
+          "note": "Word histories with good humour.",
+          "url": "https://www.youtube.com/@RobWords"
+        },
+        {
+          "title": "Teanglann.ie",
+          "format": "article",
+          "note": "Irish dictionaries and pronunciation.",
+          "url": "https://www.teanglann.ie/en/"
+        },
+        {
+          "title": "Logainm.ie",
+          "format": "article",
+          "note": "Where Irish placenames come from.",
+          "url": "https://www.logainm.ie/en/"
+        },
+        {
+          "title": "Glottolog",
+          "format": "article",
+          "note": "Catalogue of the world's languages with references.",
+          "url": "https://glottolog.org/",
+          "hub": true
+        },
+        {
+          "title": "Five Books: linguistics",
+          "format": "article",
+          "note": "Linguists pick their reading.",
+          "url": "https://fivebooks.com/category/nonfiction-books/linguistics/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3449,7 +4969,8 @@
         "podcast",
         "documentary",
         "book",
-        "video-essay"
+        "video-essay",
+        "article"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -3460,12 +4981,6 @@
         "How former members rebuild identity after leaving"
       ],
       "starterPicks": [
-        {
-          "title": "Cult overview",
-          "format": "article",
-          "note": "Sociological history, definitions, and debates around studying new religious movements.",
-          "url": "https://en.wikipedia.org/wiki/Cult"
-        },
         {
           "title": "Oh No, Ross and Carrie!",
           "format": "podcast",
@@ -3483,6 +4998,37 @@
           "format": "podcast",
           "note": "Insightful episodes unpacking motivated reasoning and why minds resist correction.",
           "url": "https://youarenotsosmart.com/"
+        },
+        {
+          "title": "Combating Cult Mind Control",
+          "format": "book",
+          "note": "A former member's model of control.",
+          "url": "https://openlibrary.org/works/OL4475504W"
+        },
+        {
+          "title": "Thought Reform and the Psychology of Totalism",
+          "format": "book",
+          "note": "The classic study of coercive persuasion.",
+          "url": "https://openlibrary.org/works/OL15241904W"
+        },
+        {
+          "title": "Cultish",
+          "format": "book",
+          "note": "The language groups use.",
+          "url": "https://openlibrary.org/works/OL24252805W"
+        },
+        {
+          "title": "Alternative Considerations of Jonestown",
+          "format": "article",
+          "note": "San Diego State's primary source archive.",
+          "url": "https://jonestown.sdsu.edu/"
+        },
+        {
+          "title": "International Cultic Studies Association",
+          "format": "article",
+          "note": "Research, support and reading lists.",
+          "url": "https://www.icsahome.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3515,7 +5061,8 @@
         "video-essay",
         "essay",
         "podcast",
-        "article"
+        "article",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -3527,28 +5074,78 @@
       ],
       "starterPicks": [
         {
-          "title": "Propaganda overview",
-          "format": "article",
-          "note": "Historical origins, persuasive techniques, and modern digital adaptations.",
-          "url": "https://en.wikipedia.org/wiki/Propaganda"
-        },
-        {
           "title": "ProPublica",
           "format": "essay",
           "note": "Exemplary long-form investigative journalism illuminating how power and media operate.",
           "url": "https://www.propublica.org/"
         },
         {
-          "title": "Poynter Institute",
-          "format": "article",
-          "note": "Practical guides to media literacy, verification, and spotting manipulation.",
-          "url": "https://www.poynter.org/"
-        },
-        {
           "title": "You Must Remember This",
           "format": "podcast",
           "note": "Masterful storytelling dissecting Hollywood myths, PR machines, and buried scandals.",
           "url": "https://www.youmustrememberthispodcast.com/"
+        },
+        {
+          "title": "Propaganda (The Formation of Men's Attitudes)",
+          "format": "book",
+          "note": "The deep classic.",
+          "url": "https://openlibrary.org/works/OL1985884W"
+        },
+        {
+          "title": "Manufacturing Consent",
+          "format": "book",
+          "note": "The influential critique of news media.",
+          "url": "https://openlibrary.org/works/OL31013W"
+        },
+        {
+          "title": "Amusing Ourselves to Death",
+          "format": "book",
+          "note": "What TV did to public talk.",
+          "url": "https://openlibrary.org/works/OL137916W"
+        },
+        {
+          "title": "How to Lie with Statistics",
+          "format": "book",
+          "note": "Spotting tricks with numbers.",
+          "url": "https://openlibrary.org/works/OL2975846W"
+        },
+        {
+          "title": "TheJournal FactCheck",
+          "format": "article",
+          "note": "Irish fact-checking.",
+          "url": "https://www.thejournal.ie/factcheck/news/"
+        },
+        {
+          "title": "Full Fact",
+          "format": "article",
+          "note": "UK fact-checking charity with guides.",
+          "url": "https://fullfact.org/"
+        },
+        {
+          "title": "Bellingcat",
+          "format": "article",
+          "note": "Open-source investigations that show their methods.",
+          "url": "https://www.bellingcat.com/"
+        },
+        {
+          "title": "On the Media",
+          "format": "podcast",
+          "note": "How news gets made.",
+          "url": "https://www.wnycstudios.org/podcasts/otm"
+        },
+        {
+          "title": "Be Media Smart",
+          "format": "article",
+          "note": "Ireland's media literacy campaign with resources.",
+          "url": "https://www.bemediasmart.ie/",
+          "hub": true
+        },
+        {
+          "title": "Bellingcat Online Investigation Toolkit",
+          "format": "article",
+          "note": "Directory of verification tools and guides.",
+          "url": "https://bellingcat.gitbook.io/toolkit",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3607,10 +5204,41 @@
           "url": "https://99percentinvisible.org/"
         },
         {
-          "title": "Cultural anthropology overview",
+          "title": "Purity and Danger",
+          "format": "book",
+          "note": "Why societies call things dirty.",
+          "url": "https://openlibrary.org/works/OL11018244W"
+        },
+        {
+          "title": "The Ritual Process",
+          "format": "book",
+          "note": "Rites of passage and liminality.",
+          "url": "https://openlibrary.org/works/OL1387332W"
+        },
+        {
+          "title": "Watching the English",
+          "format": "book",
+          "note": "Everyday rules, observed with wit.",
+          "url": "https://openlibrary.org/works/OL17031918W"
+        },
+        {
+          "title": "Open Encyclopedia of Anthropology",
           "format": "article",
-          "note": "Core concepts from ethnography and kinship to ritual and symbolism.",
-          "url": "https://en.wikipedia.org/wiki/Cultural_anthropology"
+          "note": "Referenced entries by anthropologists.",
+          "url": "https://www.anthroencyclopedia.com/"
+        },
+        {
+          "title": "Royal Anthropological Institute",
+          "format": "article",
+          "note": "Talks, film and education.",
+          "url": "https://therai.org.uk/"
+        },
+        {
+          "title": "Human Relations Area Files",
+          "format": "article",
+          "note": "Yale's cross-cultural database and teaching material.",
+          "url": "https://hraf.yale.edu/",
+          "hub": true
         },
         {
           "title": "r/AskAnthropology",
@@ -3651,7 +5279,8 @@
         "video-essay",
         "essay",
         "book",
-        "article"
+        "article",
+        "podcast"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -3669,22 +5298,71 @@
           "url": "https://www.youtube.com/@3blue1brown"
         },
         {
-          "title": "Santa Fe Institute",
-          "format": "article",
-          "note": "Research hub dedicated to complex adaptive systems from brains to economies.",
-          "url": "https://www.santafe.edu/"
-        },
-        {
           "title": "Primer",
           "format": "video-essay",
           "note": "Charming simulations illustrating evolution, game theory, and emergent systems.",
           "url": "https://www.youtube.com/@PrimerBlobs"
         },
         {
-          "title": "Information theory overview",
+          "title": "Thinking in Systems",
+          "format": "book",
+          "note": "The best first book on feedback and systems.",
+          "url": "https://openlibrary.org/works/OL3737036W"
+        },
+        {
+          "title": "The Information",
+          "format": "book",
+          "note": "A history of information itself.",
+          "url": "https://openlibrary.org/works/OL15586927W"
+        },
+        {
+          "title": "Gödel, Escher, Bach",
+          "format": "book",
+          "note": "Loops, logic and minds.",
+          "url": "https://openlibrary.org/works/OL716850W"
+        },
+        {
+          "title": "Chaos",
+          "format": "book",
+          "note": "How chaos theory emerged.",
+          "url": "https://openlibrary.org/works/OL15899W"
+        },
+        {
+          "title": "Veritasium",
+          "format": "video-essay",
+          "note": "Maths and systems ideas made visual.",
+          "url": "https://www.youtube.com/@veritasium"
+        },
+        {
+          "title": "Complexity Explorer",
           "format": "article",
-          "note": "Foundations of entropy, coding, noise, and digital communication.",
-          "url": "https://en.wikipedia.org/wiki/Information_theory"
+          "note": "Santa Fe Institute's free courses.",
+          "url": "https://www.complexityexplorer.org/"
+        },
+        {
+          "title": "Donella Meadows Project",
+          "format": "article",
+          "note": "Essays including \"Leverage Points\".",
+          "url": "https://donellameadows.org/"
+        },
+        {
+          "title": "Complexity (Santa Fe Institute)",
+          "format": "podcast",
+          "note": "Researchers on complex systems.",
+          "url": "https://complexity.simplecast.com/"
+        },
+        {
+          "title": "The Systems Thinker",
+          "format": "article",
+          "note": "Archive of practical articles.",
+          "url": "https://thesystemsthinker.com/"
+        },
+        {
+          "title": "Quanta Magazine: complexity",
+          "format": "article",
+          "note": "Reporting that links the underlying papers.",
+          "url": "https://www.quantamagazine.org/tag/complexity/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3719,7 +5397,9 @@
         "newsletter",
         "podcast",
         "essay",
-        "video-essay"
+        "video-essay",
+        "article",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -3730,12 +5410,6 @@
         "Governance, open weights, and global competition over compute"
       ],
       "starterPicks": [
-        {
-          "title": "AI ethics overview",
-          "format": "article",
-          "note": "Core debates spanning fairness, transparency, labor, safety, and accountability.",
-          "url": "https://en.wikipedia.org/wiki/AI_ethics"
-        },
         {
           "title": "Computerphile",
           "format": "video-essay",
@@ -3753,6 +5427,62 @@
           "format": "podcast",
           "note": "Deep conversations with researchers on intelligence, computation, and society.",
           "url": "https://preposterousuniverse.com/podcast/"
+        },
+        {
+          "title": "The Alignment Problem",
+          "format": "book",
+          "note": "Getting machines to do what we mean.",
+          "url": "https://openlibrary.org/works/OL20781447W"
+        },
+        {
+          "title": "Weapons of Math Destruction",
+          "format": "book",
+          "note": "Harm from algorithms today.",
+          "url": "https://openlibrary.org/works/OL17840708W"
+        },
+        {
+          "title": "Atlas of AI",
+          "format": "book",
+          "note": "The material and labour costs.",
+          "url": "https://openlibrary.org/works/OL21659515W"
+        },
+        {
+          "title": "Human Compatible",
+          "format": "book",
+          "note": "A leading researcher on control.",
+          "url": "https://openlibrary.org/works/OL20492448W"
+        },
+        {
+          "title": "Superintelligence",
+          "format": "book",
+          "note": "The influential long-term risk argument.",
+          "url": "https://openlibrary.org/works/OL17319280W"
+        },
+        {
+          "title": "Ada Lovelace Institute",
+          "format": "article",
+          "note": "Independent research on AI and society.",
+          "url": "https://www.adalovelaceinstitute.org/"
+        },
+        {
+          "title": "AI Now Institute",
+          "format": "article",
+          "note": "Policy research on power and accountability.",
+          "url": "https://ainowinstitute.org/"
+        },
+        {
+          "title": "Stanford Encyclopedia: ethics of AI",
+          "format": "article",
+          "note": "Survey with a large bibliography.",
+          "url": "https://plato.stanford.edu/entries/ethics-ai/",
+          "hub": true
+        },
+        {
+          "title": "AISafety.info",
+          "format": "article",
+          "note": "Q&A that links into the wider literature.",
+          "url": "https://aisafety.info/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3787,7 +5517,9 @@
         "video-essay",
         "book",
         "documentary",
-        "newsletter"
+        "newsletter",
+        "article",
+        "podcast"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -3811,22 +5543,41 @@
           "url": "https://www.youtube.com/@StewartHicks"
         },
         {
-          "title": "Dami Lee",
-          "format": "video-essay",
-          "note": "Thoughtful explorations of architecture, sci-fi cities, and how spaces shape mood.",
-          "url": "https://www.youtube.com/@DamiLeeArch"
-        },
-        {
           "title": "99% Invisible",
           "format": "podcast",
           "note": "Classic design podcast uncovering the stories behind everyday spaces and buildings.",
           "url": "https://99percentinvisible.org/"
         },
         {
-          "title": "Architectural style guide",
+          "title": "The Architecture of Happiness",
+          "format": "book",
+          "note": "Why buildings affect mood.",
+          "url": "https://openlibrary.org/works/OL107927W"
+        },
+        {
+          "title": "101 Things I Learned in Architecture School",
+          "format": "book",
+          "note": "Design basics in small bites.",
+          "url": "https://openlibrary.org/works/OL17810345W"
+        },
+        {
+          "title": "How Buildings Learn",
+          "format": "book",
+          "note": "What happens after the architect leaves.",
+          "url": "https://openlibrary.org/works/OL823146W"
+        },
+        {
+          "title": "Royal Institute of the Architects of Ireland",
           "format": "article",
-          "note": "Historical overview from classical orders to modernist and contemporary movements.",
-          "url": "https://en.wikipedia.org/wiki/Architectural_style"
+          "note": "Irish awards and public guides.",
+          "url": "https://www.riai.ie/"
+        },
+        {
+          "title": "Archiseek",
+          "format": "article",
+          "note": "Irish buildings, built and unbuilt, to browse.",
+          "url": "https://www.archiseek.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -3864,7 +5615,9 @@
         "video-essay",
         "podcast",
         "documentary",
-        "live-feed"
+        "live-feed",
+        "article",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -3898,6 +5651,31 @@
           "format": "video-essay",
           "note": "Crisp visual explainers on supersonic flight, jet engines, and aerospace limits.",
           "url": "https://www.youtube.com/@RealEngineering"
+        },
+        {
+          "title": "The Wright Brothers",
+          "format": "book",
+          "note": "How flight was cracked.",
+          "url": "https://openlibrary.org/works/OL17077409W"
+        },
+        {
+          "title": "Skyfaring",
+          "format": "book",
+          "note": "A pilot on the wonder of flying.",
+          "url": "https://openlibrary.org/works/OL20003781W"
+        },
+        {
+          "title": "Irish Aviation Authority",
+          "format": "article",
+          "note": "The Irish regulator.",
+          "url": "https://www.iaa.ie/"
+        },
+        {
+          "title": "SKYbrary",
+          "format": "article",
+          "note": "Aviation safety encyclopedia with linked reports.",
+          "url": "https://skybrary.aero/",
+          "hub": true
         },
         {
           "title": "r/aviation",
@@ -3937,7 +5715,9 @@
         "video-essay",
         "podcast",
         "book",
-        "newsletter"
+        "newsletter",
+        "article",
+        "essay"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -3973,10 +5753,29 @@
           "url": "https://www.construction-physics.com/"
         },
         {
-          "title": "Transit map design",
+          "title": "The Death and Life of Great American Cities",
+          "format": "book",
+          "note": "The book that changed city thinking.",
+          "url": "https://openlibrary.org/works/OL93641W"
+        },
+        {
+          "title": "Walkable City",
+          "format": "book",
+          "note": "What makes streets people use.",
+          "url": "https://openlibrary.org/works/OL16654441W"
+        },
+        {
+          "title": "City Beautiful",
+          "format": "video-essay",
+          "note": "A planning lecturer explains cities.",
+          "url": "https://www.youtube.com/@CityBeautiful"
+        },
+        {
+          "title": "Streetsblog",
           "format": "article",
-          "note": "How Harry Beck's schematic Tube map reshaped visual information design.",
-          "url": "https://en.wikipedia.org/wiki/Transit_map"
+          "note": "Daily transport news with a round-up of links.",
+          "url": "https://usa.streetsblog.org/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -4012,7 +5811,8 @@
         "video-essay",
         "article",
         "community",
-        "documentary"
+        "documentary",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -4036,16 +5836,42 @@
           "url": "https://www.youtube.com/@GeoffMarshall"
         },
         {
-          "title": "DownieLive",
-          "format": "video-essay",
-          "note": "Cozy travel documentaries riding classic, unusual, and long-haul trains.",
-          "url": "https://www.youtube.com/@DownieLive"
+          "title": "The Great Railway Bazaar",
+          "format": "book",
+          "note": "The classic train travel book.",
+          "url": "https://openlibrary.org/works/OL37643W"
         },
         {
-          "title": "High-speed rail overview",
+          "title": "Blood, Iron and Gold",
+          "format": "book",
+          "note": "How railways changed the world.",
+          "url": "https://openlibrary.org/works/OL15326603W"
+        },
+        {
+          "title": "The Railway Journey",
+          "format": "book",
+          "note": "How trains changed our sense of time and space.",
+          "url": "https://openlibrary.org/works/OL9519699W"
+        },
+        {
+          "title": "Irish Railway Record Society",
           "format": "article",
-          "note": "Global map of bullet train networks, speeds, and engineering milestones.",
-          "url": "https://en.wikipedia.org/wiki/High-speed_rail"
+          "note": "Ireland's railway history society and library.",
+          "url": "https://irrs.ie/"
+        },
+        {
+          "title": "International Railway Journal",
+          "format": "article",
+          "note": "World rail projects.",
+          "url": "https://www.railjournal.com/",
+          "hub": true
+        },
+        {
+          "title": "Donegal Railway Heritage Centre",
+          "format": "article",
+          "note": "The county's lost narrow gauge lines.",
+          "url": "https://www.donegalrailway.com/",
+          "hub": true
         },
         {
           "title": "r/trains",
@@ -4085,7 +5911,10 @@
         "video-essay",
         "film",
         "podcast",
-        "book"
+        "book",
+        "article",
+        "community",
+        "essay"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -4103,28 +5932,48 @@
           "url": "https://www.youtube.com/@EveryFrameaPainting"
         },
         {
-          "title": "Letterboxd",
-          "format": "community",
-          "note": "Curated watchlists, niche subgenre lists, and thoughtful film essays.",
-          "url": "https://letterboxd.com/"
-        },
-        {
           "title": "British Film Institute (BFI)",
           "format": "article",
           "note": "Curated canons, movement guides, and deep archival essays on world cinema.",
           "url": "https://www.bfi.org.uk/"
         },
         {
-          "title": "MUBI Notebook",
-          "format": "essay",
-          "note": "Sharp, international film criticism, festival dispatches, and director retrospectives.",
-          "url": "https://mubi.com/en/notebook"
-        },
-        {
           "title": "Blank Check",
           "format": "podcast",
           "note": "Deep-dive podcast exploring directors' filmographies and Hollywood context.",
           "url": "https://www.blankcheckpod.com/"
+        },
+        {
+          "title": "Film Art",
+          "format": "book",
+          "note": "The standard textbook on how films work.",
+          "url": "https://openlibrary.org/works/OL10665037W"
+        },
+        {
+          "title": "In the Blink of an Eye",
+          "format": "book",
+          "note": "A master editor on cutting.",
+          "url": "https://openlibrary.org/works/OL2973051W"
+        },
+        {
+          "title": "Irish Film Institute",
+          "format": "article",
+          "note": "Irish cinema programme and archive.",
+          "url": "https://ifi.ie/"
+        },
+        {
+          "title": "David Bordwell's website on cinema",
+          "format": "article",
+          "note": "Years of essays with references.",
+          "url": "https://www.davidbordwell.net/blog/",
+          "hub": true
+        },
+        {
+          "title": "Sight and Sound: greatest films",
+          "format": "article",
+          "note": "The critics' poll as a watch list.",
+          "url": "https://www.bfi.org.uk/sight-and-sound/greatest-films-all-time",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -4190,10 +6039,35 @@
           "url": "https://typographica.org/"
         },
         {
-          "title": "Typography overview",
+          "title": "The Elements of Typographic Style",
+          "format": "book",
+          "note": "The reference.",
+          "url": "https://openlibrary.org/works/OL854086W"
+        },
+        {
+          "title": "Thinking with Type",
+          "format": "book",
+          "note": "The friendly textbook.",
+          "url": "https://openlibrary.org/works/OL2969855W"
+        },
+        {
+          "title": "Just My Type",
+          "format": "book",
+          "note": "Stories of famous fonts.",
+          "url": "https://openlibrary.org/works/OL19984777W"
+        },
+        {
+          "title": "Practical Typography",
           "format": "article",
-          "note": "Anatomy of letterforms, historical eras, and core legibility concepts.",
-          "url": "https://en.wikipedia.org/wiki/Typography"
+          "note": "Matthew Butterick's free online book.",
+          "url": "https://practicaltypography.com/"
+        },
+        {
+          "title": "Google Fonts Knowledge",
+          "format": "article",
+          "note": "Lessons and a glossary.",
+          "url": "https://fonts.google.com/knowledge",
+          "hub": true
         },
         {
           "title": "r/typography",
@@ -4253,22 +6127,48 @@
           "url": "https://www.davidrumsey.com/"
         },
         {
-          "title": "OpenStreetMap",
-          "format": "live-feed",
-          "note": "Collaborative open map of the entire world down to individual trails.",
-          "url": "https://www.openstreetmap.org/"
-        },
-        {
           "title": "Map Men (Jay Foreman)",
           "format": "video-essay",
           "note": "Laugh-out-loud, deeply informative episodes on bizarre borders and mapping flaws.",
           "url": "https://www.youtube.com/@MapMen"
         },
         {
-          "title": "Transit Maps",
+          "title": "A History of the World in Twelve Maps",
+          "format": "book",
+          "note": "What maps reveal about their makers.",
+          "url": "https://openlibrary.org/works/OL19972485W"
+        },
+        {
+          "title": "On the Map",
+          "format": "book",
+          "note": "A lively history.",
+          "url": "https://openlibrary.org/works/OL19667916W"
+        },
+        {
+          "title": "Logainm.ie",
           "format": "article",
-          "note": "Visual history and commentary on schematic mapping and wayfinding.",
-          "url": "https://transitmap.net/"
+          "note": "Irish placenames and their sources.",
+          "url": "https://www.logainm.ie/en/"
+        },
+        {
+          "title": "Tailte Éireann maps",
+          "format": "article",
+          "note": "Ireland's national mapping body.",
+          "url": "https://www.tailte.ie/"
+        },
+        {
+          "title": "The History of Cartography",
+          "format": "article",
+          "note": "Chicago's multi-volume work, early volumes free.",
+          "url": "https://press.uchicago.edu/books/HOC/index.html",
+          "hub": true
+        },
+        {
+          "title": "Map History",
+          "format": "article",
+          "note": "The gateway to map history on the web.",
+          "url": "https://www.maphistory.info/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -4306,7 +6206,11 @@
         "podcast",
         "video-essay",
         "documentary",
-        "article"
+        "article",
+        "book",
+        "community",
+        "essay",
+        "live-feed"
       ],
       "cadence": "timeless",
       "rabbitHoles": [
@@ -4336,16 +6240,35 @@
           "url": "https://www.youtube.com/@TrashTheory"
         },
         {
-          "title": "Every Noise at Once",
-          "format": "live-feed",
-          "note": "Interactive scatter map of thousands of musical micro-genres with previews.",
-          "url": "https://everynoise.com/"
+          "title": "This Is Your Brain on Music",
+          "format": "book",
+          "note": "Why music works on us.",
+          "url": "https://openlibrary.org/works/OL7952954W"
         },
         {
-          "title": "Rate Your Music",
-          "format": "community",
-          "note": "Genre trees and year-by-year charts for discovering niche scenes.",
-          "url": "https://rateyourmusic.com/"
+          "title": "How Music Works",
+          "format": "book",
+          "note": "Making, selling and hearing music.",
+          "url": "https://openlibrary.org/works/OL17068219W"
+        },
+        {
+          "title": "Irish Traditional Music Archive",
+          "format": "article",
+          "note": "Free recordings and scores.",
+          "url": "https://www.itma.ie/"
+        },
+        {
+          "title": "A History of Rock Music in 500 Songs",
+          "format": "podcast",
+          "note": "Deeply researched, with sources.",
+          "url": "https://500songs.com/"
+        },
+        {
+          "title": "Ishkur's Guide to Electronic Music",
+          "format": "article",
+          "note": "Interactive map of genres to explore.",
+          "url": "https://music.ishkur.com/",
+          "hub": true
         }
       ],
       "relatedInterests": [
@@ -4380,7 +6303,8 @@
         "video-essay",
         "documentary",
         "article",
-        "community"
+        "community",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -4414,6 +6338,31 @@
           "format": "article",
           "note": "Postmortems, level-design breakdowns, and technical craft essays from creators.",
           "url": "https://www.gamedeveloper.com/"
+        },
+        {
+          "title": "The Art of Game Design",
+          "format": "book",
+          "note": "The broad design textbook.",
+          "url": "https://openlibrary.org/works/OL13618121W"
+        },
+        {
+          "title": "Theory of Fun for Game Design",
+          "format": "book",
+          "note": "What makes games fun.",
+          "url": "https://openlibrary.org/works/OL8955085W"
+        },
+        {
+          "title": "Game Maker's Toolkit",
+          "format": "video-essay",
+          "note": "Design analysis.",
+          "url": "https://www.youtube.com/@GMTK"
+        },
+        {
+          "title": "The Cutting Room Floor",
+          "format": "article",
+          "note": "Wiki of unused content, with sources.",
+          "url": "https://tcrf.net/",
+          "hub": true
         },
         {
           "title": "r/gamedesign",
@@ -4454,7 +6403,8 @@
         "video-essay",
         "film",
         "community",
-        "article"
+        "article",
+        "book"
       ],
       "cadence": "news-driven",
       "rabbitHoles": [
@@ -4478,10 +6428,41 @@
           "url": "https://www.sakugabooru.com/"
         },
         {
-          "title": "History of anime overview",
+          "title": "The Anime Encyclopedia",
+          "format": "book",
+          "note": "The big reference.",
+          "url": "https://openlibrary.org/works/OL2702640W"
+        },
+        {
+          "title": "Starting Point",
+          "format": "book",
+          "note": "Essays and interviews from 1979 to 1996.",
+          "url": "https://openlibrary.org/works/OL17412520W"
+        },
+        {
+          "title": "The Illusion of Life",
+          "format": "book",
+          "note": "Disney animators on the craft.",
+          "url": "https://openlibrary.org/works/OL2924610W"
+        },
+        {
+          "title": "Anime News Network",
           "format": "article",
-          "note": "From early silent shorts and Osamu Tezuka to modern international studios.",
-          "url": "https://en.wikipedia.org/wiki/History_of_anime"
+          "note": "News and a large encyclopedia.",
+          "url": "https://www.animenewsnetwork.com/"
+        },
+        {
+          "title": "Animation Obsessive",
+          "format": "article",
+          "note": "Researched history of animation worldwide.",
+          "url": "https://animationobsessive.substack.com/"
+        },
+        {
+          "title": "AniList",
+          "format": "article",
+          "note": "Database and recommendations to find the next series.",
+          "url": "https://anilist.co/",
+          "hub": true
         },
         {
           "title": "r/anime",
@@ -4546,16 +6527,42 @@
           "url": "https://fashionhistory.fitnyc.edu/"
         },
         {
-          "title": "V&A Fashion Collections",
-          "format": "article",
-          "note": "Victoria and Albert Museum archive spanning centuries of global dress and textiles.",
-          "url": "https://www.vam.ac.uk/collections/fashion"
-        },
-        {
           "title": "Bernadette Banner",
           "format": "video-essay",
           "note": "Meticulous, soothing explorations of historical garment construction and sewing craft.",
           "url": "https://www.youtube.com/@BernadetteBanner"
+        },
+        {
+          "title": "The Fabric of Civilization",
+          "format": "book",
+          "note": "How textiles made the world.",
+          "url": "https://openlibrary.org/works/OL21910338W"
+        },
+        {
+          "title": "Worn (A People's History of Clothing)",
+          "format": "book",
+          "note": "Fibres and who makes them.",
+          "url": "https://openlibrary.org/works/OL25443287W"
+        },
+        {
+          "title": "National Museum of Ireland: The Way We Wore",
+          "format": "article",
+          "note": "Irish clothing and jewellery at Collins Barracks.",
+          "url": "https://www.museum.ie/en-IE/Museums/Decorative-Arts-History"
+        },
+        {
+          "title": "The Met Costume Institute timeline",
+          "format": "article",
+          "note": "Heilbrunn essays with further reading.",
+          "url": "https://www.metmuseum.org/toah/",
+          "hub": true
+        },
+        {
+          "title": "The Costume Society",
+          "format": "article",
+          "note": "British society for dress history, with resources.",
+          "url": "https://costumesociety.org.uk/",
+          "hub": true
         },
         {
           "title": "r/fashionhistory",
@@ -4626,10 +6633,35 @@
           "url": "https://www.youtube.com/@The8BitGuy"
         },
         {
-          "title": "Retrofuturism overview",
+          "title": "The Victorian Internet",
+          "format": "book",
+          "note": "The telegraph as the first network.",
+          "url": "https://openlibrary.org/works/OL1906743W"
+        },
+        {
+          "title": "Where's My Flying Car?",
+          "format": "book",
+          "note": "Why the promised future didn't arrive.",
+          "url": "https://openlibrary.org/works/OL25190572W"
+        },
+        {
+          "title": "The Soul of a New Machine",
+          "format": "book",
+          "note": "Computer building in the late 1970s.",
+          "url": "https://openlibrary.org/works/OL98218W"
+        },
+        {
+          "title": "Paleofuture",
           "format": "article",
-          "note": "How past eras envisioned the future—and how modern designers remix those visions.",
-          "url": "https://en.wikipedia.org/wiki/Retrofuturism"
+          "note": "Matt Novak on past visions of the future.",
+          "url": "https://paleofuture.com/"
+        },
+        {
+          "title": "World Radio History",
+          "format": "article",
+          "note": "Scanned archive of electronics magazines.",
+          "url": "https://www.worldradiohistory.com/",
+          "hub": true
         },
         {
           "title": "r/RetroFuturism",

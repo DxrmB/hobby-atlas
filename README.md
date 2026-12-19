@@ -12,7 +12,7 @@ Local-first catalog of **945 active hobbies** across 8 domains and **64 passive 
 - **Compare**: Select up to 4 hobbies (`⇄`) for side-by-side comparison across cost, venue needs, setup, session length, load, and gear.
 - **Match Quiz**: Client-side weighted scorer (eight questions, including whether you want a daily-life skill) with rejection feedback and direct top-3 comparison.
 - **My Bench**: Calm overview of your active rotation, shortlisted and tried hobbies, related suggestions, recent sessions, and a gentle 12-week activity strip.
-- **Interests**: Passive curiosity browser with 64 topics across 6 themes, 296 multi-format starter picks, follow/curious/dismiss tracking, notes, bookmarkable **Queue**, and cross-links to active hobbies.
+- **Interests**: Passive curiosity browser with 64 topics across 6 themes, 608 multi-format starter picks (at least 8 reputable sources per interest, 12 for the deeper ones, each with a “More sources” link), follow/curious/dismiss tracking, notes, bookmarkable **Queue**, and cross-links to active hobbies.
 - **Local Data & Backup**: Download or file-import JSON backups. Imports are checked before they replace anything, and Reset asks first.
 
 ## Planned
