@@ -18,7 +18,7 @@ Local-first catalog of **942 active hobbies** across 8 domains and **64 passive 
 ## Planned
 See [ROADMAP.md](ROADMAP.md).
 - **Proper beginner guides**: every hobby gets one from a person or organisation with a real reputation in that hobby; advice fact-checked one domain at a time.
-- **Daily-life skills**: a prominent one-tap filter and badge for hobbies that help in everyday life.
+- **Daily-life skills**: a prominent one-tap filter, badge and Match Quiz question for hobbies that help in everyday life.
 
 ## Run Locally
 ```bash

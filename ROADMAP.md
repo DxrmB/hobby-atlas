@@ -25,4 +25,5 @@ Living plan for **Hobby Atlas**.
 ## Planned Feature: Daily-Life Skills
 - A **"Daily-life skill" label and filter on hobbies**, not a third category. Interests stay separate.
 - It must be **very noticeable and easy to filter**: a one-tap button on Explore (not buried in the filter drawer) and a visible badge on cards and hobby pages.
+- **In the Match Quiz**: ask "Do you want your hobby to be practical in daily life?"
 - Label existing hobbies first (e.g. touch typing). Small new skill entries (e.g. bottle flipping) are an exception to the pause on new hobbies.
