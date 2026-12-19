@@ -18,7 +18,7 @@ Living plan for **Hobby Atlas**.
 ## Next Milestones
 In order:
 1. **Daily-life skills** (below): draft the list for Charlie to check, then build the label, button and quiz question.
-2. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: add a guide that meets the link standard, fact-check the advice, starting with hobbies Charlie would actually try. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
+2. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: add a guide that meets the link standard, fact-check the advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
 3. **Expand `location` metadata** for remaining venue, park and club hobbies.
 4. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
 5. **Link health check** every so often; remove dead links.
