@@ -20,6 +20,9 @@ VALID_DOMAINS = {
     "Visual, Audio & Expression",
     "Food, Home & Practical",
 }
+# Domains where every hobby has a beginner guide; Reddit and Wikipedia do not count.
+GUIDE_COMPLETE_DOMAINS = {"Food, Home & Practical"}
+NOT_A_GUIDE = re.compile(r"^https?://([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)/", re.I)
 VALID_SETTINGS = {"on-screen", "indoors", "outdoors", "hybrid"}
 VALID_SOCIAL = {"solo", "either", "group"}
 VALID_COSTS = {"free", "low", "moderate", "high"}
@@ -101,6 +104,10 @@ def main():
             if u in seen_urls:
                 errors.append(f"{hid}: duplicate resource URL '{u}'")
             seen_urls.add(u)
+        if h.get("domain") in GUIDE_COMPLETE_DOMAINS and all(
+            NOT_A_GUIDE.match(str(res.get("url", ""))) for res in h.get("resources", [])
+        ):
+            errors.append(f"{hid}: {h['domain']} hobbies need a beginner guide")
         if "dailyLife" in h and h["dailyLife"] is not True:
             errors.append(f"{hid}: dailyLife must be true or omitted")
         if "costBreakdown" in h:

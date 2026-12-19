@@ -10738,6 +10738,10 @@
     ],
     "resources": [
       {
+        "label": "Serious Eats: Simple vinaigrette",
+        "url": "https://www.seriouseats.com/simple-vinaigrette-recipe"
+      },
+      {
         "label": "Serious Eats Food Lab",
         "url": "https://www.seriouseats.com/the-food-lab-5118015"
       },
@@ -10813,8 +10817,8 @@
     ],
     "resources": [
       {
-        "label": "Serious Eats Knife Skills",
-        "url": "https://www.seriouseats.com/knife-skills-5118011"
+        "label": "America's Test Kitchen: Using your chef's knife",
+        "url": "https://www.americastestkitchen.com/articles/1362-a-guide-to-using-your-chef-s-knife"
       },
       {
         "label": "r/chefknives",
@@ -10962,6 +10966,10 @@
       "Flour, water, salt, yeast, digital scale"
     ],
     "resources": [
+      {
+        "label": "King Arthur Baking: No-knead crusty white bread",
+        "url": "https://www.kingarthurbaking.com/recipes/no-knead-crusty-white-bread-recipe"
+      },
       {
         "label": "r/Breadit",
         "url": "https://www.reddit.com/r/Breadit/"
@@ -11119,6 +11127,10 @@
     ],
     "resources": [
       {
+        "label": "Precision Nutrition: Balanced meal template",
+        "url": "https://www.precisionnutrition.com/create-the-perfect-meal-infographic"
+      },
+      {
         "label": "r/Volumeeating",
         "url": "https://www.reddit.com/r/Volumeeating/"
       },
@@ -11194,6 +11206,10 @@
     ],
     "resources": [
       {
+        "label": "Irish Times: Make your own spice blends (Melissa Clark)",
+        "url": "https://www.irishtimes.com/life-and-style/food-and-drink/how-to-make-your-own-spice-blends-at-home-from-chinese-five-spice-to-middle-eastern-zaatar-1.4498238"
+      },
+      {
         "label": "r/spices",
         "url": "https://www.reddit.com/r/spices/"
       },
@@ -11264,6 +11280,10 @@
       "Mug, kettle, loose-leaf tea (~€5)"
     ],
     "resources": [
+      {
+        "label": "white2tea: How to brew gongfu style",
+        "url": "https://white2tea.com/blogs/blog/how-to-brew-gongfu-style-an-expert-guide-to-making-tea"
+      },
       {
         "label": "r/tea Wiki",
         "url": "https://www.reddit.com/r/tea/wiki/index/"
@@ -11411,6 +11431,10 @@
     ],
     "resources": [
       {
+        "label": "RHS: Growing herbs in containers",
+        "url": "https://www.rhs.org.uk/herbs/containers"
+      },
+      {
         "label": "r/IndoorGarden",
         "url": "https://www.reddit.com/r/IndoorGarden/"
       },
@@ -11484,6 +11508,10 @@
       "Milk, 2 tbsp live yogurt, pot, thermometer"
     ],
     "resources": [
+      {
+        "label": "University of Alaska Extension: Making yogurt at home",
+        "url": "https://www.uaf.edu/ces/publications/database/food/making-yogurt.php"
+      },
       {
         "label": "r/yogurtmaking",
         "url": "https://www.reddit.com/r/yogurtmaking/"
@@ -11559,6 +11587,10 @@
     ],
     "resources": [
       {
+        "label": "Zettelkasten.de: Introduction to the method",
+        "url": "https://zettelkasten.de/introduction/"
+      },
+      {
         "label": "Obsidian",
         "url": "https://obsidian.md/"
       },
@@ -11633,6 +11665,10 @@
     ],
     "resources": [
       {
+        "label": "Oxfam: A beginner's guide to thrifting",
+        "url": "https://www.oxfam.org.uk/oxfam-in-action/oxfam-blog/a-beginners-guide-to-thrifting/"
+      },
+      {
         "label": "r/ThriftStoreHauls",
         "url": "https://www.reddit.com/r/ThriftStoreHauls/"
       },
@@ -11706,6 +11742,10 @@
       "Existing stainless or cast-iron pan"
     ],
     "resources": [
+      {
+        "label": "Lodge: How to season cast iron",
+        "url": "https://www.lodgecastiron.com/pages/how-to-season"
+      },
       {
         "label": "r/castiron",
         "url": "https://www.reddit.com/r/castiron/"
@@ -11782,6 +11822,10 @@
       "Brush, cloth, mild soap (optional conditioner)"
     ],
     "resources": [
+      {
+        "label": "Loake Shoemakers: Leather shoe care guide",
+        "url": "https://blog.loake.com/featured/shoe-care-guide"
+      },
       {
         "label": "r/goodyearwelt",
         "url": "https://www.reddit.com/r/goodyearwelt/"
@@ -12007,6 +12051,10 @@
     ],
     "resources": [
       {
+        "label": "REI: Ultralight packing basics",
+        "url": "https://www.rei.com/learn/expert-advice/ultralight-backpacking.html"
+      },
+      {
         "label": "LighterPack",
         "url": "https://lighterpack.com/"
       },
@@ -12082,6 +12130,10 @@
     ],
     "resources": [
       {
+        "label": "This Old House: Fix loose cabinet hinges",
+        "url": "https://www.thisoldhouse.com/cabinets/how-to-fix-loose-cabinet-door-hinges"
+      },
+      {
         "label": "Dad, how do I? (Tutorials)",
         "url": "https://www.youtube.com/@DadhowdoI"
       },
@@ -12120,7 +12172,7 @@
     "nextSteps": [
       "Week 2: Unscrew and clean a slow bathroom sink P-trap with a bucket underneath to learn compression fittings and washer seating.",
       "Week 3: Identify your wall type (drywall, brick, or plaster) and hang one small picture or hook using the right anchor rated for the weight.",
-      "Week 4: Replace a frayed lamp plug or practice stripping spare scrap wire cleanly to gauge copper depth without nicking strands."
+      "Week 4: With the lamp unplugged, replace a frayed lamp plug or practice stripping spare scrap wire cleanly to gauge copper depth without nicking strands."
     ]
   },
   {
@@ -14325,8 +14377,8 @@
     ],
     "resources": [
       {
-        "label": "Instructables",
-        "url": "https://www.instructables.com/"
+        "label": "Instructables: Cardboard drawer organiser",
+        "url": "https://www.instructables.com/Custom-Fit-Decorative-Drawer-Organizer-From-Cardbo/"
       },
       {
         "label": "Paper model (Wikipedia)",
@@ -14397,6 +14449,10 @@
       "Large pot, strainer, kitchen scraps"
     ],
     "resources": [
+      {
+        "label": "RecipeTin Eats: Chicken stock (Nagi Maehashi)",
+        "url": "https://www.recipetineats.com/chicken-stock-recipe/"
+      },
       {
         "label": "r/Cooking",
         "url": "https://www.reddit.com/r/Cooking/"
@@ -19452,6 +19508,10 @@
     ],
     "resources": [
       {
+        "label": "Tisserand Institute: Safety guidelines",
+        "url": "https://tisserandinstitute.org/safety-guidelines/"
+      },
+      {
         "label": "Aromatherapy (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Aromatherapy"
       },
@@ -19524,12 +19584,16 @@
     ],
     "resources": [
       {
-        "label": "Friendship (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Friendship"
+        "label": "nidirect: Mentoring and befriending",
+        "url": "https://www.nidirect.gov.uk/articles/mentoring-and-befriending-volunteer"
       },
       {
-        "label": "Meetup",
-        "url": "https://www.meetup.com/"
+        "label": "ALONE (Ireland): Get involved",
+        "url": "https://alone.ie/volunteer/"
+      },
+      {
+        "label": "Friendship (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Friendship"
       }
     ],
     "related": [
@@ -19901,6 +19965,10 @@
     ],
     "resources": [
       {
+        "label": "Becoming Minimalist: Declutter your home (Joshua Becker)",
+        "url": "https://www.becomingminimalist.com/creative-ways-to-declutter/"
+      },
+      {
         "label": "r/declutter",
         "url": "https://www.reddit.com/r/declutter/"
       },
@@ -20033,7 +20101,7 @@
       "culture",
       "community"
     ],
-    "summary": "Join non-profit hospitality-exchange networks like BeWelcome, Warmshowers (for cyclists), or Couchsurfing to host visiting travelers for a night or two—sharing local food tips, a spare room or sofa, and cross-cultural conversation.",
+    "summary": "Join hospitality-exchange networks like BeWelcome or Warmshowers (for cyclists) to host visiting travelers for a night or two—sharing local food tips, a spare room or sofa, and cross-cultural conversation.",
     "firstTenMinutes": [
       "Browse BeWelcome (free, non-profit) or Warmshowers (for touring cyclists) to read local host profiles.",
       "Write down your honest house rules: maximum nights, quiet hours, pets, and whether you can show guests around.",
@@ -20044,6 +20112,10 @@
       "Simple local map or café list"
     ],
     "resources": [
+      {
+        "label": "BeWelcome: Safety tips",
+        "url": "https://bewelcome.org/safety/tips"
+      },
       {
         "label": "BeWelcome",
         "url": "https://www.bewelcome.org/"
@@ -20847,6 +20919,10 @@
     ],
     "resources": [
       {
+        "label": "Volunteer Ireland: Quick start guide",
+        "url": "https://www.volunteer.ie/resource_library/quick-start-guide-to-volunteering-18/"
+      },
+      {
         "label": "Idealist / VolunteerMatch",
         "url": "https://www.idealist.org/volunteermatch"
       },
@@ -21082,6 +21158,10 @@
     ],
     "resources": [
       {
+        "label": "AmazingRibs: Pulled pork (Meathead)",
+        "url": "https://amazingribs.com/tested-recipes/pork-recipes/perfect-pulled-pork-recipe/"
+      },
+      {
         "label": "AmazingRibs Science of BBQ",
         "url": "https://amazingribs.com/"
       },
@@ -21304,6 +21384,10 @@
       "Silicone handle holder or thick dry towel"
     ],
     "resources": [
+      {
+        "label": "Lodge: Beginner's guide to cast iron",
+        "url": "https://www.lodgecastiron.com/blogs/story/beginners-guide-cast-iron"
+      },
       {
         "label": "r/castiron",
         "url": "https://www.reddit.com/r/castiron/"
@@ -21617,6 +21701,10 @@
     ],
     "resources": [
       {
+        "label": "Callebaut: Seed tempering",
+        "url": "https://www.callebaut.com/en/callebaut-chocolate-academy/tutorials/tempering-the-seed-tempering-method"
+      },
+      {
         "label": "Callebaut Chocolate Academy — Tempering Chocolate with Cocoa Butter",
         "url": "https://www.callebaut.com/en/callebaut-chocolate-academy/tutorials/tempering/cocoa-butter"
       },
@@ -21908,7 +21996,7 @@
       "sensory",
       "craft"
     ],
-    "summary": "Heat raw green coffee beans while listening for first crack (~196°C) and watching chaff blow off to unlock bright fruity or rich chocolatey profiles far fresher than supermarket bags. Ventilation matters—roasting produces fragrant smoke, so work outdoors or under a strong hood.",
+    "summary": "Heat raw green coffee beans while listening for first crack (~196°C) and watching chaff blow off to unlock bright fruity or rich chocolatey profiles far fresher than supermarket bags. Ventilation matters—roasting produces fragrant smoke, so work outdoors or under a strong hood, and never leave a roast unattended (chaff can catch fire).",
     "firstTenMinutes": [
       "Order 500g of washed Central American green beans—they show color changes clearly for beginners.",
       "Set up outside or next to an exhaust fan with two metal colanders ready for rapid cooling.",
@@ -22006,8 +22094,8 @@
     ],
     "resources": [
       {
-        "label": "Interactive Coffee Flavor Wheel",
-        "url": "https://notbadcoffee.com/flavor-wheel-en/"
+        "label": "CoffeeGeek: Home coffee tasting",
+        "url": "https://coffeegeek.com/guides/howtos/how-to-host-a-home-coffee-cupping-tasting-party/"
       },
       {
         "label": "r/pourover",
@@ -22078,6 +22166,10 @@
       "Ambient grill thermometer + existing unlit grill/enclosure"
     ],
     "resources": [
+      {
+        "label": "Barbecue Bible: Cold smoking cheese (Steven Raichlen)",
+        "url": "https://barbecuebible.com/2019/01/15/how-to-cold-smoke-cheese-at-home/"
+      },
       {
         "label": "Food & Wine — How to Cold Smoke",
         "url": "https://www.foodandwine.com/how-to-cold-smoke-8681839"
@@ -22156,6 +22248,10 @@
     ],
     "resources": [
       {
+        "label": "Sally's Baking: Decorating sugar cookies",
+        "url": "https://sallysbakingaddiction.com/decorated-sugar-cookies/"
+      },
+      {
         "label": "r/cookiedecorating",
         "url": "https://www.reddit.com/r/cookiedecorating/"
       },
@@ -22227,6 +22323,10 @@
       "Notebook or BJCP style guide reference"
     ],
     "resources": [
+      {
+        "label": "BeerAdvocate: How to taste beer",
+        "url": "https://www.beeradvocate.com/beer/101/taste/"
+      },
       {
         "label": "BJCP Beer Style Guidelines",
         "url": "https://www.bjcp.org/bjcp-style-guidelines/"
@@ -22362,7 +22462,7 @@
     ],
     "summary": "Mix enriched brioche-style dough, proof until puffy, and fry briefly at 175–180°C for light, airy doughnuts with that classic pale white ring around the middle. Controlling oil temperature with a thermometer prevents greasy soggy centers or burnt outsides.",
     "firstTenMinutes": [
-      "Check that you have a heavy deep pot with at least 8cm clearance above the oil line.",
+      "Check that you have a heavy deep pot with at least 8cm clearance above the oil line, and a lid to hand (never put water on an oil fire).",
       "Weigh flour, sugar, warm milk, yeast, egg, and softened butter for a clean enriched dough.",
       "Read how the 'white line' forms when properly proofed dough floats high in 175°C oil."
     ],
@@ -22372,6 +22472,10 @@
       "Round ring cutters (or glass + bottle cap)"
     ],
     "resources": [
+      {
+        "label": "King Arthur Baking: How to make yeast doughnuts",
+        "url": "https://www.kingarthurbaking.com/blog/2016/08/04/make-yeast-doughnuts"
+      },
       {
         "label": "r/Baking",
         "url": "https://www.reddit.com/r/Baking/"
@@ -22444,6 +22548,10 @@
       "Optional insulated bag for dairy or eggs"
     ],
     "resources": [
+      {
+        "label": "Texas A&M AgriLife: Getting the most from a farmers' market",
+        "url": "https://agrilifetoday.tamu.edu/2020/03/12/how-to-get-the-most-out-of-your-farmers-market-trip/"
+      },
       {
         "label": "Farmers' market (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Farmers%27_market"
@@ -22597,6 +22705,10 @@
     ],
     "resources": [
       {
+        "label": "Wine Folly: Food and wine pairing basics",
+        "url": "https://winefolly.com/wine-pairing/getting-started-with-food-and-wine-pairing/"
+      },
+      {
         "label": "r/wine",
         "url": "https://www.reddit.com/r/wine/"
       },
@@ -22739,6 +22851,10 @@
       "Offline map pins & light appetite"
     ],
     "resources": [
+      {
+        "label": "Rick Steves: Food tours and cooking classes",
+        "url": "https://www.ricksteves.com/watch-read-listen/read/articles/food-tours-europe-movable-feasts"
+      },
       {
         "label": "Culinary tourism (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Culinary_tourism"
@@ -22889,6 +23005,10 @@
       "1 small blend bag or rice flour + psyllium husk"
     ],
     "resources": [
+      {
+        "label": "King Arthur Baking: Gluten-free baking guide",
+        "url": "https://www.kingarthurbaking.com/learn/guides/gluten-free"
+      },
       {
         "label": "r/glutenfreebaking",
         "url": "https://www.reddit.com/r/glutenfreebaking/"
@@ -23109,12 +23229,12 @@
     ],
     "resources": [
       {
-        "label": "r/Cooking",
-        "url": "https://www.reddit.com/r/Cooking/"
+        "label": "BBC Food: How to cook",
+        "url": "https://www.bbc.co.uk/food/how_to_cook"
       },
       {
-        "label": "Serious Eats Techniques",
-        "url": "https://www.seriouseats.com/how-to-5118018"
+        "label": "r/Cooking",
+        "url": "https://www.reddit.com/r/Cooking/"
       }
     ],
     "related": [
@@ -23252,6 +23372,10 @@
       "Existing dining table, plates & a simple music playlist"
     ],
     "resources": [
+      {
+        "label": "Emily Post: Tips for hosts and guests",
+        "url": "https://emilypost.com/advice/party-etiquette-tips-for-hosts-and-guests"
+      },
       {
         "label": "r/Cooking",
         "url": "https://www.reddit.com/r/Cooking/"
@@ -23704,6 +23828,10 @@
     ],
     "resources": [
       {
+        "label": "GotMead: The newbee guide",
+        "url": "https://gotmead.com/making-mead/mead-newbee-guide/the-newbee-guide-to-making-mead/"
+      },
+      {
         "label": "r/mead",
         "url": "https://www.reddit.com/r/mead/"
       },
@@ -23853,6 +23981,10 @@
     ],
     "resources": [
       {
+        "label": "Modernist Pantry: Direct spherification lesson",
+        "url": "https://blog.modernistpantry.com/spherification-course/lesson-1-direct-spherification-2/"
+      },
+      {
         "label": "r/moleculargastronomy",
         "url": "https://www.reddit.com/r/moleculargastronomy/"
       },
@@ -23877,7 +24009,7 @@
         "Liquid-nitrogen dewars and rotary evaporators"
       ],
       "starter": [
-        "0.01g pocket scale + agar-agar + calcium lactate + squeeze bottle"
+        "0.01g pocket scale + agar-agar + calcium lactate + sodium alginate + squeeze bottle"
       ],
       "upgrade": [
         "Immersion blender for lecithin foams + culinary whipping siphon"
@@ -23887,7 +24019,7 @@
     "firstMilestone": "Plate a dish topped with clean balsamic or mango agar caviar pearls",
     "nextSteps": [
       "Week 2: Blend set agar gel smooth for a glossy restaurant-style fluid gel dot.",
-      "Week 3: Try reverse spherification (calcium bath + alginate liquid) for liquid-centered olives.",
+      "Week 3: Try reverse spherification (calcium lactate in the liquid, sodium alginate in the bath) for liquid-centred spheres.",
       "Week 4: Whip a light citrus air foam using soy lecithin and an immersion blender."
     ]
   },
@@ -23925,6 +24057,10 @@
       "Green apple slices or plain water for resetting palate"
     ],
     "resources": [
+      {
+        "label": "California Olive Ranch: How to taste olive oil",
+        "url": "https://www.californiaoliveranch.com/articles/how-to-taste"
+      },
       {
         "label": "Olive oil tasting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Olive_oil#Grading"
@@ -23996,6 +24132,10 @@
       "Checklist note & existing phone/speaker for playlist"
     ],
     "resources": [
+      {
+        "label": "Emily Post: Four-step party plan",
+        "url": "https://emilypost.com/advice/anna-and-lizzies-four-step-party-plan"
+      },
       {
         "label": "Party planning (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Party"
@@ -24145,6 +24285,10 @@
       "Perforated tart ring or standard tart pan"
     ],
     "resources": [
+      {
+        "label": "King Arthur Baking: Cream puffs and éclairs",
+        "url": "https://www.kingarthurbaking.com/recipes/cream-puffs-and-eclairs-recipe"
+      },
       {
         "label": "r/pastry",
         "url": "https://www.reddit.com/r/pastry/"
@@ -24366,6 +24510,10 @@
     ],
     "resources": [
       {
+        "label": "The Daily Meal: How to write a restaurant review",
+        "url": "https://www.thedailymeal.com/how-review-restaurant"
+      },
+      {
         "label": "Food critic (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Food_critic"
       },
@@ -24515,6 +24663,10 @@
     ],
     "resources": [
       {
+        "label": "The Splendid Table: Ginger bug soda",
+        "url": "https://www.splendidtable.org/story/2014/10/03/use-a-wild-fermented-ginger-bug-to-add-fizz-to-homemade-soda"
+      },
+      {
         "label": "Ginger beer (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Ginger_beer"
       },
@@ -24652,7 +24804,7 @@
     "firstTenMinutes": [
       "Clip your circulator onto a large stockpot filled with warm tap water (faster preheat than cold).",
       "Season chicken breast or thick steak with salt/pepper inside a freezer zip-top bag and push air out by water immersion.",
-      "Set 60°C–65°C depending on cut and let the bath do the waiting while you prep sides."
+      "Set 60–65°C for chicken breast (at least 1½ hours) or 54–57°C for medium-rare steak, and prep sides while the bath does the waiting."
     ],
     "gear": [
       "Sous vide immersion circulator",
@@ -24660,12 +24812,12 @@
     ],
     "resources": [
       {
-        "label": "r/sousvide",
-        "url": "https://www.reddit.com/r/sousvide/"
+        "label": "Serious Eats: Getting started with sous vide",
+        "url": "https://www.seriouseats.com/first-thing-to-cook-with-sous-vide-immersion-circulator-essential-recipes"
       },
       {
-        "label": "Serious Eats Sous Vide Guides",
-        "url": "https://www.seriouseats.com/sous-vide-guides-5118014"
+        "label": "r/sousvide",
+        "url": "https://www.reddit.com/r/sousvide/"
       }
     ],
     "related": [
@@ -24695,7 +24847,7 @@
     "nextSteps": [
       "Week 2: Try 85°C honey-glazed carrots—their texture and sweetness surprise everyone.",
       "Week 3: Explore 63°C velvety soft eggs or tiny mason-jar crème brûlée.",
-      "Week 4: Always follow safe pasteurization time/temp charts for cooks below 55°C over 2 hours."
+      "Week 4: Food cooked below 54.5°C is not pasteurised: keep those cooks under 2½ hours and eat straight away."
     ]
   },
   {
@@ -24730,6 +24882,10 @@
       "Comfortable shoes, small cash notes & pack of napkins"
     ],
     "resources": [
+      {
+        "label": "SBS Food: Playing it smart with street food",
+        "url": "https://www.sbs.com.au/food/article/how-to-play-it-smart-with-your-street-food/xpevkrp19"
+      },
       {
         "label": "Street food (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Street_food"
@@ -24802,6 +24958,10 @@
       "Existing tableware & optional shared cost-split note"
     ],
     "resources": [
+      {
+        "label": "Hachette UK: How to start a supper club",
+        "url": "https://www.howto.co.uk/how-to-posts/2016/05/03/how-to-start-a-supper-club/"
+      },
       {
         "label": "Supper club (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Supper_club"
@@ -25027,6 +25187,10 @@
     ],
     "resources": [
       {
+        "label": "Emily Post: Table setting guide",
+        "url": "https://emilypost.com/advice/table-setting-guides"
+      },
+      {
         "label": "Table setting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Table_setting"
       },
@@ -25098,6 +25262,10 @@
       "Prep sheet & plenty of small mise-en-place containers"
     ],
     "resources": [
+      {
+        "label": "Escoffier: Building a tasting menu",
+        "url": "https://www.escoffier.edu/blog/culinary-arts/building-a-better-tasting-menu-for-special-events/"
+      },
       {
         "label": "Tasting menu (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tasting_menu"
@@ -25171,6 +25339,10 @@
     ],
     "resources": [
       {
+        "label": "Just One Cookbook: How to make matcha",
+        "url": "https://www.justonecookbook.com/how-to-make-matcha-japanese-green-tea/"
+      },
+      {
         "label": "Japanese tea ceremony (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Japanese_tea_ceremony"
       },
@@ -25231,7 +25403,7 @@
       "zero-waste",
       "flavor"
     ],
-    "summary": "Let Acetobacter bacteria convert alcohol and oxygen into complex, bright kitchen vinegars far more fragrant than supermarket bottles—using leftover wine, hard cider, flat beer, or fruit scrap infusions. Simply cover with breathable cloth, wait weeks in the dark, and taste the sharpness bloom.",
+    "summary": "Let Acetobacter bacteria convert alcohol and oxygen into complex, bright kitchen vinegars far more fragrant than supermarket bottles—using leftover wine, hard cider, flat beer, or fruit scrap infusions. Simply cover with breathable cloth, wait weeks in the dark, and taste the sharpness bloom. Homemade acidity varies, so never use it for canning or preserving.",
     "firstTenMinutes": [
       "Pour 300ml leftover dry red or white wine into a clean wide-mouth glass jar (dilute slightly with water if >10% ABV).",
       "Stir in 60–100ml raw, unpasteurized apple cider vinegar ('with the mother') to jump-start acidity.",
@@ -25242,6 +25414,10 @@
       "Raw unpasteurized vinegar starter (mother)"
     ],
     "resources": [
+      {
+        "label": "NC State Extension: Vinegar making",
+        "url": "https://content.ces.ncsu.edu/vinegar-making"
+      },
       {
         "label": "r/fermentation",
         "url": "https://www.reddit.com/r/fermentation/"
@@ -25315,6 +25491,10 @@
     ],
     "resources": [
       {
+        "label": "Whisky Advocate: How to enjoy whisky",
+        "url": "https://whiskyadvocate.com/how-to-enjoy-whisky"
+      },
+      {
         "label": "r/Scotch",
         "url": "https://www.reddit.com/r/Scotch/"
       },
@@ -25375,7 +25555,7 @@
       "wine",
       "patience"
     ],
-    "summary": "Transform grape concentrate, seasonal country fruit (elderberry, plum, dandelion), or vineyard grapes into dry or off-dry wines by managing yeast nutrition, tannins, acidity, and patience. Keep every cold-side tool thoroughly sanitized, track gravity with a hydrometer, and never cork wine while active fermentation continues.",
+    "summary": "Transform grape concentrate, seasonal country fruit (ripe elderberry stripped from its stalks, plum, dandelion), or vineyard grapes into dry or off-dry wines by managing yeast nutrition, tannins, acidity, and patience. Keep every cold-side tool thoroughly sanitized, track gravity with a hydrometer, and never cork wine while active fermentation continues.",
     "firstTenMinutes": [
       "Pick a clean 4L glass-jug recipe (fruit wine or starter grape kit) rather than committing to 23L on day one.",
       "Sanitize your demijohn, siphon, bung, and airlock thoroughly with no-rinse sanitizer.",
@@ -25387,6 +25567,10 @@
       "Wine yeast, yeast nutrient & bottles/corks"
     ],
     "resources": [
+      {
+        "label": "WineMaker: Making your first wine",
+        "url": "https://winemakermag.com/technique/making-your-first-wine"
+      },
       {
         "label": "r/winemaking",
         "url": "https://www.reddit.com/r/winemaking/"
@@ -25459,6 +25643,10 @@
       "Tasting grid note (sight/nose/structure/conclusion)"
     ],
     "resources": [
+      {
+        "label": "Wine Folly: How to taste wine",
+        "url": "https://winefolly.com/tips/how-to-taste-wine/"
+      },
       {
         "label": "r/wine",
         "url": "https://www.reddit.com/r/wine/"
@@ -25541,8 +25729,8 @@
     ],
     "resources": [
       {
-        "label": "Serious Eats Wok Skills",
-        "url": "https://www.seriouseats.com/the-wok-5118016"
+        "label": "The Woks of Life: How to stir-fry",
+        "url": "https://thewoksoflife.com/how-to-make-stir-fry/"
       },
       {
         "label": "Wok (Wikipedia)",
@@ -25575,7 +25763,7 @@
     "firstMilestone": "Toss restaurant-crisp fried rice or smoky blistered cabbage with zero soggy steaming",
     "nextSteps": [
       "Week 2: Practice 'velveting' sliced chicken with a pinch of cornstarch and egg white.",
-      "Week 3: Try day-old chilled fridge rice for distinct, bouncy fried-rice grains.",
+      "Week 3: Try day-old rice (cooled within an hour and kept in the fridge) for distinct, bouncy fried-rice grains.",
       "Week 4: Build 3 fast mother-sauces in small jars (soy-oyster, garlic-chili, black bean)."
     ]
   },
@@ -26957,6 +27145,10 @@
       "Tasting notebook"
     ],
     "resources": [
+      {
+        "label": "The Perfume Shop: How to test perfume",
+        "url": "https://www.theperfumeshop.com/blog/expertise/how-to-test-perfume-properly"
+      },
       {
         "label": "Parfumo",
         "url": "https://www.parfumo.com/"
@@ -28535,6 +28727,10 @@
     ],
     "resources": [
       {
+        "label": "MR PORTER: Keeping your sneakers clean",
+        "url": "https://www.mrporter.com/en-gb/journal/fashion/how-to-keep-your-sneakers-clean-757314"
+      },
+      {
         "label": "Sneaker collecting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Sneaker_collecting"
       },
@@ -29854,6 +30050,10 @@
     ],
     "resources": [
       {
+        "label": "Bullet Journal: official site (Ryder Carroll)",
+        "url": "https://bulletjournal.com/"
+      },
+      {
         "label": "r/bulletjournal",
         "url": "https://www.reddit.com/r/bulletjournal/"
       },
@@ -30723,6 +30923,10 @@
     ],
     "resources": [
       {
+        "label": "Formula Botanica: Easy formulations for beginners",
+        "url": "https://formulabotanica.com/easy-cosmetic-formulations/"
+      },
+      {
         "label": "r/DIYBeauty",
         "url": "https://www.reddit.com/r/DIYBeauty/"
       },
@@ -31227,6 +31431,10 @@
     ],
     "resources": [
       {
+        "label": "Sarah Raven: Arranging cut flowers",
+        "url": "https://www.sarahraven.com/blogs/advice/the-basics-of-arranging-cut-flowers"
+      },
+      {
         "label": "Floral design (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Floral_design"
       },
@@ -31533,6 +31741,10 @@
       "Rat-tail comb, sectioning clips & snag-free elastics (~€10)"
     ],
     "resources": [
+      {
+        "label": "L'Oréal Paris: Classic French braid",
+        "url": "https://www.lorealparisusa.com/beauty-magazine/hair-style/braid-hairstyles/how-to-french-braid"
+      },
       {
         "label": "Braid (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Braid"
@@ -33996,6 +34208,14 @@
     ],
     "resources": [
       {
+        "label": "Soap Queen: Beginner's cold process guide",
+        "url": "https://soapqueen.com/bath-and-body-tutorials/cold-process-soap/free-beginners-guide-to-soapmaking-cold-process/"
+      },
+      {
+        "label": "Soap Queen: Lye safety",
+        "url": "https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/back-to-basics-lye-safety-guide/"
+      },
+      {
         "label": "r/soapmaking",
         "url": "https://www.reddit.com/r/soapmaking/"
       },
@@ -34859,6 +35079,10 @@
       "Grapevine/wire base, floral paddle wire, snips & seasonal foliage (~€45)"
     ],
     "resources": [
+      {
+        "label": "RHS: How to make a wreath",
+        "url": "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-club/how-to-make-a-wreath"
+      },
       {
         "label": "Wreath (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Wreath"
@@ -42503,6 +42727,10 @@
     ],
     "resources": [
       {
+        "label": "American Kennel Club: Dog grooming at home",
+        "url": "https://www.akc.org/expert-advice/health/how-to-groom-a-dog/"
+      },
+      {
         "label": "Dog grooming (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Dog_grooming"
       },
@@ -42719,6 +42947,10 @@
       "Duck layer pellets, niacin supplement & straw bedding"
     ],
     "resources": [
+      {
+        "label": "RSPCA: Caring for ducks and geese",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/farm/farmanimals/ducksandgeese/care"
+      },
       {
         "label": "Domestic duck (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Domestic_duck"
@@ -43029,6 +43261,10 @@
     ],
     "resources": [
       {
+        "label": "Aquarium Co-Op: Setting up your first tank",
+        "url": "https://www.aquariumcoop.com/blogs/aquarium/how-to-set-up-a-fish-tank"
+      },
+      {
         "label": "r/Aquariums",
         "url": "https://www.reddit.com/r/Aquariums/"
       },
@@ -43069,7 +43305,7 @@
     "typicalWeek": "5m daily feeding/temp check + 20m weekly 25% water change",
     "firstMilestone": "Complete a fishless nitrogen cycle and keep crystal-clear balanced planted water for 60 days",
     "nextSteps": [
-      "Week 2: Test ammonia and nitrite twice a week while dosing starter bacteria and patience.",
+      "Week 2: Feed the cycle with bottled ammonia or a pinch of fish food, and test ammonia and nitrite twice a week.",
       "Week 3: Add resilient live plants (Anubias, Java moss, Amazon sword) to absorb excess nutrients.",
       "Week 4: Research peaceful community stocking ratios and acclimate your first small shoal slowly."
     ]
@@ -44164,6 +44400,10 @@
     ],
     "resources": [
       {
+        "label": "Mother Earth News: How to start homesteading",
+        "url": "https://www.motherearthnews.com/homesteading-and-livestock/self-reliance/how-to-start-homesteading-zm0z23amzawar/"
+      },
+      {
         "label": "Homesteading (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Homesteading"
       },
@@ -44237,6 +44477,10 @@
     ],
     "resources": [
       {
+        "label": "RHS: How to grow houseplants",
+        "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide"
+      },
+      {
         "label": "r/houseplants",
         "url": "https://www.reddit.com/r/houseplants/"
       },
@@ -44309,6 +44553,10 @@
       "pH test drops & LED grow light bar (for dim rooms)"
     ],
     "resources": [
+      {
+        "label": "University of Florida IFAS: Kratky lettuce",
+        "url": "https://ask.ifas.ufl.edu/publication/HS1488"
+      },
       {
         "label": "Hydroponics (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Hydroponics"
@@ -44529,6 +44777,10 @@
     ],
     "resources": [
       {
+        "label": "RSPCA: Keeping chickens",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+      },
+      {
         "label": "Chicken keeping (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Chicken"
       },
@@ -44674,6 +44926,10 @@
       "White clover or regional grass seed blend for patching"
     ],
     "resources": [
+      {
+        "label": "RHS: Lawn mowing guide",
+        "url": "https://www.rhs.org.uk/lawns/mowing"
+      },
       {
         "label": "Lawn (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Lawn"
@@ -44968,6 +45224,10 @@
     ],
     "resources": [
       {
+        "label": "University of Maryland Extension: Growing microgreens",
+        "url": "https://extension.umd.edu/resource/growing-microgreens-and-baby-greens-indoors"
+      },
+      {
         "label": "Microgreen (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Microgreen"
       },
@@ -45187,6 +45447,10 @@
       "Simple humidity tent (clean clear bag with vent holes)"
     ],
     "resources": [
+      {
+        "label": "RHS: Grow mushrooms at home",
+        "url": "https://www.rhs.org.uk/advice/hub-content/features/grow-mushrooms"
+      },
       {
         "label": "Fungiculture (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Fungiculture"
@@ -46067,6 +46331,10 @@
     ],
     "resources": [
       {
+        "label": "Poultry Extension: Raising Japanese quail",
+        "url": "https://poultry.extension.org/articles/poultry-management/raising-japanese-quail-in-small-and-backyard-flocks/"
+      },
+      {
         "label": "Japanese quail (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Japanese_quail"
       },
@@ -46102,7 +46370,7 @@
     "nextSteps": [
       "Week 2: Scatter a shallow pie tin of dry sand so quail can fluff and keep feathers clean.",
       "Week 3: Add evergreen sprigs or cardboard hide boxes — feeling sheltered stops bullying.",
-      "Week 4: Try pickling excess speckled quail eggs in spiced cider vinegar."
+      "Week 4: Try pickling excess speckled quail eggs in spiced cider vinegar, kept in the fridge."
     ]
   },
   {
@@ -46139,6 +46407,14 @@
       "Heavy ceramic water bowl, cord protectors & willow chew toys"
     ],
     "resources": [
+      {
+        "label": "Rabbit Welfare Association: Five welfare needs",
+        "url": "https://rabbitwelfare.co.uk/5-welfare-needs/"
+      },
+      {
+        "label": "RSPCA: Pet rabbits",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits"
+      },
       {
         "label": "House rabbit (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Domestic_rabbit"
@@ -46506,6 +46782,10 @@
     ],
     "resources": [
       {
+        "label": "Seed Savers Exchange: Seed saving",
+        "url": "https://seedsavers.org/learn/seed-saving/"
+      },
+      {
         "label": "Seed saving (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Seed_saving"
       },
@@ -46651,6 +46931,10 @@
       "Bypass secateurs & shallow harvest punnet"
     ],
     "resources": [
+      {
+        "label": "RHS: How to grow strawberries",
+        "url": "https://www.rhs.org.uk/fruit/strawberries/grow-your-own"
+      },
       {
         "label": "RHS — Growing Fruit",
         "url": "https://www.rhs.org.uk/fruit"
@@ -47309,6 +47593,10 @@
     ],
     "resources": [
       {
+        "label": "RHS: Vegetable growing basics",
+        "url": "https://www.rhs.org.uk/advice/beginners-guide/vegetable-basics"
+      },
+      {
         "label": "Vegetable farming (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Vegetable_farming"
       },
@@ -47748,6 +48036,10 @@
       "Shredded brown cardboard bedding & simple kitchen scrap jar"
     ],
     "resources": [
+      {
+        "label": "RHS: Worm composting",
+        "url": "https://www.rhs.org.uk/soil-composts-mulches/worm-composting"
+      },
       {
         "label": "Vermicompost (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Vermicompost"
