@@ -2,7 +2,7 @@
 
 Local-first catalog of **945 active hobbies** across 8 domains and **64 passive interests** across 6 themes — focused on helping you discover hobbies, jump to curated **off-app guides**, jot down **quick personal notes**, and **find nearby venues** for location-based activities. Zero accounts and offline-capable.
 
-> **Current focus**: Adding new hobbies is **paused** (except small daily-life skills) while we give each of the existing hobbies a proper beginner guide. **Food, Home & Practical is done** (all 123 hobbies); the other seven domains are next (see [ROADMAP.md](ROADMAP.md)).
+> **Current focus**: Adding new hobbies is **paused** (except small daily-life skills) while we give each of the existing hobbies a proper beginner guide. **Food, Home & Practical** (123 hobbies) and **Physical & Dexterity** (153) are done; the other six domains are next (see [ROADMAP.md](ROADMAP.md)).
 
 ## Features
 - **Explore**: Search, focused filter drawer (status, domain, budget, **venue / location**, setting, setup, session, learning curve, commitment, energy, mental load, social mode), quick toggles (`Free`, `Flexible`, `Do anywhere`), **Pick for Me**, similarity search (`Find Similar`), pagination, bidirectional interest links, and grid/list layouts.

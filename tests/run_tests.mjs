@@ -521,7 +521,7 @@ test("location-based venue finder helpers, filtering, metadata, and sanitization
   assert.equal(bouldering.location?.required, true);
   assert.ok(bouldering.location?.osmTags.includes("sport=climbing"));
   assert.equal(climbing.location?.required, true);
-  assert.equal(bouldering.resources[0].url, "https://www.worldclimbing.com/");
+  assert.ok(bouldering.resources.some((r) => r.url === "https://www.worldclimbing.com/"));
   assert.equal(chess.location, undefined);
 
   const withLoc = hobbies.filter((h) => h.location);

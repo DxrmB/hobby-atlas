@@ -3572,6 +3572,10 @@
     ],
     "resources": [
       {
+        "label": "GMB Fitness: L-sit progression",
+        "url": "https://gmb.io/l-sit/"
+      },
+      {
         "label": "r/bodyweightfitness Wiki",
         "url": "https://www.reddit.com/r/bodyweightfitness/wiki/index/"
       },
@@ -3645,6 +3649,10 @@
       "Any pen"
     ],
     "resources": [
+      {
+        "label": "pigmie: How to do a Thumb Around",
+        "url": "https://www.youtube.com/watch?v=V-9zo0Swe0Y"
+      },
       {
         "label": "r/penspinning",
         "url": "https://www.reddit.com/r/penspinning/"
@@ -3720,6 +3728,10 @@
     ],
     "resources": [
       {
+        "label": "52Kards: Roll a coin across your knuckles",
+        "url": "https://www.youtube.com/watch?v=wbokdZh7_Gg"
+      },
+      {
         "label": "r/Magic",
         "url": "https://www.reddit.com/r/Magic/"
       },
@@ -3793,6 +3805,10 @@
       "Deck of playing cards"
     ],
     "resources": [
+      {
+        "label": "52Kards: Beginner's guide to cardistry",
+        "url": "https://shop.52kards.com/blogs/posts/beginners-guide-to-learning-cardistry-v2"
+      },
       {
         "label": "r/cardistry",
         "url": "https://www.reddit.com/r/cardistry/"
@@ -3868,6 +3884,10 @@
     ],
     "resources": [
       {
+        "label": "Library of Juggling: Three-ball cascade",
+        "url": "https://libraryofjuggling.com/Tricks/3balltricks/Cascade.html"
+      },
+      {
         "label": "Library of Juggling",
         "url": "https://www.libraryofjuggling.com/"
       },
@@ -3941,6 +3961,10 @@
       "Floor space"
     ],
     "resources": [
+      {
+        "label": "GMB Fitness: Training for the splits",
+        "url": "https://gmb.io/splits/"
+      },
       {
         "label": "r/flexibility",
         "url": "https://www.reddit.com/r/flexibility/"
@@ -4016,6 +4040,10 @@
     ],
     "resources": [
       {
+        "label": "DeeperBlue: CO2 tables (dry training only)",
+        "url": "https://www.deeperblue.com/co2-tables-to-conquer-contractions/"
+      },
+      {
         "label": "r/breathwork",
         "url": "https://www.reddit.com/r/breathwork/"
       },
@@ -4090,6 +4118,10 @@
     ],
     "resources": [
       {
+        "label": "Crossrope: How to jump rope",
+        "url": "https://www.crossrope.com/blogs/blog/how-to-jump-rope/"
+      },
+      {
         "label": "r/jumprope",
         "url": "https://www.reddit.com/r/jumprope/"
       },
@@ -4160,6 +4192,10 @@
       "Small floor space"
     ],
     "resources": [
+      {
+        "label": "ExpertBoxing: Guide to shadowboxing",
+        "url": "https://expertboxing.com/guide-to-shadow-boxing"
+      },
       {
         "label": "r/amateur_boxing",
         "url": "https://www.reddit.com/r/amateur_boxing/"
@@ -4234,6 +4270,10 @@
       "Cord + 2 hex nuts (DIY) or €10 set"
     ],
     "resources": [
+      {
+        "label": "Aroundsquare: Begleri grips and tricks",
+        "url": "https://aroundsquare.com/pages/begleri-manipulation-grips-and-tricks"
+      },
       {
         "label": "r/begleri",
         "url": "https://www.reddit.com/r/begleri/"
@@ -4380,6 +4420,10 @@
     ],
     "resources": [
       {
+        "label": "Sweets Kendamas: First 10 tricks",
+        "url": "https://sweetskendamas.com/blogs/blog/first-10-tricks-every-kendama-player-should-learn"
+      },
+      {
         "label": "r/Kendama",
         "url": "https://www.reddit.com/r/Kendama/"
       },
@@ -4451,6 +4495,10 @@
     ],
     "resources": [
       {
+        "label": "NHS: Couch to 5K",
+        "url": "https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/"
+      },
+      {
         "label": "r/C25K",
         "url": "https://www.reddit.com/r/C25K/"
       },
@@ -4514,7 +4562,7 @@
       "strength",
       "no-gear"
     ],
-    "summary": "Walk briskly with a sturdy backpack loaded with 5–10 kg of books or water bottles—building posture, leg stamina, and cardio without joint impact.",
+    "summary": "Walk briskly with a sturdy backpack loaded with 5–10 kg of books or water bottles—building posture, leg stamina, and cardio with far less joint impact than running.",
     "firstTenMinutes": [
       "Load 5 kg (e.g., filled water bottles wrapped in a towel) high inside a sturdy backpack.",
       "Tighten the shoulder straps so the pack sits snug against your upper back.",
@@ -4524,6 +4572,10 @@
       "Backpack + books or water bottles"
     ],
     "resources": [
+      {
+        "label": "GORUCK: Get started rucking",
+        "url": "https://www.goruck.com/pages/get-started-rucking"
+      },
       {
         "label": "r/Rucking",
         "url": "https://www.reddit.com/r/Rucking/"
@@ -4598,6 +4650,10 @@
       "Bristle dartboard & darts (€40–€60)"
     ],
     "resources": [
+      {
+        "label": "Darts Corner: How to throw a dart",
+        "url": "https://www.dartscorner.co.uk/blogs/how-to/how-to-throw-a-dart"
+      },
       {
         "label": "PDC Darts",
         "url": "https://www.pdc.tv/"
@@ -4682,6 +4738,10 @@
     ],
     "resources": [
       {
+        "label": "PDGA: Get started",
+        "url": "https://pdga.com/getstarted"
+      },
+      {
         "label": "UDisc Course Finder",
         "url": "https://udisc.com/courses"
       },
@@ -4751,7 +4811,7 @@
       "strength",
       "measurable"
     ],
-    "summary": "No ropes or partner required—climb color-coded routes ('problems') over thick crash pads, blending strength, leverage, and route-reading puzzles.",
+    "summary": "No ropes or partner required—climb color-coded routes ('problems') over thick crash pads, blending strength, leverage, and route-reading puzzles. Safety reminder: climb down when you can, land on both feet with bent knees and roll back, and never walk or sit under another climber.",
     "firstTenMinutes": [
       "Visit a local bouldering gym and rent shoes for one drop-in session.",
       "Climb the easiest color grade focusing on straight arms and quiet feet.",
@@ -4761,6 +4821,10 @@
       "Gym entry + rental shoes"
     ],
     "resources": [
+      {
+        "label": "BMC: The basics of climbing indoors",
+        "url": "https://thebmc.co.uk/en/the-basics-climbing-indoors"
+      },
       {
         "label": "World Climbing",
         "url": "https://www.worldclimbing.com/"
@@ -4846,6 +4910,10 @@
     ],
     "resources": [
       {
+        "label": "HowNOT2: How to slackline for beginners",
+        "url": "https://www.youtube.com/watch?v=hxyAYxIAG6A"
+      },
+      {
         "label": "r/Slackline",
         "url": "https://www.reddit.com/r/Slackline/"
       },
@@ -4917,6 +4985,10 @@
     ],
     "resources": [
       {
+        "label": "Cycling UK: How to plan a cycle route",
+        "url": "https://www.cyclinguk.org/article/how-plan-cycle-route"
+      },
+      {
         "label": "Wandrer",
         "url": "https://wandrer.earth/"
       },
@@ -4987,6 +5059,10 @@
       "Club rental gear for beginners"
     ],
     "resources": [
+      {
+        "label": "NUSensei: Quick start guide to archery",
+        "url": "https://www.youtube.com/watch?v=TgaVwOP1WAQ"
+      },
       {
         "label": "r/Archery",
         "url": "https://www.reddit.com/r/Archery/"
@@ -12858,6 +12934,10 @@
     ],
     "resources": [
       {
+        "label": "Stronger By Science: Grip strength guide",
+        "url": "https://www.strongerbyscience.com/grip/"
+      },
+      {
         "label": "r/GripTraining",
         "url": "https://www.reddit.com/r/GripTraining/"
       },
@@ -12928,6 +13008,10 @@
       "€12 paddle + 3-star balls (public/club table)"
     ],
     "resources": [
+      {
+        "label": "PingSkills: Forehand lesson basics",
+        "url": "https://www.youtube.com/watch?v=GxAqmTLZLh0"
+      },
       {
         "label": "r/tabletennis",
         "url": "https://www.reddit.com/r/tabletennis/"
@@ -13008,6 +13092,10 @@
     ],
     "resources": [
       {
+        "label": "Badminton Insight: 7 essential beginner tips",
+        "url": "https://www.youtube.com/watch?v=QvahQTlFRx4"
+      },
+      {
         "label": "r/badminton",
         "url": "https://www.reddit.com/r/badminton/"
       },
@@ -13087,6 +13175,10 @@
     ],
     "resources": [
       {
+        "label": "INDO BOARD: Tips for beginners",
+        "url": "https://www.youtube.com/watch?v=OYT91K6WwT0"
+      },
+      {
         "label": "r/balanceboards",
         "url": "https://www.reddit.com/r/balanceboards/"
       },
@@ -13157,6 +13249,10 @@
       "None"
     ],
     "resources": [
+      {
+        "label": "Competition whistler Yuki Takeda: How to whistle",
+        "url": "https://www.youtube.com/watch?v=rcII_Ur8JRs"
+      },
       {
         "label": "r/whistling",
         "url": "https://www.reddit.com/r/whistling/"
@@ -14611,6 +14707,10 @@
     ],
     "resources": [
       {
+        "label": "Patrol Base: Airsoft safety guide",
+        "url": "https://patrolbase.co.uk/beginner-guide-articles/airsoft-safety"
+      },
+      {
         "label": "r/airsoft",
         "url": "https://www.reddit.com/r/airsoft/"
       },
@@ -15056,6 +15156,10 @@
       "Tournament-size wooden Crokinole board, discs & glide wax"
     ],
     "resources": [
+      {
+        "label": "World champion Justin Slater: How to shoot",
+        "url": "https://www.youtube.com/watch?v=2bFhBf3p9wg"
+      },
       {
         "label": "Crokinole (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Crokinole"
@@ -16137,6 +16241,10 @@
     ],
     "resources": [
       {
+        "label": "DangerMan: First time playing paintball",
+        "url": "https://www.youtube.com/watch?v=Pan4htMS_lA"
+      },
+      {
         "label": "Paintball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Paintball"
       },
@@ -16215,6 +16323,10 @@
       "A few €1 coins for local machines"
     ],
     "resources": [
+      {
+        "label": "PAPA: Player guide",
+        "url": "https://www.replayfoundation.org/papa/learning-center/player-guide/"
+      },
       {
         "label": "Pinside",
         "url": "https://pinside.com/"
@@ -16646,6 +16758,10 @@
     ],
     "resources": [
       {
+        "label": "Driver61: Getting started in sim racing",
+        "url": "https://driver61.com/sim-racing/how-to-get-started-in-sim-racing/"
+      },
+      {
         "label": "r/simracing",
         "url": "https://www.reddit.com/r/simracing/"
       },
@@ -17000,6 +17116,10 @@
       "Standalone VR headset with motion controllers (€300–450)"
     ],
     "resources": [
+      {
+        "label": "Matteo311: Complete beginner's guide to VR",
+        "url": "https://www.youtube.com/watch?v=4fBO1nUQnmk"
+      },
       {
         "label": "r/virtualreality",
         "url": "https://www.reddit.com/r/virtualreality/"
@@ -19725,7 +19845,7 @@
       "recovery",
       "safety"
     ],
-    "summary": "Alternate short sauna rounds (8–15 minutes) with brief, controlled cold showers or dips (30 seconds–2 minutes), resting to warm back up between cycles. Safety reminder: never go alone in open water, enter slowly (never dive), skip cold shock if you have heart conditions without medical advice, and exit before shivering becomes uncontrollable.",
+    "summary": "Alternate short sauna rounds (8–15 minutes) with brief, controlled cold showers or dips (30 seconds–2 minutes), resting to warm back up between cycles. Safety reminder: never go alone in open water, enter slowly (never dive), skip cold shock if you have heart conditions without medical advice, keep dips short, and get out while you still feel in control (shivering often starts after you leave the water).",
     "firstTenMinutes": [
       "Try the zero-cost test at home: finish a warm shower with 30 seconds of cool water while keeping your exhales slow and steady.",
       "If visiting a sauna or swim spot, confirm water temperature, entry steps, and a buddy before you go.",
@@ -19737,6 +19857,10 @@
       "Municipal pool/sauna day pass (€10–€25)"
     ],
     "resources": [
+      {
+        "label": "Outdoor Swimming Society: Embracing the cold",
+        "url": "https://www.outdoorswimmingsociety.com/embracing-cold-tips-immersion/"
+      },
       {
         "label": "Finnish Sauna Society",
         "url": "https://sauna.fi/en/"
@@ -20193,6 +20317,10 @@
     ],
     "resources": [
       {
+        "label": "myPhysioSA physiotherapists: Neck and upper back massage",
+        "url": "https://www.youtube.com/watch?v=sP5SmDftmQo"
+      },
+      {
         "label": "Massage (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Massage"
       },
@@ -20408,6 +20536,10 @@
     ],
     "resources": [
       {
+        "label": "NHS: Pilates for beginners",
+        "url": "https://www.youtube.com/watch?v=WS9Yzh-XiIs"
+      },
+      {
         "label": "Pilates (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Pilates"
       },
@@ -20486,6 +20618,10 @@
       "Loose clothing and flat ground"
     ],
     "resources": [
+      {
+        "label": "Mimi Kuo-Deemer: The Eight Brocades",
+        "url": "https://www.youtube.com/watch?v=3K-0JpiJu-o"
+      },
       {
         "label": "Qigong (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Qigong"
@@ -20778,6 +20914,10 @@
       "Optional community center class fee (€30–€50/month)"
     ],
     "resources": [
+      {
+        "label": "Dr Paul Lam: Tai chi for beginners",
+        "url": "https://www.youtube.com/watch?v=hIOHGrYCEJ4"
+      },
       {
         "label": "Tai chi (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tai_chi"
@@ -21080,6 +21220,10 @@
       "Optional foam blocks or strap (€15–€25)"
     ],
     "resources": [
+      {
+        "label": "Yoga With Adriene: Yoga for complete beginners",
+        "url": "https://www.youtube.com/watch?v=v7AYKMP6rOE"
+      },
       {
         "label": "Yoga With Adriene (YouTube)",
         "url": "https://www.youtube.com/@yogawithadriene"
@@ -41110,6 +41254,10 @@
     ],
     "resources": [
       {
+        "label": "REI: How to plan your first backpacking trip",
+        "url": "https://www.youtube.com/watch?v=O1vtZSKr0pE"
+      },
+      {
         "label": "r/backpacking",
         "url": "https://www.reddit.com/r/backpacking/"
       },
@@ -42655,6 +42803,10 @@
     ],
     "resources": [
       {
+        "label": "Royal Kennel Club: How to get started in dog agility",
+        "url": "https://www.youtube.com/watch?v=vkxggodZzqc"
+      },
+      {
         "label": "Dog agility (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Dog_agility"
       },
@@ -43105,6 +43257,10 @@
       "Grippy trail runners, water filter flask & headlamp"
     ],
     "resources": [
+      {
+        "label": "REI: First-time fastpacking",
+        "url": "https://www.youtube.com/watch?v=2A7oHh_V8Jg"
+      },
       {
         "label": "Fastpacking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Fastpacking"
@@ -47378,6 +47534,10 @@
       "Sturdy boots, tough work pants, water & lunch (loppers/pulaskis/PPE usually loaned)"
     ],
     "resources": [
+      {
+        "label": "Bruce Trail Conservancy: Introduction to trail maintenance",
+        "url": "https://www.youtube.com/watch?v=V236l-RhLEQ"
+      },
       {
         "label": "Trail maintenance (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Trail#Maintenance"
@@ -54535,6 +54695,10 @@
     ],
     "resources": [
       {
+        "label": "Acro Connection: How to do bird pose",
+        "url": "https://www.youtube.com/watch?v=bmktYLuksek"
+      },
+      {
         "label": "r/bodyweightfitness",
         "url": "https://www.reddit.com/r/bodyweightfitness/"
       },
@@ -54607,6 +54771,10 @@
       "Water bottle"
     ],
     "resources": [
+      {
+        "label": "Royal Academy of Dance: Beginners ballet for adults",
+        "url": "https://www.youtube.com/watch?v=lNXFCLuEafw"
+      },
       {
         "label": "r/BALLET",
         "url": "https://www.reddit.com/r/BALLET/"
@@ -54752,6 +54920,10 @@
       "Breathable shirt & mints for close-embrace comfort"
     ],
     "resources": [
+      {
+        "label": "Tango Space school: The tango walk",
+        "url": "https://www.youtube.com/watch?v=5H4NjZ53Osw"
+      },
       {
         "label": "r/tango",
         "url": "https://www.reddit.com/r/tango/"
@@ -54980,6 +55152,10 @@
     ],
     "resources": [
       {
+        "label": "Demetrio & Nicole: Bachata basic steps",
+        "url": "https://www.youtube.com/watch?v=xhrdh-uFkog"
+      },
+      {
         "label": "r/Bachata",
         "url": "https://www.reddit.com/r/Bachata/"
       },
@@ -55134,6 +55310,10 @@
     ],
     "resources": [
       {
+        "label": "Isopresso Balloon: Balloon dog for beginners",
+        "url": "https://www.youtube.com/watch?v=nmVEjx1DCqk"
+      },
+      {
         "label": "r/BalloonTwisting",
         "url": "https://www.reddit.com/r/BalloonTwisting/"
       },
@@ -55205,6 +55385,10 @@
       "Comfortable smart-casual clothes"
     ],
     "resources": [
+      {
+        "label": "World champions Franco Formica & Oxana Lebedew: Basic rumba",
+        "url": "https://www.youtube.com/watch?v=ts0qALn6xPE"
+      },
       {
         "label": "r/ballroom",
         "url": "https://www.reddit.com/r/ballroom/"
@@ -55510,6 +55694,10 @@
     ],
     "resources": [
       {
+        "label": "Sadie Belly Dance: 5 classic moves",
+        "url": "https://www.youtube.com/watch?v=-R4aGGcNe6M"
+      },
+      {
         "label": "r/Bellydance",
         "url": "https://www.reddit.com/r/Bellydance/"
       },
@@ -55656,6 +55844,10 @@
     ],
     "resources": [
       {
+        "label": "BBC Sport: Learn to Bollywood dance",
+        "url": "https://www.youtube.com/watch?v=3NomZw-KD34"
+      },
+      {
         "label": "r/bollywood",
         "url": "https://www.reddit.com/r/bollywood/"
       },
@@ -55801,6 +55993,10 @@
       "Smooth indoor floor or open community cypher space"
     ],
     "resources": [
+      {
+        "label": "VincaniTV: Toprock basics",
+        "url": "https://www.youtube.com/watch?v=2Tgm0sKqGDQ"
+      },
       {
         "label": "r/Breakdancing",
         "url": "https://www.reddit.com/r/Breakdancing/"
@@ -56540,6 +56736,10 @@
     ],
     "resources": [
       {
+        "label": "STEEZY: Contemporary dance, how to get started",
+        "url": "https://www.youtube.com/watch?v=i9isCQumafY"
+      },
+      {
         "label": "r/Dance",
         "url": "https://www.reddit.com/r/Dance/"
       },
@@ -56620,6 +56820,10 @@
       "Refillable water bottle"
     ],
     "resources": [
+      {
+        "label": "Bozeman Folklore Society: Beginners' contra lesson",
+        "url": "https://www.youtube.com/watch?v=p-cTlX-qe-U"
+      },
       {
         "label": "r/contradance",
         "url": "https://www.reddit.com/r/contradance/"
@@ -56765,6 +56969,10 @@
       "Replacement diabolo string"
     ],
     "resources": [
+      {
+        "label": "Spyros Bros: 10 beginner diabolo tricks",
+        "url": "https://www.youtube.com/watch?v=KBqa5QA461Y"
+      },
       {
         "label": "r/diabolo",
         "url": "https://www.reddit.com/r/diabolo/"
@@ -57212,6 +57420,10 @@
     ],
     "resources": [
       {
+        "label": "Rina Orellana Flamenco: Your first lesson",
+        "url": "https://www.youtube.com/watch?v=ZpRefLl0iS8"
+      },
+      {
         "label": "r/Flamenco",
         "url": "https://www.reddit.com/r/Flamenco/"
       },
@@ -57280,7 +57492,7 @@
       "flow",
       "movement"
     ],
-    "summary": "A hypnotic umbrella of prop spinning—poi, contact staff, rope dart, buugeng, and levitation wand—where physics, rhythm, and dance converge. SAFETY: practice with soft sock/practice props in open space first. If ever advancing to fire props later, perform strictly outdoors with cleared dry grass, white gas/lamp oil protocol, a dedicated sober spotter, and a wet duvetyne safety blanket—never indoors.",
+    "summary": "A hypnotic umbrella of prop spinning—poi, contact staff, rope dart, buugeng, and levitation wand—where physics, rhythm, and dance converge. SAFETY: practice with soft sock/practice props in open space first. If ever advancing to fire props later, perform strictly outdoors with cleared dry grass, the correct fire-prop fuel, a dedicated sober spotter, and a fire blanket—never indoors.",
     "firstTenMinutes": [
       "Drop a pair of tennis balls into long crew socks to instantly make safe, soft zero-cost practice poi.",
       "Spin both socks gently forward beside your thighs until the planes stay perfectly flat and parallel.",
@@ -57292,6 +57504,10 @@
       "Comfortable shoes & water"
     ],
     "resources": [
+      {
+        "label": "DrexFactor: How to hold poi",
+        "url": "https://www.youtube.com/watch?v=mTN1kXIC4bU"
+      },
       {
         "label": "r/flowarts",
         "url": "https://www.reddit.com/r/flowarts/"
@@ -57441,6 +57657,10 @@
       "Water bottle (team lends sticks, bells & hankies starting out)"
     ],
     "resources": [
+      {
+        "label": "John Sweeney: Cotswold morris basics",
+        "url": "https://www.youtube.com/watch?v=mINwlMSJhB0"
+      },
       {
         "label": "r/morrisdancing",
         "url": "https://www.reddit.com/r/morrisdancing/"
@@ -57733,6 +57953,10 @@
     ],
     "resources": [
       {
+        "label": "STEEZY: 3 basic hip hop steps",
+        "url": "https://www.youtube.com/watch?v=DnXct2P7PnM"
+      },
+      {
         "label": "r/HipHopDancing",
         "url": "https://www.reddit.com/r/HipHopDancing/"
       },
@@ -57960,6 +58184,10 @@
     ],
     "resources": [
       {
+        "label": "Deanne Love: Hula hoop for total beginners",
+        "url": "https://www.youtube.com/watch?v=0visc3p6uAA"
+      },
+      {
         "label": "r/Hooping",
         "url": "https://www.reddit.com/r/Hooping/"
       },
@@ -58114,6 +58342,10 @@
     ],
     "resources": [
       {
+        "label": "Diddlyi Irish Dance: Your first steps",
+        "url": "https://www.youtube.com/watch?v=TL3TjwL0zFg"
+      },
+      {
         "label": "r/Irishdance",
         "url": "https://www.reddit.com/r/Irishdance/"
       },
@@ -58195,6 +58427,10 @@
     ],
     "resources": [
       {
+        "label": "Edge Dance Center: Jazz pas de bourrée",
+        "url": "https://www.youtube.com/watch?v=yfw_CtVSIFg"
+      },
+      {
         "label": "r/Dance",
         "url": "https://www.reddit.com/r/Dance/"
       },
@@ -58268,6 +58504,10 @@
     ],
     "resources": [
       {
+        "label": "Dance Vision: Basic jive technique",
+        "url": "https://www.youtube.com/watch?v=WK_FAf6ns0c"
+      },
+      {
         "label": "r/SwingDancing",
         "url": "https://www.reddit.com/r/SwingDancing/"
       },
@@ -58340,6 +58580,10 @@
       "Water bottle"
     ],
     "resources": [
+      {
+        "label": "LEIA: K-pop dance basics, body control",
+        "url": "https://www.youtube.com/watch?v=CZR4LjSt6gs"
+      },
       {
         "label": "r/kpop",
         "url": "https://www.reddit.com/r/kpop/"
@@ -58567,6 +58811,10 @@
     ],
     "resources": [
       {
+        "label": "Joao & Vera: Basic kizomba steps",
+        "url": "https://www.youtube.com/watch?v=YsvYJ3NWMX0"
+      },
+      {
         "label": "r/Kizomba",
         "url": "https://www.reddit.com/r/Kizomba/"
       },
@@ -58711,6 +58959,10 @@
       "Water bottle"
     ],
     "resources": [
+      {
+        "label": "Line Dance with Coral: Beginner tutorial",
+        "url": "https://www.youtube.com/watch?v=EAP1E-B5qk8"
+      },
       {
         "label": "r/LineDancing",
         "url": "https://www.reddit.com/r/LineDancing/"
@@ -58857,6 +59109,10 @@
       "Foundational book (The Royal Road to Card Magic)"
     ],
     "resources": [
+      {
+        "label": "52Kards: Intro to card magic",
+        "url": "https://www.youtube.com/watch?v=AGDn-c95-o4"
+      },
       {
         "label": "r/Magic",
         "url": "https://www.reddit.com/r/Magic/"
@@ -59449,6 +59705,10 @@
     ],
     "resources": [
       {
+        "label": "Poletato Jem: Beginner pole moves",
+        "url": "https://www.youtube.com/watch?v=jveFnx7To5Q"
+      },
+      {
         "label": "r/poledancing",
         "url": "https://www.reddit.com/r/poledancing/"
       },
@@ -59816,6 +60076,10 @@
     ],
     "resources": [
       {
+        "label": "Addicted2Salsa: Salsa for beginners",
+        "url": "https://www.youtube.com/watch?v=aVtWSZOttC0"
+      },
+      {
         "label": "r/Salsa",
         "url": "https://www.reddit.com/r/Salsa/"
       },
@@ -60041,6 +60305,10 @@
       "Water bottle"
     ],
     "resources": [
+      {
+        "label": "The Shuffle Vault: Running man and T-step",
+        "url": "https://www.youtube.com/watch?v=b6075roLFmo"
+      },
       {
         "label": "r/Shuffle",
         "url": "https://www.reddit.com/r/Shuffle/"
@@ -60331,6 +60599,10 @@
       "Small hall entry fee (~€6–12)"
     ],
     "resources": [
+      {
+        "label": "Caller Bob Ruff: Square dance fundamentals 1",
+        "url": "https://www.youtube.com/watch?v=SGpCxUUvmJM"
+      },
       {
         "label": "r/squaredancing",
         "url": "https://www.reddit.com/r/squaredancing/"
@@ -60627,6 +60899,10 @@
     ],
     "resources": [
       {
+        "label": "Laura Glaess: Lindy hop 6-count basic",
+        "url": "https://www.youtube.com/watch?v=U9yKEnewTas"
+      },
+      {
         "label": "r/SwingDancing",
         "url": "https://www.reddit.com/r/SwingDancing/"
       },
@@ -60708,6 +60984,10 @@
     ],
     "resources": [
       {
+        "label": "Tengu School of Taiko: Basics for beginners",
+        "url": "https://www.youtube.com/watch?v=dtM7VUZ5SUQ"
+      },
+      {
         "label": "r/taiko",
         "url": "https://www.reddit.com/r/taiko/"
       },
@@ -60780,6 +61060,10 @@
       "Studio sprung wood floor (or portable practice board at home)"
     ],
     "resources": [
+      {
+        "label": "Operation Tap: Beginner shuffles",
+        "url": "https://www.youtube.com/watch?v=ymusLPjejso"
+      },
       {
         "label": "r/TapDancing",
         "url": "https://www.reddit.com/r/TapDancing/"
@@ -60934,6 +61218,10 @@
       "Flat smooth paved path beside a long fence/railing"
     ],
     "resources": [
+      {
+        "label": "Berm Peak: How to ride a unicycle",
+        "url": "https://www.youtube.com/watch?v=6NT8upwdMQo"
+      },
       {
         "label": "r/unicycling",
         "url": "https://www.reddit.com/r/unicycling/"
@@ -61298,6 +61586,10 @@
     ],
     "resources": [
       {
+        "label": "West Coast Swing Online: Basic steps",
+        "url": "https://www.youtube.com/watch?v=dfVpwMLqm-o"
+      },
+      {
         "label": "r/WestCoastSwing",
         "url": "https://www.reddit.com/r/WestCoastSwing/"
       },
@@ -61371,6 +61663,10 @@
     ],
     "resources": [
       {
+        "label": "Tiago Movimentus: Brazilian zouk basic steps",
+        "url": "https://www.youtube.com/watch?v=PTfUhckInaE"
+      },
+      {
         "label": "r/BrazilianZouk",
         "url": "https://www.reddit.com/r/BrazilianZouk/"
       },
@@ -61443,6 +61739,10 @@
       "Optional rosin or liquid chalk for grip"
     ],
     "resources": [
+      {
+        "label": "Aerial Physique: Single foot lock",
+        "url": "https://www.youtube.com/watch?v=q4lEXT1U0do"
+      },
       {
         "label": "Aerial silk (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Aerial_silk"
@@ -61522,6 +61822,10 @@
       "Dojo membership and basic cotton gi (~€40–70)"
     ],
     "resources": [
+      {
+        "label": "Aikido Del Mar: Forward roll for beginners",
+        "url": "https://www.youtube.com/watch?v=pE2T4659mpk"
+      },
       {
         "label": "Aikido (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Aikido"
@@ -61604,12 +61908,12 @@
     ],
     "resources": [
       {
-        "label": "Water aerobics (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Water_aerobics"
+        "label": "YMCA: Water exercise class",
+        "url": "https://www.youtube.com/watch?v=9k9nhbqA6Ao"
       },
       {
-        "label": "NHS: Swimming & Water Fitness",
-        "url": "https://www.nhs.uk/live-well/exercise/swimming-for-fitness/"
+        "label": "Water aerobics (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Water_aerobics"
       }
     ],
     "related": [
@@ -61676,6 +61980,10 @@
       "Venue lane rental with loaner hatchets"
     ],
     "resources": [
+      {
+        "label": "World Axe Throwing League: Tips for beginners",
+        "url": "https://www.youtube.com/watch?v=Cfi1WZnbymE"
+      },
       {
         "label": "Axe throwing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Axe_throwing"
@@ -61758,12 +62066,12 @@
     ],
     "resources": [
       {
-        "label": "Barre (exercise) (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Barre_(exercise)"
+        "label": "Pure Barre: Your first barre class",
+        "url": "https://www.youtube.com/watch?v=ZRWoHDdsJHY"
       },
       {
-        "label": "ACE Fitness: What Is a Barre Workout?",
-        "url": "https://www.acefitness.org/resources/everyone/blog/5576/what-is-a-barre-workout/"
+        "label": "Barre (exercise) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Barre_(exercise)"
       }
     ],
     "related": [
@@ -61836,6 +62144,10 @@
       "Baseball and athletic shoes"
     ],
     "resources": [
+      {
+        "label": "Coach Dan Blewett: How to throw, step by step",
+        "url": "https://www.youtube.com/watch?v=R0A_qFdt5jY"
+      },
       {
         "label": "WBSC Baseball",
         "url": "https://www.wbsc.org/"
@@ -61922,6 +62234,10 @@
     ],
     "resources": [
       {
+        "label": "Berm Peak: BMX for beginners",
+        "url": "https://www.youtube.com/watch?v=danm2Kgxozo"
+      },
+      {
         "label": "BMX (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/BMX"
       },
@@ -62004,6 +62320,10 @@
     ],
     "resources": [
       {
+        "label": "eBodyboarding (Jay Reale): Catching a wave",
+        "url": "https://www.youtube.com/watch?v=FUwrdwoMVS8"
+      },
+      {
         "label": "Bodyboarding (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Bodyboarding"
       },
@@ -62085,6 +62405,10 @@
     ],
     "resources": [
       {
+        "label": "Jeff Nippard: Training fundamentals",
+        "url": "https://www.youtube.com/watch?v=TN9i9Ni0Xr4"
+      },
+      {
         "label": "Bodybuilding (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Bodybuilding"
       },
@@ -62157,6 +62481,10 @@
       "12–16 oz boxing gloves (loaned first, then bought)"
     ],
     "resources": [
+      {
+        "label": "Olympic medallist Tony Jeffries: How to box",
+        "url": "https://www.youtube.com/watch?v=D8DouKeOkfI"
+      },
       {
         "label": "USA Boxing",
         "url": "https://www.usaboxing.org/"
@@ -62242,6 +62570,10 @@
       "Academy loaner gi for trials (then own gi or no-gi kit)"
     ],
     "resources": [
+      {
+        "label": "Stephan Kesting: Black belts' advice for starting",
+        "url": "https://www.youtube.com/watch?v=hIyf8NXvE0Y"
+      },
       {
         "label": "IBJJF",
         "url": "https://ibjjf.com/"
@@ -62482,6 +62814,10 @@
     ],
     "resources": [
       {
+        "label": "Capoeira Bamba: How to ginga",
+        "url": "https://www.youtube.com/watch?v=1WopYZFLDak"
+      },
+      {
         "label": "Capoeira (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Capoeira"
       },
@@ -62636,6 +62972,10 @@
     ],
     "resources": [
       {
+        "label": "ShootingUK: Clay shooting lesson 1",
+        "url": "https://www.youtube.com/watch?v=Ak99sFroHI4"
+      },
+      {
         "label": "Clay pigeon shooting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Clay_pigeon_shooting"
       },
@@ -62716,6 +63056,10 @@
       "Club-supplied balls, cones, and bibs"
     ],
     "resources": [
+      {
+        "label": "The FA: Concise coaching communication",
+        "url": "https://www.thefa.com/learning/coaching/10-top-tips-for-concise-coaching-communication"
+      },
       {
         "label": "Coach (sport) (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Coach_(sport)"
@@ -62871,6 +63215,10 @@
     ],
     "resources": [
       {
+        "label": "American Cornhole League: Grip and release",
+        "url": "https://www.youtube.com/watch?v=m5_dAGUmZ5A"
+      },
+      {
         "label": "Cornhole (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Cornhole"
       },
@@ -62943,6 +63291,10 @@
       "Whites/athletic clothes and supportive turf shoes"
     ],
     "resources": [
+      {
+        "label": "Coach Gary Palmer: How to bat",
+        "url": "https://www.youtube.com/watch?v=dwkSLxMbByI"
+      },
       {
         "label": "Cricket (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Cricket"
@@ -63024,6 +63376,10 @@
       "Club-loaned mallet, balls, and hoops"
     ],
     "resources": [
+      {
+        "label": "National Trust Chastleton: How to play croquet",
+        "url": "https://www.youtube.com/watch?v=H-kDhhPxHA8"
+      },
       {
         "label": "Croquet (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Croquet"
@@ -63188,6 +63544,10 @@
     ],
     "resources": [
       {
+        "label": "CrossFit: The nine foundational movements",
+        "url": "https://www.youtube.com/watch?v=kTdNI6Alh4c"
+      },
+      {
         "label": "CrossFit Guide",
         "url": "https://www.crossfit.com/"
       },
@@ -63272,6 +63632,10 @@
       "Club-loaned broom, slider, and granite stones"
     ],
     "resources": [
+      {
+        "label": "Curling Canada: Delivery and sweeping basics",
+        "url": "https://www.youtube.com/watch?v=d6KIhYhS1cw"
+      },
       {
         "label": "World Curling",
         "url": "https://worldcurling.org/"
@@ -63431,12 +63795,12 @@
     ],
     "resources": [
       {
-        "label": "Zumba (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Zumba"
+        "label": "NHS: Aerobics for beginners",
+        "url": "https://www.youtube.com/watch?v=a44ayeoSfKM"
       },
       {
-        "label": "NHS: Dance for Fitness",
-        "url": "https://www.nhs.uk/live-well/exercise/dance-for-fitness/"
+        "label": "Zumba (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Zumba"
       }
     ],
     "related": [
@@ -63503,6 +63867,10 @@
       "Optional league drop-in fee (~€6–12)"
     ],
     "resources": [
+      {
+        "label": "British Dodgeball: Catching skills",
+        "url": "https://www.youtube.com/watch?v=MxhuY48Aug8"
+      },
       {
         "label": "Dodgeball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Dodgeball"
@@ -63576,6 +63944,10 @@
       "Club-provided paddle and buoyancy aid"
     ],
     "resources": [
+      {
+        "label": "22Dragons: How to paddle",
+        "url": "https://www.youtube.com/watch?v=Wv_4PDz_KWM"
+      },
       {
         "label": "Dragon boat (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Dragon_boat"
@@ -63657,6 +64029,10 @@
       "Club-loaned mask, jacket, glove, plastron, and blade"
     ],
     "resources": [
+      {
+        "label": "British Fencing: On guard and footwork",
+        "url": "https://www.youtube.com/watch?v=v6ia1_8Yi4s"
+      },
       {
         "label": "FIE Fencing",
         "url": "https://fie.org/"
@@ -63743,6 +64119,10 @@
     ],
     "resources": [
       {
+        "label": "HertzbergerTV: Field hockey skills",
+        "url": "https://www.youtube.com/watch?v=Rk47DZiVf78"
+      },
+      {
         "label": "FIH Hockey",
         "url": "https://www.fih.hockey/"
       },
@@ -63828,6 +64208,10 @@
     ],
     "resources": [
       {
+        "label": "Unisport: Passing basics",
+        "url": "https://www.youtube.com/watch?v=oIpRuzvsU80"
+      },
+      {
         "label": "Five-a-side football (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Five-a-side_football"
       },
@@ -63908,6 +64292,10 @@
       "School-supplied safety belt, lines, and chalk"
     ],
     "resources": [
+      {
+        "label": "Trapeze School New York: Ground school 101",
+        "url": "https://www.youtube.com/watch?v=PdACrLzekyI"
+      },
       {
         "label": "Flying trapeze (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Flying_trapeze"
@@ -64151,6 +64539,10 @@
     ],
     "resources": [
       {
+        "label": "Me and My Golf: The basics",
+        "url": "https://www.youtube.com/watch?v=CN3ThL8DgFM"
+      },
+      {
         "label": "The R&A (Rules & Guides)",
         "url": "https://www.randa.org/"
       },
@@ -64318,6 +64710,10 @@
     ],
     "resources": [
       {
+        "label": "Phil Morrison: Footbag basics, kicks",
+        "url": "https://www.youtube.com/watch?v=s3_X-0OK-LU"
+      },
+      {
         "label": "Hacky sack (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Hacky_sack"
       },
@@ -64390,6 +64786,10 @@
       "Club-supplied handball and bibs"
     ],
     "resources": [
+      {
+        "label": "IHF Education Centre: Straight shot basics",
+        "url": "https://www.youtube.com/watch?v=QG1CI2k1fRo"
+      },
       {
         "label": "IHF Handball",
         "url": "https://www.ihf.info/"
@@ -64476,6 +64876,10 @@
     ],
     "resources": [
       {
+        "label": "Björn Rüther: Longsword guards for beginners",
+        "url": "https://www.youtube.com/watch?v=4hwTpsZ5cgk"
+      },
+      {
         "label": "HEMA Alliance",
         "url": "https://www.hemaalliance.com/"
       },
@@ -64560,6 +64964,10 @@
       "Optional pull-up bar, bands, or kettlebell later"
     ],
     "resources": [
+      {
+        "label": "NHS: Home workout videos",
+        "url": "https://www.nhs.uk/better-health/get-active/home-workout-videos/"
+      },
       {
         "label": "Bodyweight exercise (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Bodyweight_exercise"
@@ -64880,6 +65288,10 @@
     ],
     "resources": [
       {
+        "label": "iTrain Hockey: Learn to skate",
+        "url": "https://www.youtube.com/watch?v=ow8kQPZ7_EQ"
+      },
+      {
         "label": "Ice hockey (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Ice_hockey"
       },
@@ -64961,6 +65373,10 @@
       "Warm flexible layers and light protective gloves"
     ],
     "resources": [
+      {
+        "label": "Coach Michelle Hong: How to ice skate",
+        "url": "https://www.youtube.com/watch?v=rv-mHUQG6lg"
+      },
       {
         "label": "Ice skating (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Ice_skating"
@@ -65044,6 +65460,10 @@
     ],
     "resources": [
       {
+        "label": "GCN: Beginner indoor cycling session",
+        "url": "https://www.youtube.com/watch?v=fQqndzvURAU"
+      },
+      {
         "label": "Indoor cycling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Indoor_cycling"
       },
@@ -65117,6 +65537,10 @@
     ],
     "resources": [
       {
+        "label": "Skatefresh: Stopping with the heel brake",
+        "url": "https://www.youtube.com/watch?v=Vc1AEGshCVc"
+      },
+      {
         "label": "Inline skating (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Inline_skating"
       },
@@ -65189,6 +65613,10 @@
       "Deck flip-flops for walking off the mats"
     ],
     "resources": [
+      {
+        "label": "Kodokan: Ukemi (breakfalls)",
+        "url": "https://www.youtube.com/watch?v=VoktcQAxEPg"
+      },
       {
         "label": "IJF Judo",
         "url": "https://www.ijf.org/"
@@ -65275,6 +65703,10 @@
     ],
     "resources": [
       {
+        "label": "Jesse Enkamp: 10 karate exercises to train at home",
+        "url": "https://www.youtube.com/watch?v=RpHCeooyqNo"
+      },
+      {
         "label": "Karate (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Karate"
       },
@@ -65355,6 +65787,10 @@
       "Track-supplied helmet, balaclava, suit, and kart"
     ],
     "resources": [
+      {
+        "label": "KTips: First time karting",
+        "url": "https://www.youtube.com/watch?v=_IndG31L18M"
+      },
       {
         "label": "Kart racing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Kart_racing"
@@ -65529,6 +65965,10 @@
     ],
     "resources": [
       {
+        "label": "Kendo Show: Stance and sonkyo",
+        "url": "https://www.youtube.com/watch?v=0Hat0im3zt0"
+      },
+      {
         "label": "FIK Kendo",
         "url": "https://www.kendo-fik.org/"
       },
@@ -65613,6 +66053,10 @@
       "12–16 oz gloves and shin guards (for partner work)"
     ],
     "resources": [
+      {
+        "label": "Champion Gabriel Varga: Beginner's guide",
+        "url": "https://www.youtube.com/watch?v=M3330xDmcN0"
+      },
       {
         "label": "Kickboxing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Kickboxing"
@@ -65776,6 +66220,10 @@
     ],
     "resources": [
       {
+        "label": "Krav Maga Worldwide: A primer for beginners",
+        "url": "https://www.kravmaga.com/?p=25222"
+      },
+      {
         "label": "Krav Maga (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Krav_Maga"
       },
@@ -65850,6 +66298,10 @@
     ],
     "resources": [
       {
+        "label": "Shifu Yan Lei: Shaolin kung fu for beginners",
+        "url": "https://www.youtube.com/watch?v=7BShP7ZD2bU"
+      },
+      {
         "label": "Chinese martial arts (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Chinese_martial_arts"
       },
@@ -65922,6 +66374,10 @@
       "Turf cleats/sneakers and fitted mouthguard"
     ],
     "resources": [
+      {
+        "label": "USA Lacrosse: Passing and catching",
+        "url": "https://www.youtube.com/watch?v=C2Wnuowudvg"
+      },
       {
         "label": "Lacrosse (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Lacrosse"
@@ -66004,6 +66460,10 @@
     ],
     "resources": [
       {
+        "label": "World Bowls Tour: The basics",
+        "url": "https://www.youtube.com/watch?v=muJjDorVyLI"
+      },
+      {
         "label": "Bowls (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Bowls"
       },
@@ -66085,6 +66545,10 @@
     ],
     "resources": [
       {
+        "label": "MotionBoardshop: How to push",
+        "url": "https://www.youtube.com/watch?v=a1EQfnu5jLE"
+      },
+      {
         "label": "Longboarding (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Longboarding"
       },
@@ -66157,6 +66621,10 @@
       "Gym loaner gloves/shin guards initially"
     ],
     "resources": [
+      {
+        "label": "fightTIPS: Beginner's MMA lesson 1",
+        "url": "https://www.youtube.com/watch?v=Q3mqj0S-ECY"
+      },
       {
         "label": "Mixed martial arts (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Mixed_martial_arts"
@@ -66394,6 +66862,10 @@
     ],
     "resources": [
       {
+        "label": "Sean Fagan: Muay Thai 101",
+        "url": "https://www.youtube.com/watch?v=640rsP_0WgY"
+      },
+      {
         "label": "Muay Thai (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Muay_Thai"
       },
@@ -66474,6 +66946,10 @@
       "Breathable athletic kit (league provides balls & bibs)"
     ],
     "resources": [
+      {
+        "label": "England Netball: The footwork rule",
+        "url": "https://www.youtube.com/watch?v=OCmxo9TtaBs"
+      },
       {
         "label": "Netball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Netball"
@@ -66795,6 +67271,10 @@
     ],
     "resources": [
       {
+        "label": "The Padel School: Beginner tips",
+        "url": "https://www.youtube.com/watch?v=GLR6NfkrY-w"
+      },
+      {
         "label": "Padel (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Padel"
       },
@@ -67028,6 +67508,10 @@
     ],
     "resources": [
       {
+        "label": "Origins Parkour: Learn the parkour roll",
+        "url": "https://www.youtube.com/watch?v=m-rIsUMjq5U"
+      },
+      {
         "label": "Parkour Earth",
         "url": "https://parkour.earth/"
       },
@@ -67113,6 +67597,10 @@
     ],
     "resources": [
       {
+        "label": "USA Pickleball: How to play",
+        "url": "https://www.youtube.com/watch?v=JMwKyO4-WYU"
+      },
+      {
         "label": "Selkirk TV (YouTube)",
         "url": "https://www.youtube.com/@SelkirkTV"
       },
@@ -67193,6 +67681,10 @@
       "Optional outdoor rubber basketball (~€20–30)"
     ],
     "resources": [
+      {
+        "label": "ILoveBasketballTV: Drills for beginners",
+        "url": "https://www.youtube.com/watch?v=HXAQd4gpVHU"
+      },
       {
         "label": "FIBA Basketball",
         "url": "https://www.fiba.basketball/"
@@ -67365,6 +67857,10 @@
     ],
     "resources": [
       {
+        "label": "Starting Strength: Learning to deadlift",
+        "url": "https://www.youtube.com/watch?v=p2OPUi4xGrM"
+      },
+      {
         "label": "IPF Powerlifting",
         "url": "https://www.powerlifting.sport/"
       },
@@ -67451,6 +67947,10 @@
     ],
     "resources": [
       {
+        "label": "Learn With A Champion: How to hold the boule",
+        "url": "https://www.youtube.com/watch?v=pZh5sBzDI8Y"
+      },
+      {
         "label": "Pétanque (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/P%C3%A9tanque"
       },
@@ -67523,6 +68023,10 @@
       "Certified MIPS helmet, lights, flat kit, and water bottles"
     ],
     "resources": [
+      {
+        "label": "GCN: New to road cycling",
+        "url": "https://www.youtube.com/watch?v=JGhWkTRxSjk"
+      },
       {
         "label": "Road cycling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Road_cycling"
@@ -67604,6 +68108,10 @@
       "Chalk bag (optional later)"
     ],
     "resources": [
+      {
+        "label": "REI: Tying in with a figure-8 knot",
+        "url": "https://www.youtube.com/watch?v=XQ1r7iddc1w"
+      },
       {
         "label": "UIAA Safety & Standards",
         "url": "https://www.theuiaa.org/safety/"
@@ -67691,6 +68199,10 @@
     ],
     "resources": [
       {
+        "label": "WFTDA: Stopping skills",
+        "url": "https://www.youtube.com/watch?v=_M6Moa8a9EY"
+      },
+      {
         "label": "Roller derby (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Roller_derby"
       },
@@ -67771,6 +68283,10 @@
       "Helmet, wrist guards, elbow and knee pads"
     ],
     "resources": [
+      {
+        "label": "Dirty School of Skate: The absolute basics",
+        "url": "https://www.youtube.com/watch?v=FhDm056yGqU"
+      },
       {
         "label": "Roller skating (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Roller_skating"
@@ -67853,6 +68369,10 @@
     ],
     "resources": [
       {
+        "label": "Spikeball: How to play roundnet",
+        "url": "https://www.youtube.com/watch?v=tc1pEqCGWnw"
+      },
+      {
         "label": "Roundnet (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Roundnet"
       },
@@ -67917,7 +68437,7 @@
     "summary": "Smooth, hypnotic aerobic power gliding backward in sleek racing shells—mostly leg drive followed by gentle hip swing and arm finish. Safety reminder: join a coached club 'Learn to Row' course, follow river traffic patterns and coxswain calls strictly, wear visible gear in cold water, and learn capsize drills before solo sculling.",
     "firstTenMinutes": [
       "Join a community boathouse 'Learn to Row' taster (or sit on a gym Concept2 ergometer for a free trial).",
-      "Set drag factor modest (4–5 on an erg) and break the stroke down calmly: legs, body, arms—then reverse on recovery.",
+      "Set the damper modestly (3–5 on an erg) and break the stroke down calmly: legs, body, arms—then reverse on recovery.",
       "Sit tall with relaxed shoulders; avoid yanking with bent elbows before your knees straighten."
     ],
     "gear": [
@@ -67925,6 +68445,10 @@
       "Boathouse club fleet oars, boats, and coaching"
     ],
     "resources": [
+      {
+        "label": "British Rowing: Go Row Indoor technique",
+        "url": "https://www.youtube.com/watch?v=QGqls1jhTUM"
+      },
       {
         "label": "World Rowing",
         "url": "https://worldrowing.com/"
@@ -68009,6 +68533,10 @@
       "Durable jersey/shorts that can handle grabbing"
     ],
     "resources": [
+      {
+        "label": "Scottish Rugby: Safe tackle technique",
+        "url": "https://www.youtube.com/watch?v=USFXKhsZIbE"
+      },
       {
         "label": "World Rugby",
         "url": "https://www.world.rugby/"
@@ -68409,6 +68937,10 @@
       "Certified skate helmet, wrist/knee guards, and flat suede skate shoes"
     ],
     "resources": [
+      {
+        "label": "Braille: How to skateboard for beginners",
+        "url": "https://www.youtube.com/watch?v=p3NXd3DhH08"
+      },
       {
         "label": "World Skate",
         "url": "https://www.worldskate.org/"
@@ -68900,6 +69432,10 @@
     ],
     "resources": [
       {
+        "label": "Coach Dan Blewett: How to throw a softball",
+        "url": "https://www.youtube.com/watch?v=Apv0YumOAjU"
+      },
+      {
         "label": "Softball (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Softball"
       },
@@ -68981,6 +69517,10 @@
       "Non-marking indoor shoes and protective eye guards"
     ],
     "resources": [
+      {
+        "label": "World Squash & SQUASHTV: Beginner's guide",
+        "url": "https://www.youtube.com/watch?v=Km5TMstbE34"
+      },
       {
         "label": "World Squash",
         "url": "https://www.worldsquash.sport/"
@@ -69066,6 +69606,10 @@
       "Optional community gym, dumbbells, or single kettlebell"
     ],
     "resources": [
+      {
+        "label": "Starting Strength: New to the squat? Start here",
+        "url": "https://www.youtube.com/watch?v=GQ5jj_zH2uA"
+      },
       {
         "label": "Strength training (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Strength_training"
@@ -69221,6 +69765,10 @@
       "Municipal pool pass or multi-swim card"
     ],
     "resources": [
+      {
+        "label": "Global Triathlon Network: Learn freestyle",
+        "url": "https://www.youtube.com/watch?v=6_vXycbD2TM"
+      },
       {
         "label": "World Aquatics",
         "url": "https://www.worldaquatics.com/"
@@ -69381,6 +69929,10 @@
     ],
     "resources": [
       {
+        "label": "ITF Taekwon-Do (TMAANZ): White belt lesson 1",
+        "url": "https://www.youtube.com/watch?v=MnflUntxbpc"
+      },
+      {
         "label": "World Taekwondo",
         "url": "https://www.worldtaekwondo.org/"
       },
@@ -69466,6 +70018,10 @@
     ],
     "resources": [
       {
+        "label": "Olympic Games: Basics of pistol shooting",
+        "url": "https://www.youtube.com/watch?v=nJUg4K9j_NY"
+      },
+      {
         "label": "Shooting sports (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Shooting_sports"
       },
@@ -69546,6 +70102,10 @@
       "Own bowling shoes + drilled ball only if joining leagues"
     ],
     "resources": [
+      {
+        "label": "USBC (bowl.com): Four-step approach",
+        "url": "https://www.youtube.com/watch?v=LRdeEe0joww"
+      },
       {
         "label": "USBC Bowling",
         "url": "https://bowl.com/"
@@ -69633,6 +70193,10 @@
     ],
     "resources": [
       {
+        "label": "Intuitive Tennis: Beginner lesson",
+        "url": "https://www.youtube.com/watch?v=YqgcykDGB2A"
+      },
+      {
         "label": "ITF Tennis",
         "url": "https://www.world.tennis/"
       },
@@ -69718,6 +70282,10 @@
     ],
     "resources": [
       {
+        "label": "Ref Touch: Basic rules of touch",
+        "url": "https://www.youtube.com/watch?v=4YHjW094-AY"
+      },
+      {
         "label": "Touch (sport) (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Touch_(sport)"
       },
@@ -69798,6 +70366,10 @@
       "Road-legal car/bike with healthy brakes and tires + long sleeves"
     ],
     "resources": [
+      {
+        "label": "MCN: Your first trackday",
+        "url": "https://www.youtube.com/watch?v=K0vQC0oNYWs"
+      },
       {
         "label": "Track day (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Track_day"
@@ -70006,7 +70578,7 @@
       "fun",
       "safety"
     ],
-    "summary": "Playful zero-impact aerial awareness combining crisp core control, straight jumps, tuck/seat drops, and coached flips on Olympic-grade or park beds. Safety reminder: bounce one person per trampoline bed, empty pockets completely, land centered with relaxed knees, and learn flips ONLY with a certified coach over foam pits or spotting mats.",
+    "summary": "Playful aerial awareness combining crisp core control, straight jumps, tuck/seat drops, and coached flips on Olympic-grade or park beds. Safety reminder: bounce one person per trampoline bed, empty pockets completely, land centered with relaxed knees, and learn flips ONLY with a certified coach over foam pits or spotting mats.",
     "firstTenMinutes": [
       "Visit a coached adult gymnastics open-gym or trampoline park (grab thin grip socks and clear pockets).",
       "Master controlled straight jumps focusing on locking your core and stopping cleanly on demand (bend knees to absorb).",
@@ -70018,12 +70590,12 @@
     ],
     "resources": [
       {
-        "label": "Trampolining (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Trampolining"
+        "label": "British Gymnastics: Your guide to trampolining",
+        "url": "https://www.youtube.com/watch?v=8fMPZU9cM0A"
       },
       {
-        "label": "FIG Trampoline Gymnastics",
-        "url": "https://www.gymnastics.sport/site/pages/disciplines/tra-overview.php"
+        "label": "Trampolining (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Trampolining"
       }
     ],
     "related": [
@@ -70164,6 +70736,10 @@
     ],
     "resources": [
       {
+        "label": "Global Triathlon Network: Your first triathlon",
+        "url": "https://www.youtube.com/watch?v=vdreP5AlUfY"
+      },
+      {
         "label": "Triathlon (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Triathlon"
       },
@@ -70236,6 +70812,10 @@
       "175 g Discraft UltraStar disc (only if hosting)"
     ],
     "resources": [
+      {
+        "label": "USA Ultimate: Ultimate 101 backhand",
+        "url": "https://www.youtube.com/watch?v=CuyH79bOTNA"
+      },
       {
         "label": "Ultimate (sport) (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Ultimate_(sport)"
@@ -70382,6 +70962,10 @@
       "Optional lightweight knee pads for hardwood"
     ],
     "resources": [
+      {
+        "label": "Elevate Yourself: How to pass",
+        "url": "https://www.youtube.com/watch?v=gOgfoEGUDCA"
+      },
       {
         "label": "FIVB Volleyball",
         "url": "https://www.fivb.com/"
@@ -70548,6 +71132,10 @@
       "Breathable athletic clothes (optional light shin pads)"
     ],
     "resources": [
+      {
+        "label": "Middlesex FA: Tips for walking football beginners",
+        "url": "https://www.youtube.com/watch?v=K-Gnt9U-D-U"
+      },
       {
         "label": "Walking football (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Walking_football"
@@ -70791,6 +71379,10 @@
       "Lightweight wrestling shoes (~€45–75) and optional headgear"
     ],
     "resources": [
+      {
+        "label": "Olympic athlete: Stance and motion drills",
+        "url": "https://www.youtube.com/watch?v=yPqVw66hzwA"
+      },
       {
         "label": "United World Wrestling",
         "url": "https://uww.org/"

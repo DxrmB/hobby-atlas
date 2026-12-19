@@ -11,13 +11,14 @@ Living plan for **Hobby Atlas**.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 471 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill.
+- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 378 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill.
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 296 starter picks.
 
 ## Next Milestones
 In order:
 1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: add a guide that meets the link standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
    - Food, Home & Practical: done (123 of 123), and enforced by `make validate`.
+   - Physical & Dexterity: done (153 of 153), and enforced by `make validate`.
    - Next domain: not chosen yet.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
 3. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
