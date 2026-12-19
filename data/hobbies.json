@@ -10880,13 +10880,17 @@
     "summary": "A €20 1000-grit whetstone turns dull blades into laser-sharp tools—a quiet, measurable tactile craft where you feel for the microscopic burr along the edge.",
     "firstTenMinutes": [
       "Soak a 1000-grit whetstone (or wet a splash-and-go stone) on a damp towel.",
-      "Hold the blade at a consistent ~15–20° angle (about two stacked coins under the spine).",
+      "Hold the blade at a consistent ~15–20° angle (a third of the way from flat to 45°).",
       "Stroke evenly until you feel a faint burr along the opposite edge, then deburr lightly."
     ],
     "gear": [
       "1000-grit whetstone (~€20) & existing knife"
     ],
     "resources": [
+      {
+        "label": "Knifewear: Sharpening on Japanese whetstones",
+        "url": "https://knifewear.com/blogs/articles/how-to-sharpen-kitchen-knives-with-japanese-whetstones"
+      },
       {
         "label": "r/sharpening Wiki",
         "url": "https://www.reddit.com/r/sharpening/wiki/index/"
@@ -11032,6 +11036,10 @@
       "Flour, yeast, oven or frying pan"
     ],
     "resources": [
+      {
+        "label": "King Arthur Baking: Crispy cheesy pan pizza",
+        "url": "https://www.kingarthurbaking.com/recipes/crispy-cheesy-pan-pizza-recipe"
+      },
       {
         "label": "Serious Eats — The Pizza Lab: How Long Should I Let My Dough Cold Ferment?",
         "url": "https://www.seriouseats.com/the-pizza-lab-how-long-should-i-let-my-dough-cold-ferment"
@@ -11327,6 +11335,10 @@
       "Scale + €8 V60 dripper or French press"
     ],
     "resources": [
+      {
+        "label": "Hario: James Hoffmann's V60 recipe",
+        "url": "https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-james-hoffmann"
+      },
       {
         "label": "James Hoffmann V60 Guide",
         "url": "https://www.youtube.com/@jameshoffmann"
@@ -21367,6 +21379,10 @@
     ],
     "resources": [
       {
+        "label": "Oregon State Extension: Making cured bacon at home",
+        "url": "https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home"
+      },
+      {
         "label": "AmazingRibs.com — The Science of Curing Meats Safely",
         "url": "https://amazingribs.com/tested-recipes/salting-brining-curing-and-injecting/curing-meats-safely/"
       },
@@ -21402,7 +21418,7 @@
       ]
     },
     "typicalWeek": "1× 45m weigh-in and cure rotation every 1–2 weeks",
-    "firstMilestone": "Cure and rest a duck breast or equilibrium bacon to 30–35% weight loss safely",
+    "firstMilestone": "Cure a duck breast and dry it to 30–35% weight loss, or cure bacon and cook it through",
     "nextSteps": [
       "Week 2: Track daily weight logs and inspect surfaces carefully for unwanted fuzzy molds.",
       "Week 3: Try a spiced pancetta rolled or flat with black pepper, juniper, and bay.",
@@ -21443,6 +21459,10 @@
       "Vegetarian rennet, calcium chloride & mesophilic culture (for aged styles)"
     ],
     "resources": [
+      {
+        "label": "New England Cheesemaking: Beginner FAQ",
+        "url": "https://cheesemaking.com/blogs/learn/faq-beginner-cheese-maker"
+      },
       {
         "label": "New Mexico State University Cooperative Extension Service — Making Homemade Cheese",
         "url": "https://pubs.nmsu.edu/_e/E216/"
@@ -21828,12 +21848,12 @@
     ],
     "resources": [
       {
-        "label": "r/cocktails",
-        "url": "https://www.reddit.com/r/cocktails/"
+        "label": "Difford's Guide: How to make cocktails at home",
+        "url": "https://www.diffordsguide.com/g/1162/cocktails-made-easy/how-to-make-cocktails-at-home"
       },
       {
-        "label": "Difford's Guide",
-        "url": "https://www.diffordsguide.com/"
+        "label": "r/cocktails",
+        "url": "https://www.reddit.com/r/cocktails/"
       }
     ],
     "related": [
@@ -22097,7 +22117,7 @@
     "firstMilestone": "Cold-smoke a block of cheddar, rest it sealed for 1 week so bitterness mellows, and taste",
     "nextSteps": [
       "Week 2: Smoke flaky sea salt, whole almonds, and butter for instant kitchen upgrades.",
-      "Week 3: Try cold-smoked dry-cured salmon (gravlax-style cure + Cure #1/safe temp rules).",
+      "Week 3: Try cold-smoked dry-cured salmon (gravlax-style cure + Cure #1/safe temp rules), freezing the raw fish first (-20°C for 7 days) to kill parasites.",
       "Week 4: Compare light cherry vs. bold hickory smoke times (1h vs. 3h)."
     ]
   },
@@ -22500,12 +22520,12 @@
     ],
     "resources": [
       {
-        "label": "r/fermentation",
-        "url": "https://www.reddit.com/r/fermentation/"
+        "label": "NCHFP: Sauerkraut",
+        "url": "https://nchfp.uga.edu/how/ferment/recipes/sauerkraut/"
       },
       {
-        "label": "NCHFP Preserving Guides",
-        "url": "https://nchfp.uga.edu/"
+        "label": "r/fermentation",
+        "url": "https://www.reddit.com/r/fermentation/"
       },
       {
         "label": "Lacto-fermentation (Wikipedia)",
@@ -23305,6 +23325,10 @@
     ],
     "resources": [
       {
+        "label": "Chili Pepper Madness: How to make hot sauce (Mike Hultquist)",
+        "url": "https://www.chilipeppermadness.com/recipes/how-to-make-hot-sauce/"
+      },
+      {
         "label": "r/hotsaucerecipes",
         "url": "https://www.reddit.com/r/hotsaucerecipes/"
       },
@@ -23376,6 +23400,10 @@
       "Fine mesh strainer & airtight shallow storage tub"
     ],
     "resources": [
+      {
+        "label": "ZoëBakes: Ice cream 101 (Zoë François)",
+        "url": "https://www.zoebakes.com/2024/07/07/ice-cream-101/"
+      },
       {
         "label": "r/icecreamery",
         "url": "https://www.reddit.com/r/icecreamery/"
@@ -23512,7 +23540,7 @@
     "summary": "Feed a symbiotic culture of bacteria and yeast (SCOBY) sweetened black or green tea to brew crisp, tangy, lightly sparkling drinks for pennies per bottle. Always use clean jars, breathable cloth covers, and pressure-rated round swing-top bottles for secondary carbonation (never square decorative glass).",
     "firstTenMinutes": [
       "Buy one bottle of plain, raw, unpasteurized store kombucha to act as your instant starter liquid.",
-      "Brew 1L strong black tea with 70g sugar, cool completely to room temp, and stir in 250ml raw starter.",
+      "Brew 1L strong black tea with 70g sugar, cool completely to room temp, and stir in 250ml raw starter (check it reads pH 4.0 or lower).",
       "Cover the wide-mouth jar with a tight-weave cloth and rubber band; keep warm (21–26°C) out of direct sun."
     ],
     "gear": [
@@ -23521,6 +23549,10 @@
       "Pressure-rated round swing-top glass bottles for F2 fizz"
     ],
     "resources": [
+      {
+        "label": "NCHFP: Kombucha Tea",
+        "url": "https://nchfp.uga.edu/how/ferment/recipes/kombucha-tea/"
+      },
       {
         "label": "r/Kombucha",
         "url": "https://www.reddit.com/r/Kombucha/"
@@ -23543,10 +23575,10 @@
     },
     "gearTiers": {
       "skipOrBorrow": [
-        "Heating wraps, pH meters, and buying pricey dried SCOBY disks online"
+        "Heating wraps and buying pricey dried SCOBY disks online"
       ],
       "starter": [
-        "One large jar + cloth + raw starter bottle + round swing-top bottles"
+        "One large jar + cloth + raw starter bottle + round swing-top bottles + pH strips"
       ],
       "upgrade": [
         "4L glass spigot jar for continuous brewing + small bottling funnel"
@@ -23594,6 +23626,10 @@
       "Oven thermometer (macarons hate hot surprises)"
     ],
     "resources": [
+      {
+        "label": "Sally's Baking: Beginner's French macarons",
+        "url": "https://sallysbakingaddiction.com/french-macarons/"
+      },
       {
         "label": "r/macarons",
         "url": "https://www.reddit.com/r/macarons/"
@@ -23741,6 +23777,10 @@
     ],
     "resources": [
       {
+        "label": "Just One Cookbook: How to make miso",
+        "url": "https://www.justonecookbook.com/how-to-make-miso/"
+      },
+      {
         "label": "r/Koji",
         "url": "https://www.reddit.com/r/Koji/"
       },
@@ -23774,7 +23814,7 @@
     "firstMilestone": "Make fragrant shio koji and pack your first fast-aging sweet white miso (6–8 weeks)",
     "nextSteps": [
       "Week 2: Blend sweet creamy amazake (warm rice + koji at 58°C for 8 hours).",
-      "Week 3: Pack a chickpea or yellow-pea miso with 5–6% salt and proper clean surface weights.",
+      "Week 3: Pack a chickpea or yellow-pea miso with 5–6% salt and clean surface weights; low-salt miso is short-aged, then refrigerated.",
       "Week 4: Read sanitation hygiene rules thoroughly before attempting home koji-spore incubation."
     ]
   },
@@ -24029,6 +24069,10 @@
     ],
     "resources": [
       {
+        "label": "America's Test Kitchen: Fresh pasta without a machine",
+        "url": "https://www.americastestkitchen.com/articles/7595-how-to-make-fresh-pasta-without-a-machine"
+      },
+      {
         "label": "r/pasta",
         "url": "https://www.reddit.com/r/pasta/"
       },
@@ -24165,7 +24209,7 @@
     "summary": "Keep pea-sized pockets of cold butter intact inside hydrated flour so oven steam puffs dough into crisp, shattering layers. Balance sweet-tart seasonal fruit with just enough thickener—plus savory hand pies, quiches, and chicken pot pies.",
     "firstTenMinutes": [
       "Freeze cubed butter for 15 minutes and use genuine ice water before mixing dough.",
-      "Smear chilled butter flat into thin flakes between your fingers ('fraisage') instead of grinding it invisible.",
+      "Smear chilled butter flat into thin flakes between your fingers instead of grinding it invisible.",
       "Wrap dough discs tightly and chill at least 1 hour before rolling so gluten relaxes and stops shrinking."
     ],
     "gear": [
@@ -24173,6 +24217,10 @@
       "Rolling pin & bench scraper or pastry cutter"
     ],
     "resources": [
+      {
+        "label": "King Arthur Baking: Pie crust guide",
+        "url": "https://www.kingarthurbaking.com/learn/guides/pie-crust"
+      },
       {
         "label": "r/pie",
         "url": "https://www.reddit.com/r/pie/"
@@ -24247,8 +24295,8 @@
     ],
     "resources": [
       {
-        "label": "NCHFP Pressure Canning Guide",
-        "url": "https://nchfp.uga.edu/how/can"
+        "label": "NCHFP: Using Pressure Canners",
+        "url": "https://nchfp.uga.edu/how/can/general-information/using-pressure-canners/"
       },
       {
         "label": "r/Canning",
@@ -24281,7 +24329,7 @@
     "firstMilestone": "Safely pressure-can a shelf-stable batch of homemade chicken or veggie stock",
     "nextSteps": [
       "Week 2: Check your elevation—adjust PSI targets accurately above 300m / 1,000ft.",
-      "Week 3: Can dried beans directly (no overnight soak) following a tested NCHFP guide.",
+      "Week 3: Can dried beans with a tested NCHFP recipe: soak, then boil 30 minutes before packing.",
       "Week 4: Label jars clearly with batch date, remove rings for storage, and test lids gently."
     ]
   },
@@ -24378,7 +24426,7 @@
       "spice",
       "hands-on"
     ],
-    "summary": "Turn fatty pork shoulder, chicken thighs, or lamb into juicy Italian, breakfast, or bratwurst links with clean snap and exact salt/spice balance. Food safety and texture rely on one golden rule: keep meat, fat, and grinder parts ice-cold (<4°C) to prevent fat smearing and bacteria growth, and sanitize everything thoroughly.",
+    "summary": "Turn fatty pork shoulder, chicken thighs, or lamb into juicy Italian, breakfast, or bratwurst links with clean snap and exact salt/spice balance. Food safety and texture rely on one golden rule: keep meat, fat, and grinder parts ice-cold (<4°C) to prevent fat smearing and bacteria growth, and sanitize everything thoroughly. Cook fresh sausages to 75°C in the centre.",
     "firstTenMinutes": [
       "Before buying a stuffer, try bulk skinless breakfast sausage by mixing ground pork with 1.8% salt and sage.",
       "Fry a tiny 10g test patty in a skillet right after mixing so you taste salt and spice before casing anything.",
@@ -24390,6 +24438,10 @@
       "Food-safe sanitizer & instant-read probe thermometer"
     ],
     "resources": [
+      {
+        "label": "UGA Extension: Basics of Sausage Making",
+        "url": "https://fieldreport.caes.uga.edu/publications/B1437/basics-of-sausage-making-formulation-processing-and-safety/"
+      },
       {
         "label": "r/sausagetalk",
         "url": "https://www.reddit.com/r/sausagetalk/"
@@ -24536,12 +24588,12 @@
     ],
     "resources": [
       {
-        "label": "r/Sourdough",
-        "url": "https://www.reddit.com/r/Sourdough/"
+        "label": "The Perfect Loaf: Beginner's sourdough bread",
+        "url": "https://www.theperfectloaf.com/beginners-sourdough-bread/"
       },
       {
-        "label": "The Perfect Loaf Guides",
-        "url": "https://www.theperfectloaf.com/"
+        "label": "r/Sourdough",
+        "url": "https://www.reddit.com/r/Sourdough/"
       }
     ],
     "related": [
@@ -24824,6 +24876,10 @@
     ],
     "resources": [
       {
+        "label": "Just One Cookbook: Thin sushi rolls",
+        "url": "https://www.justonecookbook.com/sushi-rolls/"
+      },
+      {
         "label": "r/sushi",
         "url": "https://www.reddit.com/r/sushi/"
       },
@@ -24884,7 +24940,7 @@
       "science",
       "gifts"
     ],
-    "summary": "Explore classic confectionery—chewy salted caramels, silky fudge, nutty peanut brittle, honeycomb, and marshmallows—by watching pure boiling sugar climb through distinct temperature stages (soft ball 115°C, firm ball 120°C, hard crack 150°C). A reliable clip-on thermometer removes all guesswork.",
+    "summary": "Explore classic confectionery—chewy salted caramels, silky fudge, nutty peanut brittle, honeycomb, and marshmallows—by watching pure boiling sugar climb through distinct temperature stages (soft ball 115°C, firm ball 120°C, hard crack 150°C). A reliable clip-on thermometer removes all guesswork. Boiling sugar burns badly: cool any splash under running water for 20 minutes.",
     "firstTenMinutes": [
       "Set out a lined baking sheet, pre-measured cream/butter, and a tall mug of cool water BEFORE heating sugar.",
       "Brush pot walls with a wet pastry brush during early boiling to wash down stray sugar crystals.",
@@ -24895,6 +24951,10 @@
       "Parchment-lined metal tray & wooden spoon"
     ],
     "resources": [
+      {
+        "label": "Exploratorium: Candy-making stages",
+        "url": "https://annex.exploratorium.edu/cooking/candy/sugar-stages.html"
+      },
       {
         "label": "r/candy",
         "url": "https://www.reddit.com/r/candy/"

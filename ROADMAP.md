@@ -4,19 +4,20 @@ Living plan for **Hobby Atlas**.
 
 ## Current Direction
 - **Improve before adding**: No new hobbies in `data/hobbies.json` until the existing ones are finished. Interests can be added any time.
-- **A finished hobby**: its page shows all of its data, and it links to at least one **proper beginner guide** (see below). Its advice has been fact-checked.
+- **A finished hobby**: its page shows all of its data, and it links to at least one **proper beginner guide** (see below). Where bad advice could hurt someone (food safety, water, heights, flying), it has been fact-checked.
 - **Link standard**: every hobby needs a beginner guide backed by reputation in that hobby's community: a recognised person (a well-known teacher, maker or competitor) or organisation (a federation or established club). Check that the reputation is real and the link works. Reddit and Wikipedia can be extras but do not count.
 - **Off-app documentation**: detailed tutorials live in curated **Guides & Links**; the app holds concise specs, gear, first steps and personal **Rating & Notes**.
 - **Lean, uncluttered UI**: no heavy trackers (projects, gear inventory, session timer). Legacy JSON backups still import via `sanitizeState()`.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 536 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill.
+- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 525 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill.
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 296 starter picks.
 
 ## Next Milestones
 In order:
-1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: add a guide that meets the link standard, fact-check the advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
+1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: add a guide that meets the link standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
+   - Food, Home & Practical: 19 of 123 done. Cold smoking has no guide that meets the standard yet.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
 3. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
 4. **Link health check** every so often; remove dead links (last run 19 Dec 2026; Reddit blocks automated checks).
