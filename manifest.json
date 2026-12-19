@@ -1,7 +1,7 @@
 {
   "name": "Hobby Atlas",
   "short_name": "Hobby Atlas",
-  "description": "Local-first catalog of 200 hobbies with faceted filters, swipe triage, weighted matching, action steps, side-by-side comparison, and session logging.",
+  "description": "Local-first catalog of practical hobbies with faceted filters, weighted matching, action steps, side-by-side comparison, and session logging.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f7f1e5",

@@ -24,7 +24,6 @@ import {
   renderCardHtml, renderListHtml, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
-import { renderTriageView } from "../js/views/triage.js";
 import { getQuizDraft, renderQuizView } from "../js/views/quiz.js";
 import {
   createInterestFilters, getInterestStatus, filterInterests,
@@ -236,11 +235,6 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(!benchBox.innerHTML.includes("<script>xss</script>"));
   assert.ok(benchBox.innerHTML.includes("&lt;script&gt;xss&lt;/script&gt;"));
 
-  const triageBox = { innerHTML: "" };
-  renderTriageView(triageBox, items, hobbies, state, true);
-  assert.ok(triageBox.innerHTML.includes("data-triage-compare"));
-  assert.ok(triageBox.innerHTML.includes("Clear Filters"));
-
   const quizBox = { innerHTML: "" };
   renderQuizView(quizBox, getQuizDraft(state), hobbies, state);
   assert.ok(quizBox.innerHTML.includes("data-quiz-compare-top"));
@@ -307,7 +301,9 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, stack
   // Quiz UI shows inline reason picker and feedback strip
   const qBox = { innerHTML: "" };
   const qState = { ...san, quiz };
-  renderQuizView(qBox, quiz, hobbies, qState, { phase: "results", rejectingId: hobbies[0].id });
+  renderQuizView(qBox, quiz, hobbies, qState, { phase: "results" });
+  const shownId = qBox.innerHTML.match(/data-quiz-dismiss="([^"]+)"/)[1];
+  renderQuizView(qBox, quiz, hobbies, qState, { phase: "results", rejectingId: shownId });
   assert.ok(qBox.innerHTML.includes("quiz-feedback-strip"));
   assert.ok(qBox.innerHTML.includes("data-quiz-reject-reason=\"cost\""));
 
@@ -364,7 +360,7 @@ test("every hobby maps to a valid inline SVG icon", () => {
 
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const dynamicIds = new Set(["drawer-note-input", "triage-card", "bench-session-filter", "int-search", "int-note-input", "nearby-results"]);
+  const dynamicIds = new Set(["drawer-note-input", "bench-session-filter", "int-search", "int-note-input", "nearby-results"]);
   for (const rel of ["js/main.js", "js/views/catalog.js", "js/utils.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     for (const m of src.matchAll(/getElementById\("([^"]+)"\)/g)) {
@@ -710,4 +706,16 @@ test("search ranks name matches above tag and description matches", async () => 
   const names = filterAndSortHobbies(list, createDefaultState(), { ...createDefaultFilters(), query: "climb" })
     .map((r) => r.hobby.name);
   assert.ok(names.indexOf("Rock Climbing") < names.indexOf("Parkour"));
+});
+
+test("front page and quiz mix domains, and merged hobbies keep saved data", () => {
+  const hobbies = JSON.parse(fs.readFileSync(new URL("../data/hobbies.json", import.meta.url), "utf8"));
+  const front = filterAndSortHobbies(hobbies, createDefaultState(), createDefaultFilters()).slice(0, 8);
+  assert.equal(new Set(front.map((r) => r.hobby.domain)).size, 8);
+  const quiz = { ...getQuizDraft(createDefaultState()), vibe: "sharp-logic" };
+  const perfect = hobbies.filter((h) => scoreHobbyForQuiz(h, quiz).score === 100);
+  assert.ok(perfect.length < 20, `${perfect.length} hobbies score 100%`);
+  const san = sanitizeState({ shortlisted: ["3d-modelling", "blender-3d"], ratings: { "3d-modelling": 4 } });
+  assert.deepEqual(san.shortlisted, ["blender-3d"]);
+  assert.equal(san.ratings["blender-3d"], 4);
 });

@@ -9740,8 +9740,8 @@
   },
   {
     "id": "blender-3d",
-    "name": "3D Modeling & Low-Poly Scenes (Blender)",
-    "tagline": "Construct crisp 3D objects mathematically in open-source software",
+    "name": "3D Modelling (Blender)",
+    "tagline": "Sculpt and build 3D characters, props, and scenes for free",
     "domain": "Visual, Audio & Expression",
     "icon": "box-3d",
     "setting": "on-screen",
@@ -9758,9 +9758,13 @@
       "3d",
       "visual",
       "design",
-      "open-source"
+      "open-source",
+      "sculpting",
+      "digital-art",
+      "characters",
+      "props"
     ],
-    "summary": "Build stylized low-poly dioramas, procedural geometry nodes, or isometric rooms using Blender's free, industry-grade suite.",
+    "summary": "Build low-poly dioramas and isometric rooms, or sculpt characters, creatures, and props, using Blender's free, industry-grade suite.",
     "firstTenMinutes": [
       "Install Blender (free, open-source, runs great on Linux/macOS/Windows).",
       "Practice the 3 core shortcuts on the default cube: G (grab), R (rotate), S (scale).",
@@ -9783,7 +9787,9 @@
       "3d-printing-cad",
       "pixel-art",
       "creative-coding-shaders",
-      "typography-type-design"
+      "typography-type-design",
+      "voxel-art",
+      "clay-sculpting"
     ],
     "costBreakdown": {
       "startup": "€0",
@@ -21281,7 +21287,7 @@
   },
   {
     "id": "cake-cookie-decorating",
-    "name": "Cake & Cookie Decorating",
+    "name": "Cake Decorating",
     "tagline": "Frosting finishes, crumb coats, and piped borders",
     "domain": "Food, Home & Practical",
     "icon": "sparkles",
@@ -21301,7 +21307,7 @@
       "piping",
       "gifts"
     ],
-    "summary": "Combine baked sponges and biscuits with smooth crumb coats, buttercream piping, drip glazes, and edible textures to turn simple bakes into centerpiece cakes and themed cookie sets. It blends pastry chemistry with steady hand-eye control.",
+    "summary": "Turn baked sponges into centrepiece cakes with smooth crumb coats, buttercream piping, drip glazes, and edible textures. It blends pastry chemistry with steady hand-eye control.",
     "firstTenMinutes": [
       "Make a small test batch of American buttercream or cream-cheese frosting to feel stiff vs. soft peaks.",
       "Practice piping rosettes, shells, and straight borders onto parchment paper so you can scrape and reuse icing.",
@@ -38923,8 +38929,8 @@
   },
   {
     "id": "rc-cars-and-planes",
-    "name": "RC Cars & Planes",
-    "tagline": "Run, wrench, and upgrade multi-terrain radio vehicles",
+    "name": "RC Cars & Trucks",
+    "tagline": "Run, wrench, and upgrade off-road radio-control cars",
     "domain": "Outdoors & Nature",
     "icon": "compass",
     "setting": "outdoors",
@@ -38943,14 +38949,14 @@
       "wrenching",
       "outdoors"
     ],
-    "summary": "Explore the broad radio-control world—especially fast off-road bashers, backyard buggies, and backyard foam aircraft—split evenly between thrilling outdoor driving/flying and satisfying bench wrenching. Store and charge LiPo batteries in a fire-safe bag and keep spare suspension arms handy.",
+    "summary": "Fast off-road bashers, buggies, and trucks, split evenly between outdoor driving and satisfying bench wrenching. Store and charge LiPo batteries in a fire-safe bag and keep spare suspension arms handy.",
     "firstTenMinutes": [
-      "Pick your immediate terrain: driveway/skatepark (stadium truck or buggy) vs. grassy park (trainer aircraft).",
+      "Pick your terrain first: driveway or skatepark (stadium truck or buggy) vs. grass and dirt (short-course or monster truck).",
       "Read a beginner brushed vs. brushless motor comparison to match speed to your driving space.",
       "Check local hobby shops or basher clubs—spare parts availability matters more than top-speed marketing."
     ],
     "gear": [
-      "RTR RC car/truck (or beginner trainer plane)",
+      "Ready-to-run RC car or truck",
       "NiMH/LiPo battery, smart balance charger & LiPo bag",
       "Hex driver set (1.5–2.5 mm) for repairs"
     ],
@@ -42689,8 +42695,8 @@
   },
   {
     "id": "dog-training-and-agility",
-    "name": "Dog Training & Agility",
-    "tagline": "Build rock-solid recall, tricks, and playful obstacle foundations",
+    "name": "Dog Training",
+    "tagline": "Build rock-solid recall, tricks, and everyday manners",
     "domain": "Outdoors & Nature",
     "icon": "target",
     "setting": "hybrid",
@@ -47920,79 +47926,6 @@
       "Week 2: Animate a flour-sack jump to practice weight, anticipation, and follow-through without worrying about anatomy.",
       "Week 3: Try a 12-frame looping head turn or blinking character portrait on 'twos' (12 drawings per second).",
       "Week 4: Sync a 3-second lip-flap or simple sound effect onto your best loop and export it as a GIF or MP4."
-    ]
-  },
-  {
-    "id": "3d-modelling",
-    "name": "3D Modelling",
-    "tagline": "Sculpt characters, props, and organic forms in 3D",
-    "domain": "Visual, Audio & Expression",
-    "icon": "box-3d",
-    "setting": "on-screen",
-    "social": "solo",
-    "cost": "free",
-    "setup": "quick",
-    "session": "block",
-    "learningCurve": "moderate",
-    "commitment": "ongoing",
-    "energy": "low",
-    "mentalLoad": "high",
-    "skillCeiling": "infinite",
-    "tags": [
-      "3d",
-      "sculpting",
-      "digital-art",
-      "characters",
-      "props"
-    ],
-    "summary": "Focused on artistic form, topology, sculpting, and visual storytelling—distinct from precision CAD engineering or introductory low-poly scenes. Build stylized characters, creatures, game props, and cinematic assets in free tools like Blender or Nomad Sculpt.",
-    "firstTenMinutes": [
-      "Open Blender's Sculpting workspace (free) or Nomad Sculpt on a tablet and load the default smooth sphere.",
-      "Switch to the Grab and Clay Strips brushes and push out a quick stylized skull, goblin bust, or cartoon head.",
-      "Rotate around all angles (silhouette check) before touching fine details."
-    ],
-    "gear": [
-      "Computer with free Blender installed",
-      "Mouse with a clickable scroll wheel (or stylus tablet)"
-    ],
-    "resources": [
-      {
-        "label": "Blender",
-        "url": "https://www.blender.org/"
-      },
-      {
-        "label": "r/3Dmodeling",
-        "url": "https://www.reddit.com/r/3Dmodeling/"
-      }
-    ],
-    "related": [
-      "blender-3d",
-      "3d-printing-cad",
-      "voxel-art",
-      "clay-sculpting"
-    ],
-    "costBreakdown": {
-      "startup": "€0",
-      "monthly": "€0",
-      "note": "Blender is completely free and industry-capable for artistic sculpting, modeling, texturing, and rendering."
-    },
-    "gearTiers": {
-      "skipOrBorrow": [
-        "Paid ZBrush licenses or workstation GPUs while learning silhouette and form"
-      ],
-      "starter": [
-        "Existing laptop/desktop with a 3-button mouse and free Blender"
-      ],
-      "upgrade": [
-        "Pressure-sensitive pen tablet for organic sculpting and faster rendering GPU"
-      ]
-    },
-    "typicalWeek": "2× 60m asset modeling or speed-sculpt sessions",
-    "firstMilestone": "Sculpt, retopologize, and light one stylized character bust or game prop from reference",
-    "nextSteps": [
-      "Week 2: Model a hard-surface prop (lantern, helmet, or potion bottle) focusing on clean quad topology and bevels.",
-      "Week 3: Unwrap UVs and paint simple roughness and color variations to make materials read like metal, wood, or stone.",
-      "Week 4: Stage your finished piece on a simple turntable render with three-point lighting."
     ]
   },
   {
@@ -53910,9 +53843,8 @@
     ],
     "related": [
       "pixel-art",
-      "3d-modelling",
-      "dioramas",
-      "blender-3d"
+      "blender-3d",
+      "dioramas"
     ],
     "costBreakdown": {
       "startup": "€0",

@@ -87,7 +87,6 @@
 .table-hobby-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .drawer-head-row { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
 .drawer-head-text { min-width: 0; }
-.triage-heading-row { display: flex; align-items: flex-start; gap: 14px; }
 
 /* Explore Quiz Callout Banner */
 .quiz-banner { margin-top: 4px; margin-bottom: 4px; }
@@ -880,70 +879,8 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 .related-card strong { display: block; font-size: 0.84rem; color: var(--text); }
 .related-card span { font-size: 0.75rem; color: var(--muted); }
 
-/* Triage Deck */
-.triage-wrap { max-width: 680px; margin: 4px auto 0; display: flex; flex-direction: column; gap: 12px; }
-.triage-bar { padding-top: 4px; }
 .progress-track { width: 100%; height: 4px; background: var(--surface-2); border-radius: var(--radius-pill); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); transition: width 250ms ease; }
-.triage-stage { perspective: 1000px; }
-.triage-card {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 20px 22px;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  transition: transform 190ms ease, opacity 190ms ease, border-color 190ms ease;
-}
-.triage-card.anim-left { transform: translateX(-70px) rotate(-4deg); opacity: 0; border-color: var(--danger); }
-.triage-card.anim-right { transform: translateX(70px) rotate(4deg); opacity: 0; border-color: var(--star); }
-.triage-card.anim-up { transform: translateY(-45px); opacity: 0; border-color: var(--ok); }
-.triage-card.anim-down { transform: translateY(40px); opacity: 0; }
-.triage-top-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.triage-meta-inline { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-.triage-heading { display: flex; flex-direction: column; gap: 2px; }
-.triage-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.72rem; letter-spacing: -0.02em; line-height: 1.12; }
-.triage-tagline { margin: 0; color: var(--text-secondary); font-size: 0.92rem; }
-.triage-summary { margin: 0; color: var(--muted); font-size: 0.87rem; line-height: 1.5; }
-.triage-steps {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-}
-.triage-steps-k {
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin-bottom: 2px;
-}
-.triage-foot-meta { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
-.triage-tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
-.triage-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.triage-btn {
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  padding: 10px 8px; border-radius: var(--radius-lg); border: 1px solid var(--border);
-  background: var(--surface); cursor: pointer; font-weight: 600; font-size: 0.82rem;
-  box-shadow: var(--shadow-sm);
-  transition: all var(--transition-fast);
-}
-.triage-btn:hover { transform: translateY(-1px); background: var(--surface-2); box-shadow: var(--shadow-md); }
-.triage-btn.pass:hover { border-color: var(--danger); color: var(--danger); }
-.triage-btn.skip:hover { border-color: var(--border-strong); color: var(--text); }
-.triage-btn.tried:hover { border-color: var(--ok); color: var(--ok); }
-.triage-btn.save:hover { border-color: var(--star); color: var(--star); }
-.triage-hint { text-align: center; margin: 0; font-size: 0.74rem; color: var(--muted); }
 
 /* Match Quiz — Guided Flow & Results Showcase */
 .quiz-stage {
@@ -1943,7 +1880,6 @@ body:has(#compare-tray:not(.hidden)) .mini-timer {
   .int-grid { grid-template-columns: 1fr; }
   .dir-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec-grid { grid-template-columns: repeat(2, 1fr); }
-  .triage-controls { grid-template-columns: repeat(2, 1fr); }
   .domain-cov-row { grid-template-columns: 102px minmax(0, 1fr) auto; }
   .related-grid, .form-grid-2 { grid-template-columns: 1fr; }
   .compare-tray { bottom: 10px; }

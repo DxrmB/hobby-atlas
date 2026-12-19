@@ -45,6 +45,13 @@ export function classifyGear(hobby) {
   return "dedicated";
 }
 
+const VIBE_TAGS = {
+  "sharp-logic": ["puzzles", "logic", "strategy", "deduction", "math", "coding", "computing", "systems", "optimization"],
+  "chill-unwind": ["relaxing", "low-impact", "patience", "nature", "observation", "reading", "sensory", "offline"],
+  "tactile-hands": ["hands-on", "craft", "dexterity", "tactile", "mechanical", "cooking", "wrenching", "wood", "textiles"],
+  "active-body": ["cardio", "strength", "balance", "fitness", "endurance", "team-sport", "coordination", "reflexes"],
+};
+
 export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   if (!quiz) return { score: 0, reasons: [] };
   let points = 0, maxPoints = 0;
@@ -87,6 +94,15 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   if (quiz.social === "any") points += 8;
   else if (quiz.social === "solo") { if (hobby.social === "solo") { points += 8; reasons.push("Solo"); } else if (hobby.social === "either") points += 7; }
   else if (quiz.social === "group") { if (hobby.social === "group") { points += 8; reasons.push("Social"); } else if (hobby.social === "either") points += 6; }
+
+  // Graded signals, so a perfect score is rare instead of shared by hundreds.
+  const vibeTags = VIBE_TAGS[quiz.vibe];
+  if (vibeTags) {
+    maxPoints += 18;
+    points += Math.min(3, (hobby.tags || []).filter((t) => vibeTags.includes(t)).length) * 6;
+  }
+  maxPoints += 6;
+  points += { easy: 6, moderate: 4, steep: 2 }[hobby.learningCurve] ?? 3;
 
   if (Array.isArray(quiz.domains) && quiz.domains.length > 0) {
     maxPoints += 16;
@@ -568,6 +584,28 @@ export function searchRelevance(hobby, q, terms) {
   return terms.every((t) => name.includes(t) || tags.includes(t) || tagline.includes(t)) ? 1 : 0;
 }
 
+// Within a run of equal scores, take one domain at a time so no single domain
+// (or the alphabet) owns the top of a list. Keeps the catalog's order per domain.
+export function spreadByDomain(sorted, scoreOf, domainOf) {
+  const out = [];
+  for (let i = 0; i < sorted.length;) {
+    let j = i;
+    while (j < sorted.length && Math.abs(scoreOf(sorted[j]) - scoreOf(sorted[i])) <= 0.01) j += 1;
+    const queues = new Map();
+    for (const item of sorted.slice(i, j)) {
+      const domain = domainOf(item);
+      if (!queues.has(domain)) queues.set(domain, []);
+      queues.get(domain).push(item);
+    }
+    const lists = [...queues.values()];
+    for (let round = 0; out.length < j; round += 1) {
+      for (const list of lists) if (round < list.length) out.push(list[round]);
+    }
+    i = j;
+  }
+  return out;
+}
+
 export function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) {
   const q = (filters.query || "").trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
@@ -643,6 +681,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     });
   }
 
+  const rank = (x) => (x.quizMatch?.score || 0) * 1.2 + (x.affinity?.sim || 0) * 4 - (SETUP_ORDER[x.hobby.setup] ?? 9) * 1.5;
   filtered.sort((a, b) => {
     const ha = a.hobby, hb = b.hobby;
     const sa = SETUP_ORDER[ha.setup] ?? 9, sb = SETUP_ORDER[hb.setup] ?? 9;
@@ -658,10 +697,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
         const byRelevance = searchRelevance(hb, q, terms) - searchRelevance(ha, q, terms);
         if (byRelevance) return byRelevance;
       }
-      const scoreA = (a.quizMatch?.score || 0) * 1.2 + (a.affinity?.sim || 0) * 4 - sa * 1.5;
-      const scoreB = (b.quizMatch?.score || 0) * 1.2 + (b.affinity?.sim || 0) * 4 - sb * 1.5;
-      if (Math.abs(scoreB - scoreA) > 0.01) return scoreB - scoreA;
-      return ha.name.localeCompare(hb.name);
+      return rank(b) - rank(a);
     }
     if (filters.sort === "setup") return sa - sb || ta - tb || ha.name.localeCompare(hb.name);
     if (filters.sort === "session") return ta - tb || sa - sb || ha.name.localeCompare(hb.name);
@@ -671,5 +707,8 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     return 0;
   });
 
+  if (filters.sort === "recommended" && !similarTarget && terms.length === 0) {
+    return spreadByDomain(filtered, rank, (x) => x.hobby.domain);
+  }
   return filtered;
 }

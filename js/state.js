@@ -1,6 +1,6 @@
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
-const VALID_VIEWS = new Set(["explore", "triage", "quiz", "bench", "interests"]);
+const VALID_VIEWS = new Set(["explore", "quiz", "bench", "interests"]);
 const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
 const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
@@ -107,7 +107,18 @@ export function createDefaultFilters() {
   };
 }
 
+// Hobbies merged into another entry; saved data follows them.
+const MERGED_HOBBY_IDS = { "3d-modelling": "blender-3d" };
+
+function remapMergedIds(raw) {
+  if (!raw || typeof raw !== "object") return raw;
+  let json = JSON.stringify(raw);
+  for (const [from, to] of Object.entries(MERGED_HOBBY_IDS)) json = json.replaceAll(`"${from}"`, `"${to}"`);
+  return JSON.parse(json);
+}
+
 export function sanitizeState(raw) {
+  raw = remapMergedIds(raw);
   const def = createDefaultState();
   if (!raw || typeof raw !== "object") return def;
   const savedPresets = Array.isArray(raw.savedPresets)

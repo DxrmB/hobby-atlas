@@ -38,7 +38,6 @@ def build(output_path: Path = OUT):
         ROOT / "js" / "state.js",
         ROOT / "js" / "engine.js",
         ROOT / "js" / "views" / "catalog.js",
-        ROOT / "js" / "views" / "triage.js",
         ROOT / "js" / "views" / "quiz.js",
         ROOT / "js" / "views" / "bench.js",
         ROOT / "js" / "views" / "interests.js",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hobby Atlas — Local-first catalog of practical hobbies with faceted filters, swipe triage, weighted matching, 10-minute action steps, side-by-side comparison, and session logging." />
+  <meta name="description" content="Hobby Atlas — Local-first catalog of practical hobbies with faceted filters, weighted matching, 10-minute action steps, side-by-side comparison, and session logging." />
   <meta name="theme-color" content="#f7f1e5" />
   <title>Hobby Atlas</title>
   <link rel="manifest" href="./manifest.json" />
@@ -26,7 +26,6 @@
         <button class="nav-tab active" data-view-tab="explore">Explore</button>
         <button class="nav-tab" data-view-tab="interests">Interests</button>
         <button class="nav-tab nav-tab-quiz" data-view-tab="quiz">Match Quiz</button>
-        <button class="nav-tab" data-view-tab="triage">Triage</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
       </nav>
     </div>
@@ -210,7 +209,6 @@
       </div>
     </section>
 
-    <section class="view-panel hidden" data-view-panel="triage"><div id="triage-root"></div></section>
     <section class="view-panel hidden" data-view-panel="quiz"><div id="quiz-root"></div></section>
     <section class="view-panel hidden" data-view-panel="bench"><div id="bench-root"></div></section>
     <section class="view-panel hidden" data-view-panel="interests"><div id="interests-root"></div></section>
@@ -287,8 +285,6 @@
       <div class="shortcut-row"><span>Open command palette</span><span><kbd>Ctrl</kbd> <kbd>K</kbd></span></div>
       <div class="shortcut-row"><span>Undo last action</span><span><kbd>Ctrl</kbd> <kbd>Z</kbd></span></div>
       <div class="shortcut-row"><span>Close detail drawer</span><kbd>Esc</kbd></div>
-      <div class="shortcut-row"><span>Triage: Pass / Shortlist</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
-      <div class="shortcut-row"><span>Triage: Tried / Later / Undo</span><span><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Z</kbd></span></div>
       <div class="shortcut-row"><span>Open shortcuts list</span><kbd>?</kbd></div>
     </div>
     <div class="modal-foot"><button class="btn" data-close="shortcuts-modal">Close</button></div>

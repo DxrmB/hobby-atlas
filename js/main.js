@@ -16,7 +16,6 @@ import {
   EXPLORE_PAGE_SIZE, renderPresets, renderDomainStrip, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
-import { renderTriageView } from "./views/triage.js";
 import { QUIZ_STEPS, getQuizDraft, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
@@ -57,11 +56,6 @@ function persistState() {
   saveState(state, () => {
     showToast("Local browser storage is full — export a JSON backup");
   });
-}
-
-function hasActiveFilters(f) {
-  const def = createDefaultFilters();
-  return Object.keys(def).some((k) => k !== "sort" && f[k] !== def[k]);
 }
 
 function applyTheme() {
@@ -604,9 +598,6 @@ function renderAll() {
       exploreLimit,
       document.getElementById("explore-more-wrap")
     );
-  } else if (activeView === "triage") {
-    renderTriageView(document.getElementById("triage-root"), filtered, catalog, state, hasActiveFilters(filters));
-    bindTriageTouchGestures();
   } else if (activeView === "quiz") {
     renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state, quizUi);
   } else if (activeView === "bench") {
@@ -640,34 +631,6 @@ async function ensureInterestsLoaded() {
   } finally {
     interestsLoading = false;
   }
-}
-
-function runTriageAction(action) {
-  const card = document.getElementById("triage-card");
-  if (!card) return;
-  const id = card.dataset.triageId;
-  const h = getHobbyById(id);
-  if (!h) return;
-  const animMap = { dismiss: "anim-left", shortlist: "anim-right", tried: "anim-up", skip: "anim-down" };
-  card.classList.add(animMap[action] || "anim-down");
-  setTimeout(() => {
-    if (action === "dismiss") mutateState(`Pass ${h.name}`, (s) => { if (!s.dismissed.includes(id)) s.dismissed.push(id); });
-    else if (action === "shortlist") mutateState(`Shortlist ${h.name}`, (s) => { if (!s.shortlisted.includes(id)) s.shortlisted.push(id); });
-    else if (action === "tried") mutateState(`Mark tried ${h.name}`, (s) => { if (!s.tried.includes(id)) s.tried.push(id); });
-    else if (action === "skip") mutateState(`Skip ${h.name}`, (s) => { if (!s.skipped.includes(id)) s.skipped.push(id); });
-  }, 155);
-}
-
-function bindTriageTouchGestures() {
-  const card = document.getElementById("triage-card");
-  if (!card) return;
-  let startX = 0, startY = 0;
-  card.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
-  card.addEventListener("touchend", (e) => {
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy)) runTriageAction(dx > 0 ? "shortlist" : "dismiss");
-  }, { passive: true });
 }
 
 function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null) {
@@ -864,7 +827,6 @@ function getCommandItems(query) {
     { type: "cmd", id: "view-explore", label: "Go to Explore Catalog", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Explore Interests (Passive Topics)", sub: "View" },
     { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
-    { type: "cmd", id: "view-triage", label: "Go to Triage Deck", sub: "View" },
     { type: "cmd", id: "view-bench", label: "Go to My Bench & Notes", sub: "View" },
     { type: "cmd", id: "location", label: isValidLocation(state.location) ? `Location: ${state.location.label}` : "Set Location (Find Nearby)", sub: "Action" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
@@ -905,7 +867,6 @@ function executeCommandItem(item) {
   if (item.type === "interest") { openInterestDrawer(item.id); return; }
   switch (item.id) {
     case "view-explore": switchView("explore"); break;
-    case "view-triage": switchView("triage"); break;
     case "view-quiz": switchView("quiz"); break;
     case "view-bench": switchView("bench"); break;
     case "view-interests": switchView("interests"); break;
@@ -1274,20 +1235,6 @@ function wireEvents() {
     if (act === "dismiss") dismissHobby(openHobbyId);
   });
 
-  document.getElementById("triage-root").addEventListener("click", (e) => {
-    const actBtn = e.target.closest("[data-triage-act]");
-    if (actBtn) { runTriageAction(actBtn.dataset.triageAct); return; }
-    if (e.target.closest("[data-triage-undo]")) { performUndo(); return; }
-    if (e.target.closest("[data-triage-clear-filters]")) { filters = createDefaultFilters(); renderAll(); return; }
-    const cmp = e.target.closest("[data-triage-compare]");
-    if (cmp) { toggleCompare(cmp.dataset.triageCompare); return; }
-    const det = e.target.closest("[data-triage-detail]");
-    if (det) { openDrawer(det.dataset.triageDetail); return; }
-    if (e.target.closest("[data-triage-reset-skipped]")) { mutateState("Restore skipped hobbies", (s) => { s.skipped = []; }); return; }
-    const sw = e.target.closest("[data-switch-view]");
-    if (sw) switchView(sw.dataset.switchView);
-  });
-
   document.getElementById("quiz-root").addEventListener("click", (e) => {
     const single = e.target.closest("[data-quiz-single]");
     if (single) { quizDraft[single.dataset.quizSingle] = single.dataset.val; renderAll(); return; }
@@ -1633,13 +1580,7 @@ function wireEvents() {
       document.getElementById("search-input")?.focus();
       return;
     }
-    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") || (activeView === "triage" && e.key.toLowerCase() === "z")) { e.preventDefault(); performUndo(); return; }
-    if (activeView === "triage" && !openHobbyId) {
-      if (e.key === "ArrowLeft") { e.preventDefault(); runTriageAction("dismiss"); }
-      if (e.key === "ArrowRight") { e.preventDefault(); runTriageAction("shortlist"); }
-      if (e.key === "ArrowUp") { e.preventDefault(); runTriageAction("tried"); }
-      if (e.key === "ArrowDown") { e.preventDefault(); runTriageAction("skip"); }
-    }
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z")) { e.preventDefault(); performUndo(); return; }
   });
 }
 

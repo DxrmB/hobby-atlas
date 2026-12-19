@@ -188,7 +188,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
 
       <section class="bench-section">
         <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
-        ${renderRows(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore or swipe right in Triage.")}
+        ${renderRows(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore.")}
       </section>
 
       <section class="bench-section">

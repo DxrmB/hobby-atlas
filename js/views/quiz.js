@@ -2,7 +2,7 @@ import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
   LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, escapeHtml,
 } from "../utils.js";
-import { scoreHobbyForQuiz } from "../engine.js";
+import { scoreHobbyForQuiz, spreadByDomain } from "../engine.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
 const DEFAULT_QUIZ = {
@@ -118,10 +118,11 @@ export function getQuizDraft(state) {
 function rankHobbies(allHobbies, draft, state) {
   const dismissed = new Set(Array.isArray(state?.dismissed) ? state.dismissed : []);
   const rejections = state?.quizRejections || null;
-  return (allHobbies || [])
+  const ranked = (allHobbies || [])
     .filter((h) => !dismissed.has(h.id))
     .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
     .sort((a, b) => b.score - a.score || (SETUP_ORDER[a.hobby.setup] ?? 9) - (SETUP_ORDER[b.hobby.setup] ?? 9));
+  return spreadByDomain(ranked, (p) => p.score, (p) => p.hobby.domain);
 }
 
 function formatStepSummary(step, draft) {
