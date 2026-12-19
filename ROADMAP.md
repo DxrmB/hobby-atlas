@@ -22,5 +22,7 @@ Living plan for **Hobby Atlas**.
 4. **Link health check** every so often; remove dead links.
 5. **More interests**, with specific starter links cross-linked to hobbies.
 
-## Undecided
-- **Skills** (e.g. touch typing, bottle flipping): leaning towards a filter on hobbies, not a third category.
+## Planned Feature: Daily-Life Skills
+- A **"Daily-life skill" label and filter on hobbies**, not a third category. Interests stay separate.
+- It must be **very noticeable and easy to filter**: a one-tap button on Explore (not buried in the filter drawer) and a visible badge on cards and hobby pages.
+- Label existing hobbies first (e.g. touch typing). Small new skill entries (e.g. bottle flipping) are an exception to the pause on new hobbies.
