@@ -84,6 +84,14 @@
   border-color: var(--accent-border);
   color: var(--accent);
 }
+.chip.chip-daily { border: 2px solid var(--daily); background: var(--daily-soft); color: var(--daily); font-weight: 700; }
+.chip.chip-daily.active { background: var(--daily); color: var(--on-daily); }
+.chip-daily .nav-pill { background: var(--daily); color: var(--on-daily); }
+.chip-daily.active .nav-pill { background: var(--on-daily); color: var(--daily); }
+.badge.badge-daily { background: var(--daily); border-color: var(--daily); color: var(--on-daily); font-weight: 700; width: fit-content; }
+.badge-daily::before { content: "✓"; }
+.card-heading .badge-daily { margin-bottom: 6px; }
+.list-hobby-text .badge-daily { margin-top: 3px; font-size: 0.66rem; }
 .table-hobby-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .drawer-head-row { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
 .drawer-head-text { min-width: 0; }

@@ -726,3 +726,24 @@ test("front page and quiz mix domains, and merged hobbies keep saved data", () =
   assert.deepEqual(san.shortlisted, ["blender-3d"]);
   assert.equal(san.ratings["blender-3d"], 4);
 });
+
+test("daily-life skills: filter, badge, and quiz question rank without hiding", () => {
+  const state = createDefaultState();
+  const skills = hobbies.filter((h) => h.dailyLife);
+  assert.ok(skills.length > 0 && skills.length < hobbies.length / 10, "label should stay rare");
+
+  const only = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), dailyLife: true });
+  assert.equal(only.length, skills.length);
+  assert.ok(renderCardHtml(only[0], state).includes("badge-daily"));
+  assert.ok(renderListHtml(only.slice(0, 1), state).includes("badge-daily"));
+
+  const quiz = { ...getQuizDraft(state), dailyLife: "yes" };
+  const skill = hobbies.find((h) => h.id === "home-cooking");
+  const other = hobbies.find((h) => h.id === "lichess");
+  const any = { ...quiz, dailyLife: "any" };
+  assert.ok(scoreHobbyForQuiz(skill, quiz).score > scoreHobbyForQuiz(skill, any).score);
+  assert.ok(scoreHobbyForQuiz(other, quiz).score < scoreHobbyForQuiz(other, any).score);
+  assert.equal(scoreHobbyForQuiz(skill, quiz).reasons[0], "Daily-life skill");
+  assert.equal(filterAndSortHobbies(hobbies, { ...state, quiz }, createDefaultFilters()).length, hobbies.length);
+  assert.equal(getQuizDraft({ quiz: { maxCost: "low" } }).dailyLife, "any", "old profiles default to Don't mind");
+});

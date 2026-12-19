@@ -1,7 +1,7 @@
 import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
   LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, escapeHtml, csvCell, safeUrl,
-  todayIso, showToast, triggerToastUndo, copyToClipboard, downloadTextFile,
+  todayIso, showToast, triggerToastUndo, copyToClipboard, downloadTextFile, DAILY_LIFE_BADGE,
 } from "./utils.js";
 import { renderIcon, renderHobbyIconTile } from "./icons.js";
 import {
@@ -327,7 +327,7 @@ function renderQuizBanner() {
           <div class="quiz-banner-icon" aria-hidden="true">${renderIcon("sparkles")}</div>
           <div class="quiz-banner-copy">
             <strong>Not sure where to start?</strong>
-            <span>Answer 7 quick questions to get ranked hobbies tailored to your budget, time, and mood.</span>
+            <span>Answer ${QUIZ_STEPS.length} quick questions to get ranked hobbies tailored to your budget, time, and mood.</span>
           </div>
         </div>
         <div class="quiz-banner-actions">
@@ -566,6 +566,12 @@ function renderAll() {
     if (freeBtn) freeBtn.classList.toggle("active", filters.cost === "free");
     if (fastBtn) fastBtn.classList.toggle("active", filters.session === "flexible");
     if (anyBtn) anyBtn.classList.toggle("active", filters.location === "anywhere");
+    const dailyBtn = document.querySelector("[data-quick-daily]");
+    if (dailyBtn) {
+      dailyBtn.classList.toggle("active", filters.dailyLife);
+      dailyBtn.setAttribute("aria-pressed", String(filters.dailyLife));
+      dailyBtn.querySelector("[data-daily-count]").textContent = String(catalog.filter((h) => h.dailyLife).length);
+    }
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
     renderCatalog(
@@ -675,6 +681,7 @@ function renderPickerResult() {
       <span class="badge ${h.cost === "free" ? "badge-free" : ""}">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>
       <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
       ${h.location?.required ? `<span class="badge badge-venue">Venue</span>` : ""}
+      ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
       ${h.setup ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
       ${h.session ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
       <span class="hairline-meta tabular">${poolSize} option${poolSize === 1 ? "" : "s"}</span>
@@ -955,6 +962,12 @@ function wireEvents() {
   });
 
   document.getElementById("quick-toggles").addEventListener("click", (e) => {
+    if (e.target.closest("[data-quick-daily]")) {
+      filters.dailyLife = !filters.dailyLife;
+      exploreLimit = EXPLORE_PAGE_SIZE;
+      renderAll();
+      return;
+    }
     if (e.target.closest("[data-quick-free]")) {
       filters.cost = filters.cost === "free" ? "all" : "free";
      

@@ -453,6 +453,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "math",
       "measurable",
@@ -527,6 +528,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "typing",
       "measurable",
@@ -6228,6 +6230,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "mental",
       "measurable",
@@ -7863,6 +7866,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "practical",
       "dexterity",
@@ -8156,6 +8160,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "practical",
       "mechanical",
@@ -8230,6 +8235,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "practical",
       "hands-on",
@@ -9168,6 +9174,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "mechanical",
       "practical",
@@ -9982,6 +9989,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "offline",
       "precision",
@@ -10784,6 +10792,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "cooking",
       "practical",
@@ -10858,6 +10867,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "practical",
       "precision",
@@ -11738,6 +11748,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "casual",
+    "dailyLife": true,
     "tags": [
       "practical",
       "hands-on",
@@ -12036,6 +12047,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "practical",
       "hands-on",
@@ -19850,6 +19862,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "casual",
+    "dailyLife": true,
     "tags": [
       "home",
       "minimalism",
@@ -23047,6 +23060,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "cooking",
       "practical",
@@ -33603,6 +33617,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "sewing",
       "textiles",
@@ -59115,6 +59130,7 @@
     "energy": "medium",
     "mentalLoad": "high",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "speech",
       "confidence",
@@ -68806,6 +68822,7 @@
     "energy": "high",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "water",
       "cardio",
@@ -70444,5 +70461,218 @@
         "sport=wrestling"
       ]
     }
+  },
+  {
+    "id": "first-aid",
+    "name": "First Aid",
+    "tagline": "Know what to do in the first minutes of an emergency",
+    "domain": "Food, Home & Practical",
+    "icon": "heart-pulse",
+    "setting": "hybrid",
+    "social": "either",
+    "cost": "free",
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
+    "commitment": "zero",
+    "energy": "low",
+    "mentalLoad": "medium",
+    "skillCeiling": "deep",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "safety",
+      "everyday",
+      "hands-on"
+    ],
+    "summary": "Learn the core emergency skills: calling for help, the recovery position, CPR, choking, bleeding and burns. Free online lessons are a start; a certified hands-on course is the way to practise properly.",
+    "firstTenMinutes": [
+      "Open the British Red Cross 'Learn first aid' page and read 'Unresponsive and not breathing'.",
+      "Save 112 and 999 as the numbers to call, and say out loud what you would tell the operator.",
+      "Read the burns page: cool a burn under cool running water for at least 20 minutes."
+    ],
+    "gear": [
+      "Phone or browser",
+      "A willing friend to practise the recovery position on"
+    ],
+    "resources": [
+      {
+        "label": "British Red Cross: Learn first aid",
+        "url": "https://www.redcross.org.uk/first-aid/learn-first-aid"
+      },
+      {
+        "label": "British Red Cross: First aid videos",
+        "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/videos"
+      }
+    ],
+    "related": [
+      "swimming",
+      "knot-tying",
+      "household-diy-fixes"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "Online lessons are free; a certified in-person course costs extra and is optional."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Large first aid kits before you know how to use what is in them"
+      ],
+      "starter": [
+        "Your phone and the free online lessons"
+      ],
+      "upgrade": [
+        "A certified first aid course with a small home kit"
+      ]
+    },
+    "typicalWeek": "1× 20m: learn one skill and recap an earlier one",
+    "firstMilestone": "Explain the recovery position and CPR from memory",
+    "nextSteps": [
+      "Week 2: Learn choking and severe bleeding.",
+      "Week 3: Learn burns, breaks and head injuries.",
+      "Week 4: Look for a certified hands-on course near you."
+    ]
+  },
+  {
+    "id": "personal-budgeting",
+    "name": "Personal Budgeting",
+    "tagline": "See where your money goes and plan what it does next",
+    "domain": "Food, Home & Practical",
+    "icon": "wallet",
+    "setting": "hybrid",
+    "social": "solo",
+    "cost": "free",
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
+    "commitment": "zero",
+    "energy": "low",
+    "mentalLoad": "medium",
+    "skillCeiling": "deep",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "everyday",
+      "money",
+      "planning"
+    ],
+    "summary": "Track what comes in and what goes out, split needs from wants, and set money aside for goals. A notebook or spreadsheet is enough.",
+    "firstTenMinutes": [
+      "List every bit of money you received and spent last month, from memory or your banking app.",
+      "Mark each spend as a need or a want.",
+      "Pick one savings goal and a weekly amount toward it."
+    ],
+    "gear": [
+      "Notebook or free spreadsheet"
+    ],
+    "resources": [
+      {
+        "label": "MABS: How to budget",
+        "url": "https://mabs.ie/en/managing-money/how-to-budget/"
+      },
+      {
+        "label": "CCPC: How to make a budget",
+        "url": "https://www.ccpc.ie/manage-your-money/day-to-day-finances/budgeting-resources/building-your-personal-budget-plan"
+      }
+    ],
+    "related": [
+      "investing",
+      "thrift-value-hunting",
+      "decluttering-organising"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "No paid app needed."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Paid budgeting apps before you have tracked a month by hand"
+      ],
+      "starter": [
+        "A notebook or free spreadsheet"
+      ],
+      "upgrade": [
+        "A spreadsheet template with monthly totals"
+      ]
+    },
+    "typicalWeek": "1× 15m money check",
+    "firstMilestone": "Track a full month and compare it with your plan",
+    "nextSteps": [
+      "Week 2: Log spending every few days.",
+      "Week 3: Cut or swap one want you do not miss.",
+      "Week 4: Write next month's budget from real numbers."
+    ]
+  },
+  {
+    "id": "laundry-care",
+    "name": "Laundry & Clothes Care",
+    "tagline": "Wash, dry and treat stains without ruining your clothes",
+    "domain": "Food, Home & Practical",
+    "icon": "shirt",
+    "setting": "indoors",
+    "social": "solo",
+    "cost": "free",
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
+    "commitment": "zero",
+    "energy": "low",
+    "mentalLoad": "low",
+    "skillCeiling": "deep",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "everyday",
+      "textiles"
+    ],
+    "summary": "Read care labels, sort loads, pick the right temperature and cycle, deal with stains early and dry things so they keep their shape.",
+    "firstTenMinutes": [
+      "Find the care label on three items and match each symbol using the GINETEX guide.",
+      "Sort one basket into darks, lights and delicates.",
+      "Wash one load on a 30°C cycle with the detergent dose on the pack."
+    ],
+    "gear": [
+      "Washing machine and detergent you already have"
+    ],
+    "resources": [
+      {
+        "label": "Which?: How to wash clothes",
+        "url": "https://www.which.co.uk/reviews/washing-machines/article/how-to-wash-clothes-asb9X1S4fV88"
+      },
+      {
+        "label": "GINETEX: Care symbols",
+        "url": "https://www.ginetex.net/GB/labelling/care-symbols.asp"
+      }
+    ],
+    "related": [
+      "clothing-mending",
+      "shoe-care-polishing",
+      "decluttering-organising"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "Uses the machine and detergent already at home."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Special boosters and scented extras"
+      ],
+      "starter": [
+        "Washing machine, detergent and a drying rack"
+      ],
+      "upgrade": [
+        "Mesh wash bags and a stain remover"
+      ]
+    },
+    "typicalWeek": "1–2× loads start to finish",
+    "firstMilestone": "Do your own washing for two weeks with nothing shrunk or dyed",
+    "nextSteps": [
+      "Week 2: Try a delicates load in a mesh bag.",
+      "Week 3: Treat a stain before it goes in the wash.",
+      "Week 4: Learn to iron a shirt or school uniform."
+    ]
   }
 ]

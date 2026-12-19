@@ -1,7 +1,7 @@
 import {
   DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS,
   SETUP_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_LABELS, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, CEILING_LABELS,
+  LEARNING_CURVE_LABELS, CEILING_LABELS, DAILY_LIFE_BADGE,
   escapeHtml, safeUrl, domainColor, formatShortDate,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
@@ -89,6 +89,7 @@ export function renderCardHtml(item, state) {
           </div>
         </div>
         <div class="card-heading">
+          ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
           <h3 class="card-title">${escapeHtml(h.name)}</h3>
           <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
@@ -157,6 +158,7 @@ export function renderListHtml(items, state) {
           ${renderHobbyIconTile(h, "icon-tile-sm")}
           <div class="list-hobby-text">
             <div class="list-hobby-title">${escapeHtml(h.name)}</div>
+            ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
             <div class="list-hobby-tagline">${escapeHtml(h.tagline)}</div>
           </div>
         </div>
@@ -289,6 +291,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
           <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}
           ${isActive ? ` <span class="badge badge-active">Active</span>` : ""}
         </div>
+        ${hobby.dailyLife ? DAILY_LIFE_BADGE : ""}
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
       </div>

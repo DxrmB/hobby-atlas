@@ -1,15 +1,16 @@
 # Hobby Atlas
 
-Local-first catalog of **942 active hobbies** across 8 domains and **64 passive interests** across 6 themes — focused on helping you discover hobbies, jump to curated **off-app guides**, jot down **quick personal notes**, and **find nearby venues** for location-based activities. Zero accounts and offline-capable.
+Local-first catalog of **945 active hobbies** across 8 domains and **64 passive interests** across 6 themes — focused on helping you discover hobbies, jump to curated **off-app guides**, jot down **quick personal notes**, and **find nearby venues** for location-based activities. Zero accounts and offline-capable.
 
-> **Current focus**: Adding new hobbies is **paused** while we give each of the existing 942 hobbies a proper beginner guide (see [ROADMAP.md](ROADMAP.md)).
+> **Current focus**: Adding new hobbies is **paused** (except small daily-life skills) while we give each of the existing hobbies a proper beginner guide (see [ROADMAP.md](ROADMAP.md)).
 
 ## Features
 - **Explore**: Search, focused filter drawer (status, domain, budget, **venue / location**, setting, setup, session, learning curve, commitment, energy, mental load, social mode), quick toggles (`Free`, `Flexible`, `Do anywhere`), **Pick for Me**, similarity search (`Find Similar`), pagination, bidirectional interest links, and grid/list layouts.
+- **Daily-life skills**: 20 hobbies you would use in ordinary life (typing, cooking, first aid) carry a badge on cards and hobby pages, with a one-tap filter button on Explore. Answering "Yes" in the Match Quiz ranks them higher and hides nothing.
 - **Find Nearby (Location-Based)**: **139 real-world venue hobbies** (climbing walls, bouldering gyms, archery ranges, pottery studios, courts, dojos, etc.) include structured `location` metadata. Set a city or use browser geolocation (saved in your browser; searches send it to OpenStreetMap) to search nearby OpenStreetMap venues sorted by distance, with instant Google Maps and OpenStreetMap links.
 - **Off-App Documentation & Light Notes**: Hobby drawers prioritize external **Guides & Links** over long in-app walkthroughs, with cost, gear tiers, typical week, first milestone, next steps, a collapsible quick-start peek and a **Rating & Notes** box.
 - **Compare**: Select up to 4 hobbies (`⇄`) for side-by-side comparison across cost, venue needs, setup, session length, load, and gear.
-- **Match Quiz**: Client-side 7-factor weighted scorer with rejection feedback and direct top-3 comparison.
+- **Match Quiz**: Client-side weighted scorer (eight questions, including whether you want a daily-life skill) with rejection feedback and direct top-3 comparison.
 - **My Bench**: Calm overview of your active rotation, shortlisted and tried hobbies, related suggestions, recent sessions, and a gentle 12-week activity strip.
 - **Interests**: Passive curiosity browser with 64 topics across 6 themes, 296 multi-format starter picks, follow/curious/dismiss tracking, 1–5 star ratings, custom topics, notes, bookmarkable **Queue**, and cross-links to active hobbies.
 - **Local Data & Backup**: Download or file-import JSON backups, copy filtered hobbies or interests as Markdown, or export logged sessions to CSV.
@@ -18,7 +19,6 @@ Local-first catalog of **942 active hobbies** across 8 domains and **64 passive 
 ## Planned
 See [ROADMAP.md](ROADMAP.md).
 - **Proper beginner guides**: every hobby gets one from a person or organisation with a real reputation in that hobby; advice fact-checked one domain at a time.
-- **Daily-life skills**: a prominent one-tap filter, badge and Match Quiz question for hobbies that help in everyday life.
 
 ## Run Locally
 ```bash

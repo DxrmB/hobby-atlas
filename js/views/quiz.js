@@ -1,6 +1,6 @@
 import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, escapeHtml,
+  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, escapeHtml,
 } from "../utils.js";
 import { scoreHobbyForQuiz, spreadByDomain } from "../engine.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
@@ -12,6 +12,7 @@ const DEFAULT_QUIZ = {
   commitment: "zero",
   vibe: "sharp-logic",
   social: "solo",
+  dailyLife: "any",
   domains: [],
 };
 
@@ -95,6 +96,17 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    field: "dailyLife",
+    type: "single",
+    shortLabel: "Daily life",
+    question: "Do you want your hobby to be practical in daily life?",
+    subtitle: "Yes ranks daily-life skills higher — nothing gets hidden.",
+    options: [
+      { val: "yes", label: "Yes", sub: "Skills you’ll use anyway", icon: "wrench" },
+      { val: "any", label: "Don’t mind", sub: "No preference", icon: "globe" },
+    ],
+  },
+  {
     field: "domains",
     type: "multi",
     optional: true,
@@ -112,7 +124,7 @@ export const QUIZ_STEPS = [
 ];
 
 export function getQuizDraft(state) {
-  return state?.quiz ? structuredClone(state.quiz) : structuredClone(DEFAULT_QUIZ);
+  return structuredClone({ ...DEFAULT_QUIZ, ...state?.quiz });
 }
 
 function rankHobbies(allHobbies, draft, state) {
@@ -299,6 +311,7 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
             ${renderHobbyIconTile(h, "icon-tile-md")}
             <div class="quiz-result-headings">
               <span class="quiz-result-domain">${escapeHtml(domShort)}</span>
+              ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
               <h3 class="quiz-result-name">${escapeHtml(h.name)}</h3>
               <p class="quiz-result-tagline">${escapeHtml(h.tagline)}</p>
             </div>

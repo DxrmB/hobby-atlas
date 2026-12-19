@@ -29,6 +29,10 @@
   --star: #a66300;
   --star-soft: rgba(166, 99, 0, 0.12);
 
+  --daily: #0f766e;
+  --on-daily: #f4fffd;
+  --daily-soft: rgba(15, 118, 110, 0.12);
+
   --ok: #15803d;
   --ok-soft: rgba(21, 128, 61, 0.1);
 
@@ -108,6 +112,10 @@
 
   --star: #f5c242;
   --star-soft: rgba(245, 194, 66, 0.15);
+
+  --daily: #2dd4bf;
+  --on-daily: #04201c;
+  --daily-soft: rgba(45, 212, 191, 0.15);
 
   --ok: #4ade80;
   --ok-soft: rgba(74, 222, 128, 0.13);

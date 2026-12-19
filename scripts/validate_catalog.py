@@ -101,6 +101,8 @@ def main():
             if u in seen_urls:
                 errors.append(f"{hid}: duplicate resource URL '{u}'")
             seen_urls.add(u)
+        if "dailyLife" in h and h["dailyLife"] is not True:
+            errors.append(f"{hid}: dailyLife must be true or omitted")
         if "costBreakdown" in h:
             cb = h["costBreakdown"]
             if not isinstance(cb, dict) or not str(cb.get("startup", "")).strip() or not str(cb.get("monthly", "")).strip():

@@ -100,6 +100,12 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
     if (quiz.domains.includes(hobby.domain)) { points += 16; reasons.push(hobby.domain.split(",")[0]); }
   }
 
+  // "Yes" only ranks daily-life skills higher; nothing is hidden.
+  if (quiz.dailyLife === "yes") {
+    maxPoints += 30;
+    if (hobby.dailyLife) { points += 30; reasons.unshift("Daily-life skill"); }
+  }
+
   let penalty = 0;
   if (quizRejections && typeof quizRejections === "object") {
     const rejEntries = Object.values(quizRejections);
@@ -636,6 +642,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
         if (!findSharedGearMatches(h, allHobbies, state, ownedGearCtx).ownedReady) continue;
       } else if (classifyGear(h) !== filters.gear) continue;
     }
+    if (filters.dailyLife && !h.dailyLife) continue;
     if (filters.location && filters.location !== "all" && !matchesLocationFilter(h, filters.location)) continue;
 
     if (filters.social === "solo" && h.social === "group") continue;

@@ -9,6 +9,9 @@ export const DOMAIN_META = {
   "Food, Home & Practical": { color: "var(--dom-food)", short: "Food & Practical" },
 };
 
+export const DAILY_LIFE_LABEL = "Daily-life skill";
+export const DAILY_LIFE_BADGE = `<span class="badge badge-daily">${DAILY_LIFE_LABEL}</span>`;
+
 export const COST_LABELS = { free: "Free", low: "Low (<€30)", moderate: "Mod (€30–150)", high: "High (€150+)" };
 export const COST_ORDER = { free: 0, low: 1, moderate: 2, high: 3 };
 export const SETUP_LABELS = { quick: "Quick (<10m)", prep: "Some prep (10–30m)", heavy: "Heavy setup (30m+)" };

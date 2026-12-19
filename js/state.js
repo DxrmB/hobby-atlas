@@ -90,6 +90,7 @@ export function createDefaultFilters() {
     cost: "all",
     gear: "all",
     location: "all",
+    dailyLife: false,
     social: "all",
     commitment: "all",
     energy: "all",
@@ -363,6 +364,7 @@ export function applyUrlToFilters(filters) {
     if (params.get("cost")) filters.cost = params.get("cost");
     const locParam = params.get("loc");
     if (locParam && VALID_LOCATION_MODES.has(locParam)) filters.location = locParam;
+    if (params.get("daily") === "1") filters.dailyLife = true;
     if (params.get("social")) filters.social = params.get("social");
     if (params.get("commitment")) filters.commitment = params.get("commitment");
     if (params.get("energy")) filters.energy = params.get("energy");
@@ -407,6 +409,7 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.cost !== "all") params.set("cost", filters.cost);
     if (filters.gear && filters.gear !== "all") params.set("gear", filters.gear);
     if (filters.location && filters.location !== "all") params.set("loc", filters.location);
+    if (filters.dailyLife) params.set("daily", "1");
     if (filters.social !== "all") params.set("social", filters.social);
     if (filters.commitment !== "all") params.set("commitment", filters.commitment);
     if (filters.energy !== "all") params.set("energy", filters.energy);
