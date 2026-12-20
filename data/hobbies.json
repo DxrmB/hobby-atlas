@@ -2240,6 +2240,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "linux",
       "networking",
@@ -10381,6 +10382,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "hardware",
       "hands-on",
@@ -10810,6 +10812,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "craft",
       "hands-on",
@@ -13337,6 +13340,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "nature",
       "practical",
@@ -26806,6 +26810,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "preservation",
       "pantry",
@@ -44061,6 +44066,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "hardware",
       "computers",
@@ -46308,6 +46314,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "woodworking",
       "furniture",
@@ -47548,6 +47555,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "outdoors",
       "skills",
@@ -47951,6 +47959,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "outdoors",
       "nature",
@@ -50228,6 +50237,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "gardening",
       "plants",
@@ -54471,6 +54481,90 @@
       "Week 2: Learn to recognize four hazard cues in official updates—harmonic tremor on seismograms, ground inflation (GPS/InSAR), SO₂ gas flux, and ash-plume aviation color codes.",
       "Week 3: Check a nearby extinct volcanic remnant (basalt sill, plug, tuff ring, or caldera) and photograph cooling textures such as hexagonal columns or vesicles.",
       "Week 4: Practice reading an official volcanic gas/ash wind-dispersion forecast and build a quick personal safety card listing eyewear, footwear, and closure-rule checks."
+    ]
+  },
+  {
+    "id": "note-systems",
+    "name": "Note-Taking Systems",
+    "tagline": "Capture notes and deadlines so you can find and use them later",
+    "domain": "Science, Observation & Learning",
+    "icon": "book-open",
+    "setting": "hybrid",
+    "social": "solo",
+    "cost": "free",
+    "setup": "quick",
+    "session": "flexible",
+    "learningCurve": "easy",
+    "commitment": "light",
+    "energy": "low",
+    "mentalLoad": "medium",
+    "skillCeiling": "infinite",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "study",
+      "organisation",
+      "writing"
+    ],
+    "summary": "A simple, repeatable way to take notes, review them and keep track of what is due, on paper or in an app. Start with one method and one place; linked-note systems can come later.",
+    "firstTenMinutes": [
+      "Choose one notebook or app and make a single inbox for everything new.",
+      "Take one set of Cornell notes: notes on the right, questions on the left, a summary at the bottom.",
+      "Add your next three deadlines with dates, and choose a time to review them."
+    ],
+    "gear": [
+      "Notebook and pen, or a notes app"
+    ],
+    "resources": [
+      {
+        "label": "Cornell Learning Strategies Center: The Cornell note-taking system",
+        "url": "https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/",
+        "level": "start"
+      },
+      {
+        "label": "Zettelkasten.de: Introduction to linked notes",
+        "url": "https://zettelkasten.de/introduction/",
+        "level": "further"
+      },
+      {
+        "label": "Forte Labs: Building a Second Brain",
+        "url": "https://fortelabs.com/blog/basboverview/",
+        "level": "further"
+      },
+      {
+        "label": "Andy Matuschak: Evergreen notes",
+        "url": "https://notes.andymatuschak.org/Evergreen_notes",
+        "level": "advanced"
+      }
+    ],
+    "related": [
+      "bullet-journaling",
+      "monkeytype",
+      "shorthand",
+      "memory-palace"
+    ],
+    "costBreakdown": {
+      "startup": "€0–10",
+      "monthly": "€0",
+      "note": "Paper or free apps are enough."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Paid apps and elaborate templates"
+      ],
+      "starter": [
+        "One notebook or one free notes app"
+      ],
+      "upgrade": [
+        "A linked-notes app such as Obsidian"
+      ]
+    },
+    "typicalWeek": "A few minutes daily and one 20m weekly review",
+    "firstMilestone": "Keep one system for two weeks without missing a deadline",
+    "nextSteps": [
+      "Week 2: Turn lecture or class notes into self-test questions.",
+      "Week 3: Add a weekly review.",
+      "Week 4: Link related notes and delete what you never open."
     ]
   },
   {
@@ -61123,6 +61217,102 @@
     ]
   },
   {
+    "id": "car-maintenance",
+    "name": "Basic Car Maintenance",
+    "tagline": "Check oil, coolant, tyres and lights before they become a repair bill",
+    "domain": "Making, Fixing & Craft",
+    "icon": "wrench",
+    "setting": "outdoors",
+    "social": "either",
+    "cost": "low",
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
+    "commitment": "light",
+    "energy": "medium",
+    "mentalLoad": "medium",
+    "skillCeiling": "deep",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "cars",
+      "repairs",
+      "safety"
+    ],
+    "summary": "Routine checks and small jobs: engine oil, coolant, washer fluid, tyre pressure and tread, bulbs, wiper blades and filters. Leave brakes, airbags and high-voltage hybrid or electric parts to a qualified mechanic.",
+    "firstTenMinutes": [
+      "Park on level ground with the engine off and cold, then find the dipstick, coolant tank and washer bottle using the owner's manual.",
+      "Check each tyre's pressure against the figure on the door frame or in the manual, and look for cuts, bulges and worn tread.",
+      "Walk round the car and confirm every light works. Never open the coolant cap while the engine is hot."
+    ],
+    "gear": [
+      "The car's owner's manual",
+      "Tyre pressure gauge",
+      "Rag"
+    ],
+    "resources": [
+      {
+        "label": "The AA: Essential car maintenance tips",
+        "url": "https://www.theaa.com/breakdown-cover/advice/basic-car-checks",
+        "level": "start"
+      },
+      {
+        "label": "RSA Ireland: Wheel and tyre maintenance",
+        "url": "https://www.rsa.ie/road-safety/road-users/vehicle-components/tyres/wheel-and-tyre-maintenance",
+        "level": "start"
+      },
+      {
+        "label": "ChrisFix: How to perfectly maintain your first car",
+        "url": "https://www.youtube.com/watch?v=brofphmC7GI",
+        "level": "further"
+      },
+      {
+        "label": "ChrisFix: DIY car repair channel",
+        "url": "https://www.youtube.com/@ChrisFix",
+        "level": "further"
+      },
+      {
+        "label": "South Main Auto: real workshop diagnosis",
+        "url": "https://www.youtube.com/@SouthMainAuto",
+        "level": "advanced"
+      },
+      {
+        "label": "ScannerDanner: diagnostic testing",
+        "url": "https://www.youtube.com/@ScannerDanner",
+        "level": "advanced"
+      }
+    ],
+    "related": [
+      "motorcycle-maintenance",
+      "bicycle-maintenance",
+      "small-engine-repair",
+      "car-detailing"
+    ],
+    "costBreakdown": {
+      "startup": "€10–30",
+      "monthly": "€0–20",
+      "note": "Assumes you already have access to a car. Parts and fluids are extra as needed."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Jacks and power tools until a job needs them"
+      ],
+      "starter": [
+        "Owner's manual, tyre gauge, correct top-up fluids"
+      ],
+      "upgrade": [
+        "Torque wrench, axle stands and an OBD-II code reader"
+      ]
+    },
+    "typicalWeek": "1× 15m check, plus the odd small job",
+    "firstMilestone": "Do a full fluids, tyres and lights check without looking anything up",
+    "nextSteps": [
+      "Week 2: Change the wiper blades and a blown bulb.",
+      "Week 3: Practise fitting the spare wheel on level ground, following the manual.",
+      "Week 4: Replace the cabin or engine air filter."
+    ]
+  },
+  {
     "id": "zine-making",
     "name": "Zine Making",
     "tagline": "Fold, copy, and share DIY mini-magazines on any obsession",
@@ -63596,6 +63786,7 @@
     "energy": "medium",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "speech",
       "logic",
@@ -68628,6 +68819,95 @@
     ]
   },
   {
+    "id": "clear-writing",
+    "name": "Clear Everyday Writing",
+    "tagline": "Write emails, messages and instructions people understand first time",
+    "domain": "Visual, Audio & Expression",
+    "icon": "pencil",
+    "setting": "hybrid",
+    "social": "solo",
+    "cost": "free",
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "easy",
+    "commitment": "zero",
+    "energy": "low",
+    "mentalLoad": "medium",
+    "skillCeiling": "infinite",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "writing",
+      "communication",
+      "everyday"
+    ],
+    "summary": "Plain-language writing for real tasks: say who it is for, put the point first, use short sentences and cut what the reader does not need.",
+    "firstTenMinutes": [
+      "Take a recent email or message of yours and write its main point in one sentence.",
+      "Move that sentence to the top, split long sentences and replace formal words with everyday ones.",
+      "State what you want the reader to do and by when, then read it aloud once."
+    ],
+    "gear": [
+      "Phone, laptop or pen and paper"
+    ],
+    "resources": [
+      {
+        "label": "Plain English Campaign: How to write in plain English",
+        "url": "https://www.plainenglish.co.uk/free-guides/how-to-write-in-plain-english",
+        "level": "start"
+      },
+      {
+        "label": "NALA: Plain English writing tips",
+        "url": "https://www.nala.ie/plain-english-tips",
+        "level": "start"
+      },
+      {
+        "label": "Google: Technical Writing One",
+        "url": "https://developers.google.com/tech-writing/one",
+        "level": "further"
+      },
+      {
+        "label": "Digital.gov: Plain language guides",
+        "url": "https://digital.gov/guides/plain-language",
+        "level": "further"
+      },
+      {
+        "label": "Google: Technical Writing Two",
+        "url": "https://developers.google.com/tech-writing/two",
+        "level": "advanced"
+      }
+    ],
+    "related": [
+      "letter-writing",
+      "blogging-newsletters",
+      "public-speaking",
+      "note-systems"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "All the linked guides are free."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Paid grammar tools"
+      ],
+      "starter": [
+        "Any text editor"
+      ],
+      "upgrade": [
+        "A trusted reader who tells you what was unclear"
+      ]
+    },
+    "typicalWeek": "2× 15m rewriting something real",
+    "firstMilestone": "Rewrite a long message to half its length without losing anything needed",
+    "nextSteps": [
+      "Week 2: Write step-by-step instructions and have someone follow them.",
+      "Week 3: Add headings and lists to a longer document.",
+      "Week 4: Ask a reader to summarise your writing back to you."
+    ]
+  },
+  {
     "id": "west-coast-swing",
     "name": "West Coast Swing",
     "tagline": "Stretch, groove, and improvise smoothly to modern pop and blues",
@@ -69680,6 +69960,7 @@
     "energy": "high",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "combat-sport",
       "cardio",
@@ -69773,6 +70054,7 @@
     "energy": "high",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "grappling",
       "martial-arts",
@@ -73061,6 +73343,7 @@
     "energy": "high",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "martial-arts",
       "grappling",
@@ -77468,6 +77751,7 @@
     "energy": "high",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "fitness",
       "strength",
@@ -79774,6 +80058,184 @@
       "Week 2: Try a delicates load in a mesh bag.",
       "Week 3: Treat a stain before it goes in the wash.",
       "Week 4: Learn to iron a shirt or school uniform."
+    ]
+  },
+  {
+    "id": "home-haircutting",
+    "name": "Home Haircutting",
+    "tagline": "Handle routine trims and buzz cuts at home",
+    "domain": "Food, Home & Practical",
+    "icon": "scissors",
+    "setting": "indoors",
+    "social": "either",
+    "cost": "low",
+    "setup": "prep",
+    "session": "short",
+    "learningCurve": "moderate",
+    "commitment": "light",
+    "energy": "low",
+    "mentalLoad": "medium",
+    "skillCeiling": "deep",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "grooming",
+      "home",
+      "hands-on"
+    ],
+    "summary": "Trimming your own or someone else's hair with clippers and scissors. Start with an all-over guard cut, which is forgiving, before trying fades or scissor work.",
+    "firstTenMinutes": [
+      "Set up with a mirror, a second hand mirror, a towel round your neck and dry, combed hair.",
+      "Fit a longer guard than you think you need and clip against the direction of growth, working from the neckline up.",
+      "Check the back with the hand mirror, then go one guard shorter only if it is still too long."
+    ],
+    "gear": [
+      "Hair clippers with guide combs",
+      "Hand mirror",
+      "Comb and towel"
+    ],
+    "resources": [
+      {
+        "label": "Wahl UK: Home hair cutting guide",
+        "url": "https://www.wahl.co.uk/content-hub/home-hair-cutting-guide/",
+        "level": "start"
+      },
+      {
+        "label": "The One Minute Barber: Cut your own hair with clippers",
+        "url": "https://www.youtube.com/watch?v=bMOifv4Wvys",
+        "level": "start"
+      },
+      {
+        "label": "The One Minute Barber: channel",
+        "url": "https://www.youtube.com/@TheOneMinuteBarber",
+        "level": "further"
+      },
+      {
+        "label": "Sam Villa: hair cutting tutorials",
+        "url": "https://www.youtube.com/@SamVillaHair",
+        "level": "further"
+      },
+      {
+        "label": "360Jeezy: full barber fade tutorials",
+        "url": "https://www.youtube.com/@360Jeezy",
+        "level": "advanced"
+      }
+    ],
+    "related": [
+      "hair-braiding",
+      "laundry-care",
+      "sewing"
+    ],
+    "costBreakdown": {
+      "startup": "€25–60",
+      "monthly": "€0",
+      "note": "Clippers pay for themselves within a few skipped barber visits."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Thinning shears and fade tools at the start"
+      ],
+      "starter": [
+        "Mains or cordless clippers with guards, hand mirror"
+      ],
+      "upgrade": [
+        "Hairdressing scissors and a detail trimmer"
+      ]
+    },
+    "typicalWeek": "1× 20m every few weeks",
+    "firstMilestone": "Give an even all-over guard cut with a tidy neckline",
+    "nextSteps": [
+      "Week 2: Tidy the neckline and around the ears.",
+      "Week 4: Try a longer guard on top and a shorter one on the sides.",
+      "Later: Practise blending a simple taper."
+    ]
+  },
+  {
+    "id": "everyday-negotiation",
+    "name": "Everyday Negotiation",
+    "tagline": "Prepare, ask and agree better terms on bills, quotes and purchases",
+    "domain": "Food, Home & Practical",
+    "icon": "users",
+    "setting": "hybrid",
+    "social": "either",
+    "cost": "free",
+    "setup": "quick",
+    "session": "short",
+    "learningCurve": "moderate",
+    "commitment": "zero",
+    "energy": "low",
+    "mentalLoad": "medium",
+    "skillCeiling": "infinite",
+    "dailyLife": true,
+    "tags": [
+      "practical",
+      "communication",
+      "money",
+      "everyday"
+    ],
+    "summary": "Getting a fairer deal by preparing first: know what you want, what you will do if there is no agreement, and what the other side cares about. Useful for renewals, quotes, second-hand sales and sharing out jobs.",
+    "firstTenMinutes": [
+      "Pick one real bill, renewal or second-hand purchase coming up.",
+      "Write down your target price, your walk-away point and your best alternative if the answer is no.",
+      "Say one clear opening request out loud, then practise staying quiet while you wait for the reply."
+    ],
+    "gear": [
+      "Notebook or phone notes"
+    ],
+    "resources": [
+      {
+        "label": "Harvard PON: What is negotiation? The seven elements",
+        "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/what-is-negotiation/",
+        "level": "start"
+      },
+      {
+        "label": "William Ury (TED): The walk from no to yes",
+        "url": "https://www.ted.com/talks/william_ury_the_walk_from_no_to_yes",
+        "level": "start"
+      },
+      {
+        "label": "Harvard PON: Find your best alternative (BATNA)",
+        "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/",
+        "level": "further"
+      },
+      {
+        "label": "University of Michigan: Successful Negotiation course",
+        "url": "https://www.coursera.org/learn/negotiation-skills",
+        "level": "further"
+      },
+      {
+        "label": "The Negotiation Challenge: international competition",
+        "url": "https://thenegotiationchallenge.org/",
+        "level": "advanced"
+      }
+    ],
+    "related": [
+      "debating",
+      "public-speaking",
+      "personal-budgeting"
+    ],
+    "costBreakdown": {
+      "startup": "€0",
+      "monthly": "€0",
+      "note": "The guides are free to read; the course may charge for a certificate."
+    },
+    "gearTiers": {
+      "skipOrBorrow": [
+        "Paid seminars"
+      ],
+      "starter": [
+        "A written target, walk-away point and alternative"
+      ],
+      "upgrade": [
+        "A negotiation course or practice partner"
+      ]
+    },
+    "typicalWeek": "1× 15m preparing or reviewing a real conversation",
+    "firstMilestone": "Prepare and hold one real negotiation, then note what worked",
+    "nextSteps": [
+      "Week 2: Compare two other quotes before your next renewal.",
+      "Week 3: Ask one question about what the other side needs before making an offer.",
+      "Week 4: Role-play a harder conversation with a friend."
     ]
   }
 ]

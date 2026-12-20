@@ -16,19 +16,19 @@ Living plan for **Hobby Atlas**.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 322 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill. 484 have all three guide levels (5 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains. 139 have `location` metadata. 322 link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 489 have all three guide levels (5 domains finished).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
 In order:
 1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: meet the strict guide standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
-   - Food, Home & Practical: **done** (20 Dec 2026), all 123 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a certification body or competition home page; hair braiding's is a magazine feature.
+   - Food, Home & Practical: **done** (20 Dec 2026), all 125 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a certification body or competition home page; hair braiding's is a magazine feature.
    - Physical & Dexterity: **done** (20 Dec 2026), all 153 have all three levels (enforced by `make validate`) and risky advice was checked. Links resolve and video titles and channels were confirmed; videos were not watched. Weakest picks: some Advanced links are a rulebook, syllabus, records page or leaderboard rather than footage (e.g. acrobatics, adult ballet, breathwork, massage, VR), and a few videos are fan uploads (belly dance, square dancing).
    - Logic, Math & Computing: **done** (20 Dec 2026), all 41 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: a few Advanced links are a showcase, tournament or archive home page (e.g. forecasting, data visualisation, hacking).
    - Puzzles & Games: **done** (20 Dec 2026), all 58 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: some Advanced links are a federation, awards or championship page rather than a showcase, and BoardGameGeek and Liquipedia block automated checks.
-   - Science, Observation & Learning: **done** (20 Dec 2026), all 85 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: some Advanced links are a conference, society or collection home page, and Wikipedia editing's is a 2006 conference talk.
+   - Science, Observation & Learning: **done** (20 Dec 2026), all 86 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: some Advanced links are a conference, society or collection home page, and Wikipedia editing's is a 2006 conference talk.
    - Outdoors & Nature: **in progress**, 24 of 141 have all three levels (not yet enforced).
-   - Making, Fixing & Craft and Visual, Audio & Expression: not started.
+   - Making, Fixing & Craft and Visual, Audio & Expression: not started, apart from one new daily-life skill in each (Basic Car Maintenance, Clear Everyday Writing).
    - **Decided**: a hobby page shows Start here / Go further / Advanced headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`). Interests keep their source standard only.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
 3. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
