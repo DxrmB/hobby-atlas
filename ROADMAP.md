@@ -14,6 +14,8 @@ Living plan for **Hobby Atlas**.
 - **Off-app documentation**: detailed tutorials live in curated **Guides & Links**; the app holds concise specs, gear, first steps and personal **Rating & Notes**.
 - **Lean, uncluttered UI**: no heavy trackers (projects, gear inventory, session timer). Legacy JSON backups still import via `sanitizeState()`.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
+- **Free means no spend at all** (set 20 Dec 2026): `free` only when startup and monthly are both €0. Club and class sports move to Low or higher. The tier is derived from numbers and enforced by `make validate` (see B1).
+- **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
 - **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains. 476 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
@@ -34,7 +36,131 @@ In order:
 2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Not yet checked against live Overpass results.
 3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
 4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Re-run those 180 from another network. Reddit blocks automated checks.
-5. **More interests**, with specific starter links cross-linked to hobbies.
+5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **Backlog, not scheduled** (Charlie, 20 Dec 2026: not doing this now). When it starts: part A (code only) first, then part B (data passes), then E.
+6. **More interests**, with specific starter links cross-linked to hobbies.
+
+## Audit Follow-ups
+**Status: backlog, nothing here is scheduled or started** (Charlie, 20 Dec 2026). Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
+
+Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.js`, the quiz code and 20 sample entries. Claude re-checked each claim against `js/` and `data/` the same day and recounted every number below from the repo. Most claims held. A second round the same day (interests, screenshots, domain placement, a 40-entry sample) is folded in below: A5, B7, B8, B10, B11, E. Round-two claims were spot-checked against the data and screenshots; the domain moves and "weak link" verdicts are Gemini's judgement and need Charlie's yes before any change.
+
+**Decided (Charlie, 20 Dec 2026)**
+- Free = no spend at all (B1).
+- Quiz dealbreakers: heavy penalty, nothing hidden (A1).
+- New fields: **age / legal note** (B4) and **weather and getting there** (B5). Accessibility and home impact are not planned (C).
+- Near-duplicates: merge the obvious ones (B8).
+
+### A. Code only (no data migration)
+Effort: S small, M medium, L large.
+
+**A1. Match Quiz** (M, very high, do first)
+- Start every answer unanswered and score only answered steps. `DEFAULT_QUIZ` (`js/views/quiz.js:8`) is merged into every draft by `getQuizDraft`, so step 1 already ranks by Solo, Logic & Puzzles, Quick setup and Zero commitment, even if you pick "No Limit" budget.
+- Dealbreakers get a heavy multiplicative penalty (nothing hidden): budget, Solo/group and setting. Today `social` is worth 8 points (`js/engine.js:64`) and a hybrid hobby keeps 14 of 20 setting points even when Hybrid was not picked (`js/engine.js:40`).
+- Add a "time per session" question (`session`) and a "stay home or go to a venue" choice (uses `location.required`). Add them, do not drop the setup and commitment questions; keep the quiz short (design detail, decide when building).
+- Vibe scoring: until tags are cleaned (B3), fix the tactile list mismatch (`js/engine.js:59` leaves out `wood`, `textiles`, `wrenching`). After B3, score vibe from the controlled tags or enum fields. Gemini counted 845 of 950 hobbies with zero `sharp-logic` tag hits, so the 18 tag points are mostly a lottery.
+- Fix `commitment` asymmetry (`ongoing` gives `light` hobbies 0 of 14; `light` gives `zero` 11). The `learningCurve` bonus always rewards `easy`; reward `steep` when the user wants `ongoing`.
+- Cap the daily-life "Yes" bonus (+30 today, more than budget at 22 or setting at 20) at about +12 to +15.
+- `quizRejections` (`js/engine.js:105-109`): a "vibe" rejection penalises the whole domain (rejecting Knitting buries Woodworking); use shared tags plus energy and mental load instead. The "setup" reason also fires on long sessions; split setup and session.
+- Reason chips: put distinctive reasons (vibe, domain, daily-life, session) ahead of "Free", "Indoors", "Quick setup".
+- Done when: tests cover each rule; a Solo + Free + Indoors answer puts no group hobby in the top 10; step 1 with "No Limit" no longer shows a Logic & Puzzles pick on top.
+
+**A2. Find Similar and recommendations** (S, high)
+- `computeSimilarityMap` (`js/engine.js:315`) returns a median of 754 of 949 hobbies (lowest 471) because a matching setting, energy or mental load alone gives a score above 0. Add a minimum score and a top-N cap, weight tags by rarity (so `#safety` or `#outdoors` do not swamp specific tags), and add cost, social and session similarity.
+- `computeAffinityMap` (`js/engine.js:256`) seeds from every logged session even at 1 or 2 stars, and a 1-star hobby adds +0.33 weight. Seed only from 4+ stars (or unrated active and shortlisted) and treat 2 stars or less as negative.
+
+**A3. Pick for Me** (S, high)
+- `preferStack` defaults to true (`js/engine.js:205`): once one hobby is shortlisted it always picks from the bench, and with one hobby it returns that hobby every time. Split into "From my bench" and "Surprise me (untried)".
+- Skip hobbies rated 2 stars or less, skip `location.required` hobbies when the user says they are at home, and keep a short list of recent picks (today only the last one is excluded, so A, B, A repeats).
+- The setting check lets hybrid through for Indoors only (`js/engine.js:214`); make it match Explore (A4).
+
+**A4. Explore search and filters** (S, high)
+- Search is substring matching (`js/engine.js:441`): "art" matches 343 hobbies, only 97 have a word starting with "art" (start, part, smart). Match word starts, and rank name and tag hits above summary hits. Search also reads `gear`, which B6 removes.
+- Active-filter pills are missing for `dailyLife` and `status` (`renderActiveFilterPills`, `js/views/catalog.js:26`), so they cannot be seen or cleared from the strip.
+- Add a `skillCeiling` filter (shown on every card, not filterable).
+- Hybrid: the Indoors and Outdoors filters hide all 135 hybrid hobbies (`js/engine.js:415`). Default: they also show hybrid. Also settle what "hybrid" means: the quiz says "Screen plus hands-on" but Animal Rescue is hybrid for indoor plus outdoor.
+- Fresh Explore: 448 quick-setup hobbies tie on rank. `spreadByDomain` mixes domains but keeps catalog order inside each. Pick a better tie-break (design detail).
+
+**A5. UI polish from the screenshots** (S each, mostly phone)
+Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: link pills clip and the footer wraps to three rows on the phone hobby page.
+- Phone hobby page: let link pills wrap instead of clipping off the right edge; compact the sticky footer (Set Active, Shortlist, Mark Tried, Compare, Dismiss) into one row plus a menu (it takes about a quarter of the screen).
+- Phone Explore: 2-column cards truncate domain names and clip summaries, and a row of tiny unlabeled icons (compare, tried, dismiss) invites accidental Dismiss taps. Use 1 column or drop the icon row on phone.
+- Quiz step 1: no pre-selected answer, and hide the "98% match / Compare Top 3" box until a few steps are answered (pairs with A1).
+- Interests on phone: seven stacked rows of controls before the first item; collapse into one Filters button like Explore. Drop the `/` shortcut hint on touch screens.
+- Explore: card line "Moderate → Deep" has no label (learning curve to skill ceiling); "Flexible" and "Do anywhere" pills do not say what they filter; show the total (950) near the header, not only "Showing 48 of 950".
+- Naming and discovery: Explore says "Pick for Me", Interests says "Surprise me" (one name, one style); give Explore a one-line subtitle like Interests has; Match Quiz is promoted twice at once (nav plus banner); Find Similar is not visible outside the hobby page, so add a button on the drawer header or footer.
+- First screen: the top cards are NandGame, Simon Tatham's Puzzles, Calisthenics and StreetComplete, which reads like a niche tech list. Ties with A4's tie-break item; pick a recognisable, varied top 8.
+
+### B. Data passes (each one ends with a `validate_catalog.py` rule so it stays fixed)
+
+**B1. Cost tiers** (M, very high)
+- Add numeric `startupEurMin/Max` and `monthlyEurMin/Max` to `costBreakdown` (strings like "€600–1,000+" cannot be parsed). Derive `cost` from them: Free only when startup and monthly are both €0; the tier labels in `COST_LABELS` (`js/utils.js:15`) stay (under €30, €30–150, €150+). For a range that straddles a tier, use the lower bound (Hiking is High today at €120–220).
+- Baseline (20 Dec 2026): 39 Free hobbies have some spend, 38 of them a monthly fee (Sailing, CrossFit, Fencing, Aerial Silks, Lacrosse, Rowing, Pickleball and others); 15 hobbies have a tier that matches neither end of their startup range (e.g. Bouldering, Archery, Karate, Pole Dancing, Karting).
+- Done when `make validate` fails on any mismatch and the Free filter, card badges and quiz budget answers all agree.
+
+**B2. Find Nearby: venue vs shop** (S, medium to high)
+- Add `location.kind`: `venue` (where you do it) or `shop` (where you buy supplies). 114 hobbies have only `shop=*` tags, so Paper Marbling and PC Building show a craft or computer shop in the same box as an animal shelter. Show shops as "Where to buy supplies", or drop them.
+- Audit `location.required`: Track Days and Capoeira say `false` but need a circuit or a class (140 of 476 are `true`).
+- Round two: in a 40-entry sample 10 had location problems: 5 shop-only, 4 venue plus shop mixed (Drums and Percussion, Encaustic Painting, Ink Wash, Lap Steel), 1 broken. Sound Baths is `required: true` but has empty `osmTags` and an at-home starter. Also check every `required: true` entry has at least one `osmTags` value.
+- Fold in the open live-Overpass check from milestone 2.
+
+**B3. Tag taxonomy** (M, high)
+- 1,149 unique tags, 648 used once (dead-end badges when clicked), 24 singular/plural pairs (indoor/indoors, electronic/electronics) and spelling splits (relaxing/relaxation, color/colour). Collapse to about 150–250 controlled tags; the validator enforces the list.
+- Remove tags that repeat a structured field (`#offline`, `#indoor(s)`, `#outdoors`, `#quick`, `#free`, `#zero-commitment`). Three on-screen hobbies carry `#offline` (Simon Tatham's Puzzles, Curiosity Flashcard Deck Building, Local-First Knowledge Vaults).
+- `#safety`: 85 hobbies carry it. Gemini's keyword scan found about 145 more whose summary has a safety warning; treat that as a check list, not a fact.
+- `#balance` is an Active-quiz vibe tag and gives Cocktail Making Active points; this pass removes that.
+- After this, move quiz vibe scoring onto the controlled tags (A1).
+
+**B4. Age / legal note** (M)
+- New optional field (short note, optional minimum age) shown as a badge on the card and the page. Nothing is hidden and there is no filter.
+- Starting list: alcohol (Cocktail Making, Whisky Tasting, Wine Tasting, Wine Making, Homebrewing, Mead Making, Cider Making, Craft Beer Tasting, Food & Wine Pairing); firearms (Target Shooting, Clay Shooting, Game Hunting; check Airsoft); vehicles and aviation (Track Days, Motorcycle Touring, Skydiving; check Trail Motorcycling and Karting). None of the alcohol hobbies has an age or legal note today.
+- Fact-check each rule for Ireland (same standard as other risky advice) and say "Ireland" in the note. Round two adds Model Rocketry (motors, airspace), Locksport (carrying picks in public) and Stick Insect Keeping (do not release non-native species). Validator: every listed hobby must have the field.
+
+**B5. Weather and getting there** (M)
+- New fields on the 232 outdoor and 135 hybrid hobbies: `weather` (all-weather, fair-weather, seasonal) and `needsCar` (or a broader `access`). Explore filter, plus a quiz option (can sit in A1's venue question). Today Stargazing, Sailing and Skydiving are all just "Outdoors", and Animal Rescue's gear list assumes a car.
+
+**B6. Remove the duplicate `gear` field** (S, medium)
+- All 950 entries have both `gear` and `gearTiers.starter`, and they differ. The drawer reads `gearTiers` (`getHobbyGearTiers`); Compare (`js/views/catalog.js:508`) and search (`js/engine.js:440`) read `gear`. Drop `gear`, read `gearTiers.starter` everywhere, and update `validate_catalog.py`, the build script and tests.
+
+**B7. Primary tools stuck under "Also"** (S, medium)
+- 232 links that are not Reddit or Wikipedia have no `level`, so they render under "Also" (`js/views/catalog.js:349`): the hobby's own site (NandGame, PCPartPicker, Geocaching, Heavens-Above, Citation Hunt). That breaks the decision that Also is for Reddit and Wikipedia.
+- Add a fourth group above Also, default name "Tools & sites", set per link. Validator: any link that is not Reddit or Wikipedia needs a `level` or the tool group. Round two: 11 of 40 sampled entries had this, and the UI review flagged it as the top hobby-page confusion (NandGame's own link sits under Also while Start here is a Coursera course).
+
+**B8. Duplicates, stale IDs, domain placement** (L, medium)
+- Merge the obvious near-duplicates (Charlie's call). Candidates from the audit: Cake vs Cookie Decorating, No-Knead vs Sourdough Baking, Dog Training vs Dog Agility, Stained vs Fused Glass, Conservation Work vs Trail Maintenance, Reading vs Classic & Sci-Fi Short Fiction vs Philosophy, Word Games vs Cryptic Crosswords vs Crosswords. Claude's read: the first five were split on purpose and each summary says how it differs, so expect few merges. List the pairs judged obvious and show Charlie the list before anything is deleted.
+- A merge needs a migration map in `sanitizeState()` (old ID to surviving ID across shortlisted, active, tried, ratings, notes, sessions, compare, dismissed and quiz rejections), updated `related` and interest `relatedHobbies`, and a test that an old backup still imports. The same map covers stale IDs (`cake-cookie-decorating` is "Cake Decorating", `dog-training-and-agility` is "Dog Training", `stained-and-fused-glass` is "Stained Glass", `bread-sourdough` is "No-Knead & High-Hydration Baking", `paper-folding-book-safe` is "DIY Desk Organization"); rename only if cheap, since nobody sees IDs.
+- Domain placement (round two): Gemini suggests moving 82 hobbies (59 high, 23 medium confidence) and its full table is in `~/gemini-audit-2/results/result-3-domains.md`. The patterns: pet and animal keeping (Reptile, Ant, Isopod, Stick Insect, Tarantula Keeping) to Food, Home & Practical beside Fishkeeping and Bird Keeping (checked: those two are there); field wildlife and nature (Bat Detecting, Herping, Moth Trapping, Mushroom ID, Pond Dipping) to Outdoors; running, cycling and swimming variants (Trail Running, Mountain Biking, Open Water Swimming) from Outdoors to Physical; Backpacking, Fastpacking and Trail Maintenance from Physical to Outdoors; screen games (Sim Racing, VR Gaming) to Puzzles & Games; craft hobbies out of Visual (Risograph, Cyanotype, Paper Marbling, Silk Painting) to Making; plant hobbies (Bonsai, Topiary, Garden Design) to Outdoors, houseplant-style ones to Food, Home & Practical.
+- Do not apply the table wholesale. Charlie reviews it group by group (a pattern at a time), then a script moves the agreed ones. A domain move changes domain colour, counts and the Domain filter, and may change the domain Match Quiz answers, but needs no backup migration (domain is not saved by ID).
+
+**B9. Entry fixes from the 10-entry sample** (S each)
+- Vexillology: the name says "Flag Design" but the summary is mostly flag memorising; add the design side or retitle.
+- Setup tiers: Bag Making is `heavy` while Fastpacking (multi-day alpine planning) is `prep`; recheck setup against the quiz's own definitions.
+- Run the same review on a bigger sample (D4) before assuming these are the only ones.
+
+**B10. Resource quality pass** (M to L, medium to high)
+- Round two sample: 20 of 40 entries had a weak Advanced link (a rulebook, an organisation or event homepage, a gallery, a general talk or press feature) and 7 of 40 a weak Start link (a single narrow clip, a "Part 3" video, a homepage, a museum film instead of a how-to). This repeats the "weakest picks" already noted under milestone 1, so it is a measured size of a known gap, not a new surprise.
+- Plan: add a rule of thumb to the guide standard (an Advanced link shows an expert's own work or a deep technique, not a rules PDF or an event page), then replace the worst picks domain by domain. Start with entries already named as weakest in milestone 1. Scope is Charlie's call: all 950 is large, so default to the worst third first.
+
+**B11. Hobby families** (decide first, then M)
+- Gemini's UI review says grouping helps the first screen if it stays optional: a "Grouped / All" toggle or expandable family cards on Explore, with every hobby still searchable and still scored by the quiz and Pick for Me (their cost, setting and session differ too much to merge).
+- Its domain pass found 33 families of 3 or more hobbies (Dance 27, Collecting 27, Gardening and Plants 26, Needlework and Textiles 23, Martial Arts 18, Animal keeping 16, Painting 15, Photography 11 ...). Full list in `result-3-domains.md`.
+- This is the alternative to merging duplicates (B8): a `family` field, one per hobby. To decide: whether to build it, and whether families replace the Domain strip on the first screen or sit beside it.
+
+### C. Considered, not planned
+- **Accessibility flags** (seated, low fine-motor, no-screen): Charlie passed on this on 20 Dec 2026. Gemini's point stands that `energy=low` is a poor proxy and nothing is tagged for it today.
+- **Home impact flags** (noise, fumes, space): same. 28 hobbies mention fumes or ventilation in text.
+- **Structured `safetyNote` field**: safety stays in the summary plus the `#safety` tag (B3).
+- **Hardcoded euros**: kept, the site is used in Ireland. No currency conversion unless asked.
+
+### D. Gemini follow-up
+Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement, 40-entry sample (results in `~/gemini-audit-2/results/`). Not covered: the quiz results page (no screenshot) and a second sample once B1 to B7 are fixed, to measure what is left.
+
+### E. Interests fixes (round two, 10 of 64 interests audited)
+- **Duplicate sites padding the source count**: the same hostname counted twice in Celtic & British Folklore (duchas.ie), History of Medicine & Plagues (wellcomecollection.org), Space & Astrophysics (science.nasa.gov) and Film & Storytelling (bfi.org.uk). Gemini found the first two; the other two came from a repo-wide count (excluding YouTube, Open Library and Gutenberg). Replace the duplicates and add a validator rule: unique hostnames among counted sources, with those three hosts exempt.
+- **Weak hubs**: Liminal Spaces' hub is a Fandom wiki; Railroads' `"hub": true` is the Donegal Railway Heritage Centre (one county museum, not a directory); Fashion & Textile History's Met costume link goes to the general Heilbrunn timeline. Swap for real directories or deep-link.
+- **Picks to swap**: Huberman Lab (Cognitive Neuroscience), Predictably Irrational (Behavioral Economics, disputed research; also add a real game-theory source since the title says it), The Silk Roads (in three interests: Ancient Civilizations, Geopolitics, Silk Road & Medieval World; keep it in the best fit).
+- **Small**: two Folk Horror picks have near-identical titles (website vs subreddit); `@kanepixels` vs `@KanePixels` casing differs between two interests.
+- **Already known**: Open Library pages that could not be reached (174, milestone 4). Re-run from another network.
+- **Hobbies vs Interests boundary**: Gemini says keep Reading and Classic & Sci-Fi Short Fiction as hobbies (people expect them), and treat Philosophy as an interest (`philosophy-big-questions` already exists), keeping only active-practice entries as hobbies (Logic Fallacies & Thought Experiments). To decide: whether the Philosophy hobby (`philosophy-reading`) stays.
 
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
