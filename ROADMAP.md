@@ -16,7 +16,7 @@ Living plan for **Hobby Atlas**.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains. 175 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains. 476 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -31,7 +31,7 @@ In order:
    - Making, Fixing & Craft: **done** (20 Dec 2026), all 165 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Start or Advanced links sit behind bot checks so were not opened by script (e.g. leather, glass and printmaking shops and museum essays), a few Advanced links are a gallery, press feature or magazine article rather than a master's own work (e.g. miniature food, scrapbooking), and the pinball and scale-model database links block automated checks.
    - Visual, Audio & Expression: **done** (20 Dec 2026), all 181 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a gallery, archive, exhibition or press feature rather than an expert's own work (e.g. street-art hunting, poster collecting, instant photography), some sites block automated checks (Blender, RateYourMusic, StoryGraph, MyFigureCollection, Smithsonian Open Access), and two community hubs that stopped answering (Mural Routes, Pan On The Net) were dropped.
    - **Decided**: a hobby page shows Start here / Go further / Advanced headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`). Interests keep their source standard only.
-2. **Expand `location` metadata** for remaining venue, park and club hobbies. **In progress** (20 Dec 2026): 150 of the 690 hobbies that are not on-screen and had no metadata were reviewed and 36 got venue entries (OSM tags checked on taginfo, at least 500 uses each); the other 540 are still to review (Gemini quota ran out).
+2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Not yet checked against live Overpass results.
 3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
 4. **Link health check** every so often; remove dead links (last run 19 Dec 2026; Reddit blocks automated checks).
 5. **More interests**, with specific starter links cross-linked to hobbies.

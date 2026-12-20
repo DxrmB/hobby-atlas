@@ -26231,7 +26231,17 @@
       "Week 2: Visit the same spot at a different hour (early morning or dusk) to hear new sounds.",
       "Week 3: Try a 10-minute seated 'sit spot' leaning against a tree with eyes softly unfocused.",
       "Week 4: Bring a small thermos of warm tea to anchor your pause under the canopy."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Woodland, nature reserve or park",
+      "search": "woodland nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "hosting-travellers",
@@ -26763,7 +26773,16 @@
       "Week 2: Try practicing one session outdoors facing morning light.",
       "Week 3: Focus on softening your jaw, shoulders, and gripping toes throughout each inhale.",
       "Week 4: Experiment with a 5-minute standing stillness ('Zhan Zhuang') at the end of your flow."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Community hall or martial arts school",
+      "search": "tai chi class",
+      "osmTags": [
+        "sport=martial_arts",
+        "amenity=community_centre"
+      ]
+    }
   },
   {
     "id": "daily-reading",
@@ -26854,7 +26873,16 @@
       "Week 2: Apply the '50-page rule'—drop any book that feels like homework and swap immediately.",
       "Week 3: Alternate one genre (e.g. tight thriller) with one stretch read (history or literary fiction).",
       "Week 4: Jot one sentence about the book in a log or tell a friend the best idea you took from it."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or bookshop",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "shop=books"
+      ]
+    }
   },
   {
     "id": "repair-cafe-fixing",
@@ -26957,7 +26985,16 @@
       "Week 2: Ask a veteran fixer how they safely unplug and inspect appliances before touching screws.",
       "Week 3: Practice looking up exact tear-down steps on iFixit alongside the item's owner.",
       "Week 4: Take notes on the 3 most common failures at your café (usually cords, fuses, or jammed switches)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Community hall or makerspace running repair events",
+      "search": "repair cafe",
+      "osmTags": [
+        "amenity=community_centre",
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "sound-baths",
@@ -27138,7 +27175,16 @@
       "Week 2: Focus entirely on your feet—finish transferring weight before lifting the other heel.",
       "Week 3: Try practicing outdoors at sunrise or in a quiet park for steady spatial awareness.",
       "Week 4: Attend one local drop-in class so an instructor can check your knee tracking and shoulder tension."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Community hall or martial arts school",
+      "search": "tai chi class",
+      "osmTags": [
+        "sport=martial_arts",
+        "amenity=community_centre"
+      ]
+    }
   },
   {
     "id": "tutoring",
@@ -28165,7 +28211,16 @@
       "Week 2: Run a vertical tasting of the same cheese at 3, 12, and 24+ months aged.",
       "Week 3: Explore rind styles side by side: bloomy brie vs. washed-rind taleggio.",
       "Week 4: Pair one flight with honey, fig jam, walnuts, or crisp apple slices."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Cheesemonger or deli",
+      "search": "cheese shop",
+      "osmTags": [
+        "shop=cheese",
+        "shop=deli"
+      ]
+    }
   },
   {
     "id": "chocolate-making",
@@ -28343,7 +28398,15 @@
       "Week 2: Compare one maker's 65%, 75%, and 85% bars from the same origin.",
       "Week 3: Notice roast impact by comparing a lightly roasted craft bar with a classic dark bar.",
       "Week 4: Pair a bright single-origin dark square with espresso, black tea, or red wine."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Chocolate shop or chocolatier",
+      "search": "chocolate shop",
+      "osmTags": [
+        "shop=chocolate"
+      ]
+    }
   },
   {
     "id": "cider-making",
@@ -28610,7 +28673,16 @@
       "Week 2: Log start temp, time to first crack, drop time, and percentage weight loss (~14–16%).",
       "Week 3: Roast the exact same green bean light vs. medium-dark and cup them side by side.",
       "Week 4: Try a natural-process Ethiopian or Kenyan green bean for dramatic fruit aromatics."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Specialty coffee shop or roaster",
+      "search": "coffee roaster",
+      "osmTags": [
+        "shop=coffee",
+        "amenity=cafe"
+      ]
+    }
   },
   {
     "id": "coffee-tasting",
@@ -28699,7 +28771,16 @@
       "Week 2: Re-taste both bowls as they cool—notice how bright fruit and sweetness pop at 55°C.",
       "Week 3: Track acidity, body, sweetness, and aftertaste using the SCA Flavor Wheel.",
       "Week 4: Attend a local specialty roaster's public cupping to calibrate your vocabulary."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Specialty coffee shop or roaster",
+      "search": "coffee roaster",
+      "osmTags": [
+        "shop=coffee",
+        "amenity=cafe"
+      ]
+    }
   },
   {
     "id": "cold-smoking",
@@ -28960,7 +29041,17 @@
       "Week 2: Compare a West Coast IPA (pine/bitter) with a hazy New England IPA (juicy/soft).",
       "Week 3: Taste a Belgian dubbel or saison to spot yeast-driven spice and stone fruit.",
       "Week 4: Track serving temp—notice how a stout opens up as it warms from 5°C to 12°C."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft brewery, taproom or pub",
+      "search": "craft brewery",
+      "osmTags": [
+        "craft=brewery",
+        "amenity=pub",
+        "shop=alcohol"
+      ]
+    }
   },
   {
     "id": "dehydrating-and-jerky",
@@ -29225,7 +29316,16 @@
       "Week 2: Keep notes on which stalls grow vs. resell, and learn peak harvest windows.",
       "Week 3: Try picking one heirloom fruit variety to taste-test against a supermarket one.",
       "Week 4: Arrive near closing time once to spot bargains on imperfect preserving produce."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Farmers' market or food market",
+      "search": "farmers market",
+      "osmTags": [
+        "amenity=marketplace",
+        "shop=farm"
+      ]
+    }
   },
   {
     "id": "fermenting-preserving",
@@ -29401,7 +29501,16 @@
       "Week 2: Test high-acid tomato pasta against both Sangiovese and oaky Chardonnay.",
       "Week 3: Pair mild Thai/chili spice with off-dry Riesling vs. a high-ABV dry red.",
       "Week 4: Plan a 2-course dinner for friends designed around two intentional wine pairings."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wine shop or winery",
+      "search": "wine shop",
+      "osmTags": [
+        "shop=wine",
+        "craft=winery"
+      ]
+    }
   },
   {
     "id": "food-history",
@@ -29575,7 +29684,16 @@
       "Week 2: Design a single-item crawl (best croissant, taco, dumpling, or espresso in 3km).",
       "Week 3: Try a guided historical food tour once to borrow storytelling tricks for your own routes.",
       "Week 4: Share a clean printable map of your favorite crawl with visiting friends."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Street food market or takeaway",
+      "search": "street food market",
+      "osmTags": [
+        "amenity=marketplace",
+        "amenity=fast_food"
+      ]
+    }
   },
   {
     "id": "gingerbread-houses",
@@ -31541,7 +31659,16 @@
       "Week 2: Track pacing, water refills, and noise level separately from pure flavor.",
       "Week 3: Compare two spots serving the exact same dish (e.g., margherita pizza or pho).",
       "Week 4: Edit a review down to 120 sharp, fair words worthy of sharing with a friend."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Restaurants and cafes",
+      "search": "restaurant",
+      "osmTags": [
+        "amenity=restaurant",
+        "amenity=cafe"
+      ]
+    }
   },
   {
     "id": "sausage-making",
@@ -31987,7 +32114,16 @@
       "Week 2: Ask one stall cook or regular waiting in line what condiment makes the dish.",
       "Week 3: Try going outside peak hours to watch technique and prep up close.",
       "Week 4: Recreate one favorite cheap street bite at home using market spices."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Street food market or takeaway",
+      "search": "street food market",
+      "osmTags": [
+        "amenity=marketplace",
+        "amenity=fast_food"
+      ]
+    }
   },
   {
     "id": "supper-club-hosting",
@@ -32461,7 +32597,15 @@
       "Week 2: Warm and wipe the bowl intentionally beforehand and practice quiet unhurried pouring.",
       "Week 3: Pair one small bite of mild sweet (wagashi, dried date, or dark chocolate) before sipping.",
       "Week 4: Attend an introductory local tea-school gathering to feel real host-guest etiquette."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Tea shop or tea house",
+      "search": "tea shop",
+      "osmTags": [
+        "shop=tea"
+      ]
+    }
   },
   {
     "id": "vinegar-making",
@@ -32624,7 +32768,16 @@
       "Week 2: Experiment with adding 0, 3, and 8 drops of water to one cask-strength pour.",
       "Week 3: Track nose, palate, and finish separately in 3 quick bullet points per dram.",
       "Week 4: Attend a shop dram night or swap small labeled sample vials with a friend."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Distillery or whisky shop",
+      "search": "whisky distillery",
+      "osmTags": [
+        "craft=distillery",
+        "shop=alcohol"
+      ]
+    }
   },
   {
     "id": "wine-making",
@@ -32704,7 +32857,16 @@
       "Week 2: Check SG drops steadily from ~1.080 toward 0.996 before transferring off sediment.",
       "Week 3: Taste acid/tannin balance—black tea or citric acid subtly lifts flat fruit wines.",
       "Week 4: Age bottles sideways in a dark cool spot for 3–6 months and note how flavors round out."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wine shop or winery",
+      "search": "wine shop",
+      "osmTags": [
+        "shop=wine",
+        "craft=winery"
+      ]
+    }
   },
   {
     "id": "wine-tasting",
@@ -33071,7 +33233,17 @@
       "Week 2: Focus on one material (e.g., pewter, pressed glass, or oak joinery) to build pattern recognition quickly.",
       "Week 3: Practice checking sold auction prices rather than asking prices to calibrate fair value.",
       "Week 4: Keep a simple provenance log noting where each find came from, purchase price, and condition notes."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Antique shop, flea market or second-hand shop",
+      "search": "antiques",
+      "osmTags": [
+        "shop=antiques",
+        "amenity=marketplace",
+        "shop=second_hand"
+      ]
+    }
   },
   {
     "id": "art-prints",
@@ -33180,7 +33352,16 @@
       "Week 2: Visit a local print studio open day or gallery fair to compare paper tooth and ink layering up close.",
       "Week 3: Learn how artist proofs (AP), trial proofs, and signed editions differ in value and rarity.",
       "Week 4: Plan a small two- or three-piece wall pairing or seasonal portfolio rotation."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art gallery or print shop",
+      "search": "art gallery",
+      "osmTags": [
+        "tourism=gallery",
+        "shop=art"
+      ]
+    }
   },
   {
     "id": "art-toys",
@@ -33274,7 +33455,17 @@
       "Week 2: Follow three independent sculptors or small-batch casting studios to learn their production process.",
       "Week 3: Track box condition and accessories in a quick spreadsheet so pieces stay complete.",
       "Week 4: Try trading a duplicate blind-box pull with a local collector instead of buying blindly."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Toy, model or collectors' shop",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=toys",
+        "shop=model",
+        "shop=collector"
+      ]
+    }
   },
   {
     "id": "banknote-collecting",
@@ -33378,7 +33569,16 @@
       "Week 2: Learn the IBNS grading scale (UNC, AU, XF, VF, F) so you can judge folds and corner wear accurately.",
       "Week 3: Compare intaglio engraving textures across notes from two different decades.",
       "Week 4: Add a brief index card beside each note summarizing the political era when it circulated."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Collectors' shop or antique dealer",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "book-clubs",
@@ -33479,7 +33679,16 @@
       "Week 2: Track your reactions by chapter rather than summarizing the plot when taking notes.",
       "Week 3: Try volunteering to lead 15 minutes of discussion using a theme, structure, or character prompt.",
       "Week 4: Compare your group's diverging interpretations to spot reading blind spots for next month."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or bookshop",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "shop=books"
+      ]
+    }
   },
   {
     "id": "bottle-digging",
@@ -33762,7 +33971,16 @@
       "Week 2: Check tape shells for snapped pressure pads and mold before putting thrifted finds into your deck.",
       "Week 3: Track your shelf and wishlist on Discogs to spot original pressings vs reissues.",
       "Week 4: Design and print a folded J-card sleeve for your first homemade mixtape."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Record shop or second-hand shop",
+      "search": "record shop",
+      "osmTags": [
+        "shop=music",
+        "shop=second_hand"
+      ]
+    }
   },
   {
     "id": "castle-hunting",
@@ -33871,7 +34089,15 @@
       "Week 2: Spot reuse of stone—repair patches and bricked-up arches reveal centuries of sieges and remodeling.",
       "Week 3: Pair a ruin visit with a historic parish map or local archive photo to see how the town wrapped around it.",
       "Week 4: Pin every visited castle on a personal map layer with era, condition, and access notes."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Castle or fortification",
+      "search": "castle",
+      "osmTags": [
+        "historic=castle"
+      ]
+    }
   },
   {
     "id": "coaster-riding",
@@ -34073,7 +34299,16 @@
       "Week 2: Practice handling coins strictly by their edges over a padded mat to avoid fingerprints.",
       "Week 3: Compare photos of worn vs uncirculated strikes of the same coin to spot high-point wear.",
       "Week 4: Visit a local coin club or browse r/AncientCoins and r/Silverbugs to explore a new era or metal."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Collectors' shop or antique dealer",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "comedy-club-going",
@@ -34268,7 +34503,16 @@
       "Week 2: Learn basic spine-tick, corner-blunt, and page-color cues that distinguish Near Mint from Fine copies.",
       "Week 3: Try reading an indie or European album outside your usual superhero/genre lane.",
       "Week 4: Organize your short box by publisher or creative team with labeled dividers."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Bookshop or comic and collectors' shop",
+      "search": "comic shop",
+      "osmTags": [
+        "shop=books",
+        "shop=collector"
+      ]
+    }
   },
   {
     "id": "die-cast-cars",
@@ -34377,7 +34621,17 @@
       "Week 2: Compare casting proportions, tampos, and tire detail between two different scale manufacturers.",
       "Week 3: Try staging cars on wet tarmac or cardboard diorama walls using eye-level phone framing.",
       "Week 4: Log model maker, year, scale, and color variation in a simple spreadsheet."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Toy, model or collectors' shop",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=toys",
+        "shop=model",
+        "shop=collector"
+      ]
+    }
   },
   {
     "id": "enamel-pins",
@@ -34570,7 +34824,17 @@
       "Week 2: Learn three bootleg red flags: blurry box logos, sloppy paint seams, and suspiciously low prices.",
       "Week 3: Experiment with silhouette and diagonal weight shifts when posing articulated joints.",
       "Week 4: Keep accessories and spare hands in labeled zip bags inside a single tidy parts organizer."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Toy, model or collectors' shop",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=toys",
+        "shop=model",
+        "shop=collector"
+      ]
+    }
   },
   {
     "id": "fragrance-collecting",
@@ -34661,7 +34925,15 @@
       "Week 2: Track longevity and how a scent shifts at 15 minutes, 2 hours, and 6 hours on your own skin.",
       "Week 3: Follow one master perfumer (a 'nose') across two different houses to spot their signature accord.",
       "Week 4: Rate each sample strictly by whether you would miss it—only full-bottle genuine 9/10 loves."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Perfumery or fragrance shop",
+      "search": "perfume shop",
+      "osmTags": [
+        "shop=perfumery"
+      ]
+    }
   },
   {
     "id": "gallery-hopping",
@@ -34757,7 +35029,17 @@
       "Week 2: Stand quietly with a single painting or sculpture for 3 full minutes before reading its wall label.",
       "Week 3: Attend a free artist talk or gallery opening night to hear how makers frame their work.",
       "Week 4: Revisit one recurring artist across two different shows to track how their materials evolve."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Art gallery or museum",
+      "search": "art gallery",
+      "osmTags": [
+        "tourism=gallery",
+        "tourism=museum",
+        "shop=art"
+      ]
+    }
   },
   {
     "id": "gig-going",
@@ -34856,7 +35138,17 @@
       "Week 2: Stand near the soundboard desk—it usually delivers the most balanced mix in small venues.",
       "Week 3: Try a genre outside your comfort zone at a cheap weekday showcase or jazz basement.",
       "Week 4: Track the best- and worst-sounding venues in your city in your personal gig journal."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Live music venue, theatre or club",
+      "search": "live music venue",
+      "osmTags": [
+        "amenity=music_venue",
+        "amenity=theatre",
+        "amenity=nightclub"
+      ]
+    }
   },
   {
     "id": "groundhopping",
@@ -34965,7 +35257,15 @@
       "Week 2: Try a 'double-header' day pairing an early youth or morning kickoff with a standard afternoon match.",
       "Week 3: Buy a paper matchday programme at the gate and keep notes on the club's founding year and local rivalry.",
       "Week 4: Plot a custom map of every ground within your county or metro region to tick off seasonally."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Football or sports stadium",
+      "search": "stadium",
+      "osmTags": [
+        "leisure=stadium"
+      ]
+    }
   },
   {
     "id": "hi-fi-listening",
@@ -35064,7 +35364,16 @@
       "Week 2: Experiment with pulling speakers 15–30cm off the rear wall and listen for boominess changes.",
       "Week 3: Compare two different masterings of one classic album using volume-matched A/B listening.",
       "Week 4: Keep a short 'reference album' notebook describing what each recording tests (transient speed, stage depth, low end)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Hi-fi shop or music shop",
+      "search": "hi-fi shop",
+      "osmTags": [
+        "shop=hifi",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "magnet-fishing",
@@ -35271,7 +35580,16 @@
       "Week 2: Compare print paper stock and lettering choices across two different publishers.",
       "Week 3: Try exploring one older seinen, josei, or gekiga title outside your usual demographic lane.",
       "Week 4: Cull any volume you would not reread by trading locally or donating to a library."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Bookshop or comic and collectors' shop",
+      "search": "comic shop",
+      "osmTags": [
+        "shop=books",
+        "shop=collector"
+      ]
+    }
   },
   {
     "id": "map-collecting",
@@ -35470,7 +35788,16 @@
       "Week 2: Never wash silk ribbons harshly or scrub aged bronze—store flat away from direct light and humidity.",
       "Week 3: Practice comparing impressed rim naming against known period font styles.",
       "Week 4: Write a one-paragraph provenance card for each piece so its history stays attached."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Collectors' shop or antique dealer",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "mineral-collecting",
@@ -35579,7 +35906,16 @@
       "Week 2: Learn which minerals are light-sensitive (e.g., amethyst, realgar, pink fluorite), toxic (e.g., realgar contains arsenic and breaks down into powdery pararealgar in light—keep enclosed, avoid dust, and wash hands after handling), or water-soluble (halite, selenite).",
       "Week 3: Visit a local gem and mineral show to compare natural terminations against repaired or synthetic pieces.",
       "Week 4: Record seller, date, chemical formula, and exact mine/locality in a permanent specimen catalog."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Collectors' shop or antique dealer",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "movie-memorabilia",
@@ -35673,7 +36009,16 @@
       "Week 2: Learn to spot halftone offset dots on authentic printed ephemera versus modern digital reprints.",
       "Week 3: Store paper items flat in cool, low-humidity space away from windows and radiator heat.",
       "Week 4: Build a neat binder mixing acquired cinema stills with your own saved movie ticket stubs."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Collectors' shop or antique dealer",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "mudlarking",
@@ -35777,7 +36122,16 @@
       "Week 2: Check local reporting protocols (like the Portable Antiquities Scheme in the UK) for any significant historic find.",
       "Week 3: Treat river water cautiously—keep cuts covered and wash hands thoroughly before eating.",
       "Week 4: Keep a tide-and-stretch journal noting how winter storms uncover new shingle patches."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Tidal foreshore or beach",
+      "search": "foreshore",
+      "osmTags": [
+        "wetland=tidalflat",
+        "natural=beach"
+      ]
+    }
   },
   {
     "id": "museums-and-heritage",
@@ -35980,7 +36334,15 @@
       "Week 2: Watch the orchestra pit as well as the surtitles—notice how recurring leitmotifs telegraph character shifts.",
       "Week 3: Try comparing a traditional period staging against a bold modern directorial concept for the same opera.",
       "Week 4: Log each production with cast, conductor, staging vibe, and standout musical moment."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Opera house or theatre",
+      "search": "opera house",
+      "osmTags": [
+        "amenity=theatre"
+      ]
+    }
   },
   {
     "id": "perfume-making",
@@ -36084,7 +36446,15 @@
       "Week 2: Work strictly by weight (grams), never by drops, so every promising trial is repeatable.",
       "Week 3: Create one simple 'skeleton' accord (e.g., bergamot + hedione + Iso E Super) and tweak one ratio at a time.",
       "Week 4: Always label every vial immediately with formula code, date, and percentage concentration."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Perfumery or fragrance shop",
+      "search": "perfume shop",
+      "osmTags": [
+        "shop=perfumery"
+      ]
+    }
   },
   {
     "id": "podcast-listening",
@@ -36288,7 +36658,16 @@
       "Week 2: Learn to spot lithographs, linen cards (1930s–50s textured stock), and real photo postcards (RPPC).",
       "Week 3: Match one vintage street-view postcard against modern Street View to spot what vanished.",
       "Week 4: Always hold old corners gently and avoid rubber bands that snap and scar paper."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Collectors' shop or antique dealer",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "poster-collecting",
@@ -36382,7 +36761,17 @@
       "Week 2: Spot printing signatures—thick raised ink edges mark screenprints; crisp dot grids mark offset lithographs.",
       "Week 3: Pair typography-led posters with clean whitespace so each piece breathes on the wall.",
       "Week 4: Log artist, event date, print size, and edition run on a tiny slip tucked behind the frame."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art shop, gallery or framer",
+      "search": "poster shop",
+      "osmTags": [
+        "shop=art",
+        "shop=frame",
+        "tourism=gallery"
+      ]
+    }
   },
   {
     "id": "rare-book-collecting",
@@ -36491,7 +36880,16 @@
       "Week 2: Check previous-owner bookplates, marginalia, and bookseller tickets—provenance adds character.",
       "Week 3: Store tall heavy folios flat rather than leaning upright to prevent spine sagging.",
       "Week 4: Keep prized copies away from damp exterior walls, direct sunlight, and food."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Antiquarian bookshop or antique dealer",
+      "search": "antiquarian bookshop",
+      "osmTags": [
+        "shop=books",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "retro-game-collecting",
@@ -36600,7 +36998,16 @@
       "Week 2: Check for disc rot (pinholes against a bright lamp) on optical games and leaking capacitors on old handhelds.",
       "Week 3: Spot counterfeit cartridge labels—wrong corner radius, glossy print, or misaligned molding stamps.",
       "Week 4: Track loose vs complete-in-box condition and test battery-backed saves regularly."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Retro games shop or second-hand shop",
+      "search": "retro games shop",
+      "osmTags": [
+        "shop=video_games",
+        "shop=second_hand"
+      ]
+    }
   },
   {
     "id": "sneaker-collecting",
@@ -36686,7 +37093,15 @@
       "Week 2: Check leather vs synthetic suede vs knit care rules before wetting any material.",
       "Week 3: Practice legit-check clues: box label font spacing, insole stitching, and smell/glue consistency.",
       "Week 4: Rotate pairs across days so foam cushions decompress and interiors air out fully."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Sneaker or shoe shop",
+      "search": "sneaker shop",
+      "osmTags": [
+        "shop=shoes"
+      ]
+    }
   },
   {
     "id": "sports-cards",
@@ -36795,7 +37210,16 @@
       "Week 2: Always insert cards into a penny sleeve before sliding into a rigid top-loader to avoid surface scratches.",
       "Week 3: Inspect the four 'grading pillars': centering, corners, edges, and surface sheen under angled light.",
       "Week 4: Track purchase price and date in a spreadsheet so collecting stays intentional and fun."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Card, games or collectors' shop",
+      "search": "trading card shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=games"
+      ]
+    }
   },
   {
     "id": "stamps-and-postcards",
@@ -36899,7 +37323,16 @@
       "Week 2: Keep historic envelopes intact as 'covers' when postmarks are sharp—postal history beats a soaked-off stamp.",
       "Week 3: Practice soaking non-self-adhesive paper stamps in lukewarm water and drying flat between blotter sheets.",
       "Week 4: Learn to measure perforation teeth per 2cm to tell near-identical reissues apart."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Collectors' shop or antique dealer",
+      "search": "collectors shop",
+      "osmTags": [
+        "shop=collector",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "street-art-hunting",
@@ -37197,7 +37630,15 @@
       "Week 2: Spot a scheduled freight working (aggregate, intermodal, or automotive) using live path trackers.",
       "Week 3: Note semaphore or color-light signal aspects and learn how junctions route trains.",
       "Week 4: Visit a heritage railway gala day to log preserved steam and vintage diesel classes."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Railway station or heritage railway",
+      "search": "railway station",
+      "osmTags": [
+        "railway=station"
+      ]
+    }
   },
   {
     "id": "typewriters",
@@ -37406,7 +37847,17 @@
       "Week 2: Fire unused mechanical shutters through all speeds once a month to keep lubricants from gumming up.",
       "Week 3: Learn to check rangefinder vertical and horizontal alignment on a distant vertical pole.",
       "Week 4: Always use Japanese JIS screwdrivers on Japanese camera bodies—standard Phillips bits strip screws immediately."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Camera shop or second-hand shop",
+      "search": "camera shop",
+      "osmTags": [
+        "shop=camera",
+        "shop=second_hand",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "vintage-radio-collecting",
@@ -37615,7 +38066,16 @@
       "Week 2: Inspect used records under strong overhead light—angled glare exposes scuffs and warp before buying.",
       "Week 3: Replace dusty paper inner sleeves with anti-static poly sleeves to keep static pops down.",
       "Week 4: Track stylus hours gently and replace needles before they wear into distortion."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Record shop or second-hand shop",
+      "search": "record shop",
+      "osmTags": [
+        "shop=music",
+        "shop=second_hand"
+      ]
+    }
   },
   {
     "id": "watch-collecting",
@@ -37719,7 +38179,15 @@
       "Week 2: Learn core complication names (GMT, chronograph, moonphase, power reserve) and crystal types (acrylic, mineral, sapphire).",
       "Week 3: Track box, papers, purchase date, and service intervals in one clean sheet.",
       "Week 4: Always tape the backs of the lugs with masking tape before changing straps on prized watches."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Watch shop or jeweller",
+      "search": "watch shop",
+      "osmTags": [
+        "shop=watches"
+      ]
+    }
   },
   {
     "id": "world-heritage-site-visiting",
@@ -37824,7 +38292,15 @@
       "Week 2: Check for 'lesser-known' sites nearby—industrial canals, wooden churches, and prehistoric earthworks are rarely crowded.",
       "Week 3: Arrive at opening or the final two hours of daylight for softer photography light and quieter paths.",
       "Week 4: Always follow designated pathways and conservation rules to leave fragile stonework and ecosystems untouched."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "World Heritage Site",
+      "search": "world heritage site",
+      "osmTags": [
+        "heritage=1"
+      ]
+    }
   },
   {
     "id": "bag-making",
@@ -37921,7 +38397,17 @@
       "Week 2: Sew a reinforced market tote with interfaced straps and an interior slip pocket.",
       "Week 3: Practice installing a recessed zipper and magnetic snap on a crossbody sling.",
       "Week 4: Customize pocket layout and strap hardware for a daily-carry bag."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "basket-weaving",
@@ -38281,7 +38767,16 @@
       "Week 2: Learn brick stitch to make lightweight geometric fringe earrings.",
       "Week 3: Chart a 2-color pixel motif on graph paper and weave it in odd-count peyote.",
       "Week 4: Practice tying off thread securely inside rows and finishing with jump rings or clasps."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "bullet-journaling",
@@ -38361,7 +38856,16 @@
       "Week 3: Tune your weekly layout down to only the boxes you actually look at.",
       "Week 4: Run your first end-of-month migration and drop any spread that felt like a chore."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Stationery or art shop",
+      "search": "stationery shop",
+      "osmTags": [
+        "shop=stationery",
+        "shop=art"
+      ]
+    }
   },
   {
     "id": "candle-making",
@@ -38440,7 +38944,16 @@
       "Week 2: Test one wick size up and one down to dial in flame height and soot.",
       "Week 3: Log pour temperature, fragrance percentage, and room temp in a notebook.",
       "Week 4: Blend two compatible fragrance oils (e.g., cedar + citrus) for a signature scent."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "card-making",
@@ -38532,7 +39045,16 @@
       "Week 2: Try ink-blended backgrounds masked with low-tack painter's tape.",
       "Week 3: Build a simple V-fold pop-up element inside a folded card.",
       "Week 4: Pair a carved linocut or watercolor wash with hand-lettered envelopes."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "chainmail-making",
@@ -38721,7 +39243,17 @@
       "Week 2: Combine two mismatched tees into a color-blocked boxy top.",
       "Week 3: Turn worn jeans into a structured tote, shorts, or patchwork apron.",
       "Week 4: Finish raw edges cleanly with bias tape, French seams, or decorative Sashiko stitching."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "concrete-casting",
@@ -39012,7 +39544,16 @@
       "Week 2: Learn registration marks for aligning layered multi-color vinyl cleanly.",
       "Week 3: Try heat-transfer vinyl (HTV) on a thrifted cotton t-shirt or canvas pouch.",
       "Week 4: Design your own simple vector decals in Inkscape instead of relying on templates."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "cross-stitch",
@@ -39109,7 +39650,17 @@
       "Week 2: Keep every top stitch leaning identically and use the loop-start method for clean backs.",
       "Week 3: Add crisp backstitch outlines to make lettering or icons pop.",
       "Week 4: Convert an 8×8 or 16×16 pixel sprite into a custom pattern."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "decoupage",
@@ -39201,7 +39752,16 @@
       "Week 2: Lightly paint dark surfaces white underneath thin paper so colors stay bright.",
       "Week 3: Try wet-tearing edges instead of cutting straight lines for seamless blending.",
       "Week 4: Build 4–5 light topcoats with gentle fine-grit sanding between dried layers."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "diamond-painting",
@@ -39298,7 +39858,16 @@
       "Week 2: Try a multi-placer tip on wide single-color background blocks.",
       "Week 3: Move from round drills to crisp square drills for tighter grid coverage.",
       "Week 4: Frame your finished canvas or seal coasters with thin clear varnish."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "dioramas",
@@ -39385,7 +39954,16 @@
       "Week 2: Add depth using fine sand, crushed dried herbs, and twigs for scale foliage.",
       "Week 3: Practice dark brown/black washes followed by bright dry-brushed highlights.",
       "Week 4: Frame a scene in a wooden box or clear display cube with simple lighting."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "diy-skincare",
@@ -39556,7 +40134,16 @@
       "Week 2: Stain coffee-stirrer floorboards with diluted brown acrylic or tea wash.",
       "Week 3: Build a stack of tiny faux books and rugs from scrap fabric and cardstock.",
       "Week 4: Hide a simple battery-powered LED lamp inside a bead lampshade."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "dressmaking",
@@ -39653,7 +40240,17 @@
       "Week 2: Sew a quick muslin bodice mockup and check shoulder fit and bust dart placement.",
       "Week 3: Install your first invisible zipper or clean bias-bound neckline facing.",
       "Week 4: Press every single seam as you go and finish interiors with French or zigzag seams."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "dry-stone-walling",
@@ -39852,7 +40449,17 @@
       "Week 2: Master smooth satin stitch direction and split stitch outlines.",
       "Week 3: Try long-and-short stitch blending for shaded petals or fur texture.",
       "Week 4: Embroider a subtle pocket accent directly onto a denim jacket or tote."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "enamelling",
@@ -40120,7 +40727,16 @@
       "Week 2: Experiment with monochrome shades + varied textures (leafy, spiky, airy, round).",
       "Week 3: Try a low bowl arrangement built over crumpled chicken wire.",
       "Week 4: Change vase water every 2 days and re-snip tips to push vase life past 10 days."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Florist or garden centre",
+      "search": "florist",
+      "osmTags": [
+        "shop=florist",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "fuse-beads",
@@ -40212,7 +40828,16 @@
       "Week 2: Weigh newly ironed pieces flat under a heavy book immediately to prevent curling.",
       "Week 3: Try the masking-tape lift method to protect plastic pegboards from heat warping.",
       "Week 4: Design an original 16×16 magnet or multi-board pixel wall piece."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "fused-glass",
@@ -40304,7 +40929,16 @@
       "Week 2: Test the difference between tack fuse (raised texture) and full fuse (glass-flat surface).",
       "Week 3: Slump a flat fused square over a ceramic mold to create a functional trinket dish.",
       "Week 4: Experiment with transparent overlays and bubble trapping for depth."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Glass studio or craft shop",
+      "search": "stained glass studio",
+      "osmTags": [
+        "craft=glaziery",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "glassblowing-and-lampwork",
@@ -40699,7 +41333,16 @@
       "Week 2: Foraging walk—pair one interesting bare branch with a single grocery-store flower.",
       "Week 3: Try a slanted composition that emphasizes asymmetry and water reflection.",
       "Week 4: Swap out spent blooms while preserving the longer-lasting structural branch."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Florist or garden centre",
+      "search": "florist",
+      "osmTags": [
+        "shop=florist",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "jewellery-making",
@@ -40791,7 +41434,16 @@
       "Week 2: Master the wrapped loop (far stronger than a simple open loop).",
       "Week 3: Create a hammered copper pendant on a steel block for surface texture.",
       "Week 4: Assemble a multi-strand necklace with clean crimp-bead finishes."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "junk-journaling",
@@ -40888,7 +41540,16 @@
       "Week 2: Tea- or coffee-dye plain printer paper in the oven/sun for warm aged textures.",
       "Week 3: Build flip-out tags and belly bands using window envelopes.",
       "Week 4: Fill a double-page spread documenting one week of receipts, notes, and tickets."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "kintsugi",
@@ -41077,7 +41738,16 @@
       "Week 2: Add purl stitches to master stockinette and stretchy 2×2 ribbing.",
       "Week 3: Practice fixing a dropped stitch with a spare crochet hook instead of frogging everything.",
       "Week 4: Knit your first hat in the round using circular needles and decreases."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "kumihimo",
@@ -41169,7 +41839,16 @@
       "Week 2: Change color slot positions to flip between stripes, chevrons, and spirals.",
       "Week 3: Load 6/0 seed beads onto each strand for a beaded wrap bracelet.",
       "Week 4: Try a flat 10- or 12-strand pattern for a colorful bookmark or camera strap."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "lace-making",
@@ -41445,7 +42124,16 @@
       "Week 2: Work rows bottom-to-top so finished plush loops fold downward out of your way.",
       "Week 3: Fold and whip-stitch raw grid margins back neatly using leftover yarn.",
       "Week 4: Design your own simple graphic pillow using graph paper and bulk acrylic yarn."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "machine-embroidery",
@@ -41542,7 +42230,17 @@
       "Week 2: Match stabilizer to fabric (cutaway for stretchy knits, tear-away for crisp wovens).",
       "Week 3: Try a simple appliqué patch to cover bold shapes with way fewer stitches.",
       "Week 4: Digitize your own logo or line-art icon using free Inkscape + Ink/Stitch."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "macrame",
@@ -41644,7 +42342,16 @@
       "Week 2: Learn double half-hitch knots to draw clean diagonal diamond lines.",
       "Week 3: Try a brushed-out macramé leaf feather stiffened slightly with light starch.",
       "Week 4: Design a textured mini wall hanging on a found driftwood branch."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "miniature-food-making",
@@ -41736,7 +42443,16 @@
       "Week 2: Mix translucent clay with soft pastel shavings for lifelike juicy fruit slices.",
       "Week 3: Texture bread interiors gently with a balled-up aluminum foil tool.",
       "Week 4: Mount finished mini foods as keychain charms, earrings, or 1:12 dollhouse dishes."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "mosaic",
@@ -42012,7 +42728,16 @@
       "Week 2: Stab straight in and straight out at the same angle so thin needles never snap.",
       "Week 3: Blend two wool shades by pulling and re-folding wisps before attaching.",
       "Week 4: Wrap wool around a simple twisted wire armature for poseable tiny limbs."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "needlepoint",
@@ -42109,7 +42834,17 @@
       "Week 2: Switch from continental stitch to basketweave across big backgrounds so the canvas stays square.",
       "Week 3: Paint your own bold graphic block pattern onto blank canvas using acrylic paint pens.",
       "Week 4: Add one decorative stitch (brick, Hungarian, or Rhodes) for subtle 3D texture."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "paper-cutting",
@@ -42201,7 +42936,16 @@
       "Week 2: Change blades at the very first hint of paper fuzzing or snagging.",
       "Week 3: Stack 4–5 cut sheets spaced with foam tape dots for dramatic shadow depth.",
       "Week 4: Design your own simple nature silhouette ensuring every island connects back to the frame."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "paper-flowers",
@@ -42293,7 +43037,16 @@
       "Week 2: Dust soft pastel pigment along petal bases and edges for subtle natural gradients.",
       "Week 3: Try fringing crepe centers tightly for anemones, daisies, or golden-eyed poppies.",
       "Week 4: Build wired leaves and bend stems organically for asymmetric vase height."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "paper-marbling",
@@ -42395,7 +43148,16 @@
       "Week 2: Pre-coat sheets cleanly with alum water (and dry) so acrylic marbling bites crisply.",
       "Week 3: Build a homemade pin comb from foamcore + toothpicks for tight feather patterns.",
       "Week 4: Use your favorite marbled sheet as custom endpapers or wrap for a bound notebook."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "papermaking",
@@ -42492,7 +43254,16 @@
       "Week 2: Stir dried flower petals, herb threads, or torn colored paper flecks into the final vat.",
       "Week 3: Add a pinch of internal sizing (or lightly gelatin-brush) so fountain pen ink won't feather.",
       "Week 4: Bind your handmade sheets directly into a rustic pamphlet-stitched notebook."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "polymer-clay",
@@ -42579,7 +43350,16 @@
       "Week 2: Confirm your oven's real temperature with an inexpensive oven thermometer to avoid scorching.",
       "Week 3: Try terrazzo—press thin shaved color flecks cleanly into a contrasting base slab.",
       "Week 4: Sand edges wet under running water (avoid breathing dry plastic dust) and buff glossy."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "pottery",
@@ -42960,7 +43740,16 @@
       "Week 2: Practice consistent coil tension across 6 identical teardrops and marquise eye shapes.",
       "Week 3: Try edge quilling—gluing bold flat letter walls first and packing swirling scrolls inside.",
       "Week 4: Experiment with 3D beehive cones and layered shading for framed botanical art."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "quilting",
@@ -43052,7 +43841,17 @@
       "Week 2: Learn 'nesting seams' (press alternate rows opposite directions) so corners interlock perfectly.",
       "Week 3: Try a half-square triangle (HST) sampler—the Swiss Army knife of quilt geometry.",
       "Week 4: Machine-stitch crisp binding strips around your first baby quilt or lap throw."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "resin-art",
@@ -43144,7 +43943,16 @@
       "Week 2: Warm sealed resin bottles gently in a dry outer tub of warm water beforehand to slash micro-bubbles.",
       "Week 3: Embed completely dry pressed flowers in two thin layers so blooms don't float to the top.",
       "Week 4: Always cure 7+ days fully before setting warm mugs on coasters (resin softens under high heat)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "scrapbooking",
@@ -43241,7 +44049,16 @@
       "Week 2: Stick to 2–3 matching colors per spread so photos remain the visual star.",
       "Week 3: Tuck bulky maps or pamphlets inside folded vellum/envelope flaps.",
       "Week 4: Keep an open shoebox on your desk to collect future tickets and postcards effortlessly."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "sewing",
@@ -43339,7 +44156,17 @@
       "Week 2: Learn how to diagnose bird's-nest tangles (almost always top threading or wrong needle).",
       "Week 3: Sew a lined drawstring pouch or set of cloth dinner napkins with mitered corners.",
       "Week 4: Branch into Dressmaking, Bag Making, or Quilting once straight seams feel effortless."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "shoemaking",
@@ -43719,7 +44546,16 @@
       "Week 2: Run every recipe—even copied ones—through a trusted lye calculator like SoapCalc first.",
       "Week 3: Experiment with gentle exfoliants like finely ground oats, coffee, or French green clay.",
       "Week 4: Try a simple two-color drop swirl before moving up to layered designs."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or ingredients shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=beauty"
+      ]
+    }
   },
   {
     "id": "soft-toy-making",
@@ -43816,7 +44652,17 @@
       "Week 2: Clip tiny V-notches around curved seam allowances before turning inside-out so curves stay smooth.",
       "Week 3: Master the invisible ladder stitch for closing stuffing openings cleanly.",
       "Week 4: Design a custom 3D pattern using a simple side gusset panel for stand-up volume."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "spinning-yarn",
@@ -43913,7 +44759,16 @@
       "Week 2: Use 'park and draft' (stop spinning, pull fiber, re-spin) until thickness stabilizes naturally.",
       "Week 3: Ply two singles opposite direction (counter-clockwise) so the yarn hangs flat without kinking.",
       "Week 4: Knit or weave a tiny swatch from your own handspun skein."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "stained-and-fused-glass",
@@ -44005,7 +44860,16 @@
       "Week 2: Keep a steady bead of molten solder moving smoothly—don't overheat glass panes in one spot.",
       "Week 3: Try simple curved leaf or mountain patterns once straight seams fit tightly.",
       "Week 4: Experiment with black patina after scrubbing off flux cleanly for a crisp leaded look."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Glass studio or craft shop",
+      "search": "stained glass studio",
+      "osmTags": [
+        "craft=glaziery",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "stone-carving",
@@ -44097,7 +44961,16 @@
       "Week 2: Spray water continuously once switching to sandpaper to keep dust down and reveal veins.",
       "Week 3: Remove every coarse file scratch before jumping up to the next finer grit.",
       "Week 4: Warm finished dry stone lightly and buff with natural beeswax to deepen natural colors."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Stonemason or sculpture studio",
+      "search": "stonemason",
+      "osmTags": [
+        "craft=stonemason",
+        "craft=sculptor"
+      ]
+    }
   },
   {
     "id": "string-art",
@@ -44184,7 +45057,16 @@
       "Week 2: Use a small cardboard height spacer between hammer taps so every nail head sits level.",
       "Week 3: Try a 2-layer gradient (dark base criss-cross, bright perimeter outline).",
       "Week 4: Experiment with a classic cardioid or modular multiplication circle using evenly spaced pins."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Craft or hobby shop",
+      "search": "craft shop",
+      "osmTags": [
+        "shop=craft",
+        "shop=stationery"
+      ]
+    }
   },
   {
     "id": "sublimation-printing",
@@ -44368,7 +45250,17 @@
       "Week 2: Check your 'flip' immediately—if the loop won't slide closed, practice relaxing left-hand tension.",
       "Week 3: Add neat uniform picot loops joined with a tiny crochet hook.",
       "Week 4: Add a second shuttle or ball thread to weave graceful chains linking rings."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fabric, sewing or haberdashery shop",
+      "search": "fabric shop",
+      "osmTags": [
+        "shop=fabric",
+        "shop=sewing",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "tie-dye",
@@ -44547,7 +45439,16 @@
       "Week 2: Keep yarn feeding completely slack from the ball—any snag pulls finished loops straight out.",
       "Week 3: Brush loops flat and snip stray tails level with curved duckbill scissors.",
       "Week 4: Test combining flat loop-pile outlines against shaved cut-pile color blocks."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "weaving",
@@ -44639,7 +45540,16 @@
       "Week 2: Beat weft gently in an arc ('bubble') before packing down so side edges stay arrow-straight.",
       "Week 3: Add chunky rya fringe knots and smooth roving bands for rich woven texture.",
       "Week 4: Experiment with simple twill or houndstooth stripes by alternating light/dark warps."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "wet-felting",
@@ -44726,7 +45636,16 @@
       "Week 2: Check shrink rate (~30%) by measuring flat layout vs. fully fulled final piece.",
       "Week 3: Try wrapping wool around a flat plastic resist template to build a no-seam zip pouch or vessel.",
       "Week 4: Fuse silk scarf scraps into wool layers (nuno felting) for delicate ruffled wearables."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Wool or craft shop",
+      "search": "wool shop",
+      "osmTags": [
+        "shop=wool",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "wreath-making",
@@ -44805,7 +45724,16 @@
       "Week 2: Leave one-third of a grapevine ring bare for a breezy modern asymmetric crescent look.",
       "Week 3: Oven-dry thin orange slices at low heat (90 °C) to wire in warm autumn highlights.",
       "Week 4: Strip old foliage in spring and reuse the exact same grapevine frame for dried grasses."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Florist or garden centre",
+      "search": "florist",
+      "osmTags": [
+        "shop=florist",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "3d-printing",
@@ -44913,7 +45841,7 @@
       "venue": "Library or makerspace (optional)",
       "search": "3d printer library makerspace",
       "osmTags": [
-        "leisure=makerspace",
+        "leisure=hackerspace",
         "amenity=library"
       ]
     }
@@ -45004,7 +45932,15 @@
       "Week 2: Clean up background floaters and decimate your mesh in Blender.",
       "Week 3: Shoot a multi-elevation loop to capture the underside and tight overhangs.",
       "Week 4: Export a scaled mesh for 3D printing or use it as a reference in CAD."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "architectural-model-making",
@@ -45096,7 +46032,15 @@
       "Week 2: Add recessed window openings and layered contour terrain from stacked chipboard.",
       "Week 3: Try basswood mullions and tiny scale trees to give the model human proportion.",
       "Week 4: Photograph the model near a sunny window to study realistic shadow angles."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "automata-making",
@@ -45185,7 +46129,15 @@
       "Week 2: Experiment with snail cams (drop motion) and twin-cam rocking linkages.",
       "Week 3: Transfer your favorite cardboard mechanism into thin plywood and sand friction points.",
       "Week 4: Paint and enclose the gearbox so only the crank and moving story show."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "blacksmithing",
@@ -45578,7 +46530,15 @@
       "Week 2: Disassemble a cheap manual prime lens to clean oil off stuck aperture blades.",
       "Week 3: Shoot a test roll to verify shutter accuracy and confirm zero light leaks.",
       "Week 4: Document a teardown photo log so reassembly of complex helicoids stays stress-free."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Camera shop or repair shop",
+      "search": "camera repair",
+      "osmTags": [
+        "shop=camera"
+      ]
+    }
   },
   {
     "id": "car-detailing",
@@ -45659,7 +46619,15 @@
       "Week 3: Brush dust out of interior vents and dress faded exterior plastics.",
       "Week 4: Test a gentle hand polish on hazy headlights or minor door-handle scratches."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Car wash or detailing shop",
+      "search": "car wash",
+      "osmTags": [
+        "amenity=car_wash"
+      ]
+    }
   },
   {
     "id": "car-restoration",
@@ -45747,7 +46715,16 @@
       "Week 2: Label every harness wire and bag every bolt by step with a sharpie.",
       "Week 3: Wire-wheel surface rust, apply primer/rust converter, and test basic electrical grounds.",
       "Week 4: Replace aging rubber brake/fuel lines and flush fluids before the first shake-down."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Car parts shop or garage",
+      "search": "car parts shop",
+      "osmTags": [
+        "shop=car_parts",
+        "shop=car_repair"
+      ]
+    }
   },
   {
     "id": "car-tuning",
@@ -45840,7 +46817,16 @@
       "Week 2: Plot RPM vs. intake air temp, timing advance, and knock events in a spreadsheet.",
       "Week 3: Practice reading sample calibration tables offline in TunerStudio or RomRaider.",
       "Week 4: Back up your stock ROM twice and learn recovery procedures before making tiny tweaks."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Car parts shop or garage",
+      "search": "car parts shop",
+      "osmTags": [
+        "shop=car_parts",
+        "shop=car_repair"
+      ]
+    }
   },
   {
     "id": "chainsaw-carving",
@@ -46036,7 +47022,15 @@
       "Week 2: Map stable pitch bends onto a potentiometer so you can sweep notes smoothly.",
       "Week 3: Add a 6.35 mm output jack (with capacitor decoupling) to run into guitar pedals.",
       "Week 4: Drill clean holes, reassemble the case, and record a weird 60-second loop."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "clock-repair",
@@ -46228,8 +47222,7 @@
       "venue": "Fab lab or makerspace",
       "search": "makerspace laser cutter fab lab",
       "osmTags": [
-        "leisure=makerspace",
-        "amenity=makerspace"
+        "leisure=hackerspace"
       ]
     }
   },
@@ -46335,8 +47328,7 @@
       "venue": "Fab lab or makerspace",
       "search": "makerspace CNC router",
       "osmTags": [
-        "leisure=makerspace",
-        "amenity=makerspace"
+        "leisure=hackerspace"
       ]
     }
   },
@@ -46543,7 +47535,15 @@
       "Week 2: Tune transmitter mixing so tank-steer controls feel snappy and predictable.",
       "Week 3: Add sacrificial front TPU bumpers and protect your power switch from hits.",
       "Week 4: Enter a friendly local tournament to learn more in 3 minutes of fighting than months online."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "coppersmithing",
@@ -46832,7 +47832,17 @@
       "Week 2: Shoot manual-exposure RAW stills at golden hour rather than auto noon footage.",
       "Week 3: Practice slow compound moves (pull-back + subtle tilt up) for cinematic reveals.",
       "Week 4: Always review wind aloft and battery return-to-home margins before takeoff."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "RC flying field or model shop",
+      "search": "rc flying club",
+      "osmTags": [
+        "sport=model_aerodrome",
+        "shop=model",
+        "shop=hobby"
+      ]
+    }
   },
   {
     "id": "e-bike-building",
@@ -46920,7 +47930,15 @@
       "Week 2: Cleanly zip-tie and weatherproof all connectors against road spray.",
       "Week 3: Tune pedal-assist levels for natural range rather than full-throttle surges.",
       "Week 4: Re-check spoke tension, axle nuts, and torque arm bolts after 100 km."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "fpv-drones",
@@ -47023,7 +48041,17 @@
       "Week 2: Hover smoothly through doorways with a ducted Tiny Whoop.",
       "Week 3: Learn Betaflight basics (always remove propellers while plugged into USB!).",
       "Week 4: Replace a bent prop or motor plug and log your first outdoor park flight with a spotter."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "RC flying field or model shop",
+      "search": "rc flying club",
+      "osmTags": [
+        "sport=model_aerodrome",
+        "shop=model",
+        "shop=hobby"
+      ]
+    }
   },
   {
     "id": "furniture-restoration",
@@ -47307,7 +48335,15 @@
       "Week 2: Test the circuit with a cheap audio probe before stuffing it inside the enclosure.",
       "Week 3: Swap clipping diodes (silicon vs. LED vs. germanium) on sockets to hear tone shifts.",
       "Week 4: Design custom knob labels using paint markers, waterslide decals, or stamped aluminum."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "hacking-challenges",
@@ -47703,7 +48739,15 @@
       "Week 2: Check voltage levels (1.8 V vs. 3.3 V vs. 5 V) with a multimeter before connecting serial adapters.",
       "Week 3: Dump a SPI flash chip and run binwalk to explore its filesystem offline.",
       "Week 4: Reflash a retired router with clean OpenWrt firmware."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "hobby-machining",
@@ -47796,7 +48840,15 @@
       "Week 2: Knurl and chamfer a neat custom pen stand or replacement shop knob.",
       "Week 3: Practice drilling and tapping clean concentric internal threads.",
       "Week 4: Zero a dial indicator on a 4-jaw chuck to hold an off-center part accurately."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "holiday-light-displays",
@@ -48362,7 +49414,17 @@
       "Week 2: Sort loose parts by type (plates, slopes, bricks) rather than color—finding parts gets 10× faster.",
       "Week 3: Rebuild an existing set using only half the bricks as a pure remix challenge.",
       "Week 4: Share your MOC instructions or photos on Rebrickable for feedback."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "machine-learning-projects",
@@ -48749,7 +49811,15 @@
       "Week 2: Never transmit without an antenna attached—verify connector seating first.",
       "Week 3: Map hop counts and SNR signal reports from different parks or hills.",
       "Week 4: Design a compact solar-powered waterproof case for reliable off-grid relaying."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "metal-casting",
@@ -48945,7 +50015,15 @@
       "Week 2: Lap the sliding cylinder face flat on fine emery paper for an airtight seal.",
       "Week 3: Turn and dynamically balance a brass flywheel with clean chamfered edges.",
       "Week 4: Study boiler code certificates and hydro-testing before ever building a live-steam vessel."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "model-railways",
@@ -49038,7 +50116,17 @@
       "Week 2: Test electrical continuity across every track joint and solder feeder wires before gluing ballast.",
       "Week 3: Carve foam hillsides, coat with plaster/paint, and add layered static grass tufts.",
       "Week 4: Lightly weather boxcars with chalk pastels or washes so plastic loses its toy shine."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "model-rocketry",
@@ -49141,7 +50229,17 @@
       "Week 2: Check wind drift on A-size motors first before stepping up to higher-altitude B/C motors.",
       "Week 3: Measure peak altitude with a simple paper protractor inclinometer and trig.",
       "Week 4: Design your own custom fin shape in OpenRocket and check stability margin (1–2 calibers)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "model-ship-building",
@@ -49235,7 +50333,17 @@
       "Week 2: Fair bulkheads carefully so planks touch every frame smoothly with no sharp kinks.",
       "Week 3: Soak and gently bend thin basswood strips before gluing them symmetrically on both sides.",
       "Week 4: Run beeswax over rigging thread to tame fuzzy fibers and tie crisp clove hitches."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "model-yachting",
@@ -49436,7 +50544,16 @@
       "Week 3: Test battery resting and charging voltage to catch failing regulator/rectifiers early.",
       "Week 4: Always mark torqued brake/axle bolts with a paint pen as a quick visual sanity check."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Motorcycle shop or workshop",
+      "search": "motorcycle shop",
+      "osmTags": [
+        "shop=motorcycle_repair",
+        "shop=motorcycle"
+      ]
+    }
   },
   {
     "id": "pc-building",
@@ -49535,7 +50652,15 @@
       "Week 2: Check CPU/GPU temps under load (confirm you peeled the protective plastic off the cooler plate before mounting it in Week 1 — classic trap!).",
       "Week 3: Route power cables cleanly behind the motherboard tray for unobstructed airflow.",
       "Week 4: Practice upgrading/re-pasting an older friend's PC or turning spare parts into a homelab node."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Computer shop",
+      "search": "computer shop",
+      "osmTags": [
+        "shop=computer"
+      ]
+    }
   },
   {
     "id": "pen-plotting",
@@ -49638,7 +50763,15 @@
       "Week 2: Optimize path order with vpype `linesort` to slash plotting time in half.",
       "Week 3: Layer two or three fountain-pen colors with crisp registration tape marks.",
       "Week 4: Experiment with textured watercolor paper and slower pen speeds for painterly ink bleed."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "pinball-machine-restoration",
@@ -49830,7 +50963,15 @@
       "Week 2: Protect your SD card against power-cut corruption with read-only logs or endurance cards.",
       "Week 3: Add a physical display (OLED/e-ink) or simple web dashboard reachable on your LAN.",
       "Week 4: Mount the finished build into a neat wooden or 3D-printed box and live with it daily."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "rc-boats",
@@ -49928,7 +51069,17 @@
       "Week 2: Check motor/ESC temps immediately after 5 minutes on the water to protect electronics.",
       "Week 3: Grease the flex shaft after every wet session so steel stays rust-free.",
       "Week 4: Always pack a tennis ball tied to strong twine so a dead battery isn't stranded mid-pond."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "rc-cars-and-planes",
@@ -50031,7 +51182,17 @@
       "Week 2: Learn to land jumps off-throttle to avoid stripping differential gears.",
       "Week 3: Brush dirt off shocks and bearings after wet runs so rust stays away.",
       "Week 4: Always storage-charge LiPo packs (~3.8 V/cell) if leaving them parked longer than a few days."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "rc-helicopters",
@@ -50134,7 +51295,17 @@
       "Week 2: Progress to side-in hovers (both left and right) before trying nose-in.",
       "Week 3: Practice slow figure-eights keeping collective pitch smooth in gentle breeze.",
       "Week 4: Always inspect rotor blade grips, links, and tail belt tension after any hard landing."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "RC flying field or model shop",
+      "search": "rc flying club",
+      "osmTags": [
+        "sport=model_aerodrome",
+        "shop=model",
+        "shop=hobby"
+      ]
+    }
   },
   {
     "id": "rc-planes",
@@ -50236,7 +51407,17 @@
       "Week 2: Double-check center of gravity (CG)—a tail-heavy plane crashes, a nose-heavy plane flies.",
       "Week 3: Practice flying strictly into the wind during takeoff and final landing flare.",
       "Week 4: Repair a dented foam nose cleanly with hot glue and packing tape (badges of honor!)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "RC flying field or model shop",
+      "search": "rc flying club",
+      "osmTags": [
+        "sport=model_aerodrome",
+        "shop=model",
+        "shop=hobby"
+      ]
+    }
   },
   {
     "id": "rc-rock-crawling",
@@ -50334,7 +51515,17 @@
       "Week 2: Experiment with lowering center of gravity by moving battery weight forward and down.",
       "Week 3: Build a fun indoor desk/living-room course using cardboard, pillows, and river stones.",
       "Week 4: Dry and lube metal bearings/driveshafts after splashing through muddy puddles."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "robotics",
@@ -50437,7 +51628,15 @@
       "Week 2: Power motors from a separate supply than the microcontroller to stop brownout resets, and tie both supplies' grounds (GND) together so control signals share a reference.",
       "Week 3: Add IR reflectance sensors and tune a simple proportional (P/PD) line-following loop.",
       "Week 4: Log sensor readings over Wi-Fi or Bluetooth so you can debug twitchy steering live."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "scale-model-kits",
@@ -50536,7 +51735,17 @@
       "Week 2: Thin acrylic paints slightly and apply 2–3 light coats so panel detail never clogs.",
       "Week 3: Use a gloss coat under decals to prevent trapped air ('silvering'), then seal matte.",
       "Week 4: Dry-brush light highlights on raised rivets and edges to bring depth alive."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "scroll-sawing",
@@ -50912,7 +52121,17 @@
       "Week 2: Clean dust off rubber rear tires with masking tape—grip jumps immediately.",
       "Week 3: Try pulling the traction magnet out on one car to experience realistic drifting slides.",
       "Week 4: Visit a local routed-track club night to test multi-lane digital or endurance racing."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Model or hobby shop",
+      "search": "hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby",
+        "shop=toys"
+      ]
+    }
   },
   {
     "id": "small-engine-repair",
@@ -51378,7 +52597,15 @@
       "Week 2: Check continuity between +12 V, -12 V, and Ground rails BEFORE powering any new board.",
       "Week 3: Build a simple passive attenuator or 3-channel mixer to combine your noise boxes.",
       "Week 4: Design and wire a simple diode low-pass filter on stripboard to tame harsh square waves."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "timber-framing",
@@ -51973,7 +53200,7 @@
       "search": "welding workshop makerspace",
       "osmTags": [
         "craft=blacksmith",
-        "leisure=makerspace"
+        "leisure=hackerspace"
       ]
     }
   },
@@ -52083,8 +53310,7 @@
       "venue": "Woodturning club or community woodshop",
       "search": "woodturning club workshop",
       "osmTags": [
-        "leisure=makerspace",
-        "amenity=makerspace"
+        "leisure=hackerspace"
       ]
     }
   },
@@ -52190,8 +53416,7 @@
       "venue": "Makerspace or community woodshop",
       "search": "community woodshop makerspace",
       "osmTags": [
-        "leisure=makerspace",
-        "amenity=makerspace"
+        "leisure=hackerspace"
       ]
     }
   },
@@ -52300,7 +53525,16 @@
       "Week 2: Learn why crown rot kills more alpines than cold — add a 2cm grit mulch around stems.",
       "Week 3: Group plants by winter wetness tolerance (cushion alpines hate soggy foliage).",
       "Week 4: Try propagating a rosette offset (sempervivum chick) in pure coarse grit."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "animal-rescue",
@@ -52405,7 +53639,15 @@
       "Week 2: Ask your shift lead to walk you through fear-free body language cues (whale eye, lip licking, soft tail) and biosecurity handwashing between enclosures.",
       "Week 3: Take on one recurring low-barrier responsibility—such as Saturday transport runs or evening enrichment prep—so coordinators can rely on you.",
       "Week 4: Log your hours, check free shelter webinars on quarantine/vaccination protocols, and share one calm, realistic adoption bio or photo to help a resident get noticed."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Animal shelter or rescue centre",
+      "search": "animal shelter",
+      "osmTags": [
+        "amenity=animal_shelter"
+      ]
+    }
   },
   {
     "id": "ant-keeping",
@@ -52682,7 +53924,17 @@
       "Week 2: Weigh every item in a spreadsheet and cut redundant clothes or duplicate tools.",
       "Week 3: Practice pitching your shelter in the backyard (and once in fading light).",
       "Week 4: Plan a 2-night ridge or forest loop with a printed emergency bail-out trail."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Outdoor shop, hut or campsite",
+      "search": "outdoor shop",
+      "osmTags": [
+        "shop=outdoor",
+        "tourism=wilderness_hut",
+        "tourism=camp_site"
+      ]
+    }
   },
   {
     "id": "bat-detecting",
@@ -52781,7 +54033,16 @@
       "Week 2: Map two sheltered foraging corridors near your home—calm river bends, woodland rides, and streetlamp edges out of direct wind.",
       "Week 3: Practice tuning a heterodyne dial slowly between 25 kHz, 45 kHz, and 55 kHz to separate lower-pitched noctule/serotine calls from common and soprano pipistrelles.",
       "Week 4: Log weather conditions (air temp, wind, cloud cover) alongside bat arrival times after sunset and submit verified sightings to your local recording group."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "beachcombing",
@@ -53084,7 +54345,15 @@
       "Week 2: Practice lighting and keeping your smoker cool and steady using pine needles or burlap.",
       "Week 3: Learn to recognize queen cells vs play cups so you can manage swarms ethically.",
       "Week 4: Review integrated varroa-mite monitoring (alcohol wash or sugar roll)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Apiary or beekeeping supplier",
+      "search": "beekeeping",
+      "osmTags": [
+        "craft=beekeeper"
+      ]
+    }
   },
   {
     "id": "bird-keeping",
@@ -53164,7 +54433,16 @@
       "Week 2: Rotate natural wooden branches of varying thickness to protect foot health.",
       "Week 3: Introduce pellet conversion gradually alongside fresh broccoli, herbs, and leafy greens.",
       "Week 4: Practice calm target training with a spray of millet so handling stays stress-free."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "birdwatching",
@@ -53392,7 +54670,16 @@
       "Week 2: Check soil daily with a chopstick/finger — water thoroughly when the top centimeter dries.",
       "Week 3: Practice coiling aluminum wire on a cut branch at 45° before wiring live bark.",
       "Week 4: Research your species' exact repotting window so you never bare-root at the wrong season."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or specialist plant shop",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "shop=florist"
+      ]
+    }
   },
   {
     "id": "bushcraft",
@@ -53496,7 +54783,17 @@
       "Week 2: Master the ridgeline + prusik knots so tarp tension adjusts cleanly in wind.",
       "Week 3: Practice safe ferro-rod ignition using cotton balls or shed birch bark in a permitted fire ring.",
       "Week 4: Learn five useful native woods (best tinder, best bow-drill, best spoon carving)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Outdoor shop, hut or campsite",
+      "search": "outdoor shop",
+      "osmTags": [
+        "shop=outdoor",
+        "tourism=wilderness_hut",
+        "tourism=camp_site"
+      ]
+    }
   },
   {
     "id": "butterfly-rearing",
@@ -53698,7 +54995,16 @@
       "Week 2: Learn the difference between closed-wing (underwing cryptic patterns) and basking dorsal views on two common families such as whites and browns.",
       "Week 3: Match each adult species you spotted to its caterpillar host plant (nettles, sorrel, bird's-foot trefoil) and check for nearby nectar corridors.",
       "Week 4: Walk the exact same 500-meter sunny stretch once under warm calm sun and once under cloud to record how flight activity spikes with direct sunlight."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "camera-trapping",
@@ -53796,7 +55102,16 @@
       "Week 2: Clear moving ferns in front of the sensor to avoid hundreds of false wind triggers.",
       "Week 3: Switch between 20-second video clips and 3-photo bursts to compare behavior detail.",
       "Week 4: Log timestamps to map peak movement hours across weather shifts."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "camping",
@@ -53908,7 +55223,16 @@
       "Week 2: Dry your tent completely before storing — damp fabric grows mildew in days.",
       "Week 3: Build a grab-and-go camp kitchen bin so packing takes 10 minutes.",
       "Week 4: Try one upgraded meal on a camp stove or cast-iron skillet."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Campsite",
+      "search": "campsite",
+      "osmTags": [
+        "tourism=camp_site",
+        "tourism=caravan_site"
+      ]
+    }
   },
   {
     "id": "carnivorous-plants",
@@ -54011,7 +55335,16 @@
       "Week 2: Resist poking Venus flytrap jaws for fun — each trap only closes a few times.",
       "Week 3: Move pots into the brightest unobstructed window or sunny patio spot.",
       "Week 4: Try planting a tiny leaf cutting from a Cape sundew in damp live sphagnum."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or specialist plant shop",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "shop=florist"
+      ]
+    }
   },
   {
     "id": "carp-fishing",
@@ -54512,7 +55845,16 @@
       "Week 2: Practice proper ergonomic grip, safe working distance ('tool swing circle'), and clean stacking of cut brash into dead-hedges or habitat piles.",
       "Week 3: Try a different habitat task—like pond edge clearing or meadow raking—to see how removing nutrients or shade boosts wildflower diversity.",
       "Week 4: Ask your ranger lead which free seasonal training days (first aid, species ID survey, or traditional hedge-laying intro) open next for regular volunteers."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "country-counting",
@@ -54796,7 +56138,16 @@
       "Week 2: Learn 'line brushing' — lifting sections layer by layer so you reach the skin without scraping.",
       "Week 3: Trim just the tiny hooked tips of nails over two short sessions instead of rushing all 4 paws.",
       "Week 4: Desensitize your dog to a low-speed hairdryer sound using treats at a distance."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "dog-showing",
@@ -55001,7 +56352,16 @@
       "Week 2: Proof 'sit', 'down', and 'stay' in three different rooms before moving to the driveway.",
       "Week 3: Add playful ground poles and 'middle' (sitting between your legs) for confidence.",
       "Week 4: Practice calm decompression sniffing walks — sniffing lowers arousal and boosts focus."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dog park or dog training club",
+      "search": "dog training",
+      "osmTags": [
+        "leisure=dog_park",
+        "amenity=animal_training"
+      ]
+    }
   },
   {
     "id": "duck-keeping",
@@ -55273,7 +56633,17 @@
       "Week 2: Test high-calorie packable trail foods (tortillas, nut butter, drink mixes) on long runs.",
       "Week 3: Dial in pack strapping over 10km with weight so nothing rubs shoulders or ribs.",
       "Week 4: Trim camp transitions down to 15 minutes from arriving to sleeping."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Outdoor shop, hut or campsite",
+      "search": "outdoor shop",
+      "osmTags": [
+        "shop=outdoor",
+        "tourism=wilderness_hut",
+        "tourism=camp_site"
+      ]
+    }
   },
   {
     "id": "fishing",
@@ -55471,7 +56841,16 @@
       "Week 2: Feed the cycle with bottled ammonia or a pinch of fish food, and test ammonia and nitrite twice a week.",
       "Week 3: Add resilient live plants (Anubias, Java moss, Amazon sword) to absorb excess nutrients.",
       "Week 4: Research peaceful community stocking ratios and acclimate your first small shoal slowly."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "flower-gardening",
@@ -55574,7 +56953,16 @@
       "Week 2: Deadhead spent flowers every few days to trigger waves of fresh buds.",
       "Week 3: Pinch young cosmos/zinnia tips once to double branching stems.",
       "Week 4: Map out one autumn bulb cluster so spring starts glowing early."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "fly-fishing",
@@ -55880,7 +57268,16 @@
       "Week 2: Clear grass in a 1m ring and lay woodchip mulch (keep it pulled back from the trunk bark!).",
       "Week 3: Remove any crossing/rubbing shoots cleanly with disinfected secateurs.",
       "Week 4: Thin crowded June fruitlets so the remaining fruit grows larger and saves branch strain."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "game-hunting",
@@ -56175,7 +57572,16 @@
       "Week 2: Test the '70/30 structure rule' — evergreens/hardscape form bones while flowers add seasonal pops.",
       "Week 3: Layer three heights (canopy, mid-shrub, groundcover) for depth even in narrow spaces.",
       "Week 4: Lay out shapes with a garden hose or string in real life before cutting turf or buying pots."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "gardening",
@@ -56274,7 +57680,16 @@
       "Week 2: Lay a 3cm mulch layer over bare soil to slash watering and suppress weeds.",
       "Week 3: Try dividing a crowded perennial or taking softwood lavender/rosemary cuttings for free.",
       "Week 4: Start a simple seasonal garden log noting bloom dates, frosts, and favorite performers."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "gold-panning",
@@ -56470,7 +57885,16 @@
       "Week 2: Master the whip-and-tongue graft on straight pencil-thick practice twigs.",
       "Week 3: Label every single union with aluminum tags (sharpie fades outdoors in one summer!).",
       "Week 4: Gently remove any lower suckers sprouting below the graft union."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "grape-growing",
@@ -56559,7 +57983,16 @@
       "Week 2: Tuck new vertical shoots gently between upper trellis wires for airflow.",
       "Week 3: Remove a few shaded leaves around ripening bunches so sun dries morning dew.",
       "Week 4: Throw fine mesh bags or bird netting over bunches before birds notice the color turn."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "guinea-pig-keeping",
@@ -56642,7 +58075,16 @@
       "Week 2: Weigh each pig weekly on a kitchen scale — subtle weight drops catch illness early.",
       "Week 3: Swap one hidey house and scatter herbs inside cardboard tubes for daily foraging.",
       "Week 4: Practice calm lap-towel nail trims for 2 paws at a time with cucumber rewards."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "herping",
@@ -56736,7 +58178,16 @@
       "Week 2: Practice 'biosecurity boot cleaning' between wetlands and distinguish frogspawn clumps from toadspawn ribbons and newt egg-wrapped leaves.",
       "Week 3: Compare diurnal basking spots (south-facing stone walls, bramble margins at 10–11 AM) against nocturnal damp road-verge listening conditions.",
       "Week 4: Submit sightings to a regional herp atlas or iNaturalist with sensitive locations obscured so rare hibernacula and breeding ponds stay protected."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "hiking",
@@ -56834,7 +58285,17 @@
       "Week 2: Check out Darwin on the Trail / Homemade Wanderlust / Outdoor Boys clips for smart comfort hacks.",
       "Week 3: Practice switching to a slightly earlier departure to catch quiet trails and morning light.",
       "Week 4: Tackle a new trailhead with 300–500m of elevation gain using a steady rhythmic pace."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve, national park or viewpoint",
+      "search": "hiking trail",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park",
+        "tourism=viewpoint"
+      ]
+    }
   },
   {
     "id": "homesteading",
@@ -57012,7 +58473,16 @@
       "Week 2: Check undersides of leaves once a week for early spider mites or fungus gnats.",
       "Week 3: Rotate pots a quarter turn so stems grow evenly toward the window.",
       "Week 4: Snip below a pothos leaf node, root it in a glass jar, and gift it to a friend."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or specialist plant shop",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "shop=florist"
+      ]
+    }
   },
   {
     "id": "hydroponics",
@@ -57474,7 +58944,16 @@
       "Week 2: Gauge watering strictly by weight — light means dunk 10 minutes in room-temp rainwater.",
       "Week 3: Rotate hanging kokedama weekly so leaves don't lean unevenly toward glass.",
       "Week 4: Experiment with wrapping a tiny spring bulb (muscari/narcissus) for seasonal gifts."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "lawn-care",
@@ -57563,7 +59042,16 @@
       "Week 3: Rake out thatch from one problem strip and overseed lightly with a thin compost dusting.",
       "Week 4: Try mowing 'No Mow May' strips or edging crisp curves to frame existing flower beds."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "lighthouse-hunting",
@@ -57667,7 +59155,15 @@
       "Week 2: Learn the difference between flashing (Fl), occulting (Oc), and isophase (Iso) rhythms—plus red/white sector lights—by decoding 5 beacons on OpenSeaMap.",
       "Week 3: Study Fresnel lens orders (1st-order massive harbor optics down to 6th-order pier lights) and trace how your local beacons overlap along one shipping lane.",
       "Week 4: Time a safe dusk viewing from shore to watch a lighthouse's actual beam rotation with a stopwatch and confirm its published flash period."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Lighthouse",
+      "search": "lighthouse",
+      "osmTags": [
+        "man_made=lighthouse"
+      ]
+    }
   },
   {
     "id": "litter-picking",
@@ -57858,7 +59354,16 @@
       "Week 2: Master the slow lift-and-drop bounce with soft rubber jigs along stone edges.",
       "Week 3: Swap treble hooks for barbless singles on favorite spinners to cut snags and protect fish.",
       "Week 4: Watch water clarity — bright chartreuse/silver in murky flow, natural translucent patterns in clear water."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fishing spot or tackle shop",
+      "search": "tackle shop",
+      "osmTags": [
+        "leisure=fishing",
+        "shop=fishing"
+      ]
+    }
   },
   {
     "id": "microgreens",
@@ -57947,7 +59452,16 @@
       "Week 2: Switch strictly to bottom-watering once uncovered to prevent stem rot.",
       "Week 3: Try blackout weighting (a light brick on top tray) for uniform, thicker sunflower stems.",
       "Week 4: Stagger-sow every 4 days so one crisp tray is always ready to cut."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "moth-trapping",
@@ -58046,7 +59560,16 @@
       "Week 2: Track minimum overnight temperature, wind, and moon phase in a quick notebook to see why overcast humid nights out-produce bright clear full-moon evenings.",
       "Week 3: Separate 3 core moth families by resting silhouette—geometrids (flat triangles), noctuids (steep roofs), and hawkmoths or micros.",
       "Week 4: Verify tricky worn specimens via iNaturalist or a local county moth recorder, noting exact flight dates and shielding lights politely from neighbors' windows."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "motorcycle-touring",
@@ -58331,7 +59854,16 @@
       "Week 2: Separate mushrooms strictly by underside first: gills, pores (boletes), teeth, or ridges (chanterelles).",
       "Week 3: Note exact host tree (oak, birch, pine) — many fungi are locked into single tree partnerships.",
       "Week 4: Join a guided local mycological society walk to cross-check tricky lookalikes in person."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "national-park-bagging",
@@ -58425,7 +59957,15 @@
       "Week 2: Study the flagship biome, geology, and keystone species of your next target park before you go so the hike reads like a story.",
       "Week 3: Check shuttle schedules, seasonal road closures, and quiet trailhead alternatives to avoid peak car-park congestion.",
       "Week 4: Add a quick reflective entry in your logbook recording weather, trail distance, wildlife spotted, and one quiet overlook worth returning to in another season."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "National park",
+      "search": "national park",
+      "osmTags": [
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "nature-journaling",
@@ -58518,7 +60058,16 @@
       "Week 2: Draw one 'zoom-in/zoom-out' spread — full plant silhouette beside a magnified bud or seed pod.",
       "Week 3: Add a tiny weather/temp stamp in every corner to start building personal phenology data.",
       "Week 4: Revisit the exact same tree once a season to see buds, blossoms, fruit, and winter bark side by side."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "orchid-growing",
@@ -58615,7 +60164,16 @@
       "Week 2: Never let standing water pool inside the crown (top leaf crevice) — gently blot dry with tissue.",
       "Week 3: Practice 'weakly, weekly' fertilizing (quarter-strength during active new leaf/root growth).",
       "Week 4: Try one easy fragrant cousin like Oncidium 'Twinkle' or a cool-growing Miltoniopsis."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or specialist plant shop",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "shop=florist"
+      ]
+    }
   },
   {
     "id": "overlanding",
@@ -58718,7 +60276,16 @@
       "Week 2: Practice airing down tires to gravel pressure and reinflating smoothly at home.",
       "Week 3: Build two modular tote boxes (kitchen + recovery) so departure takes 15 minutes.",
       "Week 4: Always leave camp cleaner than found and pack out every trace including grey water."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Campsite or caravan site",
+      "search": "campsite",
+      "osmTags": [
+        "tourism=camp_site",
+        "tourism=caravan_site"
+      ]
+    }
   },
   {
     "id": "peak-bagging",
@@ -59192,7 +60759,16 @@
       "Week 2: Compare open-water sweeps vs reed-edge sweeps — wildly different creatures live in each micro-habitat.",
       "Week 3: Score water quality using indicator species (mayfly/caddisfly larvae love clean oxygenated water).",
       "Week 4: Always rinse and fully air-dry net mesh in sunlight before visiting a new pond."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "pond-keeping",
@@ -59290,7 +60866,16 @@
       "Week 2: Expect temporary green-water bloom in month one — it clears naturally once plants establish.",
       "Week 3: Add native marginal irises or marsh marigolds for pollinators and hiding spots.",
       "Week 4: Always top up with collected rainwater rather than chlorinated tap water."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "quail-keeping",
@@ -59462,7 +61047,16 @@
       "Week 2: Keep pellets tiny (1–2 tbsp daily) while offering massive piles of varied meadow/timothy hay.",
       "Week 3: Monitor poop/appetite daily — rabbits not eating for 12 hours is an urgent GI-stasis vet emergency.",
       "Week 4: Sit quietly on the floor reading — letting rabbits approach you builds rapid trust."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "reptile-keeping",
@@ -59565,7 +61159,16 @@
       "Week 2: Track feeding dates, sheds, and gram weights inside a simple enclosure log.",
       "Week 3: Verify exact UV-bulb replacement schedule (output fades long before bulbs burn out!).",
       "Week 4: Always wash hands with warm soap immediately before and after handling or cleaning."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "road-tripping",
@@ -59664,7 +61267,16 @@
       "Week 2: Practice 'theme routing'—plot a loop linking three coastal lighthouses, three covered/stone bridges, or one river valley from source to estuary.",
       "Week 3: Audit your trunk safety kit (tire pressure, spare wheel/pump, warning triangle, water, snacks) and schedule explicit 2-hour stretch/driver-swap breaks.",
       "Week 4: Turn one favorite loop into a reusable route card noting exact mileage, best golden-hour viewpoint, reliable petrol stops, and dead-zone offline turn cues."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Campsite or caravan site",
+      "search": "campsite",
+      "osmTags": [
+        "tourism=camp_site",
+        "tourism=caravan_site"
+      ]
+    }
   },
   {
     "id": "scout-and-guide-leading",
@@ -59866,7 +61478,16 @@
       "Week 2: Rinse reel drag tightened under gentle fresh tap water after every trip — salt ruins cheap bearings.",
       "Week 3: Log wind direction, tide height, and moon phase whenever fish bite reliably.",
       "Week 4: Always respect minimum landing sizes and dispatch any kept fish swiftly and humanely."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Fishing spot or tackle shop",
+      "search": "tackle shop",
+      "osmTags": [
+        "leisure=fishing",
+        "shop=fishing"
+      ]
+    }
   },
   {
     "id": "seed-saving",
@@ -60048,7 +61669,16 @@
       "Week 2: Pre-scrub new mask glass gently with white toothpaste once to strip factory silicone film (stops fogging!).",
       "Week 3: Practice slow relaxed fin kicks from the hips rather than frantic splashing knees.",
       "Week 4: Log sea critters you spot afterward in iNaturalist or a coastal fish chart."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dive shop or dive centre",
+      "search": "dive shop",
+      "osmTags": [
+        "shop=scuba_diving",
+        "sport=scuba_diving"
+      ]
+    }
   },
   {
     "id": "soft-fruit-growing",
@@ -60137,7 +61767,16 @@
       "Week 2: Tuck clean straw under strawberry clusters so ripening fruit stays dry above soil.",
       "Week 3: Pin spare strawberry runners into tiny pots of compost — instant free plants for next year.",
       "Week 4: Turn one surplus summer glut into 20-minute freezer berry jam or coulis."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "spearfishing",
@@ -60239,7 +61878,16 @@
       "Week 2: Drill 'one-up, one-down' buddy monitoring on every single drop with zero exceptions.",
       "Week 3: Practice slow silent duck dives and equalizing ears early before pressure hurts.",
       "Week 4: Always confirm exact species ID and legal minimum size *before* taking any shot."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dive shop or dive centre",
+      "search": "dive shop",
+      "osmTags": [
+        "shop=scuba_diving",
+        "sport=scuba_diving"
+      ]
+    }
   },
   {
     "id": "stick-insect-keeping",
@@ -60425,7 +62073,16 @@
       "Week 2: Let cut leaves or offsets callus dry on a saucer for 3 days before resting on gritty mix.",
       "Week 3: Give most indoor desert cacti and succulents a winter rest — hold off watering except enough to stop shrivelling (jungle cacti like Christmas cactus still need water when compost dries).",
       "Week 4: Try planting a trio of matching-water-need species in one shallow terracotta dish."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or specialist plant shop",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "shop=florist"
+      ]
+    }
   },
   {
     "id": "tarantula-keeping",
@@ -60528,7 +62185,16 @@
       "Week 2: Never disturb or feed a newly molted tarantula for 7–14 days until soft fangs harden black.",
       "Week 3: Remove uneaten live crickets after 24 hours so they don't bother a resting spider.",
       "Week 4: Always keep a clear catch cup and postcard handy beside the tank for stress-free moves."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pet shop",
+      "search": "pet shop",
+      "osmTags": [
+        "shop=pet",
+        "shop=garden_centre"
+      ]
+    }
   },
   {
     "id": "topiary",
@@ -60622,7 +62288,16 @@
       "Week 2: Step back 3 meters every 5 minutes — squinting reveals flat spots your close-up eye misses.",
       "Week 3: Sanitize shear blades with rubbing alcohol between plants to stop fungal blight.",
       "Week 4: Always clip on cool overcast mornings so freshly snipped leaf rims don't sun-scorch."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "trail-maintenance",
@@ -60713,7 +62388,16 @@
       "Week 2: Learn why water—not hikers—destroys trails, comparing rolling grade dips and knicks against short-lived loose gravel fills in mudholes.",
       "Week 3: Practice proper tool carry (blade down, forward-facing away from your knees) and clean corridor trimming (flush cuts right outside the branch collar, no sharp punji stubs).",
       "Week 4: Walk your repaired stretch after heavy rain to watch where sheet water actually runs off, noting one spot that needs a quick nick cleared next session."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "urban-exploration",
@@ -60909,7 +62593,16 @@
       "Week 2: Crack a window 2cm or run a small fan overnight — human breath builds heavy condensation fast.",
       "Week 3: Keep a dedicated 'always-packed' kit so Friday departures take 10 minutes flat.",
       "Week 4: Always leave overnight pull-outs cleaner than found and respect local quiet hours."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Campsite or caravan site",
+      "search": "campsite",
+      "osmTags": [
+        "tourism=camp_site",
+        "tourism=caravan_site"
+      ]
+    }
   },
   {
     "id": "vegetable-gardening",
@@ -60994,7 +62687,16 @@
       "Week 3: Succession-sow a tiny pinch of lettuce every 2 weeks instead of dumping the whole packet at once.",
       "Week 4: Mulch bare soil with grass clippings or straw to lock in moisture and block slugs."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "volcano-watching",
@@ -61098,7 +62800,15 @@
       "Week 2: Learn to recognize four hazard cues in official updates—harmonic tremor on seismograms, ground inflation (GPS/InSAR), SO₂ gas flux, and ash-plume aviation color codes.",
       "Week 3: Check a nearby extinct volcanic remnant (basalt sill, plug, tuff ring, or caldera) and photograph cooling textures such as hexagonal columns or vesicles.",
       "Week 4: Practice reading an official volcanic gas/ash wind-dispersion forecast and build a quick personal safety card listing eyewear, footwear, and closure-rule checks."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Volcano or viewpoint",
+      "search": "volcano",
+      "osmTags": [
+        "natural=volcano"
+      ]
+    }
   },
   {
     "id": "note-systems",
@@ -61276,7 +62986,15 @@
       "Week 2: Visit on overcast mornings — flat soft light eliminates blown-out harsh whitewater highlights.",
       "Week 3: Pack a thermos and sit 10 minutes listening to full-spectrum white noise.",
       "Week 4: Always mark GPS trail junctions before descending into narrow steep-walled ravines."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Waterfall",
+      "search": "waterfall",
+      "osmTags": [
+        "waterway=waterfall"
+      ]
+    }
   },
   {
     "id": "whale-watching",
@@ -61473,7 +63191,16 @@
       "Week 2: Leave dried hollow plant stems standing all winter — bees and lacewings hibernate inside.",
       "Week 3: Skip digging bare dirt where possible and mulch with autumn leaves.",
       "Week 4: Track seasonal arrivals (first bumblebee queen, frogspawn, goldfinch) in a small notebook."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Garden centre or allotment",
+      "search": "garden centre",
+      "osmTags": [
+        "shop=garden_centre",
+        "landuse=allotments"
+      ]
+    }
   },
   {
     "id": "wildlife-watching",
@@ -61571,7 +63298,16 @@
       "Week 2: Check mud edges and fence crossings for fresh prints and trails to guide your next seat.",
       "Week 3: Stop looking at bright phone screens at dusk — night vision takes 20 minutes to build.",
       "Week 4: Keep respectful distance rules (if an animal locks eyes and stops eating, back off slowly)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or national park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park"
+      ]
+    }
   },
   {
     "id": "worm-farming",
@@ -61853,7 +63589,17 @@
       "Week 2: Paint a monochrome value study (burnt umber + white) to nail light and shadow before adding colour.",
       "Week 3: Experiment with a stay-wet palette (damp paper towel + parchment) so paints remain workable longer.",
       "Week 4: Layer opaque highlights with a palette knife over a thinly washed underpainting."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "airbrushing",
@@ -61957,7 +63703,17 @@
       "Week 2: Drill 'dagger strokes' (thin-to-thick-to-thin lines) and dot grids on poster board to build trigger control.",
       "Week 3: Cut simple cardstock stencils and layer two contrasting colours with soft drop shadows.",
       "Week 4: Practice full nozzle disassembly and deep cleaning so clogs never stall a session."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "blogging-newsletters",
@@ -62149,7 +63905,17 @@
       "Week 2: Dissect a simple bloom (tulip, lily, or buttercup) to sketch front, side, and petal profiles on one page.",
       "Week 3: Practice wet-on-dry glazing—build rich greens from transparent yellow and blue layers rather than flat tube green.",
       "Week 4: Annotate your finished sheet with specimen name, date, and collection notes like a classic field plate."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "cartooning",
@@ -62534,7 +64300,16 @@
       "Week 2: Run an exposure test strip (covering sections every 2 minutes) to dial in your exact local UV time.",
       "Week 3: Print a high-contrast inverted photo onto transparency film and contact-print your own photography.",
       "Week 4: Experiment with natural toning (cooled black tea or coffee wash) to shift blue prints toward moody sepia/indigo."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Camera or photo shop",
+      "search": "camera shop",
+      "osmTags": [
+        "shop=camera",
+        "shop=photo"
+      ]
+    }
   },
   {
     "id": "darkroom-printing",
@@ -62638,7 +64413,16 @@
       "Week 2: Make a contact sheet of one 35mm roll to train your eye on exposure density before enlarging.",
       "Week 3: Cut cardboard test strips in 3-second increments to lock in exposure without wasting full sheets.",
       "Week 4: Practice simple dodging (holding back shadows with a wire wand) and burning (deepening bright skies)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Camera or photo shop",
+      "search": "camera shop",
+      "osmTags": [
+        "shop=camera",
+        "shop=photo"
+      ]
+    }
   },
   {
     "id": "digital-collage",
@@ -62932,7 +64716,17 @@
       "Week 2: Draw the negative spaces (empty air shapes around a chair or scissors) instead of naming the object.",
       "Week 3: Create a 5-step value scale bar from pure white paper to velvety 6B black and use all 5 steps in one sketch.",
       "Week 4: Try toned tan or grey paper with black pencil and white chalk highlights for instant dimensional pop."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "encaustic-painting",
@@ -63031,7 +64825,17 @@
       "Week 2: Practice scraping back cooled wax with a loop tool to reveal hidden under-layers (sgraffito).",
       "Week 3: Embed thin rice paper or dried botanical silhouettes cleanly between translucent wax layers.",
       "Week 4: Buff finished cooled panels gently with a soft lint-free cloth to bring out encaustic's glass-like lustre."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "etching",
@@ -63130,7 +64934,16 @@
       "Week 2: File gentle bevels onto metal plate edges so they never cut your dampened rag paper or press blankets.",
       "Week 3: Experiment with selective 'chatter' or plate tone—leaving a faint gossamer film of ink for moody skies.",
       "Week 4: Learn step-biting (stopping out sections with varnish between dips) to create delicate faint lines and bold deep blacks."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Print studio or arts centre",
+      "search": "print studio",
+      "osmTags": [
+        "craft=printer",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "face-painting",
@@ -63414,7 +65227,16 @@
       "Week 2: Outline a short story using just 5 index cards (hook, obstacle, midpoint shift, low point, resolution).",
       "Week 3: Do a 'dialogue-only' pass on one scene—if characters sound identical, sharpen their individual motives.",
       "Week 4: Print your draft out, read it aloud with a red pen, and cut every paragraph that explains what action already shows."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or arts centre",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "film-game-scoring",
@@ -63606,7 +65428,16 @@
       "Week 2: Browse r/TrueFilm and r/movies for shot breakdowns—recreate one single lighting setup with a desk lamp.",
       "Week 3: Shoot a 1-minute scene following the 180-degree rule so viewers always stay oriented in space.",
       "Week 4: Record clean room tone and subtle foley footsteps to layer under your edit—audio sells half the illusion."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Film studio or cinema",
+      "search": "film studio",
+      "osmTags": [
+        "amenity=studio",
+        "amenity=cinema"
+      ]
+    }
   },
   {
     "id": "fluid-art",
@@ -63893,7 +65724,16 @@
       "Week 2: Try magazine image transfers—roll ultra-thin black paint, press a glossy high-contrast page, lift, dry, and pull with white.",
       "Week 3: Build depth in 3 thin passes (transparent background → botanical stencil → dark contrast accent).",
       "Week 4: Turn your favorite misprints into greeting cards, bookmarks, or rich collage fodder."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Print studio or arts centre",
+      "search": "print studio",
+      "osmTags": [
+        "craft=printer",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "glass-painting",
@@ -63992,7 +65832,16 @@
       "Week 2: Experiment with flat gradient blending by gently touching two wet translucent colours inside one outlined shape.",
       "Week 3: Try 'reverse glass painting' on a flat photo frame (highlights and outlines first, backgrounds last) for crisp display shine.",
       "Week 4: Always cure water-based enamels per label instructions—and keep painted designs below drinking rims."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Glass studio or craft shop",
+      "search": "stained glass studio",
+      "osmTags": [
+        "craft=glaziery",
+        "shop=craft"
+      ]
+    }
   },
   {
     "id": "graffiti-art",
@@ -64470,7 +66319,17 @@
       "Week 2: Master the 'Five Shades of Ink'—dilute from velvety black down to barely-there misty silver on one sheet.",
       "Week 3: Try the classic 'Four Gentlemen' sequence (bamboo, orchid, plum blossom, chrysanthemum) to build stroke grammar.",
       "Week 4: Practice leaving 50%+ of the page completely blank so mist, water, and sky breathe effortlessly."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "instant-photography",
@@ -64563,7 +66422,16 @@
       "Week 2: Keep developing film shielded from bright UV light (especially Polaroid) and warm in cold winter pockets.",
       "Week 3: Shoot one pack with a playful constraint—shadows only, reflections, or red objects across your neighbourhood.",
       "Week 4: Date the back border in fine marker and start a shoebox archive or wall grid."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Camera or photo shop",
+      "search": "camera shop",
+      "osmTags": [
+        "shop=camera",
+        "shop=photo"
+      ]
+    }
   },
   {
     "id": "interior-styling",
@@ -64937,7 +66805,16 @@
       "Week 2: Dial in packing sheets behind the tympan for a clean 'kiss' impression rather than crushing delicate metal type.",
       "Week 3: Try a 2-colour broadside poster by locking a big bold wood-type headline separately from the caption.",
       "Week 4: Keep type clean, dry, and sorted carefully back into its exact California Job Case compartments."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Print studio or arts centre",
+      "search": "print studio",
+      "osmTags": [
+        "craft=printer",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "life-drawing",
@@ -65026,7 +66903,17 @@
       "Week 2: Check 'plumb lines'—drop an imaginary vertical line from the nose straight down to see which foot carries weight.",
       "Week 3: Simplify the torso into two stacked boxes (ribcage + pelvis) so twists and foreshortening click visually.",
       "Week 4: Attend one respectful local untutored life-drawing night—working large and standing back builds huge confidence."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "live-streaming",
@@ -65573,7 +67460,16 @@
       "Week 2: Write about objects (a grandmother's tin, your first bicycle, a battered jacket) to unlock deeper stories effortlessly.",
       "Week 3: Ask one older relative two gentle 'tell me about the day...' questions and jot exact phrases they use.",
       "Week 4: Print your best 5 scenes with dates and photos, staple or bind cleanly, and gift a copy."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or arts centre",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "motion-graphics",
@@ -65935,7 +67831,17 @@
       "Week 2: Follow 'fat over lean'—start thin/matte in early layers, add slightly oilier richer paint on top so films never crack.",
       "Week 3: Paint a full portrait or still life using only the 4-tube Zorn palette to experience surprisingly lifelike warm/cool greens and fleshtones.",
       "Week 4: Always hang or lay oil-soaked paper towels/rags completely flat outdoors until crisp-dry before throwing in trash."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "paint-by-numbers",
@@ -66210,7 +68116,17 @@
       "Week 2: Keep your work upright on a slight tilt and gently TAP the board over a bin—never blow pigment dust into your face.",
       "Week 3: Layer 'broken colour'—hatch warm orange right next to cool violet so eyes blend vibrancy optically.",
       "Week 4: Tuck completed drawings beneath clean glassine/baking paper inside a flat folder so sticks never transfer."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "pavement-chalk-art",
@@ -66499,7 +68415,16 @@
       "Week 3: Look for leading lines (fences, railings, shadows) and 'frame within a frame' doorways before tapping the shutter.",
       "Week 4: Print your single favourite photo on matte paper—seeing shots physically changes how you compose."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Camera or photo shop",
+      "search": "camera shop",
+      "osmTags": [
+        "shop=camera",
+        "shop=photo"
+      ]
+    }
   },
   {
     "id": "picture-book-writing",
@@ -66597,7 +68522,16 @@
       "Week 2: Cut every adjective an illustrator can draw instead ('a tiny bright-red spotted ladybug' → 'a ladybug').",
       "Week 3: Try writing prose first before tackling strict meter/rhyme—forced rhymes sink far more drafts than plain musical lines.",
       "Week 4: Read your finished draft out loud to a real kid (or record yourself) and mark every line where energy dips."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or arts centre",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "playwriting",
@@ -66689,7 +68623,16 @@
       "Week 2: Ban characters from stating what they feel directly—write subtext (arguing over dishes when really hurt about moving).",
       "Week 3: Cut one page of exposition and open straight into the awkward interruption.",
       "Week 4: Print scripts with big margins, pass them to two friends over tea, and note every line that gets a real laugh or hush."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or arts centre",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "plein-air-painting",
@@ -66885,7 +68828,15 @@
       "Week 2: Learn loudness normalization (target ~-16 LUFS stereo / -19 mono) following Podcast Engineering School advice.",
       "Week 3: Cut dead 'ums' gently—keep natural breaths so conversation sounds warm and human instead of robotic.",
       "Week 4: Study interview/pacing tips from Pat Flynn and Think Media Podcast, then ship Episode 2 on a simple biweekly cadence."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Recording studio",
+      "search": "recording studio",
+      "osmTags": [
+        "amenity=studio"
+      ]
+    }
   },
   {
     "id": "poetry",
@@ -66983,7 +68934,16 @@
       "Week 2: Try a 'found poem'—cut and rearrange striking real phrases from a receipt, billboard, or vintage article.",
       "Week 3: Replace abstract emotion words ('sad', 'lonely', 'happy') with concrete physical clues (cold tea, hallway buzz).",
       "Week 4: Attend one low-pressure local open mic (just to listen first!) to hear how rhythm lands in a live room."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or arts centre",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "printmaking",
@@ -67082,7 +69042,16 @@
       "Week 2: Remember every carved line flips mirror-image—trace lettering through tracing paper flipped backwards first!",
       "Week 3: Try a 2-layer registration print using simple masking-tape paper tabs so colour hits exact edges.",
       "Week 4: Always roll ink thin in multiple passes—too-thick ink fills delicate carved lines into blobs."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Print studio or arts centre",
+      "search": "print studio",
+      "osmTags": [
+        "craft=printer",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "projection-mapping",
@@ -67284,7 +69253,16 @@
       "Week 2: Learn 'trapping' and intentional overlap—Riso ink is translucent, turning 2 drums into 3+ jewel-like colours.",
       "Week 3: Experiment with coarse halftone dots so photos translate into punchy retro comic-magazine texture.",
       "Week 4: Always leave 5–10 mm white border margins (uncoated paper feeds cleanly and Riso rollers grip margins tightly)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Print studio or arts centre",
+      "search": "print studio",
+      "osmTags": [
+        "craft=printer",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "rock-painting",
@@ -67669,7 +69647,16 @@
       "Week 2: Slip a piece of cereal-box cardboard inside T-shirts before pulling ink so colour never bleeds onto the back.",
       "Week 3: Heat-set water-based fabric prints firmly with a dry iron (parchment barrier!) for 2–3 minutes so they survive washing.",
       "Week 4: Always rinse mesh screens immediately after your last pull—dried water-based ink permanently plugs fine mesh."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Print studio or arts centre",
+      "search": "print studio",
+      "osmTags": [
+        "craft=printer",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "screenwriting",
@@ -67857,7 +69844,16 @@
       "Week 2: Flip your sculpture upside down or snap a photo in black-and-white—fresh angles instantly spotlight awkward lumps.",
       "Week 3: Try carving an abstract curved Henry-Moore-style form subtractive-style out of a soft plaster-and-vermiculite block (outdoors + dust mask).",
       "Week 4: Study real directional overhead lamp shadows across your planes instead of flattening everything glassy smooth."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Sculpture studio or arts centre",
+      "search": "sculpture studio",
+      "osmTags": [
+        "craft=sculptor",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "short-form-video-making",
@@ -68448,7 +70444,15 @@
       "Week 2: Layer three distinct frequencies for juicy impacts (sub bass thump + midrange crunch + airy high sizzle).",
       "Week 3: Explore Freesound.org (check CC0/CC-BY licenses!) to blend real weather, engines, and room tones underneath foley.",
       "Week 4: Always record 10 seconds of quiet 'room tone' so patched cuts blend smoothly without dead digital silence."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Recording studio",
+      "search": "recording studio",
+      "osmTags": [
+        "amenity=studio"
+      ]
+    }
   },
   {
     "id": "stop-motion-animation",
@@ -69022,7 +71026,16 @@
       "Week 2: Skip generic brochure adjectives ('breathtaking', 'hidden gem', 'picturesque')—show the cracked tile and smell of garlic instead.",
       "Week 3: Talk briefly with one baker, bookshop owner, or ticket clerk and build a paragraph around their real story.",
       "Week 4: Always draft bullet notes the same evening before quirky details flatten into generic tourist memories."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Library or arts centre",
+      "search": "library",
+      "osmTags": [
+        "amenity=library",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "video-essays",
@@ -69326,7 +71339,17 @@
       "Week 2: Practice the paper-sheen clock (soaking wet puddle → velvety damp sheen → bone dry) so blooms happen intentionally.",
       "Week 3: Use transparent watercolour strictly for 80% of the painting and save creamy gouache purely for crisp accents and bright rescue pops.",
       "Week 4: Upgrade paper to 100% cotton once hooked—it stops warping and lets pigments blend twice as effortlessly."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Art supply shop or arts centre",
+      "search": "art shop",
+      "osmTags": [
+        "shop=art",
+        "shop=craft",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "webcomics",
@@ -69808,7 +71831,16 @@
       "Week 2: Learn simple Japanese 'kento' corner notches carved right into the block edge for spot-on multi-colour registration.",
       "Week 3: Keep gouges scary-sharp on a leather strop with compound—dull steel forces dangerous hand pressure!",
       "Week 4: Brush thinned watercolour + a tiny dab of rice starch paste onto dampened mulberry paper for authentic velvety mokuhanga gradients."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Print studio or arts centre",
+      "search": "print studio",
+      "osmTags": [
+        "craft=printer",
+        "amenity=arts_centre"
+      ]
+    }
   },
   {
     "id": "car-maintenance",
@@ -69904,7 +71936,16 @@
       "Week 2: Change the wiper blades and a blown bulb.",
       "Week 3: Practise fitting the spare wheel on level ground, following the manual.",
       "Week 4: Replace the cabin or engine air filter."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Car parts shop or garage",
+      "search": "car parts shop",
+      "osmTags": [
+        "shop=car_parts",
+        "shop=car_repair"
+      ]
+    }
   },
   {
     "id": "zine-making",
@@ -70094,7 +72135,16 @@
       "Week 2: Practice changing bellows direction strictly between musical phrases, never mid-note.",
       "Week 3: Map your left middle/index fingers onto the C dimple without peeking.",
       "Week 4: Record a 60-second waltz to check pulse evenness between bass and melody."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "acrobatics",
@@ -70179,7 +72229,16 @@
       "Week 2: Drill safe falling and cartwheel exits with a coach before chasing vertical balance.",
       "Week 3: Track wrist mobility and hollow-body compression strength twice a week.",
       "Week 4: Try one foundational partner L-base bird pose with a spotter."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Gymnastics or sports centre",
+      "search": "gymnastics club",
+      "osmTags": [
+        "sport=gymnastics",
+        "leisure=sports_centre"
+      ]
+    }
   },
   {
     "id": "adult-ballet",
@@ -70264,7 +72323,16 @@
       "Week 2: Keep turnout gentle from the hips—never force knees or twist ankles past comfort.",
       "Week 3: Practice slow ankle relevés holding a kitchen counter for 3 minutes twice a week.",
       "Week 4: Focus on port de bras (arm carriage) and spotting your gaze during gentle turns."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "amateur-theatre",
@@ -70362,7 +72430,17 @@
       "Week 2: Mark all stage directions and entrances in pencil—never pen—during blocking rehearsals.",
       "Week 3: Practice projecting from your diaphragm to the back row without straining your throat.",
       "Week 4: Learn your cue lines (the 3 words before yours) so pickups stay crisp and natural."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Theatre, arts centre or community hall",
+      "search": "amateur theatre",
+      "osmTags": [
+        "amenity=theatre",
+        "amenity=arts_centre",
+        "amenity=community_centre"
+      ]
+    }
   },
   {
     "id": "argentine-tango",
@@ -70846,7 +72924,16 @@
       "Week 2: Keep fingers flat across the holes (pipers use mid-knuckles, not fingertips like recorders).",
       "Week 3: Practice steady breath pressure against a metronome at 60 bpm.",
       "Week 4: Visit a local pipe band rehearsal to listen, ask advice, and inspect real setups."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "balloon-modelling",
@@ -71131,7 +73218,16 @@
       "Week 2: Lock in open-G, C, and D7 chords so switches land cleanly without stopping your right hand.",
       "Week 3: Fit a removable bridge mute if practicing late at night near flatmates.",
       "Week 4: Play along with slow bluegrass backing tracks on YouTube to develop pocket timing."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "barbershop-and-a-cappella",
@@ -71229,7 +73325,17 @@
       "Week 2: Match tall pure vowels ('ah', 'oh') with your neighbors—shared vowels make chords 'ring'.",
       "Week 3: Try singing a different voice part (bass/baritone/lead/tenor) to understand chord architecture.",
       "Week 4: Attend a local show night or regional chorus festival for pure harmonic goosebumps."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school, arts centre or community hall",
+      "search": "singing lessons",
+      "osmTags": [
+        "amenity=music_school",
+        "amenity=arts_centre",
+        "amenity=community_centre"
+      ]
+    }
   },
   {
     "id": "bass-guitar",
@@ -71327,7 +73433,16 @@
       "Week 2: Practice left-hand muting immediately after each note—silence defines the groove.",
       "Week 3: Memorize the notes along the E and A strings so you can transpose any chord chart quickly.",
       "Week 4: Jam live with a drummer or guitarist even if you only play root notes on the kick beat."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "belly-dance",
@@ -71412,7 +73527,16 @@
       "Week 2: Drill relaxed knees during shimmies—tension in the quads stops the vibration.",
       "Week 3: Map figure-eight loops horizontally across the floor, then vertically up and down.",
       "Week 4: Try improvising for one full drum solo track using only 4 core moves."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "bodhran",
@@ -71515,7 +73639,16 @@
       "Week 2: Learn quiet back-hand damping—sometimes half a bar of silence makes the tune lift twice as hard.",
       "Week 3: Explore sliding your left palm slightly up and down to create crisp bass-to-pop pitch shifts.",
       "Week 4: Sit quietly at the edge of a local trad session (ask first!) to learn pub etiquette and common sets."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "bollywood-dance",
@@ -71605,7 +73738,16 @@
       "Week 2: Add subtle Bhangra shoulder bounce—relax your elbows and smile through the phrase.",
       "Week 3: Try filming one take on your phone to see arm extensions and timing sharpness.",
       "Week 4: Learn a contrasting slow lyrical routine to build graceful wrist and eye storytelling."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "brass-instruments",
@@ -71703,7 +73845,16 @@
       "Week 2: Keep sessions short—stop before your lips feel numb or pinched; rest builds embouchure.",
       "Week 3: Use a silent/practice mute if practicing in an apartment, with open-horn blowing once a week.",
       "Week 4: Sit in on a friendly community brass or wind band rehearsal."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "breakdancing",
@@ -71793,7 +73944,16 @@
       "Week 2: Learn the CC and kick-out transitions—speed comes later after clean hand placement.",
       "Week 3: Prioritize musicality: hit freezes right on heavy snare hits instead of racing nonstop.",
       "Week 4: Search local open breaking sessions ('cyphers')—the community is famously welcoming to beginners."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "burlesque",
@@ -72072,7 +74232,16 @@
       "Week 2: Keep your lower back straight and tilt slightly forward—don't slouch dangerously into the bass zone.",
       "Week 3: Add quiet 'ghost note' fingertip taps between beats 1 and 3 to make grooves breathe.",
       "Week 4: Sit in with an acoustic guitarist or ukulele friend and play half as loud as you think you need."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "cello",
@@ -72175,7 +74344,16 @@
       "Week 2: Ask your rental shop to add subtle fingerboard marker tapes for clean early intonation.",
       "Week 3: Let natural arm weight sink into the string rather than squeezing the bow hand tight.",
       "Week 4: Book even two private posture check lessons early to prevent neck or shoulder tension."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "clarinet",
@@ -72273,7 +74451,16 @@
       "Week 2: Always swab moisture out after every single session so corks and pads stay healthy.",
       "Week 3: Rotate between 3–4 reeds inside a flat holder so none wear out prematurely.",
       "Week 4: Add simple klezmer or swing tunes to keep finger transitions expressive and fun."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "classical-guitar",
@@ -72371,7 +74558,16 @@
       "Week 2: Keep wrists neutrally straight with an ergonomic knee support rather than hunching over the soundboard.",
       "Week 3: Shape right-hand nails smoothly (or play flesh-only warmly) and polish away any rough snags.",
       "Week 4: Learn classical free-stroke (tirando) vs. rest-stroke (apoyando) to make melodies sing above arpeggios."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "clowning",
@@ -72857,7 +75053,16 @@
       "Week 2: Keep steps brisk and grounded; arrive on your beat gently so partners feel zero pulling.",
       "Week 3: Try dancing with experienced partners—and take turns dancing the opposite role (Lark/Robin) if you want.",
       "Week 4: Volunteer 15 minutes setting up chairs or snacks to meet the regulars and musicians."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "debating",
@@ -73160,7 +75365,16 @@
       "Week 2: Practice beatmatching purely by ear—cover the laptop waveform screen for 15 minutes.",
       "Week 3: Organize crates by energy mood (warm-up, peak, cool-down) rather than just genre.",
       "Week 4: Share your mix with friends or ask a local café/house party to let you play an hour live."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music shop or club",
+      "search": "dj shop",
+      "osmTags": [
+        "shop=musical_instrument",
+        "amenity=nightclub"
+      ]
+    }
   },
   {
     "id": "double-bass",
@@ -73258,7 +75472,16 @@
       "Week 2: Stand tall with the bass leaning naturally into your left hip—never hold its weight up with your fretting arm.",
       "Week 3: Use the 'Simandl' fingering (index, middle, pinky together) to avoid straining your left hand.",
       "Week 4: Book one in-person setup/posture check to prevent tendon fatigue early."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "drag-performance",
@@ -73454,7 +75677,16 @@
       "Week 2: Master single-stroke rolls, double-stroke rolls, and paradiddles quietly at 70 bpm.",
       "Week 3: Add simple foot taps on the floor while running hand patterns to build early 4-way independence.",
       "Week 4: Book one hour at a local band practice room to feel real snare snap and kick thump (with earplugs!)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "electric-guitar",
@@ -73547,7 +75779,16 @@
       "Week 2: Practice clean muting with your picking-hand palm—electric amplification exposes every stray ringing string.",
       "Week 3: Tune before every single session so your ear associates accurate pitch with each fret shape.",
       "Week 4: Learn the 1st box of the minor pentatonic scale and improvise over a slow blues backing track."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "flamenco",
@@ -73836,7 +76077,16 @@
       "Week 2: Isolate just the headjoint for 3 minutes every session to fine-tune crystal-clear resonance.",
       "Week 3: Swab condensation from inside every joint immediately after playing—never leave it damp inside the case.",
       "Week 4: Sit back slightly if dizzy at first; controlled gentle air beats blowing hard."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "folk-and-morris-dancing",
@@ -73934,7 +76184,16 @@
       "Week 2: Look across at your opposite dancer constantly—eye contact keeps team geometry rock solid.",
       "Week 3: Warm up calves lightly before high skips and capers.",
       "Week 4: Join an outdoor 'dance-out' at a local market or pub garden—tradition feels electric in sunlight."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "hand-drums",
@@ -74026,7 +76285,16 @@
       "Week 2: Let your hand rebound instantly off the skin like touching a hot stove—deadening the skin kills resonance.",
       "Week 3: Remove rings and watches before playing so sharp metal never tears thin skins.",
       "Week 4: Practice playing quietly during solos so every drummer in the circle has breathing space."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "handpan",
@@ -74124,7 +76392,16 @@
       "Week 2: Wipe fingerprints off nitrided steel after playing and apply a tiny coat of mineral/Phoenix oil monthly to prevent rust.",
       "Week 3: Never leave your handpan baking inside a hot car—heat knocks steel out of tune.",
       "Week 4: Try gentle 'ghost notes' tapped directly on the shoulder seam for hypnotic rhythmic shimmer."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "harp",
@@ -74217,7 +76494,16 @@
       "Week 2: Keep thumbs pointing up toward the ceiling and curl fingertips cleanly into your palm after plucking.",
       "Week 3: Tune before every practice session—new harp strings stretch constantly during their first month.",
       "Week 4: Flip a single sharp lever up to explore medieval Dorian or bright G-major Celtic folk scales."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "hip-hop-dance",
@@ -74495,7 +76781,15 @@
       "Week 2: Keep input gain peaking cleanly around -12 dB to -6 dB—digital clipping cannot be undone later.",
       "Week 3: Track vocals with closed-back headphones turned down slightly so click-track bleed stays out of the mic.",
       "Week 4: Always A/B your final mix on cheap earbuds and a car/phone speaker before calling it finished."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Recording studio",
+      "search": "recording studio",
+      "osmTags": [
+        "amenity=studio"
+      ]
+    }
   },
   {
     "id": "hula-hooping",
@@ -74896,7 +77190,16 @@
       "Week 2: Keep energy grounded in a soft bent knee ('plié') so turns and isolations pop cleanly.",
       "Week 3: Practice spotting one wall target sharply to keep single turns completely dizzy-free.",
       "Week 4: Don't stare down at the mirror floor—chin up sells every sharp theatrical pose."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "jive",
@@ -74990,7 +77293,16 @@
       "Week 2: Keep steps tiny directly underneath your body—giant strides kill speed on fast tempos.",
       "Week 3: Stay springy with elastic knees rather than pulling partners stiffly by their thumbs.",
       "Week 4: Stay for the relaxed freestyle half of the night and dance with 4–5 new partners."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "k-pop-dance",
@@ -75084,7 +77396,16 @@
       "Week 2: Record one take from waist up to catch stray bent elbows or lazy hand transitions.",
       "Week 3: Practice hitting the beat cleanly 0.05s early—crisp 'stop' accents make moves pop.",
       "Week 4: Search '[your city] K-pop Random Play Dance (RPD)' to jump into a joyful free public meetup."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "kalimba",
@@ -75177,7 +77498,16 @@
       "Week 2: Check tine tuning with a free chromatic tuner app—tiny hammer taps nudge flat/sharp pitches effortlessly.",
       "Week 3: Grow just 1–2 mm of thumbnail edge (or pluck smoothly with side-flesh for a mellow warm tone).",
       "Week 4: Experiment with simple harmony pairs: pluck melody + third/sixth chord tine together."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "karaoke",
@@ -75376,7 +77706,16 @@
       "Week 2: Respect personal comfort distance—a clear relaxed frame works just as well in open or close hold.",
       "Week 3: Focus on 'ginga' (natural grounded weight flow) instead of forcing stiff hip swaying.",
       "Week 4: Learn the crisp difference between traditional Angolan kizomba, semba, and modern Urban Kiz."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "lap-steel-guitar",
@@ -75474,7 +77813,16 @@
       "Week 2: Center the metal bar directly over the fret lines (not behind them like fretted guitars!) for pure pitch.",
       "Week 3: Add light wrist vibrato only at the end of held notes—pure intonation first.",
       "Week 4: Plug in heavy spring reverb or delay to unlock instant desert-noir soundtrack atmosphere."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "line-dancing",
@@ -75572,7 +77920,16 @@
       "Week 2: Keep weight cleanly on the ball of your foot during quarter turns so knees never twist.",
       "Week 3: Don't stress missing a step—smile, reset on beat 1 of the next wall, and keep moving.",
       "Week 4: Check CopperKnob online to look up step sheets for any song you love at your local venue."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "live-looping",
@@ -75847,7 +78204,16 @@
       "Week 2: Respect strict down-on-the-beat, up-on-the-offbeat picking right from day one.",
       "Week 3: Try simple two-finger chord shapes across bluegrass tracks and Irish pub sessions.",
       "Week 4: Play gently near the end of the fretboard for sweet warm tone instead of harsh bridge screech."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "melodica",
@@ -75945,7 +78311,16 @@
       "Week 2: Use subtle tongue-taps ('du-du') to articulate crisp jazz horn notes.",
       "Week 3: Drain spit condensation over a sink after every session and air-dry open for 10 minutes.",
       "Week 4: Try layering dreamy melodica chords inside a home recording or live loop."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "modular-synths",
@@ -76236,7 +78611,16 @@
       "Week 2: Check pitch with a free tuner app—ocarinas sharpen/flatten dramatically with tiny breath-pressure changes.",
       "Week 3: Use the 'acute bend' (tilting the tip lightly toward your chest) to keep airy top high notes crystal clear.",
       "Week 4: Always loop a padded wrist/neck lanyard when holding ceramic ocarinas outdoors."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "organ",
@@ -76334,7 +78718,16 @@
       "Week 2: Keep heels/ankles relaxed and find pedalboard gaps by touch (never look down at your feet!).",
       "Week 3: Practice playing without rushing—big acoustic church rooms swallow muddy fast passages.",
       "Week 4: Experiment with just two contrasting stops (8' flute vs. 4' principal) to feel sonic architecture."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "playing-in-a-band",
@@ -76432,7 +78825,16 @@
       "Week 2: Lock eyes with the drummer and bassist at every transition—visual cues save live songs effortlessly.",
       "Week 3: Play fewer notes and turn down slightly so the singer and whole band sit clearly in the room.",
       "Week 4: Record messy phone memos of every rehearsal to review grooves cleanly afterwards."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Rehearsal studio or music shop",
+      "search": "rehearsal studio",
+      "osmTags": [
+        "amenity=studio",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "pole-dancing",
@@ -76911,7 +79313,16 @@
       "Week 2: Press softly so fingertips feel the exact hole rims—death-grip squeezing leaks air immediately.",
       "Week 3: Warm the mouthpiece slightly in your pocket before playing so condensation doesn't clog the windway.",
       "Week 4: Try a mellow Alto recorder in F—its warm woody register feels completely adult and soothing."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "salsa-dancing",
@@ -77100,7 +79511,16 @@
       "Week 2: Swab neck and body cleanly after every session so sticky pads never ruin lower notes.",
       "Week 3: Practice 5 minutes of steady quiet long tones daily—embouchure control unlocks silky jazz warmth.",
       "Week 4: Always respect neighbors: play inside normal hours and avoid blasting directly at shared thin walls."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "sea-shanties",
@@ -77286,7 +79706,16 @@
       "Week 2: Keep weight balanced squarely over the middle of your foot—never jam heels aggressively on concrete.",
       "Week 3: Film just your shoes from floor height to verify crisp neutral alignment and timing.",
       "Week 4: Blend in one stylish twist (Charleston or Polly Pocket) once your core bounce feels automatic."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "singing",
@@ -77378,7 +79807,17 @@
       "Week 2: Stop immediately and rest if your throat feels scratchy, tight, or fatigued—good singing feels effortless.",
       "Week 3: Try straw phonation (humming scales gently through a drinking straw) to unlock easy resonance.",
       "Week 4: Record dry phone demos weekly so you hear real honest growth over time."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school, arts centre or community hall",
+      "search": "singing lessons",
+      "osmTags": [
+        "amenity=music_school",
+        "amenity=arts_centre",
+        "amenity=community_centre"
+      ]
+    }
   },
   {
     "id": "sketch-comedy",
@@ -77578,7 +80017,17 @@
       "Week 2: Slow down 20% whenever delivering your sharpest punchline or tenderest line.",
       "Week 3: Vary volume deliberately: loud passion shines brightest directly after a quiet hushed pause.",
       "Week 4: Go cheer at a local mic as an audience member first to absorb the supportive vibe."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Arts centre, theatre or pub",
+      "search": "open mic night",
+      "osmTags": [
+        "amenity=arts_centre",
+        "amenity=theatre",
+        "amenity=pub"
+      ]
+    }
   },
   {
     "id": "square-dancing",
@@ -77667,7 +80116,16 @@
       "Week 2: Keep brisk compact gliding steps so every dancer arrives neatly on the exact music beat.",
       "Week 3: Listen attentively to the caller rather than trying to guess where the sequence heads next.",
       "Week 4: Always laugh cleanly through 'broken squares'—regrouping in formation is half the charm."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "stand-up-comedy",
@@ -77852,7 +80310,16 @@
       "Week 2: Never bang hard like a rock drum—a quick light flick gives the purest bell-like ring and protects tuning.",
       "Week 3: Map neighboring fourth/fifth notes visually so chords leap comfortably across the bowl.",
       "Week 4: Try rotating sections (tenor melody vs. cello/guitar chordal pans) to feel the full orchestral groove."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "storytelling",
@@ -77949,7 +80416,17 @@
       "Week 2: Start right inside the action ('I was standing barefoot outside the airport...')—skip long backstory.",
       "Week 3: Nail the stakes early so listeners quietly wonder 'wait, what happens next?'",
       "Week 4: Let emotional silences sit for 2 full beats—never nervously rush straight past the heart of the tale."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Arts centre, theatre or pub",
+      "search": "open mic night",
+      "osmTags": [
+        "amenity=arts_centre",
+        "amenity=theatre",
+        "amenity=pub"
+      ]
+    }
   },
   {
     "id": "swing-and-lindy-hop",
@@ -78145,7 +80622,16 @@
       "Week 2: Throw strikes from your hips and full core, never choking the wooden sticks tightly with tense forearms.",
       "Week 3: Tape tiny athletic strips on blisters early—hands toughen smoothly within a month.",
       "Week 4: Always wear earplugs in concrete halls to protect hearing long-term while feeling chest bass."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "tap-dance",
@@ -78345,7 +80831,16 @@
       "Week 2: Keep your slide razor-clean: spray a fine mist of water before playing and never force a dented outer tube.",
       "Week 3: Tune positions with a drone/tuner app so your ear learns exact micro-adjustments naturally.",
       "Week 4: Always set your horn securely on a stand or inside its case—sliding brass loves denting on chairs."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "unicycling",
@@ -78639,7 +81134,16 @@
       "Week 2: Size matters—never stretch awkwardly on a 16.5\" viola if a 15.5\" feels naturally relaxed.",
       "Week 3: Let your bow hair sit slightly closer to the bridge on the thick C string so tones speak boldly.",
       "Week 4: Grab even 2–3 starter lessons with a teacher early to prevent left-thumb or neck gripping."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "violin",
@@ -78732,7 +81236,16 @@
       "Week 2: Stand sideways in front of a mirror to keep your bow moving perfectly parallel to the bridge.",
       "Week 3: Use a heavy rubber practice mute for late-night apartment sessions—zero neighbor resentment!",
       "Week 4: Always loosen bow hair screw two full turns before closing your case so wood camber stays healthy."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music school or music shop",
+      "search": "music school",
+      "osmTags": [
+        "amenity=music_school",
+        "shop=musical_instrument"
+      ]
+    }
   },
   {
     "id": "voice-acting",
@@ -79007,7 +81520,16 @@
       "Week 2: Anchor calmly at the end of every pattern—creating elastic stretch makes every lead feel effortless.",
       "Week 3: Stay centered cleanly over the 'slot' line so couples glide smoothly beside neighbors.",
       "Week 4: Play with hitting fun musical song breaks right together with your partner."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "zouk",
@@ -79096,7 +81618,16 @@
       "Week 2: Protect your neck and spine—initiate waves gracefully through the breath and chest/ribs, never abrupt yanking.",
       "Week 3: Communicate comfort boundaries freely; great zouk leaders adapt immediately to every partner.",
       "Week 4: Enjoy slow practice songs where you exaggerate clean weight transfer over flashy spins."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "aerial-silks",
@@ -79397,7 +81928,16 @@
       "Week 2: Increase hand speed during arm pushes to feel natural water drag.",
       "Week 3: Try a deep-water flotation belt class for zero-impact running intervals.",
       "Week 4: Track how your joints and sleep feel after a consistent month of twice-weekly sessions."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Swimming pool",
+      "search": "swimming pool",
+      "osmTags": [
+        "leisure=swimming_pool",
+        "leisure=sports_centre"
+      ]
+    }
   },
   {
     "id": "axe-throwing",
@@ -79956,7 +82496,16 @@
       "Week 2: Slow down the lowering (eccentric) phase on every rep to feel target muscles working.",
       "Week 3: Add 1 extra rep or the smallest weight jump on movements where form stayed crisp.",
       "Week 4: Review sleep, daily protein, and recovery so volume matches what you can sustain."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Gym",
+      "search": "gym",
+      "osmTags": [
+        "leisure=fitness_centre",
+        "sport=fitness"
+      ]
+    }
   },
   {
     "id": "boxing",
@@ -80147,7 +82696,7 @@
       "venue": "BJJ academy or grappling gym",
       "search": "brazilian jiu jitsu gym",
       "osmTags": [
-        "sport=bjj"
+        "sport=martial_arts"
       ]
     }
   },
@@ -80425,7 +82974,15 @@
       "Week 2: Drill slow, controlled cartwheels (aú) while keeping eyes on your partner.",
       "Week 3: Clap along and learn the chorus of two classic call-and-response roda songs.",
       "Week 4: Spend 5 minutes daily on wrist warm-ups and hip-opener mobility."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Martial arts school",
+      "search": "martial arts",
+      "osmTags": [
+        "sport=martial_arts"
+      ]
+    }
   },
   {
     "id": "caving",
@@ -80534,7 +83091,8 @@
       "venue": "Cave system or caving club",
       "search": "caving club show cave",
       "osmTags": [
-        "sport=caving"
+        "sport=caving",
+        "natural=cave_entrance"
       ]
     }
   },
@@ -80819,7 +83377,8 @@
       "venue": "Guided coastal route",
       "search": "coasteering guide",
       "osmTags": [
-        "sport=coasteering"
+        "sport=coasteering",
+        "natural=beach"
       ]
     }
   },
@@ -81469,7 +84028,16 @@
       "Week 2: Practice changing a rear flat tube on the roadside at home before leaving town.",
       "Week 3: Cut one unnecessary kilo from your packing list after checking what you didn't touch.",
       "Week 4: Map a quiet 2-day rail-trail or EuroVelo connector using low-traffic backroads."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Bike shop or bike hire",
+      "search": "bike shop",
+      "osmTags": [
+        "shop=bicycle",
+        "amenity=bicycle_rental"
+      ]
+    }
   },
   {
     "id": "dance-fitness",
@@ -81554,7 +84122,16 @@
       "Week 2: Try a different music style (afrobeats, salsa-inspired, or retro pop) to keep variety fresh.",
       "Week 3: Add bigger arm swings and hip motion once the footwork patterns click.",
       "Week 4: Attend one live community class to feel the energy boost of moving in a room together."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Dance studio or hall",
+      "search": "dance class",
+      "osmTags": [
+        "amenity=dancing_school",
+        "leisure=dance"
+      ]
+    }
   },
   {
     "id": "dodgeball",
@@ -83491,7 +86068,15 @@
       "Week 2: Alternate one easy conversational ride with one short hill-interval session.",
       "Week 3: Track average wattage or distance over the same 30-minute benchmark ride.",
       "Week 4: Try standing climbs smoothly for 30 seconds by bumping resistance slightly first."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Gym or cycling studio",
+      "search": "spin class",
+      "osmTags": [
+        "leisure=fitness_centre"
+      ]
+    }
   },
   {
     "id": "inline-skating",
@@ -83585,7 +86170,17 @@
       "Week 2: Practice T-stops gently so you can brake smoothly even without relying on the heel rubber.",
       "Week 3: Drill gliding on one foot for 2 full seconds per side to stop shuffling.",
       "Week 4: Join a local evening group street skate once stopping and curbs feel automatic."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Skate park or rink",
+      "search": "skate park",
+      "osmTags": [
+        "sport=roller_skating",
+        "sport=skateboard",
+        "leisure=ice_rink"
+      ]
+    }
   },
   {
     "id": "judo",
@@ -84404,7 +86999,15 @@
       "Week 3: Drill pad combinations keeping chin tucked, hands returning high, and balanced base.",
       "Week 4: Cross-check one simple ground-escape drill so getting knocked down never causes panic."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Martial arts school",
+      "search": "martial arts",
+      "osmTags": [
+        "sport=martial_arts"
+      ]
+    }
   },
   {
     "id": "kung-fu",
@@ -84493,7 +87096,15 @@
       "Week 2: Hold a modest horse stance for 45 seconds keeping your spine upright and knees wide.",
       "Week 3: Practice coordinated hip-to-hand relaxation rather than tensing your shoulders.",
       "Week 4: Try simple cooperative partner drills (like sticky hands or controlled blocks)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Martial arts school",
+      "search": "martial arts",
+      "osmTags": [
+        "sport=martial_arts"
+      ]
+    }
   },
   {
     "id": "lacrosse",
@@ -84786,7 +87397,15 @@
       "Week 2: Shift weight heel-to-toe in wide lazy S-carves to feel the trucks rebound.",
       "Week 3: Practice stepping off cleanly at low speed so bailing never surprises you.",
       "Week 4: Try learning basic push-switch or mellow cross-step board balance on wide flats."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Skate park or smooth road",
+      "search": "skate park",
+      "osmTags": [
+        "sport=skateboard"
+      ]
+    }
   },
   {
     "id": "mixed-martial-arts",
@@ -85088,7 +87707,16 @@
       "Week 2: Master map-and-compass bearing checks in low-visibility fog conditions.",
       "Week 3: Practice essential alpine knots (figure-eight, clove hitch, Prusik) with cold gloves on.",
       "Week 4: Always set a firm weather/turnaround time before leaving the trailhead."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Climbing gym or outdoor shop",
+      "search": "climbing gym",
+      "osmTags": [
+        "sport=climbing",
+        "shop=outdoor"
+      ]
+    }
   },
   {
     "id": "muay-thai",
@@ -85183,7 +87811,8 @@
       "venue": "Muay Thai gym",
       "search": "muay thai gym",
       "osmTags": [
-        "sport=muay_thai"
+        "sport=muay_thai",
+        "sport=martial_arts"
       ]
     }
   },
@@ -85590,7 +88219,8 @@
       "search": "paddleboard SUP rental",
       "osmTags": [
         "sport=paddleboarding",
-        "amenity=boat_rental"
+        "amenity=boat_rental",
+        "leisure=marina"
       ]
     }
   },
@@ -85686,7 +88316,15 @@
       "Week 2: Use soft high lobs to push opponents off the net instead of hitting hard into glass.",
       "Week 3: Move side-by-side with your partner like you're tied by a 3-meter string.",
       "Week 4: Practice calm flat volleys near the net aiming low toward opponents' feet."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Padel court",
+      "search": "padel court",
+      "osmTags": [
+        "sport=padel"
+      ]
+    }
   },
   {
     "id": "paragliding",
@@ -86506,7 +89144,15 @@
       "Week 2: Practice high lobs with soft backspin so boules stop fast on hard dry gravel.",
       "Week 3: Try reading slopes and loose pebble patches before picking your exact landing spot.",
       "Week 4: Drop in at a neighborhood park club—games are welcoming, chatty, and completely unhurried."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Boules court or club",
+      "search": "petanque",
+      "osmTags": [
+        "sport=boules"
+      ]
+    }
   },
   {
     "id": "road-cycling",
@@ -86791,7 +89437,8 @@
       "venue": "Roller derby league or rink",
       "search": "roller derby league",
       "osmTags": [
-        "sport=roller_derby"
+        "sport=roller_derby",
+        "sport=roller_skating"
       ]
     }
   },
@@ -87377,7 +90024,16 @@
       "Week 2: Cross-train footwork precision indoors on easy slab boulders.",
       "Week 3: Practice descending cautiously face-out vs. face-in on steep rocky steps.",
       "Week 4: Always leave your exact route plan and turnaround time with someone in the valley."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Climbing gym or outdoor shop",
+      "search": "climbing gym",
+      "osmTags": [
+        "sport=climbing",
+        "shop=outdoor"
+      ]
+    }
   },
   {
     "id": "scuba-diving",
@@ -87582,7 +90238,15 @@
       "Week 2: Test the wax speed lightly on frame 1—one side of a table often glides faster than the other.",
       "Week 3: Practice gentle defensive 'guard' shots parked directly in front of your own high-scoring puck.",
       "Week 4: Try classic floor deck shuffleboard at a coastal club or park court for extra stretch."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Shuffleboard court",
+      "search": "shuffleboard",
+      "osmTags": [
+        "sport=shuffleboard"
+      ]
+    }
   },
   {
     "id": "skateboarding",
@@ -88460,7 +91124,16 @@
       "Week 2: Focus on full controlled range of motion and smooth exhales on the hard half of each rep.",
       "Week 3: Add loaded farmer carries (walking slowly with heavy bags/dumbbells) for core and grip health.",
       "Week 4: Review energy, sleep, and mood—adjust volume gently so workouts recharge rather than drain you."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Gym",
+      "search": "gym",
+      "osmTags": [
+        "leisure=fitness_centre",
+        "sport=fitness"
+      ]
+    }
   },
   {
     "id": "surfing",
@@ -88768,7 +91441,16 @@
       "Week 2: Keep your goalie and 2-bar defenders slightly staggered to cover the fast diagonal angle.",
       "Week 3: Practice slow clean wall passes along the far rubber edge using your 5-man rod.",
       "Week 4: Search for a local weekly kicker/foosball meetup—surprisingly friendly and skill-diverse."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Pub or games venue",
+      "search": "table football",
+      "osmTags": [
+        "sport=table_soccer",
+        "amenity=pub"
+      ]
+    }
   },
   {
     "id": "taekwondo",
@@ -89353,7 +92035,16 @@
       "Week 2: Check tire pressures cold and hot after every 20-minute session—heat builds grip dramatically.",
       "Week 3: Hire a track-day instructor for 20 minutes to unlock clean corner entry and trail-braking.",
       "Week 4: Always drive a calm cool-down lap without resting your foot on the brakes once parked."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Circuit or karting track",
+      "search": "race track",
+      "osmTags": [
+        "sport=motor",
+        "sport=karting"
+      ]
+    }
   },
   {
     "id": "trail-motorcycling",
@@ -89441,7 +92132,16 @@
       "Week 2: Slow down past horses, cyclists, and hikers—cut throttle completely to keep legal trails open.",
       "Week 3: Practice slow tight figure-eights on flat grass balancing with rear brake and clutch.",
       "Week 4: Learn roadside tube changing and chain care before heading far from cell reception."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Motorcycle shop or workshop",
+      "search": "motorcycle shop",
+      "osmTags": [
+        "shop=motorcycle_repair",
+        "shop=motorcycle"
+      ]
+    }
   },
   {
     "id": "trail-running",
@@ -89628,7 +92328,16 @@
       "Week 2: Drill 'freeze stops'—killing bounce energy cleanly on one bent-knee landing.",
       "Week 3: Practice backdrop landings softly under coach supervision to trust body position in mid-air.",
       "Week 4: Always respect single-bouncer rules—double bouncing causes most trampoline injuries."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Trampoline park or gymnastics club",
+      "search": "trampoline park",
+      "osmTags": [
+        "sport=trampoline",
+        "sport=gymnastics"
+      ]
+    }
   },
   {
     "id": "tree-climbing",
@@ -89815,7 +92524,16 @@
       "Week 2: Keep 80% of your weekly training at an easy conversational heart rate.",
       "Week 3: Practice fast calm transition setups (helmet strapped before touching the bike!).",
       "Week 4: Always train open-water sighting with a buddy and bright tow float before sea races."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Swimming pool or running track",
+      "search": "swimming pool",
+      "osmTags": [
+        "leisure=swimming_pool",
+        "leisure=track"
+      ]
+    }
   },
   {
     "id": "ultimate-frisbee",
