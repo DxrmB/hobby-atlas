@@ -12,7 +12,7 @@ make serve     # python3 -m http.server 8000
 ```
 
 ## Key Files
-- `data/hobbies.json` — Active, practical hobbies shown in Explore, Quiz, and My Bench. Adding new hobbies is paused (see `ROADMAP.md`).
+- `data/hobbies.json` — Active, practical hobbies shown in Explore, Quiz, and My Bench. Add new hobbies only when Charlie specifically approves them (see `ROADMAP.md`).
 - `data/interests.json` — Passive topics/curiosity browser shown in the separate **Interests** tab.
 - `js/state.js` — `localStorage` persistence (`hobby_atlas_state_v2`), sanitization, undo stack, URL sync.
 - `js/engine.js` — Filtering, gear classification, quiz scoring, similarity/affinity maps.

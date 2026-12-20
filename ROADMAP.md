@@ -3,7 +3,7 @@
 Living plan for **Hobby Atlas**.
 
 ## Current Direction
-- **Improve before adding**: No new hobbies in `data/hobbies.json` until the existing ones are finished. Interests can be added any time.
+- **Improve before adding**: keep improving the existing hobbies. New hobbies in `data/hobbies.json` only when Charlie specifically approves them (set 20 Dec 2026). Interests can be added any time.
 - **A finished hobby**: its page shows all of its data, and it links to at least one **proper beginner guide** (see below). Where bad advice could hurt someone (food safety, water, heights, flying), it has been fact-checked.
 - **Link standard**: every link that counts is backed by reputation in that hobby's community: a recognised person (a well-known teacher, maker or competitor) or organisation (a federation or established club). Check that the reputation is real and the link works. Reddit and Wikipedia can be extras but do not count.
 - **Strict guide standard** (set by Charlie, 19 Dec 2026): you should be able to get into any hobby from its page alone. Each hobby needs all three:
@@ -41,4 +41,4 @@ In order:
 - One-tap button on Explore, badge on cards and hobby pages, and a Match Quiz question ("Yes" ranks skills higher, hides nothing).
 - **What counts**: you would use it in ordinary life without setting out to do the hobby (typing, cooking, first aid count; chess does not). Keep it strict.
 - **To decide**: party tricks such as bottle flipping (unlabelled and unadded for now).
-- Small new skill entries are an exception to the pause on new hobbies.
+- New skill entries need Charlie's approval like any other new hobby.
