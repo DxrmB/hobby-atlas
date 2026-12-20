@@ -27,6 +27,7 @@ GUIDE_COMPLETE_DOMAINS = {
     "Logic, Math & Computing",
     "Puzzles & Games",
     "Science, Observation & Learning",
+    "Outdoors & Nature",
 }
 # Domains where every hobby has all three guide levels.
 THREE_LEVEL_DOMAINS = {
@@ -35,6 +36,7 @@ THREE_LEVEL_DOMAINS = {
     "Logic, Math & Computing",
     "Puzzles & Games",
     "Science, Observation & Learning",
+    "Outdoors & Nature",
 }
 RESOURCE_LEVELS = ("start", "further", "advanced")
 NOT_A_GUIDE = re.compile(r"^https?://([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)/", re.I)

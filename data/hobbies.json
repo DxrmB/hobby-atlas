@@ -6358,7 +6358,7 @@
     ],
     "summary": "Gamified open-source app that drops tiny map pins around your walk—asking simple 1-tap questions ('Is this path paved?', 'Does this crossing have a light?') that improve OpenStreetMap globally.",
     "firstTenMinutes": [
-      "Install StreetComplete (Android/F-Droid) or Every Door (iOS/Android).",
+      "Install StreetComplete (Android/F-Droid or iOS App Store) or Every Door (iOS/Android).",
       "Walk down your own street and solve 3 quests (surface type, opening hours, bench).",
       "Watch your local map turn green with verified data."
     ],
@@ -6367,12 +6367,37 @@
     ],
     "resources": [
       {
-        "label": "StreetComplete",
+        "label": "StreetComplete: official app homepage",
         "url": "https://streetcomplete.app/"
       },
       {
         "label": "r/openstreetmap",
         "url": "https://www.reddit.com/r/openstreetmap/"
+      },
+      {
+        "label": "LearnOSM: StreetComplete beginner walkthrough",
+        "url": "https://learnosm.org/en/mobile-mapping/streetcomplete/",
+        "level": "start"
+      },
+      {
+        "label": "OpenStreetMap Wiki: Beginners' guide",
+        "url": "https://wiki.openstreetmap.org/wiki/Beginners%27_guide",
+        "level": "start"
+      },
+      {
+        "label": "OpenStreetMap Wiki: StreetComplete reference",
+        "url": "https://wiki.openstreetmap.org/wiki/StreetComplete",
+        "level": "further"
+      },
+      {
+        "label": "Every Door: companion mobile OSM editor",
+        "url": "https://everydoor.app/",
+        "level": "further"
+      },
+      {
+        "label": "State of the Map 2021 (Tobias Zwick): How StreetComplete handles edits",
+        "url": "https://media.ccc.de/v/sotm2021-10044-how-streetcomplete-handles-edits",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6392,7 +6417,7 @@
         "Paid OpenStreetMap apps when StreetComplete and Every Door are free"
       ],
       "starter": [
-        "Smartphone with StreetComplete (Android) or Every Door (iOS/Android)",
+        "Smartphone with StreetComplete (Android/iOS) or Every Door (iOS/Android)",
         "Free OpenStreetMap account to upload your verified edits"
       ],
       "upgrade": [
@@ -6441,12 +6466,42 @@
     ],
     "resources": [
       {
-        "label": "Merlin Bird ID",
+        "label": "Cornell Lab: Merlin Bird ID app",
         "url": "https://merlin.allaboutbirds.org/"
       },
       {
         "label": "r/birding",
         "url": "https://www.reddit.com/r/birding/"
+      },
+      {
+        "label": "Cornell Lab Bird Academy: Bird Song Basics course",
+        "url": "https://academy.allaboutbirds.org/product/bird-song-basics-getting-started-with-birding-by-ear/",
+        "level": "start"
+      },
+      {
+        "label": "British Trust for Ornithology: Learn to identify birds",
+        "url": "https://www.bto.org/learn/skills/bird-identification",
+        "level": "start"
+      },
+      {
+        "label": "Cornell Lab: All About Birds online field guide",
+        "url": "https://www.allaboutbirds.org/guide/",
+        "level": "further"
+      },
+      {
+        "label": "British Trust for Ornithology: Bird ID videos",
+        "url": "https://www.bto.org/learn/skills/bird-identification/videos",
+        "level": "further"
+      },
+      {
+        "label": "Cornell Lab: Macaulay Library wildlife media archive",
+        "url": "https://www.macaulaylibrary.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "Cornell Lab: Raven bioacoustics and spectrogram software",
+        "url": "https://www.ravensoundsoftware.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6515,12 +6570,32 @@
     ],
     "resources": [
       {
-        "label": "iNaturalist",
+        "label": "iNaturalist: community biodiversity platform",
         "url": "https://www.inaturalist.org/"
       },
       {
         "label": "r/iNaturalist",
         "url": "https://www.reddit.com/r/iNaturalist/"
+      },
+      {
+        "label": "iNaturalist Help: How to Make an Observation",
+        "url": "https://help.inaturalist.org/en/support/solutions/articles/151000192921-how-to-make-an-observation",
+        "level": "start"
+      },
+      {
+        "label": "iNaturalist Help: How to use the Identify Page",
+        "url": "https://help.inaturalist.org/en/support/solutions/articles/151000171681-how-to-use-the-identify-page",
+        "level": "further"
+      },
+      {
+        "label": "iNaturalist Help: Support knowledge base",
+        "url": "https://help.inaturalist.org/en/support/home",
+        "level": "further"
+      },
+      {
+        "label": "California Academy of Sciences: City Nature Challenge",
+        "url": "https://www.calacademy.org/community-science/city-nature-challenge",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6589,12 +6664,32 @@
     ],
     "resources": [
       {
-        "label": "Geocaching",
+        "label": "Geocaching: official platform and map",
         "url": "https://www.geocaching.com/"
       },
       {
         "label": "r/geocaching",
         "url": "https://www.reddit.com/r/geocaching/"
+      },
+      {
+        "label": "Geocaching: Geocaching 101 beginner guide",
+        "url": "https://www.geocaching.com/guide/",
+        "level": "start"
+      },
+      {
+        "label": "Geocaching: Official Help Center knowledge books",
+        "url": "https://www.geocaching.com/help/",
+        "level": "further"
+      },
+      {
+        "label": "Geocaching: Official Blog",
+        "url": "https://www.geocaching.com/blog/",
+        "level": "further"
+      },
+      {
+        "label": "Geocaching Official Blog: How to solve Mystery (Puzzle) Caches",
+        "url": "https://www.geocaching.com/blog/2018/03/how-to-solve-mystery-caches-also-known-as-puzzle-caches/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6655,7 +6750,7 @@
     "summary": "Learn the 10 main cloud genera (cirrus, altocumulus, cumulonimbus, stratocumulus) plus rare formations like Kelvin-Helmholtz waves and mammatus.",
     "firstTenMinutes": [
       "Step outside or look out a window and classify the height (low, mid, high) of today's clouds.",
-      "Check the Cloud Appreciation Society's free ID guide for the exact genus.",
+      "Check the WMO International Cloud Atlas's free cloud identification guide for the exact genus.",
       "Match cloud sequences against a live weather radar to forecast rain shifts."
     ],
     "gear": [
@@ -6663,12 +6758,37 @@
     ],
     "resources": [
       {
-        "label": "WMO Cloud Atlas",
+        "label": "World Meteorological Organization: International Cloud Atlas",
         "url": "https://cloudatlas.wmo.int/en/home.html"
       },
       {
         "label": "r/CLOUDS",
         "url": "https://www.reddit.com/r/CLOUDS/"
+      },
+      {
+        "label": "World Meteorological Organization: Cloud identification guide",
+        "url": "https://cloudatlas.wmo.int/en/cloud-identification-guide.html",
+        "level": "start"
+      },
+      {
+        "label": "Met Office: Guide to clouds",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds",
+        "level": "start"
+      },
+      {
+        "label": "World Meteorological Organization: Cloud species classification",
+        "url": "https://cloudatlas.wmo.int/en/clouds-species.html",
+        "level": "further"
+      },
+      {
+        "label": "NASA GLOBE Observer: Clouds citizen science guide",
+        "url": "https://observer.globe.gov/do-globe-observer/clouds",
+        "level": "further"
+      },
+      {
+        "label": "Cloud Appreciation Society: Asperitas photography competition winner",
+        "url": "https://cloudappreciationsociety.org/asperitas-winner-announced/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6737,12 +6857,32 @@
     ],
     "resources": [
       {
-        "label": "Stellarium Web",
+        "label": "Stellarium: online star map",
         "url": "https://stellarium-web.org/"
       },
       {
         "label": "r/astronomy",
         "url": "https://www.reddit.com/r/astronomy/"
+      },
+      {
+        "label": "Sky & Telescope: How to Get Started in Backyard Astronomy",
+        "url": "https://skyandtelescope.org/astronomy-resources/stargazing-basics/how-to-start-right-in-astronomy/",
+        "level": "start"
+      },
+      {
+        "label": "NASA Science: Skywatching tips",
+        "url": "https://science.nasa.gov/skywatching/",
+        "level": "start"
+      },
+      {
+        "label": "Sky & Telescope: Stargazing Basics hub",
+        "url": "https://skyandtelescope.org/astronomy-resources/stargazing-basics/",
+        "level": "further"
+      },
+      {
+        "label": "DarkSky International: Dark-sky preservation and resources",
+        "url": "https://darksky.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6811,12 +6951,32 @@
     ],
     "resources": [
       {
-        "label": "Heavens-Above",
+        "label": "Heavens-Above: satellite pass predictions",
         "url": "https://www.heavens-above.com/"
       },
       {
-        "label": "Spot The Station",
+        "label": "NASA: Spot The Station",
         "url": "https://spotthestation.nasa.gov/"
+      },
+      {
+        "label": "The Planetary Society: How to spot the ISS",
+        "url": "https://www.planetary.org/articles/how-to-spot-the-iss",
+        "level": "start"
+      },
+      {
+        "label": "N2YO: real-time satellite tracking and predictions",
+        "url": "https://www.n2yo.com/",
+        "level": "further"
+      },
+      {
+        "label": "CelesTrak: public orbital elements (TLEs) and satellite catalogs",
+        "url": "https://celestrak.org/",
+        "level": "further"
+      },
+      {
+        "label": "Marco Langbroek (SatTrackCam Leiden): amateur optical satellite tracking log",
+        "url": "https://sattrackcam.blogspot.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6885,12 +7045,32 @@
     ],
     "resources": [
       {
-        "label": "CityStrides",
+        "label": "CityStrides: street-completion tracker",
         "url": "https://citystrides.com/"
       },
       {
-        "label": "Wandrer",
+        "label": "Wandrer: road and trail exploration tracker",
         "url": "https://wandrer.earth/"
+      },
+      {
+        "label": "CityStrides: Getting-started overview and platform guide",
+        "url": "https://citystrides.com/about",
+        "level": "start"
+      },
+      {
+        "label": "CityStrides: Community forum",
+        "url": "https://community.citystrides.com/",
+        "level": "further"
+      },
+      {
+        "label": "Rickey Gates: Every Single Street project",
+        "url": "https://www.everysinglestreet.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "CityStrides: 2026 completed cities showcase",
+        "url": "https://citystrides.com/accomplished/2026",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -6965,6 +7145,21 @@
       {
         "label": "Macro photography (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Macro_photography"
+      },
+      {
+        "label": "Photography Life: Guide to Composition in Photography",
+        "url": "https://photographylife.com/composition-in-photography",
+        "level": "start"
+      },
+      {
+        "label": "Sean Tucker: Photography tutorials and philosophy",
+        "url": "https://www.seantucker.photography/tutorials",
+        "level": "further"
+      },
+      {
+        "label": "iPhone Photography Awards (IPPAWARDS): annual winning showcase",
+        "url": "https://ippawards.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -7033,12 +7228,27 @@
     ],
     "resources": [
       {
-        "label": "Woodland Trust Tree ID",
+        "label": "Woodland Trust: British trees guide",
         "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/"
       },
       {
         "label": "r/foraging",
         "url": "https://www.reddit.com/r/foraging/"
+      },
+      {
+        "label": "Woodland Trust: How to Identify Trees simple guide",
+        "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/how-to-identify-trees/",
+        "level": "start"
+      },
+      {
+        "label": "Woodland Trust: A-Z Guide to British Trees",
+        "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/",
+        "level": "further"
+      },
+      {
+        "label": "Botanical Society of Britain & Ireland: Recording resources",
+        "url": "https://bsbi.org/recording/resources",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -7111,8 +7321,33 @@
         "url": "https://www.reddit.com/r/whatsthisrock/"
       },
       {
-        "label": "Mindat Database",
+        "label": "Mindat: mineral and locality database",
         "url": "https://www.mindat.org/"
+      },
+      {
+        "label": "British Geological Survey: Rocks and minerals guide",
+        "url": "https://www.bgs.ac.uk/discovering-geology/rocks-and-minerals/",
+        "level": "start"
+      },
+      {
+        "label": "British Geological Survey: Rock observation resources",
+        "url": "https://www.bgs.ac.uk/discovering-geology/maps-and-resources/rock-observation-resources/",
+        "level": "start"
+      },
+      {
+        "label": "Geology.com: Igneous, metamorphic, and sedimentary rocks guide",
+        "url": "https://geology.com/rocks/",
+        "level": "further"
+      },
+      {
+        "label": "Geology.com: Mineral properties, photos, and descriptions",
+        "url": "https://geology.com/minerals/",
+        "level": "further"
+      },
+      {
+        "label": "British Geological Survey: BGS Geology Viewer (bedrock & superficial maps)",
+        "url": "https://www.bgs.ac.uk/map-viewers/bgs-geology-viewer/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -7132,7 +7367,7 @@
         "UV mineral lamps before mastering basic field texture checks"
       ],
       "starter": [
-        "Fingernail, copper coin, and old butter knife (for quick Mohs hardness checks)",
+        "Fingernail, solid copper coin (not copper-covered steel euro cents), and old butter knife (for quick Mohs hardness checks)",
         "Free local geological bedrock map (e.g., GSI/BGS online viewer) + Mindat"
       ],
       "upgrade": [
@@ -7144,7 +7379,7 @@
     "firstMilestone": "Sort 6 random local pebbles into igneous, sedimentary, or metamorphic buckets using grain crystals, banding, and hardness tests.",
     "nextSteps": [
       "Week 2: Match one local beach or stone wall against your region's bedrock map to check whether cobbles came from local rock or glacial drift.",
-      "Week 3: Run simple Mohs scratch checks (2.5 fingernail, 3.5 coin, 5.5 knife) to separate look-alikes like milky quartz vs. soft calcite.",
+      "Week 3: Run simple Mohs scratch checks (2.5 fingernail, ~3–3.5 solid copper coin, 5.5 knife) to separate look-alikes like milky quartz vs. soft calcite—note that modern 1, 2, and 5 euro cent coins are copper-covered steel, so their core is harder than solid copper.",
       "Week 4: Build a labeled 5-rock pocket reference tray noting luster, grain size, and wet-vs-dry color change (wet pebbles reveal hidden patterns)."
     ]
   },
@@ -7181,12 +7416,27 @@
     ],
     "resources": [
       {
-        "label": "ADS-B Exchange",
+        "label": "ADS-B Exchange: live aircraft radar map",
         "url": "https://globe.adsbexchange.com/"
       },
       {
         "label": "r/Planespotting",
         "url": "https://www.reddit.com/r/Planespotting/"
+      },
+      {
+        "label": "Bellingcat: A Beginner's Guide to Flight Tracking",
+        "url": "https://www.bellingcat.com/resources/how-tos/2019/10/15/a-beginners-guide-to-flight-tracking/",
+        "level": "start"
+      },
+      {
+        "label": "Flightradar24: Aviation explainer series",
+        "url": "https://www.flightradar24.com/blog/category/aviation-explainer-series/",
+        "level": "further"
+      },
+      {
+        "label": "RTL-SDR.com: High-performance ADS-B receiver build guide",
+        "url": "https://www.rtl-sdr.com/a-high-performance-rtl-sdr-ads-b-receiver-build-guide/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -7255,12 +7505,27 @@
     ],
     "resources": [
       {
-        "label": "VesselFinder",
+        "label": "VesselFinder: live AIS vessel tracking",
         "url": "https://www.vesselfinder.com/"
       },
       {
         "label": "r/Ships",
         "url": "https://www.reddit.com/r/Ships/"
+      },
+      {
+        "label": "International Maritime Organization: AIS transponders overview",
+        "url": "https://www.imo.org/en/ourwork/safety/pages/ais.aspx",
+        "level": "start"
+      },
+      {
+        "label": "RTL-SDR.com: Cheap AIS ship tracking tutorial",
+        "url": "https://www.rtl-sdr.com/rtl-sdr-tutorial-cheap-ais-ship-tracking/",
+        "level": "further"
+      },
+      {
+        "label": "Bellingcat: Guide to ship detection from satellite imagery",
+        "url": "https://www.bellingcat.com/resources/2023/05/11/peering-beyond-the-clouds-a-guide-to-bellingcats-ship-detection-tool/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -7329,12 +7594,37 @@
     ],
     "resources": [
       {
-        "label": "OpenTopoMap",
+        "label": "OpenTopoMap: topographic map viewer",
         "url": "https://opentopomap.org/"
       },
       {
         "label": "r/orienteering",
         "url": "https://www.reddit.com/r/orienteering/"
+      },
+      {
+        "label": "British Orienteering: Newcomers guide",
+        "url": "https://www.britishorienteering.org.uk/newcomers_guide",
+        "level": "start"
+      },
+      {
+        "label": "Learn Orienteering: Orienteering Basics",
+        "url": "https://www.learnorienteering.com/Basics.html",
+        "level": "start"
+      },
+      {
+        "label": "Better Orienteering: Beginner and skills hub",
+        "url": "https://betterorienteering.org/beginner/",
+        "level": "further"
+      },
+      {
+        "label": "International Orienteering Federation: Mapping standards",
+        "url": "https://orienteering.sport/iof/mapping/",
+        "level": "further"
+      },
+      {
+        "label": "Learn Orienteering: Attack Points (advanced technique)",
+        "url": "https://www.learnorienteering.com/AdAttackPoints.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -7401,12 +7691,37 @@
     ],
     "resources": [
       {
-        "label": "Atlas Quest",
+        "label": "Atlas Quest: letterboxing community and clues",
         "url": "https://www.atlasquest.com/"
       },
       {
         "label": "r/letterboxing",
         "url": "https://www.reddit.com/r/letterboxing/"
+      },
+      {
+        "label": "Letterboxing North America: FAQ and beginner guide",
+        "url": "https://www.letterboxing.org/faq/faq.html",
+        "level": "start"
+      },
+      {
+        "label": "Atlas Quest: Stamp Carving 101 tutorial",
+        "url": "https://www.atlasquest.com/tutorials/carving/",
+        "level": "further"
+      },
+      {
+        "label": "Atlas Quest: How to Use a Compass",
+        "url": "https://www.atlasquest.com/tutorials/compass/",
+        "level": "further"
+      },
+      {
+        "label": "Atlas Quest: Creating Great Letterboxes",
+        "url": "https://www.atlasquest.com/tutorials/greatboxes/",
+        "level": "advanced"
+      },
+      {
+        "label": "Letterboxing on Dartmoor: original moorland letterboxing site",
+        "url": "https://letterboxingondartmoor.co.uk/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -7481,6 +7796,26 @@
       {
         "label": "Astrophotography (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Astrophotography"
+      },
+      {
+        "label": "NightSkyPix: Smartphone astrophotography beginner guide",
+        "url": "https://nightskypix.com/smartphone-astrophotography/",
+        "level": "start"
+      },
+      {
+        "label": "Lonely Speck: Milky Way and nightscape tutorials",
+        "url": "https://www.lonelyspeck.com/",
+        "level": "further"
+      },
+      {
+        "label": "Sequator: free landscape astrophotography stacking software",
+        "url": "https://sites.google.com/view/sequator/",
+        "level": "further"
+      },
+      {
+        "label": "Siril: advanced astrophotography stacking and processing tutorials",
+        "url": "https://siril.org/tutorials/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15602,7 +15937,7 @@
     "summary": "Check local spring low-tide charts and explore rocky shorelines—spotting beadlet anemones, blennies, barnacles, and sea slugs right in natural rock aquariums.",
     "firstTenMinutes": [
       "Check today's low-tide time for your nearest rocky coast.",
-      "Arrive 45 minutes before dead low tide wearing grippy waterproof shoes.",
+      "Arrive 45 minutes before dead low tide wearing grippy waterproof shoes, watch the incoming tide so you are never cut off, and never turn your back on the sea.",
       "Crouch quietly by a clear rock pool for 2 minutes—tiny fish and shrimp emerge once shadows stop moving."
     ],
     "gear": [
@@ -15610,12 +15945,37 @@
     ],
     "resources": [
       {
-        "label": "iNaturalist Marine Guides",
+        "label": "iNaturalist: community biodiversity platform",
         "url": "https://www.inaturalist.org/"
       },
       {
         "label": "r/TidePooling",
         "url": "https://www.reddit.com/r/TidePooling/"
+      },
+      {
+        "label": "NOAA National Ocean Service: What is a tide pool?",
+        "url": "https://oceanservice.noaa.gov/facts/tide-pool.html",
+        "level": "start"
+      },
+      {
+        "label": "The Rock Pool Project: Guide to rock pooling",
+        "url": "https://www.therockpoolproject.co.uk/blog-posts/the-rock-pool-projects-guide-to-rock-pooling",
+        "level": "start"
+      },
+      {
+        "label": "MarLIN (Marine Life Information Network): species list",
+        "url": "https://www.marlin.ac.uk/species",
+        "level": "further"
+      },
+      {
+        "label": "MarLIN: glossary of marine ecology terms",
+        "url": "https://www.marlin.ac.uk/glossary",
+        "level": "further"
+      },
+      {
+        "label": "MarLIN: MarESA marine sensitivity assessment manual (PDF)",
+        "url": "https://www.marlin.ac.uk/assets/pdf/MarLIN-MarESA-Manual-July2025(1).pdf",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15690,6 +16050,36 @@
       {
         "label": "Tracking (hunting) (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tracking_(hunting)"
+      },
+      {
+        "label": "Discover Wildlife (BBC Wildlife): How to identify animal tracks and trails",
+        "url": "https://www.discoverwildlife.com/how-to/identify-wildlife/how-to-identify-animal-tracks-and-trails",
+        "level": "start"
+      },
+      {
+        "label": "Mammal Society: How to record mammals",
+        "url": "https://mammal.org.uk/how-to-record-mammals",
+        "level": "start"
+      },
+      {
+        "label": "Kim Cabrera: Beartracker's Animal Tracks Den",
+        "url": "https://www.bear-tracker.com/",
+        "level": "further"
+      },
+      {
+        "label": "Dr. Mark Elbroch: animal tracking research and books",
+        "url": "https://markelbroch.com/",
+        "level": "further"
+      },
+      {
+        "label": "CyberTracker Conservation: global tracker evaluation standard",
+        "url": "https://cybertracker.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "Tracker Certification: CyberTracker certifications in North America",
+        "url": "https://trackercertification.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15763,6 +16153,26 @@
       {
         "label": "Sport kite (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Sport_kite"
+      },
+      {
+        "label": "Prism Kites: Kite Flying Basics",
+        "url": "https://prismkites.com/pages/kite-flying-basics",
+        "level": "start"
+      },
+      {
+        "label": "Prism Kites: Way to Fly Training Series (YouTube playlist)",
+        "url": "https://youtube.com/playlist?list=PLuyl1SifkX7ii5JVVePkQvb7GJhaxkaLx",
+        "level": "further"
+      },
+      {
+        "label": "KiteLife: international sport kiting community hub",
+        "url": "https://kitelife.com/",
+        "level": "further"
+      },
+      {
+        "label": "Prism Kites: Kites in Flight showcase (YouTube playlist)",
+        "url": "https://youtube.com/playlist?list=PL6F2B3B7AA9459CEA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15817,7 +16227,7 @@
       "walking",
       "botany"
     ],
-    "summary": "Wet climates host astonishingly diverse mosses and lichens (crustose, foliose, fruticose)—bio-indicators of clean air hiding on every stone wall.",
+    "summary": "Wet climates host astonishingly diverse mosses and lichens (crustose, foliose, fruticose)—bio-indicators of air quality (some species tolerate or thrive on nitrogen pollution, while others need clean air) hiding on every stone wall.",
     "firstTenMinutes": [
       "Stop by one damp stone wall or old tree trunk and count how many distinct moss/lichen textures grow within 30cm.",
       "Notice leafy ('foliose') vs. crusty ('crustose') vs. shrubby ('fruticose') forms.",
@@ -15828,12 +16238,37 @@
     ],
     "resources": [
       {
-        "label": "British Bryological Society Guides",
+        "label": "British and Irish Bryological Society: homepage",
         "url": "https://www.britishbryologicalsociety.org.uk/"
       },
       {
         "label": "r/Lichen",
         "url": "https://www.reddit.com/r/Lichen/"
+      },
+      {
+        "label": "British and Irish Bryological Society: Getting started",
+        "url": "https://www.bibsbryology.org/learning/getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "British Lichen Society: Lichens for Absolute Beginners LABs",
+        "url": "https://britishlichensociety.org.uk/online-zoom/lichens-absolute-beginners-labs",
+        "level": "start"
+      },
+      {
+        "label": "British and Irish Bryological Society: Tips and techniques",
+        "url": "https://www.bibsbryology.org/learning/tips-and-techniques/",
+        "level": "further"
+      },
+      {
+        "label": "British Lichen Society: Twenty Common Lichens",
+        "url": "https://britishlichensociety.org.uk/identification/twenty-common-lichens",
+        "level": "further"
+      },
+      {
+        "label": "British Lichen Society: Studying lichens (spot tests and microscopy)",
+        "url": "https://britishlichensociety.org.uk/learning/studying-lichens",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15900,12 +16335,28 @@
     ],
     "resources": [
       {
-        "label": "World Stone Skimming Championships",
-        "url": "https://www.stoneskimming.com/"
+        "label": "World Stone Skimming Championships: Easdale Island event",
+        "url": "https://www.stoneskimming.com/",
+        "level": "advanced"
       },
       {
         "label": "Stone skipping (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Stone_skipping"
+      },
+      {
+        "label": "The Art of Manliness: How to Skip a Stone illustrated guide",
+        "url": "https://www.artofmanliness.com/skills/just-for-fun/how-to-skip-a-stone-an-illustrated-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Clanet, Hersen & Bocquet (Nature, 2004): Secrets of successful stone-skipping",
+        "url": "https://www.nature.com/articles/427029a",
+        "level": "further"
+      },
+      {
+        "label": "Guinness World Records: Kurt Steiner's 88-skip world record",
+        "url": "https://www.guinnessworldrecords.com/world-records/most-skips-of-a-skimming-stone",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15971,12 +16422,28 @@
     ],
     "resources": [
       {
-        "label": "Atmospheric Optics Guide",
-        "url": "https://atoptics.co.uk/"
+        "label": "timeanddate: sunrise and sunset calculator",
+        "url": "https://www.timeanddate.com/sun/"
       },
       {
-        "label": "TimeAndDate Sun Calc",
-        "url": "https://www.timeanddate.com/sun/"
+        "label": "Les Cowley (Atmospheric Optics): Rays and Shadows guide",
+        "url": "https://www.atoptics.org.uk/rayshad.htm",
+        "level": "start"
+      },
+      {
+        "label": "Les Cowley (Atmospheric Optics): Earth's Shadow and Belt of Venus",
+        "url": "https://www.atoptics.org.uk/atoptics/earshad.htm",
+        "level": "start"
+      },
+      {
+        "label": "Les Cowley (Atmospheric Optics): Green flash guide",
+        "url": "https://www.atoptics.org.uk/atoptics/gf1.htm",
+        "level": "further"
+      },
+      {
+        "label": "Les Cowley (Atmospheric Optics): Optics Picture of the Day archive",
+        "url": "https://www.atoptics.org.uk/tfarc.htm",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16006,7 +16473,7 @@
     "firstMilestone": "Catch the pink 'Belt of Venus' arch opposite the setting sun and log two horizon photos from the exact same spot one week apart",
     "nextSteps": [
       "Week 2: Watch the afterglow window 15–25 minutes after the sun vanishes — notice how high cirrus clouds light up brightest last.",
-      "Week 3: Check a low-humidity morning forecast to spot crisp crepuscular rays or a subtle horizon green flash near flat water.",
+      "Week 3: On a clear morning or evening over a flat horizon, watch for crepuscular rays or—just as the sun's upper rim appears or vanishes—a fleeting green flash.",
       "Week 4: Pick a landmark on your horizon (tree, spire, ridge) and measure roughly how many sun-widths the sunset shifted over the month."
     ]
   },
@@ -20764,7 +21231,7 @@
       "outdoors",
       "observation"
     ],
-    "summary": "Read live solar wind speed, IMF Bz polarity, and Kp forecasts to predict geomagnetic storms, then head north to a dark horizon when substorms hit. Even faint displays pop vividly on a 3–8 second phone exposure.",
+    "summary": "Read live solar wind speed, IMF Bz polarity, and Kp forecasts to predict geomagnetic storms, then head toward the poleward dark horizon (north in the Northern Hemisphere, south in the Southern Hemisphere) when substorms hit. Even faint displays pop vividly on a 3–8 second phone exposure.",
     "firstTenMinutes": [
       "Open NOAA's Space Weather Prediction Center or SpaceWeatherLive to check current Kp index and the 3-day aurora forecast.",
       "Learn what a negative Bz value means (southward magnetic field lets solar wind couple into Earth's magnetosphere).",
@@ -20776,12 +21243,37 @@
     ],
     "resources": [
       {
-        "label": "NOAA Space Weather",
+        "label": "NOAA Space Weather Prediction Center: live forecasts",
         "url": "https://www.swpc.noaa.gov/"
       },
       {
-        "label": "SpaceWeatherLive",
+        "label": "SpaceWeatherLive: real-time auroral data",
         "url": "https://www.spaceweatherlive.com/"
+      },
+      {
+        "label": "NOAA Space Weather Prediction Center: Aurora phenomenon guide",
+        "url": "https://www.spaceweather.gov/phenomena/aurora",
+        "level": "start"
+      },
+      {
+        "label": "SpaceWeatherLive: Understanding the Kp-index",
+        "url": "https://www.spaceweatherlive.com/en/help/the-kp-index.html",
+        "level": "start"
+      },
+      {
+        "label": "SpaceWeatherLive: The Interplanetary Magnetic Field (IMF)",
+        "url": "https://www.spaceweatherlive.com/en/help/the-interplanetary-magnetic-field-imf.html",
+        "level": "further"
+      },
+      {
+        "label": "University of Alaska Fairbanks Geophysical Institute: Aurora Forecast",
+        "url": "https://www.gi.alaska.edu/monitors/aurora-forecast",
+        "level": "further"
+      },
+      {
+        "label": "SpaceWeatherLive: Halloween 2003 vs. May 2024 G5 solar storms analysis",
+        "url": "https://www.spaceweatherlive.com/en/news/view/544/20240517-let-s-compare-halloween-2003-vs-may-2024-solar-storms.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -20850,12 +21342,32 @@
     ],
     "resources": [
       {
-        "label": "American Battlefield Trust",
+        "label": "American Battlefield Trust: preservation and learning hub",
         "url": "https://www.battlefields.org/"
       },
       {
         "label": "Battlefield Archaeology (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Battlefield_archaeology"
+      },
+      {
+        "label": "American Battlefield Trust: Learn hub (battle summaries and maps)",
+        "url": "https://www.battlefields.org/learn",
+        "level": "start"
+      },
+      {
+        "label": "The Battlefields Trust (UK): Resource centre",
+        "url": "https://www.battlefieldstrust.com/resource-centre/",
+        "level": "start"
+      },
+      {
+        "label": "The Guild of Battlefield Guides: professional guiding community",
+        "url": "https://www.gbg-international.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Battlefields Trust (UK): Battlefield investigation policy and guidance",
+        "url": "https://www.battlefieldstrust.com/page228.asp",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21100,12 +21612,39 @@
     ],
     "resources": [
       {
-        "label": "NASA Eclipses",
-        "url": "https://science.nasa.gov/eclipses/"
+        "label": "NASA: Eclipses portal and guides",
+        "url": "https://science.nasa.gov/eclipses/",
+        "level": "start"
       },
       {
-        "label": "EclipseWise",
-        "url": "https://eclipsewise.com/"
+        "label": "American Astronomical Society: How and why solar eclipses happen",
+        "url": "https://eclipse.aas.org/eclipse-basics/how-why",
+        "level": "start"
+      },
+      {
+        "label": "EclipseWise (Fred Espenak): Solar and lunar eclipse predictions",
+        "url": "https://eclipsewise.com/",
+        "level": "further"
+      },
+      {
+        "label": "Eclipsophile (Jay Anderson): Eclipse climatology and weather guides",
+        "url": "https://eclipsophile.com/",
+        "level": "further"
+      },
+      {
+        "label": "American Astronomical Society: How to shoot solar eclipse images and videos",
+        "url": "https://eclipse.aas.org/imaging-video/images-videos",
+        "level": "further"
+      },
+      {
+        "label": "Alan Dyer (via Kalamazoo Astronomical Society): How to photograph the eclipse",
+        "url": "https://www.youtube.com/watch?v=1EMnVvOmEIo",
+        "level": "advanced"
+      },
+      {
+        "label": "Fred Espenak (via Kalamazoo Astronomical Society): Experiencing totality lecture",
+        "url": "https://www.youtube.com/watch?v=lkPEMv7M05U",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21174,8 +21713,29 @@
     ],
     "resources": [
       {
-        "label": "iNaturalist",
-        "url": "https://www.inaturalist.org/"
+        "label": "Amateur Entomologists' Society: Become an entomologist starter guide",
+        "url": "https://www.amentsoc.org/insects/getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "Amateur Entomologists' Society: Insect identification guide",
+        "url": "https://www.amentsoc.org/insects/what-bug-is-this/",
+        "level": "start"
+      },
+      {
+        "label": "iNaturalist: Citizen-science species observation and ID network",
+        "url": "https://www.inaturalist.org/",
+        "level": "further"
+      },
+      {
+        "label": "Royal Entomological Society: Understanding insects guide",
+        "url": "https://www.royensoc.co.uk/understanding-insects/",
+        "level": "further"
+      },
+      {
+        "label": "Royal Entomological Society: Verrall Lecture 2025",
+        "url": "https://www.youtube.com/watch?v=JxLBvxyb1Z0",
+        "level": "advanced"
       },
       {
         "label": "r/Entomology",
@@ -21413,6 +21973,31 @@
     ],
     "resources": [
       {
+        "label": "UK Fossils: Beginner fossil hunting guides",
+        "url": "https://ukfossils.co.uk/category/guides/",
+        "level": "start"
+      },
+      {
+        "label": "UK Fossils: Fossil hunting at Charmouth walkthrough",
+        "url": "https://www.youtube.com/watch?v=8gmELb_qKII",
+        "level": "start"
+      },
+      {
+        "label": "Paleontological Research Institution: Digital Encyclopedia of Ancient Life",
+        "url": "https://www.digitalatlasofancientlife.org/learn/",
+        "level": "further"
+      },
+      {
+        "label": "Palaeontological Association: Field guides to fossils",
+        "url": "https://palass.org/publications/field-guides-fossils",
+        "level": "further"
+      },
+      {
+        "label": "Yorkshire Fossils: Three days discovering 185-million-year-old fossils",
+        "url": "https://www.youtube.com/watch?v=GYVb2ZyZn00",
+        "level": "advanced"
+      },
+      {
         "label": "Fossil Collecting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Fossil_collecting"
       },
@@ -21579,7 +22164,27 @@
     ],
     "resources": [
       {
-        "label": "Find a Grave",
+        "label": "Caitlin Doughty (Ask a Mortician): Guide to gravestone symbols and iconography",
+        "url": "https://www.youtube.com/watch?v=PxbsutBFmsE",
+        "level": "start"
+      },
+      {
+        "label": "National Trust for Historic Preservation: Investigating, documenting, and preserving gravesites",
+        "url": "https://www.youtube.com/watch?v=GJ8xCdyjtC0",
+        "level": "start"
+      },
+      {
+        "label": "U.S. National Park Service: Preservation Brief 48 — Preserving grave markers",
+        "url": "https://www.nps.gov/orgs/1739/upload/preservation-brief-48-grave-markers.pdf",
+        "level": "further"
+      },
+      {
+        "label": "National Park Service (NCPTT): Cemetery conservation technical video series",
+        "url": "https://www.nps.gov/subjects/ncptt/cemetery-conservation-videos.htm",
+        "level": "advanced"
+      },
+      {
+        "label": "Find a Grave: Cemetery records and memorial database",
         "url": "https://www.findagrave.com/"
       },
       {
@@ -21841,12 +22446,37 @@
     ],
     "resources": [
       {
-        "label": "Industrial Archaeology (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Industrial_archaeology"
+        "label": "Chris Fleet (National Library of Scotland): How to use historic maps for land research",
+        "url": "https://www.youtube.com/watch?v=I_U4v4S03kA",
+        "level": "start"
       },
       {
-        "label": "Historic England",
+        "label": "Historic England: Understanding Historic Buildings — A Guide to Good Recording Practice",
+        "url": "https://historicengland.org.uk/images-books/publications/understanding-historic-buildings/",
+        "level": "further"
+      },
+      {
+        "label": "Association for Industrial Archaeology: Industrial Archaeology Review journal",
+        "url": "https://industrial-archaeology.org/publications/ia-review/",
+        "level": "further"
+      },
+      {
+        "label": "Association for Industrial Archaeology: Recent award-winning projects",
+        "url": "https://industrial-archaeology.org/aia-awards/recent-winners/",
+        "level": "advanced"
+      },
+      {
+        "label": "Historic England: Aerial Archaeology Mapping Explorer",
+        "url": "https://historicengland.org.uk/research/results/aerial-archaeology-mapping-explorer/",
+        "level": "advanced"
+      },
+      {
+        "label": "Historic England: National heritage agency",
         "url": "https://historicengland.org.uk/"
+      },
+      {
+        "label": "Industrial Archaeology (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Industrial_archaeology"
       }
     ],
     "related": [
@@ -22162,7 +22792,7 @@
       "outdoors",
       "science"
     ],
-    "summary": "Learn to distinguish true fusion-crusted space rocks from everyday slag ('meteorwrongs'), or start right at home by sweeping a strong magnet along dry roof-gutter sediment to recover microscopic micrometeorites under a loupe.",
+    "summary": "Learn to distinguish true fusion-crusted space rocks from everyday slag ('meteorwrongs'), or start right at home by sweeping a strong magnet along dry roof-gutter sediment to recover microscopic micrometeorites (typically 0.2–0.4 mm) for inspection under a microscope.",
     "firstTenMinutes": [
       "Read the quick 'meteorwrong' checklist (vesicles/bubbles usually mean volcanic rock or industrial slag, not meteorite).",
       "Sweep a strong magnet inside a plastic bag through dry rooftop gutter dust into a clean white tray.",
@@ -22174,6 +22804,36 @@
       "White sorting tray"
     ],
     "resources": [
+      {
+        "label": "Washington University in St. Louis (Randy Korotev): Meteorite self-test checklist",
+        "url": "https://sites.wustl.edu/meteoritesite/items/self-test-check-list/",
+        "level": "start"
+      },
+      {
+        "label": "Verge Science: How to find tiny urban micrometeorites",
+        "url": "https://www.youtube.com/watch?v=9q3uNcJh4pc",
+        "level": "start"
+      },
+      {
+        "label": "Washington University in St. Louis (Randy Korotev): Meteorite identification guide",
+        "url": "https://sites.wustl.edu/meteoritesite/identification/",
+        "level": "further"
+      },
+      {
+        "label": "Washington University in St. Louis: Meteorwrongs gallery",
+        "url": "https://sites.wustl.edu/meteoritesite/items/meteowrongs/",
+        "level": "further"
+      },
+      {
+        "label": "Institute of Space Sciences / Jon Larsen: Urban cosmic dust discovery lecture",
+        "url": "https://www.youtube.com/watch?v=y22KEbHRZRg",
+        "level": "advanced"
+      },
+      {
+        "label": "Matthew Genge & Jon Larsen: A conversation on micrometeorites",
+        "url": "https://www.youtube.com/watch?v=5djALwPJmM8",
+        "level": "advanced"
+      },
       {
         "label": "Meteorite Hunting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Meteorite_hunting"
@@ -22192,7 +22852,7 @@
     "costBreakdown": {
       "startup": "€15–25",
       "monthly": "€0",
-      "note": "A neodymium magnet, zip bags, and a 10×–20× loupe cover gutter micrometeorite hunting completely."
+      "note": "A neodymium magnet and zip bags handle collection; because micrometeorites are typically 0.2–0.4 mm, plan on a microscope rather than just a 10×–20× loupe to inspect and sort candidates."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -22912,7 +23572,7 @@
       "observation",
       "safety"
     ],
-    "summary": "Observe shifting sunspot groups and solar granulation in daylight using ONLY certified ISO 12312-2 solar eclipse viewers or full-aperture front-mounted ISO 12312-2/solar-film filters on optics—never look at the Sun unfiltered or use screw-in eyepiece filters, which can crack and cause instant permanent eye damage.",
+    "summary": "Observe shifting sunspot groups and solar granulation in daylight using ONLY certified ISO 12312-2 solar eclipse viewers for naked-eye viewing, or purpose-made full-aperture front-mounted solar filters (metal-on-glass, aluminized polyester film, or black polymer) on optics—never look at the Sun unfiltered or use screw-in eyepiece filters, which can crack and cause instant permanent eye damage.",
     "firstTenMinutes": [
       "Read the AAS solar eye-safety checklist: inspect any certified ISO 12312-2 filter against a bright lamp for pinholes or creases before every use.",
       "Start completely risk-free by projecting the Sun onto white paper through a tiny pinhole in cardboard—never look directly through optics without a front-mounted certified solar filter.",
@@ -22925,11 +23585,37 @@
     ],
     "resources": [
       {
-        "label": "AAS Eye Safety",
-        "url": "https://eclipse.aas.org/eye-safety"
+        "label": "American Astronomical Society: Safe solar viewing guide",
+        "url": "https://eclipse.aas.org/eye-safety",
+        "level": "start"
       },
       {
-        "label": "NASA SOHO",
+        "label": "Sky & Telescope: Safe solar observing guide",
+        "url": "https://skyandtelescope.org/stargazing-and-observing/celestial-objects-to-watch/safe-solar-observing/",
+        "level": "start"
+      },
+      {
+        "label": "American Astronomical Society: Solar filters for telescopes, binoculars, and cameras",
+        "url": "https://eclipse.aas.org/eye-safety/optics-filters",
+        "level": "further"
+      },
+      {
+        "label": "British Astronomical Association: Solar Section observing hub",
+        "url": "https://britastro.org/section_information_/solar-section-overview",
+        "level": "further"
+      },
+      {
+        "label": "Sky & Telescope: Ultimate observer's guide to the H-alpha Sun",
+        "url": "https://skyandtelescope.org/stargazing-and-observing/guide-to-observing-the-sun-in-h-alpha092321050923/",
+        "level": "advanced"
+      },
+      {
+        "label": "David Dayag: Observing the Sun in H-alpha through a telescope",
+        "url": "https://www.youtube.com/watch?v=pc0N80Fijvw",
+        "level": "advanced"
+      },
+      {
+        "label": "NASA / ESA: Solar and Heliospheric Observatory (SOHO) live solar data",
         "url": "https://soho.nascom.nasa.gov/"
       }
     ],
@@ -22942,7 +23628,7 @@
     "costBreakdown": {
       "startup": "€100–140",
       "monthly": "€0",
-      "note": "Budget for a certified ISO 12312-2/Baader AstroSolar front-mounted full-aperture filter plus a small starter refractor or solar binoculars (never buy uncertified filters)."
+      "note": "Budget for a reputable purpose-made front-mounted full-aperture solar filter (such as Baader AstroSolar film, black polymer, or metal-on-glass) plus a small starter refractor or solar binoculars (never buy uncertified filters)."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -23100,11 +23786,37 @@
     ],
     "resources": [
       {
-        "label": "NOAA SKYWARN",
-        "url": "https://www.weather.gov/skywarn/"
+        "label": "NOAA / NWS: SKYWARN storm spotter program",
+        "url": "https://www.weather.gov/skywarn/",
+        "level": "start"
       },
       {
-        "label": "NOAA Storm Prediction Center",
+        "label": "NOAA National Severe Storms Laboratory: Severe Weather 101",
+        "url": "https://www.nssl.noaa.gov/education/svrwx101/",
+        "level": "start"
+      },
+      {
+        "label": "NWS Pittsburgh: Basic SKYWARN spotter training, Part 1",
+        "url": "https://www.youtube.com/watch?v=6kQhrih06ww",
+        "level": "start"
+      },
+      {
+        "label": "NOAA / NWS: Storm spotter's field guide",
+        "url": "https://www.weather.gov/spotterguide/",
+        "level": "further"
+      },
+      {
+        "label": "NOAA Storm Prediction Center: Tornado FAQ",
+        "url": "https://www.spc.noaa.gov/faq/tornado/",
+        "level": "further"
+      },
+      {
+        "label": "Skip Talbot: Storm Spotting Secrets lecture",
+        "url": "https://www.youtube.com/watch?v=bq0-QXXtOro",
+        "level": "advanced"
+      },
+      {
+        "label": "NOAA / NWS: Storm Prediction Center outlooks and products",
         "url": "https://www.spc.noaa.gov/"
       }
     ],
@@ -23126,7 +23838,7 @@
       ],
       "starter": [
         "Free radar/outlook bookmarks (SPC, Met Office, or regional weather service)",
-        "Clear covered window or porch view strictly inside lightning-safe range"
+        "Indoor view well away from windows, doors, and porches while a thunderstorm is within earshot"
       ],
       "upgrade": [
         "One-time radar app (e.g., RadarScope, ~€10) showing base reflectivity, correlation coefficient, and storm-relative velocity",
@@ -23138,7 +23850,7 @@
     "nextSteps": [
       "Week 2: Learn to separate straight-line gust fronts (shelf clouds) from rotating storm bases (wall clouds, inflow notches) using official training case studies.",
       "Week 3: Track a thunderstorm's 30-minute lifecycle across both base reflectivity and Doppler velocity scans to spot inbound/outbound wind shifts.",
-      "Week 4: Log a personal '30-30 lightning safety' protocol and build a saved checklist of three regional weather links (outlook, radar, surface winds/dewpoints)."
+      "Week 4: Log a personal lightning safety protocol (if you hear thunder, move immediately to safe shelter and stay at least 30 minutes after the last thunder) and build a saved checklist of three regional weather links (outlook, radar, surface winds/dewpoints)."
     ]
   },
   {
@@ -23863,12 +24575,37 @@
     ],
     "resources": [
       {
-        "label": "Shinrin-yoku (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Shinrin-yoku"
+        "label": "Forestry England: Beginner's guide to forest bathing",
+        "url": "https://www.forestryengland.uk/blog/forest-bathing",
+        "level": "start"
       },
       {
-        "label": "iNaturalist",
+        "label": "Association of Nature and Forest Therapy: Forest therapy hub and guide training",
+        "url": "https://anft.earth/",
+        "level": "further"
+      },
+      {
+        "label": "Dr. Qing Li (via Penguin Books UK): The art and science of forest bathing",
+        "url": "https://www.youtube.com/watch?v=12CCjoixpkA",
+        "level": "further"
+      },
+      {
+        "label": "Florence Williams (TEDxNavesink): Making spaces of awe and restoration",
+        "url": "https://www.youtube.com/watch?v=bmmnEJ4rtCI",
+        "level": "advanced"
+      },
+      {
+        "label": "Ronna Schneberger (TEDxCanmore): Those who are nature-wise",
+        "url": "https://www.youtube.com/watch?v=kYNpQu0jIyE",
+        "level": "advanced"
+      },
+      {
+        "label": "iNaturalist: Citizen-science species observation and ID network",
         "url": "https://www.inaturalist.org/"
+      },
+      {
+        "label": "Shinrin-yoku (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shinrin-yoku"
       }
     ],
     "related": [
@@ -24973,16 +25710,41 @@
     ],
     "resources": [
       {
+        "label": "NHS: Walking for health beginner guide",
+        "url": "https://www.nhs.uk/live-well/exercise/walking-for-health/",
+        "level": "start"
+      },
+      {
+        "label": "The Ramblers: UK walking groups and route guides",
+        "url": "https://www.ramblers.org.uk/go-walking",
+        "level": "further"
+      },
+      {
+        "label": "British Heart Foundation: Walking for heart health hub",
+        "url": "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/walking",
+        "level": "further"
+      },
+      {
+        "label": "Prof. Shane O'Mara (Trinity College Dublin): Walk the Talk lecture",
+        "url": "https://www.youtube.com/watch?v=fIs0KAwRd6s",
+        "level": "advanced"
+      },
+      {
+        "label": "Prof. Shane O'Mara (Dr. Rangan Chatterjee): The neuroscience of walking",
+        "url": "https://www.youtube.com/watch?v=q3HVUCP4crI",
+        "level": "advanced"
+      },
+      {
+        "label": "AllTrails: Trail maps and walking route directory",
+        "url": "https://www.alltrails.com/"
+      },
+      {
         "label": "Walking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Walking"
       },
       {
         "label": "r/walking",
         "url": "https://www.reddit.com/r/walking/"
-      },
-      {
-        "label": "AllTrails",
-        "url": "https://www.alltrails.com/"
       },
       {
         "label": "r/hiking",
@@ -25329,6 +26091,36 @@
       "Fireproof grate or tripod (where permitted)"
     ],
     "resources": [
+      {
+        "label": "Cowboy Kent Rollins: Ultimate beginner's guide to Dutch oven cooking",
+        "url": "https://www.youtube.com/watch?v=FnLHDBO1jqE",
+        "level": "start"
+      },
+      {
+        "label": "Leave No Trace: Minimizing campfire impacts",
+        "url": "https://lnt.org/why/7-principles/minimize-campfire-impacts/",
+        "level": "start"
+      },
+      {
+        "label": "Lodge Cast Iron: Camp Dutch oven coal temperature guide",
+        "url": "https://www.lodgecastiron.com/blogs/story/how-many-coals-use-when-cooking-with-a-camp-dutch-oven",
+        "level": "further"
+      },
+      {
+        "label": "Townsends: Historical Dutch oven cooking guide",
+        "url": "https://www.townsends.us/blogs/blog/dutch-ovens",
+        "level": "further"
+      },
+      {
+        "label": "Francis Mallmann (PBS Food / The Mind of a Chef): Open-fire cooking methods",
+        "url": "https://www.youtube.com/watch?v=ZUWIZABxYoE",
+        "level": "advanced"
+      },
+      {
+        "label": "Townsends: 1780s Dutch oven pot roast",
+        "url": "https://www.youtube.com/watch?v=oAVdpC7hiDU",
+        "level": "advanced"
+      },
       {
         "label": "r/CampfireCooking",
         "url": "https://www.reddit.com/r/CampfireCooking/"
@@ -31014,7 +31806,27 @@
     ],
     "resources": [
       {
-        "label": "SHA Historic Bottle Guide",
+        "label": "Society for Historical Archaeology (Bill Lindsey): Bottle dating guide",
+        "url": "https://bottleinfo.historicbottles.com/dating.htm",
+        "level": "start"
+      },
+      {
+        "label": "Society for Historical Archaeology (Bill Lindsey): Bottle dating examples",
+        "url": "https://bottleinfo.historicbottles.com/examples.htm",
+        "level": "start"
+      },
+      {
+        "label": "Federation of Historical Bottle Collectors: Clubs, shows, and research hub",
+        "url": "https://fohbc.org/",
+        "level": "further"
+      },
+      {
+        "label": "Federation of Historical Bottle Collectors: Virtual Museum of Historical Bottles and Glass",
+        "url": "https://fohbcvirtualmuseum.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "Society for Historical Archaeology: Historic Glass Bottle portal",
         "url": "https://sha.org/bottle/"
       },
       {
@@ -31262,6 +32074,36 @@
     ],
     "resources": [
       {
+        "label": "English Heritage: A mini guide to medieval castles",
+        "url": "https://www.youtube.com/watch?v=RXXDThkJ3Ew",
+        "level": "start"
+      },
+      {
+        "label": "English Heritage: How to spot a castle hiding in plain sight",
+        "url": "https://www.english-heritage.org.uk/visit/inspire-me/blog/blog-posts/how-to-spot-a-castle-hiding-in-plain-sight/",
+        "level": "start"
+      },
+      {
+        "label": "English Heritage: Castles through time guide",
+        "url": "https://www.english-heritage.org.uk/castles/castles-through-time/",
+        "level": "further"
+      },
+      {
+        "label": "Historic Environment Scotland: Learning resources",
+        "url": "https://www.historicenvironment.scot/learn/learning-resources-and-visits/",
+        "level": "further"
+      },
+      {
+        "label": "Prof. Simon Thurley (Gresham College): War halls and royal houses lecture",
+        "url": "https://www.youtube.com/watch?v=SSAy5WAaUU0",
+        "level": "advanced"
+      },
+      {
+        "label": "William Wyeth (English Heritage / Surrey Archaeological Society): New thinking on English castles",
+        "url": "https://www.youtube.com/watch?v=eOJntW0dkOo",
+        "level": "advanced"
+      },
+      {
         "label": "Castle (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Castle"
       },
@@ -31341,7 +32183,22 @@
     ],
     "resources": [
       {
-        "label": "Roller Coaster DataBase",
+        "label": "Coaster Bot: How to become a roller coaster enthusiast",
+        "url": "https://coasterbot.com/blog/2020/12/18/how-to-become-a-roller-coaster-enthusiast",
+        "level": "start"
+      },
+      {
+        "label": "American Coaster Enthusiasts: Membership, events, and magazine",
+        "url": "https://www.ridewithace.com/membership/join",
+        "level": "further"
+      },
+      {
+        "label": "ElToroRyan: Problematic Roller Coasters — Son of Beast engineering analysis",
+        "url": "https://www.youtube.com/watch?v=IifdsfniFS0",
+        "level": "advanced"
+      },
+      {
+        "label": "Roller Coaster DataBase (RCDB): Global coaster encyclopedia",
         "url": "https://rcdb.com/"
       },
       {
@@ -32171,6 +33028,36 @@
     ],
     "resources": [
       {
+        "label": "Football Ultras: The ultimate football groundhopping guide",
+        "url": "https://www.youtube.com/watch?v=JoTfMdLQcMc",
+        "level": "start"
+      },
+      {
+        "label": "Football Ground Guide: Matchday guides to 500+ grounds",
+        "url": "https://footballgroundguide.com/",
+        "level": "further"
+      },
+      {
+        "label": "Football Ground Map: Stadium tracking map and database",
+        "url": "https://www.footballgroundmap.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Non-League Football Paper: Grassroots match coverage",
+        "url": "https://www.thenonleaguefootballpaper.com/",
+        "level": "further"
+      },
+      {
+        "label": "Groundhopper Soccer Guides: Doing the 92 write-up",
+        "url": "https://groundhopperguides.com/doing-the-92-the-homestretch/",
+        "level": "advanced"
+      },
+      {
+        "label": "Groundhopper Soccer Guides: This American Did the 92 in England",
+        "url": "https://www.youtube.com/watch?v=Le-8lIviO7M",
+        "level": "advanced"
+      },
+      {
         "label": "Groundhopping (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Groundhopping"
       },
@@ -32328,6 +33215,36 @@
       "Heavy-duty bucket"
     ],
     "resources": [
+      {
+        "label": "First4Magnets: Essential magnet fishing tips for beginners",
+        "url": "https://www.first4magnets.com/blog/magnet-fishing-tips-for-beginners/",
+        "level": "start"
+      },
+      {
+        "label": "Brute Magnetics: Magnet fishing tips and safety",
+        "url": "https://brutemagnetics.com/pages/tips-tricks",
+        "level": "start"
+      },
+      {
+        "label": "Clean Rivers Trust: Practical magnet fishing advice and rules",
+        "url": "https://www.cleanriverstrust.co.uk/practical-magnet-fishing-advice/",
+        "level": "further"
+      },
+      {
+        "label": "Magnetar: UK magnet fishing laws guide",
+        "url": "https://magnetarmagnets.com/magnet-fishing-laws-in-the-uk-2026-where-is-magnet-fishing-allowed/",
+        "level": "further"
+      },
+      {
+        "label": "Smithsonian Magazine: 1,000-year-old Viking sword recovered by magnet fishers",
+        "url": "https://www.smithsonianmag.com/smart-news/1000-year-old-viking-sword-emerges-from-english-river-180983936/",
+        "level": "advanced"
+      },
+      {
+        "label": "Atlas Obscura: Magnet fishing documentary short",
+        "url": "https://www.atlasobscura.com/videos/atlas-tries-magnet-fishing",
+        "level": "advanced"
+      },
       {
         "label": "Magnet fishing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Magnet_fishing"
@@ -32873,12 +33790,37 @@
     ],
     "resources": [
       {
-        "label": "Mudlark (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Mudlark"
+        "label": "Thames Explorer Trust: Guided Thames foreshore walks and education",
+        "url": "https://thames-explorer.org.uk/",
+        "level": "start"
       },
       {
-        "label": "PLA Thames Foreshore Permits",
+        "label": "Portable Antiquities Scheme: UK archaeological finds recording hub",
+        "url": "https://finds.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "MOLA: Thames Discovery Programme",
+        "url": "https://www.mola.org.uk/tdp",
+        "level": "further"
+      },
+      {
+        "label": "Lara Maiklem (Talks at Google): Lost and found on the River Thames",
+        "url": "https://www.youtube.com/watch?v=uvF7_0Yfbbw",
+        "level": "advanced"
+      },
+      {
+        "label": "Nicola White (Tideline Art): Thames mudlarking mysteries and research",
+        "url": "https://www.youtube.com/watch?v=mfBwICftsAg",
+        "level": "advanced"
+      },
+      {
+        "label": "Port of London Authority: Thames foreshore permits and rules",
         "url": "https://pla.co.uk/thames-foreshore-permits"
+      },
+      {
+        "label": "Mudlark (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mudlark"
       }
     ],
     "related": [
@@ -36227,12 +37169,47 @@
     ],
     "resources": [
       {
-        "label": "Dry stone (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Dry_stone"
+        "label": "DRY STONE TV: How to build a dry stone wall, Part 1 — Laying the foundation",
+        "url": "https://www.youtube.com/watch?v=2EP_49vNFYY",
+        "level": "start"
       },
       {
-        "label": "Dry Stone Walling Association",
+        "label": "DRY STONE TV: How to build a dry stone wall — Batter frames",
+        "url": "https://www.youtube.com/watch?v=0ljfK0gZmbo",
+        "level": "start"
+      },
+      {
+        "label": "Dry Stone Walling Association: Beginner training courses",
+        "url": "https://www.dswa.org.uk/training-education/beginner-training-courses/",
+        "level": "further"
+      },
+      {
+        "label": "Dry Stone Walling Association: Craft Certification Scheme",
+        "url": "https://www.dswa.org.uk/training-education/craft-certification-scheme/",
+        "level": "further"
+      },
+      {
+        "label": "Brian Post: Setting up batter boards for dry stone walls",
+        "url": "https://www.youtube.com/watch?v=QjheyzrNd1k",
+        "level": "further"
+      },
+      {
+        "label": "Dry Stone Walling Association: Pinnacle Awards showcase",
+        "url": "https://www.dswa.org.uk/pinnacle-awards/",
+        "level": "advanced"
+      },
+      {
+        "label": "DRY STONE TV: Dry Stone Legends — Sean Adcock BEM",
+        "url": "https://www.youtube.com/watch?v=nGedCxi1rhs",
+        "level": "advanced"
+      },
+      {
+        "label": "Dry Stone Walling Association: UK craft body",
         "url": "https://www.dswa.org.uk/"
+      },
+      {
+        "label": "Dry stone (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dry_stone"
       }
     ],
     "related": [
@@ -36442,6 +37419,26 @@
       "Safety glasses, leather leg pad/gloves, bopper/pressure flaker & rock (~€30)"
     ],
     "resources": [
+      {
+        "label": "HuntPrimitive (Ryan Gill): Flintknapping beginner fundamentals",
+        "url": "https://www.youtube.com/watch?v=MeHuycZFsg8",
+        "level": "start"
+      },
+      {
+        "label": "HuntPrimitive (Ryan Gill): Step-by-step arrowhead breakdown for beginners",
+        "url": "https://www.youtube.com/watch?v=W5u4ttosEmM",
+        "level": "start"
+      },
+      {
+        "label": "University of Idaho Library (Don Crabtree): An Introduction to Flintworking",
+        "url": "https://www.lib.uidaho.edu/digital/crabtree/items/ce_731_item7.html",
+        "level": "further"
+      },
+      {
+        "label": "Idaho Museum of Natural History (Don Crabtree): The Flintworker archival film",
+        "url": "https://www.youtube.com/watch?v=Th7vmgYqhqU",
+        "level": "advanced"
+      },
       {
         "label": "Knapping (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Knapping"
@@ -38581,6 +39578,31 @@
       "Plain paper sheets & heavy books you already own"
     ],
     "resources": [
+      {
+        "label": "Natural History Museum: How to press flowers",
+        "url": "https://www.youtube.com/watch?v=vHudu3Co65g",
+        "level": "start"
+      },
+      {
+        "label": "Smithsonian National Museum of Natural History: How to build a plant press",
+        "url": "https://www.youtube.com/watch?v=_IJZAalKfL4",
+        "level": "start"
+      },
+      {
+        "label": "Natural History Museum & Lincolnshire Wildlife Trust: How to mount plants for herbaria",
+        "url": "https://www.youtube.com/watch?v=oJ7RVF8Wv8k",
+        "level": "further"
+      },
+      {
+        "label": "Royal Botanic Gardens, Kew: The Herbarium scientific collection",
+        "url": "https://www.kew.org/science/collections-and-resources/collections/herbarium",
+        "level": "advanced"
+      },
+      {
+        "label": "Royal Botanic Gardens, Kew: Inside the Herbarium",
+        "url": "https://www.youtube.com/watch?v=u_x15hIPgME",
+        "level": "advanced"
+      },
       {
         "label": "Pressed flower craft (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Pressed_flower_craft"
@@ -41839,6 +42861,41 @@
     ],
     "resources": [
       {
+        "label": "FAA: TRUST recreational drone safety test",
+        "url": "https://www.faa.gov/uas/recreational_flyers/knowledge_test_updates",
+        "level": "start"
+      },
+      {
+        "label": "EASA: Open Category low-risk drone rules",
+        "url": "https://www.easa.europa.eu/en/domains/drones-air-mobility/operating-drone/open-category-low-risk-civil-drones",
+        "level": "start"
+      },
+      {
+        "label": "UAV Coach: Drone photography 101 for beginners",
+        "url": "https://www.youtube.com/watch?v=2OOeLwrN4jo",
+        "level": "start"
+      },
+      {
+        "label": "PhotoPills: Definitive drone photography guide",
+        "url": "https://www.photopills.com/articles/drone-photography-guide",
+        "level": "further"
+      },
+      {
+        "label": "UK Civil Aviation Authority: Drones and model aircraft guidance",
+        "url": "https://www.caa.co.uk/drones/",
+        "level": "further"
+      },
+      {
+        "label": "DJI SkyPixel: 11th Annual Best Aerial Video winner",
+        "url": "https://www.youtube.com/watch?v=f-vInADRjlc",
+        "level": "advanced"
+      },
+      {
+        "label": "AirVuz: 2025 Drone Video of the Year winners",
+        "url": "https://www.youtube.com/watch?v=NuFpbicXEZk",
+        "level": "advanced"
+      },
+      {
         "label": "r/drones",
         "url": "https://www.reddit.com/r/drones/"
       },
@@ -41974,7 +43031,7 @@
     ],
     "summary": "Fly tiny ducted 'whoops' indoors or fast freestyle quads outdoors wearing live-video goggles in full manual acro mode. SAFETY: props off during bench work, charge/store LiPo batteries carefully in fire-safe bags, use a visual spotter when wearing goggles, and follow local radio/aviation rules.",
     "firstTenMinutes": [
-      "Download a free or cheap FPV simulator (like Liftoff or Tryp/Uncrashed) before buying a flying quad.",
+      "Download an FPV simulator (paid options like Liftoff, TRYP FPV, or Uncrashed run roughly €13–20 on Steam) before buying a flying quad.",
       "Hold an actual radio controller with pinches or thumbs to build muscle memory for throttle/yaw vs. pitch/roll.",
       "Complete 20 minutes of hovering inside a virtual gate without crashing into the floor."
     ],
@@ -41984,6 +43041,36 @@
       "1S/LiPo balance charger & fire-safe bag"
     ],
     "resources": [
+      {
+        "label": "Oscar Liang: Complete FPV drone beginner's guide",
+        "url": "https://oscarliang.com/fpv-drone-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Joshua Bardwell: Learn to fly an FPV drone for total beginners",
+        "url": "https://www.youtube.com/watch?v=SpuXqNakP2A",
+        "level": "start"
+      },
+      {
+        "label": "Joshua Bardwell (FPV Know-It-All): Curated FPV gear guide",
+        "url": "https://www.fpvknowitall.com/",
+        "level": "further"
+      },
+      {
+        "label": "Betaflight: Official flight controller documentation",
+        "url": "https://betaflight.com/docs/wiki",
+        "level": "further"
+      },
+      {
+        "label": "MultiGP: 2026 Championship Top 16 Final",
+        "url": "https://www.youtube.com/watch?v=_LDYBkr9M0M",
+        "level": "advanced"
+      },
+      {
+        "label": "Mr Steele: Drone Nationals 2015 retrospective",
+        "url": "https://www.youtube.com/watch?v=uXbcD1_7eJ0",
+        "level": "advanced"
+      },
       {
         "label": "r/fpv",
         "url": "https://www.reddit.com/r/fpv/"
@@ -43938,6 +45025,36 @@
     ],
     "resources": [
       {
+        "label": "Model Yachting Association (UK): Getting started guide",
+        "url": "https://www.mya-uk.org.uk/getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "Model Yachting Association (UK): Sailing the course for beginners",
+        "url": "https://www.mya-uk.org.uk/kb/sailing-the-course-a-simple-guide-for-those-new-to-sailing/",
+        "level": "start"
+      },
+      {
+        "label": "Bernard Dostie: DF65 DragonForce step-by-step build guide",
+        "url": "https://www.youtube.com/watch?v=tE5ffGceIwo",
+        "level": "start"
+      },
+      {
+        "label": "Model Yachting Association (UK): Sail trimming before going afloat",
+        "url": "https://www.mya-uk.org.uk/kb/sail-trimming-before-going-afloat/",
+        "level": "further"
+      },
+      {
+        "label": "DF65 USA Class Owners Association: Building and tuning guides",
+        "url": "https://dragonforce65.us/tip-and-hints/",
+        "level": "further"
+      },
+      {
+        "label": "Nigel Barrow: IOM World Championships 2026 film",
+        "url": "https://www.youtube.com/watch?v=zZ-C8IUv8L4",
+        "level": "advanced"
+      },
+      {
         "label": "Model yachting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Model_yachting"
       },
@@ -44427,6 +45544,31 @@
       "Hatch tape, towel & tennis-ball recovery line"
     ],
     "resources": [
+      {
+        "label": "Horizon Hobby: RC boat basics guide",
+        "url": "https://www.horizonhobby.com/blog-rc-boat-basics/",
+        "level": "start"
+      },
+      {
+        "label": "Cozy RC: Beginner's guide to building a fast RC boat, Part 1",
+        "url": "https://www.youtube.com/watch?v=YQewc2Tg-UI",
+        "level": "start"
+      },
+      {
+        "label": "NAMBA: North American Model Boat Association",
+        "url": "https://namba.com/",
+        "level": "further"
+      },
+      {
+        "label": "IMPBA: International Model Power Boat Association",
+        "url": "https://impba.net/",
+        "level": "further"
+      },
+      {
+        "label": "Fast RC Boats: 300+ km/h Munich SAW world record run",
+        "url": "https://www.youtube.com/watch?v=DvTpkAt3tnE",
+        "level": "advanced"
+      },
       {
         "label": "r/rcboats",
         "url": "https://www.reddit.com/r/rcboats/"
@@ -49878,6 +51020,31 @@
       {
         "label": "r/foraging",
         "url": "https://www.reddit.com/r/foraging/"
+      },
+      {
+        "label": "Woodland Trust: Essential month-by-month foraging guide",
+        "url": "https://www.woodlandtrust.org.uk/visiting-woods/things-to-do/foraging",
+        "level": "start"
+      },
+      {
+        "label": "Wild Food UK: Foraging identification guide",
+        "url": "https://www.wildfooduk.com/foraging-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Woodland Trust: Sustainable and legal foraging guidelines",
+        "url": "https://www.woodlandtrust.org.uk/visiting-woods/things-to-do/foraging/foraging-guidelines",
+        "level": "further"
+      },
+      {
+        "label": "Association of Foragers: About the professional foragers network",
+        "url": "https://www.foragers-association.org/about-us",
+        "level": "further"
+      },
+      {
+        "label": "TED (Alexis Nikole Nelson): The Joy of Foraging Your Own Food",
+        "url": "https://www.youtube.com/watch?v=8bk1Llgvs4o",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50043,6 +51210,26 @@
       {
         "label": "r/Hunting",
         "url": "https://www.reddit.com/r/Hunting/"
+      },
+      {
+        "label": "Hunter-ed: How to Get Into Hunting (step-by-step guide)",
+        "url": "https://www.hunter-ed.com/blog/how-to-get-into-hunting/",
+        "level": "start"
+      },
+      {
+        "label": "IHEA-USA: International Hunter Education Association standards and hub",
+        "url": "https://www.ihea-usa.org/",
+        "level": "further"
+      },
+      {
+        "label": "BASC: Deer stalking code of practice",
+        "url": "https://basc.org.uk/deer/advice/deer-stalking-code-of-practice/",
+        "level": "further"
+      },
+      {
+        "label": "MeatEater (Steven Rinella): Wild Game Master Class",
+        "url": "https://www.youtube.com/watch?v=Ffnj1chukgU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50097,7 +51284,7 @@
       "wildlife",
       "observation"
     ],
-    "summary": "Attract finches, tits, robins, nuthatches, and woodpeckers right outside your window with quality sunflower hearts, suet, fresh water, and smart placement. Hygiene & safety: scrub feeders weekly with mild disinfectant to prevent trichomonosis/disease, move stations slightly to avoid drooping buildup, and keep clear of ambush spots for cats or glass-strike hazards.",
+    "summary": "Attract finches, tits, robins, nuthatches, and woodpeckers right outside your window with quality sunflower hearts, suet, fresh water, and smart placement. Hygiene & safety: scrub feeders weekly with mild disinfectant to prevent trichomonosis/disease, move stations slightly to avoid dropping buildup, and keep clear of ambush spots for cats or glass-strike hazards.",
     "firstTenMinutes": [
       "Pick a visible hanging spot 2m from cover (shrubs) for bird safety — or right against glass (<1m) to stop fatal window strikes.",
       "Buy a small bag of husk-free sunflower hearts (the universal favorite with zero messy shells).",
@@ -50110,12 +51297,42 @@
     ],
     "resources": [
       {
-        "label": "RSPB — Feeding Birds",
+        "label": "RSPB: Make your own bird feeder",
         "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/feed-the-birds"
       },
       {
         "label": "r/birdfeeding",
         "url": "https://www.reddit.com/r/birdfeeding/"
+      },
+      {
+        "label": "RSPB: What and when to feed birds in your garden",
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/feeding-birds-near-you",
+        "level": "start"
+      },
+      {
+        "label": "Project FeederWatch (Cornell Lab): Guide to feeding birds safely",
+        "url": "https://feederwatch.org/learn/feeding-birds/",
+        "level": "start"
+      },
+      {
+        "label": "British Trust for Ornithology: Garden BirdWatch citizen-science project",
+        "url": "https://www.bto.org/get-involved/volunteer/projects/gbw",
+        "level": "further"
+      },
+      {
+        "label": "Project FeederWatch: Common feeder birds identification hub",
+        "url": "https://feederwatch.org/common-feeder-birds/",
+        "level": "further"
+      },
+      {
+        "label": "British Trust for Ornithology: Emergence and spread of finch trichomonosis paper",
+        "url": "https://www.bto.org/our-work/science/publications/papers/emergence-and-spread-finch-trichomonosis-british-isles",
+        "level": "advanced"
+      },
+      {
+        "label": "British Trust for Ornithology: Explore Garden BirdWatch results",
+        "url": "https://www.bto.org/get-involved/volunteer/projects/gbw/results",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50263,6 +51480,31 @@
       {
         "label": "r/gardening",
         "url": "https://www.reddit.com/r/gardening/"
+      },
+      {
+        "label": "RHS: Beginner's guide to gardening",
+        "url": "https://www.rhs.org.uk/advice/beginners-guide",
+        "level": "start"
+      },
+      {
+        "label": "Charles Dowding: No-dig beginner's guide",
+        "url": "https://charlesdowding.co.uk/blogs/no-dig-resources/beginners-guide",
+        "level": "start"
+      },
+      {
+        "label": "RHS: No-dig gardening advice",
+        "url": "https://www.rhs.org.uk/soil-composts-mulches/no-dig-gardening",
+        "level": "further"
+      },
+      {
+        "label": "Beth Chatto's Plants & Gardens (Fergus Garrett): The Biodiversity Audit at Great Dixter",
+        "url": "https://www.youtube.com/watch?v=z3tBJ_2SBOA",
+        "level": "advanced"
+      },
+      {
+        "label": "Charles Dowding: Dig vs No Dig — 2026 trial results",
+        "url": "https://www.youtube.com/watch?v=H19tdNrtibI",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50336,6 +51578,31 @@
       {
         "label": "r/Prospecting",
         "url": "https://www.reddit.com/r/Prospecting/"
+      },
+      {
+        "label": "Garrett Metal Detectors: Gold Panning Like a Pro",
+        "url": "https://www.youtube.com/watch?v=ZCL6FKQZyoM",
+        "level": "start"
+      },
+      {
+        "label": "Dan Hurd Prospecting: 10 Tips and Tricks to become a better gold panner",
+        "url": "https://www.youtube.com/watch?v=XOiMxsqrB-c",
+        "level": "start"
+      },
+      {
+        "label": "Dan Hurd Prospecting: Where to find gold — reading the river",
+        "url": "https://www.youtube.com/watch?v=CutdIDoqh1g",
+        "level": "further"
+      },
+      {
+        "label": "Gold Prospectors Association of America: About GPAA and member claims",
+        "url": "https://www.goldprospectors.org/about",
+        "level": "further"
+      },
+      {
+        "label": "World Goldpanning Association: All-time World Championship winners list",
+        "url": "https://www.worldgoldpanningassociation.com/winners-list-of-all-times-update/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50409,6 +51676,31 @@
       {
         "label": "RHS — Plant Propagation",
         "url": "https://www.rhs.org.uk/propagation"
+      },
+      {
+        "label": "SkillCult: Grafting Lesson #1 — Introduction and possibilities",
+        "url": "https://www.youtube.com/watch?v=3uJACcsOmMI",
+        "level": "start"
+      },
+      {
+        "label": "SkillCult: Grafting Lesson #10 — Topworking and frameworking established trees",
+        "url": "https://www.youtube.com/watch?v=uCtJAy-Yhbw",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Extension: Fruit cultivars and rootstocks",
+        "url": "https://extension.psu.edu/forage-and-food-crops/fruit/cultivars-and-rootstocks",
+        "level": "further"
+      },
+      {
+        "label": "TED (Sam Van Aken): How one tree grows 40 different kinds of fruit",
+        "url": "https://www.youtube.com/watch?v=uU2L5nTSHtc",
+        "level": "advanced"
+      },
+      {
+        "label": "Smithsonian Magazine: A Tree Grows 40 Different Types of Fruit",
+        "url": "https://www.smithsonianmag.com/innovation/a-tree-grows-40-different-types-of-fruit-180953868/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50748,6 +52040,31 @@
       {
         "label": "r/hiking",
         "url": "https://www.reddit.com/r/hiking/"
+      },
+      {
+        "label": "REI: What to Bring on a Day Hike",
+        "url": "https://www.youtube.com/watch?v=aIa9u3ZE6y0",
+        "level": "start"
+      },
+      {
+        "label": "Ramblers: Walking routes finder",
+        "url": "https://www.ramblers.org.uk/go-walking/routes",
+        "level": "start"
+      },
+      {
+        "label": "Andrew Skurka: 3-season backpacking gear checklist and template",
+        "url": "https://andrewskurka.com/backpacking-gear-list-template-checklist-3-season/",
+        "level": "further"
+      },
+      {
+        "label": "Darwin on the Trail: How I Prepare for My Long Hikes",
+        "url": "https://www.youtube.com/watch?v=ddF-twTPMG0",
+        "level": "further"
+      },
+      {
+        "label": "Fastest Known Time: Pacific Crest Trail speed records",
+        "url": "https://fastestknowntime.com/route/pacific-crest-trail-ca-or-wa",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51083,6 +52400,21 @@
       {
         "label": "r/IceFishing",
         "url": "https://www.reddit.com/r/IceFishing/"
+      },
+      {
+        "label": "Tailored Tackle: How to Ice Fish — Beginner Ice Fishing 101",
+        "url": "https://www.youtube.com/watch?v=R1r7RzzZBag",
+        "level": "start"
+      },
+      {
+        "label": "Tom Boley: Ice fishing tips to catch more walleyes",
+        "url": "https://www.youtube.com/watch?v=VaI5RKdDfXM",
+        "level": "further"
+      },
+      {
+        "label": "In-Fisherman: Ice Fishing Secrets (full video)",
+        "url": "https://www.youtube.com/watch?v=sOqUoiyqx3Y",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51503,6 +52835,36 @@
       {
         "label": "r/Lighthouses",
         "url": "https://www.reddit.com/r/Lighthouses/"
+      },
+      {
+        "label": "U.S. Lighthouse Society: Lighthouse technology guide",
+        "url": "https://uslhs.org/resources/lighthouse-technology",
+        "level": "start"
+      },
+      {
+        "label": "U.S. Lighthouse Society: Fresnel lenses explained",
+        "url": "https://uslhs.org/resources/lighthouse-technology/fresnel-lenses",
+        "level": "start"
+      },
+      {
+        "label": "U.S. Lighthouse Society: Lighthouse Passport Program",
+        "url": "https://uslhs.org/passports",
+        "level": "further"
+      },
+      {
+        "label": "Trinity House: Lighthouses and lightvessels directory",
+        "url": "https://www.trinityhouse.co.uk/lighthouses-and-lightvessels",
+        "level": "further"
+      },
+      {
+        "label": "Trinity House: Keeping watch at Whitby Lighthouse",
+        "url": "https://www.trinityhouse.co.uk/articles/keeping-watch-at-whitby-lighthouse",
+        "level": "advanced"
+      },
+      {
+        "label": "Beeston Media: Inside the Trinity House Lights Lab",
+        "url": "https://www.youtube.com/watch?v=mQMReda-vQA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51579,6 +52941,26 @@
       {
         "label": "r/DeTrashed",
         "url": "https://www.reddit.com/r/DeTrashed/"
+      },
+      {
+        "label": "Keep Britain Tidy: Get involved in local litter picking",
+        "url": "https://www.keepbritaintidy.org/get-involved",
+        "level": "start"
+      },
+      {
+        "label": "Ocean Conservancy: International Coastal Cleanup hub",
+        "url": "https://oceanconservancy.org/work/plastics/cleanups-icc/",
+        "level": "further"
+      },
+      {
+        "label": "Clean Up Australia: Community cleanups hub",
+        "url": "https://www.cleanup.org.au/",
+        "level": "further"
+      },
+      {
+        "label": "Ocean Conservancy: International Coastal Cleanup annual data reports",
+        "url": "https://oceanconservancy.org/work/plastics/cleanups-icc/annual-data-release/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51652,6 +53034,31 @@
       {
         "label": "r/FishingForBeginners",
         "url": "https://www.reddit.com/r/FishingForBeginners/"
+      },
+      {
+        "label": "Canal & River Trust: A beginner's guide to canal fishing",
+        "url": "https://canalrivertrust.org.uk/things-to-do/fishing/learn-to-fish/beginners-guide-canal-fishing",
+        "level": "start"
+      },
+      {
+        "label": "Fishing Tutorials (Carl & Alex): Watch This if You Want to Try Lure Fishing",
+        "url": "https://www.youtube.com/watch?v=U9MT_IBwB_k",
+        "level": "start"
+      },
+      {
+        "label": "OnTheHook Fishing: Henry Gilbey's Complete Guide to Bass Lure Fishing",
+        "url": "https://www.youtube.com/watch?v=KUIotq9YVbI",
+        "level": "further"
+      },
+      {
+        "label": "Fish With Carl: Lures vs Bait comparison",
+        "url": "https://www.youtube.com/watch?v=7jrKko4URis",
+        "level": "further"
+      },
+      {
+        "label": "Bassmaster: 2025 Bassmaster Classic at Lake Ray Roberts",
+        "url": "https://www.youtube.com/watch?v=1tL4EYhg3ac",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51913,6 +53320,31 @@
       {
         "label": "r/mototouring",
         "url": "https://www.reddit.com/r/mototouring/"
+      },
+      {
+        "label": "Bennetts BikeSocial: Motorcycle touring and holidays beginner guide",
+        "url": "https://www.youtube.com/watch?v=cIuKNePBd2o",
+        "level": "start"
+      },
+      {
+        "label": "FortNine: Before You Ride — Quick motorcycle safety check",
+        "url": "https://www.youtube.com/watch?v=AjfrZqkDXnA",
+        "level": "start"
+      },
+      {
+        "label": "RevZilla (The Shop Manual): What tools to pack for a motorcycle road trip",
+        "url": "https://www.youtube.com/watch?v=JTxiAbu59ys",
+        "level": "further"
+      },
+      {
+        "label": "Horizons Unlimited: Global motorcycle travel community hub",
+        "url": "https://www.horizonsunlimited.com/",
+        "level": "further"
+      },
+      {
+        "label": "Itchy Boots: 22,000 km solo motorcycle journey through Africa",
+        "url": "https://www.youtube.com/watch?v=9mZ6UvbwzTw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52171,6 +53603,26 @@
       {
         "label": "r/NationalPark",
         "url": "https://www.reddit.com/r/NationalPark/"
+      },
+      {
+        "label": "America's National Parks: Passport To Your National Parks program",
+        "url": "https://americasnationalparks.org/passport-to-your-national-parks/",
+        "level": "start"
+      },
+      {
+        "label": "National Parks UK: Directory of British National Parks",
+        "url": "https://www.nationalparks.uk/parks/",
+        "level": "start"
+      },
+      {
+        "label": "National Park Travelers Club: Official community and tracking hub",
+        "url": "https://www.parkstamps.org/",
+        "level": "further"
+      },
+      {
+        "label": "Mikah Meyer: 3-year road trip to all 419 U.S. National Park sites",
+        "url": "https://www.youtube.com/watch?v=xCKDXrPzftI",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52340,6 +53792,31 @@
       {
         "label": "r/orchids",
         "url": "https://www.reddit.com/r/orchids/"
+      },
+      {
+        "label": "American Orchid Society: Orchid care basics",
+        "url": "https://www.aos.org/orchid-care/orchid-care-basics",
+        "level": "start"
+      },
+      {
+        "label": "American Orchid Society: Phalaenopsis culture sheet",
+        "url": "https://www.aos.org/orchid-care/care-sheets/phalaenopsis-culture-sheet",
+        "level": "further"
+      },
+      {
+        "label": "MissOrchidGirl: Advice for beginner orchid growers",
+        "url": "https://www.youtube.com/watch?v=hpGdrYxgRxE",
+        "level": "further"
+      },
+      {
+        "label": "American Orchid Society: Orchid awards and judging standards",
+        "url": "https://www.aos.org/awards-judging",
+        "level": "advanced"
+      },
+      {
+        "label": "RHS: Orchid Show at RHS Garden Wisley",
+        "url": "https://www.rhs.org.uk/gardens/wisley/rhs-orchid-show",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52412,6 +53889,36 @@
       {
         "label": "r/overlanding",
         "url": "https://www.reddit.com/r/overlanding/"
+      },
+      {
+        "label": "Tread Lightly!: T.R.E.A.D. responsible off-road principles",
+        "url": "https://treadlightly.org/education/tread-principles/",
+        "level": "start"
+      },
+      {
+        "label": "Tread Lightly!: Online responsible-recreation courses",
+        "url": "https://treadlightly.org/education/online-courses/",
+        "level": "start"
+      },
+      {
+        "label": "Expedition Portal: Global overland and adventure travel community",
+        "url": "https://expeditionportal.com/",
+        "level": "further"
+      },
+      {
+        "label": "Overland Journal: Vehicle-based expedition magazine",
+        "url": "https://overlandjournal.com/",
+        "level": "further"
+      },
+      {
+        "label": "Expedition Overland: Global overland expedition showcase",
+        "url": "https://www.xoverland.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "Andrew St. Pierre White (ASPW Experience): 40 years of overlanding",
+        "url": "https://aspwexperience.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52483,6 +53990,26 @@
       {
         "label": "Peakbagger.com",
         "url": "https://www.peakbagger.com/"
+      },
+      {
+        "label": "Walkhighlands: Munros and Munro bagging guide",
+        "url": "https://www.walkhighlands.co.uk/munros/",
+        "level": "start"
+      },
+      {
+        "label": "British Mountaineering Council: Hill walking advice and skills",
+        "url": "https://www.thebmc.co.uk/en/hill-walking",
+        "level": "further"
+      },
+      {
+        "label": "INOV8: Run Forever — Nicky Spinks and the Double Bob Graham Round",
+        "url": "https://www.youtube.com/watch?v=2ABR30IHlq4",
+        "level": "advanced"
+      },
+      {
+        "label": "Ramsay's Round: 24-summit Highland endurance round archive",
+        "url": "https://www.ramsaysround.co.uk/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52557,6 +54084,31 @@
       {
         "label": "r/Permaculture",
         "url": "https://www.reddit.com/r/Permaculture/"
+      },
+      {
+        "label": "Permaculture Association: What is permaculture?",
+        "url": "https://www.permaculture.org.uk/what-is-permaculture",
+        "level": "start"
+      },
+      {
+        "label": "Permaculture Principles: Explore the 12 design principles",
+        "url": "https://permacultureprinciples.com/",
+        "level": "start"
+      },
+      {
+        "label": "Chelsea Green Publishing: Gaia's Garden by Toby Hemenway",
+        "url": "https://www.chelseagreen.com/product/gaias-garden/",
+        "level": "further"
+      },
+      {
+        "label": "Permaculture Association: Courses directory",
+        "url": "https://www.permaculture.org.uk/courses",
+        "level": "further"
+      },
+      {
+        "label": "Geoff Lawton: How We Transformed the Desert (Greening the Desert)",
+        "url": "https://www.youtube.com/watch?v=MAousRO0e3g",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52631,6 +54183,26 @@
       {
         "label": "r/pigeons",
         "url": "https://www.reddit.com/r/pigeons/"
+      },
+      {
+        "label": "Royal Pigeon Racing Association: Getting started guide",
+        "url": "https://www.rpra.org/about-rpra/getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "American Racing Pigeon Union: Official U.S. hub",
+        "url": "https://www.pigeon.org/",
+        "level": "further"
+      },
+      {
+        "label": "Royal Pigeon Racing Association: UK governing body hub",
+        "url": "https://www.rpra.org/",
+        "level": "further"
+      },
+      {
+        "label": "Real Wild: How Do Birds Find Their Way Home? (Paranormal Pigeons)",
+        "url": "https://www.youtube.com/watch?v=dfM8aN7RDNc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52704,6 +54276,31 @@
       {
         "label": "r/CaminoDeSantiago",
         "url": "https://www.reddit.com/r/CaminoDeSantiago/"
+      },
+      {
+        "label": "Oficina del Peregrino: Official Pilgrim's Office in Santiago de Compostela",
+        "url": "https://oficinadelperegrino.com/en/",
+        "level": "start"
+      },
+      {
+        "label": "Tanabe City Kumano Tourism Bureau: Kumano Kodo official guide",
+        "url": "https://www.tb-kumano.jp/en/kumano-kodo/",
+        "level": "start"
+      },
+      {
+        "label": "Confraternity of Saint James: UK Camino pilgrim community and guides",
+        "url": "https://www.csj.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "American Pilgrims on the Camino: U.S. pilgrim association and credential hub",
+        "url": "https://americanpilgrims.org/",
+        "level": "further"
+      },
+      {
+        "label": "Tanabe City Kumano Tourism Bureau: Dual Pilgrim Program (Camino + Kumano Kodo)",
+        "url": "https://www.tb-kumano.jp/en/kumano-kodo/dual-pilgrim/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52869,6 +54466,31 @@
       {
         "label": "r/ponds",
         "url": "https://www.reddit.com/r/ponds/"
+      },
+      {
+        "label": "RHS: Wildlife ponds — how to make them",
+        "url": "https://www.rhs.org.uk/ponds/wildlife-ponds",
+        "level": "start"
+      },
+      {
+        "label": "The Wildlife Trusts: How to build a pond",
+        "url": "https://www.wildlifetrusts.org/actions/how-build-pond",
+        "level": "start"
+      },
+      {
+        "label": "Freshwater Habitats Trust: Garden Pond Advice Hub",
+        "url": "https://freshwaterhabitats.org.uk/advice-resources/garden-pond-advice-hub/",
+        "level": "further"
+      },
+      {
+        "label": "Freshwater Habitats Trust: Pond Creation Hub",
+        "url": "https://freshwaterhabitats.org.uk/advice-resources/pond-creation-hub/",
+        "level": "advanced"
+      },
+      {
+        "label": "Freshwater Habitats Trust: Pond Management Hub",
+        "url": "https://freshwaterhabitats.org.uk/advice-resources/pond-management-hub/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -53215,6 +54837,31 @@
       {
         "label": "r/roadtrip",
         "url": "https://www.reddit.com/r/roadtrip/"
+      },
+      {
+        "label": "The AA: Driving advice and planning guides",
+        "url": "https://www.theaa.com/driving-advice",
+        "level": "start"
+      },
+      {
+        "label": "Roadtrippers: Route planner for scenic stops",
+        "url": "https://roadtrippers.com/",
+        "level": "further"
+      },
+      {
+        "label": "Roadtrippers Magazine: Curated road-trip guides and stories",
+        "url": "https://www.roadtrippers.com/magazine/",
+        "level": "further"
+      },
+      {
+        "label": "North Coast 500: Scotland's 500-mile coastal road-trip route",
+        "url": "https://www.northcoast500.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "National Park Service: Blue Ridge Parkway scenic drive",
+        "url": "https://www.nps.gov/blri/index.htm",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -53289,6 +54936,36 @@
       {
         "label": "r/scouting",
         "url": "https://www.reddit.com/r/scouting/"
+      },
+      {
+        "label": "Scouts UK: Volunteer leader getting-started hub",
+        "url": "https://www.scouts.org.uk/volunteer/",
+        "level": "start"
+      },
+      {
+        "label": "Girlguiding: Become a volunteer leader",
+        "url": "https://www.girlguiding.org.uk/get-involved/become-a-volunteer/",
+        "level": "start"
+      },
+      {
+        "label": "WOSM: World Organization of the Scout Movement",
+        "url": "https://www.scout.org/",
+        "level": "further"
+      },
+      {
+        "label": "WAGGGS: World Association of Girl Guides and Girl Scouts",
+        "url": "https://www.wagggs.org/en/",
+        "level": "further"
+      },
+      {
+        "label": "WOSM: World Scout Jamboree global gathering",
+        "url": "https://www.scout.org/what-we-do/world-scout-events/world-scout-jamboree",
+        "level": "advanced"
+      },
+      {
+        "label": "World Scouting: Opening Ceremony — 25th World Scout Jamboree",
+        "url": "https://www.youtube.com/watch?v=MRF0IAgdUww",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -53365,6 +55042,31 @@
       {
         "label": "r/SurfFishing",
         "url": "https://www.reddit.com/r/SurfFishing/"
+      },
+      {
+        "label": "RNLI: Angling and fishing safety advice",
+        "url": "https://rnli.org/water-safety/choose-your-activity/angling",
+        "level": "start"
+      },
+      {
+        "label": "The Fish Locker: Shore Fishing for Beginners — rods and reels",
+        "url": "https://www.youtube.com/watch?v=aq8mU_T5TI0",
+        "level": "start"
+      },
+      {
+        "label": "Angling Trust: Sea angling hub",
+        "url": "https://anglingtrust.net/sea/",
+        "level": "further"
+      },
+      {
+        "label": "Sea Angler: UK shore and boat fishing hub",
+        "url": "https://www.seaangler.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Angling Trust Competitions: Shore Angling Home International 2026 highlights",
+        "url": "https://www.youtube.com/watch?v=NQeTIag1IGU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -53522,6 +55224,31 @@
       {
         "label": "r/snorkeling",
         "url": "https://www.reddit.com/r/snorkeling/"
+      },
+      {
+        "label": "BSAC: Learn to snorkel guide and training",
+        "url": "https://www.bsac.com/training/learn-to-snorkel/",
+        "level": "start"
+      },
+      {
+        "label": "Kraken Aquatics: How to Snorkel for Beginners",
+        "url": "https://www.youtube.com/watch?v=NwKFL65D8V0",
+        "level": "start"
+      },
+      {
+        "label": "BSAC: Snorkelling fitness and medical information",
+        "url": "https://www.bsac.com/safety/medical-matters-and-medical-forms/snorkelling-fitness-and-medical-information/",
+        "level": "further"
+      },
+      {
+        "label": "Divers Alert Network: Diver and water safety hub",
+        "url": "https://dan.org/safety-prevention/diver-safety/",
+        "level": "further"
+      },
+      {
+        "label": "National Geographic: Biscayne — Coral Reefs and the Florida Keys (full episode)",
+        "url": "https://www.youtube.com/watch?v=5KsV53mwhI0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -53677,6 +55404,36 @@
       "Entry 75–90cm railgun/pole spear (only after safety training!)"
     ],
     "resources": [
+      {
+        "label": "Noob Spearo: How to Start Spearfishing (complete beginner guide)",
+        "url": "https://www.noobspearo.com/how-to-start-spearfishing/",
+        "level": "start"
+      },
+      {
+        "label": "Freediving Central: Step-by-step beginner spearfishing techniques guide",
+        "url": "https://freedivingcentral.com/blog/spearfishing-techniques-for-beginners-a-step-by-step-guide-from-entry-to-surfacing/",
+        "level": "start"
+      },
+      {
+        "label": "FII (Freediving Instructors International): Certified freediving courses and safety training",
+        "url": "https://www.freedivinginstructors.com/",
+        "level": "further"
+      },
+      {
+        "label": "Noob Spearo: Spearfishing Experts & Community Podcast",
+        "url": "https://www.noobspearo.com/category/noob-spearo-podcast/",
+        "level": "further"
+      },
+      {
+        "label": "CMAS: World Championship & international spearfishing discipline hub",
+        "url": "https://www.cmas.org/freediving-programs/spearfishing.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Wettie TV: Spearfishing Deep Bluewater Pinnacles in New Zealand",
+        "url": "https://www.youtube.com/watch?v=NF0vrV2o7os",
+        "level": "advanced"
+      },
       {
         "label": "Spearfishing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Spearfishing"
@@ -53843,6 +55600,26 @@
     ],
     "resources": [
       {
+        "label": "Royal Horticultural Society: How to grow cacti and succulents (growing guide)",
+        "url": "https://www.rhs.org.uk/plants/types/cacti-succulents/houseplants/growing-guide",
+        "level": "start"
+      },
+      {
+        "label": "Debra Lee Baldwin: Succulent Basics, FAQs & Essentials for Success",
+        "url": "https://debraleebaldwin.com/succulent-faqs/",
+        "level": "start"
+      },
+      {
+        "label": "Cactus and Succulent Society of America: Publications & collector journals",
+        "url": "https://cactusandsucculentsociety.org/publications/",
+        "level": "further"
+      },
+      {
+        "label": "Great Northern Exotic: Inside the BCSS National Show 2026 (exhibition walkthrough)",
+        "url": "https://www.youtube.com/watch?v=Ndl9J73gk9o",
+        "level": "advanced"
+      },
+      {
         "label": "Succulent plant (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Succulent_plant"
       },
@@ -53877,7 +55654,7 @@
     "firstMilestone": "Propagate a tiny new baby rosette directly from one fallen succulent leaf",
     "nextSteps": [
       "Week 2: Let cut leaves or offsets callus dry on a saucer for 3 days before resting on gritty mix.",
-      "Week 3: Cut winter watering roughly in half when sunlight drops so stems stay tight and compact.",
+      "Week 3: Give most indoor desert cacti and succulents a winter rest — hold off watering except enough to stop shrivelling (jungle cacti like Christmas cactus still need water when compost dries).",
       "Week 4: Try planting a trio of matching-water-need species in one shallow terracotta dish."
     ]
   },
@@ -54170,7 +55947,7 @@
       "architecture",
       "exploration"
     ],
-    "summary": "Document overlooked civic infrastructure, historic tunnels, disused railway viaducts, and heritage sites through atmospheric photography and local archival research. CRITICAL LEGAL & SAFETY: ALWAYS seek official access/open-door heritage days (never break in or trespass!), never go alone, carry a P100 respirator mask around mold/asbestos dust, watch weak floors/sharps/missing railings, tell someone your exact location, and 'take nothing but photos, leave nothing but footprints'.",
+    "summary": "Document overlooked civic infrastructure, historic tunnels, disused railway viaducts, and heritage sites through atmospheric photography and local archival research. CRITICAL LEGAL & SAFETY: ALWAYS seek official access/open-door heritage days (never break in or trespass!), never go alone, avoid disturbed asbestos altogether (a fit-tested P100/FFP3 respirator reduces mold/dust exposure but does not protect against oxygen deficiency or toxic gases in confined tunnels/bunkers), watch weak floors/sharps/missing railings, tell someone your exact location, and 'take nothing but photos, leave nothing but footprints'.",
     "firstTenMinutes": [
       "Search your city for legal open-access heritage events (Open House, Heritage Open Days, guided underground/bunker tours).",
       "Research one public disused rail trail, historic viaduct, or ghost-station history on archival maps.",
@@ -54182,6 +55959,31 @@
       "Camera/phone + compact tripod for moody low-light architecture"
     ],
     "resources": [
+      {
+        "label": "Heritage Open Days: About the UK's largest free festival of history and hidden spaces",
+        "url": "https://www.heritageopendays.org.uk/about-us.html",
+        "level": "start"
+      },
+      {
+        "label": "Atlas Obscura: Curious, overlooked and historic sites directory",
+        "url": "https://www.atlasobscura.com/",
+        "level": "start"
+      },
+      {
+        "label": "Ninjalicious (Infiltration): Access All Areas book & urban exploration ethics",
+        "url": "https://www.infiltration.org/aaa.html",
+        "level": "further"
+      },
+      {
+        "label": "Matthew Christopher (Abandoned America): Is Keeping Locations Secret Important?",
+        "url": "https://www.abandonedamerica.us/is-keeping-locations-secret-important",
+        "level": "further"
+      },
+      {
+        "label": "Matthew Christopher (Abandoned America): Architectural decay photography galleries",
+        "url": "https://www.abandonedamerica.us/gallery.html",
+        "level": "advanced"
+      },
       {
         "label": "Urban exploration (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Urban_exploration"
@@ -54255,6 +56057,31 @@
       "Carbon monoxide detector, compact camping stove & 10L water jug"
     ],
     "resources": [
+      {
+        "label": "Gnomad Home: Ultimate Guide to Your DIY Camper Van Conversion",
+        "url": "https://gnomadhome.com/build-your-van/",
+        "level": "start"
+      },
+      {
+        "label": "FarOutRide: DIY Camper Van Conversion Build Journal & How-To's",
+        "url": "https://faroutride.com/build-journal/",
+        "level": "start"
+      },
+      {
+        "label": "FarOutRide: Electrical System Guide for DIY Van Conversion",
+        "url": "https://faroutride.com/electrical-system/",
+        "level": "further"
+      },
+      {
+        "label": "FarOutRide: Van Electrical Calculator (battery, solar & inverter sizing)",
+        "url": "https://faroutride.com/van-electrical-calculator/",
+        "level": "further"
+      },
+      {
+        "label": "FarOutRide: Far Out Van #2 full build showcase & engineering log",
+        "url": "https://faroutride.com/van-2/",
+        "level": "advanced"
+      },
       {
         "label": "Van life (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Van_life"
@@ -54602,8 +56429,29 @@
     ],
     "resources": [
       {
-        "label": "World Waterfall Database",
-        "url": "https://www.worldwaterfalldatabase.com/"
+        "label": "Photography Life: How to Photograph Waterfalls (complete field guide)",
+        "url": "https://photographylife.com/how-to-photograph-waterfalls",
+        "level": "start"
+      },
+      {
+        "label": "World Waterfall Database: Global waterfall catalog, heights & country index",
+        "url": "https://www.worldwaterfalldatabase.com/",
+        "level": "further"
+      },
+      {
+        "label": "World Waterfall Database: Glossary of waterfall types & measurement terms",
+        "url": "https://www.worldwaterfalldatabase.com/glossary",
+        "level": "further"
+      },
+      {
+        "label": "World Waterfall Database: World's Tallest Waterfalls (total height rankings)",
+        "url": "https://www.worldwaterfalldatabase.com/tallest-waterfalls/total-height",
+        "level": "advanced"
+      },
+      {
+        "label": "DW Travel: Exploring Angel Falls in Venezuela (rainforest expedition)",
+        "url": "https://www.youtube.com/watch?v=mKHBDQ1kTJE",
+        "level": "advanced"
       },
       {
         "label": "r/Waterfalls",
@@ -54675,12 +56523,38 @@
     ],
     "resources": [
       {
-        "label": "Whale watching (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Whale_watching"
+        "label": "Whale and Dolphin Conservation (WDC): Whale and dolphin watching beginner guide",
+        "url": "https://uk.whales.org/whales-dolphins/whale-watching/",
+        "level": "start"
       },
       {
-        "label": "Sea Watch Foundation",
-        "url": "https://www.seawatchfoundation.org.uk/"
+        "label": "NOAA Fisheries: Marine Life Viewing Guidelines (legal distances & ethics)",
+        "url": "https://www.fisheries.noaa.gov/topic/marine-life-viewing-guidelines",
+        "level": "start"
+      },
+      {
+        "label": "Sea Watch Foundation: UK cetacean conservation & citizen-science monitoring",
+        "url": "https://www.seawatchfoundation.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Whale SENSE: Whale Watcher Toolkit & responsible operator standards",
+        "url": "https://whalesense.org/resources/whale-watcher-toolkit/",
+        "level": "further"
+      },
+      {
+        "label": "National Geographic: Watch Killer Whales and Humpbacks Hunt Together (field biology feature)",
+        "url": "https://www.youtube.com/watch?v=pEP0sMO-nUQ",
+        "level": "advanced"
+      },
+      {
+        "label": "Nat Geo Animals: OceanXplorers — Humpback Whale vs. Orcas (full episode)",
+        "url": "https://www.youtube.com/watch?v=vGhT7nLwdME",
+        "level": "advanced"
+      },
+      {
+        "label": "Whale watching (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Whale_watching"
       }
     ],
     "related": [
@@ -54747,6 +56621,31 @@
       "Optional hedgehog house or solitary bee tubes"
     ],
     "resources": [
+      {
+        "label": "Royal Horticultural Society: Wildlife Gardening Hub & Habitat Guides",
+        "url": "https://www.rhs.org.uk/wildlife",
+        "level": "start"
+      },
+      {
+        "label": "RSPB: Wildlife Garden Activities (Nature on your Doorstep)",
+        "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities",
+        "level": "start"
+      },
+      {
+        "label": "Hedgehog Street: Hedgehog Highways & garden connectivity advice",
+        "url": "https://www.hedgehogstreet.org/",
+        "level": "further"
+      },
+      {
+        "label": "National Wildlife Federation: Certified Wildlife Habitat program",
+        "url": "https://www.nwf.org/CERTIFY",
+        "level": "further"
+      },
+      {
+        "label": "Knepp Estate: Landscape-scale rewilding project showcase",
+        "url": "https://knepp.co.uk/rewilding/",
+        "level": "advanced"
+      },
       {
         "label": "Wildlife garden (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Wildlife_garden"
@@ -54820,6 +56719,31 @@
       "Pocket field guide / tracking logbook"
     ],
     "resources": [
+      {
+        "label": "U.S. National Park Service: Watching Wildlife safely and ethically",
+        "url": "https://www.nps.gov/subjects/watchingwildlife/index.htm",
+        "level": "start"
+      },
+      {
+        "label": "Discover Wildlife (BBC Wildlife): How to watch wildlife & fieldcraft guides",
+        "url": "https://www.discoverwildlife.com/how-to/watch-wildlife",
+        "level": "start"
+      },
+      {
+        "label": "Discover Wildlife (BBC Wildlife): Fieldcraft for spotting shy wildlife",
+        "url": "https://www.discoverwildlife.com/how-to/watch-wildlife/good-bird-watching-fieldcraft",
+        "level": "further"
+      },
+      {
+        "label": "RSPB: Birds and wildlife identification & habitat guides",
+        "url": "https://www.rspb.org.uk/birds-and-wildlife",
+        "level": "further"
+      },
+      {
+        "label": "Natural History Museum: Wildlife Photographer of the Year Gallery",
+        "url": "https://www.nhm.ac.uk/wpy/gallery",
+        "level": "advanced"
+      },
       {
         "label": "Wildlife observation (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Wildlife_observation"
@@ -70172,12 +72096,23 @@
     ],
     "resources": [
       {
-        "label": "Canicross (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Canicross"
+        "label": "Canicross Trailrunners: Free beginner canicross training plans",
+        "url": "https://www.canicross.org.uk/canicross-training-plans",
+        "level": "start"
       },
       {
-        "label": "ICF Canicross",
-        "url": "https://www.sleddogsport.net/"
+        "label": "IFSS (International Federation of Sleddog Sports): Official governing body for dryland sleddog sports including canicross",
+        "url": "https://www.sleddogsport.net/",
+        "level": "further"
+      },
+      {
+        "label": "Team Running Husky: 2025 IFSS World Championships (Harness The Dream Ep 3)",
+        "url": "https://www.youtube.com/watch?v=uDTb-Y7tfBU",
+        "level": "advanced"
+      },
+      {
+        "label": "Canicross (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Canicross"
       }
     ],
     "related": [
@@ -70245,12 +72180,33 @@
     ],
     "resources": [
       {
-        "label": "Canyoning (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Canyoning"
+        "label": "UK Canyoning Association: Introduction to Canyoning course syllabus",
+        "url": "https://ukcanyoning.org/courses/recreational-courses/introduction-to-canyoning-2/",
+        "level": "start"
       },
       {
-        "label": "International Canyoning Org",
-        "url": "https://www.canyoning.org/"
+        "label": "American Canyoneering Association: Progressive canyoneering curriculum",
+        "url": "https://canyoneering.net/canyoneering-courses/",
+        "level": "further"
+      },
+      {
+        "label": "ICOpro: International Canyoning Organization for Professionals",
+        "url": "https://www.icopro.org/",
+        "level": "further"
+      },
+      {
+        "label": "V7 Academy: Online canyoning training courses & progression",
+        "url": "https://www.v7academy.com/",
+        "level": "further"
+      },
+      {
+        "label": "Adventure Sports TV: Malishan — Taiwan's 8-Day First Descent Canyoning Documentary",
+        "url": "https://www.youtube.com/watch?v=JmJPhzbC9ek",
+        "level": "advanced"
+      },
+      {
+        "label": "Canyoning (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Canyoning"
       }
     ],
     "related": [
@@ -70415,6 +72371,36 @@
       "Rugged boots, synthetic layers, and club loaner oversuit"
     ],
     "resources": [
+      {
+        "label": "British Caving Association (New To Caving): Getting started underground",
+        "url": "https://www.newtocaving.com/start-caving.php",
+        "level": "start"
+      },
+      {
+        "label": "British Caving Association (New To Caving): Caving safely basics",
+        "url": "https://www.newtocaving.com/caving-safely.php",
+        "level": "start"
+      },
+      {
+        "label": "National Speleological Society: Find a Grotto (local caving clubs)",
+        "url": "https://caves.org/find-a-grotto/",
+        "level": "further"
+      },
+      {
+        "label": "National Speleological Society: American Caving Accidents safety reports",
+        "url": "https://caves.org/american-caving-accidents/",
+        "level": "further"
+      },
+      {
+        "label": "Petr Lyubimov: Veryovkina Cave (-2204 m) — deepest cave expedition documentary",
+        "url": "https://www.youtube.com/watch?v=sdViBwrqa0I",
+        "level": "advanced"
+      },
+      {
+        "label": "BBC Global (BBC REEL): The daring journey inside the world's deepest cave",
+        "url": "https://www.youtube.com/watch?v=apSPGHbIHbw",
+        "level": "advanced"
+      },
       {
         "label": "Caving (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Caving"
@@ -70680,12 +72666,33 @@
     ],
     "resources": [
       {
-        "label": "Coasteering (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Coasteering"
+        "label": "National Coasteering Charter: Coasteering FAQs & safety essentials",
+        "url": "https://www.nationalcoasteeringcharter.org.uk/coasteering-faqs/",
+        "level": "start"
       },
       {
-        "label": "National Coasteering Charter",
-        "url": "https://www.nationalcoasteeringcharter.org.uk/"
+        "label": "TYF Adventure: Coasteering in Pembrokeshire (birthplace of the sport)",
+        "url": "https://www.tyf.com/adventures/coasteering/",
+        "level": "start"
+      },
+      {
+        "label": "National Coasteering Charter: UK regulatory body for safe coasteering",
+        "url": "https://www.nationalcoasteeringcharter.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "National Coasteering Charter: Guide Award Qualification pathway",
+        "url": "https://www.nationalcoasteeringcharter.org.uk/coasteeringguideaward/",
+        "level": "advanced"
+      },
+      {
+        "label": "Outdoor Adventure Wales: Coasteering North Wales at Porth Dafarch",
+        "url": "https://www.youtube.com/watch?v=sP882uKGjKg",
+        "level": "advanced"
+      },
+      {
+        "label": "Coasteering (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Coasteering"
       }
     ],
     "related": [
@@ -71032,12 +73039,28 @@
     ],
     "resources": [
       {
-        "label": "Cross-country skiing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Cross-country_skiing"
+        "label": "REI (with PSIA): Classic Cross-Country Skiing for Beginners (full video lesson)",
+        "url": "https://www.youtube.com/watch?v=SuKn-acPvVk",
+        "level": "start"
       },
       {
-        "label": "FIS Cross-Country",
-        "url": "https://www.fis-ski.com/cross-country"
+        "label": "Nordiq Canada: New to Ski beginner hub",
+        "url": "https://nordiqcanada.ca/athlete-hub/new-to-ski/",
+        "level": "start"
+      },
+      {
+        "label": "FIS: Cross-Country Hub (World Cup news, calendar & results)",
+        "url": "https://www.fis-ski.com/cross-country",
+        "level": "further"
+      },
+      {
+        "label": "Vasaloppet: World's oldest & largest 90 km classic cross-country ski race",
+        "url": "https://vasaloppet.se/en/",
+        "level": "advanced"
+      },
+      {
+        "label": "Cross-country skiing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cross-country_skiing"
       }
     ],
     "related": [
@@ -71299,6 +73322,26 @@
       "Helmet, lights, spare tube, mini-pump, and rain layer"
     ],
     "resources": [
+      {
+        "label": "Cycling UK: Cycle touring advice, routes & getting started",
+        "url": "https://www.cyclinguk.org/cycle-touring",
+        "level": "start"
+      },
+      {
+        "label": "Bikepacking.com: Bikepacking 101 complete beginner handbook",
+        "url": "https://bikepacking.com/bikepacking-101/",
+        "level": "start"
+      },
+      {
+        "label": "EuroVelo: Official European long-distance cycle route network",
+        "url": "https://en.eurovelo.com/",
+        "level": "further"
+      },
+      {
+        "label": "Lost Dot: Transcontinental Race (#TCRNo10) unsupported ultra-distance race",
+        "url": "https://www.lostdot.cc/race/tcrno10",
+        "level": "advanced"
+      },
       {
         "label": "Bicycle touring (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Bicycle_touring"
@@ -72006,6 +74049,31 @@
     ],
     "resources": [
       {
+        "label": "Molchanovs Freediving: How to Start Freediving Safely (6 beginner essentials)",
+        "url": "https://www.youtube.com/watch?v=u18EZCp42x0",
+        "level": "start"
+      },
+      {
+        "label": "SSI: Learn to freedive certification pathway",
+        "url": "https://www.divessi.com/en/get-certified/freediving",
+        "level": "start"
+      },
+      {
+        "label": "AIDA International: Official freediving education portal",
+        "url": "https://education.aidainternational.org/",
+        "level": "further"
+      },
+      {
+        "label": "Adam Stern: How to Frenzel Equalize (step-by-step tutorial)",
+        "url": "https://www.youtube.com/watch?v=Mo07gZR741M",
+        "level": "further"
+      },
+      {
+        "label": "AIDA International: Official Freediving World Records History",
+        "url": "https://www.aidainternational.org/WorldRecords",
+        "level": "advanced"
+      },
+      {
         "label": "Freediving (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Freediving"
       },
@@ -72087,6 +74155,26 @@
       "Club membership, trial flight fee, and dual sailplanes"
     ],
     "resources": [
+      {
+        "label": "British Gliding Association: Try Gliding introductory guide & club trial flights",
+        "url": "https://www.gliding.co.uk/try-gliding/",
+        "level": "start"
+      },
+      {
+        "label": "FAA: Glider Flying Handbook (FAA-H-8083-13B official manual)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook",
+        "level": "further"
+      },
+      {
+        "label": "Soaring Safety Foundation: Flight Training Videos",
+        "url": "https://www.soaringsafety.org/learning/FTvideos.html",
+        "level": "further"
+      },
+      {
+        "label": "The Perlan Project: Stratospheric altitude-record sailplane mission",
+        "url": "https://perlanproject.org/",
+        "level": "advanced"
+      },
       {
         "label": "Gliding (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Gliding"
@@ -72262,6 +74350,26 @@
       "Helmet, lights, pump, spare tube, and water bottles"
     ],
     "resources": [
+      {
+        "label": "BikeRadar: What is gravel riding? Complete beginner guide",
+        "url": "https://www.bikeradar.com/features/routes-and-rides/what-is-gravel-riding",
+        "level": "start"
+      },
+      {
+        "label": "Cycling Weekly: Nine tips on how to get started with gravel riding",
+        "url": "https://www.cyclingweekly.com/news/latest-news/nine-tips-on-how-to-get-started-with-gravel-riding-457950",
+        "level": "start"
+      },
+      {
+        "label": "Bikepacking.com: Routes, gear guides & off-road riding community",
+        "url": "https://bikepacking.com/",
+        "level": "further"
+      },
+      {
+        "label": "UNBOUND Gravel: The world's premier 200-mile gravel race",
+        "url": "https://www.unboundgravel.com/events-200/",
+        "level": "advanced"
+      },
       {
         "label": "Gravel cycling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Gravel_cycling"
@@ -72727,6 +74835,26 @@
     ],
     "resources": [
       {
+        "label": "British Horse Society: Learning to ride beginner guide",
+        "url": "https://www.bhs.org.uk/go-riding-and-learn/learning-to-ride/",
+        "level": "start"
+      },
+      {
+        "label": "United States Pony Clubs: Horsemanship & riding education standards",
+        "url": "https://www.ponyclub.org/",
+        "level": "further"
+      },
+      {
+        "label": "British Horse Society: Qualifications and Stages progression",
+        "url": "https://www.bhs.org.uk/bhs-professional-qualifications-and-careers/bhs-qualifications-and-stages/",
+        "level": "further"
+      },
+      {
+        "label": "MARS Badminton Horse Trials: Premier international 5-star eventing showcase",
+        "url": "https://www.badminton-horse.co.uk/",
+        "level": "advanced"
+      },
+      {
         "label": "Equestrianism (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Equestrianism"
       },
@@ -72809,12 +74937,33 @@
     ],
     "resources": [
       {
-        "label": "Hot air ballooning (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning"
+        "label": "FAA: Balloon Flying Handbook (FAA-H-8083-11B official manual)",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook",
+        "level": "start"
       },
       {
-        "label": "British Balloon & Airship Club",
-        "url": "https://www.bbac.org/"
+        "label": "British Balloon & Airship Club: UK national club for balloonists & crews",
+        "url": "https://www.bbac.org/",
+        "level": "further"
+      },
+      {
+        "label": "Albuquerque International Balloon Fiesta: World's largest balloon gathering",
+        "url": "https://www.balloonfiesta.com/",
+        "level": "further"
+      },
+      {
+        "label": "Smithsonian National Air and Space Museum: Breitling Orbiter around-the-world record flight",
+        "url": "https://www.youtube.com/watch?v=B8TOrDGNKDI",
+        "level": "advanced"
+      },
+      {
+        "label": "AIRBOYD: 67th Coupe Aéronautique Gordon Bennett (world's oldest balloon race)",
+        "url": "https://www.youtube.com/watch?v=7PXVffTYSck",
+        "level": "advanced"
+      },
+      {
+        "label": "Hot air ballooning (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning"
       }
     ],
     "related": [
@@ -72888,8 +75037,29 @@
     ],
     "resources": [
       {
-        "label": "AMGA (Mountain Guides)",
-        "url": "https://amga.com/"
+        "label": "Will Gadd: How to Ice Climb — swinging & tool placement tutorial",
+        "url": "https://www.youtube.com/watch?v=Nwl4XAdIKGM",
+        "level": "start"
+      },
+      {
+        "label": "Will Gadd: Ice Climbing Resources & beginner reading list",
+        "url": "https://willgadd.com/resources/ice-climbing-resources/",
+        "level": "start"
+      },
+      {
+        "label": "AMGA (American Mountain Guides Association): Certified guide training & standards",
+        "url": "https://amga.com/",
+        "level": "further"
+      },
+      {
+        "label": "UIAA Ice Climbing: International World Cup & competition circuit",
+        "url": "https://iceclimbing.sport/",
+        "level": "advanced"
+      },
+      {
+        "label": "Outside TV (Reel Rock): Will Gadd & Tim Emmett ice climbing Helmcken Falls",
+        "url": "https://www.youtube.com/watch?v=qTOFGdfzoHk",
+        "level": "advanced"
       },
       {
         "label": "Ice climbing (Wikipedia)",
@@ -73670,6 +75840,31 @@
     ],
     "resources": [
       {
+        "label": "PaddleTV (Ken Whiting): 5 Golden Rules Every Beginner Kayaker Must Know",
+        "url": "https://www.youtube.com/watch?v=xRVPbb5l9kA",
+        "level": "start"
+      },
+      {
+        "label": "PaddleTV (Ken Whiting): How to Canoe — 3 Key Strokes All Paddlers Should Know",
+        "url": "https://www.youtube.com/watch?v=dVUNzKkBE5o",
+        "level": "start"
+      },
+      {
+        "label": "Go Paddling (Paddle UK): Tips and Advice for kayaking & canoeing",
+        "url": "https://gopaddling.info/blog/category/tips-and-advice/",
+        "level": "further"
+      },
+      {
+        "label": "American Canoe Association: Education, safety & paddle club network",
+        "url": "https://americancanoe.org/",
+        "level": "further"
+      },
+      {
+        "label": "Dane Jackson: 2022 Freestyle Kayaking World Championships Winning Run",
+        "url": "https://www.youtube.com/watch?v=g3aJdi_Ej80",
+        "level": "advanced"
+      },
+      {
         "label": "Kayaking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Kayaking"
       },
@@ -73959,6 +76154,31 @@
       "Sunscreen, rash guard, and wind-forecast app"
     ],
     "resources": [
+      {
+        "label": "IKO (International Kiteboarding Organization): Discovery beginner course syllabus",
+        "url": "https://www.ikointl.com/course/kiteboarder/discovery",
+        "level": "start"
+      },
+      {
+        "label": "Kitesurf College: Kite Control II (controlling the power of a kite)",
+        "url": "https://www.youtube.com/watch?v=LIK71w1oylQ",
+        "level": "start"
+      },
+      {
+        "label": "IKO: Wind Window visual eLearning guide",
+        "url": "https://www.ikointl.com/elearning/gallery/wind-window",
+        "level": "further"
+      },
+      {
+        "label": "British Kitesurfing Association (BKSA): Official governing body & training hub",
+        "url": "https://britishkitesports.org/",
+        "level": "further"
+      },
+      {
+        "label": "MACkiteboarding: 2026 Red Bull King of the Air (Day 2 highlights)",
+        "url": "https://www.youtube.com/watch?v=E2rlhNYBf5A",
+        "level": "advanced"
+      },
       {
         "label": "Kitesurfing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Kitesurfing"
@@ -74615,6 +76835,31 @@
     ],
     "resources": [
       {
+        "label": "Pinkbike (Ben Cathro): How To Actually Learn New Skills On Your Bike (How To Bike Ep 1)",
+        "url": "https://www.youtube.com/watch?v=BGsNvd9EhvQ",
+        "level": "start"
+      },
+      {
+        "label": "Pinkbike (Ben Cathro): Decoding The Best Mountain Biking Body Position (How To Bike Ep 3)",
+        "url": "https://www.youtube.com/watch?v=iVLJIuYwW_g",
+        "level": "start"
+      },
+      {
+        "label": "IMBA (International Mountain Bicycling Association): Trail etiquette & riding resource hub",
+        "url": "https://www.imba.com/resource-hub",
+        "level": "further"
+      },
+      {
+        "label": "GMBN (Global Mountain Bike Network): Skills, maintenance & riding video library",
+        "url": "https://www.gmbn.com/",
+        "level": "further"
+      },
+      {
+        "label": "Red Bull Bike: 25 Years of Red Bull Rampage Winning Runs",
+        "url": "https://www.youtube.com/watch?v=MQysfR_puGk",
+        "level": "advanced"
+      },
+      {
         "label": "Mountain biking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Mountain_biking"
       },
@@ -74696,6 +76941,26 @@
       "Club/rental helmet, harness, crampons, and ice axe for courses"
     ],
     "resources": [
+      {
+        "label": "British Mountaineering Council (BMC): Mountaineering Learn skills & safety hub",
+        "url": "https://www.thebmc.co.uk/en/mountaineering-learn",
+        "level": "start"
+      },
+      {
+        "label": "Mountaineers Books: Mountaineering — The Freedom of the Hills (10th Edition)",
+        "url": "https://www.mountaineers.org/books/books/mountaineering-the-freedom-of-the-hills-10th-edition",
+        "level": "further"
+      },
+      {
+        "label": "American Alpine Club: Publications & accident/expedition journals",
+        "url": "https://americanalpineclub.org/publications/",
+        "level": "further"
+      },
+      {
+        "label": "Piolets d'Or: Annual awards celebrating the world's finest alpine ascents",
+        "url": "https://www.pioletsdor.net/index.php/en/",
+        "level": "advanced"
+      },
       {
         "label": "Mountaineering (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Mountaineering"
@@ -74975,6 +77240,26 @@
       {
         "label": "r/ObstacleRace",
         "url": "https://www.reddit.com/r/ObstacleRace/"
+      },
+      {
+        "label": "Spartan: Sprint 5K beginner race guide and obstacle overview",
+        "url": "https://www.spartan.com/en/race/sprint",
+        "level": "start"
+      },
+      {
+        "label": "Mud Run Guide: OCR training and coaching hub",
+        "url": "https://www.mudrunguide.com/training/",
+        "level": "further"
+      },
+      {
+        "label": "UIPM World Obstacle: OCR World Championships overview",
+        "url": "https://worldobstacle.org/ocr-world-championships",
+        "level": "further"
+      },
+      {
+        "label": "Spartan Race Europe: 2025 Spartan World Championship (Hvar) highlights",
+        "url": "https://www.youtube.com/watch?v=9uR_Bo1fAyI",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -75048,6 +77333,31 @@
       {
         "label": "r/OpenWaterSwimming",
         "url": "https://www.reddit.com/r/OpenWaterSwimming/"
+      },
+      {
+        "label": "Outdoor Swimming Society: Getting started guide for outdoor swimming",
+        "url": "https://www.outdoorswimmingsociety.com/category/survive/getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "Effortless Swimming: Everything you need to know about open water swimming",
+        "url": "https://www.youtube.com/watch?v=MJBwlC-sswk",
+        "level": "start"
+      },
+      {
+        "label": "Outdoor Swimming Society: Open-water technique and training",
+        "url": "https://www.outdoorswimmingsociety.com/category/survive/open-water-technique-training/",
+        "level": "further"
+      },
+      {
+        "label": "World Aquatics: Open water swimming hub",
+        "url": "https://www.worldaquatics.com/open-water",
+        "level": "further"
+      },
+      {
+        "label": "World Aquatics: Men's 10 km Open Water Swimming World Cup 2025 (Setubal)",
+        "url": "https://www.youtube.com/watch?v=i8DSdaYp_j4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -75123,8 +77433,9 @@
     ],
     "resources": [
       {
-        "label": "SUP Connect",
-        "url": "https://www.supconnect.com/"
+        "label": "Supconnect: Stand-up paddleboarding news and community hub",
+        "url": "https://www.supconnect.com/",
+        "level": "further"
       },
       {
         "label": "Standup paddleboarding (Wikipedia)",
@@ -75133,6 +77444,26 @@
       {
         "label": "r/Sup",
         "url": "https://www.reddit.com/r/Sup/"
+      },
+      {
+        "label": "REI: Stand-up paddleboarding basics",
+        "url": "https://www.youtube.com/watch?v=1m-24LAuhKw",
+        "level": "start"
+      },
+      {
+        "label": "REI: Basic SUP paddle strokes",
+        "url": "https://www.youtube.com/watch?v=euFbR66jUrk",
+        "level": "start"
+      },
+      {
+        "label": "Planet Canoe (ICF): 2025 ICF SUP Technical Races World Championships highlights",
+        "url": "https://www.youtube.com/watch?v=CtFWsRIu280",
+        "level": "advanced"
+      },
+      {
+        "label": "Planet Canoe (ICF): 2023 ICF SUP World Championships Sprint Final A",
+        "url": "https://www.youtube.com/watch?v=HSvjDxytsCU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -75308,6 +77639,31 @@
       {
         "label": "r/freeflight",
         "url": "https://www.reddit.com/r/freeflight/"
+      },
+      {
+        "label": "Fly With Greg: Paragliding ground handling guide for beginners",
+        "url": "https://www.youtube.com/watch?v=CLWF-mNaADU",
+        "level": "start"
+      },
+      {
+        "label": "Cross Country Magazine: Paragliding: The Beginner's Guide (book page)",
+        "url": "https://beginnersguidetoparagliding.com/",
+        "level": "start"
+      },
+      {
+        "label": "Cross Country Magazine: Paragliding safety articles and guides",
+        "url": "https://xcmag.com/fly-better/safety/",
+        "level": "further"
+      },
+      {
+        "label": "Red Bull X-Alps: 2023 The Champions Challenge documentary",
+        "url": "https://www.youtube.com/watch?v=0R9OKwl7E_o",
+        "level": "advanced"
+      },
+      {
+        "label": "Red Bull X-Alps: 2021 official documentary",
+        "url": "https://www.youtube.com/watch?v=IzBwLHeRKP8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -75389,6 +77745,31 @@
       {
         "label": "r/paramotor",
         "url": "https://www.reddit.com/r/paramotor/"
+      },
+      {
+        "label": "USPPA: Learn to fly powered paragliding guide and ratings",
+        "url": "https://usppa.org/learn-to-fly/",
+        "level": "start"
+      },
+      {
+        "label": "Tucker Gott: How to get into paramotoring in 3 steps",
+        "url": "https://www.youtube.com/watch?v=R1jLQO7ZhUA",
+        "level": "start"
+      },
+      {
+        "label": "FootFlyer (Jeff Goin): Powered Paragliding Bible chapter index",
+        "url": "https://www.footflyer.com/ppg-bible-structure-and-links/",
+        "level": "further"
+      },
+      {
+        "label": "FootFlyer (Jeff Goin): Powered Paragliding Bible 7 (manual)",
+        "url": "https://www.footflyer.com/product/powered-paragliding-bible-ppg-bible-7-the-ultimate-paramotor-manual-and-reference-copy/",
+        "level": "further"
+      },
+      {
+        "label": "The Adventurists: The Icarus Trophy paramotoring adventure race",
+        "url": "https://www.youtube.com/watch?v=v5T1wB22D8c",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -75410,7 +77791,7 @@
         "Certified PPG training package supplying wing, frame, helmet with comms, and reserve"
       ],
       "upgrade": [
-        "Own vetted beginner reflex wing, reliable 2-stroke paramotor, and compact fuel/tool kit"
+        "Own vetted EN-A beginner wing, reliable 2-stroke paramotor, and compact fuel/tool kit"
       ]
     },
     "typicalWeek": "Calm-wind dawn or evening weekend field flights",
@@ -76749,6 +79130,31 @@
       {
         "label": "r/sailing",
         "url": "https://www.reddit.com/r/sailing/"
+      },
+      {
+        "label": "American Sailing: Get started learning to sail",
+        "url": "https://americansailing.com/learn-to-sail/get-started/",
+        "level": "start"
+      },
+      {
+        "label": "US Sailing: Sailing education and course pathways",
+        "url": "https://www.ussailing.org/education/",
+        "level": "start"
+      },
+      {
+        "label": "Royal Yachting Association (RYA): Course finder and progression pathways",
+        "url": "https://www.rya.org.uk/course-finder/",
+        "level": "further"
+      },
+      {
+        "label": "Vendée Globe: 2024 solo around-the-world race official documentary",
+        "url": "https://www.youtube.com/watch?v=TtVXw3-_lDw",
+        "level": "advanced"
+      },
+      {
+        "label": "America's Cup: Intense AC75 foiling moments",
+        "url": "https://www.youtube.com/watch?v=7jBvbAvIEYQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -76829,8 +79235,28 @@
         "url": "https://en.wikipedia.org/wiki/Scrambling"
       },
       {
-        "label": "British Mountaineering Council",
+        "label": "British Mountaineering Council: Scrambling articles",
         "url": "https://www.thebmc.co.uk/en/articles/scrambling"
+      },
+      {
+        "label": "BMC TV: How to move when scrambling",
+        "url": "https://www.youtube.com/watch?v=IgfB_FGmEnk",
+        "level": "start"
+      },
+      {
+        "label": "BMC TV: Rope skills for scrambling — introduction",
+        "url": "https://www.youtube.com/watch?v=KDkk6BOcS4Q",
+        "level": "further"
+      },
+      {
+        "label": "BMC TV: Rope skills for scrambling 1 — using a rope",
+        "url": "https://www.youtube.com/watch?v=AajLbNISIgY",
+        "level": "further"
+      },
+      {
+        "label": "BMC TV: Britain's Mountain Challenges — Tryfan and Bristly Ridge scrambling",
+        "url": "https://www.youtube.com/watch?v=muul-MiwIug",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -76904,6 +79330,26 @@
       {
         "label": "r/scuba",
         "url": "https://www.reddit.com/r/scuba/"
+      },
+      {
+        "label": "PADI: How to get scuba certified",
+        "url": "https://www.youtube.com/watch?v=PCcTAS53Inc",
+        "level": "start"
+      },
+      {
+        "label": "PADI: Open Water Diver certification course",
+        "url": "https://store.padi.com/en-us/courses/open-water-diver/p/60462-1B2C/",
+        "level": "start"
+      },
+      {
+        "label": "Divers Alert Network (DAN): Dive safety and prevention hub",
+        "url": "https://dan.org/safety-prevention/",
+        "level": "further"
+      },
+      {
+        "label": "TED (Jill Heinerth): The mysterious world of underwater caves",
+        "url": "https://www.youtube.com/watch?v=O3a9AYu5SUQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -77181,6 +79627,21 @@
       {
         "label": "r/Backcountry",
         "url": "https://www.reddit.com/r/Backcountry/"
+      },
+      {
+        "label": "DYNAFIT: How to ski tour — full beginner tutorial",
+        "url": "https://www.youtube.com/watch?v=VcHOGc-MtKI",
+        "level": "start"
+      },
+      {
+        "label": "Avalanche.org: Avalanche Encyclopedia",
+        "url": "https://avalanche.org/avalanche-encyclopedia/",
+        "level": "further"
+      },
+      {
+        "label": "Salomon TV: Taking on the Pierra Menta with François D'Haene and Rémi Bonnet",
+        "url": "https://www.youtube.com/watch?v=PLfwFjmQAYI",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -77257,7 +79718,7 @@
     ],
     "resources": [
       {
-        "label": "FIS Skiing",
+        "label": "FIS (International Ski and Snowboard Federation)",
         "url": "https://www.fis-ski.com/"
       },
       {
@@ -77267,6 +79728,26 @@
       {
         "label": "r/skiing",
         "url": "https://www.reddit.com/r/skiing/"
+      },
+      {
+        "label": "Deb Armstrong: Beginner ski lesson #1 — equipment and movement",
+        "url": "https://www.youtube.com/watch?v=mKNEyGY6PcY",
+        "level": "start"
+      },
+      {
+        "label": "Deb Armstrong: Beginner ski lesson #2 — gliding wedge",
+        "url": "https://www.youtube.com/watch?v=k4wXlzIp-l0",
+        "level": "start"
+      },
+      {
+        "label": "Stomp It Tutorials: 7 steps to parallel turns",
+        "url": "https://www.youtube.com/watch?v=tyB7Wu_aCq8",
+        "level": "further"
+      },
+      {
+        "label": "FIS Alpine World Cup: Cyprien Sarrazin Kitzbühel downhill run (2024)",
+        "url": "https://www.youtube.com/watch?v=68Yn12XZlVg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -77331,7 +79812,7 @@
       "outdoors",
       "safety"
     ],
-    "summary": "Jumping from an aircraft around 4,000 meters into a 50-second sensory-clearing freefall followed by a quiet 5-minute glide under a steerable parachute canopy. Critical safety reminder: jump exclusively at accredited dropzones (USPA/BPA/national federation) using certified instructors, inspected rigs with automatic activation devices (AAD), and strict weather wind limits.",
+    "summary": "Jumping from an aircraft around 4,000 meters into a 50-second sensory-clearing freefall followed by a quiet 5-minute glide under a steerable parachute canopy. Critical safety reminder: jump exclusively at accredited dropzones (USPA/British Skydiving/national federation) using certified instructors, inspected rigs with automatic activation devices (AAD), and strict weather wind limits.",
     "firstTenMinutes": [
       "Book a tandem discovery jump at a reputable accredited dropzone (full harness, jumpsuit, goggles, and briefing included).",
       "Listen carefully to the arch position (hips forward, chin up, arms relaxed) on the ground mat.",
@@ -77349,6 +79830,31 @@
       {
         "label": "r/SkyDiving",
         "url": "https://www.reddit.com/r/SkyDiving/"
+      },
+      {
+        "label": "British Skydiving: Learn to skydive guide",
+        "url": "https://britishskydiving.org/learn-to-skydive/",
+        "level": "start"
+      },
+      {
+        "label": "Skydive Fundamentals: AFF Category A first-jump briefing",
+        "url": "https://www.youtube.com/watch?v=LpoztnjW5c8",
+        "level": "start"
+      },
+      {
+        "label": "USPA: Skydiver's Information Manual (SIM)",
+        "url": "https://www.uspa.org/sim",
+        "level": "further"
+      },
+      {
+        "label": "Red Bull: Felix Baumgartner world record supersonic freefall",
+        "url": "https://www.youtube.com/watch?v=Hz2F_S3Tl0Y",
+        "level": "advanced"
+      },
+      {
+        "label": "Red Bull: Extreme wingsuit obstacle course showcase",
+        "url": "https://www.youtube.com/watch?v=cRienev1J3Q",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -77431,6 +79937,26 @@
       {
         "label": "r/snowboardingnoobs",
         "url": "https://www.reddit.com/r/snowboardingnoobs/"
+      },
+      {
+        "label": "Malcolm Moore: How to snowboard with real beginners — first time to linking turns",
+        "url": "https://www.youtube.com/watch?v=lpx2kH96L_A",
+        "level": "start"
+      },
+      {
+        "label": "Malcolm Moore: Step-by-step guide to your first snowboard turns",
+        "url": "https://www.youtube.com/watch?v=MOZWm1BFUVg",
+        "level": "further"
+      },
+      {
+        "label": "Freeride World Tour: Best snowboard men winning runs (2024)",
+        "url": "https://www.youtube.com/watch?v=jt16ykY63bo",
+        "level": "advanced"
+      },
+      {
+        "label": "Freeride World Tour: Best snowboard men winning runs (2025)",
+        "url": "https://www.youtube.com/watch?v=psP8QVaSyL4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -77511,8 +80037,34 @@
         "url": "https://en.wikipedia.org/wiki/Snowshoe"
       },
       {
-        "label": "Snowshoe Magazine",
-        "url": "https://www.snowshoemag.com/"
+        "label": "Snowshoe Magazine: Articles, gear reviews, and community hub",
+        "url": "https://www.snowshoemag.com/",
+        "level": "further"
+      },
+      {
+        "label": "REI: Learn how to snowshoe (beginner episode)",
+        "url": "https://www.youtube.com/watch?v=8ElcaPr5Zkg",
+        "level": "start"
+      },
+      {
+        "label": "REI: How to pick snowshoes",
+        "url": "https://www.youtube.com/watch?v=LL_8LOLMHQY",
+        "level": "start"
+      },
+      {
+        "label": "Snowshoe Magazine: 2025–2026 snowshoe race schedule",
+        "url": "https://www.snowshoemag.com/2025-2026-snowshoe-race-schedule/",
+        "level": "further"
+      },
+      {
+        "label": "Snowshoe Magazine: World and U.S. National Snowshoe Championship preview",
+        "url": "https://www.snowshoemag.com/world-snowshoe-championship-returns-to-the-u-s-in-2025-brillion-wisconsin-to-host-global-event/",
+        "level": "advanced"
+      },
+      {
+        "label": "Snowshoe Magazine: World Snowshoe Federation Championships race report",
+        "url": "https://www.snowshoemag.com/annika-rogers-conquers-more-than-mashed-potatoes-snow-at-the-wssf-2018-championships/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -77861,6 +80413,31 @@
       {
         "label": "r/BeginnerSurfers",
         "url": "https://www.reddit.com/r/BeginnerSurfers/"
+      },
+      {
+        "label": "Barefoot Surf: How to surf — 7 tips for beginners",
+        "url": "https://www.youtube.com/watch?v=PBmijBB57Go",
+        "level": "start"
+      },
+      {
+        "label": "Barefoot Surf: How to pop up on a surfboard",
+        "url": "https://www.youtube.com/watch?v=KCLWvAcPcPk",
+        "level": "start"
+      },
+      {
+        "label": "Surf Simply: Surf coaching podcast",
+        "url": "https://surfsimply.com/podcast",
+        "level": "further"
+      },
+      {
+        "label": "Barefoot Surf: Better turns — holding your line longer",
+        "url": "https://www.youtube.com/watch?v=NQlr3f2TB3U",
+        "level": "further"
+      },
+      {
+        "label": "World Surf League: TUDOR Nazaré Big Wave Challenge 2025/2026 top moments",
+        "url": "https://www.youtube.com/watch?v=DmNNKVwt3JE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -78729,6 +81306,21 @@
       {
         "label": "r/Dualsport",
         "url": "https://www.reddit.com/r/Dualsport/"
+      },
+      {
+        "label": "Bret Tkacs: First-time dirt essentials for off-road riding",
+        "url": "https://www.youtube.com/watch?v=-XhyYOfp7zg",
+        "level": "start"
+      },
+      {
+        "label": "Bret Tkacs: Off-road motorcycle braking lesson",
+        "url": "https://www.youtube.com/watch?v=RmOMjoe8G1g",
+        "level": "further"
+      },
+      {
+        "label": "Enduro Life Media: Red Bull Romaniacs 2026 Offroad Day 2 extended highlights",
+        "url": "https://www.youtube.com/watch?v=lG_LDsEU9aM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -78802,6 +81394,31 @@
       {
         "label": "r/trailrunning",
         "url": "https://www.reddit.com/r/trailrunning/"
+      },
+      {
+        "label": "The Running Channel: Getting into trail running with Emma Pooley",
+        "url": "https://www.youtube.com/watch?v=ZTUUjiuPAeI",
+        "level": "start"
+      },
+      {
+        "label": "Ben Parkes: Trail running guide for beginners",
+        "url": "https://www.youtube.com/watch?v=8JAJT0A2CxQ",
+        "level": "start"
+      },
+      {
+        "label": "iRunFar: Trail running training archive",
+        "url": "https://www.irunfar.com/category/training",
+        "level": "further"
+      },
+      {
+        "label": "iRunFar: Trail running gear reviews",
+        "url": "https://www.irunfar.com/category/running-gear-reviews",
+        "level": "further"
+      },
+      {
+        "label": "HOKA UTMB Mont-Blanc: Conquering Mont-Blanc official documentary",
+        "url": "https://www.youtube.com/watch?v=herA1iwUW8k",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -78962,8 +81579,28 @@
         "url": "https://en.wikipedia.org/wiki/Tree_climbing"
       },
       {
-        "label": "Tree Climbers Coalition",
+        "label": "Tree Climbers International",
         "url": "https://treeclimbing.com/"
+      },
+      {
+        "label": "Tree Climbers International: Basic Tree Climbing course overview",
+        "url": "https://treeclimbing.com/classes/rec-climbers/basic-tree-climbing",
+        "level": "start"
+      },
+      {
+        "label": "Tree Climbers International: Recreational tree climbing safety guidelines",
+        "url": "https://treeclimbing.com/climbing/rules",
+        "level": "start"
+      },
+      {
+        "label": "Global Organization of Tree Climbers (GOTC): Guide to recreational tree climbing",
+        "url": "https://www.gotreeclimbing.org/go-tree-climbing/",
+        "level": "further"
+      },
+      {
+        "label": "Tree Climbing Competitions: 2026 International Tree Climbing Championship run",
+        "url": "https://www.youtube.com/watch?v=Y3lHO2UlUfU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -79218,8 +81855,33 @@
         "url": "https://en.wikipedia.org/wiki/Via_ferrata"
       },
       {
-        "label": "UIAA",
+        "label": "UIAA (International Climbing and Mountaineering Federation)",
         "url": "https://www.theuiaa.org/"
+      },
+      {
+        "label": "Petzl: Via ferrata activity guide and gear overview",
+        "url": "https://www.petzl.com/int/en/sport/activities/via-ferrata",
+        "level": "start"
+      },
+      {
+        "label": "Deutscher Alpenverein (DAV): Via ferrata technique basics (German)",
+        "url": "https://www.youtube.com/watch?v=yL7WvkaCJoU",
+        "level": "start"
+      },
+      {
+        "label": "UIAA: Via ferrata grades and safety standards",
+        "url": "https://www.theuiaa.org/grades-standards/via-ferrata/",
+        "level": "further"
+      },
+      {
+        "label": "Petzl Sport: Belaying with a rope alongside via ferrata lanyards",
+        "url": "https://www.youtube.com/watch?v=9FCAgS5xTVo",
+        "level": "further"
+      },
+      {
+        "label": "Train to Summit: Gianni Costantini via ferrata in the Dolomites",
+        "url": "https://www.youtube.com/watch?v=_cxydKq3mUo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -79395,6 +82057,26 @@
       {
         "label": "r/Wake",
         "url": "https://www.reddit.com/r/Wake/"
+      },
+      {
+        "label": "Shaun Murray: How to get up on a wakeboard (3 easy tips)",
+        "url": "https://www.youtube.com/watch?v=KUCU-DjhICo",
+        "level": "start"
+      },
+      {
+        "label": "evo: How to wakeboard — beginner tips",
+        "url": "https://www.youtube.com/watch?v=F8Vosdtdc1A",
+        "level": "start"
+      },
+      {
+        "label": "USA Water Ski & Wake Sports: National governing body hub",
+        "url": "https://www.usawaterski.org/",
+        "level": "further"
+      },
+      {
+        "label": "WWA Wakeboard World Championships: Best of Worlds highlights",
+        "url": "https://www.youtube.com/watch?v=Qsm86lRzwNg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -79558,7 +82240,7 @@
     "summary": "Navigating rushing Class II–III river rapids together in a sturdy inflatable raft steered by an experienced guide—blending splashy adrenaline bursts with peaceful floating drifts through scenic gorges. Safety reminder: strictly go with a licensed river outfitter, wear your fitted PFD and helmet cinched tight, learn the defensive swimmer position (feet up, facing downstream!), and follow guide commands instantaneously.",
     "firstTenMinutes": [
       "Book a beginner Class II/III guided raft run (wetsuit, splash jacket, helmet, PFD, and paddle included).",
-      "Tuck your outside foot firmly beneath the inflatable tube thwart and lean smoothly into the raft on big waves.",
+      "Place your feet in the raft's foot cups or braced under the thwart ahead only as directed by your guide—never jam a foot tightly where you couldn't pull free in a flip—and lean into the raft on big waves.",
       "Memorize the two safety drills: 'Get down!' (drop inside raft) and feet-high defensive floating if you ever pop out."
     ],
     "gear": [
@@ -79573,6 +82255,31 @@
       {
         "label": "r/whitewater",
         "url": "https://www.reddit.com/r/whitewater/"
+      },
+      {
+        "label": "OARS: Whitewater rafting safety orientation",
+        "url": "https://www.youtube.com/watch?v=dTZ9Ks5K5Y0",
+        "level": "start"
+      },
+      {
+        "label": "Mad River Boat Trips: Whitewater rafting safety briefing",
+        "url": "https://www.youtube.com/watch?v=bsakChuIkjM",
+        "level": "start"
+      },
+      {
+        "label": "International Rafting Federation (IRF): River safety articles and videos",
+        "url": "https://internationalrafting.com/guiding/river-safety-articles/",
+        "level": "further"
+      },
+      {
+        "label": "Jim Baird: Surviving the Grand Canyon's rapids — 12-day rafting expedition",
+        "url": "https://www.youtube.com/watch?v=yIkMW_XL_iQ",
+        "level": "advanced"
+      },
+      {
+        "label": "International Rafting Federation (IRF): World Rafting Championship history",
+        "url": "https://internationalrafting.com/racing/wrchistory/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -79654,6 +82361,31 @@
       {
         "label": "r/windsurfing",
         "url": "https://www.reddit.com/r/windsurfing/"
+      },
+      {
+        "label": "Starboard Windsurfing: Start windsurfing — basic first steps",
+        "url": "https://www.youtube.com/watch?v=d3cOMHk580I",
+        "level": "start"
+      },
+      {
+        "label": "Sam Ross: How to waterstart in windsurfing",
+        "url": "https://www.youtube.com/watch?v=u7E7Hd9qsXc",
+        "level": "further"
+      },
+      {
+        "label": "Sam Ross: Clew-first waterstart tutorial",
+        "url": "https://www.youtube.com/watch?v=ofPyUYefhvg",
+        "level": "further"
+      },
+      {
+        "label": "Lüderitz Speed Challenge: World record speed windsurfing showcase",
+        "url": "https://www.youtube.com/watch?v=B8PuRpbBbFU",
+        "level": "advanced"
+      },
+      {
+        "label": "World Wave Tour: Grand Finals — Chile World Cup highlights",
+        "url": "https://www.youtube.com/watch?v=2s4mLydlF9g",
+        "level": "advanced"
       }
     ],
     "related": [

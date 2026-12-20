@@ -16,7 +16,7 @@ Living plan for **Hobby Atlas**.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains. 139 have `location` metadata. 322 link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 489 have all three guide levels (5 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains. 139 have `location` metadata. 255 link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 606 have all three guide levels (6 domains finished).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -27,7 +27,7 @@ In order:
    - Logic, Math & Computing: **done** (20 Dec 2026), all 41 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: a few Advanced links are a showcase, tournament or archive home page (e.g. forecasting, data visualisation, hacking).
    - Puzzles & Games: **done** (20 Dec 2026), all 58 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: some Advanced links are a federation, awards or championship page rather than a showcase, and BoardGameGeek and Liquipedia block automated checks.
    - Science, Observation & Learning: **done** (20 Dec 2026), all 86 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: some Advanced links are a conference, society or collection home page, and Wikipedia editing's is a 2006 conference talk.
-   - Outdoors & Nature: **in progress**, 24 of 141 have all three levels (not yet enforced).
+   - Outdoors & Nature: **done** (20 Dec 2026), all 141 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: urban exploration's starting links are an event page and a directory, coaster riding's are a hobby blog and a club joining page, and some Advanced links are a society or gallery home page.
    - Making, Fixing & Craft and Visual, Audio & Expression: not started, apart from one new daily-life skill in each (Basic Car Maintenance, Clear Everyday Writing).
    - **Decided**: a hobby page shows Start here / Go further / Advanced headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`). Interests keep their source standard only.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
