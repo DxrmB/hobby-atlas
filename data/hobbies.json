@@ -2354,12 +2354,37 @@
     ],
     "resources": [
       {
-        "label": "Play in Browser",
+        "label": "Simon Tatham: Portable Puzzle Collection (Play in Browser)",
         "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
       },
       {
         "label": "r/puzzles",
         "url": "https://www.reddit.com/r/puzzles/"
+      },
+      {
+        "label": "Simon Tatham: Portable Puzzle Collection Manual (All 40 Puzzles)",
+        "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/index.html",
+        "level": "start"
+      },
+      {
+        "label": "Cracking The Cryptic: How to Solve Slitherlink",
+        "url": "https://www.youtube.com/watch?v=rk_JktFyguA",
+        "level": "start"
+      },
+      {
+        "label": "Conceptis Puzzles: Slitherlink Solving Techniques",
+        "url": "https://www.conceptispuzzles.com/index.aspx?uri=puzzle/slitherlink/techniques",
+        "level": "further"
+      },
+      {
+        "label": "Conceptis Puzzles: Hashi (Bridges) Solving Techniques",
+        "url": "https://www.conceptispuzzles.com/index.aspx?uri=puzzle/hashi/techniques",
+        "level": "further"
+      },
+      {
+        "label": "Cracking The Cryptic: Expert Slitherlink Solves",
+        "url": "https://www.youtube.com/watch?v=Nz5t_M77ATg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2428,12 +2453,33 @@
     ],
     "resources": [
       {
-        "label": "Lichess Puzzles",
-        "url": "https://lichess.org/training"
+        "label": "Lichess: Tactical Puzzles",
+        "url": "https://lichess.org/training",
+        "level": "further"
       },
       {
         "label": "r/chessbeginners",
         "url": "https://www.reddit.com/r/chessbeginners/"
+      },
+      {
+        "label": "Lichess: Learn Chess Basics (Interactive Course)",
+        "url": "https://lichess.org/learn",
+        "level": "start"
+      },
+      {
+        "label": "IM John Bartholomew: Chess Fundamentals #1 — Undefended Pieces",
+        "url": "https://www.youtube.com/watch?v=Ao9iOeK_jvU",
+        "level": "start"
+      },
+      {
+        "label": "Lichess: Interactive Practice Modules (Mates, Tactics & Endgames)",
+        "url": "https://lichess.org/practice",
+        "level": "further"
+      },
+      {
+        "label": "Chess.com Events: Ding vs. Gukesh Game 14 (2024 FIDE World Championship)",
+        "url": "https://www.youtube.com/watch?v=rqA9mvyI0j4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2502,12 +2548,32 @@
     ],
     "resources": [
       {
-        "label": "Nonograms.org",
+        "label": "Nonograms.org: Free Nonogram Puzzles",
         "url": "https://www.nonograms.org/"
       },
       {
         "label": "r/nonograms",
         "url": "https://www.reddit.com/r/nonograms/"
+      },
+      {
+        "label": "Conceptis Puzzles: Pic-a-Pix (Nonogram) Rules",
+        "url": "https://www.conceptispuzzles.com/index.aspx?uri=puzzle/pic-a-pix/rules",
+        "level": "start"
+      },
+      {
+        "label": "Conceptis Puzzles: Pic-a-Pix (Nonogram) Solving Techniques",
+        "url": "https://www.conceptispuzzles.com/index.aspx?uri=puzzle/pic-a-pix/techniques",
+        "level": "start"
+      },
+      {
+        "label": "Web Paint-by-Number (WebPBN): Solving Tips",
+        "url": "https://www.webpbn.com/index.cgi?page=tips.html",
+        "level": "further"
+      },
+      {
+        "label": "Jan Wolter (WebPBN): Survey of Paint-by-Number Puzzle Solvers",
+        "url": "https://webpbn.com/survey/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2576,12 +2642,38 @@
     ],
     "resources": [
       {
-        "label": "Logic Masters Germany",
-        "url": "https://logic-masters.de/Raetselportal/?chlang=en"
+        "label": "Logic Masters Germany: Puzzle Portal (Rätselportal)",
+        "url": "https://logic-masters.de/Raetselportal/?chlang=en",
+        "level": "further"
       },
       {
         "label": "r/sudoku",
         "url": "https://www.reddit.com/r/sudoku/"
+      },
+      {
+        "label": "Cracking The Cryptic: An Introduction to Variant Sudoku (Puzzle 1)",
+        "url": "https://www.youtube.com/watch?v=ohxi6jGKd04",
+        "level": "start"
+      },
+      {
+        "label": "Cracking The Cryptic: What Is Snyder Notation?",
+        "url": "https://www.youtube.com/watch?v=TomEiPJyQiU",
+        "level": "start"
+      },
+      {
+        "label": "Cracking The Cryptic: YouTube Channel",
+        "url": "https://www.youtube.com/@CrackingTheCryptic",
+        "level": "further"
+      },
+      {
+        "label": "Cracking The Cryptic: The Miracle Sudoku",
+        "url": "https://www.youtube.com/watch?v=yKf9aUIxdb4",
+        "level": "advanced"
+      },
+      {
+        "label": "World Puzzle Federation: Sudoku Solved by World Sudoku Champion",
+        "url": "https://www.youtube.com/watch?v=daFsIkPMTt4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2650,12 +2742,32 @@
     ],
     "resources": [
       {
-        "label": "KenKen Official",
+        "label": "KenKen Official: Free Math Puzzles",
         "url": "https://www.kenkenpuzzle.com/"
       },
       {
-        "label": "Kakuro Online",
+        "label": "Kakuro Online: Free Daily Grids",
         "url": "https://www.kakuros.com/"
+      },
+      {
+        "label": "KenKen Official: Rules and How to Solve",
+        "url": "https://www.kenkenpuzzle.com/howto_solve",
+        "level": "start"
+      },
+      {
+        "label": "Conceptis Puzzles: Kakuro Rules",
+        "url": "https://www.conceptispuzzles.com/index.aspx?uri=puzzle/kakuro/rules",
+        "level": "start"
+      },
+      {
+        "label": "Conceptis Puzzles: Kakuro Solving Techniques",
+        "url": "https://www.conceptispuzzles.com/index.aspx?uri=puzzle/kakuro/techniques",
+        "level": "further"
+      },
+      {
+        "label": "Cracking The Cryptic: World Class Kakuro (Prasanna Seshadri Puzzles)",
+        "url": "https://www.youtube.com/watch?v=QBihIeXcL6I",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2724,12 +2836,27 @@
     ],
     "resources": [
       {
-        "label": "Travle",
+        "label": "Travle: Daily Country-Route Puzzle",
         "url": "https://travle.earth/"
       },
       {
-        "label": "Globle",
+        "label": "Globle: Daily Geography Guessing Game",
         "url": "https://globle-game.com/"
+      },
+      {
+        "label": "GeoGuessr (Seterra): Interactive World Map Quizzes & Learn Mode",
+        "url": "https://www.geoguessr.com/quiz/seterra",
+        "level": "start"
+      },
+      {
+        "label": "Plonk It: Beginner's Guide to World Geography Clues",
+        "url": "https://www.plonkit.net/beginners-guide",
+        "level": "further"
+      },
+      {
+        "label": "National Geographic Education: 2019 National Geographic GeoBee Final",
+        "url": "https://www.youtube.com/watch?v=Nv62qGhFyOU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2798,12 +2925,23 @@
     ],
     "resources": [
       {
-        "label": "OpenGuessr",
+        "label": "OpenGuessr: Free GeoGuessr Alternative",
         "url": "https://openguessr.com/"
       },
       {
-        "label": "Plonk It Guide",
-        "url": "https://www.plonkit.net/guide"
+        "label": "Plonk It: GeoGuessr Country Guide",
+        "url": "https://www.plonkit.net/guide",
+        "level": "further"
+      },
+      {
+        "label": "Plonk It: Beginner's Guide to GeoGuessr",
+        "url": "https://www.plonkit.net/beginners-guide",
+        "level": "start"
+      },
+      {
+        "label": "GeoGuessr: World Championship Final Day",
+        "url": "https://www.youtube.com/watch?v=BU6rXYv726I",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2872,12 +3010,42 @@
     ],
     "resources": [
       {
-        "label": "Minesweeper Online",
+        "label": "Minesweeper Online: Play & Leaderboards",
         "url": "https://minesweeper.online/"
       },
       {
         "label": "r/Minesweeper",
         "url": "https://www.reddit.com/r/Minesweeper/"
+      },
+      {
+        "label": "Minesweeper Online: Gameplay Basics",
+        "url": "https://minesweeper.online/help/gameplay",
+        "level": "start"
+      },
+      {
+        "label": "Minesweeper Online: Core Logic Patterns",
+        "url": "https://minesweeper.online/help/patterns",
+        "level": "start"
+      },
+      {
+        "label": "Minesweeper Online: Efficiency & 3BV Guide",
+        "url": "https://minesweeper.online/help/efficiency",
+        "level": "further"
+      },
+      {
+        "label": "Minesweeper Online: Strategy Guides Hub",
+        "url": "https://minesweeper.online/help/guides",
+        "level": "further"
+      },
+      {
+        "label": "Speed Demos Archive: Kamil Murański 31.133s Expert World Record (2010)",
+        "url": "https://www.youtube.com/watch?v=HDUVKUnr0I8",
+        "level": "advanced"
+      },
+      {
+        "label": "Ze-En Ju (via sweepakeepa): 25.1s Minesweeper Expert World Record (2023)",
+        "url": "https://www.youtube.com/watch?v=BMO21CMA6jw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -2946,12 +3114,33 @@
     ],
     "resources": [
       {
-        "label": "Learn Go in 5 Mins",
-        "url": "https://online-go.com/learn-to-play-go"
+        "label": "Online Go Server (OGS): Learn to Play Go",
+        "url": "https://online-go.com/learn-to-play-go",
+        "level": "start"
       },
       {
         "label": "r/baduk",
         "url": "https://www.reddit.com/r/baduk/"
+      },
+      {
+        "label": "Online Go Server (OGS): Interactive Learn-Go Tutorial",
+        "url": "https://www.learn-go.net/",
+        "level": "start"
+      },
+      {
+        "label": "Sensei's Library: Pages for Beginners",
+        "url": "https://senseis.xmp.net/?PagesForBeginners",
+        "level": "further"
+      },
+      {
+        "label": "Go Magic: Structured Go Courses",
+        "url": "https://gomagic.org/courses/",
+        "level": "further"
+      },
+      {
+        "label": "Google DeepMind: AlphaGo — The Movie (Full Documentary)",
+        "url": "https://www.youtube.com/watch?v=WXuK6gekU1Y",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3020,12 +3209,33 @@
     ],
     "resources": [
       {
-        "label": "Lishogi",
-        "url": "https://lishogi.org/learn"
+        "label": "Lishogi: Learn Shogi Interactive Lessons",
+        "url": "https://lishogi.org/learn",
+        "level": "start"
       },
       {
         "label": "r/shogi",
         "url": "https://www.reddit.com/r/shogi/"
+      },
+      {
+        "label": "HIDETCHI: How to Play Shogi — Lesson #1 Introduction",
+        "url": "https://www.youtube.com/watch?v=Pkz0LVBg0W4",
+        "level": "start"
+      },
+      {
+        "label": "Shogi Harbour: Curated Learning Resources",
+        "url": "https://shogiharbour.com/resources/",
+        "level": "further"
+      },
+      {
+        "label": "Lishogi: Tsume-Shogi & Tactical Puzzles",
+        "url": "https://lishogi.org/training",
+        "level": "further"
+      },
+      {
+        "label": "iDreamofShogi: Sota Fujii vs. Tetsuro Itodani — Meijin Title Match Game 3",
+        "url": "https://www.youtube.com/watch?v=dXxeaVtACgI",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3093,12 +3303,32 @@
     ],
     "resources": [
       {
-        "label": "PyChess Variants",
+        "label": "PyChess: Free Online Chess Variants",
         "url": "https://www.pychess.org/"
       },
       {
         "label": "r/xiangqi",
         "url": "https://www.reddit.com/r/xiangqi/"
+      },
+      {
+        "label": "Xiangqi Chinese Chess: A Chess Player's Guide to Xiangqi",
+        "url": "https://www.youtube.com/watch?v=vklqOLf6mtU",
+        "level": "start"
+      },
+      {
+        "label": "XQinEnglish (Jim Png): Basic Kills 01 — Introduction & Key Piece Tactics",
+        "url": "https://www.youtube.com/watch?v=UbTjFnzx5ZE",
+        "level": "further"
+      },
+      {
+        "label": "World Xiangqi Federation (WXF): Official Federation Site",
+        "url": "https://www.wxf-xiangqi.org/index.php?lang=en",
+        "level": "further"
+      },
+      {
+        "label": "Xiangqi Chinese Chess: 2023 Chinese National Championship Individual Final",
+        "url": "https://www.youtube.com/watch?v=z1Ips8QglVs",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3167,12 +3397,28 @@
     ],
     "resources": [
       {
-        "label": "TETR.IO",
+        "label": "TETR.IO: Browser Competitive Tetris",
         "url": "https://tetr.io/"
       },
       {
-        "label": "Hard Drop Wiki",
-        "url": "https://harddrop.com/wiki/Tetris_Wiki"
+        "label": "Hard Drop: Tetris Wiki",
+        "url": "https://harddrop.com/wiki/Tetris_Wiki",
+        "level": "further"
+      },
+      {
+        "label": "KezDaBez: TETR.IO Guide — Stacking (Level 1)",
+        "url": "https://www.youtube.com/watch?v=RGWguG4W89Q",
+        "level": "start"
+      },
+      {
+        "label": "FOUR (four.lol): Tetris Finesse Guide",
+        "url": "https://four.lol/mid-game/finesse",
+        "level": "further"
+      },
+      {
+        "label": "kwikscoper: TETR.IO 40-Lines World Record (13.263s)",
+        "url": "https://www.youtube.com/watch?v=92U8uTzt2FM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3241,12 +3487,32 @@
     ],
     "resources": [
       {
-        "label": "Puzzle Baron Logic",
+        "label": "Puzzle Baron: Logic Grid Puzzles",
         "url": "https://logic.puzzlebaron.com/"
       },
       {
         "label": "r/logicpuzzles",
         "url": "https://www.reddit.com/r/logicpuzzles/"
+      },
+      {
+        "label": "Puzzle Baron: How to Solve a Logic Puzzle",
+        "url": "https://logic.puzzlebaron.com/how-to-solve-a-logic-puzzle.php",
+        "level": "start"
+      },
+      {
+        "label": "World Puzzle Federation: Puzzle Grand Prix",
+        "url": "https://gp.worldpuzzle.org/content/puzzle-gp",
+        "level": "further"
+      },
+      {
+        "label": "TED-Ed (Dan Van der Vieren): Can You Solve Einstein's Riddle?",
+        "url": "https://www.youtube.com/watch?v=1rDVz_Fb6HQ",
+        "level": "advanced"
+      },
+      {
+        "label": "MindYourDecisions: Solving the Hardest Einstein Logic Riddle",
+        "url": "https://www.youtube.com/watch?v=cKRAH2maFis",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3315,12 +3581,32 @@
     ],
     "resources": [
       {
-        "label": "Minute Cryptic",
+        "label": "Minute Cryptic: Daily Cryptic Clue",
         "url": "https://www.minutecryptic.com/"
       },
       {
         "label": "r/crossword",
         "url": "https://www.reddit.com/r/crossword/"
+      },
+      {
+        "label": "Cracking The Cryptic: Beginner Video — How to Solve a Cryptic Crossword",
+        "url": "https://www.youtube.com/watch?v=-zMchSc_McE",
+        "level": "start"
+      },
+      {
+        "label": "The Guardian: Quiptic Crosswords",
+        "url": "https://www.theguardian.com/crosswords/series/quiptic",
+        "level": "further"
+      },
+      {
+        "label": "Fifteensquared: Daily Cryptic Crossword Clue Explanations",
+        "url": "https://www.fifteensquared.net/",
+        "level": "further"
+      },
+      {
+        "label": "Cracking The Cryptic: How the Times Crossword Champion Solved the Final Puzzle",
+        "url": "https://www.youtube.com/watch?v=vkQPJd3NwLY",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3389,12 +3675,33 @@
     ],
     "resources": [
       {
-        "label": "Regicide Rules (Free)",
-        "url": "https://www.regicidegame.com/site_files/33132/upload_files/RegicideRulesA4.pdf"
+        "label": "Badgers From Mars: Regicide Official Rules (A4 PDF)",
+        "url": "https://www.regicidegame.com/site_files/33132/upload_files/RegicideRulesA4.pdf",
+        "level": "start"
       },
       {
         "label": "r/soloboardgaming",
         "url": "https://www.reddit.com/r/soloboardgaming/"
+      },
+      {
+        "label": "Totally Tabled: How to Play Scoundrel (Totally Decked #1)",
+        "url": "https://www.youtube.com/watch?v=hki10JUz8wg",
+        "level": "start"
+      },
+      {
+        "label": "Totally Tabled: Solo Board & Card Game Channel",
+        "url": "https://www.youtube.com/@TotallyTabled",
+        "level": "further"
+      },
+      {
+        "label": "Scoundrel: Standard-Deck Solo Dungeon Rules & Play",
+        "url": "https://www.scoundrel-game.com/",
+        "level": "further"
+      },
+      {
+        "label": "One Stop Co-op Shop: Regicide Full Playthrough",
+        "url": "https://www.youtube.com/watch?v=AijtcnyIS7Y",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3463,12 +3770,33 @@
     ],
     "resources": [
       {
-        "label": "PnP Arcade Free Games",
-        "url": "https://www.pnparcade.com/collections/free-games"
+        "label": "PnP Arcade: Free Print-and-Play Games",
+        "url": "https://www.pnparcade.com/collections/free-games",
+        "level": "further"
       },
       {
         "label": "r/printandplay",
         "url": "https://www.reddit.com/r/printandplay/"
+      },
+      {
+        "label": "Getting Games: Bargain Basement Bathysphere — Learn While Playing",
+        "url": "https://www.youtube.com/watch?v=VL76vVC_YYs",
+        "level": "start"
+      },
+      {
+        "label": "Board Game Blitz: Free PnP Games — Utopia Engine Overview",
+        "url": "https://www.youtube.com/watch?v=3EVHBb5K54A",
+        "level": "start"
+      },
+      {
+        "label": "PnP Paradise: Curated Free Print-and-Play Board Games",
+        "url": "https://www.pnpparadise.com/",
+        "level": "further"
+      },
+      {
+        "label": "Dining Table Print & Play: How to Make Game Boards",
+        "url": "https://www.youtube.com/watch?v=pbbD_Qn4dY4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3489,7 +3817,7 @@
       ],
       "starter": [
         "Home printer (or tablet PDF markup app) plus pencil, eraser, and 2 standard d6 dice",
-        "Free 1–2 page PDF such as Utopia Engine or Voyages"
+        "Free 1–2 page PDF such as Utopia Engine or 30 Rails"
       ],
       "upgrade": [
         "Cheap clear sheet protector + fine dry-erase marker for infinitely reusable sheets",
@@ -3537,12 +3865,32 @@
     ],
     "resources": [
       {
-        "label": "Board Game Arena",
+        "label": "Board Game Arena: Play Board Games Online",
         "url": "https://boardgamearena.com/"
       },
       {
         "label": "r/boardgames",
         "url": "https://www.reddit.com/r/boardgames/"
+      },
+      {
+        "label": "Randy Ingersoll (Play Hive Like a Champion): Five Lessons for the Beginning Hive Player",
+        "url": "https://www.youtube.com/watch?v=BDiJwtY37uU",
+        "level": "start"
+      },
+      {
+        "label": "Randy Ingersoll: Play Hive Like a Champion (Strategy Channel)",
+        "url": "https://www.youtube.com/@PlayHiveLikeaChampion",
+        "level": "further"
+      },
+      {
+        "label": "Board Game Arena: Hive Game Page & Rules",
+        "url": "https://en.boardgamearena.com/gamepanel?game=hive",
+        "level": "further"
+      },
+      {
+        "label": "Randy Ingersoll: Direct Drop Lesson from the 2026 Hive World Championship",
+        "url": "https://www.youtube.com/watch?v=OkTYVh5Dw-g",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3554,7 +3902,7 @@
     "costBreakdown": {
       "startup": "€0",
       "monthly": "€0",
-      "note": "Board Game Arena's free tier covers hundreds of classic and modern tabletop games; optional Premium membership is ~€3–4/mo only to host gated titles."
+      "note": "Board Game Arena's free tier covers hundreds of classic and modern tabletop games; optional Premium membership is €5/mo monthly or €42/yr (€3.50/mo billed annually) to host gated titles."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -3611,16 +3959,42 @@
     ],
     "resources": [
       {
-        "label": "J Perm Tutorials",
-        "url": "https://jperm.net/3x3"
+        "label": "J Perm: 3x3 Tutorials",
+        "url": "https://jperm.net/3x3",
+        "level": "start"
       },
       {
-        "label": "csTimer",
+        "label": "csTimer: Speedcubing Practice Timer",
         "url": "https://cstimer.net/"
       },
       {
         "label": "r/Cubers",
         "url": "https://www.reddit.com/r/Cubers/"
+      },
+      {
+        "label": "J Perm: Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)",
+        "url": "https://www.youtube.com/watch?v=7Ron6MN45LY",
+        "level": "start"
+      },
+      {
+        "label": "CubeSkills (Feliks Zemdegs): Speedcubing Courses",
+        "url": "https://www.cubeskills.com/",
+        "level": "further"
+      },
+      {
+        "label": "J Perm: 2-Look OLL Algorithm Guide",
+        "url": "https://jperm.net/algs/2look/oll",
+        "level": "further"
+      },
+      {
+        "label": "Max Park: 3.13s 3x3 Single World Record (2023)",
+        "url": "https://www.youtube.com/watch?v=gh8HX4itF_w",
+        "level": "advanced"
+      },
+      {
+        "label": "Teodor Zajder: 2.76s 3x3 Single World Record (2026)",
+        "url": "https://www.youtube.com/watch?v=bTDZXzI_Ab8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3677,7 +4051,7 @@
     ],
     "summary": "Master trick-taking card counting and bidding inference—learn solo against robots on Trickster or BBO before ever sitting at a table.",
     "firstTenMinutes": [
-      "Open learn.bridgebase.com or Funbridge's free intro.",
+      "Open bridgebase.com or Funbridge's free intro.",
       "Learn the basic concept of trumps and following suit in 5 minutes.",
       "Play 2 solo hands against bots to feel how bidding communicates hand strength."
     ],
@@ -3686,12 +4060,37 @@
     ],
     "resources": [
       {
-        "label": "Bridge Base Online",
+        "label": "Bridge Base Online (BBO): Play Online Bridge",
         "url": "https://www.bridgebase.com/"
       },
       {
         "label": "r/bridge",
         "url": "https://www.reddit.com/r/bridge/"
+      },
+      {
+        "label": "English Bridge Union (EBU): MiniBridge Starter Guide",
+        "url": "https://www.ebu.co.uk/information-resources/minibridge",
+        "level": "start"
+      },
+      {
+        "label": "Oasis Bridge Tuition: Learn to Play Bridge — Lesson 1: Bridge Basics",
+        "url": "https://www.youtube.com/watch?v=eURK03Rsycw",
+        "level": "start"
+      },
+      {
+        "label": "American Contract Bridge League (ACBL): Learn Bridge Hub",
+        "url": "https://www.acbl.org/learn/",
+        "level": "further"
+      },
+      {
+        "label": "Learn Bridge Online: Structured Bridge Lessons",
+        "url": "https://www.learnbridgeonline.com/",
+        "level": "further"
+      },
+      {
+        "label": "New Tricks Bridge Club: Highlights from the 2023 Bermuda Bowl Final",
+        "url": "https://www.youtube.com/watch?v=6WAZ-0m6Jqo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3760,12 +4159,37 @@
     ],
     "resources": [
       {
-        "label": "PokerStove / Equilab concepts",
+        "label": "r/poker: Wiki Index",
         "url": "https://www.reddit.com/r/poker/wiki/index/"
       },
       {
         "label": "r/poker",
         "url": "https://www.reddit.com/r/poker/"
+      },
+      {
+        "label": "MIT OpenCourseWare: 15.S50 Poker Theory and Analytics",
+        "url": "https://ocw.mit.edu/courses/15-s50-poker-theory-and-analytics-january-iap-2015/",
+        "level": "start"
+      },
+      {
+        "label": "MIT OpenCourseWare: 15.S50 Lecture 1 — Course Overview and Introduction",
+        "url": "https://www.youtube.com/watch?v=62nDLA_A8gs",
+        "level": "start"
+      },
+      {
+        "label": "GTO Wizard: Free Poker Strategy Blog",
+        "url": "https://blog.gtowizard.com/",
+        "level": "further"
+      },
+      {
+        "label": "PokerStrategy.com: Equilab Equity Calculator",
+        "url": "https://www.pokerstrategy.com/poker-software-tools/equilab-holdem/",
+        "level": "further"
+      },
+      {
+        "label": "MIT 15.S50 Poker Class: Lecture 3 Featuring Bill Chen (Game Theory)",
+        "url": "https://www.youtube.com/watch?v=BuxCNZ0RVKA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3834,12 +4258,42 @@
     ],
     "resources": [
       {
-        "label": "osu!",
+        "label": "osu!: official game site and downloads",
         "url": "https://osu.ppy.sh/"
       },
       {
         "label": "r/rhythmgames",
         "url": "https://www.reddit.com/r/rhythmgames/"
+      },
+      {
+        "label": "Etienne: Etterna setup tutorial for beginners",
+        "url": "https://www.youtube.com/watch?v=WrUTderimUo",
+        "level": "start"
+      },
+      {
+        "label": "Quaver: official gameplay, modes, and scoring wiki guide",
+        "url": "https://wiki.quavergame.com/docs/gameplay",
+        "level": "start"
+      },
+      {
+        "label": "Etienne: ultimate 4K improvement guide for Etterna",
+        "url": "https://www.youtube.com/watch?v=jz-b7qo9nyo",
+        "level": "further"
+      },
+      {
+        "label": "osu! wiki: official osu!mania mode guide",
+        "url": "https://osu.ppy.sh/wiki/en/Game_mode/osu!mania",
+        "level": "further"
+      },
+      {
+        "label": "osu!archive: osu! World Cup 2026 Grand Finals mappool showcase",
+        "url": "https://www.youtube.com/watch?v=FGgnf_BONfw",
+        "level": "advanced"
+      },
+      {
+        "label": "osu! World Cup 2026: Australia vs Poland Grand Finals",
+        "url": "https://www.youtube.com/watch?v=e4OxTpp4E5Y",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3851,7 +4305,7 @@
     "costBreakdown": {
       "startup": "€0",
       "monthly": "€0",
-      "note": "osu!, Quaver, Etterna, and StepMania are completely free open-source games with thousands of community song charts."
+      "note": "osu! (the modern osu!lazer client; legacy osu!stable is closed-source), Quaver, Etterna, and StepMania are free games with open-source clients and thousands of community song charts."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -3908,12 +4362,42 @@
     ],
     "resources": [
       {
-        "label": "Speedrun.com",
+        "label": "Speedrun.com: community leaderboards and game guides",
         "url": "https://www.speedrun.com/"
       },
       {
         "label": "r/speedrun",
         "url": "https://www.reddit.com/r/speedrun/"
+      },
+      {
+        "label": "Linkus7: how to get into speedrunning and LiveSplit tutorial",
+        "url": "https://www.youtube.com/watch?v=L2cfeN9xHjM",
+        "level": "start"
+      },
+      {
+        "label": "SmallAnt: how to set up a speedrun timer (LiveSplit tutorial)",
+        "url": "https://www.youtube.com/watch?v=xq2MCodtH34",
+        "level": "start"
+      },
+      {
+        "label": "LiveSplit: official free speedrun timer",
+        "url": "https://livesplit.org/",
+        "level": "further"
+      },
+      {
+        "label": "Summoning Salt: world record progression documentaries channel",
+        "url": "https://www.youtube.com/@SummoningSalt",
+        "level": "further"
+      },
+      {
+        "label": "Summoning Salt: World Record Progression — Donkey Kong 64",
+        "url": "https://www.youtube.com/watch?v=3QtK0MB_PDE",
+        "level": "advanced"
+      },
+      {
+        "label": "Games Done Quick: Mike Tyson's Punch-Out!! by SummoningSalt in 19:55 (CGDQ 10th Anniversary)",
+        "url": "https://www.youtube.com/watch?v=lrzstLI-Wrc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -3982,12 +4466,32 @@
     ],
     "resources": [
       {
-        "label": "Ironsworn (Free PDF)",
+        "label": "Tomkin Press: Ironsworn family of tabletop RPGs (redirects from ironswornrpg.com)",
         "url": "https://www.ironswornrpg.com/"
       },
       {
         "label": "r/Solo_Roleplaying",
         "url": "https://www.reddit.com/r/Solo_Roleplaying/"
+      },
+      {
+        "label": "Me, Myself and Die! (Trevor Devall): 9 tips for solo RPGs",
+        "url": "https://www.youtube.com/watch?v=dgVtt8jC2aA",
+        "level": "start"
+      },
+      {
+        "label": "Tomkin Press: Ironsworn official solo RPG page and free PDF download",
+        "url": "https://tomkinpress.com/pages/ironsworn",
+        "level": "start"
+      },
+      {
+        "label": "Me, Myself and Die! (Trevor Devall): solo RPG show and resources hub",
+        "url": "https://www.memyselfanddie.com/",
+        "level": "further"
+      },
+      {
+        "label": "Me, Myself and Die!: Ironsworn Season 2 Episode 1 — An Unfamiliar Home",
+        "url": "https://www.youtube.com/watch?v=zVxJ3exjfgI",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -4060,8 +4564,38 @@
         "url": "https://www.reddit.com/r/tabletopgamedesign/"
       },
       {
-        "label": "Button Shy 18-Card Inspiration",
+        "label": "Button Shy Games: 18-card wallet game publisher",
         "url": "https://buttonshygames.com/"
+      },
+      {
+        "label": "Stonemaier Games (Jamey Stegmaier): how to design a tabletop game",
+        "url": "https://stonemaiergames.com/lessons/how-to-design-a-tabletop-game/",
+        "level": "start"
+      },
+      {
+        "label": "Stonemaier Games: 10 steps to design your first tabletop game",
+        "url": "https://www.youtube.com/watch?v=NoRVn6DrBJ4",
+        "level": "start"
+      },
+      {
+        "label": "Mark Rosewater (Wizards of the Coast): Ten Things Every Game Needs",
+        "url": "https://magic.wizards.com/en/news/making-magic/ten-things-every-game-needs-part-1-part-2-2011-12-19",
+        "level": "further"
+      },
+      {
+        "label": "Board Game Design Lab: how to design a board game guide",
+        "url": "https://boardgamedesignlab.com/how-to-design-a-board-game/",
+        "level": "further"
+      },
+      {
+        "label": "GDC (Mark Rosewater): Magic: the Gathering — 20 Years, 20 Lessons Learned",
+        "url": "https://www.youtube.com/watch?v=QHHg99hwQGY",
+        "level": "advanced"
+      },
+      {
+        "label": "Board Game Design Lab (with Elizabeth Hargrave): how to design an engine-building game",
+        "url": "https://www.youtube.com/watch?v=IQlnE_1CMko",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -4086,7 +4620,7 @@
       ],
       "upgrade": [
         "Standard card sleeves + playing-card backing inserts for rapid handwritten iteration",
-        "Spreadsheet for balancing resource curves plus free NanDeck/Component Studio later"
+        "Spreadsheet for balancing resource curves plus free nanDECK (or paid Component.Studio, $9.99/month after a 3-day free trial) later"
       ]
     },
     "typicalWeek": "1–2× 40–60m prototyping and rapid solo playtest loops",
@@ -13653,7 +14187,7 @@
       "probability",
       "competitive"
     ],
-    "summary": "Assemble four sets and a pair while reading opponents' discards to avoid dealing into a massive hand—playable free with sleek tutorials on Mahjong Soul or Tenhou.",
+    "summary": "Assemble four sets and a pair while reading opponents' discards to avoid dealing into a massive hand—playable free on Mahjong Soul (English UI and built-in tutorial) or Tenhou (Japanese-only UI with no built-in tutorial).",
     "firstTenMinutes": [
       "Complete the 10-minute interactive tutorial on Mahjong Soul (browser).",
       "Memorize just two basic winning hands first: Tanyao (all simples 2–8) and Yakuhai (dragon triplet).",
@@ -13664,12 +14198,42 @@
     ],
     "resources": [
       {
-        "label": "Mahjong Soul",
+        "label": "Mahjong Soul: official English Riichi Mahjong client",
         "url": "https://mahjongsoul.game.yo-star.com/"
       },
       {
         "label": "r/Mahjong",
         "url": "https://www.reddit.com/r/Mahjong/"
+      },
+      {
+        "label": "Jouzu Juls: ultimate Riichi Mahjong guide for beginners and new players",
+        "url": "https://www.youtube.com/watch?v=ow_Ws1re8pw",
+        "level": "start"
+      },
+      {
+        "label": "UBC Mahjong Club: Japanese Riichi Mahjong tutorial",
+        "url": "https://www.youtube.com/watch?v=PssavZMBO-s",
+        "level": "start"
+      },
+      {
+        "label": "Daina Chiba: Riichi Book 1 (free Riichi Mahjong strategy book)",
+        "url": "https://dainachiba.github.io/RiichiBooks/",
+        "level": "further"
+      },
+      {
+        "label": "World Riichi Championship: official international championship and rules",
+        "url": "https://worldriichi.org/",
+        "level": "further"
+      },
+      {
+        "label": "Riichi Mahjong Man [EN]: M.League — Kondo's Big Three Dragons highlight",
+        "url": "https://www.youtube.com/watch?v=icz_V8_YZ3U",
+        "level": "advanced"
+      },
+      {
+        "label": "Riichi Mahjong Man [EN]: M.League — Aki's Incredible Yakuman highlight",
+        "url": "https://www.youtube.com/watch?v=mY4oRv0eg_0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -13738,12 +14302,42 @@
     ],
     "resources": [
       {
-        "label": "Crosshare Constructor",
+        "label": "Crosshare: free browser crossword constructor",
         "url": "https://crosshare.org/construct"
       },
       {
         "label": "r/crossword",
         "url": "https://www.reddit.com/r/crossword/"
+      },
+      {
+        "label": "The New York Times: How to Make a Crossword Puzzle series",
+        "url": "https://www.nytimes.com/2018/09/14/crosswords/how-to-make-a-crossword-puzzle-the-series.html",
+        "level": "start"
+      },
+      {
+        "label": "Daily Crossword Links: themed puzzle construction process PDF guide",
+        "url": "https://dailycrosswordlinks.com/wp-content/uploads/2022/09/themed-puzzle-construction-process.pdf",
+        "level": "start"
+      },
+      {
+        "label": "Patrick Berry (A-Frame Games): Constructor's Handbook",
+        "url": "https://aframegames.com/store/?download=21",
+        "level": "further"
+      },
+      {
+        "label": "Daily Crossword Links: construction resources directory",
+        "url": "https://dailycrosswordlinks.com/construction-resources/",
+        "level": "further"
+      },
+      {
+        "label": "The New York Times (Will Shortz): how a crossword is made",
+        "url": "https://www.youtube.com/watch?v=sGIxl6mWgzE",
+        "level": "advanced"
+      },
+      {
+        "label": "WIRED: how to create a crossword puzzle",
+        "url": "https://www.youtube.com/watch?v=aAqQnXHd7qk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -13810,12 +14404,42 @@
     ],
     "resources": [
       {
-        "label": "Jigsaw Explorer (Free Online)",
+        "label": "Jigsaw Explorer: free online jigsaw puzzles",
         "url": "https://www.jigsawexplorer.com/"
       },
       {
         "label": "r/Jigsawpuzzles",
         "url": "https://www.reddit.com/r/Jigsawpuzzles/"
+      },
+      {
+        "label": "Karen Puzzles: 10 expert-level tips for doing a jigsaw puzzle",
+        "url": "https://www.youtube.com/watch?v=oRlCNXdcMc0",
+        "level": "start"
+      },
+      {
+        "label": "Karen Puzzles: how to do a jigsaw puzzle quickly",
+        "url": "https://www.youtube.com/watch?v=ghyS8hPqgFI",
+        "level": "start"
+      },
+      {
+        "label": "Karen Puzzles: jigsaw puzzle techniques, reviews, and speed puzzling channel",
+        "url": "https://www.youtube.com/@KarenPuzzles",
+        "level": "further"
+      },
+      {
+        "label": "World Jigsaw Puzzle Federation: official championship hub",
+        "url": "https://www.worldjigsawpuzzle.org/championships",
+        "level": "further"
+      },
+      {
+        "label": "World Jigsaw Puzzle Federation: 2026 World Jigsaw Puzzle Championship — Individual Final",
+        "url": "https://www.youtube.com/watch?v=JukAXY1_4qo",
+        "level": "advanced"
+      },
+      {
+        "label": "Karen Puzzles: competing at the World Jigsaw Puzzle Championships",
+        "url": "https://www.youtube.com/watch?v=8Oj1CPNQ7Go",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -13881,12 +14505,42 @@
     ],
     "resources": [
       {
-        "label": "Interactive Fiction DB",
+        "label": "Interactive Fiction Database (IFDB): catalog of text adventures and IF",
         "url": "https://ifdb.org/"
       },
       {
-        "label": "Twine (Create IF)",
+        "label": "Twine: open-source tool for interactive, nonlinear stories",
         "url": "https://twinery.org/"
+      },
+      {
+        "label": "Emily Short: interactive fiction resources and getting started guide",
+        "url": "https://emshort.blog/how-to-play/",
+        "level": "start"
+      },
+      {
+        "label": "Adam Cadre: interactive fiction tutorial and short beginner games (including 9:05)",
+        "url": "https://adamcadre.ac/if/",
+        "level": "start"
+      },
+      {
+        "label": "Twine: official Twine Cookbook",
+        "url": "https://twinery.org/cookbook/",
+        "level": "further"
+      },
+      {
+        "label": "Graham Nelson: Inform 7 official site and documentation",
+        "url": "https://ganelson.github.io/inform-website/",
+        "level": "further"
+      },
+      {
+        "label": "Emily Short (EPC2024): Story on a Skeleton of System talk",
+        "url": "https://www.youtube.com/watch?v=ylga6ByyIvI",
+        "level": "advanced"
+      },
+      {
+        "label": "IFComp: 2026 Interactive Fiction Competition showcase",
+        "url": "https://ifcomp.org/comp/2026",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -13953,12 +14607,38 @@
     ],
     "resources": [
       {
-        "label": "Lichess Variants",
-        "url": "https://lichess.org/variant"
+        "label": "Lichess: chess variants hub and community",
+        "url": "https://lichess.org/variant",
+        "level": "further"
       },
       {
         "label": "r/chessvariants",
         "url": "https://www.reddit.com/r/chessvariants/"
+      },
+      {
+        "label": "Lichess: Chess960 (Fischer Random) rules and playable variant",
+        "url": "https://lichess.org/variant/chess960",
+        "level": "start"
+      },
+      {
+        "label": "Lichess: Crazyhouse rules and playable variant",
+        "url": "https://lichess.org/variant/crazyhouse",
+        "level": "start"
+      },
+      {
+        "label": "Chess.com: Chess960 and Fischer Random Chess guide",
+        "url": "https://www.chess.com/terms/chess960",
+        "level": "further"
+      },
+      {
+        "label": "Chess.com: Wesley So vs. Magnus Carlsen — 2019 Fischer Random World Championship, Game 6",
+        "url": "https://www.youtube.com/watch?v=2HltD-Cuz4A",
+        "level": "advanced"
+      },
+      {
+        "label": "Eric Rosen: beating Magnus Carlsen in Chess960",
+        "url": "https://www.youtube.com/watch?v=WB-CP4OyJ8I",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -13970,7 +14650,7 @@
     "costBreakdown": {
       "startup": "€0",
       "monthly": "€0",
-      "note": "Lichess hosts every major variant free with no ads, paywalls, or game limits."
+      "note": "Lichess hosts Chess960, Crazyhouse, Antichess, Atomic, Horde, King of the Hill, Racing Kings, and Three-check free with no ads, paywalls, or game limits (Fog of War is not on Lichess)."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -15786,12 +16466,38 @@
     ],
     "resources": [
       {
-        "label": "BoardGameGeek",
-        "url": "https://boardgamegeek.com/"
+        "label": "BoardGameGeek: global board game database and community forums",
+        "url": "https://boardgamegeek.com/",
+        "level": "further"
       },
       {
         "label": "r/boardgames",
         "url": "https://www.reddit.com/r/boardgames/"
+      },
+      {
+        "label": "Shut Up & Sit Down: an intro to board games",
+        "url": "https://www.youtube.com/watch?v=dkdHbmwXV04",
+        "level": "start"
+      },
+      {
+        "label": "The Board Game Brew: how to use BoardGameGeek beginner's guide",
+        "url": "https://www.youtube.com/watch?v=KK-MBtteU0I",
+        "level": "start"
+      },
+      {
+        "label": "Shut Up & Sit Down: board game reviews and recommendations channel",
+        "url": "https://www.youtube.com/@shutupandsitdown",
+        "level": "further"
+      },
+      {
+        "label": "Spiel des Jahres: official Game of the Year awards showcasing top tabletop designs",
+        "url": "https://www.spiel-des-jahres.de/en/",
+        "level": "advanced"
+      },
+      {
+        "label": "Shut Up & Sit Down: how to teach board games like a pro",
+        "url": "https://www.youtube.com/watch?v=P5fjDaFuft8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15968,6 +16674,36 @@
       {
         "label": "r/arcade",
         "url": "https://www.reddit.com/r/arcade/"
+      },
+      {
+        "label": "Shmup Junkie: best shoot 'em ups for beginners",
+        "url": "https://www.youtube.com/watch?v=tZKk9Zmy0UM",
+        "level": "start"
+      },
+      {
+        "label": "Shmups Wiki: arcade shoot 'em up glossary and mechanics reference",
+        "url": "https://shmups.wiki/library/Help:Glossary",
+        "level": "start"
+      },
+      {
+        "label": "Shmups Wiki: community digital library of shooting games",
+        "url": "https://shmups.wiki/library/Main_Page",
+        "level": "further"
+      },
+      {
+        "label": "Shmup Junkie: arcade shmup guides and retrospectives",
+        "url": "https://shmupjunkie.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Electric Underground (Mark MSX): ESP Ra.De. 1CC clear with advice and commentary",
+        "url": "https://www.youtube.com/watch?v=EHwq4OGeIAQ",
+        "level": "advanced"
+      },
+      {
+        "label": "The Electric Underground (Mark MSX): Guwange 1CC guide and commentary",
+        "url": "https://www.youtube.com/watch?v=waambxk2TSg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16047,6 +16783,36 @@
       {
         "label": "r/treasurehunting",
         "url": "https://www.reddit.com/r/treasurehunting/"
+      },
+      {
+        "label": "Mysterious Writings (Jenny Kile): start here — top 10 armchair treasure hunt tips",
+        "url": "https://mysteriouswritings.com/start-here-top-10-armchair-treasure-hunt-tips/",
+        "level": "start"
+      },
+      {
+        "label": "Mysterious Writings: overview of The Secret by Byron Preiss",
+        "url": "https://mysteriouswritings.com/the-secret-a-treasure-hunt/",
+        "level": "start"
+      },
+      {
+        "label": "Mysterious Writings: armchair treasure hunt news and community hub",
+        "url": "https://mysteriouswritings.com/",
+        "level": "further"
+      },
+      {
+        "label": "Mysterious Writings: The Secret research archive",
+        "url": "https://mysteriouswritings.com/category/the-secret/",
+        "level": "further"
+      },
+      {
+        "label": "The Secret: Boston casque — how it was really found",
+        "url": "https://www.youtube.com/watch?v=rw7PChgkdP4",
+        "level": "advanced"
+      },
+      {
+        "label": "Treasure Quest TV: Kit Williams' Masquerade — the book that started a treasure hunt",
+        "url": "https://www.youtube.com/watch?v=3wAt_cSBqi8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16113,12 +16879,38 @@
     ],
     "resources": [
       {
-        "label": "BoardGameGeek",
-        "url": "https://boardgamegeek.com/"
+        "label": "BoardGameGeek: global board game database, rankings, and forums",
+        "url": "https://boardgamegeek.com/",
+        "level": "further"
       },
       {
         "label": "r/boardgames",
         "url": "https://www.reddit.com/r/boardgames/"
+      },
+      {
+        "label": "Shut Up & Sit Down: an intro to board games",
+        "url": "https://www.youtube.com/watch?v=dkdHbmwXV04",
+        "level": "start"
+      },
+      {
+        "label": "Watch It Played (Rodney Smith): step-by-step how-to-play videos channel",
+        "url": "https://www.youtube.com/@WatchItPlayed",
+        "level": "start"
+      },
+      {
+        "label": "Shut Up & Sit Down: modern board game reviews and recommendations channel",
+        "url": "https://www.youtube.com/@shutupandsitdown",
+        "level": "further"
+      },
+      {
+        "label": "Spiel des Jahres: Germany's Game of the Year awards showcasing top designs",
+        "url": "https://www.spiel-des-jahres.de/en/",
+        "level": "advanced"
+      },
+      {
+        "label": "Shut Up & Sit Down: Azul review and design analysis",
+        "url": "https://www.youtube.com/watch?v=NK73VT0oFZM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16184,12 +16976,38 @@
     ],
     "resources": [
       {
-        "label": "Pagat Card Game Rules",
-        "url": "https://www.pagat.com/"
+        "label": "Pagat.com (John McLeod): comprehensive archive of card game rules worldwide",
+        "url": "https://www.pagat.com/",
+        "level": "further"
       },
       {
         "label": "r/FiftyTwoCards",
         "url": "https://www.reddit.com/r/FiftyTwoCards/"
+      },
+      {
+        "label": "Bicycle Cards: learn how to play classic card games",
+        "url": "https://bicyclecards.com/how-to-play",
+        "level": "start"
+      },
+      {
+        "label": "Play-In Games: how to play Hearts walkthrough, tips, and gameplay",
+        "url": "https://www.youtube.com/watch?v=y_ew08d_znA",
+        "level": "start"
+      },
+      {
+        "label": "American Cribbage Congress: official club, tournament, and cribbage hub",
+        "url": "https://www.cribbage.org/",
+        "level": "further"
+      },
+      {
+        "label": "Peter Hollands: World Bridge Championship Day 7 finesse analysis",
+        "url": "https://www.youtube.com/watch?v=bBP3-_FnX-Y",
+        "level": "advanced"
+      },
+      {
+        "label": "American Contract Bridge League: official learning center for partnership trick-taking",
+        "url": "https://www.acbl.org/learn/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16256,12 +17074,38 @@
     ],
     "resources": [
       {
-        "label": "Liquipedia Esports Wiki",
-        "url": "https://liquipedia.net/"
+        "label": "Liquipedia: esports wiki, tournament brackets, and player histories",
+        "url": "https://liquipedia.net/",
+        "level": "further"
       },
       {
         "label": "r/esports",
         "url": "https://www.reddit.com/r/esports/"
+      },
+      {
+        "label": "Day[9] (Sean Plott): how to improve at video games",
+        "url": "https://www.youtube.com/watch?v=4loqrhRt-vI",
+        "level": "start"
+      },
+      {
+        "label": "louiecs2: ultimate CS2 beginner guide (2026)",
+        "url": "https://www.youtube.com/watch?v=2ssBLr8i52E",
+        "level": "start"
+      },
+      {
+        "label": "Day[9] (Sean Plott): competitive gaming analysis and coaching hub",
+        "url": "https://day9.tv/",
+        "level": "further"
+      },
+      {
+        "label": "LoL Esports: T1 vs KT Worlds 2025 Grand Finals highlights",
+        "url": "https://www.youtube.com/watch?v=3d7CbPj5HTw",
+        "level": "advanced"
+      },
+      {
+        "label": "ESL Counter-Strike: Vitality vs NAVI IEM Cologne 2024 Grand Final highlights",
+        "url": "https://www.youtube.com/watch?v=MFenWTrbNWA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16422,12 +17266,43 @@
     ],
     "resources": [
       {
-        "label": "XWord Info",
-        "url": "https://www.xwordinfo.com/"
+        "label": "XWord Info: NYT crossword archive, clues, and insights",
+        "url": "https://www.xwordinfo.com/",
+        "level": "further"
       },
       {
         "label": "r/crossword",
         "url": "https://www.reddit.com/r/crossword/"
+      },
+      {
+        "label": "The New York Times (Will Shortz): crossword tips for beginners",
+        "url": "https://www.youtube.com/watch?v=gW08ErQo-Qg",
+        "level": "start"
+      },
+      {
+        "label": "Business Insider (Will Shortz): how to master The New York Times crossword puzzle",
+        "url": "https://www.youtube.com/watch?v=I971rxfpS6Y",
+        "level": "start"
+      },
+      {
+        "label": "Rex Parker (Michael Sharp): daily NYT crossword review and commentary blog",
+        "url": "https://rexwordpuzzle.blogspot.com/",
+        "level": "further"
+      },
+      {
+        "label": "Crossword Fiend: daily reviews of major and indie crosswords",
+        "url": "https://crosswordfiend.com/",
+        "level": "further"
+      },
+      {
+        "label": "American Crossword Puzzle Tournament (via Ben Zimmer): 2026 A Division Finals",
+        "url": "https://www.youtube.com/watch?v=bHEXRaaNTqM",
+        "level": "advanced"
+      },
+      {
+        "label": "American Crossword Puzzle Tournament: official championship site",
+        "url": "https://www.crosswordtournament.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16450,7 +17325,7 @@
         "A soft pencil and clean eraser if you prefer printed grids"
       ],
       "upgrade": [
-        "Optional indie subscription (like New York Times Games or AVCX) once you want tough Friday/Saturday themeless workouts (€3–5/month)"
+        "Optional paid subscription (like New York Times Games or the indie AVCX) once you want tough Friday/Saturday themeless workouts"
       ]
     },
     "typicalWeek": "5–7× 10–15m morning coffee solves",
@@ -16498,8 +17373,34 @@
         "url": "https://www.reddit.com/r/dominoes/"
       },
       {
-        "label": "Pagat Domino Games",
-        "url": "https://www.pagat.com/domino/"
+        "label": "Pagat.com (John McLeod): index of domino game rules and families",
+        "url": "https://www.pagat.com/domino/",
+        "level": "further"
+      },
+      {
+        "label": "Pagat.com (John McLeod): All Fives (Muggins) domino rules",
+        "url": "https://www.pagat.com/domino/cross/all_fives.html",
+        "level": "start"
+      },
+      {
+        "label": "Play-In Games: Dominoes All Fives — how to play",
+        "url": "https://www.youtube.com/watch?v=W5QN8Tavq7w",
+        "level": "start"
+      },
+      {
+        "label": "Pagat.com (John McLeod): Block Dominoes rules and variations",
+        "url": "https://www.pagat.com/domino/line/block.html",
+        "level": "further"
+      },
+      {
+        "label": "Federación Nacional de Dominó de Puerto Rico (via Turista Del Domino): 2025-2026 team tournament round",
+        "url": "https://www.youtube.com/watch?v=25sunHCWv60",
+        "level": "advanced"
+      },
+      {
+        "label": "El Canal Del Dominó: 10th World Domino Championship final (Joaquín Martínez)",
+        "url": "https://www.youtube.com/watch?v=H5ymTX_0FG4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16571,6 +17472,36 @@
       {
         "label": "r/escaperooms",
         "url": "https://www.reddit.com/r/escaperooms/"
+      },
+      {
+        "label": "Mark Rober: beat any escape room — 10 proven tricks and tips",
+        "url": "https://www.youtube.com/watch?v=zwgaTYOx0RI",
+        "level": "start"
+      },
+      {
+        "label": "Room Escape Artist: player tips and beginner advice archive",
+        "url": "https://roomescapeartist.com/category/culture/player-tips/",
+        "level": "start"
+      },
+      {
+        "label": "Room Escape Artist: escape room reviews, industry news, and player guides",
+        "url": "https://roomescapeartist.com/",
+        "level": "further"
+      },
+      {
+        "label": "Morty: community escape room ratings and tracker",
+        "url": "https://morty.app/",
+        "level": "further"
+      },
+      {
+        "label": "TERPECA: 2026 Top Escape Rooms Project world rankings",
+        "url": "https://terpeca.com/results/2026",
+        "level": "advanced"
+      },
+      {
+        "label": "Top Escape Rooms Project: 2026 TERPECA Awards Show",
+        "url": "https://www.youtube.com/watch?v=0jh0AZJWxKA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16645,12 +17576,33 @@
     ],
     "resources": [
       {
-        "label": "Fighting Game Glossary",
-        "url": "https://glossary.infil.net/"
+        "label": "Infil (Fighting Game Glossary): authoritative dictionary of fighting game terms",
+        "url": "https://glossary.infil.net/",
+        "level": "further"
       },
       {
         "label": "r/Fighters",
         "url": "https://www.reddit.com/r/Fighters/"
+      },
+      {
+        "label": "Core-A Gaming: analysis — why button mashing doesn't work",
+        "url": "https://www.youtube.com/watch?v=_R0hbe8HZj0",
+        "level": "start"
+      },
+      {
+        "label": "Sajam: the basics of forming a fighting game strategy",
+        "url": "https://www.youtube.com/watch?v=jzHMblXFAxc",
+        "level": "start"
+      },
+      {
+        "label": "Core-A Gaming: analysis — why fighting games are hard",
+        "url": "https://www.youtube.com/watch?v=AGrIR_jlLno",
+        "level": "further"
+      },
+      {
+        "label": "Evo Events: official Evo Moment #37 — Daigo vs Justin (Evo 2004, HD)",
+        "url": "https://www.youtube.com/watch?v=JzS96auqau0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16884,12 +17836,38 @@
     ],
     "resources": [
       {
-        "label": "BoardGameGeek",
-        "url": "https://boardgamegeek.com/"
+        "label": "BoardGameGeek: global board game database for player counts and complexity",
+        "url": "https://boardgamegeek.com/",
+        "level": "further"
       },
       {
         "label": "r/boardgames",
         "url": "https://www.reddit.com/r/boardgames/"
+      },
+      {
+        "label": "Shut Up & Sit Down: how to teach board games like a pro",
+        "url": "https://www.youtube.com/watch?v=P5fjDaFuft8",
+        "level": "start"
+      },
+      {
+        "label": "Watch It Played (Rodney Smith): Table Talk 39 — tips for teaching",
+        "url": "https://www.youtube.com/watch?v=hxbGQ423reo",
+        "level": "start"
+      },
+      {
+        "label": "Watch It Played (Rodney Smith): step-by-step rules walkthroughs channel",
+        "url": "https://www.youtube.com/@WatchItPlayed",
+        "level": "further"
+      },
+      {
+        "label": "Before You Play (with Rodney Smith and Jon Cox): board game teaching tips",
+        "url": "https://www.youtube.com/watch?v=u9VdjKCxqf0",
+        "level": "advanced"
+      },
+      {
+        "label": "Spiel des Jahres: official Game of the Year awards for curating standout game nights",
+        "url": "https://www.spiel-des-jahres.de/en/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16955,12 +17933,38 @@
     ],
     "resources": [
       {
-        "label": "BoardGameGeek Wargames",
-        "url": "https://boardgamegeek.com/boardgamecategory/1019/wargame"
+        "label": "BoardGameGeek: Wargames category hub",
+        "url": "https://boardgamegeek.com/boardgamecategory/1019/wargame",
+        "level": "further"
       },
       {
         "label": "r/hexandcounter",
         "url": "https://www.reddit.com/r/hexandcounter/"
+      },
+      {
+        "label": "Frank Chadwick / Grognard.com: Battle for Moscow free introductory hex wargame",
+        "url": "https://www.grognard.com/bfm/",
+        "level": "start"
+      },
+      {
+        "label": "VASSAL Engine: Official documentation and getting-started guides",
+        "url": "https://forum.vassalengine.org/c/documentation/18",
+        "level": "start"
+      },
+      {
+        "label": "The Players' Aid: Historical board wargame reviews and after-action reports",
+        "url": "https://theplayersaid.com/",
+        "level": "further"
+      },
+      {
+        "label": "Stuka Joe: A Most Fearful Sacrifice — extensive example of play",
+        "url": "https://www.youtube.com/watch?v=1VvSnaJZ_I0",
+        "level": "advanced"
+      },
+      {
+        "label": "Hong Kong Wargamer: Advanced Squad Leader detailed After Action Reports",
+        "url": "https://hongkongwargamer.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17195,6 +18199,36 @@
       {
         "label": "r/puzzles",
         "url": "https://www.reddit.com/r/puzzles/"
+      },
+      {
+        "label": "Cracking The Cryptic: How to Solve Slitherlink (video guide)",
+        "url": "https://www.youtube.com/watch?v=rk_JktFyguA",
+        "level": "start"
+      },
+      {
+        "label": "Cracking The Cryptic: How to Solve Nurikabe Puzzles (video guide)",
+        "url": "https://www.youtube.com/watch?v=xcCZQUbCByk",
+        "level": "start"
+      },
+      {
+        "label": "Grandmaster Puzzles: The Art of Puzzles (handcrafted logic puzzle blog and archive)",
+        "url": "https://www.gmpuzzles.com/blog/",
+        "level": "further"
+      },
+      {
+        "label": "Nikoli: Official English puzzle catalogue from the Japanese publisher",
+        "url": "https://www.nikoli.co.jp/en/puzzles/",
+        "level": "further"
+      },
+      {
+        "label": "World Puzzle Federation: World Puzzle Championship archive",
+        "url": "https://worldpuzzle.org/championships",
+        "level": "advanced"
+      },
+      {
+        "label": "Grandmaster Puzzles: How to Solve Sudoku Like a World Champion",
+        "url": "https://www.gmpuzzles.com/blog/2025/05/how-to-solve-sudoku-like-a-world-champion/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17266,6 +18300,36 @@
       {
         "label": "r/mechanicalpuzzles",
         "url": "https://www.reddit.com/r/mechanicalpuzzles/"
+      },
+      {
+        "label": "Rob Stegmann: Rob's Puzzle Page (mechanical puzzle types and interlocking guide)",
+        "url": "https://www.robspuzzlepage.com/interlocking.htm",
+        "level": "start"
+      },
+      {
+        "label": "Chris Ramsay: Level 1 Hanayama cast-metal puzzles overview (top 3 for beginners)",
+        "url": "https://www.youtube.com/watch?v=iog-btUPat8",
+        "level": "start"
+      },
+      {
+        "label": "Kevin Sadler (PuzzleMad): Mechanical puzzle reviews and blog",
+        "url": "https://www.puzzlemad.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Brian Young (Mr Puzzle): Mechanical puzzle blog and archives",
+        "url": "https://www.mrpuzzle.com.au/blog/",
+        "level": "further"
+      },
+      {
+        "label": "Nob Yoshigahara Puzzle Design Competition: Award-winning mechanical puzzle archive",
+        "url": "https://puzzleworld.org/DesignCompetition/",
+        "level": "advanced"
+      },
+      {
+        "label": "Chris Ramsay: Solving a one-of-a-kind Level 10 puzzle box",
+        "url": "https://www.youtube.com/watch?v=0btv_vi5McU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17337,6 +18401,31 @@
       {
         "label": "r/wargaming",
         "url": "https://www.reddit.com/r/wargaming/"
+      },
+      {
+        "label": "One Page Rules: Grimdark Future Firefight free skirmish rules and starter page",
+        "url": "https://www.onepagerules.com/games/grimdark-future-firefight",
+        "level": "start"
+      },
+      {
+        "label": "Gray Army Gaming: How to play Grimdark Future Firefight (One Page Rules tutorial)",
+        "url": "https://www.youtube.com/watch?v=cH0to8HLmxQ",
+        "level": "start"
+      },
+      {
+        "label": "OnTableTop (Beasts of War): Tabletop miniature wargaming hub and news",
+        "url": "https://www.ontabletop.com/",
+        "level": "further"
+      },
+      {
+        "label": "Guerrilla Miniature Games: Let's Play Age of Fantasy Skirmish (One Page Rules)",
+        "url": "https://www.youtube.com/watch?v=u5eI2k2OBPo",
+        "level": "further"
+      },
+      {
+        "label": "Squad-Games: World Championships of Warhammer Kill Team Day 4 coverage",
+        "url": "https://www.youtube.com/watch?v=ay8_lNog-tE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17408,6 +18497,31 @@
       {
         "label": "r/boardgames",
         "url": "https://www.reddit.com/r/boardgames/"
+      },
+      {
+        "label": "Night of Mystery: How to host a murder mystery dinner party in 15 steps",
+        "url": "https://www.nightofmystery.com/2023/05/13/how-to-host-a-murder-mystery-dinner-party-in-15-steps/",
+        "level": "start"
+      },
+      {
+        "label": "Playing With Murder: How to host a murder mystery party guide",
+        "url": "https://www.playingwithmurder.com/blog/host-murder-mystery-party",
+        "level": "start"
+      },
+      {
+        "label": "Red Herring Games: Murder mystery hosting blog and advice",
+        "url": "https://www.red-herring-games.com/blog/",
+        "level": "further"
+      },
+      {
+        "label": "Masters of Mystery: How to host a murder mystery party guide",
+        "url": "https://mastersofmystery.com/pages/how-to-host-a-murder-mystery-party",
+        "level": "further"
+      },
+      {
+        "label": "Mysteries on the Net: How to write and host your own murder mystery party (Part 1)",
+        "url": "https://www.youtube.com/watch?v=MWZ4YcCA3-0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17734,12 +18848,38 @@
     ],
     "resources": [
       {
-        "label": "MIT Mystery Hunt",
-        "url": "https://mysteryhunt.com/"
-      },
-      {
         "label": "r/puzzlehunt",
         "url": "https://www.reddit.com/r/puzzlehunt/"
+      },
+      {
+        "label": "Brian Chen (betaveros): Introduction to Puzzlehunts",
+        "url": "https://blog.vero.site/post/puzzlehunts",
+        "level": "start"
+      },
+      {
+        "label": "Yew Labs: MIT Mystery Hunt How-To-Hunt Workshop (2022)",
+        "url": "https://www.youtube.com/watch?v=fy19N3_M8FA",
+        "level": "start"
+      },
+      {
+        "label": "Puzzled Pint: Resources and puzzle-solving toolkits",
+        "url": "https://puzzledpint.org/resources/",
+        "level": "further"
+      },
+      {
+        "label": "puzzlehunt.net: Directory of online puzzle hunts and beginner recommendations",
+        "url": "https://www.puzzlehunt.net/",
+        "level": "further"
+      },
+      {
+        "label": "MIT Puzzle Club: Official MIT Mystery Hunt archive",
+        "url": "https://puzzles.mit.edu/",
+        "level": "advanced"
+      },
+      {
+        "label": "TED / Alex Rosenthal: The joyful, perplexing world of puzzle hunts",
+        "url": "https://www.youtube.com/watch?v=v4ly_-IIFCQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17959,7 +19099,7 @@
       "curation",
       "nostalgia"
     ],
-    "summary": "Revisit or discover 1980s–2000s classics with crisp CRT shaders, save-state discipline, and organized ROM libraries via handheld emulators or original hardware. Keeping your active library to five curated titles stops endless scrolling and lets classics shine.",
+    "summary": "Revisit or discover 1980s–2000s classics with crisp CRT shaders, save-state discipline, and organized libraries of homebrew or legally backed-up ROMs you own via handheld emulators or original hardware. Keeping your active library to five curated titles stops endless scrolling and lets classics shine.",
     "firstTenMinutes": [
       "Install RetroArch on a PC/phone or research one pocket-sized emulation handheld.",
       "Pick just 3 foundational classics from one console era (e.g., SNES, GBA, or PS1).",
@@ -17970,12 +19110,42 @@
     ],
     "resources": [
       {
-        "label": "RetroArch",
+        "label": "RetroArch: Official emulator frontend home page",
         "url": "https://www.retroarch.com/"
       },
       {
         "label": "r/retrogaming",
         "url": "https://www.reddit.com/r/retrogaming/"
+      },
+      {
+        "label": "Retro Game Corps: RetroArch Starter Guide (written walkthrough)",
+        "url": "https://retrogamecorps.com/2022/02/28/retroarch-starter-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Retro Game Corps: RetroArch Starter Guide [2025] (video walkthrough)",
+        "url": "https://www.youtube.com/watch?v=PwJEIYZXLgw",
+        "level": "start"
+      },
+      {
+        "label": "RetroRGB: Video signal, CRT, and upscaler guides",
+        "url": "https://retrorgb.com/",
+        "level": "further"
+      },
+      {
+        "label": "Libretro Docs: Official RetroArch documentation",
+        "url": "https://docs.libretro.com/",
+        "level": "further"
+      },
+      {
+        "label": "My Life in Gaming: RGB Master Class Live at TooManyGames (2017)",
+        "url": "https://www.youtube.com/watch?v=6mz76qYFsr4",
+        "level": "advanced"
+      },
+      {
+        "label": "Summoning Salt: The Man Who Broke Tetris (world-record progression)",
+        "url": "https://www.youtube.com/watch?v=iYJC4QYmdog",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -18135,6 +19305,36 @@
       {
         "label": "Tabletop Role-Playing Game (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tabletop_role-playing_game"
+      },
+      {
+        "label": "Ginny Di: How to play D&D — Absolute beginner's guide",
+        "url": "https://www.youtube.com/watch?v=hNNBjVmNbQI",
+        "level": "start"
+      },
+      {
+        "label": "Wizards of the Coast / D&D Beyond: Free D&D Basic Rules (2024)",
+        "url": "https://www.dndbeyond.com/sources/dnd/br-2024",
+        "level": "start"
+      },
+      {
+        "label": "Matthew Colville: Your First Adventure (Running the Game series)",
+        "url": "https://www.youtube.com/watch?v=zTD2RZz6mlo",
+        "level": "further"
+      },
+      {
+        "label": "Justin Alexander (The Alexandrian): Tabletop RPG design and GM essays",
+        "url": "https://thealexandrian.net/",
+        "level": "further"
+      },
+      {
+        "label": "Dimension 20 / Brennan Lee Mulligan: How to prep for DMing a campaign session (Adventuring Academy)",
+        "url": "https://www.youtube.com/watch?v=VuxPLNb4eA4",
+        "level": "advanced"
+      },
+      {
+        "label": "Matthew Colville: Sandboxing! (Running the Game campaign design talk)",
+        "url": "https://www.youtube.com/watch?v=DWAhcY9QroQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -18206,6 +19406,36 @@
       {
         "label": "r/magicTCG",
         "url": "https://www.reddit.com/r/magicTCG/"
+      },
+      {
+        "label": "Tolarian Community College: How to Play Magic: The Gathering in about 15 minutes",
+        "url": "https://www.youtube.com/watch?v=wif9ppH5JpI",
+        "level": "start"
+      },
+      {
+        "label": "Wizards of the Coast: Official Magic: The Gathering How to Play guide",
+        "url": "https://magic.wizards.com/en/how-to-play",
+        "level": "start"
+      },
+      {
+        "label": "Reid Duke / Wizards of the Coast: Level One — The Full Course (comprehensive strategy guide)",
+        "url": "https://magic.wizards.com/en/news/feature/level-one-full-course-2015-10-05",
+        "level": "further"
+      },
+      {
+        "label": "Mike Flores (Star City Games): Who's the Beatdown? (classic strategy essay)",
+        "url": "https://articles.starcitygames.com/articles/whos-the-beatdown/",
+        "level": "further"
+      },
+      {
+        "label": "Play MTG: Pro Tour Final — Christoffer Larsen vs. Toni Portolan",
+        "url": "https://www.youtube.com/watch?v=QxWRytG0ZfI",
+        "level": "advanced"
+      },
+      {
+        "label": "Mark Rosewater (GDC): Magic: the Gathering — 20 Years, 20 Lessons Learned",
+        "url": "https://www.youtube.com/watch?v=QHHg99hwQGY",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -18271,12 +19501,33 @@
     ],
     "resources": [
       {
-        "label": "Backgammon Galore",
-        "url": "https://www.bkgm.com/"
+        "label": "Tom Keith / Backgammon Galore: Rules, strategy archive, and glossary",
+        "url": "https://www.bkgm.com/",
+        "level": "further"
       },
       {
         "label": "Backgammon (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Backgammon"
+      },
+      {
+        "label": "U.S. Backgammon Federation: Backgammon Basics — How to Play",
+        "url": "https://usbgf.org/backgammon-basics-how-to-play/",
+        "level": "start"
+      },
+      {
+        "label": "Backgammon Galaxy: How to Play Backgammon tutorial",
+        "url": "https://www.youtube.com/watch?v=_hCUrQSGqTI",
+        "level": "start"
+      },
+      {
+        "label": "U.S. Backgammon Federation: Basic Doubling Theory",
+        "url": "https://usbgf.org/brays_learning_curve/basic-doubling-theory/",
+        "level": "further"
+      },
+      {
+        "label": "Backgammon Galaxy: 2026 Backgammon World Championship Main Event Final",
+        "url": "https://www.youtube.com/watch?v=4UruOwdoyu8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -18342,12 +19593,42 @@
     ],
     "resources": [
       {
-        "label": "HowLongToBeat",
+        "label": "HowLongToBeat: Game completion length database and tracker",
         "url": "https://howlongtobeat.com/"
       },
       {
         "label": "r/patientgamers",
         "url": "https://www.reddit.com/r/patientgamers/"
+      },
+      {
+        "label": "Ahoy: A Brief History of Video Games (documentary overview)",
+        "url": "https://www.youtube.com/watch?v=GoyGlyrYb9c",
+        "level": "start"
+      },
+      {
+        "label": "Game Maker's Toolkit: The 100 Games That Taught Me Game Design",
+        "url": "https://www.youtube.com/watch?v=gWNXGfXOrro",
+        "level": "start"
+      },
+      {
+        "label": "Mark Brown: Game Maker's Toolkit (game design essays and projects)",
+        "url": "https://gamemakerstoolkit.com/",
+        "level": "further"
+      },
+      {
+        "label": "Game Developer: Design articles and developer postmortems",
+        "url": "https://www.gamedeveloper.com/design",
+        "level": "further"
+      },
+      {
+        "label": "GDC Festival of Gaming: An Approach to Holistic Level Design",
+        "url": "https://www.youtube.com/watch?v=CpOoTAVeEcU",
+        "level": "advanced"
+      },
+      {
+        "label": "Summoning Salt: World Record Progression — Donkey Kong 64",
+        "url": "https://www.youtube.com/watch?v=3QtK0MB_PDE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -18512,6 +19793,36 @@
       {
         "label": "r/wordgames",
         "url": "https://www.reddit.com/r/wordgames/"
+      },
+      {
+        "label": "Triple S Games: How to play Scrabble (2024 rules)",
+        "url": "https://www.youtube.com/watch?v=A9fJT13NT6g",
+        "level": "start"
+      },
+      {
+        "label": "Will Anderson: How to Win at Scrabble — Learning Words",
+        "url": "https://www.youtube.com/watch?v=HSh-6GWxqws",
+        "level": "start"
+      },
+      {
+        "label": "WESPA: World English-Language Scrabble Players Association library",
+        "url": "https://wespa.org/resources/library",
+        "level": "further"
+      },
+      {
+        "label": "Woogles.io: Competitive online Scrabble platform and game analysis",
+        "url": "https://woogles.io/",
+        "level": "further"
+      },
+      {
+        "label": "Will Anderson: Nigel Richards' Most Godlike Move (champion analysis)",
+        "url": "https://www.youtube.com/watch?v=_thJZuSuV8E",
+        "level": "advanced"
+      },
+      {
+        "label": "WESPA: World Scrabble Championship (WESPAC) hub",
+        "url": "https://wespa.org/tournaments/wespa-championship",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -30928,6 +32239,36 @@
       {
         "label": "r/gamecollecting",
         "url": "https://www.reddit.com/r/gamecollecting/"
+      },
+      {
+        "label": "MetalJesusRocks: Top 10 Tips for Game Collecting",
+        "url": "https://www.youtube.com/watch?v=4N6Q9Ttmma4",
+        "level": "start"
+      },
+      {
+        "label": "MetalJesusRocks: Starting to Collect Games — The Advice You Need",
+        "url": "https://www.youtube.com/watch?v=kykSEl1PVlM",
+        "level": "start"
+      },
+      {
+        "label": "Console5: TechWiki hardware repair and maintenance reference",
+        "url": "https://wiki.console5.com/wiki/Main_Page",
+        "level": "further"
+      },
+      {
+        "label": "RetroRGB: Console upscaler and video hardware guide",
+        "url": "https://retrorgb.com/upscalers.html",
+        "level": "further"
+      },
+      {
+        "label": "Video Game History Foundation: Digital Archive Library",
+        "url": "https://archive.gamehistory.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "My Life in Gaming: RGB Video & XRGB-Mini Framemeister (RGB101)",
+        "url": "https://www.youtube.com/watch?v=43dzrCAfU3A",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -31093,6 +32434,36 @@
       {
         "label": "r/sportscards",
         "url": "https://www.reddit.com/r/sportscards/"
+      },
+      {
+        "label": "Entry Level Podcast: The Ultimate Beginner's Guide to Sports Cards",
+        "url": "https://www.youtube.com/watch?v=QSHGil4Bn9c",
+        "level": "start"
+      },
+      {
+        "label": "Topps: RIPPED editorial hub (sports card guides and hobby coverage)",
+        "url": "https://ripped.topps.com/",
+        "level": "start"
+      },
+      {
+        "label": "PSA: Official Grading Standards (centering, corners, edges, surface)",
+        "url": "https://www.psacard.com/gradingstandards",
+        "level": "further"
+      },
+      {
+        "label": "Net54baseball: Vintage sports card collecting community forum",
+        "url": "https://www.net54baseball.com/",
+        "level": "further"
+      },
+      {
+        "label": "SABR (Society for American Baseball Research): Hall of Fame Baseball Card Collections panel",
+        "url": "https://www.youtube.com/watch?v=MHryVpY6rzs",
+        "level": "advanced"
+      },
+      {
+        "label": "SABR (Society for American Baseball Research): What to Expect When Selling Your Baseball Card Collection",
+        "url": "https://www.youtube.com/watch?v=BXYnufU9TDA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42336,6 +43707,36 @@
       {
         "label": "r/slotcars",
         "url": "https://www.reddit.com/r/slotcars/"
+      },
+      {
+        "label": "Scalextric: Official support, setup, and maintenance advice",
+        "url": "https://uk.scalextric.com/help",
+        "level": "start"
+      },
+      {
+        "label": "Slotcar Dude: Mastering Slot Car Tuning — Essential First Steps",
+        "url": "https://www.youtube.com/watch?v=n3EtBV27iwo",
+        "level": "start"
+      },
+      {
+        "label": "Slot Car News: Long-running 1/32 scale slot car blog and reviews",
+        "url": "https://slotcarnews.blogspot.com/",
+        "level": "further"
+      },
+      {
+        "label": "Home Racing World: Slot car community forum",
+        "url": "https://www.homeracingworld.us/",
+        "level": "further"
+      },
+      {
+        "label": "Electric Dreams Slot Cars: ISRA 2025 Eurosport World Champion winning car breakdown",
+        "url": "https://www.youtube.com/watch?v=-dheMkiBH48",
+        "level": "advanced"
+      },
+      {
+        "label": "Slot Car Secrets: NSR GT3 tutorial for building a race-winning slot car",
+        "url": "https://www.youtube.com/watch?v=tKnJ0UbjEh8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -71528,7 +72929,7 @@
     "firstTenMinutes": [
       "Grab a straight house cue at a local pool hall, youth/community center, or quiet pub table and chalk the tip lightly.",
       "Stand solidly with your chin low over the cue line and keep your bridge hand completely still.",
-      "Practice rolling straight shots gently so the cue ball stops dead after contacting the object ball (stun)."
+      "Practice straight stop shots by striking slightly below center with controlled speed so cloth drag removes the backspin and the cue ball arrives sliding with no spin (stun) and stops dead at impact."
     ],
     "gear": [
       "House cue, chalk, and venue table access",
@@ -71536,7 +72937,7 @@
     ],
     "resources": [
       {
-        "label": "WPBSA Snooker",
+        "label": "WPBSA: World Professional Billiards and Snooker Association home page",
         "url": "https://wpbsa.com/"
       },
       {
@@ -71546,6 +72947,36 @@
       {
         "label": "r/billiards",
         "url": "https://www.reddit.com/r/billiards/"
+      },
+      {
+        "label": "Dr. Dave Alciatore: Illustrated pool and billiards tutorial",
+        "url": "https://drdavepoolinfo.com/tutorial/",
+        "level": "start"
+      },
+      {
+        "label": "Barry Stark Snooker Coach: Coaching Session — Part 1 (fundamentals)",
+        "url": "https://www.youtube.com/watch?v=lRD10tybtIY",
+        "level": "start"
+      },
+      {
+        "label": "WPBSA: Official snooker coaching hub",
+        "url": "https://www.wpbsa.com/participation/coaching/",
+        "level": "further"
+      },
+      {
+        "label": "Dr. Dave Alciatore: Dr. Dave Pool Info FAQ and physics library",
+        "url": "https://drdavepoolinfo.com/",
+        "level": "further"
+      },
+      {
+        "label": "World Snooker Tour (WST): Ronnie O'Sullivan's fastest-ever 147 maximum break (1997 World Championship)",
+        "url": "https://www.youtube.com/watch?v=yg-DU7by4v8",
+        "level": "advanced"
+      },
+      {
+        "label": "World Snooker Tour (WST): Ronnie O'Sullivan's two 147 maximum breaks in the same match",
+        "url": "https://www.youtube.com/watch?v=ypuVCLn0H5Q",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -72731,8 +74162,38 @@
         "url": "https://en.wikipedia.org/wiki/Shuffleboard"
       },
       {
-        "label": "International Shuffleboard Assoc",
+        "label": "International Shuffleboard Association: Official home page",
         "url": "https://world-shuffleboard.org/"
+      },
+      {
+        "label": "Shuffleboard UK: How to play floor shuffleboard",
+        "url": "https://shuffleboard.co.uk/how-to-play/",
+        "level": "start"
+      },
+      {
+        "label": "Ledford Billiard Supply: How to play classic table shuffleboard",
+        "url": "https://www.youtube.com/watch?v=O_8PaCLapZY",
+        "level": "start"
+      },
+      {
+        "label": "USA National Shuffleboard Association: Official rules and standards",
+        "url": "https://www.national-shuffleboard-association.us/official-usa-nsa-rules.html",
+        "level": "further"
+      },
+      {
+        "label": "McClure Tables: Why shooting second wins in table shuffleboard (the hammer strategy)",
+        "url": "https://www.youtube.com/watch?v=plAI78z97h8",
+        "level": "further"
+      },
+      {
+        "label": "North American Shuffleboard Championships: Finals — David Dickerson Jr. vs. Kelly Cameron",
+        "url": "https://www.youtube.com/watch?v=nI_fOTDcBQE",
+        "level": "advanced"
+      },
+      {
+        "label": "International Shuffleboard Association: World Championships archive",
+        "url": "https://world-shuffleboard.org/isa-tournaments/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -73757,6 +75218,36 @@
       {
         "label": "r/foosball",
         "url": "https://www.reddit.com/r/foosball/"
+      },
+      {
+        "label": "Foosball.com: What is Foosball — beginner overview",
+        "url": "https://www.foosball.com/features/learn/",
+        "level": "start"
+      },
+      {
+        "label": "Bluckyone: Rookie & the Master Ep 1 — The Pin (foosball lesson for beginners)",
+        "url": "https://www.youtube.com/watch?v=fKFddxDG47s",
+        "level": "start"
+      },
+      {
+        "label": "ITSF (International Table Soccer Federation): Official rules",
+        "url": "https://www.tablesoccer.org/rules/",
+        "level": "further"
+      },
+      {
+        "label": "Master Mike Daniel: Snake Shot tutorial (Leonhart)",
+        "url": "https://www.youtube.com/watch?v=M_LS90SgLo0",
+        "level": "further"
+      },
+      {
+        "label": "ITSF TableSoccer: 2014 World Cup Men's Singles Final",
+        "url": "https://www.youtube.com/watch?v=0j9TxzwRr6E",
+        "level": "advanced"
+      },
+      {
+        "label": "ITSF (International Table Soccer Federation): World Cup hub",
+        "url": "https://www.tablesoccer.org/world-cup/",
+        "level": "advanced"
       }
     ],
     "related": [
