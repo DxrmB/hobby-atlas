@@ -21,9 +21,17 @@ VALID_DOMAINS = {
     "Food, Home & Practical",
 }
 # Domains where every hobby has a beginner guide; Reddit and Wikipedia do not count.
-GUIDE_COMPLETE_DOMAINS = {"Food, Home & Practical", "Physical & Dexterity"}
+GUIDE_COMPLETE_DOMAINS = {
+    "Food, Home & Practical",
+    "Physical & Dexterity",
+    "Logic, Math & Computing",
+}
 # Domains where every hobby has all three guide levels.
-THREE_LEVEL_DOMAINS = {"Food, Home & Practical", "Physical & Dexterity"}
+THREE_LEVEL_DOMAINS = {
+    "Food, Home & Practical",
+    "Physical & Dexterity",
+    "Logic, Math & Computing",
+}
 RESOURCE_LEVELS = ("start", "further", "advanced")
 NOT_A_GUIDE = re.compile(r"^https?://([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)/", re.I)
 VALID_SETTINGS = {"on-screen", "indoors", "outdoors", "hybrid"}

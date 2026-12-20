@@ -38,6 +38,26 @@
       {
         "label": "r/nandgame",
         "url": "https://www.reddit.com/r/nandgame/"
+      },
+      {
+        "label": "Noam Nisan & Shimon Schocken: From Nand to Tetris (Part I) on Coursera",
+        "url": "https://www.coursera.org/learn/build-a-computer",
+        "level": "start"
+      },
+      {
+        "label": "Nand2Tetris: Free official course syllabus and projects",
+        "url": "https://www.nand2tetris.org/course",
+        "level": "start"
+      },
+      {
+        "label": "Ben Eater: Building an 8-bit breadboard computer (full series)",
+        "url": "https://eater.net/8bit",
+        "level": "further"
+      },
+      {
+        "label": "Ken Shirriff: Reverse-engineering the Intel 8086 processor die",
+        "url": "https://www.righto.com/2020/06/a-look-at-die-of-8086-processor.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -109,6 +129,26 @@
       {
         "label": "r/projecteuler",
         "url": "https://www.reddit.com/r/projecteuler/"
+      },
+      {
+        "label": "MIT OpenCourseWare: 6.042J Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+        "level": "start"
+      },
+      {
+        "label": "CP-Algorithms: Algorithms and number theory reference",
+        "url": "https://cp-algorithms.com/",
+        "level": "further"
+      },
+      {
+        "label": "3Blue1Brown: Why do prime numbers make these spirals?",
+        "url": "https://www.youtube.com/watch?v=EK32jo7i5LQ",
+        "level": "further"
+      },
+      {
+        "label": "Project Nayuki: Annotated Project Euler solutions and write-ups",
+        "url": "https://www.nayuki.io/page/project-euler-solutions",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -180,6 +220,21 @@
       {
         "label": "r/overthewire",
         "url": "https://www.reddit.com/r/overthewire/"
+      },
+      {
+        "label": "William Shotts: The Linux Command Line (free book)",
+        "url": "https://linuxcommand.org/tlcl.php",
+        "level": "start"
+      },
+      {
+        "label": "MIT CSAIL: The Missing Semester of Your CS Education",
+        "url": "https://missing.csail.mit.edu/",
+        "level": "further"
+      },
+      {
+        "label": "Brendan Gregg: Linux Systems Performance (USENIX LISA19 talk)",
+        "url": "https://www.youtube.com/watch?v=fhBHvsi0Ql0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -239,7 +294,7 @@
     ],
     "summary": "Year-round practice gym built by Carnegie Mellon packed with beginner-friendly cryptography, web inspection, forensics, and binary exploitation challenges. Each flag teaches a real security concept hands-on without requiring expensive labs or prior pentesting experience.",
     "firstTenMinutes": [
-      "Visit play.picoctf.org and filter by 'Easy' and 'General Skills'.",
+      "Visit cylabacademy.org (or learn.cylabacademy.org), where picoCTF has moved, and start with introductory General Skills challenges.",
       "Launch the built-in browser webshell—no local VM needed.",
       "Crack your first base64 or inspect-element flag in 10 minutes."
     ],
@@ -254,6 +309,31 @@
       {
         "label": "r/picoCTF",
         "url": "https://www.reddit.com/r/picoCTF/"
+      },
+      {
+        "label": "PortSwigger: Web Security Academy (free interactive security training)",
+        "url": "https://portswigger.net/web-security",
+        "level": "start"
+      },
+      {
+        "label": "Carnegie Mellon University: CyLab Security Academy (successor to picoCTF)",
+        "url": "https://cylabacademy.org/",
+        "level": "start"
+      },
+      {
+        "label": "LiveOverflow: Binary Exploitation / Memory Corruption video series",
+        "url": "https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN",
+        "level": "further"
+      },
+      {
+        "label": "LiveOverflow: DEF CON CTF 2018 Finals breakdown",
+        "url": "https://www.youtube.com/watch?v=RXgp4cDbiq4",
+        "level": "advanced"
+      },
+      {
+        "label": "Order of the Overflow: DEF CON CTF archive",
+        "url": "https://oooverflow.io/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -265,7 +345,7 @@
     "costBreakdown": {
       "startup": "€0",
       "monthly": "€0",
-      "note": "The picoCTF practice gym and its built-in browser webshell are completely free year-round with no paid tier."
+      "note": "CyLab Security Academy (the continuation of picoCTF) is completely free year-round with no paid tier."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -273,7 +353,7 @@
         "Heavy local VM images until browser-based tools stop being enough"
       ],
       "starter": [
-        "Free picoCTF account and built-in browser webshell",
+        "Free CyLab Security Academy account (formerly picoCTF; pre-May 2026 logins carry over)",
         "Browser DevTools (Inspect, Network, Console) and CyberChef"
       ],
       "upgrade": [
@@ -326,8 +406,34 @@
         "url": "https://mystery.knightlab.com/"
       },
       {
-        "label": "SQLZoo",
-        "url": "https://sqlzoo.net/"
+        "label": "SQLZoo: Interactive SQL Tutorial",
+        "url": "https://sqlzoo.net/",
+        "level": "start"
+      },
+      {
+        "label": "SQLBolt: Interactive SQL lessons and exercises",
+        "url": "https://sqlbolt.com/",
+        "level": "start"
+      },
+      {
+        "label": "Markus Winand: Use The Index, Luke (SQL indexing and tuning e-book)",
+        "url": "https://use-the-index-luke.com/",
+        "level": "further"
+      },
+      {
+        "label": "PostgreSQL Global Development Group: Official PostgreSQL Tutorial",
+        "url": "https://www.postgresql.org/docs/current/tutorial.html",
+        "level": "further"
+      },
+      {
+        "label": "D. Richard Hipp: Reliability Lessons From SQLite (SSW 2026 talk)",
+        "url": "https://www.youtube.com/watch?v=V_qzqY1bb7I",
+        "level": "advanced"
+      },
+      {
+        "label": "SQLite: Query Planning internals",
+        "url": "https://www.sqlite.org/queryplanner.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -402,6 +508,21 @@
       {
         "label": "Regex101",
         "url": "https://regex101.com/"
+      },
+      {
+        "label": "RegexOne: Interactive regular expressions tutorial",
+        "url": "https://regexone.com/",
+        "level": "start"
+      },
+      {
+        "label": "Jan Goyvaerts: Regular-Expressions.info complete tutorial and reference",
+        "url": "https://www.regular-expressions.info/tutorial.html",
+        "level": "further"
+      },
+      {
+        "label": "Russ Cox: Regular Expression Matching Can Be Simple And Fast",
+        "url": "https://swtch.com/~rsc/regexp/regexp1.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -477,6 +598,26 @@
       {
         "label": "Mental Math Trainer",
         "url": "https://www.mathtrainer.org/"
+      },
+      {
+        "label": "World Mental Calculation: Learning and training guide",
+        "url": "https://worldmentalcalculation.com/learning-training/",
+        "level": "start"
+      },
+      {
+        "label": "World Mental Calculation: Competition training and resource hub",
+        "url": "https://worldmentalcalculation.com/",
+        "level": "further"
+      },
+      {
+        "label": "Arthur Benjamin: Lightning calculation and other \"mathemagic\" (TED talk)",
+        "url": "https://www.youtube.com/watch?v=M4vqr3_ROIk",
+        "level": "advanced"
+      },
+      {
+        "label": "World Mental Calculation: Mental Calculation World Cup",
+        "url": "https://worldmentalcalculation.com/mental-calculation-world-cup/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -552,6 +693,31 @@
       {
         "label": "Keybr",
         "url": "https://www.keybr.com/"
+      },
+      {
+        "label": "TypingClub: Structured free touch-typing curriculum",
+        "url": "https://www.typingclub.com/",
+        "level": "start"
+      },
+      {
+        "label": "Ratatype: Touch-typing guide and lessons",
+        "url": "https://www.ratatype.com/learn/",
+        "level": "start"
+      },
+      {
+        "label": "TypeRacer: Pit Stop community hub and competitions",
+        "url": "https://data.typeracer.com/pit/home",
+        "level": "further"
+      },
+      {
+        "label": "Colemak Mod-DH: Ergonomic keyboard layout guide",
+        "url": "https://colemakmods.github.io/mod-dh/",
+        "level": "further"
+      },
+      {
+        "label": "MythicalRocket: 277 WPM for 60 seconds world record run",
+        "url": "https://www.youtube.com/watch?v=67s_COL1r5M",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -626,6 +792,26 @@
       {
         "label": "r/vim",
         "url": "https://www.reddit.com/r/vim/"
+      },
+      {
+        "label": "MIT CSAIL: Missing Semester lecture on Editors (Vim)",
+        "url": "https://missing.csail.mit.edu/2020/editors/",
+        "level": "start"
+      },
+      {
+        "label": "Drew Neil: Practical Vim, Second Edition (Pragmatic Bookshelf)",
+        "url": "https://pragprog.com/titles/dnvim2/practical-vim-second-edition/",
+        "level": "further"
+      },
+      {
+        "label": "Drew Neil: Vimcasts screencast archive",
+        "url": "http://vimcasts.org/episodes/",
+        "level": "further"
+      },
+      {
+        "label": "Chris Toomey (thoughtbot): Mastering the Vim Language (talk)",
+        "url": "https://www.youtube.com/watch?v=wlR5gYd6um0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -698,8 +884,29 @@
         "url": "https://code.golf/"
       },
       {
-        "label": "Code Golf Stack Exchange",
-        "url": "https://codegolf.stackexchange.com/"
+        "label": "Code Golf Stack Exchange: Community Q&A hub",
+        "url": "https://codegolf.stackexchange.com/",
+        "level": "further"
+      },
+      {
+        "label": "code.golf: Official multi-language tutorial wiki",
+        "url": "https://code.golf/wiki/tutorial",
+        "level": "start"
+      },
+      {
+        "label": "code.golf: Python golfing wiki",
+        "url": "https://code.golf/wiki/langs/python",
+        "level": "further"
+      },
+      {
+        "label": "ArrayCast: Episode 83 on Jelly and competitive code golf",
+        "url": "https://www.arraycast.com/2024/07/06/Jelly-Code-Golf-and-a-Sad-Goodbye.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Dennis Mitchell: Jelly golfing language repository",
+        "url": "https://github.com/DennisMitchell/jellylanguage",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -774,6 +981,21 @@
       {
         "label": "r/adventofcode",
         "url": "https://www.reddit.com/r/adventofcode/"
+      },
+      {
+        "label": "Real Python: Advent of Code — Solving Your Puzzles With Python",
+        "url": "https://realpython.com/python-advent-of-code/",
+        "level": "start"
+      },
+      {
+        "label": "HyperNeutrino: Advent of Code Python solutions archive",
+        "url": "https://github.com/hyperneutrino/advent-of-code",
+        "level": "further"
+      },
+      {
+        "label": "Eric Wastl (CppNorth): Keynote — Advent of Code, Behind the Scenes",
+        "url": "https://www.youtube.com/watch?v=uZ8DcbhojOw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -848,6 +1070,31 @@
       {
         "label": "CSES Problem Set",
         "url": "https://cses.fi/problemset/"
+      },
+      {
+        "label": "USACO Guide: Structured competitive programming roadmap",
+        "url": "https://usaco.guide/",
+        "level": "start"
+      },
+      {
+        "label": "Antti Laaksonen: Competitive Programmer's Handbook (free PDF)",
+        "url": "https://cses.fi/book/book.pdf",
+        "level": "start"
+      },
+      {
+        "label": "CP-Algorithms: Algorithm and data-structure reference",
+        "url": "https://cp-algorithms.com/",
+        "level": "further"
+      },
+      {
+        "label": "Errichto: How to start Competitive Programming",
+        "url": "https://www.youtube.com/watch?v=xAeiXy8-9Y8",
+        "level": "further"
+      },
+      {
+        "label": "William Lin: Winning Google Kick Start Round A 2020 (live contest run)",
+        "url": "https://www.youtube.com/watch?v=uGrBHohIgQY",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -909,19 +1156,35 @@
     "firstTenMinutes": [
       "Open shadertoy.com/new or editor.p5js.org.",
       "Change the RGB formula in the default starter shader and hit compile.",
-      "Follow Chapter 1 of The Book of Shaders to draw your first glowing circle."
+      "Follow Chapter 7 ('Shapes') of The Book of Shaders to draw your first circle."
     ],
     "gear": [
       "Web browser"
     ],
     "resources": [
       {
-        "label": "The Book of Shaders",
-        "url": "https://thebookofshaders.com/"
+        "label": "The Book of Shaders: Interactive GLSL fragment shader guide",
+        "url": "https://thebookofshaders.com/",
+        "level": "start"
       },
       {
         "label": "Shadertoy",
         "url": "https://www.shadertoy.com/"
+      },
+      {
+        "label": "kishimisu: An introduction to Shader Art Coding (full video tutorial)",
+        "url": "https://www.youtube.com/watch?v=f4s1h2YETNY",
+        "level": "start"
+      },
+      {
+        "label": "Inigo Quilez: 2D Signed Distance Functions reference",
+        "url": "https://iquilezles.org/articles/distfunctions2d/",
+        "level": "further"
+      },
+      {
+        "label": "Inigo Quilez: I painted a Landscape with Mathematics",
+        "url": "https://www.youtube.com/watch?v=BFld4EBO2RE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -994,8 +1257,29 @@
         "url": "https://copy.sh/life/"
       },
       {
-        "label": "LifeWiki",
-        "url": "https://conwaylife.com/wiki/"
+        "label": "LifeWiki: Conway's Game of Life encyclopedia and community hub",
+        "url": "https://conwaylife.com/wiki/",
+        "level": "further"
+      },
+      {
+        "label": "Daniel Shiffman: The Nature of Code — Chapter 7: Cellular Automata",
+        "url": "https://natureofcode.com/cellular-automata/",
+        "level": "start"
+      },
+      {
+        "label": "Stephen Wolfram: A New Kind of Science (full online book)",
+        "url": "https://www.wolframscience.com/nks/",
+        "level": "further"
+      },
+      {
+        "label": "Nathaniel Johnston: OTCA metapixel (Game of Life inside itself)",
+        "url": "https://www.youtube.com/watch?v=-ogwfn3sqwI",
+        "level": "advanced"
+      },
+      {
+        "label": "Bert Chan (Chakazul): Lenia continuous cellular automata project",
+        "url": "https://chakazul.github.io/lenia.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1057,7 +1341,7 @@
     "firstTenMinutes": [
       "Open cryptograms.puzzlebaron.com or dcode.fr.",
       "Solve one quote cryptogram by spotting 1-letter words ('A', 'I') and apostrophes.",
-      "Try cracking a Caesar or Vigenère ciphertext on Cryptohack."
+      "Try cracking a Caesar or Vigenère ciphertext on dCode, or start CryptoHack's Introduction track."
     ],
     "gear": [
       "Web browser or pen & paper"
@@ -1070,6 +1354,36 @@
       {
         "label": "Puzzle Baron Cryptograms",
         "url": "https://cryptograms.puzzlebaron.com/"
+      },
+      {
+        "label": "Simon Singh: The Black Chamber interactive classical cipher guide",
+        "url": "https://simonsingh.net/The_Black_Chamber/",
+        "level": "start"
+      },
+      {
+        "label": "Laurens Van Houtven: Crypto 101 free introductory book",
+        "url": "https://www.crypto101.io/",
+        "level": "start"
+      },
+      {
+        "label": "The Cryptopals Crypto Challenges: hands-on cryptanalysis problem sets",
+        "url": "https://cryptopals.com/",
+        "level": "further"
+      },
+      {
+        "label": "Simon Singh: The Code Book (author's book page)",
+        "url": "https://simonsingh.net/books/the-code-book/",
+        "level": "further"
+      },
+      {
+        "label": "International Spy Museum: David Oranchak on solving the Zodiac 340 cipher",
+        "url": "https://www.youtube.com/watch?v=8yXSCdOI5MM",
+        "level": "advanced"
+      },
+      {
+        "label": "Dan Boneh & Victor Shoup: A Graduate Course in Applied Cryptography (free textbook)",
+        "url": "https://toc.cryptobook.us/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1101,7 +1415,7 @@
     "firstMilestone": "Crack 5 monoalphabetic substitution quotes strictly by hand using letter frequencies, apostrophes, and short-word patterns.",
     "nextSteps": [
       "Week 2: Break a Vigenère ciphertext without knowing the key length by using repeated trigrams (Kasiski examination) and column frequency checks.",
-      "Week 3: Finish CryptoHack's Introduction and Modular Arithmetic tracks—solving base64, hex, ASCII, and repeating-key XOR challenges in Python.",
+      "Week 3: Finish CryptoHack's Introduction and General tracks—solving base64, hex, ASCII, and repeating-key XOR challenges in Python.",
       "Week 4: Solve two introductory modern-crypto puzzles (ECB block replay or weak RSA modulus) and try writing one cipher encoder of your own."
     ]
   },
@@ -1144,6 +1458,36 @@
       {
         "label": "r/PictureGame",
         "url": "https://www.reddit.com/r/PictureGame/"
+      },
+      {
+        "label": "Bellingcat: Geolocation and open-source investigation how-to guides",
+        "url": "https://www.bellingcat.com/resources/how-tos/",
+        "level": "start"
+      },
+      {
+        "label": "Tactical Tech: Exposing the Invisible investigation guides",
+        "url": "https://exposingtheinvisible.org/en/guides/",
+        "level": "start"
+      },
+      {
+        "label": "Bellingcat: Online Investigation Toolkit",
+        "url": "https://bellingcat.gitbook.io/toolkit",
+        "level": "further"
+      },
+      {
+        "label": "Plonk It: Country-by-country geolocation clue guide",
+        "url": "https://www.plonkit.net/guide",
+        "level": "further"
+      },
+      {
+        "label": "Global Investigative Journalism Network: Benjamin Strick geolocation walkthrough",
+        "url": "https://www.youtube.com/watch?v=9Gp1KnTOkuM",
+        "level": "advanced"
+      },
+      {
+        "label": "Bellingcat: Finding geolocation leads with the OpenStreetMap Search Tool",
+        "url": "https://www.bellingcat.com/resources/2023/05/08/finding-geolocation-leads-with-bellingcats-openstreetmap-search-tool/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1218,6 +1562,36 @@
       {
         "label": "Catppuccin Palette",
         "url": "https://catppuccin.com/"
+      },
+      {
+        "label": "Hyprland: Official compositor documentation and setup wiki",
+        "url": "https://wiki.hypr.land/",
+        "level": "start"
+      },
+      {
+        "label": "Linux Renaissance: Step-by-step Hyprland setup guide on Arch Linux",
+        "url": "https://www.youtube.com/watch?v=gAy9fY0uB6I",
+        "level": "start"
+      },
+      {
+        "label": "GitHub: Unofficial dotfiles guide and community hub",
+        "url": "https://dotfiles.github.io/",
+        "level": "further"
+      },
+      {
+        "label": "ArchWiki: Comprehensive dotfiles management reference",
+        "url": "https://wiki.archlinux.org/title/Dotfiles",
+        "level": "further"
+      },
+      {
+        "label": "end-4: dots-hyprland full desktop configuration showcase",
+        "url": "https://github.com/end-4/dots-hyprland",
+        "level": "advanced"
+      },
+      {
+        "label": "ML4W: Full Hyprland desktop dotfiles and theming project",
+        "url": "https://github.com/mylinuxforwork/dotfiles",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1277,7 +1651,7 @@
     ],
     "summary": "Practice breaking impossible questions ('How many piano tuners in Dublin?') into rough multiplicative chains and training calibrated confidence intervals.",
     "firstTenMinutes": [
-      "Open estimationgame.com or open-source calibration quizzes.",
+      "Open Quantified Intuitions' Estimation Game (quantifiedintuitions.org/estimation-game) or ClearerThinking's Calibrate Your Judgment tool.",
       "Estimate 3 quantities using only rough mental bounds (e.g., population × rate).",
       "Check how often your 80% confidence interval actually captures the true answer."
     ],
@@ -1286,12 +1660,29 @@
     ],
     "resources": [
       {
-        "label": "Estimation Game",
-        "url": "https://www.estimationgame.com/"
+        "label": "MIT OpenCourseWare: 18.098 Street-Fighting Mathematics course",
+        "url": "https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/",
+        "level": "start"
       },
       {
-        "label": "Open Phil Calibration",
-        "url": "https://www.openphilanthropy.org/calibration/"
+        "label": "ClearerThinking.org: Calibrate Your Judgment training tool",
+        "url": "https://programs.clearerthinking.org/calibrate_your_judgment.html",
+        "level": "start"
+      },
+      {
+        "label": "Quantified Intuitions: The Estimation Game",
+        "url": "https://www.quantifiedintuitions.org/estimation-game",
+        "level": "further"
+      },
+      {
+        "label": "Ozzie Gooen / QURI: Guesstimate Monte Carlo estimation spreadsheet",
+        "url": "https://www.getguesstimate.com/",
+        "level": "further"
+      },
+      {
+        "label": "Intellectually Curious Podcast: Sanjoy Mahajan on Street-Fighting Mathematics",
+        "url": "https://www.youtube.com/watch?v=HZH3WaNHFto",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1367,6 +1758,36 @@
       {
         "label": "r/forecasting",
         "url": "https://www.reddit.com/r/forecasting/"
+      },
+      {
+        "label": "Good Judgment: About Superforecasting methodology",
+        "url": "https://www.goodjudgment.com/about/",
+        "level": "start"
+      },
+      {
+        "label": "Metaculus: About the platform and probabilistic forecasting",
+        "url": "https://www.metaculus.com/about/",
+        "level": "start"
+      },
+      {
+        "label": "Good Judgment Open: Public forecasting practice hub",
+        "url": "https://www.gjopen.com/",
+        "level": "further"
+      },
+      {
+        "label": "Forecasting Research Institute: Empirical forecasting research",
+        "url": "https://forecastingresearch.org/",
+        "level": "further"
+      },
+      {
+        "label": "The Long Now Foundation: Philip Tetlock talk on Superforecasting",
+        "url": "https://www.youtube.com/watch?v=pedNak4S9IE",
+        "level": "advanced"
+      },
+      {
+        "label": "Metaculus: Competitive forecasting tournaments",
+        "url": "https://www.metaculus.com/tournaments/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1441,6 +1862,36 @@
       {
         "label": "r/dataisbeautiful",
         "url": "https://www.reddit.com/r/dataisbeautiful/"
+      },
+      {
+        "label": "Datawrapper: Getting started with data visualization docs",
+        "url": "https://www.datawrapper.de/docs/category/getting-started",
+        "level": "start"
+      },
+      {
+        "label": "Claus Wilke: Fundamentals of Data Visualization (free online book)",
+        "url": "https://clauswilke.com/dataviz/",
+        "level": "start"
+      },
+      {
+        "label": "Data Science Learning Community: TidyTuesday weekly dataset project",
+        "url": "https://github.com/rfordatascience/tidytuesday",
+        "level": "further"
+      },
+      {
+        "label": "Datawrapper: Data visualization blog and design guides",
+        "url": "https://www.datawrapper.de/blog",
+        "level": "further"
+      },
+      {
+        "label": "The Pudding: Showcase of visual journalism essays",
+        "url": "https://pudding.cool/",
+        "level": "advanced"
+      },
+      {
+        "label": "Information is Beautiful Awards: Annual data visualization showcase",
+        "url": "https://www.informationisbeautifulawards.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1501,7 +1952,7 @@
     "summary": "Run free open-source Plover software on an N-key rollover keyboard to learn court-reporter chorded typing—pressing whole syllables at once rather than single letters. Steep upfront, deeply ergonomic, and capable of calm, effortless 180–200+ WPM speeds.",
     "firstTenMinutes": [
       "Open art of chording or Typey Type's browser lessons.",
-      "Learn the home-row chord layout (STPH / FPRL).",
+      "Learn the home-row chord layout (STPH / FPLT).",
       "Chord your first 10 single-syllable words like CAT, SAT, and RUN."
     ],
     "gear": [
@@ -1513,8 +1964,29 @@
         "url": "https://www.openstenoproject.org/"
       },
       {
-        "label": "Typey Type",
-        "url": "https://didoesdigital.com/typey-type/"
+        "label": "Di Does Digital: Typey Type drills and steno dictionary lookup",
+        "url": "https://didoesdigital.com/typey-type/",
+        "level": "further"
+      },
+      {
+        "label": "Art of Chording: Free beginner stenography textbook",
+        "url": "https://www.artofchording.com/",
+        "level": "start"
+      },
+      {
+        "label": "Open Steno Project: Beginner's guide to getting started with Plover",
+        "url": "https://github.com/opensteno/plover/wiki/Beginner%27s-Guide:-Get-Started-with-Plover",
+        "level": "start"
+      },
+      {
+        "label": "Open Steno Project: Official Plover documentation",
+        "url": "https://plover.readthedocs.io/en/latest/",
+        "level": "further"
+      },
+      {
+        "label": "Mark Kislingbury: 370 WPM stenography world record run",
+        "url": "https://www.youtube.com/watch?v=nETlhthG22Q",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1538,7 +2010,7 @@
         "Printable steno key-order reference card (STKPWHR / AO / *EU / FRPBLGTSDZ)"
       ],
       "upgrade": [
-        "Budget split NKRO mechanical keyboard or hobbyist steno board (e.g., Uni or Georgi)",
+        "Budget split NKRO mechanical keyboard or hobbyist steno board (e.g., The Uni from StenoKeyboards)",
         "Custom personal dictionary entries for programming or daily vocabulary"
       ]
     },
@@ -1546,7 +2018,7 @@
     "firstMilestone": "Memorize the full left/right bank finger mapping and chord your first 100 common single-syllable words cleanly without peeking.",
     "nextSteps": [
       "Week 2: Complete Lessons 1–3 of Art of Chording, practicing vowel inversions (AO, EU) and compound consonants (TH, CH, SH).",
-      "Week 3: Introduce your first 30 high-frequency briefs (shortened 1-stroke words like TPHOT or TKPW) and drill them inside short sentences.",
+      "Week 3: Introduce your first 30 high-frequency briefs (shortened 1-stroke words like W for 'with' or U for 'you') and drill them inside short sentences.",
       "Week 4: Run daily 1-minute Typey Type sentence sessions, tracking strokes-per-minute alongside accuracy and resisting the urge to rush chords."
     ]
   },
@@ -1583,12 +2055,42 @@
     ],
     "resources": [
       {
-        "label": "Digital Logic Sim (Free)",
+        "label": "Helmut Neemann: Digital, a logic designer and circuit simulator",
         "url": "https://github.com/hneemann/Digital"
       },
       {
         "label": "r/TuringComplete",
         "url": "https://www.reddit.com/r/TuringComplete/"
+      },
+      {
+        "label": "NandGame: Browser game building a computer from NAND gates",
+        "url": "https://nandgame.com/",
+        "level": "start"
+      },
+      {
+        "label": "Nand2Tetris: Official Build a Modern Computer course projects",
+        "url": "https://www.nand2tetris.org/course",
+        "level": "start"
+      },
+      {
+        "label": "Nand2Tetris: Coursera project-centered course",
+        "url": "https://www.coursera.org/learn/build-a-computer",
+        "level": "further"
+      },
+      {
+        "label": "Turing Complete: Logic gate and CPU design puzzle game",
+        "url": "https://turingcomplete.game/",
+        "level": "further"
+      },
+      {
+        "label": "Ben Eater: Build an 8-bit breadboard computer from scratch",
+        "url": "https://eater.net/8bit/",
+        "level": "advanced"
+      },
+      {
+        "label": "Ben Eater: 8-bit CPU control logic deep-dive video",
+        "url": "https://www.youtube.com/watch?v=dXdoim96v5A",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1660,6 +2162,36 @@
       {
         "label": "r/arduino",
         "url": "https://www.reddit.com/r/arduino/"
+      },
+      {
+        "label": "Paul McWhorter: Raspberry Pi Pico W Lesson 1 for absolute beginners",
+        "url": "https://www.youtube.com/watch?v=SL4_oU9t8Ss",
+        "level": "start"
+      },
+      {
+        "label": "Random Nerd Tutorials: Getting started with the ESP32",
+        "url": "https://randomnerdtutorials.com/getting-started-with-esp32/",
+        "level": "start"
+      },
+      {
+        "label": "Adafruit Learning System: Beginner electronics and microcontroller guides",
+        "url": "https://learn.adafruit.com/guides/beginner",
+        "level": "further"
+      },
+      {
+        "label": "SparkFun Learn: Electronics and microcontroller tutorials",
+        "url": "https://learn.sparkfun.com/tutorials",
+        "level": "further"
+      },
+      {
+        "label": "Ben Eater: Building a breadboard VGA video card from scratch",
+        "url": "https://www.youtube.com/watch?v=l7rce6IQDWs",
+        "level": "advanced"
+      },
+      {
+        "label": "MicroPython: Official RP2040/RP2350 quick reference and hardware docs",
+        "url": "https://docs.micropython.org/en/latest/rp2/quickref.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -1725,12 +2257,38 @@
     ],
     "resources": [
       {
-        "label": "awesome-selfhosted",
-        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted"
+        "label": "awesome-selfhosted: Community directory of self-hosted software",
+        "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+        "level": "further"
       },
       {
         "label": "r/selfhosted",
         "url": "https://www.reddit.com/r/selfhosted/"
+      },
+      {
+        "label": "Docker Docs: Docker Compose quickstart tutorial",
+        "url": "https://docs.docker.com/compose/gettingstarted/",
+        "level": "start"
+      },
+      {
+        "label": "Docker Docs: Official hands-on learning guides",
+        "url": "https://docs.docker.com/learn/",
+        "level": "start"
+      },
+      {
+        "label": "Tailscale Docs: Quickstart for private remote networking",
+        "url": "https://tailscale.com/docs/how-to/quickstart",
+        "level": "further"
+      },
+      {
+        "label": "Perfect Media Server: Production self-hosted media server blueprint",
+        "url": "https://perfectmediaserver.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "Jeff Geerling: Internet Pi automated Ansible homelab stack",
+        "url": "https://github.com/geerlingguy/internet-pi",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -12708,12 +13266,38 @@
     ],
     "resources": [
       {
-        "label": "Esolang Wiki",
-        "url": "https://esolangs.org/wiki/Main_Page"
+        "label": "Esolang Wiki: Community hub and esoteric language reference",
+        "url": "https://esolangs.org/wiki/Main_Page",
+        "level": "further"
       },
       {
         "label": "Brainfuck Visualizer",
         "url": "https://ashupk.github.io/Brainfuck/brainfuck-visualizer-master/index.html"
+      },
+      {
+        "label": "Daniel B. Cristofani: Brainfuck introduction and reference",
+        "url": "https://brainfuck.org/",
+        "level": "start"
+      },
+      {
+        "label": "David Morgan-Mar: Piet visual esoteric language specification and guide",
+        "url": "https://www.dangermouse.net/esoteric/piet.html",
+        "level": "start"
+      },
+      {
+        "label": "Chris Pressey: Befunge-93 official specification",
+        "url": "https://github.com/catseye/Befunge-93/blob/master/doc/Befunge-93.markdown",
+        "level": "further"
+      },
+      {
+        "label": "Daniel B. Cristofani: The Epistle to the Implementors",
+        "url": "https://brainfuck.org/epistle.html",
+        "level": "advanced"
+      },
+      {
+        "label": "David Morgan-Mar: Gallery of complex Piet image programs",
+        "url": "https://www.dangermouse.net/esoteric/piet/samples.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -12787,6 +13371,36 @@
       {
         "label": "r/css",
         "url": "https://www.reddit.com/r/css/"
+      },
+      {
+        "label": "Google web.dev: Learn CSS free full course",
+        "url": "https://web.dev/learn/css",
+        "level": "start"
+      },
+      {
+        "label": "MDN Web Docs: CSS styling basics tutorial",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics",
+        "level": "start"
+      },
+      {
+        "label": "CSSBattle: Official code-golf tips and tricks",
+        "url": "https://cssbattle.dev/tips",
+        "level": "further"
+      },
+      {
+        "label": "Josh W. Comeau: In-depth CSS articles and guides",
+        "url": "https://www.joshwcomeau.com/css/",
+        "level": "further"
+      },
+      {
+        "label": "Diana Smith: Pure CSS Francine oil-painting showcase",
+        "url": "https://diana-adrianne.com/purecss-francine/",
+        "level": "advanced"
+      },
+      {
+        "label": "Kevin Powell: CSS Battle head-to-head challenge with Web Dev Simplified",
+        "url": "https://www.youtube.com/watch?v=20QiX8rmHnU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -12798,7 +13412,7 @@
     "costBreakdown": {
       "startup": "€0",
       "monthly": "€0",
-      "note": "CSSBattle's full core target archive and daily challenges are free in the browser."
+      "note": "CSSBattle's Battles and current daily challenges are free in the browser; the archive of 1,200+ past daily targets requires CSSBattle Plus."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -12853,12 +13467,38 @@
     ],
     "resources": [
       {
-        "label": "Lean Game Server",
-        "url": "https://adam.math.hhu.de/"
+        "label": "Heinrich Heine University Düsseldorf: Lean Game Server (Natural Number Game)",
+        "url": "https://adam.math.hhu.de/",
+        "level": "start"
       },
       {
         "label": "r/leanprover",
         "url": "https://www.reddit.com/r/leanprover/"
+      },
+      {
+        "label": "Lean Community: Official Learning Lean 4 guide",
+        "url": "https://leanprover-community.github.io/learn.html",
+        "level": "start"
+      },
+      {
+        "label": "Patrick Massot & Jeremy Avigad: Mathematics in Lean free textbook",
+        "url": "https://leanprover-community.github.io/mathematics_in_lean/",
+        "level": "further"
+      },
+      {
+        "label": "Kevin Buzzard: The Xena Project Lean formalization blog",
+        "url": "https://xenaproject.wordpress.com/",
+        "level": "further"
+      },
+      {
+        "label": "Lean Community: Liquid Tensor Experiment formalization blueprint",
+        "url": "https://leanprover-community.github.io/liquid/",
+        "level": "advanced"
+      },
+      {
+        "label": "Terence Tao: Polynomial Freiman-Ruzsa conjecture Lean 4 formalization",
+        "url": "https://github.com/teorth/pfr",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -12926,12 +13566,38 @@
     ],
     "resources": [
       {
-        "label": "Good First Issues",
-        "url": "https://goodfirstissues.com/"
-      },
-      {
         "label": "r/opensource",
         "url": "https://www.reddit.com/r/opensource/"
+      },
+      {
+        "label": "GitHub Open Source Guides: How to Contribute to Open Source",
+        "url": "https://opensource.guide/how-to-contribute/",
+        "level": "start"
+      },
+      {
+        "label": "First Contributions: Hands-on first pull request tutorial",
+        "url": "https://firstcontributions.github.io/",
+        "level": "start"
+      },
+      {
+        "label": "GitHub Docs: Contributing to a project",
+        "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project",
+        "level": "further"
+      },
+      {
+        "label": "Good First Issue: Curated beginner-friendly open-source issues",
+        "url": "https://goodfirstissue.dev/",
+        "level": "further"
+      },
+      {
+        "label": "FOSDEM / Greg Kroah-Hartman: Write and submit your first Linux kernel patch",
+        "url": "https://www.youtube.com/watch?v=LLBrBBImJt4",
+        "level": "advanced"
+      },
+      {
+        "label": "Daniel Stenberg: Uncurled — lessons from maintaining open source",
+        "url": "https://un.curl.dev/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -16127,6 +16793,31 @@
       {
         "label": "r/modding",
         "url": "https://www.reddit.com/r/modding/"
+      },
+      {
+        "label": "Stardew Valley Wiki: modder's getting-started guide",
+        "url": "https://stardewvalleywiki.com/Modding:Modder_Guide/Get_Started",
+        "level": "start"
+      },
+      {
+        "label": "Stardew Valley Wiki: player guide to installing and testing mods",
+        "url": "https://stardewvalleywiki.com/Modding:Player_Guide/Getting_Started",
+        "level": "start"
+      },
+      {
+        "label": "Fabric: official developer guides for Minecraft modding",
+        "url": "https://docs.fabricmc.net/develop/",
+        "level": "further"
+      },
+      {
+        "label": "SureAI: Enderal total-conversion Skyrim overhaul showcase",
+        "url": "https://sureai.net/games/enderal/",
+        "level": "advanced"
+      },
+      {
+        "label": "TESRenewal: Skyblivion total-conversion Oblivion-in-Skyrim showcase",
+        "url": "https://skyblivion.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17193,6 +17884,26 @@
       {
         "label": "r/mathriddles",
         "url": "https://www.reddit.com/r/mathriddles/"
+      },
+      {
+        "label": "Mathigon: interactive course library for mathematical exploration",
+        "url": "https://mathigon.org/courses",
+        "level": "start"
+      },
+      {
+        "label": "Alexander Bogomolny (Cut the Knot): interactive math miscellany and puzzles",
+        "url": "https://www.cut-the-knot.org/",
+        "level": "further"
+      },
+      {
+        "label": "Martin Gardner Estate: recreational math archive and bibliography",
+        "url": "https://www.martin-gardner.org/",
+        "level": "further"
+      },
+      {
+        "label": "3Blue1Brown: The hardest problem on the hardest test (Putnam walkthrough)",
+        "url": "https://www.youtube.com/watch?v=OkmNXy7er84",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37997,6 +38708,36 @@
       {
         "label": "GitHub",
         "url": "https://github.com/"
+      },
+      {
+        "label": "The Odin Project: Foundations project-based web development course",
+        "url": "https://www.theodinproject.com/paths/foundations/courses/foundations",
+        "level": "start"
+      },
+      {
+        "label": "Harvard University: CS50x introduction to computer science",
+        "url": "https://cs50.harvard.edu/x/",
+        "level": "start"
+      },
+      {
+        "label": "CodeCrafters: Build Your Own X curated from-scratch project guides",
+        "url": "https://github.com/codecrafters-io/build-your-own-x",
+        "level": "further"
+      },
+      {
+        "label": "Julia Evans: practical programming and systems debugging blog",
+        "url": "https://jvns.ca/",
+        "level": "further"
+      },
+      {
+        "label": "Fabien Sanglard: Game Engine Black Book DOOM architectural breakdown",
+        "url": "https://fabiensanglard.net/gebbdoom/index.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Fabien Sanglard: deep-dive write-up on how DOOM's PSX fire effect works",
+        "url": "https://fabiensanglard.net/doom_fire_psx/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38199,7 +38940,7 @@
     ],
     "summary": "Combine math, shaders, procedural audio, and brutal size-optimization to build real-time audiovisual demos—sometimes squeezed into 4 kilobytes or 256 bytes. A legendary underground digital art culture with active friendly parties online and worldwide.",
     "firstTenMinutes": [
-      "Watch a famous 4K or 64K intro on Pouët or YouTube (like Elevated or Debris) to see real-time procedural magic.",
+      "Watch a famous 4K intro or small PC demo on Pouët or YouTube (like Elevated, 4 KB, or fr-041: debris., 177 KB) to see real-time procedural magic.",
       "Open Shadertoy in your browser and edit a single sine-wave color formula to pulse with time.",
       "Check upcoming demoparty livestreams (Revision, Lovebyte) for 256-byte size-coding categories."
     ],
@@ -38209,12 +38950,33 @@
     ],
     "resources": [
       {
-        "label": "Pouët Demo Archive",
-        "url": "https://www.pouet.net/"
+        "label": "Pouët: demoscene production archive and community hub",
+        "url": "https://www.pouet.net/",
+        "level": "further"
       },
       {
         "label": "Demoscene (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Demoscene"
+      },
+      {
+        "label": "psenough (Filipe Cruz): Teach Yourself Demoscene in 14 Days guide",
+        "url": "https://github.com/psenough/teach_yourself_demoscene_in_14_days",
+        "level": "start"
+      },
+      {
+        "label": "Inigo Quilez: articles on shaders, raymarching, SDFs, and procedural graphics",
+        "url": "https://iquilezles.org/articles/",
+        "level": "further"
+      },
+      {
+        "label": "Farbrausch (kb): fr-041 debris. 177 KB procedural PC demo capture",
+        "url": "https://www.youtube.com/watch?v=jY5Vrc5G0lk",
+        "level": "advanced"
+      },
+      {
+        "label": "Rgba & TBC: elevated 4 KB procedural intro (Breakpoint 2009 winner)",
+        "url": "https://www.pouet.net/prod.php?which=52938",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38707,7 +39469,7 @@
       "ctf",
       "networking"
     ],
-    "summary": "Practice ethical penetration testing, privilege escalation, and web-app defense inside legal browser/VPN lab networks like TryHackMe, Hack The Box, and VulnHub. Unlike single beginner CTFs, these full lab tracks simulate real networks—always test only explicitly authorized targets.",
+    "summary": "Practice ethical penetration testing, privilege escalation, and web-app defense inside legal browser/VPN lab networks like TryHackMe and Hack The Box, or downloadable local VMs from VulnHub. Unlike single beginner CTFs, these full lab tracks simulate real networks—always test only explicitly authorized targets.",
     "firstTenMinutes": [
       "Create a free account on TryHackMe and launch one introductory room in the built-in browser AttackBox.",
       "Start a simple Markdown notes file to record every IP address, open port, and credential discovered.",
@@ -38725,6 +39487,36 @@
       {
         "label": "Hack The Box",
         "url": "https://www.hackthebox.com/"
+      },
+      {
+        "label": "OverTheWire: Bandit beginner Linux and SSH wargame",
+        "url": "https://overthewire.org/wargames/bandit/",
+        "level": "start"
+      },
+      {
+        "label": "PortSwigger: Web Security Academy free interactive labs and guide",
+        "url": "https://portswigger.net/web-security",
+        "level": "start"
+      },
+      {
+        "label": "OWASP Foundation: Top 10 web application security risks",
+        "url": "https://owasp.org/projects/top-ten",
+        "level": "further"
+      },
+      {
+        "label": "IppSec: searchable archive of Hack The Box walkthrough videos",
+        "url": "https://ippsec.rocks/",
+        "level": "further"
+      },
+      {
+        "label": "LiveOverflow: 34C3 CTF readme_revenge buffer-overflow write-up video",
+        "url": "https://www.youtube.com/watch?v=lE6ke7pqCNY",
+        "level": "advanced"
+      },
+      {
+        "label": "DEF CON: Capture the Flag championship challenge archive",
+        "url": "https://www.defcon.org/html/links/dc-ctf.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38925,7 +39717,7 @@
       "reverse-engineering",
       "firmware"
     ],
-    "summary": "Open old routers, IoT gadgets, and toy electronics you own to identify debug pads, tap UART/JTAG serial consoles, and dump flash firmware for inspection. SAFETY: unplug from mains power and discharge large high-voltage capacitors safely before probing—and only tinker with devices you own.",
+    "summary": "Open old routers, IoT gadgets, and toy electronics you own to identify debug pads, tap UART/JTAG serial consoles, and dump flash firmware for inspection. SAFETY: stay out of mains-voltage power supplies and CRTs (large capacitors can hold dangerous charges even when unplugged); stick to unplugged low-voltage DC devices powered by external adapters, and only tinker with devices you own.",
     "firstTenMinutes": [
       "Open an unplugged, retired home Wi-Fi router and snap clear macro photos of both sides of the PCB.",
       "Look up FCC IDs or chip markings online to find datasheets and locate any 3–4 pin UART debug header.",
@@ -38944,6 +39736,31 @@
       {
         "label": "OpenWrt",
         "url": "https://openwrt.org/"
+      },
+      {
+        "label": "VoidStar Security: beginner's guide to building a hardware hacking lab",
+        "url": "https://voidstarsec.com/blog/how-to-build-a-hardware-hacking-lab-a-beginners-guide",
+        "level": "start"
+      },
+      {
+        "label": "VoidStar Security: embedded reverse engineering and hardware hacking blog",
+        "url": "https://voidstarsec.com/blog/",
+        "level": "further"
+      },
+      {
+        "label": "Brown Fine Security (Matt Brown): IoT security and hardware hacking blog",
+        "url": "https://brownfinesecurity.com/blog",
+        "level": "further"
+      },
+      {
+        "label": "Joe Grand: fault-injection hardware wallet hack breakdown ($2M recovery)",
+        "url": "https://www.youtube.com/watch?v=dT9y-KQbqi4",
+        "level": "advanced"
+      },
+      {
+        "label": "stacksmashing: Hacking the Nintendo Game and Watch",
+        "url": "https://www.youtube.com/watch?v=Rsi8p5gbaps",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38965,7 +39782,7 @@
         "Multimeter, 3.3 V USB-to-UART dongle, jumper hooks, and thrift-store router (~€40)"
       ],
       "upgrade": [
-        "Logic analyzer, SOIC-8 flash clip + CH341A/Bus Pirate programmer, and soldering station"
+        "Logic analyzer, SOIC-8 flash clip + voltage-verified 3.3 V/1.8 V SPI programmer (e.g., Bus Pirate, or a CH341A v1.7+ / 3.3 V-modded board), and soldering station"
       ]
     },
     "typicalWeek": "1–2× 90m teardown & firmware exploration evenings",
@@ -39162,6 +39979,26 @@
       {
         "label": "r/homeassistant",
         "url": "https://www.reddit.com/r/homeassistant/"
+      },
+      {
+        "label": "Home Assistant: official getting-started guide",
+        "url": "https://www.home-assistant.io/getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "Home Assistant: official automations documentation",
+        "url": "https://www.home-assistant.io/docs/automation/",
+        "level": "further"
+      },
+      {
+        "label": "Open Home Foundation: State of the Open Home 2026 keynote",
+        "url": "https://www.youtube.com/watch?v=XyAL1to3Lm4",
+        "level": "advanced"
+      },
+      {
+        "label": "Home Assistant: State of the Open Home 2024 keynote",
+        "url": "https://www.youtube.com/watch?v=oa__fLArsFk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39519,12 +40356,34 @@
     ],
     "resources": [
       {
-        "label": "fast.ai Practical Deep Learning",
-        "url": "https://course.fast.ai/"
+        "label": "fast.ai: Practical Deep Learning for Coders course",
+        "url": "https://course.fast.ai/",
+        "level": "further"
       },
       {
-        "label": "Google ML Crash Course",
-        "url": "https://developers.google.com/machine-learning/crash-course"
+        "label": "Google for Developers: Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "level": "start"
+      },
+      {
+        "label": "Kaggle: free hands-on micro-courses in Python, pandas, and ML",
+        "url": "https://www.kaggle.com/learn",
+        "level": "start"
+      },
+      {
+        "label": "3Blue1Brown: But what is a neural network? (Deep learning chapter 1)",
+        "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+        "level": "further"
+      },
+      {
+        "label": "Andrej Karpathy: Let's build GPT from scratch in code",
+        "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+        "level": "advanced"
+      },
+      {
+        "label": "Google DeepMind (Nature): AlphaFold protein structure prediction paper",
+        "url": "https://www.nature.com/articles/s41586-021-03819-2",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39597,6 +40456,31 @@
       {
         "label": "itch.io Game Jams",
         "url": "https://itch.io/jams"
+      },
+      {
+        "label": "Brackeys: How to make a Video Game (Godot beginner tutorial)",
+        "url": "https://www.youtube.com/watch?v=LOhfqjmasi0",
+        "level": "start"
+      },
+      {
+        "label": "Godot Engine: official getting-started introduction",
+        "url": "https://docs.godotengine.org/en/stable/getting_started/introduction/index.html",
+        "level": "start"
+      },
+      {
+        "label": "Godot Engine: official 'Your first 2D game' tutorial",
+        "url": "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html",
+        "level": "further"
+      },
+      {
+        "label": "GDC (Maddy Thorson): Level Design Workshop — Designing Celeste",
+        "url": "https://www.youtube.com/watch?v=4RlpMhBKNr0",
+        "level": "advanced"
+      },
+      {
+        "label": "Dutch Game Garden (Jan Willem Nijman, Vlambeer): The Art of Screenshake",
+        "url": "https://www.youtube.com/watch?v=AJdEqssNZ-U",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39743,6 +40627,31 @@
       {
         "label": "r/meshtastic",
         "url": "https://www.reddit.com/r/meshtastic/"
+      },
+      {
+        "label": "Meshtastic: official getting-started documentation",
+        "url": "https://meshtastic.org/docs/getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "The Comms Channel: Getting Started with Meshtastic — Intro",
+        "url": "https://www.youtube.com/watch?v=ZsIWyVzqJPM",
+        "level": "start"
+      },
+      {
+        "label": "Reticulum Network Stack: official manual and mesh protocol guide",
+        "url": "https://reticulum.network/manual/",
+        "level": "further"
+      },
+      {
+        "label": "Meshtastic: LoRa regional frequencies and legal bands by country",
+        "url": "https://meshtastic.org/docs/configuration/region-by-country/",
+        "level": "further"
+      },
+      {
+        "label": "Meshtastic: verified long-distance range tests and 354 km ground record",
+        "url": "https://meshtastic.org/docs/overview/range-tests/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -40327,6 +41236,31 @@
       {
         "label": "r/buildapc",
         "url": "https://www.reddit.com/r/buildapc/"
+      },
+      {
+        "label": "Linus Tech Tips: How to Build a PC, the last guide you'll ever need! (2024 Update)",
+        "url": "https://www.youtube.com/watch?v=s1fxZ-VWs2U",
+        "level": "start"
+      },
+      {
+        "label": "Paul's Hardware: How to Build a Gaming PC in 2025 (step-by-step guide)",
+        "url": "https://www.youtube.com/watch?v=AJtfMrwmtZU",
+        "level": "start"
+      },
+      {
+        "label": "Tom's Hardware: written step-by-step PC building guide",
+        "url": "https://www.tomshardware.com/how-to/build-a-pc",
+        "level": "further"
+      },
+      {
+        "label": "Cultists Network: PSU Tier List for power supply vetting",
+        "url": "https://cultists.network/140/psu-tier-list/",
+        "level": "further"
+      },
+      {
+        "label": "PCPartPicker: completed custom and enthusiast PC build showcase",
+        "url": "https://pcpartpicker.com/builds/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -40354,7 +41288,7 @@
     "typicalWeek": "1× part-research evening, then one relaxed Saturday build session",
     "firstMilestone": "Assemble, POST to BIOS on the first try, enable RAM XMP/EXPO, and tune quiet fan curves",
     "nextSteps": [
-      "Week 2: Check CPU/GPU temps under load and remove protective plastic off the cooler plate (classic trap!).",
+      "Week 2: Check CPU/GPU temps under load (confirm you peeled the protective plastic off the cooler plate before mounting it in Week 1 — classic trap!).",
       "Week 3: Route power cables cleanly behind the motherboard tray for unobstructed airflow.",
       "Week 4: Practice upgrading/re-pasting an older friend's PC or turning spare parts into a homelab node."
     ]
@@ -40546,6 +41480,31 @@
       {
         "label": "r/raspberry_pi",
         "url": "https://www.reddit.com/r/raspberry_pi/"
+      },
+      {
+        "label": "Adafruit Learning System: Learn Raspberry Pi multi-part tutorial series",
+        "url": "https://learn.adafruit.com/series/learn-raspberry-pi",
+        "level": "start"
+      },
+      {
+        "label": "Raspberry Pi Foundation: structured beginner learning hub",
+        "url": "https://www.raspberrypi.org/learn/",
+        "level": "start"
+      },
+      {
+        "label": "Raspberry Pi Official Magazine: The Official Raspberry Pi Beginner's Guide (6th Ed.)",
+        "url": "https://magazine.raspberrypi.com/books/beginners-guide-6th-ed-buy-now",
+        "level": "further"
+      },
+      {
+        "label": "Pinout.xyz: interactive Raspberry Pi GPIO pinout reference",
+        "url": "https://pinout.xyz/",
+        "level": "further"
+      },
+      {
+        "label": "Jeff Geerling: building the fastest Raspberry Pi SATA RAID NAS",
+        "url": "https://www.youtube.com/watch?v=oWev1THtA04",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -40983,6 +41942,36 @@
       {
         "label": "ROS (Robot Operating System)",
         "url": "https://www.ros.org/"
+      },
+      {
+        "label": "Paul McWhorter: Arduino Tutorial 1 — setting up and programming for beginners",
+        "url": "https://www.youtube.com/watch?v=fJWR7dBuc18",
+        "level": "start"
+      },
+      {
+        "label": "TopTechBoy (Paul McWhorter): written companion for Arduino Tutorial 1",
+        "url": "https://toptechboy.com/arduino-tutorial-1-getting-started-with-the-arduino-for-beginners/",
+        "level": "start"
+      },
+      {
+        "label": "Articulated Robotics (Josh Newans): Build a Mobile Robot with ROS 2 series",
+        "url": "https://articulatedrobotics.xyz/",
+        "level": "further"
+      },
+      {
+        "label": "RoboCup Federation: autonomous robotics competition leagues overview",
+        "url": "https://www.robocup.org/domains",
+        "level": "further"
+      },
+      {
+        "label": "ETH Zürich Robotic Systems Lab: ANYmal Parkour agile quadruped showcase",
+        "url": "https://www.youtube.com/watch?v=PjWvf90l4cg",
+        "level": "advanced"
+      },
+      {
+        "label": "ETH Zürich: ANYmal parkour and rubble navigation demonstration",
+        "url": "https://www.youtube.com/watch?v=REvNnUzVDAA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -41010,7 +41999,7 @@
     "typicalWeek": "1–2× 90m evening wiring, coding, and floor-test sessions",
     "firstMilestone": "Drive a small autonomous rover around a room smoothly dodging chair legs",
     "nextSteps": [
-      "Week 2: Power motors from a separate supply than the microcontroller to stop brownout resets.",
+      "Week 2: Power motors from a separate supply than the microcontroller to stop brownout resets, and tie both supplies' grounds (GND) together so control signals share a reference.",
       "Week 3: Add IR reflectance sensors and tune a simple proportional (P/PD) line-following loop.",
       "Week 4: Log sensor readings over Wi-Fi or Bluetooth so you can debug twitchy steering live."
     ]
