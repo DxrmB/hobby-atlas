@@ -259,6 +259,8 @@ export function renderNearbyResultsHtml(nearbyState) {
   return "";
 }
 
+const RESOURCE_LEVELS = [["start", "Start here"], ["further", "Go further"], ["advanced", "Advanced"]];
+
 export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null) {
   const headerEl = document.getElementById("drawer-header-content");
   const bodyEl = document.getElementById("drawer-body");
@@ -318,10 +320,21 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       </div>`;
   }
 
-  const resourcesHtml = (hobby.resources || []).map((r) => {
-    const href = safeUrl(r.url);
-    return href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : "";
-  }).join("");
+  const linkPills = (list) => {
+    const html = list.map((r) => {
+      const href = safeUrl(r.url);
+      return href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : "";
+    }).join("");
+    return html ? `<div class="pill-group">${html}</div>` : "";
+  };
+  const resources = hobby.resources || [];
+  const hasLevels = resources.some((r) => RESOURCE_LEVELS.some(([id]) => r.level === id));
+  const resourceGroups = hasLevels
+    ? [...RESOURCE_LEVELS, [undefined, "Also"]].map(([id, label]) => {
+        const pills = linkPills(resources.filter((r) => (id ? r.level === id : !RESOURCE_LEVELS.some(([l]) => r.level === l))));
+        return pills ? `<h4 class="drawer-subhead">${label}</h4>${pills}` : "";
+      }).join("")
+    : linkPills(resources);
 
   const gearTiers = getHobbyGearTiers(hobby);
   const gearHtml = [["Start with", gearTiers.starter], ["Skip or borrow", gearTiers.skipOrBorrow], ["Upgrade later", gearTiers.upgrade]]
@@ -394,7 +407,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
     </div>
     <p class="drawer-text"><strong>Monthly:</strong> ${escapeHtml(costInfo.monthly)}${costInfo.note ? ` · ${escapeHtml(costInfo.note)}` : ""}</p>
     ${nearbyHtml}
-    ${resourcesHtml ? `<div class="drawer-section"><h3>Guides &amp; Links</h3><div class="pill-group">${resourcesHtml}</div></div>` : ""}
+    ${resourceGroups ? `<div class="drawer-section"><h3>Guides &amp; Links</h3>${resourceGroups}</div>` : ""}
     ${gearHtml ? `<div class="drawer-section"><h3>Gear</h3>${gearHtml}</div>` : ""}
     ${quickPeekHtml}
     ${goingHtml}

@@ -16,16 +16,16 @@ Living plan for **Hobby Atlas**.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 378 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill.
+- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 378 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill. 123 (Food, Home & Practical) have all three guide levels.
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
 In order:
 1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: meet the strict guide standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
-   - Food, Home & Practical: has a beginner guide for all 123 (enforced by `make validate`); not yet checked against the strict standard.
+   - Food, Home & Practical: **done** (20 Dec 2026), all 123 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a certification body or competition home page; hair braiding's is a magazine feature.
    - Physical & Dexterity: has a beginner guide for all 153 (enforced by `make validate`); not yet checked against the strict standard. Videos were not watched. Weakest picks: pen spinning, balloon modelling, VR, paintball, line dancing, kizomba, aerial silks, acrobatics, jazz dance.
    - Other six domains: not started.
-   - **To decide** before the next pass: how the three levels are labelled and shown on a hobby page, and whether Interests need the same three levels on top of their source standard.
+   - **Decided**: a hobby page shows Start here / Go further / Advanced headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`). Interests keep their source standard only.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
 3. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
 4. **Link health check** every so often; remove dead links (last run 19 Dec 2026; Reddit blocks automated checks).

@@ -134,6 +134,25 @@ test("hobby drawer shows all per-hobby data", () => {
   }
 });
 
+test("hobby drawer groups guide links by level", () => {
+  const els = {};
+  const prevDocument = globalThis.document;
+  globalThis.document = { getElementById: (id) => (els[id] ||= { innerHTML: "" }) };
+  const base = hobbies.find((h) => h.id === "nandgame");
+  const draw = (resources) => {
+    renderDetailDrawer({ ...base, resources }, hobbies, createDefaultState());
+    return els["drawer-body"].innerHTML;
+  };
+  const link = (label, level) => ({ label, url: `https://example.com/${label}`, level });
+  const levelled = draw([link("adv", "advanced"), link("extra"), link("go", "further"), link("first", "start")]);
+  const flat = draw([link("plain")]);
+  globalThis.document = prevDocument;
+  const order = ["Start here", ">first ", "Go further", ">go ", "Advanced", ">adv ", "Also", ">extra "].map((t) => levelled.indexOf(t));
+  assert.ok(order.every((pos, i) => pos > (order[i - 1] ?? -1)), `unexpected order: ${order}`);
+  assert.ok(flat.includes(">plain "));
+  assert.ok(!flat.includes("Start here"));
+});
+
 test("views render cleanly and escape untrusted content", () => {
   const state = {
     ...createDefaultState(),

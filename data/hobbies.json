@@ -10814,12 +10814,29 @@
     ],
     "resources": [
       {
-        "label": "Serious Eats: Simple vinaigrette",
-        "url": "https://www.seriouseats.com/simple-vinaigrette-recipe"
+        "label": "The Culinary Pro: Guide to sauces and emulsions",
+        "url": "https://www.theculinarypro.com/sauces",
+        "level": "start"
       },
       {
-        "label": "Serious Eats Food Lab",
-        "url": "https://www.seriouseats.com/the-food-lab-5118015"
+        "label": "Serious Eats: The Food Lab",
+        "url": "https://www.seriouseats.com/the-food-lab-5118015",
+        "level": "further"
+      },
+      {
+        "label": "Samin Nosrat: Salt, Fat, Acid, Heat",
+        "url": "https://www.saltfatacidheat.com/",
+        "level": "further"
+      },
+      {
+        "label": "HarvardX: Science & Cooking (Chemistry)",
+        "url": "https://pll.harvard.edu/course/science-and-cooking",
+        "level": "advanced"
+      },
+      {
+        "label": "Harold McGee: On Food and Cooking (Simon & Schuster)",
+        "url": "https://www.simonandschuster.com/books/On-Food-and-Cooking/Harold-McGee/9781416556374",
+        "level": "advanced"
       },
       {
         "label": "r/Cooking",
@@ -10854,7 +10871,7 @@
     "typicalWeek": "2× 10m mini-batch sauce tests alongside regular dinners",
     "firstMilestone": "Run an A/B acid-and-salt test on one 2-tbsp vinaigrette or soy-ginger glaze, recording the exact gram ratio that flipped it from 'flat' to 'craveable'.",
     "nextSteps": [
-      "Week 2: Master a stable 3:1 oil-to-acid emulsion using mustard or egg yolk as an emulsifier, then compare how honey vs. grated garlic changes body and linger.",
+      "Week 2: Master a stable 3:1 oil-to-acid emulsion using mustard or pasteurized egg yolk as an emulsifier (refrigerate raw-egg dressings and avoid unpasteurized egg yolks due to Salmonella risk), then compare how honey vs. grated garlic changes body and linger.",
       "Week 3: Explore layered umami—combine two complementary sources (e.g. soy + tomato paste, miso + nutritional yeast, or anchovy + parmesan) in tiny measured ratios.",
       "Week 4: Build a personal 'house sauce index' of 3 repeatable gram-measured formulas (one bright acid dressing, one savory stir-fry glaze, one creamy dip) in your notes."
     ]
@@ -10894,7 +10911,23 @@
     "resources": [
       {
         "label": "America's Test Kitchen: Using your chef's knife",
-        "url": "https://www.americastestkitchen.com/articles/1362-a-guide-to-using-your-chef-s-knife"
+        "url": "https://www.americastestkitchen.com/articles/1362-a-guide-to-using-your-chef-s-knife",
+        "level": "start"
+      },
+      {
+        "label": "CIA Foodies: Knife skills fundamentals",
+        "url": "https://www.ciafoodies.com/knife-skills-the-foundation-of-good-cooking/",
+        "level": "start"
+      },
+      {
+        "label": "Jacques Pépin Foundation: Technique videos",
+        "url": "https://www.youtube.com/@jacquespepinfoundation",
+        "level": "further"
+      },
+      {
+        "label": "The Culinary Pro: Classic knife cuts",
+        "url": "https://www.theculinarypro.com/classic-knife-cuts",
+        "level": "advanced"
       },
       {
         "label": "r/chefknives",
@@ -10968,16 +11001,23 @@
     ],
     "resources": [
       {
-        "label": "Knifewear: Sharpening on Japanese whetstones",
-        "url": "https://knifewear.com/blogs/articles/how-to-sharpen-kitchen-knives-with-japanese-whetstones"
+        "label": "Knifewear: Japanese whetstone sharpening guide",
+        "url": "https://knifewear.com/blogs/articles/how-to-sharpen-kitchen-knives-with-japanese-whetstones",
+        "level": "start"
+      },
+      {
+        "label": "Japanese Knife Imports: Sharpening tutorials",
+        "url": "https://www.youtube.com/@japaneseknifeimports",
+        "level": "further"
+      },
+      {
+        "label": "Science of Sharp: SEM edge and burr analysis",
+        "url": "https://scienceofsharp.com/",
+        "level": "advanced"
       },
       {
         "label": "r/sharpening Wiki",
         "url": "https://www.reddit.com/r/sharpening/wiki/index/"
-      },
-      {
-        "label": "Sharpening stone (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Sharpening_stone"
       }
     ],
     "related": [
@@ -11043,16 +11083,38 @@
     ],
     "resources": [
       {
-        "label": "King Arthur Baking: No-knead crusty white bread",
-        "url": "https://www.kingarthurbaking.com/recipes/no-knead-crusty-white-bread-recipe"
+        "label": "King Arthur Baking: Yeast baking guide",
+        "url": "https://www.kingarthurbaking.com/learn/guides/yeast-baking",
+        "level": "start"
+      },
+      {
+        "label": "King Arthur Baking: Baker's percentage reference",
+        "url": "https://www.kingarthurbaking.com/pro/reference/bakers-percentage",
+        "level": "start"
+      },
+      {
+        "label": "The Perfect Loaf: Sourdough baking guides",
+        "url": "https://www.theperfectloaf.com/guides/",
+        "level": "further"
+      },
+      {
+        "label": "King Arthur Baking: Sourdough baking guide",
+        "url": "https://www.kingarthurbaking.com/learn/guides/sourdough",
+        "level": "further"
+      },
+      {
+        "label": "The Perfect Loaf: Bulk fermentation deep dive",
+        "url": "https://www.theperfectloaf.com/guides/the-ultimate-guide-to-bread-dough-bulk-fermentation/",
+        "level": "advanced"
+      },
+      {
+        "label": "Modernist Cuisine: Modernist Bread",
+        "url": "https://modernistcuisine.com/books/modernist-bread/",
+        "level": "advanced"
       },
       {
         "label": "r/Breadit",
         "url": "https://www.reddit.com/r/Breadit/"
-      },
-      {
-        "label": "King Arthur Baking Guides",
-        "url": "https://www.kingarthurbaking.com/learn"
       }
     ],
     "related": [
@@ -11121,20 +11183,33 @@
     ],
     "resources": [
       {
-        "label": "King Arthur Baking: Crispy cheesy pan pizza",
-        "url": "https://www.kingarthurbaking.com/recipes/crispy-cheesy-pan-pizza-recipe"
+        "label": "King Arthur Baking: How to bake pizza guide",
+        "url": "https://www.kingarthurbaking.com/learn/pizza",
+        "level": "start"
       },
       {
-        "label": "Serious Eats — The Pizza Lab: How Long Should I Let My Dough Cold Ferment?",
-        "url": "https://www.seriouseats.com/the-pizza-lab-how-long-should-i-let-my-dough-cold-ferment"
+        "label": "Serious Eats Pizza Lab: Cold fermentation test",
+        "url": "https://www.seriouseats.com/the-pizza-lab-how-long-should-i-let-my-dough-cold-ferment",
+        "level": "further"
+      },
+      {
+        "label": "The Perfect Loaf: Sourdough pizza guide",
+        "url": "https://www.theperfectloaf.com/guides/sourdough-pizza/",
+        "level": "further"
+      },
+      {
+        "label": "AVPN: International Neapolitan Pizza Regulations",
+        "url": "https://www.pizzanapoletana.org/en/ricetta_pizza_napoletana",
+        "level": "advanced"
+      },
+      {
+        "label": "Modernist Cuisine: Modernist Pizza",
+        "url": "https://modernistcuisine.com/books/modernist-pizza/",
+        "level": "advanced"
       },
       {
         "label": "r/Pizza",
         "url": "https://www.reddit.com/r/Pizza/"
-      },
-      {
-        "label": "Neapolitan pizza (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Neapolitan_pizza"
       }
     ],
     "related": [
@@ -11204,15 +11279,37 @@
     "resources": [
       {
         "label": "Precision Nutrition: Balanced meal template",
-        "url": "https://www.precisionnutrition.com/create-the-perfect-meal-infographic"
+        "url": "https://www.precisionnutrition.com/create-the-perfect-meal-infographic",
+        "level": "start"
+      },
+      {
+        "label": "Precision Nutrition: Macro calculator guide",
+        "url": "https://www.precisionnutrition.com/nutrition-calculator",
+        "level": "start"
+      },
+      {
+        "label": "Stronger By Science: Definitive diet setup guide",
+        "url": "https://www.strongerbyscience.com/diet/",
+        "level": "further"
+      },
+      {
+        "label": "Cronometer: Micronutrient and macro tracker",
+        "url": "https://cronometer.com/",
+        "level": "further"
+      },
+      {
+        "label": "USDA: FoodData Central nutrient database",
+        "url": "https://fdc.nal.usda.gov/",
+        "level": "advanced"
+      },
+      {
+        "label": "ISSN: Protein and exercise position stand (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/",
+        "level": "advanced"
       },
       {
         "label": "r/Volumeeating",
         "url": "https://www.reddit.com/r/Volumeeating/"
-      },
-      {
-        "label": "r/fitmeals",
-        "url": "https://www.reddit.com/r/fitmeals/"
       }
     ],
     "related": [
@@ -11282,16 +11379,28 @@
     ],
     "resources": [
       {
-        "label": "Irish Times: Make your own spice blends (Melissa Clark)",
-        "url": "https://www.irishtimes.com/life-and-style/food-and-drink/how-to-make-your-own-spice-blends-at-home-from-chinese-five-spice-to-middle-eastern-zaatar-1.4498238"
+        "label": "Irish Times: Homemade spice blends guide (Melissa Clark)",
+        "url": "https://www.irishtimes.com/life-and-style/food-and-drink/how-to-make-your-own-spice-blends-at-home-from-chinese-five-spice-to-middle-eastern-zaatar-1.4498238",
+        "level": "start"
+      },
+      {
+        "label": "La Boîte: Master spice blender Lior Lev Sercarz",
+        "url": "https://www.laboiteny.com/",
+        "level": "further"
+      },
+      {
+        "label": "McCormick Science Institute: Culinary spices hub",
+        "url": "https://www.mccormickscienceinstitute.com/resources/culinary-spices",
+        "level": "further"
+      },
+      {
+        "label": "Hachette: The Flavor Bible (Page & Dornenburg)",
+        "url": "https://www.hachettebookgroup.com/titles/karen-page/the-flavor-bible/9780316118408/",
+        "level": "advanced"
       },
       {
         "label": "r/spices",
         "url": "https://www.reddit.com/r/spices/"
-      },
-      {
-        "label": "Spice mix (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Spice_mix"
       }
     ],
     "related": [
@@ -11358,15 +11467,37 @@
     "resources": [
       {
         "label": "white2tea: How to brew gongfu style",
-        "url": "https://white2tea.com/blogs/blog/how-to-brew-gongfu-style-an-expert-guide-to-making-tea"
+        "url": "https://white2tea.com/blogs/blog/how-to-brew-gongfu-style-an-expert-guide-to-making-tea",
+        "level": "start"
+      },
+      {
+        "label": "Mei Leaf: New to tea guide",
+        "url": "https://meileaf.com/article/new-to-tea/",
+        "level": "start"
+      },
+      {
+        "label": "Mei Leaf: Tea articles and brewing guides",
+        "url": "https://meileaf.com/tea-articles/",
+        "level": "further"
+      },
+      {
+        "label": "TeaDB: Tea reviews and brewing notes",
+        "url": "https://teadb.org/",
+        "level": "further"
+      },
+      {
+        "label": "Global Tea Hut: Tea community and journal",
+        "url": "https://globalteahut.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "Seven Cups: Classical Chinese tea education",
+        "url": "https://sevencups.com/",
+        "level": "advanced"
       },
       {
         "label": "r/tea Wiki",
         "url": "https://www.reddit.com/r/tea/wiki/index/"
-      },
-      {
-        "label": "Gongfu tea (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Gongfu_tea"
       }
     ],
     "related": [
@@ -11432,12 +11563,29 @@
     ],
     "resources": [
       {
-        "label": "Hario: James Hoffmann's V60 recipe",
-        "url": "https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-james-hoffmann"
+        "label": "Hario UK: James Hoffmann's V60 guide",
+        "url": "https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-james-hoffmann",
+        "level": "start"
       },
       {
-        "label": "James Hoffmann V60 Guide",
-        "url": "https://www.youtube.com/@jameshoffmann"
+        "label": "James Hoffmann: YouTube coffee channel",
+        "url": "https://www.youtube.com/@jameshoffmann",
+        "level": "further"
+      },
+      {
+        "label": "Barista Hustle: Coffee education and courses",
+        "url": "https://www.baristahustle.com/",
+        "level": "further"
+      },
+      {
+        "label": "Coffee ad Astra: Filter coffee physics blog",
+        "url": "https://coffeeadastra.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "World Coffee Championships: WBrC rules & regulations",
+        "url": "https://wcc.coffee/rules-regulations",
+        "level": "advanced"
       },
       {
         "label": "r/pourover",
@@ -11508,15 +11656,32 @@
     "resources": [
       {
         "label": "RHS: Growing herbs in containers",
-        "url": "https://www.rhs.org.uk/herbs/containers"
+        "url": "https://www.rhs.org.uk/herbs/containers",
+        "level": "start"
+      },
+      {
+        "label": "Penn State Extension: Growing herbs indoors",
+        "url": "https://extension.psu.edu/growing-herbs-indoors",
+        "level": "start"
+      },
+      {
+        "label": "RHS: Herbs advice hub",
+        "url": "https://www.rhs.org.uk/herbs",
+        "level": "further"
+      },
+      {
+        "label": "RHS: Plant propagation guide",
+        "url": "https://www.rhs.org.uk/propagation",
+        "level": "advanced"
+      },
+      {
+        "label": "RHS: Softwood cuttings technique",
+        "url": "https://www.rhs.org.uk/propagation/softwood-cuttings",
+        "level": "advanced"
       },
       {
         "label": "r/IndoorGarden",
         "url": "https://www.reddit.com/r/IndoorGarden/"
-      },
-      {
-        "label": "Herb garden (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Herb_garden"
       }
     ],
     "related": [
@@ -11574,11 +11739,11 @@
       "practical",
       "budget"
     ],
-    "summary": "Heat milk to 82°C, cool to 43°C, stir in two spoons of live store yogurt, keep warm overnight, and strain through a clean cloth for ultra-thick, high-protein Greek yogurt at half the cost.",
+    "summary": "Heat milk to 82°C, cool to 43°C, stir in two spoons of live store yogurt, hold steadily warm (38–43°C) for 4–8 hours until set, then chill and strain through a clean cloth for ultra-thick, high-protein Greek yogurt at half the cost.",
     "firstTenMinutes": [
-      "Heat 1L milk gently to 82°C, then let it cool down to warm bath temperature (~43°C).",
-      "Whisk in 2 tablespoons of plain live-culture yogurt and wrap the pot in a towel overnight.",
-      "Strain through a clean tea towel in the fridge for 2 hours for thick Greek texture."
+      "Heat 1L milk gently to 82°C in a clean pot, then let it cool down to warm bath temperature (~43°C).",
+      "Whisk in 2 tablespoons of plain live-culture yogurt and keep it steadily warm (38–43°C) in a well-insulated spot for 4–8 hours until set (discard if it cools tepid without setting or smells off).",
+      "Refrigerate promptly once set, then strain through a clean tea towel in the fridge for 2 hours for thick Greek texture."
     ],
     "gear": [
       "Milk, 2 tbsp live yogurt, pot, thermometer"
@@ -11586,15 +11751,27 @@
     "resources": [
       {
         "label": "University of Alaska Extension: Making yogurt at home",
-        "url": "https://www.uaf.edu/ces/publications/database/food/making-yogurt.php"
+        "url": "https://www.uaf.edu/ces/publications/database/food/making-yogurt.php",
+        "level": "start"
+      },
+      {
+        "label": "Cultures For Health: Yogurt guides and troubleshooting",
+        "url": "https://culturesforhealth.com/blogs/learn/yogurt/",
+        "level": "further"
+      },
+      {
+        "label": "Sandor Katz: Wild Fermentation",
+        "url": "https://www.wildfermentation.com/",
+        "level": "further"
+      },
+      {
+        "label": "HarvardX: Food Fermentation (Cooking with Microbes)",
+        "url": "https://pll.harvard.edu/course/food-fermentation-science-cooking-microbes",
+        "level": "advanced"
       },
       {
         "label": "r/yogurtmaking",
         "url": "https://www.reddit.com/r/yogurtmaking/"
-      },
-      {
-        "label": "Kefir (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Kefir"
       }
     ],
     "related": [
@@ -11664,11 +11841,28 @@
     "resources": [
       {
         "label": "Zettelkasten.de: Introduction to the method",
-        "url": "https://zettelkasten.de/introduction/"
+        "url": "https://zettelkasten.de/introduction/",
+        "level": "start"
       },
       {
-        "label": "Obsidian",
-        "url": "https://obsidian.md/"
+        "label": "Obsidian: Official help documentation",
+        "url": "https://obsidian.md/help/",
+        "level": "start"
+      },
+      {
+        "label": "Obsidian: Local-first Markdown app",
+        "url": "https://obsidian.md/",
+        "level": "further"
+      },
+      {
+        "label": "Sönke Ahrens: How to Take Smart Notes",
+        "url": "https://www.soenkeahrens.de/en/takesmartnotes",
+        "level": "further"
+      },
+      {
+        "label": "Andy Matuschak: Evergreen notes",
+        "url": "https://notes.andymatuschak.org/z5E5QawiXCMbtNtupvxeoEX",
+        "level": "advanced"
       },
       {
         "label": "r/PKMS",
@@ -11741,12 +11935,24 @@
     ],
     "resources": [
       {
-        "label": "Oxfam: A beginner's guide to thrifting",
-        "url": "https://www.oxfam.org.uk/oxfam-in-action/oxfam-blog/a-beginners-guide-to-thrifting/"
+        "label": "Oxfam GB: Beginner's guide to thrifting",
+        "url": "https://www.oxfam.org.uk/oxfam-in-action/oxfam-blog/a-beginners-guide-to-thrifting/",
+        "level": "start"
       },
       {
-        "label": "r/ThriftStoreHauls",
-        "url": "https://www.reddit.com/r/ThriftStoreHauls/"
+        "label": "Charity Retail Association: UK charity shop hub",
+        "url": "https://charityretail.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "V&A Museum: Textiles collection",
+        "url": "https://www.vam.ac.uk/collections/textiles",
+        "level": "advanced"
+      },
+      {
+        "label": "London Assay Office: Precious metal hallmarks guide",
+        "url": "https://www.assayofficelondon.co.uk/hallmarking",
+        "level": "advanced"
       },
       {
         "label": "r/BuyItForLife",
@@ -11819,16 +12025,23 @@
     ],
     "resources": [
       {
-        "label": "Lodge: How to season cast iron",
-        "url": "https://www.lodgecastiron.com/pages/how-to-season"
+        "label": "Lodge Cast Iron: How to season cast iron",
+        "url": "https://www.lodgecastiron.com/pages/how-to-season",
+        "level": "start"
+      },
+      {
+        "label": "Cast Iron Collector: Seasoning guide",
+        "url": "https://www.castironcollector.com/seasoning.php",
+        "level": "further"
+      },
+      {
+        "label": "Cast Iron Collector: Vintage cleaning and restoration",
+        "url": "https://www.castironcollector.com/restore.php",
+        "level": "advanced"
       },
       {
         "label": "r/castiron",
         "url": "https://www.reddit.com/r/castiron/"
-      },
-      {
-        "label": "r/StainlessSteelCooking",
-        "url": "https://www.reddit.com/r/StainlessSteelCooking/"
       }
     ],
     "related": [
@@ -11900,15 +12113,32 @@
     "resources": [
       {
         "label": "Loake Shoemakers: Leather shoe care guide",
-        "url": "https://blog.loake.com/featured/shoe-care-guide"
+        "url": "https://blog.loake.com/featured/shoe-care-guide",
+        "level": "start"
+      },
+      {
+        "label": "Saphir: Smooth leather weekly care guide",
+        "url": "https://saphir.paris/en/pages/smooth-leather-weekly-care-guide",
+        "level": "start"
+      },
+      {
+        "label": "Kirby Allison: Shoe care guide",
+        "url": "https://kirbyallison.com/blogs/shoe-care-guide",
+        "level": "further"
+      },
+      {
+        "label": "The Elegant Oxford: Shoe shining tutorials",
+        "url": "https://theelegantoxford.com/",
+        "level": "further"
+      },
+      {
+        "label": "Saphir: Smooth leather mirror shine guide",
+        "url": "https://saphir.paris/en/pages/smooth-leather-mirror-shine-guide",
+        "level": "advanced"
       },
       {
         "label": "r/goodyearwelt",
         "url": "https://www.reddit.com/r/goodyearwelt/"
-      },
-      {
-        "label": "Shoe polish (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Shoe_polish"
       }
     ],
     "related": [
@@ -11974,16 +12204,33 @@
     ],
     "resources": [
       {
-        "label": "JetPens — The Beginner's Guide to Fountain Pen Inks",
-        "url": "https://www.jetpens.com/blog/The-Beginner-s-Guide-to-Fountain-Pen-Inks/pt/968"
+        "label": "JetPens: Beginner's guide to fountain pen inks",
+        "url": "https://www.jetpens.com/blog/The-Beginner-s-Guide-to-Fountain-Pen-Inks/pt/968",
+        "level": "start"
+      },
+      {
+        "label": "Goulet Pens: Fountain Pen 101 guide",
+        "url": "https://www.gouletpens.com/pages/fountain-pen-101",
+        "level": "start"
+      },
+      {
+        "label": "Mountain of Ink: Fountain pen ink properties",
+        "url": "https://mountainofink.com/blog/ink-properties",
+        "level": "further"
+      },
+      {
+        "label": "Fountain Pen Network: Community forum",
+        "url": "https://www.fountainpennetwork.com/",
+        "level": "further"
+      },
+      {
+        "label": "Richard's Pens: Technical pen reference pages",
+        "url": "https://www.richardspens.com/ref/00_refp.htm",
+        "level": "advanced"
       },
       {
         "label": "r/fountainpens",
         "url": "https://www.reddit.com/r/fountainpens/"
-      },
-      {
-        "label": "Fountain pen (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Fountain_pen"
       }
     ],
     "related": [
@@ -12049,16 +12296,28 @@
     ],
     "resources": [
       {
-        "label": "The Old Farmer's Almanac — How to Infuse Herbal Tea: Easy Blends and Brewing Tips",
-        "url": "https://www.almanac.com/infusing-herbal-tea-home-blends-and-brewing-tips"
+        "label": "Old Farmer's Almanac: Herbal tea infusion guide",
+        "url": "https://www.almanac.com/infusing-herbal-tea-home-blends-and-brewing-tips",
+        "level": "start"
+      },
+      {
+        "label": "Art of Tea: Tea 101 guide",
+        "url": "https://www.artoftea.com/blogs/tea-101",
+        "level": "start"
+      },
+      {
+        "label": "Tea and Herbal Association of Canada: Industry hub",
+        "url": "https://www.tea.ca/",
+        "level": "further"
+      },
+      {
+        "label": "TAC Tea Sommelier: Certification program",
+        "url": "https://www.teasommelier.com/",
+        "level": "advanced"
       },
       {
         "label": "r/tea",
         "url": "https://www.reddit.com/r/tea/"
-      },
-      {
-        "label": "Herbal tea (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Herbal_tea"
       }
     ],
     "related": [
@@ -12127,12 +12386,24 @@
     ],
     "resources": [
       {
-        "label": "REI: Ultralight packing basics",
-        "url": "https://www.rei.com/learn/expert-advice/ultralight-backpacking.html"
+        "label": "REI: Ultralight backpacking basics",
+        "url": "https://www.rei.com/learn/expert-advice/ultralight-backpacking.html",
+        "level": "start"
       },
       {
-        "label": "LighterPack",
-        "url": "https://lighterpack.com/"
+        "label": "LighterPack: Free gear weight tracker",
+        "url": "https://lighterpack.com/",
+        "level": "start"
+      },
+      {
+        "label": "Andrew Skurka: Past-trip gear lists",
+        "url": "https://andrewskurka.com/gear-lists-past-trips/",
+        "level": "further"
+      },
+      {
+        "label": "Backpacking Light: Ultralight gear and skills hub",
+        "url": "https://backpackinglight.com/",
+        "level": "advanced"
       },
       {
         "label": "r/onebag",
@@ -12206,12 +12477,34 @@
     ],
     "resources": [
       {
-        "label": "This Old House: Fix loose cabinet hinges",
-        "url": "https://www.thisoldhouse.com/cabinets/how-to-fix-loose-cabinet-door-hinges"
+        "label": "Family Handyman: Home repair guides",
+        "url": "https://www.familyhandyman.com/",
+        "level": "start"
       },
       {
-        "label": "Dad, how do I? (Tutorials)",
-        "url": "https://www.youtube.com/@DadhowdoI"
+        "label": "Electrical Safety First: Home electrical safety advice",
+        "url": "https://www.electricalsafetyfirst.org.uk/safety-advice/",
+        "level": "start"
+      },
+      {
+        "label": "This Old House: Fixing loose cabinet hinges",
+        "url": "https://www.thisoldhouse.com/cabinets/how-to-fix-loose-cabinet-door-hinges",
+        "level": "further"
+      },
+      {
+        "label": "Dad, how do I?: Practical repair tutorials",
+        "url": "https://www.youtube.com/@DadhowdoI",
+        "level": "further"
+      },
+      {
+        "label": "iFixit: Step-by-step repair manuals",
+        "url": "https://www.ifixit.com/Guide",
+        "level": "advanced"
+      },
+      {
+        "label": "HSE UK: Maintaining portable electric equipment (INDG236)",
+        "url": "https://www.hse.gov.uk/pubns/indg236.htm",
+        "level": "advanced"
       },
       {
         "label": "r/DIY",
@@ -12248,7 +12541,7 @@
     "nextSteps": [
       "Week 2: Unscrew and clean a slow bathroom sink P-trap with a bucket underneath to learn compression fittings and washer seating.",
       "Week 3: Identify your wall type (drywall, brick, or plaster) and hang one small picture or hook using the right anchor rated for the weight.",
-      "Week 4: With the lamp unplugged, replace a frayed lamp plug or practice stripping spare scrap wire cleanly to gauge copper depth without nicking strands."
+      "Week 4: Practice stripping spare scrap wire cleanly without nicking strands; for a damaged lamp plug, only rewire it unplugged using the correct fuse rating (e.g. 3A for lamps on BS 1363 plugs) with the cord grip clamping the outer sheath—never tape or reuse a frayed cable (replace the whole cord or ask a qualified electrician)."
     ]
   },
   {
@@ -14473,12 +14766,24 @@
     ],
     "resources": [
       {
+        "label": "Adafruit: Cardboard fundamentals",
+        "url": "https://learn.adafruit.com/cardboard-fundamentals",
+        "level": "start"
+      },
+      {
         "label": "Exploratorium: Cardboard slot construction",
-        "url": "https://www.exploratorium.edu/tinkering/our-work/creative-constructions/slotted-construction"
+        "url": "https://www.exploratorium.edu/tinkering/our-work/creative-constructions/slotted-construction",
+        "level": "further"
       },
       {
         "label": "Instructables: Cardboard drawer organiser",
-        "url": "https://www.instructables.com/Custom-Fit-Decorative-Drawer-Organizer-From-Cardbo/"
+        "url": "https://www.instructables.com/Custom-Fit-Decorative-Drawer-Organizer-From-Cardbo/",
+        "level": "further"
+      },
+      {
+        "label": "Vitra: Frank Gehry's cardboard Wiggle chair",
+        "url": "https://www.vitra.com/en-us/product/details/wiggle-side-chair",
+        "level": "advanced"
       },
       {
         "label": "Paper model (Wikipedia)",
@@ -14541,25 +14846,47 @@
     ],
     "summary": "Freeze roasted chicken bones, onion skins, and herb stems in a bag—simmer gently with water for zero-waste, collagen-rich stock that upgrades rice, soups, and sauces.",
     "firstTenMinutes": [
-      "Keep one freezer bag for carrot peels, onion ends, and cooked chicken bones.",
+      "Keep one freezer bag for carrot peels, onion ends, and cooked chicken bones (freeze scraps promptly).",
       "Once full, cover with cold water and simmer gently (barely bubbling) for 2–3 hours.",
-      "Strain, chill, and freeze in ice-cube trays for instant flavor bombs."
+      "Strain, divide into shallow containers (or chill in an ice bath) so it clears the danger zone, refrigerate within 2 hours, then freeze in ice-cube trays."
     ],
     "gear": [
       "Large pot, strainer, kitchen scraps"
     ],
     "resources": [
       {
+        "label": "The Culinary Pro: Stocks guide",
+        "url": "https://www.theculinarypro.com/about-stocks",
+        "level": "start"
+      },
+      {
+        "label": "The Culinary Pro: Stocks, sauces & soups",
+        "url": "https://www.theculinarypro.com/stocks-sauces-soups",
+        "level": "start"
+      },
+      {
         "label": "RecipeTin Eats: Chicken stock (Nagi Maehashi)",
-        "url": "https://www.recipetineats.com/chicken-stock-recipe/"
+        "url": "https://www.recipetineats.com/chicken-stock-recipe/",
+        "level": "further"
+      },
+      {
+        "label": "Serious Eats: Rich white chicken stock",
+        "url": "https://www.seriouseats.com/best-rich-easy-white-chicken-stock-recipe",
+        "level": "further"
+      },
+      {
+        "label": "The Culinary Pro: Classic brown stock",
+        "url": "https://www.theculinarypro.com/brown-stock",
+        "level": "advanced"
+      },
+      {
+        "label": "The Culinary Pro: Classic sauces",
+        "url": "https://www.theculinarypro.com/classic-sauces",
+        "level": "advanced"
       },
       {
         "label": "r/Cooking",
         "url": "https://www.reddit.com/r/Cooking/"
-      },
-      {
-        "label": "Stock (food) (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Stock_(food)"
       }
     ],
     "related": [
@@ -15812,12 +16139,29 @@
     ],
     "resources": [
       {
-        "label": "Bogleheads Getting Started",
-        "url": "https://www.bogleheads.org/wiki/Getting_started"
+        "label": "Investor.gov: SEC investor education",
+        "url": "https://www.investor.gov/",
+        "level": "start"
       },
       {
-        "label": "Investor.gov",
-        "url": "https://www.investor.gov/"
+        "label": "Bogleheads Wiki: Getting started",
+        "url": "https://www.bogleheads.org/wiki/Getting_started",
+        "level": "start"
+      },
+      {
+        "label": "Vanguard: Investment education & resources",
+        "url": "https://investor.vanguard.com/investor-resources-education",
+        "level": "further"
+      },
+      {
+        "label": "Berkshire Hathaway: Warren Buffett shareholder letters",
+        "url": "https://www.berkshirehathaway.com/letters/letters.html",
+        "level": "advanced"
+      },
+      {
+        "label": "CFA Institute: Research insights",
+        "url": "https://www.cfainstitute.org/insights",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -19633,15 +19977,32 @@
     "resources": [
       {
         "label": "Tisserand Institute: Safety guidelines",
-        "url": "https://tisserandinstitute.org/safety-guidelines/"
+        "url": "https://tisserandinstitute.org/safety-guidelines/",
+        "level": "start"
+      },
+      {
+        "label": "Tisserand Institute: Essential oil dilution chart",
+        "url": "https://tisserandinstitute.org/essential-oil-dilution-chart/",
+        "level": "start"
+      },
+      {
+        "label": "NAHA: Exploring aromatherapy",
+        "url": "https://naha.org/explore-aromatherapy/about-aromatherapy/",
+        "level": "further"
+      },
+      {
+        "label": "NAHA: Safety information",
+        "url": "https://naha.org/explore-aromatherapy/safety/",
+        "level": "further"
+      },
+      {
+        "label": "Elsevier: Essential Oil Safety (Tisserand & Young)",
+        "url": "https://shop.elsevier.com/books/essential-oil-safety/tisserand/978-0-443-06241-4",
+        "level": "advanced"
       },
       {
         "label": "Aromatherapy (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Aromatherapy"
-      },
-      {
-        "label": "Tisserand Institute — Oil Safety",
-        "url": "https://tisserandinstitute.org/"
       }
     ],
     "related": [
@@ -19708,12 +20069,29 @@
     ],
     "resources": [
       {
-        "label": "nidirect: Mentoring and befriending",
-        "url": "https://www.nidirect.gov.uk/articles/mentoring-and-befriending-volunteer"
+        "label": "nidirect: Mentoring and befriending volunteering",
+        "url": "https://www.nidirect.gov.uk/articles/mentoring-and-befriending-volunteer",
+        "level": "start"
       },
       {
-        "label": "ALONE (Ireland): Get involved",
-        "url": "https://alone.ie/volunteer/"
+        "label": "ALONE (Ireland): Volunteer befriending",
+        "url": "https://alone.ie/volunteer/",
+        "level": "start"
+      },
+      {
+        "label": "Befriending Networks: UK member network",
+        "url": "https://www.befriending.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Befriending Networks: Quality in Befriending Award",
+        "url": "https://befriending.co.uk/quality-award/",
+        "level": "advanced"
+      },
+      {
+        "label": "Befriending Networks: Befriender Training Toolkit",
+        "url": "https://befriending.co.uk/training-events/btt/",
+        "level": "advanced"
       },
       {
         "label": "Friendship (Wikipedia)",
@@ -20094,15 +20472,27 @@
     "resources": [
       {
         "label": "Becoming Minimalist: Declutter your home (Joshua Becker)",
-        "url": "https://www.becomingminimalist.com/creative-ways-to-declutter/"
+        "url": "https://www.becomingminimalist.com/creative-ways-to-declutter/",
+        "level": "start"
+      },
+      {
+        "label": "KonMari: Official Marie Kondo site",
+        "url": "https://konmari.com/",
+        "level": "start"
+      },
+      {
+        "label": "APDO: Association of Professional Declutterers & Organisers",
+        "url": "https://www.apdo.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "NAPO: Productivity & Organizing Professionals",
+        "url": "https://www.napo.net/",
+        "level": "advanced"
       },
       {
         "label": "r/declutter",
         "url": "https://www.reddit.com/r/declutter/"
-      },
-      {
-        "label": "r/organization",
-        "url": "https://www.reddit.com/r/organization/"
       }
     ],
     "related": [
@@ -20241,16 +20631,34 @@
     ],
     "resources": [
       {
+        "label": "BeWelcome: FAQ & getting started",
+        "url": "https://bewelcome.org/faq",
+        "level": "start"
+      },
+      {
         "label": "BeWelcome: Safety tips",
-        "url": "https://bewelcome.org/safety/tips"
+        "url": "https://bewelcome.org/safety/tips",
+        "level": "start"
       },
       {
-        "label": "BeWelcome",
-        "url": "https://www.bewelcome.org/"
+        "label": "BeWelcome: Hospitality community",
+        "url": "https://bewelcome.org/",
+        "level": "further"
       },
       {
-        "label": "Warmshowers",
-        "url": "https://www.warmshowers.org/"
+        "label": "Warmshowers: Cyclist hospitality network",
+        "url": "https://www.warmshowers.org/",
+        "level": "further"
+      },
+      {
+        "label": "BeWelcome: Volunteer & run the network",
+        "url": "https://bewelcome.org/volunteer",
+        "level": "advanced"
+      },
+      {
+        "label": "Servas International: Vetted peace hospitality network",
+        "url": "https://servas.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21064,15 +21472,28 @@
     "resources": [
       {
         "label": "Volunteer Ireland: Quick start guide",
-        "url": "https://www.volunteer.ie/resource_library/quick-start-guide-to-volunteering-18/"
+        "url": "https://www.volunteer.ie/resource_library/quick-start-guide-to-volunteering-18/",
+        "level": "start"
       },
       {
-        "label": "Idealist / VolunteerMatch",
-        "url": "https://www.idealist.org/volunteermatch"
+        "label": "Idealist / VolunteerMatch: Role directory",
+        "url": "https://www.idealist.org/volunteermatch",
+        "level": "start"
       },
       {
-        "label": "r/volunteer",
-        "url": "https://www.reddit.com/r/volunteer/"
+        "label": "NCVO: Involving volunteers guidance",
+        "url": "https://www.ncvo.org.uk/help-and-guidance/involving-volunteers/",
+        "level": "further"
+      },
+      {
+        "label": "IAVE: International Association for Volunteer Effort",
+        "url": "https://www.iave.org/",
+        "level": "further"
+      },
+      {
+        "label": "VSO: Skilled volunteering abroad",
+        "url": "https://www.vsointernational.org/volunteer-with-vso",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21293,7 +21714,7 @@
       "fire",
       "hosting"
     ],
-    "summary": "Manage steady 105–135°C indirect heat and clean blue wood smoke for hours to break tough collagen into gelatin on ribs, pork shoulder, and brisket. Patience, airflow control, and internal-temperature probes matter more than fancy rubs.",
+    "summary": "Manage steady 105–135°C indirect heat and clean blue wood smoke for hours to break tough collagen into gelatin on ribs, pork shoulder, and brisket. Patience, airflow control, and internal-temperature probes matter more than fancy rubs. Always smoke and burn charcoal outdoors in a well-ventilated area—never inside a garage, tent, or enclosed space—because burning charcoal emits lethal carbon monoxide.",
     "firstTenMinutes": [
       "Read up on the difference between dirty white smoke and thin blue smoke on a kettle or offset.",
       "Pick a forgiving first cut—St. Louis ribs or bone-in pork shoulder—and trim loose surface fat.",
@@ -21306,12 +21727,24 @@
     ],
     "resources": [
       {
-        "label": "AmazingRibs: Pulled pork (Meathead)",
-        "url": "https://amazingribs.com/tested-recipes/pork-recipes/perfect-pulled-pork-recipe/"
+        "label": "AmazingRibs: How to set up a grill or smoker",
+        "url": "https://amazingribs.com/technique-and-science/grill-and-smoker-setup/",
+        "level": "start"
       },
       {
-        "label": "AmazingRibs Science of BBQ",
-        "url": "https://amazingribs.com/"
+        "label": "NFPA: Grilling safety facts & resources",
+        "url": "https://www.nfpa.org/education-and-research/home-fire-safety/grilling",
+        "level": "start"
+      },
+      {
+        "label": "AmazingRibs: Science of BBQ & grilling",
+        "url": "https://amazingribs.com/",
+        "level": "further"
+      },
+      {
+        "label": "KCBS: Kansas City Barbeque Society competition",
+        "url": "https://www.kcbs.us/",
+        "level": "advanced"
       },
       {
         "label": "r/smoking",
@@ -21383,16 +21816,28 @@
     ],
     "resources": [
       {
-        "label": "Wilton — How to Crumb Coat a Cake",
-        "url": "https://wilton.com/baking-inspiration/how-to-crumb-coat-ice-cake/"
+        "label": "Wilton: How to decorate a cake",
+        "url": "https://wilton.com/baking-inspiration/how-to-decorate-a-cake/",
+        "level": "start"
+      },
+      {
+        "label": "Wilton: How to crumb coat and ice a cake",
+        "url": "https://wilton.com/baking-inspiration/how-to-crumb-coat-ice-cake/",
+        "level": "start"
+      },
+      {
+        "label": "British Sugarcraft Guild: National community & workshops",
+        "url": "https://bsguk.org/",
+        "level": "further"
+      },
+      {
+        "label": "Cake International: Global sugar art competition",
+        "url": "https://www.cakeinternational.co.uk/competitions/",
+        "level": "advanced"
       },
       {
         "label": "r/cakedecorating",
         "url": "https://www.reddit.com/r/cakedecorating/"
-      },
-      {
-        "label": "Cake decorating (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Cake_decorating"
       }
     ],
     "related": [
@@ -21533,16 +21978,28 @@
     ],
     "resources": [
       {
-        "label": "Lodge: Beginner's guide to cast iron",
-        "url": "https://www.lodgecastiron.com/blogs/story/beginners-guide-cast-iron"
+        "label": "Lodge Cast Iron: Beginner's guide to cast iron",
+        "url": "https://www.lodgecastiron.com/blogs/story/beginners-guide-cast-iron",
+        "level": "start"
+      },
+      {
+        "label": "Serious Eats: The truth about cast iron pans",
+        "url": "https://www.seriouseats.com/the-truth-about-cast-iron",
+        "level": "further"
+      },
+      {
+        "label": "Serious Eats: How to season cast iron",
+        "url": "https://www.seriouseats.com/how-to-season-cast-iron-pans-skillets-cookware",
+        "level": "further"
+      },
+      {
+        "label": "The Cast Iron Collector: Vintage cookware reference",
+        "url": "https://www.castironcollector.com/",
+        "level": "advanced"
       },
       {
         "label": "r/castiron",
         "url": "https://www.reddit.com/r/castiron/"
-      },
-      {
-        "label": "Cast-iron cookware (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Cast-iron_cookware"
       }
     ],
     "related": [
@@ -21598,7 +22055,7 @@
       "science",
       "patience"
     ],
-    "summary": "Salt, cure, dry, and age meats such as duck prosciutto, pancetta, lonzino, or bresaola by tracking exact weight loss. Safety comes first: always measure Prague Powder (Cure #1 for cooked/smoked, Cure #2 for long dry-cured meats) accurately on a 0.01g scale and hold safe temperature and humidity (around 12–15°C and 70–75% RH).",
+    "summary": "Salt, cure, dry, and age meats such as duck prosciutto, pancetta, lonzino, or bresaola by tracking exact weight loss. Safety comes first: always weigh Prague Powder accurately on a 0.01g scale (Cure #1 for cooked/smoked, max ~0.25% / 2.5g per kg meat, or Cure #2 for long dry-cured meats—never eyeball, as excess nitrite is toxic) and hold safe temperature and humidity (around 12–15°C and 70–75% RH).",
     "firstTenMinutes": [
       "Learn the difference between Cure #1 (sodium nitrite), Cure #2 (nitrite + nitrate), and plain sea salt.",
       "Pick a low-risk beginner project like duck breast prosciutto or equilibrium-cured bacon before dry-aged salami.",
@@ -21611,20 +22068,33 @@
     ],
     "resources": [
       {
-        "label": "Oregon State Extension: Making cured bacon at home",
-        "url": "https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home"
+        "label": "AmazingRibs: Science of curing meats safely",
+        "url": "https://amazingribs.com/tested-recipes/salting-brining-curing-and-injecting/curing-meats-safely/",
+        "level": "start"
       },
       {
-        "label": "AmazingRibs.com — The Science of Curing Meats Safely",
-        "url": "https://amazingribs.com/tested-recipes/salting-brining-curing-and-injecting/curing-meats-safely/"
+        "label": "Oregon State Extension: Making cured bacon at home",
+        "url": "https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home",
+        "level": "start"
+      },
+      {
+        "label": "2 Guys & A Cooler: Charcuterie guides & tutorials",
+        "url": "https://twoguysandacooler.com/",
+        "level": "further"
+      },
+      {
+        "label": "Meats and Sausages: Marianski curing reference",
+        "url": "https://www.meatsandsausages.com/sausage-making/curing",
+        "level": "advanced"
+      },
+      {
+        "label": "Meats and Sausages: Meat curing methods",
+        "url": "https://www.meatsandsausages.com/sausage-making/curing/methods",
+        "level": "advanced"
       },
       {
         "label": "r/Charcuterie",
         "url": "https://www.reddit.com/r/Charcuterie/"
-      },
-      {
-        "label": "Charcuterie (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Charcuterie"
       }
     ],
     "related": [
@@ -21652,7 +22122,7 @@
     "typicalWeek": "1× 45m weigh-in and cure rotation every 1–2 weeks",
     "firstMilestone": "Cure a duck breast and dry it to 30–35% weight loss, or cure bacon and cook it through",
     "nextSteps": [
-      "Week 2: Track daily weight logs and inspect surfaces carefully for unwanted fuzzy molds.",
+      "Week 2: Track daily weight logs and inspect surfaces carefully—discard meat with fuzzy black, green, pink, or orange mold.",
       "Week 3: Try a spiced pancetta rolled or flat with black pepper, juniper, and bay.",
       "Week 4: Study safe pH targets and starter cultures before ever attempting dry salami."
     ]
@@ -21679,7 +22149,7 @@
       "cooking",
       "fermentation"
     ],
-    "summary": "Transform warm milk with acid or rennet, cut curds, drain whey, and press or age cheeses ranging from 30-minute ricotta and paneer to bloomy brie and farmhouse cheddar. Strict sanitation, non-ultra-pasteurized milk, and steady temperature control turn chemistry into dinner.",
+    "summary": "Transform warm milk with acid or rennet, cut curds, drain whey, and press or age cheeses ranging from 30-minute ricotta and paneer to bloomy brie and farmhouse cheddar. Strict sanitation, pasteurized (non-ultra-pasteurized) milk—especially for fresh/soft cheeses to avoid Listeria and other raw-milk pathogens—and steady temperature control turn chemistry into dinner.",
     "firstTenMinutes": [
       "Check your milk label—avoid ultra-pasteurized (UHT) milk because high heat ruins curd formation.",
       "Sanitize a stainless pot, slotted spoon, and thermometer with boiling water.",
@@ -21693,19 +22163,32 @@
     "resources": [
       {
         "label": "New England Cheesemaking: Beginner FAQ",
-        "url": "https://cheesemaking.com/blogs/learn/faq-beginner-cheese-maker"
+        "url": "https://cheesemaking.com/blogs/learn/faq-beginner-cheese-maker",
+        "level": "start"
       },
       {
-        "label": "New Mexico State University Cooperative Extension Service — Making Homemade Cheese",
-        "url": "https://pubs.nmsu.edu/_e/E216/"
+        "label": "NMSU Extension: Making homemade cheese",
+        "url": "https://pubs.nmsu.edu/_e/E216/",
+        "level": "start"
+      },
+      {
+        "label": "New England Cheesemaking: Recipes & learning hub",
+        "url": "https://cheesemaking.com/",
+        "level": "further"
+      },
+      {
+        "label": "American Cheese Society: Industry community & education",
+        "url": "https://www.cheesesociety.org/",
+        "level": "further"
+      },
+      {
+        "label": "World Cheese Awards: International judging standard",
+        "url": "https://gff.co.uk/for-producers/world-cheese-awards/",
+        "level": "advanced"
       },
       {
         "label": "r/cheesemaking",
         "url": "https://www.reddit.com/r/cheesemaking/"
-      },
-      {
-        "label": "r/Cheese",
-        "url": "https://www.reddit.com/r/Cheese/"
       }
     ],
     "related": [
@@ -21772,16 +22255,28 @@
     ],
     "resources": [
       {
-        "label": "Academy of Cheese — How to Taste Cheese Guide",
-        "url": "https://academyofcheese.org/resources/how-to-taste-cheese-guide/"
+        "label": "Academy of Cheese: How to taste cheese guide",
+        "url": "https://academyofcheese.org/resources/how-to-taste-cheese-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Academy of Cheese: Structured accreditation & training",
+        "url": "https://academyofcheese.org/",
+        "level": "further"
+      },
+      {
+        "label": "American Cheese Society: Education & CCP community",
+        "url": "https://www.cheesesociety.org/",
+        "level": "further"
+      },
+      {
+        "label": "World Cheese Awards: International judging standard",
+        "url": "https://gff.co.uk/for-producers/world-cheese-awards/",
+        "level": "advanced"
       },
       {
         "label": "r/Cheese",
         "url": "https://www.reddit.com/r/Cheese/"
-      },
-      {
-        "label": "Types of cheese (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
       }
     ],
     "related": [
@@ -21849,20 +22344,33 @@
     ],
     "resources": [
       {
-        "label": "Callebaut: Seed tempering",
-        "url": "https://www.callebaut.com/en/callebaut-chocolate-academy/tutorials/tempering-the-seed-tempering-method"
+        "label": "Callebaut Chocolate Academy: Tutorials",
+        "url": "https://www.callebaut.com/en/callebaut-chocolate-academy/tutorials",
+        "level": "start"
       },
       {
-        "label": "Callebaut Chocolate Academy — Tempering Chocolate with Cocoa Butter",
-        "url": "https://www.callebaut.com/en/callebaut-chocolate-academy/tutorials/tempering/cocoa-butter"
+        "label": "Ecole Chocolat: How to temper chocolate",
+        "url": "https://www.ecolechocolat.com/en/chocolate-tempering.html",
+        "level": "start"
+      },
+      {
+        "label": "Callebaut Chocolate Academy: Courses & tutorials",
+        "url": "https://www.callebaut.com/en/callebaut-chocolate-academy",
+        "level": "further"
+      },
+      {
+        "label": "Ecole Chocolat: Professional chocolatier school",
+        "url": "https://www.ecolechocolat.com/",
+        "level": "further"
+      },
+      {
+        "label": "World Chocolate Masters: Global championship",
+        "url": "https://www.worldchocolatemasters.com/",
+        "level": "advanced"
       },
       {
         "label": "r/chocolate",
         "url": "https://www.reddit.com/r/chocolate/"
-      },
-      {
-        "label": "Tempering chocolate (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Chocolate#Tempering"
       }
     ],
     "related": [
@@ -21930,16 +22438,23 @@
     ],
     "resources": [
       {
-        "label": "Cocoa Runners Chocopedia — How to Taste Chocolate: Savour, Don't Scoff",
-        "url": "https://cocoarunners.com/chocopedia/how-to-taste-chocolate-like-a-pro/"
+        "label": "Cocoa Runners: How to taste chocolate guide",
+        "url": "https://cocoarunners.com/chocopedia/how-to-taste-chocolate-like-a-pro/",
+        "level": "start"
+      },
+      {
+        "label": "IICCT: Chocolate & cacao tasting institute",
+        "url": "https://www.chocolatetastinginstitute.org/",
+        "level": "further"
+      },
+      {
+        "label": "International Chocolate Awards: Global judging standard",
+        "url": "https://www.chocolateawards.com/",
+        "level": "advanced"
       },
       {
         "label": "r/chocolate",
         "url": "https://www.reddit.com/r/chocolate/"
-      },
-      {
-        "label": "Chocolate (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Chocolate"
       }
     ],
     "related": [
@@ -22007,16 +22522,28 @@
     ],
     "resources": [
       {
-        "label": "American Homebrewers Association — How to Make Cider",
-        "url": "https://homebrewersassociation.org/tutorials/how-to-make-cider/how-to-make-cider/"
+        "label": "American Homebrewers Association: How to make cider",
+        "url": "https://homebrewersassociation.org/tutorials/how-to-make-cider/how-to-make-cider/",
+        "level": "start"
+      },
+      {
+        "label": "Wittenham Hill Cider Portal: Science of cidermaking",
+        "url": "https://www.cider.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "American Cider Association: Industry resources",
+        "url": "https://www.ciderassociation.org/",
+        "level": "further"
+      },
+      {
+        "label": "BJCP: Cider style guidelines",
+        "url": "https://www.bjcp.org/style/2015/cider/",
+        "level": "advanced"
       },
       {
         "label": "r/cider",
         "url": "https://www.reddit.com/r/cider/"
-      },
-      {
-        "label": "Cider (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Cider"
       }
     ],
     "related": [
@@ -22085,7 +22612,23 @@
     "resources": [
       {
         "label": "Difford's Guide: How to make cocktails at home",
-        "url": "https://www.diffordsguide.com/g/1162/cocktails-made-easy/how-to-make-cocktails-at-home"
+        "url": "https://www.diffordsguide.com/g/1162/cocktails-made-easy/how-to-make-cocktails-at-home",
+        "level": "start"
+      },
+      {
+        "label": "Difford's Guide: Cocktail & spirits database",
+        "url": "https://www.diffordsguide.com/",
+        "level": "further"
+      },
+      {
+        "label": "Tales of the Cocktail Foundation: Industry education",
+        "url": "https://talesofthecocktail.org/",
+        "level": "further"
+      },
+      {
+        "label": "IBA: Official cocktail standards & competitions",
+        "url": "https://iba-world.com/cocktails/all-cocktails/",
+        "level": "advanced"
       },
       {
         "label": "r/cocktails",
@@ -22157,24 +22700,28 @@
     ],
     "resources": [
       {
-        "label": "Sweet Maria's Coffee Library — How To Roast Your Own Coffee",
-        "url": "https://library.sweetmarias.com/how-to-roast-your-own-coffee/"
+        "label": "Sweet Maria's: How to roast your own coffee",
+        "url": "https://library.sweetmarias.com/how-to-roast-your-own-coffee/",
+        "level": "start"
+      },
+      {
+        "label": "Sweet Maria's: Coffee Library guides",
+        "url": "https://library.sweetmarias.com/",
+        "level": "further"
+      },
+      {
+        "label": "Coffee Roasters Guild: Global SCA roasters guild",
+        "url": "https://crg.coffee/",
+        "level": "further"
+      },
+      {
+        "label": "World Coffee Championships: Roasting & global standards",
+        "url": "https://wcc.coffee/",
+        "level": "advanced"
       },
       {
         "label": "r/roasting",
         "url": "https://www.reddit.com/r/roasting/"
-      },
-      {
-        "label": "r/CoffeeRoasting",
-        "url": "https://www.reddit.com/r/CoffeeRoasting/"
-      },
-      {
-        "label": "r/coffee_roasters",
-        "url": "https://www.reddit.com/r/coffee_roasters/"
-      },
-      {
-        "label": "r/coffee",
-        "url": "https://www.reddit.com/r/coffee/"
       }
     ],
     "related": [
@@ -22242,8 +22789,24 @@
     ],
     "resources": [
       {
-        "label": "CoffeeGeek: Home coffee tasting",
-        "url": "https://coffeegeek.com/guides/howtos/how-to-host-a-home-coffee-cupping-tasting-party/"
+        "label": "CoffeeGeek: Home coffee cupping & tasting guide",
+        "url": "https://coffeegeek.com/guides/howtos/how-to-host-a-home-coffee-cupping-tasting-party/",
+        "level": "start"
+      },
+      {
+        "label": "SCA: How to use the Coffee Taster's Flavor Wheel",
+        "url": "https://sca.coffee/sca-news/how-to-use-the-flavor-wheel-in-eight-steps-ab2hy",
+        "level": "further"
+      },
+      {
+        "label": "Specialty Coffee Association: Standards & research",
+        "url": "https://sca.coffee/",
+        "level": "further"
+      },
+      {
+        "label": "Coffee Quality Institute: Q Grader certification",
+        "url": "https://www.coffeeinstitute.org/",
+        "level": "advanced"
       },
       {
         "label": "r/pourover",
@@ -22302,11 +22865,11 @@
       "preservation",
       "flavor"
     ],
-    "summary": "Generate clean smoke below 25–30°C so cheese, salt, nuts, garlic, or cured salmon absorb deep aromatic smoke without melting or cooking. Because cool temps fall inside the bacteria danger zone, keep cold-smoked meats properly cured (Cure #1/salt) and short-duration, and always monitor chamber temperature.",
+    "summary": "Generate clean smoke below 25–30°C so cheese, salt, nuts, garlic, or cured salmon absorb deep aromatic smoke without melting or cooking. Cool smoke does not kill bacteria: cure meat and fish properly (salt, plus Cure #1 where the recipe calls for it), keep sessions short, refrigerate cold-smoked fish at 3.3°C or below, never leave it vacuum-packed at room temperature (botulism risk), and always monitor chamber temperature.",
     "firstTenMinutes": [
       "Pick an ambient day cooler than 18°C—cheese melts fast once chamber air climbs past 28°C.",
-      "Pat firm cheddar or gouda bone-dry and rest it on a wire rack inside an unlit grill or cardboard box chamber.",
-      "Light one end of a smoke tube packed with food-grade hardwood pellets and monitor temps every 30 minutes."
+      "Pat firm cheddar or gouda bone-dry and rest it on a wire rack inside an unlit grill or outdoor metal chamber (avoid unattended cardboard enclosures near open flames or hot embers).",
+      "Light one end of a smoke tube packed with food-grade hardwood pellets outdoors and monitor temps every 30 minutes."
     ],
     "gear": [
       "Stainless pellet smoke tube or maze tray",
@@ -22315,20 +22878,28 @@
     ],
     "resources": [
       {
-        "label": "Barbecue Bible: Cold smoking cheese (Steven Raichlen)",
-        "url": "https://barbecuebible.com/2019/01/15/how-to-cold-smoke-cheese-at-home/"
+        "label": "Barbecue Bible: How to cold smoke cheese",
+        "url": "https://barbecuebible.com/2019/01/15/how-to-cold-smoke-cheese-at-home/",
+        "level": "start"
       },
       {
-        "label": "Food & Wine — How to Cold Smoke",
-        "url": "https://www.foodandwine.com/how-to-cold-smoke-8681839"
+        "label": "Food & Wine: How to cold smoke",
+        "url": "https://www.foodandwine.com/how-to-cold-smoke-8681839",
+        "level": "start"
+      },
+      {
+        "label": "UAF Extension: Smoking fish at home safely",
+        "url": "https://www.uaf.edu/ces/publications/database/food/smoking-fish.php",
+        "level": "further"
+      },
+      {
+        "label": "Meats and Sausages: Technical smoking reference",
+        "url": "https://www.meatsandsausages.com/sausage-making/smoking-meat",
+        "level": "advanced"
       },
       {
         "label": "r/smoking",
         "url": "https://www.reddit.com/r/smoking/"
-      },
-      {
-        "label": "Cold smoking (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Smoking_(cooking)#Cold_smoking"
       }
     ],
     "related": [
@@ -22396,16 +22967,28 @@
     ],
     "resources": [
       {
-        "label": "Sally's Baking: Decorating sugar cookies",
-        "url": "https://sallysbakingaddiction.com/decorated-sugar-cookies/"
+        "label": "Sally's Baking: How to decorate sugar cookies",
+        "url": "https://sallysbakingaddiction.com/decorated-sugar-cookies/",
+        "level": "start"
+      },
+      {
+        "label": "SweetAmbs: Royal icing tutorial",
+        "url": "https://www.sweetambs.com/tutorial/royalicing/",
+        "level": "further"
+      },
+      {
+        "label": "SweetAmbs: Cookie art tutorials & courses",
+        "url": "https://www.sweetambs.com/",
+        "level": "further"
+      },
+      {
+        "label": "CookieCon: Cookie art convention & competitions",
+        "url": "https://www.cookiecon.com/",
+        "level": "advanced"
       },
       {
         "label": "r/cookiedecorating",
         "url": "https://www.reddit.com/r/cookiedecorating/"
-      },
-      {
-        "label": "Royal icing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Royal_icing"
       }
     ],
     "related": [
@@ -22473,11 +23056,18 @@
     "resources": [
       {
         "label": "BeerAdvocate: How to taste beer",
-        "url": "https://www.beeradvocate.com/beer/101/taste/"
+        "url": "https://www.beeradvocate.com/beer/101/taste/",
+        "level": "start"
       },
       {
-        "label": "BJCP Beer Style Guidelines",
-        "url": "https://www.bjcp.org/bjcp-style-guidelines/"
+        "label": "Cicerone Certification Program: Beer tasting & credentials",
+        "url": "https://www.cicerone.org/",
+        "level": "further"
+      },
+      {
+        "label": "BJCP: Beer style guidelines",
+        "url": "https://www.bjcp.org/bjcp-style-guidelines/",
+        "level": "advanced"
       },
       {
         "label": "r/craftbeer",
@@ -22548,8 +23138,29 @@
     ],
     "resources": [
       {
-        "label": "USDA Jerky Food Safety",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-fish/jerky"
+        "label": "USDA FSIS: Jerky and food safety",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-fish/jerky",
+        "level": "start"
+      },
+      {
+        "label": "NCHFP: Drying foods guide",
+        "url": "https://nchfp.uga.edu/how/dry/",
+        "level": "start"
+      },
+      {
+        "label": "NCHFP: Jerky making guide",
+        "url": "https://nchfp.uga.edu/how/dry/jerky/",
+        "level": "further"
+      },
+      {
+        "label": "USU Extension: Preserve the Harvest drying guide",
+        "url": "https://extension.usu.edu/preserve-the-harvest/drying",
+        "level": "further"
+      },
+      {
+        "label": "USDA FSIS: Commercial jerky compliance guideline",
+        "url": "https://www.fsis.usda.gov/guidelines/2014-0010",
+        "level": "advanced"
       },
       {
         "label": "r/jerky",
@@ -22622,15 +23233,22 @@
     "resources": [
       {
         "label": "King Arthur Baking: How to make yeast doughnuts",
-        "url": "https://www.kingarthurbaking.com/blog/2016/08/04/make-yeast-doughnuts"
+        "url": "https://www.kingarthurbaking.com/blog/2016/08/04/make-yeast-doughnuts",
+        "level": "start"
+      },
+      {
+        "label": "King Arthur Baking: Learn to bake guides",
+        "url": "https://www.kingarthurbaking.com/learn",
+        "level": "further"
+      },
+      {
+        "label": "Bread Bakers Guild of America: Professional baking hub",
+        "url": "https://www.bbga.org/",
+        "level": "advanced"
       },
       {
         "label": "r/Baking",
         "url": "https://www.reddit.com/r/Baking/"
-      },
-      {
-        "label": "Doughnut (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Doughnut"
       }
     ],
     "related": [
@@ -22697,12 +23315,24 @@
     ],
     "resources": [
       {
-        "label": "Texas A&M AgriLife: Getting the most from a farmers' market",
-        "url": "https://agrilifetoday.tamu.edu/2020/03/12/how-to-get-the-most-out-of-your-farmers-market-trip/"
+        "label": "Texas A&M AgriLife: Getting the most from a farmers market",
+        "url": "https://agrilifetoday.tamu.edu/2020/03/12/how-to-get-the-most-out-of-your-farmers-market-trip/",
+        "level": "start"
       },
       {
-        "label": "Farmers' market (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Farmers%27_market"
+        "label": "USDA: Local food & farmers market directories",
+        "url": "https://www.usdalocalfoodportal.com/",
+        "level": "further"
+      },
+      {
+        "label": "Farmers Market Coalition: National organization",
+        "url": "https://www.farmersmarketcoalition.org/",
+        "level": "further"
+      },
+      {
+        "label": "Slow Food Foundation: Earth Markets network",
+        "url": "https://www.fondazioneslowfood.com/en/what-we-do/earth-markets/",
+        "level": "advanced"
       },
       {
         "label": "r/Cooking",
@@ -22776,16 +23406,28 @@
     ],
     "resources": [
       {
-        "label": "NCHFP: Sauerkraut",
-        "url": "https://nchfp.uga.edu/how/ferment/recipes/sauerkraut/"
+        "label": "NCHFP: Fermenting vegetables guide",
+        "url": "https://nchfp.uga.edu/how/ferment/",
+        "level": "start"
+      },
+      {
+        "label": "NCHFP: Sauerkraut method",
+        "url": "https://nchfp.uga.edu/how/ferment/recipes/sauerkraut/",
+        "level": "start"
+      },
+      {
+        "label": "Wild Fermentation: Sandor Katz's fermentation hub",
+        "url": "https://www.wildfermentation.com/",
+        "level": "further"
+      },
+      {
+        "label": "NCHFP: Research-backed home food preservation",
+        "url": "https://nchfp.uga.edu/",
+        "level": "advanced"
       },
       {
         "label": "r/fermentation",
         "url": "https://www.reddit.com/r/fermentation/"
-      },
-      {
-        "label": "Lacto-fermentation (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Lactic_acid_fermentation"
       }
     ],
     "related": [
@@ -22854,15 +23496,22 @@
     "resources": [
       {
         "label": "Wine Folly: Food and wine pairing basics",
-        "url": "https://winefolly.com/wine-pairing/getting-started-with-food-and-wine-pairing/"
+        "url": "https://winefolly.com/wine-pairing/getting-started-with-food-and-wine-pairing/",
+        "level": "start"
+      },
+      {
+        "label": "WSET: Global drinks education & certifications",
+        "url": "https://www.wsetglobal.com/",
+        "level": "further"
+      },
+      {
+        "label": "Court of Master Sommeliers: Advanced sommelier standards",
+        "url": "https://courtofmastersommeliers.org/",
+        "level": "advanced"
       },
       {
         "label": "r/wine",
         "url": "https://www.reddit.com/r/wine/"
-      },
-      {
-        "label": "Wine and food matching (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Wine_and_food_matching"
       }
     ],
     "related": [
@@ -23000,16 +23649,24 @@
     ],
     "resources": [
       {
-        "label": "Migrationology: Eating like a local when you travel (Mark Wiens)",
-        "url": "https://migrationology.com/how-to-be-a-food-travel-traveler/"
+        "label": "Migrationology: How to be a culinary traveler",
+        "url": "https://migrationology.com/how-to-be-a-food-travel-traveler/",
+        "level": "start"
       },
       {
         "label": "Rick Steves: Food tours and cooking classes",
-        "url": "https://www.ricksteves.com/watch-read-listen/read/articles/food-tours-europe-movable-feasts"
+        "url": "https://www.ricksteves.com/watch-read-listen/read/articles/food-tours-europe-movable-feasts",
+        "level": "start"
       },
       {
-        "label": "Culinary tourism (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Culinary_tourism"
+        "label": "Slow Food Travel: Producer-led culinary itineraries",
+        "url": "https://www.slowfood.com/biodiversity-programs/slow-food-travel/",
+        "level": "further"
+      },
+      {
+        "label": "World Food Travel Association: Global industry authority",
+        "url": "https://www.worldfoodtravel.org/",
+        "level": "advanced"
       },
       {
         "label": "r/travel",
@@ -23081,12 +23738,19 @@
     ],
     "resources": [
       {
-        "label": "BBC Good Food — Gingerbread house recipe",
-        "url": "https://www.bbcgoodfood.com/recipes/simple-gingerbread-house"
+        "label": "King Arthur Baking: How to make a gingerbread house",
+        "url": "https://www.kingarthurbaking.com/blog/2023/10/09/gingerbread-house",
+        "level": "start"
       },
       {
-        "label": "Gingerbread house (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Gingerbread_house"
+        "label": "King Arthur Baking: Decorating with royal icing",
+        "url": "https://www.kingarthurbaking.com/blog/2010/11/29/royal-icing-decorations-gingerbread-details-for-your-gingerbread-house",
+        "level": "further"
+      },
+      {
+        "label": "Omni Grove Park Inn: National Gingerbread House Competition",
+        "url": "https://www.omnihotels.com/hotels/asheville-grove-park/things-to-do/national-gingerbread-competition",
+        "level": "advanced"
       },
       {
         "label": "r/Baking",
@@ -23145,7 +23809,7 @@
       "dietary",
       "practical"
     ],
-    "summary": "Replace wheat's stretchy gluten network by pairing whole-grain flours (buckwheat, oat, millet, almond) with crisp starches (tapioca, potato) and smart hydration binders like psyllium husk or xanthan gum. Weighing in grams and resting batters avoids gritty, crumbly loaves.",
+    "summary": "Replace wheat's stretchy gluten network by pairing whole-grain flours (buckwheat, oat, millet, almond) with crisp starches (tapioca, potato) and smart hydration binders like psyllium husk or xanthan gum. Weighing in grams and resting batters avoids gritty, crumbly loaves. When baking for someone with celiac disease, prevent cross-contact by using certified gluten-free ingredients and thoroughly washed or dedicated utensils and surfaces.",
     "firstTenMinutes": [
       "Check one naturally gluten-free winner first—flourless chocolate cake or almond-flour financiers.",
       "Compare a cup-for-cup GF blend against a single flour like buckwheat or certified oat flour.",
@@ -23159,15 +23823,32 @@
     "resources": [
       {
         "label": "King Arthur Baking: Gluten-free baking guide",
-        "url": "https://www.kingarthurbaking.com/learn/guides/gluten-free"
+        "url": "https://www.kingarthurbaking.com/learn/guides/gluten-free",
+        "level": "start"
+      },
+      {
+        "label": "The Loopy Whisk: Science-backed GF recipes",
+        "url": "https://theloopywhisk.com/",
+        "level": "further"
+      },
+      {
+        "label": "Coeliac UK: Avoiding gluten cross-contamination at home",
+        "url": "https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/cooking-at-home/cross-contamination/",
+        "level": "further"
+      },
+      {
+        "label": "The Loopy Whisk: Baked to Perfection cookbook (author page)",
+        "url": "https://theloopywhisk.com/baked-to-perfection-gluten-free-cookbook/",
+        "level": "advanced"
+      },
+      {
+        "label": "America's Test Kitchen: How Can It Be Gluten Free collection",
+        "url": "https://shop.americastestkitchen.com/shop-all-products/gluten-free-collection.html",
+        "level": "advanced"
       },
       {
         "label": "r/glutenfreebaking",
         "url": "https://www.reddit.com/r/glutenfreebaking/"
-      },
-      {
-        "label": "The Loopy Whisk GF Science",
-        "url": "https://theloopywhisk.com/"
       }
     ],
     "related": [
@@ -23225,21 +23906,37 @@
     "summary": "Beyond flipping burgers over blazing flames, great grilling runs on two-zone heat: a blistering sear side for Maillard crust and a cooler indirect side to finish thick steaks, chicken, and vegetables evenly without scorching.",
     "firstTenMinutes": [
       "Dump hot charcoal on only HALF the grate (or leave half the gas burners on low/off) for an instant safety zone.",
-      "Oil the food lightly—not the grate—and brush hot grates clean before placing anything down.",
+      "Oil the food lightly—not the grate—clean hot grates with a bristle-free brush or scraper (or inspect closely for loose wire bristles), and wipe with a damp towel before placing food down.",
       "Use the instant-read thermometer instead of guessing or slicing steaks open to peek."
     ],
     "gear": [
       "Charcoal or gas grill & chimney starter",
-      "Long tongs, sturdy brush/scraper & instant-read thermometer"
+      "Long tongs, bristle-free grill brush/scraper & instant-read thermometer"
     ],
     "resources": [
       {
-        "label": "r/grilling",
-        "url": "https://www.reddit.com/r/grilling/"
+        "label": "AmazingRibs: Two-zone grilling setup guide",
+        "url": "https://amazingribs.com/more-technique-and-science/grill-and-smoker-setup-and-firing/2-zone-setup/",
+        "level": "start"
       },
       {
-        "label": "AmazingRibs Two-Zone Setup",
-        "url": "https://amazingribs.com/more-technique-and-science/grill-and-smoker-setup-and-firing/2-zone-setup/"
+        "label": "FoodSafety.gov: Grilling and seasonal food safety",
+        "url": "https://www.foodsafety.gov/keep-food-safe/food-safety-by-events-and-seasons",
+        "level": "start"
+      },
+      {
+        "label": "AmazingRibs: BBQ technique and science library",
+        "url": "https://amazingribs.com/bbq-technique-and-science/",
+        "level": "further"
+      },
+      {
+        "label": "Kansas City Barbeque Society: Sanctioned competition BBQ",
+        "url": "https://www.kcbs.us/",
+        "level": "advanced"
+      },
+      {
+        "label": "r/grilling",
+        "url": "https://www.reddit.com/r/grilling/"
       }
     ],
     "related": [
@@ -23307,12 +24004,28 @@
     ],
     "resources": [
       {
-        "label": "r/Baking",
-        "url": "https://www.reddit.com/r/Baking/"
+        "label": "King Arthur Baking: Learn to bake guides",
+        "url": "https://www.kingarthurbaking.com/learn",
+        "level": "start"
       },
       {
-        "label": "King Arthur Baking Guides",
-        "url": "https://www.kingarthurbaking.com/learn"
+        "label": "King Arthur Baking: Baking School classes",
+        "url": "https://www.kingarthurbaking.com/baking-school",
+        "level": "further"
+      },
+      {
+        "label": "Bread Bakers Guild of America: Education and events",
+        "url": "https://www.bbga.org/Education-&-Events",
+        "level": "further"
+      },
+      {
+        "label": "Bread Bakers Guild of America: Certified Baker programs",
+        "url": "https://www.bbga.org/Get-Certified",
+        "level": "advanced"
+      },
+      {
+        "label": "r/Baking",
+        "url": "https://www.reddit.com/r/Baking/"
       }
     ],
     "related": [
@@ -23381,8 +24094,29 @@
     ],
     "resources": [
       {
-        "label": "BBC Food: How to cook",
-        "url": "https://www.bbc.co.uk/food/how_to_cook"
+        "label": "BBC Food: How to cook guide",
+        "url": "https://www.bbc.co.uk/food/how_to_cook",
+        "level": "start"
+      },
+      {
+        "label": "Serious Eats: Cooking how-tos",
+        "url": "https://www.seriouseats.com/how-tos-5118034",
+        "level": "start"
+      },
+      {
+        "label": "Jacques Pépin Foundation: Culinary training videos",
+        "url": "https://jp.foundation/",
+        "level": "further"
+      },
+      {
+        "label": "Serious Eats: Food Science archive",
+        "url": "https://www.seriouseats.com/food-science-5118036",
+        "level": "further"
+      },
+      {
+        "label": "Harold McGee: On Food and Cooking (Simon & Schuster)",
+        "url": "https://www.simonandschuster.com/books/On-Food-and-Cooking/Harold-McGee/9780684800011",
+        "level": "advanced"
       },
       {
         "label": "r/Cooking",
@@ -23454,12 +24188,33 @@
     ],
     "resources": [
       {
-        "label": "r/Homebrewing",
-        "url": "https://www.reddit.com/r/Homebrewing/"
+        "label": "John Palmer: How to Brew (online guide)",
+        "url": "https://howtobrew.com/",
+        "level": "start"
       },
       {
-        "label": "How to Brew (John Palmer)",
-        "url": "https://howtobrew.com/"
+        "label": "American Homebrewers Association: Tutorials",
+        "url": "https://homebrewersassociation.org/tutorials/",
+        "level": "further"
+      },
+      {
+        "label": "American Homebrewers Association: Find a homebrew club",
+        "url": "https://homebrewersassociation.org/homebrew-clubs/find-a-homebrew-club/",
+        "level": "further"
+      },
+      {
+        "label": "BJCP: Beer Style Guidelines",
+        "url": "https://www.bjcp.org/bjcp-style-guidelines/",
+        "level": "advanced"
+      },
+      {
+        "label": "BJCP: Beer Judge Certification Program",
+        "url": "https://www.bjcp.org/exam-certification/program/",
+        "level": "advanced"
+      },
+      {
+        "label": "r/Homebrewing",
+        "url": "https://www.reddit.com/r/Homebrewing/"
       }
     ],
     "related": [
@@ -23525,16 +24280,23 @@
     ],
     "resources": [
       {
-        "label": "Emily Post: Tips for hosts and guests",
-        "url": "https://emilypost.com/advice/party-etiquette-tips-for-hosts-and-guests"
+        "label": "Emily Post: Party etiquette for hosts and guests",
+        "url": "https://emilypost.com/advice/party-etiquette-tips-for-hosts-and-guests",
+        "level": "start"
+      },
+      {
+        "label": "Priya Parker: The Art of Gathering",
+        "url": "https://www.priyaparker.com/the-art-of-gathering",
+        "level": "further"
+      },
+      {
+        "label": "Will Guidara: Unreasonable Hospitality",
+        "url": "https://www.unreasonablehospitality.com/",
+        "level": "advanced"
       },
       {
         "label": "r/Cooking",
         "url": "https://www.reddit.com/r/Cooking/"
-      },
-      {
-        "label": "Hospitality (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Hospitality"
       }
     ],
     "related": [
@@ -23592,8 +24354,8 @@
     "summary": "Separate from broad sauce formulation, hot sauce making focuses strictly on chili varieties—fresh, roasted, smoked, or fermented—balanced with bright vinegar, garlic, or mango into pourable woozy bottles. Wear nitrile gloves when seeding superhots and keep windows open before blending.",
     "firstTenMinutes": [
       "Pick one approachable chili (jalapeño, fresno, or Thai bird's eye) and put on kitchen gloves.",
-      "Simmer halved chilies, garlic, onion, and vinegar (plus a pinch of salt and sugar) for 10 minutes.",
-      "Blend completely smooth, taste with a neutral tortilla chip, and strain for a sleek commercial texture."
+      "Simmer halved chilies, garlic, onion, and vinegar (plus a pinch of salt and sugar) for 10 minutes, then let cool slightly.",
+      "Blend no more than half-full with the lid plug removed and covered by a folded towel (steam from hot chili vinegar can blow a sealed lid off), taste with a neutral tortilla chip, and strain."
     ],
     "gear": [
       "Blender, fine mesh strainer & nitrile gloves",
@@ -23601,16 +24363,23 @@
     ],
     "resources": [
       {
-        "label": "Chili Pepper Madness: How to make hot sauce (Mike Hultquist)",
-        "url": "https://www.chilipeppermadness.com/recipes/how-to-make-hot-sauce/"
+        "label": "Chili Pepper Madness: Ultimate hot sauce guide",
+        "url": "https://www.chilipeppermadness.com/recipes/how-to-make-hot-sauce/",
+        "level": "start"
+      },
+      {
+        "label": "Chile Pepper Institute (NMSU): Research and education",
+        "url": "https://cpi.nmsu.edu/",
+        "level": "further"
+      },
+      {
+        "label": "FDA: Acidified and low-acid canned food standards",
+        "url": "https://www.fda.gov/food/guidance-documents-regulatory-information-topic-food-and-dietary-supplements/acidified-low-acid-canned-foods-guidance-documents-regulatory-information",
+        "level": "advanced"
       },
       {
         "label": "r/hotsaucerecipes",
         "url": "https://www.reddit.com/r/hotsaucerecipes/"
-      },
-      {
-        "label": "Hot sauce (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Hot_sauce"
       }
     ],
     "related": [
@@ -23677,16 +24446,33 @@
     ],
     "resources": [
       {
-        "label": "ZoëBakes: Ice cream 101 (Zoë François)",
-        "url": "https://www.zoebakes.com/2024/07/07/ice-cream-101/"
+        "label": "Ice Cream Science: Foundations and ingredient science",
+        "url": "https://www.icecreamscience.com/blog/category/Science",
+        "level": "start"
+      },
+      {
+        "label": "Underbelly: Ice cream formulation guides",
+        "url": "https://under-belly.org/",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Food Science: Ice Cream 101 workshop",
+        "url": "https://foodscience.psu.edu/workshops/ice-cream-101",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Food Science: Ice Cream Short Course",
+        "url": "https://foodscience.psu.edu/workshops/ice-cream-short-course",
+        "level": "advanced"
+      },
+      {
+        "label": "Ice Cream Science: Commercial mix calculator spreadsheet",
+        "url": "https://www.icecreamscience.com/blog/commercial-ice-cream-amp-gelato-mix-calculation-spreadsheet",
+        "level": "advanced"
       },
       {
         "label": "r/icecreamery",
         "url": "https://www.reddit.com/r/icecreamery/"
-      },
-      {
-        "label": "Ice cream (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Ice_cream"
       }
     ],
     "related": [
@@ -23753,8 +24539,24 @@
     ],
     "resources": [
       {
-        "label": "NCHFP Jams & Jellies",
-        "url": "https://nchfp.uga.edu/how/make-jam-jelly"
+        "label": "NCHFP: Jams and jellies guide",
+        "url": "https://nchfp.uga.edu/how/make-jam-jelly",
+        "level": "start"
+      },
+      {
+        "label": "NCHFP: Troubleshooting jellied fruit products",
+        "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams-jellies-general-information/causes-and-possible-solutions-for-problems-with-jellied-fruit-products/",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Extension: Home food preservation and safety",
+        "url": "https://extension.psu.edu/food-safety-and-quality/home-food-preservation-and-safety",
+        "level": "further"
+      },
+      {
+        "label": "NCHFP: USDA Complete Guide to Home Canning",
+        "url": "https://nchfp.uga.edu/resources/category/usda-guide",
+        "level": "advanced"
       },
       {
         "label": "Fruit preserves (Wikipedia)",
@@ -23826,16 +24628,28 @@
     ],
     "resources": [
       {
-        "label": "NCHFP: Kombucha Tea",
-        "url": "https://nchfp.uga.edu/how/ferment/recipes/kombucha-tea/"
+        "label": "NCHFP: Kombucha tea safety guide and recipe",
+        "url": "https://nchfp.uga.edu/how/ferment/recipes/kombucha-tea/",
+        "level": "start"
+      },
+      {
+        "label": "Sandor Katz: Wild Fermentation hub",
+        "url": "https://www.wildfermentation.com/",
+        "level": "further"
+      },
+      {
+        "label": "Kombucha Brewers International: Industry body",
+        "url": "https://kombuchabrewers.org/",
+        "level": "further"
+      },
+      {
+        "label": "Kombucha Brewers International: Code of Practice",
+        "url": "https://kombuchabrewers.org/kombucha-code-of-practice/",
+        "level": "advanced"
       },
       {
         "label": "r/Kombucha",
         "url": "https://www.reddit.com/r/Kombucha/"
-      },
-      {
-        "label": "Kombucha (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Kombucha"
       }
     ],
     "related": [
@@ -23903,16 +24717,28 @@
     ],
     "resources": [
       {
-        "label": "Sally's Baking: Beginner's French macarons",
-        "url": "https://sallysbakingaddiction.com/french-macarons/"
+        "label": "Sally's Baking: Beginner's French macarons guide",
+        "url": "https://sallysbakingaddiction.com/french-macarons/",
+        "level": "start"
+      },
+      {
+        "label": "Pies and Tacos: Macaron School",
+        "url": "https://www.piesandtacos.com/category/macaron-school/",
+        "level": "further"
+      },
+      {
+        "label": "King Arthur Baking: Italian meringue macarons",
+        "url": "https://www.kingarthurbaking.com/recipes/italian-meringue-macarons-recipe",
+        "level": "further"
+      },
+      {
+        "label": "Maison Pierre Hermé Paris: Master patissier works",
+        "url": "https://www.pierreherme.com/",
+        "level": "advanced"
       },
       {
         "label": "r/macarons",
         "url": "https://www.reddit.com/r/macarons/"
-      },
-      {
-        "label": "Macaron (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Macaron"
       }
     ],
     "related": [
@@ -23980,16 +24806,28 @@
     ],
     "resources": [
       {
-        "label": "GotMead: The newbee guide",
-        "url": "https://gotmead.com/making-mead/mead-newbee-guide/the-newbee-guide-to-making-mead/"
+        "label": "GotMead: The Newbee guide to making mead",
+        "url": "https://gotmead.com/making-mead/mead-newbee-guide/the-newbee-guide-to-making-mead/",
+        "level": "start"
+      },
+      {
+        "label": "GotMead: Community hub and resources",
+        "url": "https://gotmead.com/",
+        "level": "further"
+      },
+      {
+        "label": "Mazer Cup: International mead competition",
+        "url": "https://www.mazercup.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "BJCP: Mead Judge Program",
+        "url": "https://www.bjcp.org/exam-certification/mead-judge-program/",
+        "level": "advanced"
       },
       {
         "label": "r/mead",
         "url": "https://www.reddit.com/r/mead/"
-      },
-      {
-        "label": "GotMead",
-        "url": "https://gotmead.com/"
       }
     ],
     "related": [
@@ -24057,16 +24895,33 @@
     ],
     "resources": [
       {
+        "label": "Just One Cookbook: What rice koji is and how to use it",
+        "url": "https://www.justonecookbook.com/rice-koji/",
+        "level": "start"
+      },
+      {
         "label": "Just One Cookbook: How to make miso",
-        "url": "https://www.justonecookbook.com/how-to-make-miso/"
+        "url": "https://www.justonecookbook.com/how-to-make-miso/",
+        "level": "start"
+      },
+      {
+        "label": "Storey Publishing: Make Your Own Miso",
+        "url": "https://www.hachettebookgroup.com/storey/make-your-own-miso/",
+        "level": "further"
+      },
+      {
+        "label": "Sandor Katz: The Art of Fermentation",
+        "url": "https://www.chelseagreen.com/product/the-art-of-fermentation/",
+        "level": "further"
+      },
+      {
+        "label": "Shih & Umansky: Koji Alchemy (Chelsea Green)",
+        "url": "https://www.chelseagreen.com/product/koji-alchemy/",
+        "level": "advanced"
       },
       {
         "label": "r/Koji",
         "url": "https://www.reddit.com/r/Koji/"
-      },
-      {
-        "label": "Miso (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Miso"
       }
     ],
     "related": [
@@ -24133,16 +24988,28 @@
     ],
     "resources": [
       {
-        "label": "Modernist Pantry: Direct spherification lesson",
-        "url": "https://blog.modernistpantry.com/spherification-course/lesson-1-direct-spherification-2/"
+        "label": "Amazing Food Made Easy: Getting started with modernist cooking",
+        "url": "https://www.amazingfoodmadeeasy.com/pages/modernist-cooking-made-easy-getting-started",
+        "level": "start"
+      },
+      {
+        "label": "Modernist Pantry: Spherification course",
+        "url": "https://blog.modernistpantry.com/courses/spherification-course/",
+        "level": "further"
+      },
+      {
+        "label": "Khymos: Texture hydrocolloid recipe collection",
+        "url": "https://khymos.org/recipe-collection/",
+        "level": "further"
+      },
+      {
+        "label": "Modernist Cuisine: Culinary research and books",
+        "url": "https://modernistcuisine.com/",
+        "level": "advanced"
       },
       {
         "label": "r/moleculargastronomy",
         "url": "https://www.reddit.com/r/moleculargastronomy/"
-      },
-      {
-        "label": "Molecular gastronomy (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Molecular_gastronomy"
       }
     ],
     "related": [
@@ -24211,15 +25078,27 @@
     "resources": [
       {
         "label": "California Olive Ranch: How to taste olive oil",
-        "url": "https://www.californiaoliveranch.com/articles/how-to-taste"
+        "url": "https://www.californiaoliveranch.com/articles/how-to-taste",
+        "level": "start"
       },
       {
-        "label": "Olive oil tasting (Wikipedia)",
+        "label": "NYIOOC: Official guide to world's best olive oils",
+        "url": "https://bestoliveoils.org/",
+        "level": "further"
+      },
+      {
+        "label": "International Olive Council: Global standards body",
+        "url": "https://www.internationaloliveoil.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "NYIOOC: World Olive Oil Competition",
+        "url": "https://nyiooc.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "Olive oil grading (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Olive_oil#Grading"
-      },
-      {
-        "label": "r/Cooking",
-        "url": "https://www.reddit.com/r/Cooking/"
       }
     ],
     "related": [
@@ -24286,11 +25165,18 @@
     "resources": [
       {
         "label": "Emily Post: Four-step party plan",
-        "url": "https://emilypost.com/advice/anna-and-lizzies-four-step-party-plan"
+        "url": "https://emilypost.com/advice/anna-and-lizzies-four-step-party-plan",
+        "level": "start"
       },
       {
-        "label": "Party planning (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Party"
+        "label": "Priya Parker: The Art of Gathering",
+        "url": "https://www.priyaparker.com/the-art-of-gathering",
+        "level": "further"
+      },
+      {
+        "label": "Events Industry Council: Certified Meeting Professional (CMP)",
+        "url": "https://eventscouncil.org/CMP/About-CMP",
+        "level": "advanced"
       },
       {
         "label": "r/AskCulinary",
@@ -24362,15 +25248,27 @@
     "resources": [
       {
         "label": "America's Test Kitchen: Fresh pasta without a machine",
-        "url": "https://www.americastestkitchen.com/articles/7595-how-to-make-fresh-pasta-without-a-machine"
+        "url": "https://www.americastestkitchen.com/articles/7595-how-to-make-fresh-pasta-without-a-machine",
+        "level": "start"
+      },
+      {
+        "label": "Pasta Grannies: Traditional Italian pasta makers",
+        "url": "https://www.pastagrannies.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Pasta Project: Regional Italian pasta shapes",
+        "url": "https://www.the-pasta-project.com/",
+        "level": "further"
+      },
+      {
+        "label": "La Vecchia Scuola Bolognese: Fresh pasta courses in Bologna",
+        "url": "https://www.vsb-bologna.it/en/",
+        "level": "advanced"
       },
       {
         "label": "r/pasta",
         "url": "https://www.reddit.com/r/pasta/"
-      },
-      {
-        "label": "Pasta (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Pasta"
       }
     ],
     "related": [
@@ -24438,16 +25336,28 @@
     ],
     "resources": [
       {
-        "label": "King Arthur Baking: Cream puffs and éclairs",
-        "url": "https://www.kingarthurbaking.com/recipes/cream-puffs-and-eclairs-recipe"
+        "label": "King Arthur Baking: Pastry techniques and recipes",
+        "url": "https://www.kingarthurbaking.com/recipes/pastry",
+        "level": "start"
+      },
+      {
+        "label": "King Arthur Baking: Baking School classes",
+        "url": "https://www.kingarthurbaking.com/baking-school",
+        "level": "further"
+      },
+      {
+        "label": "Le Cordon Bleu: Classic culinary and pastry school",
+        "url": "https://www.cordonbleu.edu/home/en",
+        "level": "further"
+      },
+      {
+        "label": "FERRANDI Paris: Advanced French pastry training",
+        "url": "https://www.ferrandi-paris.com/en",
+        "level": "advanced"
       },
       {
         "label": "r/pastry",
         "url": "https://www.reddit.com/r/pastry/"
-      },
-      {
-        "label": "Pastry (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Pastry"
       }
     ],
     "related": [
@@ -24515,15 +25425,32 @@
     "resources": [
       {
         "label": "King Arthur Baking: Pie crust guide",
-        "url": "https://www.kingarthurbaking.com/learn/guides/pie-crust"
+        "url": "https://www.kingarthurbaking.com/learn/guides/pie-crust",
+        "level": "start"
+      },
+      {
+        "label": "King Arthur Baking: Pie baking guide",
+        "url": "https://www.kingarthurbaking.com/learn/guides/pie-baking-guide",
+        "level": "start"
+      },
+      {
+        "label": "Erin Jeanne McDowell: Pie baking resources",
+        "url": "https://www.erinjeannemcdowell.com/",
+        "level": "further"
+      },
+      {
+        "label": "Serious Eats: Old-fashioned flaky pie dough technique",
+        "url": "https://www.seriouseats.com/old-fashioned-flaky-pie-dough-recipe",
+        "level": "further"
+      },
+      {
+        "label": "Rose Levy Beranbaum: The Pie and Pastry Bible (Simon & Schuster)",
+        "url": "https://www.simonandschuster.com/books/The-Pie-and-Pastry-Bible/Rose-Levy-Beranbaum/9780684813486",
+        "level": "advanced"
       },
       {
         "label": "r/pie",
         "url": "https://www.reddit.com/r/pie/"
-      },
-      {
-        "label": "Pie crust (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Pie_crust"
       }
     ],
     "related": [
@@ -24591,8 +25518,29 @@
     ],
     "resources": [
       {
-        "label": "NCHFP: Using Pressure Canners",
-        "url": "https://nchfp.uga.edu/how/can/general-information/using-pressure-canners/"
+        "label": "NCHFP: Using pressure canners",
+        "url": "https://nchfp.uga.edu/how/can/general-information/using-pressure-canners/",
+        "level": "start"
+      },
+      {
+        "label": "NCHFP: Home canning guide hub",
+        "url": "https://nchfp.uga.edu/how/can",
+        "level": "start"
+      },
+      {
+        "label": "Penn State Extension: Home food preservation and safety",
+        "url": "https://extension.psu.edu/food-safety-and-quality/home-food-preservation-and-safety",
+        "level": "further"
+      },
+      {
+        "label": "NCHFP: USDA Complete Guide to Home Canning",
+        "url": "https://nchfp.uga.edu/resources/category/usda-guide",
+        "level": "advanced"
+      },
+      {
+        "label": "FDA: Acidified and low-acid canned food standards",
+        "url": "https://www.fda.gov/food/guidance-documents-regulatory-information-topic-food-and-dietary-supplements/acidified-low-acid-canned-foods-guidance-documents-regulatory-information",
+        "level": "advanced"
       },
       {
         "label": "r/Canning",
@@ -24662,12 +25610,29 @@
     ],
     "resources": [
       {
-        "label": "HuffPost: How to write better restaurant reviews (Hanna Raskin)",
-        "url": "https://www.huffpost.com/entry/yelp-help_b_3599914"
+        "label": "HuffPost: Writing better restaurant reviews (Hanna Raskin)",
+        "url": "https://www.huffpost.com/entry/yelp-help_b_3599914",
+        "level": "start"
       },
       {
-        "label": "Food critic (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Food_critic"
+        "label": "Eater: Dining journalism and guides",
+        "url": "https://www.eater.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Guardian: Food writing and restaurant criticism",
+        "url": "https://www.theguardian.com/food",
+        "level": "further"
+      },
+      {
+        "label": "Pulitzer Prizes: Jonathan Gold criticism archive",
+        "url": "https://www.pulitzer.org/winners/jonathan-gold",
+        "level": "advanced"
+      },
+      {
+        "label": "James Beard Foundation: Media and criticism awards",
+        "url": "https://www.jamesbeard.org/awards",
+        "level": "advanced"
       },
       {
         "label": "r/food",
@@ -24739,16 +25704,28 @@
     ],
     "resources": [
       {
-        "label": "UGA Extension: Basics of Sausage Making",
-        "url": "https://fieldreport.caes.uga.edu/publications/B1437/basics-of-sausage-making-formulation-processing-and-safety/"
+        "label": "UGA Extension: Basics of sausage making",
+        "url": "https://fieldreport.caes.uga.edu/publications/B1437/basics-of-sausage-making-formulation-processing-and-safety/",
+        "level": "start"
+      },
+      {
+        "label": "2 Guys & A Cooler: Fresh sausage guides",
+        "url": "https://twoguysandacooler.com/category/fresh-sausage/",
+        "level": "further"
+      },
+      {
+        "label": "Meats and Sausages: Sausage making encyclopedia",
+        "url": "https://www.meatsandsausages.com/sausage-making",
+        "level": "further"
+      },
+      {
+        "label": "Meats and Sausages: Fermented and dry-cured sausages",
+        "url": "https://www.meatsandsausages.com/sausage-types/fermented-sausage",
+        "level": "advanced"
       },
       {
         "label": "r/sausagetalk",
         "url": "https://www.reddit.com/r/sausagetalk/"
-      },
-      {
-        "label": "Sausage making (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Sausage_making"
       }
     ],
     "related": [
@@ -24815,12 +25792,24 @@
     ],
     "resources": [
       {
-        "label": "The Splendid Table: Ginger bug soda",
-        "url": "https://www.splendidtable.org/story/2014/10/03/use-a-wild-fermented-ginger-bug-to-add-fizz-to-homemade-soda"
+        "label": "The Splendid Table: Wild ginger bug soda guide",
+        "url": "https://www.splendidtable.org/story/2014/10/03/use-a-wild-fermented-ginger-bug-to-add-fizz-to-homemade-soda",
+        "level": "start"
       },
       {
-        "label": "Ginger beer (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Ginger_beer"
+        "label": "Jeffrey Morgenthaler: Make your own ginger beer",
+        "url": "https://jeffreymorgenthaler.com/how-to-make-your-own-ginger-beer/",
+        "level": "start"
+      },
+      {
+        "label": "Sandor Katz: The Art of Fermentation (Chelsea Green)",
+        "url": "https://www.chelseagreen.com/product/the-art-of-fermentation/",
+        "level": "further"
+      },
+      {
+        "label": "Art of Drink: Soda science and botanical extracts",
+        "url": "https://www.artofdrink.com/",
+        "level": "advanced"
       },
       {
         "label": "r/fermentation",
@@ -24854,7 +25843,7 @@
     "nextSteps": [
       "Week 2: Experiment with toasted spices (cardamom, coriander, cinnamon) for a homemade cola.",
       "Week 3: Try a subtle tart shrub mixing macerated berries with apple cider vinegar.",
-      "Week 4: Start a wild ginger bug in a jar and bottle safely in round pressure-rated plastic/glass."
+      "Week 4: Start a wild ginger bug in a jar, bottle in round pressure-rated plastic/glass, monitor pressure daily, and refrigerate once fizzy to prevent exploding bottles."
     ]
   },
   {
@@ -24893,7 +25882,33 @@
     "resources": [
       {
         "label": "The Perfect Loaf: Beginner's sourdough bread",
-        "url": "https://www.theperfectloaf.com/beginners-sourdough-bread/"
+        "url": "https://www.theperfectloaf.com/beginners-sourdough-bread/",
+        "level": "start"
+      },
+      {
+        "label": "King Arthur Baking: Sourdough baking guide",
+        "url": "https://www.kingarthurbaking.com/learn/guides/sourdough",
+        "level": "start"
+      },
+      {
+        "label": "The Perfect Loaf: Sourdough baking guides",
+        "url": "https://www.theperfectloaf.com/guides/",
+        "level": "further"
+      },
+      {
+        "label": "The Perfect Loaf: Bulk fermentation guide",
+        "url": "https://www.theperfectloaf.com/guides/the-ultimate-guide-to-bread-dough-bulk-fermentation/",
+        "level": "further"
+      },
+      {
+        "label": "Tartine Bakery: Modern naturally leavened craft",
+        "url": "https://tartinebakery.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "Bread Bakers Guild of America: Certified Baker programs",
+        "url": "https://www.bbga.org/Get-Certified",
+        "level": "advanced"
       },
       {
         "label": "r/Sourdough",
@@ -24956,7 +25971,7 @@
     "firstTenMinutes": [
       "Clip your circulator onto a large stockpot filled with warm tap water (faster preheat than cold).",
       "Season chicken breast or thick steak with salt/pepper inside a freezer zip-top bag and push air out by water immersion.",
-      "Set 60–65°C for chicken breast (at least 1½ hours) or 54–57°C for medium-rare steak, and prep sides while the bath does the waiting."
+      "Set 60–65°C for chicken breast (at least 1½ hours for 25mm thick; 2–2½ hours for 30–40mm thick at 60°C) or 54–57°C for medium-rare steak, and prep sides while the bath does the waiting."
     ],
     "gear": [
       "Sous vide immersion circulator",
@@ -24965,7 +25980,18 @@
     "resources": [
       {
         "label": "Serious Eats: Getting started with sous vide",
-        "url": "https://www.seriouseats.com/first-thing-to-cook-with-sous-vide-immersion-circulator-essential-recipes"
+        "url": "https://www.seriouseats.com/first-thing-to-cook-with-sous-vide-immersion-circulator-essential-recipes",
+        "level": "start"
+      },
+      {
+        "label": "Douglas Baldwin: Practical guide to sous vide cooking",
+        "url": "https://douglasbaldwin.com/sous-vide.html",
+        "level": "further"
+      },
+      {
+        "label": "Modernist Cuisine: Culinary research and books",
+        "url": "https://modernistcuisine.com/",
+        "level": "advanced"
       },
       {
         "label": "r/sousvide",
@@ -25036,11 +26062,23 @@
     "resources": [
       {
         "label": "SBS Food: Playing it smart with street food",
-        "url": "https://www.sbs.com.au/food/article/how-to-play-it-smart-with-your-street-food/xpevkrp19"
+        "url": "https://www.sbs.com.au/food/article/how-to-play-it-smart-with-your-street-food/xpevkrp19",
+        "level": "start"
       },
       {
-        "label": "Street food (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Street_food"
+        "label": "Migrationology: Street food travel guides (Mark Wiens)",
+        "url": "https://migrationology.com/",
+        "level": "further"
+      },
+      {
+        "label": "Culinary Backstreets: Neighborhood food guides",
+        "url": "https://culinarybackstreets.com/",
+        "level": "further"
+      },
+      {
+        "label": "UNESCO: Hawker culture in Singapore (intangible heritage)",
+        "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+        "level": "advanced"
       },
       {
         "label": "r/food",
@@ -25102,8 +26140,8 @@
     "summary": "Go one step beyond casual dinner parties by running a recurring monthly themed table—a regional cuisine night, a 3-course seasonal menu, or a 'bring a friend-of-a-friend' rule that builds a tiny warm community around food and conversation.",
     "firstTenMinutes": [
       "Pick a crisp theme for Edition #1 (e.g., 'One-Region Italian', 'Late-Summer Tomatoes', or 'Dumplings & Tea').",
-      "Set a firm seat count (6–8 seats feels lively without overwhelming your kitchen) and ask each guest to bring 1 plus-one or bottle.",
-      "Sketch a tiny 1-card printed menu listing dishes and one sentence of story behind the theme."
+      "Set a firm seat count (6–8 seats feels lively without overwhelming your kitchen), ask each guest to bring 1 plus-one or bottle, and collect any food allergies or dietary restrictions upfront.",
+      "Sketch a tiny 1-card printed menu listing dishes, key allergens, and one sentence of story behind the theme."
     ],
     "gear": [
       "Simple printed or handwritten menu cards",
@@ -25112,15 +26150,18 @@
     "resources": [
       {
         "label": "Hachette UK: How to start a supper club",
-        "url": "https://www.howto.co.uk/how-to-posts/2016/05/03/how-to-start-a-supper-club/"
+        "url": "https://www.howto.co.uk/how-to-posts/2016/05/03/how-to-start-a-supper-club/",
+        "level": "start"
       },
       {
-        "label": "Supper club (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Supper_club"
+        "label": "Great British Chefs: Starting a supper club",
+        "url": "https://www.greatbritishchefs.com/features/starting-a-supper-club",
+        "level": "further"
       },
       {
-        "label": "r/Cooking",
-        "url": "https://www.reddit.com/r/Cooking/"
+        "label": "UK GOV: Allergen guidance for food businesses",
+        "url": "https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25175,7 +26216,7 @@
       "precision",
       "hands-on"
     ],
-    "summary": "Great sushi starts with the rice, not the fish: rinse short-grain japonica rice clear, season warm with rice vinegar, sugar, and salt, and fan lightly to gloss before rolling crisp cucumber/avocado maki or shaping nigiri. Use sushi-grade properly frozen fish when serving raw, or start worry-free with cooked fillings.",
+    "summary": "Great sushi starts with the rice, not the fish: rinse short-grain japonica rice clear, season warm with rice vinegar, sugar, and salt, and fan lightly to gloss before rolling crisp cucumber/avocado maki or shaping nigiri. 'Sushi-grade' is an unregulated label—for raw fish, buy fish commercially deep-frozen to kill parasites (standard home freezers do not reliably reach safe temperatures), or start worry-free with cooked fillings.",
     "firstTenMinutes": [
       "Rinse short-grain sushi rice 4–5 times until water turns nearly clear, drain, and rest 20 minutes before cooking.",
       "Stir together 3 tbsp rice vinegar, 1 tbsp sugar, and ½ tsp salt per ~200g dry rice to season while hot.",
@@ -25188,16 +26229,19 @@
     ],
     "resources": [
       {
-        "label": "Just One Cookbook: Thin sushi rolls",
-        "url": "https://www.justonecookbook.com/sushi-rolls/"
+        "label": "Just One Cookbook: Ultimate sushi guide",
+        "url": "https://www.justonecookbook.com/ultimate-sushi-guide/",
+        "level": "start"
       },
       {
-        "label": "r/sushi",
-        "url": "https://www.reddit.com/r/sushi/"
+        "label": "Tokyo Sushi Academy: Professional training",
+        "url": "https://www.sushischool.jp/",
+        "level": "further"
       },
       {
-        "label": "Sushi (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Sushi"
+        "label": "World Sushi Cup: International championship",
+        "url": "https://worldsushicup.com/en/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25264,16 +26308,19 @@
     ],
     "resources": [
       {
-        "label": "Exploratorium: Candy-making stages",
-        "url": "https://annex.exploratorium.edu/cooking/candy/sugar-stages.html"
+        "label": "Exploratorium: Candy-making sugar stages",
+        "url": "https://annex.exploratorium.edu/cooking/candy/sugar-stages.html",
+        "level": "start"
       },
       {
-        "label": "r/candy",
-        "url": "https://www.reddit.com/r/candy/"
+        "label": "CIA: Peter Greweling (Chocolates and Confections)",
+        "url": "https://www.ciachef.edu/cia-bios/peter-greweling/",
+        "level": "further"
       },
       {
-        "label": "Candy making (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Candy_making"
+        "label": "PMCA: Confectionery association & short courses",
+        "url": "https://pmca.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25339,16 +26386,19 @@
     ],
     "resources": [
       {
-        "label": "Emily Post: Table setting guide",
-        "url": "https://emilypost.com/advice/table-setting-guides"
+        "label": "Emily Post: Table setting guides",
+        "url": "https://emilypost.com/advice/table-setting-guides",
+        "level": "start"
       },
       {
-        "label": "Table setting (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Table_setting"
+        "label": "Debrett's: Guide to table manners & setting",
+        "url": "https://debretts.com/a-practical-guide-to-table-manners/",
+        "level": "further"
       },
       {
-        "label": "r/InteriorDesign",
-        "url": "https://www.reddit.com/r/InteriorDesign/"
+        "label": "IWED Global: Introduction to tablescapes course",
+        "url": "https://iwedglobal.com/course/intro-to-table-decor",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25416,15 +26466,18 @@
     "resources": [
       {
         "label": "Escoffier: Building a tasting menu",
-        "url": "https://www.escoffier.edu/blog/culinary-arts/building-a-better-tasting-menu-for-special-events/"
+        "url": "https://www.escoffier.edu/blog/culinary-arts/building-a-better-tasting-menu-for-special-events/",
+        "level": "start"
       },
       {
-        "label": "Tasting menu (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Tasting_menu"
+        "label": "Scoolinary: Tasting menu design (Shaun Hergatt)",
+        "url": "https://www.scoolinary.com/courses/tasting-menu-design",
+        "level": "further"
       },
       {
-        "label": "r/AskCulinary",
-        "url": "https://www.reddit.com/r/AskCulinary/"
+        "label": "Modernist Cuisine: Culinary science reference",
+        "url": "https://modernistcuisine.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25491,16 +26544,19 @@
     ],
     "resources": [
       {
+        "label": "Urasenke: Introduction to Chado",
+        "url": "https://www.urasenke.or.jp/texte/about/chado/",
+        "level": "start"
+      },
+      {
         "label": "Just One Cookbook: How to make matcha",
-        "url": "https://www.justonecookbook.com/how-to-make-matcha-japanese-green-tea/"
+        "url": "https://www.justonecookbook.com/how-to-make-matcha-japanese-green-tea/",
+        "level": "further"
       },
       {
-        "label": "Japanese tea ceremony (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Japanese_tea_ceremony"
-      },
-      {
-        "label": "r/tea",
-        "url": "https://www.reddit.com/r/tea/"
+        "label": "Omotesenke: Official English site",
+        "url": "https://www.omotesenke.jp/english/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25568,15 +26624,18 @@
     "resources": [
       {
         "label": "NC State Extension: Vinegar making",
-        "url": "https://content.ces.ncsu.edu/vinegar-making"
+        "url": "https://content.ces.ncsu.edu/vinegar-making",
+        "level": "start"
       },
       {
-        "label": "r/fermentation",
-        "url": "https://www.reddit.com/r/fermentation/"
+        "label": "NCHFP: Pickling & vinegar acidity safety",
+        "url": "https://nchfp.uga.edu/how/pickle/general-information-pickling/general-information-on-pickling/",
+        "level": "further"
       },
       {
-        "label": "Vinegar (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Vinegar"
+        "label": "Consorzio Tutela: Traditional Balsamic DOP",
+        "url": "https://www.balsamicotradizionale.it/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25643,16 +26702,24 @@
     ],
     "resources": [
       {
+        "label": "Scotch Whisky Association: Tasting toolkit (PDF)",
+        "url": "https://www.scotch-whisky.org.uk/media/1714/swa-tasting-toolkit_2020.pdf",
+        "level": "start"
+      },
+      {
         "label": "Whisky Advocate: How to enjoy whisky",
-        "url": "https://whiskyadvocate.com/how-to-enjoy-whisky"
+        "url": "https://whiskyadvocate.com/how-to-enjoy-whisky",
+        "level": "start"
       },
       {
-        "label": "r/Scotch",
-        "url": "https://www.reddit.com/r/Scotch/"
+        "label": "Edinburgh Whisky Academy: Accredited courses",
+        "url": "https://www.edinburghwhiskyacademy.com/",
+        "level": "further"
       },
       {
-        "label": "Whisky (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Whisky"
+        "label": "WSET: Global drinks education & spirits",
+        "url": "https://www.wsetglobal.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25707,7 +26774,7 @@
       "wine",
       "patience"
     ],
-    "summary": "Transform grape concentrate, seasonal country fruit (ripe elderberry stripped from its stalks, plum, dandelion), or vineyard grapes into dry or off-dry wines by managing yeast nutrition, tannins, acidity, and patience. Keep every cold-side tool thoroughly sanitized, track gravity with a hydrometer, and never cork wine while active fermentation continues.",
+    "summary": "Transform grape concentrate, seasonal country fruit (ripe elderberry thoroughly stripped from stalks and cooked before fermenting, plum, dandelion), or vineyard grapes into dry or off-dry wines by managing yeast nutrition, tannins, acidity, and patience. Keep every cold-side tool thoroughly sanitized, track gravity with a hydrometer, and never cork wine while active fermentation continues.",
     "firstTenMinutes": [
       "Pick a clean 4L glass-jug recipe (fruit wine or starter grape kit) rather than committing to 23L on day one.",
       "Sanitize your demijohn, siphon, bung, and airlock thoroughly with no-rinse sanitizer.",
@@ -25721,15 +26788,18 @@
     "resources": [
       {
         "label": "WineMaker: Making your first wine",
-        "url": "https://winemakermag.com/technique/making-your-first-wine"
+        "url": "https://winemakermag.com/technique/making-your-first-wine",
+        "level": "start"
       },
       {
-        "label": "r/winemaking",
-        "url": "https://www.reddit.com/r/winemaking/"
+        "label": "Penn State Extension: Winemaking as a hobby",
+        "url": "https://extension.psu.edu/winemaking-as-a-hobby",
+        "level": "further"
       },
       {
-        "label": "Winemaking (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Winemaking"
+        "label": "UC Davis CPE: Winemaking programs",
+        "url": "https://cpe.ucdavis.edu/winemaking",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25797,15 +26867,18 @@
     "resources": [
       {
         "label": "Wine Folly: How to taste wine",
-        "url": "https://winefolly.com/tips/how-to-taste-wine/"
+        "url": "https://winefolly.com/tips/how-to-taste-wine/",
+        "level": "start"
       },
       {
-        "label": "r/wine",
-        "url": "https://www.reddit.com/r/wine/"
+        "label": "American Wine Society: Wine community",
+        "url": "https://americanwinesociety.org/",
+        "level": "further"
       },
       {
-        "label": "Wine tasting (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Wine_tasting"
+        "label": "Court of Master Sommeliers: Certification",
+        "url": "https://courtofmastersommeliers.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25882,11 +26955,18 @@
     "resources": [
       {
         "label": "The Woks of Life: How to stir-fry",
-        "url": "https://thewoksoflife.com/how-to-make-stir-fry/"
+        "url": "https://thewoksoflife.com/how-to-make-stir-fry/",
+        "level": "start"
       },
       {
-        "label": "Wok (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Wok"
+        "label": "Grace Young: The stir-fry guru & books",
+        "url": "https://graceyoung.com/",
+        "level": "further"
+      },
+      {
+        "label": "School of Wok: Cookery school & classes",
+        "url": "https://schoolofwok.co.uk/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -27299,15 +28379,23 @@
     "resources": [
       {
         "label": "The Perfume Society: Finding a new fragrance",
-        "url": "https://perfumesociety.org/3-simples-steps-to-finding-a-new-favourite-fragrance/"
+        "url": "https://perfumesociety.org/3-simples-steps-to-finding-a-new-favourite-fragrance/",
+        "level": "start"
       },
       {
-        "label": "Parfumo",
-        "url": "https://www.parfumo.com/"
+        "label": "Parfumo: Fragrance database & community",
+        "url": "https://www.parfumo.com/",
+        "level": "further"
       },
       {
-        "label": "r/fragrance",
-        "url": "https://www.reddit.com/r/fragrance/"
+        "label": "Institute for Art and Olfaction: Education & awards",
+        "url": "https://artandolfaction.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "L'Osmothèque: International perfume archive",
+        "url": "https://www.osmotheque.fr/en/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -28880,15 +29968,18 @@
     "resources": [
       {
         "label": "MR PORTER: Keeping your sneakers clean",
-        "url": "https://www.mrporter.com/en-gb/journal/fashion/how-to-keep-your-sneakers-clean-757314"
+        "url": "https://www.mrporter.com/en-gb/journal/fashion/how-to-keep-your-sneakers-clean-757314",
+        "level": "start"
       },
       {
-        "label": "Sneaker collecting (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Sneaker_collecting"
+        "label": "Sneaker Freaker: Culture & release archive",
+        "url": "https://www.sneakerfreaker.com/",
+        "level": "further"
       },
       {
-        "label": "r/Sneakers",
-        "url": "https://www.reddit.com/r/Sneakers/"
+        "label": "Christie's: Collector sneakers & auctions",
+        "url": "https://www.christies.com/en/categories/collectables-and-pop-culture/sneakers",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -29978,16 +31069,19 @@
     ],
     "resources": [
       {
-        "label": "RSC Education — Making Bath Bombs",
-        "url": "https://edu.rsc.org/primary-science/making-bath-bombs/4011691.article"
+        "label": "RSC Education: Making bath bombs",
+        "url": "https://edu.rsc.org/primary-science/making-bath-bombs/4011691.article",
+        "level": "start"
       },
       {
-        "label": "Bath bomb (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Bath_bomb"
+        "label": "Humblebee & Me: Bath & shower formulation",
+        "url": "https://www.humblebeeandme.com/homemade-skin-care-recipes/how-to-make-bath-shower-stuff/",
+        "level": "further"
       },
       {
-        "label": "r/BathBomb",
-        "url": "https://www.reddit.com/r/BathBomb/"
+        "label": "IFRA: Fragrance ingredient safety standards",
+        "url": "https://ifrafragrance.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -30202,16 +31296,19 @@
     ],
     "resources": [
       {
-        "label": "Bullet Journal: official site (Ryder Carroll)",
-        "url": "https://bulletjournal.com/"
+        "label": "Bullet Journal: Official site (Ryder Carroll)",
+        "url": "https://bulletjournal.com/",
+        "level": "start"
       },
       {
-        "label": "r/bulletjournal",
-        "url": "https://www.reddit.com/r/bulletjournal/"
+        "label": "Bullet Journal: The Bullet Journal Method book",
+        "url": "https://bulletjournal.com/pages/book",
+        "level": "further"
       },
       {
-        "label": "r/BasicBulletJournals",
-        "url": "https://www.reddit.com/r/BasicBulletJournals/"
+        "label": "Bullet Journal: Future log (Alastair Method)",
+        "url": "https://bulletjournal.com/blogs/bulletjournalist/future-log-the-alastair-method",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -30268,9 +31365,9 @@
       "gifts",
       "craft"
     ],
-    "summary": "Melt soy, beeswax, or coconut wax, blend measured fragrance oils, wick-center jars, and cure for clean, even burns. Tip: Start with recycled containers from around your home—old jars, teacups, and tins work great! Safety: never leave melting wax unattended, keep a lid handy (never water) for wax fires, and check vessels are heat-safe. Watch CandleScience or Pro Candle Supply tutorials; communities include r/candlemaking, r/Candles, r/luxurycandles, and r/goosecreekcandles.",
+    "summary": "Melt soy, beeswax, or coconut wax, blend measured fragrance oils, wick-center jars, and cure for clean, even burns. Tip: Start with metal candle tins or purpose-made, annealed candle-safe glass vessels—avoid recycled food jars, teacups, or unverified thrift glassware, which can crack or shatter from thermal shock. Safety: never leave melting wax unattended, and keep a lid handy (never water) for wax fires.",
     "firstTenMinutes": [
-      "Check heat-safe recycled jars, wipe them dry, and secure cotton wicks dead-center with wick stickers.",
+      "Inspect purpose-made, annealed candle-safe jars or metal tins (not food jars or teacups), wipe dry, and secure cotton wicks dead-center with wick stickers.",
       "Set up a double boiler (pouring pitcher in simmering water), keep a thermometer handy, and never leave heating wax unattended.",
       "Weigh wax flakes by vessel volume and keep fragrance load around 6–8% for balanced hot throw."
     ],
@@ -30279,16 +31376,19 @@
     ],
     "resources": [
       {
-        "label": "CandleScience — How to Make a Candle",
-        "url": "https://www.candlescience.com/learning/how-to-make-a-candle/"
+        "label": "CandleScience: How to make a candle",
+        "url": "https://www.candlescience.com/learning/how-to-make-a-candle/",
+        "level": "start"
       },
       {
-        "label": "r/candlemaking",
-        "url": "https://www.reddit.com/r/candlemaking/"
+        "label": "CandleScience: Learning center & guides",
+        "url": "https://www.candlescience.com/learning/",
+        "level": "further"
       },
       {
-        "label": "History of candle making (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/History_of_candle_making"
+        "label": "National Candle Association: Safety standards",
+        "url": "https://candles.org/understanding-safety-standards/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -30300,14 +31400,14 @@
     "costBreakdown": {
       "startup": "€30–45",
       "monthly": "€10–25",
-      "note": "Recycled jars cut startup cost sharply; wax and tested fragrance oils are the main ongoing expense."
+      "note": "Reusable metal tins or purpose-made annealed candle vessels keep startup costs modest and safe; wax and tested fragrance oils are the main ongoing expense."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Commercial wax melters and bulk glass vessel pallets"
       ],
       "starter": [
-        "1 kg soy wax, pre-tabbed cotton wicks, wick centering bar, pouring pitcher, digital thermometer, and thrift jars"
+        "1 kg soy wax, pre-tabbed cotton wicks, wick centering bar, pouring pitcher, digital thermometer, and metal tins or annealed candle jars"
       ],
       "upgrade": [
         "Precision 0.1g gram scale, heat gun for smoothing tops, and sample wick sizing kit"
@@ -31075,16 +32175,19 @@
     ],
     "resources": [
       {
-        "label": "Formula Botanica: Easy formulations for beginners",
-        "url": "https://formulabotanica.com/easy-cosmetic-formulations/"
+        "label": "Formula Botanica: Easy beginner formulations",
+        "url": "https://formulabotanica.com/easy-cosmetic-formulations/",
+        "level": "start"
       },
       {
-        "label": "r/DIYBeauty",
-        "url": "https://www.reddit.com/r/DIYBeauty/"
+        "label": "Formula Botanica: Cosmetic formulation school",
+        "url": "https://formulabotanica.com/",
+        "level": "further"
       },
       {
-        "label": "Skin care (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Skin_care"
+        "label": "Formula Botanica: Legal & safety compliance",
+        "url": "https://formulabotanica.com/start-your-natural-organic-skincare-business-step-4/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -31583,16 +32686,19 @@
     ],
     "resources": [
       {
-        "label": "Sarah Raven: Arranging cut flowers",
-        "url": "https://www.sarahraven.com/blogs/advice/the-basics-of-arranging-cut-flowers"
+        "label": "Sarah Raven: Arranging cut flowers basics",
+        "url": "https://www.sarahraven.com/blogs/advice/the-basics-of-arranging-cut-flowers",
+        "level": "start"
       },
       {
-        "label": "Floral design (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Floral_design"
+        "label": "NAFAS: National Association of Flower Arrangement Societies",
+        "url": "https://www.nafas.org.uk/",
+        "level": "further"
       },
       {
-        "label": "r/florists",
-        "url": "https://www.reddit.com/r/florists/"
+        "label": "AIFD: Online floral design courses",
+        "url": "https://aifd.org/online-education/course-descriptions/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -31894,16 +33000,24 @@
     ],
     "resources": [
       {
-        "label": "L'Oréal Paris: Classic French braid",
-        "url": "https://www.lorealparisusa.com/beauty-magazine/hair-style/braid-hairstyles/how-to-french-braid"
+        "label": "Hair.com (L'Oréal): How to braid hair",
+        "url": "https://www.hair.com/how-to-braid-hair.html",
+        "level": "start"
       },
       {
-        "label": "Braid (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Braid"
+        "label": "L'Oréal Paris: Classic French braid guide",
+        "url": "https://www.lorealparisusa.com/beauty-magazine/hair-style/braid-hairstyles/how-to-french-braid",
+        "level": "start"
       },
       {
-        "label": "r/braids",
-        "url": "https://www.reddit.com/r/braids/"
+        "label": "Cengage: Milady Natural Hair Care & Braiding",
+        "url": "https://www.cengage.com/c/milady-standard-natural-hair-care-braiding-1e-bailey-da-costa/9781133693680",
+        "level": "further"
+      },
+      {
+        "label": "Marie Claire: Competition braiding and hair artistry",
+        "url": "https://www.marieclaire.com/beauty/a35615449/black-hair-braiding-style-competitions/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -34360,20 +35474,24 @@
     ],
     "resources": [
       {
-        "label": "Soap Queen: Beginner's cold process guide",
-        "url": "https://soapqueen.com/bath-and-body-tutorials/cold-process-soap/free-beginners-guide-to-soapmaking-cold-process/"
+        "label": "Soap Queen: Beginner cold-process guide",
+        "url": "https://soapqueen.com/bath-and-body-tutorials/cold-process-soap/free-beginners-guide-to-soapmaking-cold-process/",
+        "level": "start"
       },
       {
-        "label": "Soap Queen: Lye safety",
-        "url": "https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/back-to-basics-lye-safety-guide/"
+        "label": "Soap Queen: Lye safety guide",
+        "url": "https://soapqueen.com/bath-and-body-tutorials/tips-and-tricks/back-to-basics-lye-safety-guide/",
+        "level": "start"
       },
       {
-        "label": "r/soapmaking",
-        "url": "https://www.reddit.com/r/soapmaking/"
+        "label": "SoapCalc: Lye & fatty-acid calculator",
+        "url": "https://soapcalc.net/",
+        "level": "further"
       },
       {
-        "label": "Soap (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Soap"
+        "label": "Classic Bells: Dual-lye & advanced soap science",
+        "url": "https://classicbells.com/soap/soapyStuff.asp",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35233,15 +36351,18 @@
     "resources": [
       {
         "label": "RHS: How to make a wreath",
-        "url": "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-club/how-to-make-a-wreath"
+        "url": "https://www.rhs.org.uk/education-learning/school-gardening/resources/gardening-club/how-to-make-a-wreath",
+        "level": "start"
       },
       {
-        "label": "Wreath (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Wreath"
+        "label": "RHS: Christmas wreaths DIY guide",
+        "url": "https://www.rhs.org.uk/plants/types/conifers/christmas-wreaths",
+        "level": "further"
       },
       {
-        "label": "r/WreathMaking",
-        "url": "https://www.reddit.com/r/WreathMaking/"
+        "label": "British Academy of Floral Art: Training",
+        "url": "https://www.academyoffloralart.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35938,16 +37059,19 @@
     ],
     "resources": [
       {
-        "label": "Consumer Reports — Expert Detailing Secrets for a Cleaner Car",
-        "url": "https://www.consumerreports.org/cars/car-maintenance/secrets-to-a-cleaner-car-a8868483543/"
+        "label": "Consumer Reports: Car detailing basics",
+        "url": "https://www.consumerreports.org/cars/car-maintenance/secrets-to-a-cleaner-car-a8868483543/",
+        "level": "start"
       },
       {
-        "label": "r/AutoDetailing",
-        "url": "https://www.reddit.com/r/AutoDetailing/"
+        "label": "AMMO NYC: Detailing training & systems",
+        "url": "https://ammonyc.com/",
+        "level": "further"
       },
       {
-        "label": "Auto detailing (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Auto_detailing"
+        "label": "IDA: International Detailing Association certification",
+        "url": "https://the-ida.com/page/Certification",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -41168,7 +42292,7 @@
     "firstTenMinutes": [
       "Trace the three-part nitrogen loop: fish -> nitrifying bacteria -> plants -> filtered water.",
       "Read up on the safest beginner pairing: goldfish or small hardy fish with basil, mint, and lettuce.",
-      "Measure a flat spot near power and sunlight (or room for a simple LED grow bar)."
+      "Measure a flat spot near sunlight (or LED grow bar) and a GFCI/RCD-protected outlet; plan drip loops on every cord and mount power strips well above water level."
     ],
     "gear": [
       "Fish tank + submersible pump & siphon plumbing",
@@ -41177,16 +42301,19 @@
     ],
     "resources": [
       {
-        "label": "UA Cooperative Extension — Aquaponics Basics: How Fish, Plants, and Microbes Work Together",
-        "url": "https://extension.arizona.edu/publication/aquaponics-basics-how-fish-plants-and-microbes-work-together"
+        "label": "UA Extension: Aquaponics basics",
+        "url": "https://extension.arizona.edu/publication/aquaponics-basics-how-fish-plants-and-microbes-work-together",
+        "level": "start"
       },
       {
-        "label": "Aquaponics (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Aquaponics"
+        "label": "The Aquaponics Association: Community hub",
+        "url": "https://aquaponicsassociation.org/",
+        "level": "further"
       },
       {
-        "label": "r/aquaponics",
-        "url": "https://www.reddit.com/r/aquaponics/"
+        "label": "UVI Aquaculture: Aquaponic systems research",
+        "url": "https://www.uvi.edu/research/agricultural-experiment-station/aquaculture-home/aquaponic-systems/index.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -41641,16 +42768,19 @@
     ],
     "resources": [
       {
-        "label": "RSPCA — How to Care for Your Pet Bird",
-        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds"
+        "label": "RSPCA: How to care for your pet bird",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+        "level": "start"
       },
       {
-        "label": "Aviculture (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Aviculture"
+        "label": "Association of Avian Veterinarians: Care hub",
+        "url": "https://www.aav.org/",
+        "level": "further"
       },
       {
-        "label": "r/budgies",
-        "url": "https://www.reddit.com/r/budgies/"
+        "label": "IAATE: Avian trainers & educators",
+        "url": "https://iaate.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42414,16 +43544,24 @@
     ],
     "resources": [
       {
-        "label": "Cats Protection — How to Clicker Train a Cat",
-        "url": "https://www.cats.org.uk/cats-blog/tips-for-clicker-training-cat"
+        "label": "Cats Protection: Clicker training a cat",
+        "url": "https://www.cats.org.uk/cats-blog/tips-for-clicker-training-cat",
+        "level": "start"
       },
       {
-        "label": "Cat training (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Cat_training"
+        "label": "Karen Pryor Clicker Training: Positive reinforcement",
+        "url": "https://clickertraining.com/",
+        "level": "further"
       },
       {
-        "label": "r/CatTraining",
-        "url": "https://www.reddit.com/r/CatTraining/"
+        "label": "International Cat Care: Behaviour & welfare",
+        "url": "https://icatcare.org/",
+        "level": "further"
+      },
+      {
+        "label": "IAABC: Animal behavior consultants",
+        "url": "https://iaabc.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42577,16 +43715,28 @@
     ],
     "resources": [
       {
-        "label": "US EPA — Composting At Home",
-        "url": "https://www.epa.gov/recycle/composting-home"
+        "label": "US EPA: Composting at home",
+        "url": "https://www.epa.gov/recycle/composting-home",
+        "level": "start"
+      },
+      {
+        "label": "Rodale Press: The Rodale Book of Composting",
+        "url": "https://www.penguinrandomhouse.com/books/592256/the-rodale-book-of-composting-newly-revised-and-updated-by-edited-by-grace-gershuny-and-deborah-l-martin/",
+        "level": "further"
+      },
+      {
+        "label": "Cornell CWMI: Compost science and engineering",
+        "url": "https://compost.css.cornell.edu/science.html",
+        "level": "advanced"
+      },
+      {
+        "label": "US Composting Council: STA Certified Compost",
+        "url": "https://www.compostingcouncil.org/page/STAFoundation",
+        "level": "advanced"
       },
       {
         "label": "r/composting",
         "url": "https://www.reddit.com/r/composting/"
-      },
-      {
-        "label": "Compost (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Compost"
       }
     ],
     "related": [
@@ -42888,11 +44038,18 @@
     "resources": [
       {
         "label": "American Kennel Club: Dog grooming at home",
-        "url": "https://www.akc.org/expert-advice/health/how-to-groom-a-dog/"
+        "url": "https://www.akc.org/expert-advice/health/how-to-groom-a-dog/",
+        "level": "start"
       },
       {
-        "label": "Dog grooming (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Dog_grooming"
+        "label": "British Dog Groomers' Association (PIF)",
+        "url": "https://petfederation.co.uk/british-dog-groomers-association/",
+        "level": "further"
+      },
+      {
+        "label": "NDGAA: Certified Master Groomer program",
+        "url": "https://nationaldoggroomers.com/ncmgprogram",
+        "level": "advanced"
       },
       {
         "label": "r/doggrooming",
@@ -43108,12 +44265,19 @@
     ],
     "resources": [
       {
-        "label": "RSPCA: Caring for ducks and geese",
-        "url": "https://www.rspca.org.uk/adviceandwelfare/farm/farmanimals/ducksandgeese/care"
+        "label": "RSPCA: Caring for pet ducks and geese",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/farm/farmanimals/ducksandgeese/care",
+        "level": "start"
       },
       {
-        "label": "Domestic duck (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Domestic_duck"
+        "label": "Storey Publishing: Guide to Raising Ducks",
+        "url": "https://www.hachettebookgroup.com/titles/dave-holderread/storeys-guide-to-raising-ducks-2nd-edition/9781603427456/",
+        "level": "further"
+      },
+      {
+        "label": "British Waterfowl Association",
+        "url": "https://www.waterfowl.org.uk/",
+        "level": "advanced"
       },
       {
         "label": "r/BACKYARDDUCKS",
@@ -43147,7 +44311,7 @@
     "nextSteps": [
       "Week 2: Keep ducklings/young birds on waterfowl-safe feed with proper niacin to protect legs.",
       "Week 3: Set water bowls over a gravel/slate splash pad to stop muddy trenching.",
-      "Week 4: Compost dirty duck bedding — it cools faster and makes prized garden fertilizer."
+      "Week 4: Hot-compost dirty duck bedding to kill pathogens before using it on food crops (or wait 90–120 days before harvest)."
     ]
   },
   {
@@ -43426,23 +44590,22 @@
     "resources": [
       {
         "label": "Aquarium Co-Op: Setting up your first tank",
-        "url": "https://www.aquariumcoop.com/blogs/aquarium/how-to-set-up-a-fish-tank"
+        "url": "https://www.aquariumcoop.com/blogs/aquarium/how-to-set-up-a-fish-tank",
+        "level": "start"
+      },
+      {
+        "label": "Seriously Fish: Species database",
+        "url": "https://www.seriouslyfish.com/",
+        "level": "further"
+      },
+      {
+        "label": "IAPLC: Aquatic Plants Layout Contest",
+        "url": "https://iaplc.com/e/about/",
+        "level": "advanced"
       },
       {
         "label": "r/Aquariums",
         "url": "https://www.reddit.com/r/Aquariums/"
-      },
-      {
-        "label": "r/fishkeeping",
-        "url": "https://www.reddit.com/r/fishkeeping/"
-      },
-      {
-        "label": "r/bettafish",
-        "url": "https://www.reddit.com/r/bettafish/"
-      },
-      {
-        "label": "r/Goldfish",
-        "url": "https://www.reddit.com/r/Goldfish/"
       }
     ],
     "related": [
@@ -43749,12 +44912,19 @@
     ],
     "resources": [
       {
-        "label": "RHS — How to grow apples",
-        "url": "https://www.rhs.org.uk/fruit/apples/grow-your-own"
+        "label": "RHS: How to grow apples",
+        "url": "https://www.rhs.org.uk/fruit/apples/grow-your-own",
+        "level": "start"
       },
       {
-        "label": "Orchard (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Orchard"
+        "label": "RHS: Starting an espalier",
+        "url": "https://www.rhs.org.uk/fruit/apples/starting-an-espalier",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Extension: Bench grafting",
+        "url": "https://extension.psu.edu/fruit-tree-propagation-bench-grafting",
+        "level": "advanced"
       },
       {
         "label": "r/BackyardOrchard",
@@ -44264,12 +45434,24 @@
     ],
     "resources": [
       {
-        "label": "RHS — How to grow grapes",
-        "url": "https://www.rhs.org.uk/fruit/grapes/grow-your-own"
+        "label": "RHS: How to grow grapes",
+        "url": "https://www.rhs.org.uk/fruit/grapes/grow-your-own",
+        "level": "start"
       },
       {
-        "label": "Viticulture (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Viticulture"
+        "label": "UMN Extension: Growing grapes at home",
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-grapes-in-the-home-garden",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Extension: Cane and spur pruning",
+        "url": "https://extension.psu.edu/dormant-cane-and-spur-pruning-in-bunch-grape-vineyards",
+        "level": "advanced"
+      },
+      {
+        "label": "UC Davis: Viticulture grape growing",
+        "url": "https://wineserver.ucdavis.edu/viticulture-grape-growing-information",
+        "level": "advanced"
       },
       {
         "label": "r/viticulture",
@@ -44341,12 +45523,19 @@
     ],
     "resources": [
       {
-        "label": "RSPCA — Keeping Guinea Pigs As Pets",
-        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs"
+        "label": "RSPCA: Keeping guinea pigs as pets",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs",
+        "level": "start"
       },
       {
-        "label": "Guinea pig (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Guinea_pig"
+        "label": "Guinea Lynx: Care and medical reference",
+        "url": "https://www.guinealynx.info/",
+        "level": "further"
+      },
+      {
+        "label": "British Cavy Council: Breed standards",
+        "url": "https://www.britishcavycouncil.org.uk/Standards/standardLayout.shtml",
+        "level": "advanced"
       },
       {
         "label": "r/guineapigs",
@@ -44565,11 +45754,23 @@
     "resources": [
       {
         "label": "Mother Earth News: How to start homesteading",
-        "url": "https://www.motherearthnews.com/homesteading-and-livestock/self-reliance/how-to-start-homesteading-zm0z23amzawar/"
+        "url": "https://www.motherearthnews.com/homesteading-and-livestock/self-reliance/how-to-start-homesteading-zm0z23amzawar/",
+        "level": "start"
       },
       {
-        "label": "Homesteading (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Homesteading"
+        "label": "DK: The Self-Sufficient Life (John Seymour)",
+        "url": "https://www.penguinrandomhouse.com/books/356889/the-self-sufficient-life-and-how-to-live-it-by-john-seymour/",
+        "level": "further"
+      },
+      {
+        "label": "NCHFP: Home food preservation guides",
+        "url": "https://nchfp.uga.edu/",
+        "level": "advanced"
+      },
+      {
+        "label": "Penn State Extension: Home canning basics",
+        "url": "https://extension.psu.edu/lets-preserve-basics-of-home-canning",
+        "level": "advanced"
       },
       {
         "label": "r/homestead",
@@ -44642,15 +45843,27 @@
     "resources": [
       {
         "label": "RHS: How to grow houseplants",
-        "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide"
+        "url": "https://www.rhs.org.uk/plants/types/houseplants/growing-guide",
+        "level": "start"
+      },
+      {
+        "label": "ASPCA: Toxic and non-toxic plants",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants",
+        "level": "further"
+      },
+      {
+        "label": "Abrams: The New Plant Parent (Darryl Cheng)",
+        "url": "https://www.abramsbooks.com/product/new-plant-parent_9781419732393/",
+        "level": "further"
+      },
+      {
+        "label": "Abrams: The New Plant Collector (Darryl Cheng)",
+        "url": "https://www.abramsbooks.com/product/new-plant-collector_9781647006532/",
+        "level": "advanced"
       },
       {
         "label": "r/houseplants",
         "url": "https://www.reddit.com/r/houseplants/"
-      },
-      {
-        "label": "Houseplant (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Houseplant"
       }
     ],
     "related": [
@@ -44718,12 +45931,19 @@
     ],
     "resources": [
       {
-        "label": "University of Florida IFAS: Kratky lettuce",
-        "url": "https://ask.ifas.ufl.edu/publication/HS1488"
+        "label": "Oklahoma State Extension: Hydroponics",
+        "url": "https://extension.okstate.edu/fact-sheets/hydroponics",
+        "level": "start"
       },
       {
-        "label": "Hydroponics (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Hydroponics"
+        "label": "CRC Press: Hydroponic Food Production (Resh)",
+        "url": "https://www.routledge.com/Hydroponic-Food-Production-8th-Edition/Resh/p/book/9781003133254",
+        "level": "further"
+      },
+      {
+        "label": "Cornell CEA: Hydroponic crop guides",
+        "url": "https://cea.cals.cornell.edu/crops/",
+        "level": "advanced"
       },
       {
         "label": "r/Hydroponics",
@@ -44941,12 +46161,24 @@
     ],
     "resources": [
       {
-        "label": "RSPCA: Keeping chickens",
-        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens"
+        "label": "RSPCA: Keeping chickens as pets",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/chickens",
+        "level": "start"
       },
       {
-        "label": "Chicken keeping (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Chicken"
+        "label": "Storey Publishing: Guide to Raising Chickens",
+        "url": "https://www.hachettebookgroup.com/titles/gail-damerow/storeys-guide-to-raising-chickens-4th-edition/9781612129310/",
+        "level": "further"
+      },
+      {
+        "label": "CDC: Backyard poultry health and safety",
+        "url": "https://www.cdc.gov/healthy-pets/about/backyard-poultry.html",
+        "level": "further"
+      },
+      {
+        "label": "Poultry Club: British Poultry Standards",
+        "url": "https://www.poultryclub.org/resources/conservation/british-poultry-standards/",
+        "level": "advanced"
       },
       {
         "label": "r/BackYardChickens",
@@ -45091,12 +46323,24 @@
     ],
     "resources": [
       {
-        "label": "RHS: Lawn mowing guide",
-        "url": "https://www.rhs.org.uk/lawns/mowing"
+        "label": "Penn State Extension: Lawn management through the seasons",
+        "url": "https://extension.psu.edu/lawn-management-through-the-seasons",
+        "level": "start"
       },
       {
-        "label": "Lawn (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Lawn"
+        "label": "RHS: Lawn mowing guide",
+        "url": "https://www.rhs.org.uk/lawns/mowing",
+        "level": "start"
+      },
+      {
+        "label": "RHS: Lawn care in autumn",
+        "url": "https://www.rhs.org.uk/lawns/autumn-care",
+        "level": "further"
+      },
+      {
+        "label": "GMA: Grounds management training",
+        "url": "https://thegma.org.uk/learning/",
+        "level": "advanced"
       },
       {
         "label": "r/lawncare",
@@ -45388,12 +46632,24 @@
     ],
     "resources": [
       {
-        "label": "University of Maryland Extension: Growing microgreens",
-        "url": "https://extension.umd.edu/resource/growing-microgreens-and-baby-greens-indoors"
+        "label": "UMD Extension: Growing microgreens indoors",
+        "url": "https://extension.umd.edu/resource/growing-microgreens-and-baby-greens-indoors",
+        "level": "start"
       },
       {
-        "label": "Microgreen (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Microgreen"
+        "label": "Johnny's Selected Seeds: Microgreens library",
+        "url": "https://www.johnnyseeds.com/growers-library/vegetables/microgreens/microgreens-key-growing-information.html",
+        "level": "further"
+      },
+      {
+        "label": "Johnny's Selected Seeds: Year-round production",
+        "url": "https://www.johnnyseeds.com/growers-library/vegetables/microgreens/year-round-micro-greens-production.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Penn State Extension: Microgreens food safety",
+        "url": "https://extension.psu.edu/ensuring-food-safety-in-microgreens-production",
+        "level": "advanced"
       },
       {
         "label": "r/microgreens",
@@ -45613,11 +46869,18 @@
     "resources": [
       {
         "label": "RHS: Grow mushrooms at home",
-        "url": "https://www.rhs.org.uk/advice/hub-content/features/grow-mushrooms"
+        "url": "https://www.rhs.org.uk/advice/hub-content/features/grow-mushrooms",
+        "level": "start"
       },
       {
-        "label": "Fungiculture (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Fungiculture"
+        "label": "Ten Speed Press: Growing Gourmet and Medicinal Mushrooms",
+        "url": "https://www.penguinrandomhouse.com/books/197746/growing-gourmet-and-medicinal-mushrooms-by-paul-stamets/",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Extension: Mushroom production",
+        "url": "https://extension.psu.edu/forage-and-food-crops/mushrooms/production-and-harvesting",
+        "level": "advanced"
       },
       {
         "label": "r/MushroomGrowers",
@@ -46496,11 +47759,18 @@
     "resources": [
       {
         "label": "Poultry Extension: Raising Japanese quail",
-        "url": "https://poultry.extension.org/articles/poultry-management/raising-japanese-quail-in-small-and-backyard-flocks/"
+        "url": "https://poultry.extension.org/articles/poultry-management/raising-japanese-quail-in-small-and-backyard-flocks/",
+        "level": "start"
       },
       {
-        "label": "Japanese quail (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Japanese_quail"
+        "label": "MSU Extension: Feeding quail (PDF)",
+        "url": "https://www.poultry.msstate.edu/pdf/extension/feeding_quail.pdf",
+        "level": "further"
+      },
+      {
+        "label": "Penn State Extension: Bobwhite quail production",
+        "url": "https://extension.psu.edu/bobwhite-quail-production",
+        "level": "advanced"
       },
       {
         "label": "r/quails",
@@ -46572,16 +47842,24 @@
     ],
     "resources": [
       {
-        "label": "Rabbit Welfare Association: Five welfare needs",
-        "url": "https://rabbitwelfare.co.uk/5-welfare-needs/"
+        "label": "RWAF: Five welfare needs of rabbits",
+        "url": "https://rabbitwelfare.co.uk/5-welfare-needs/",
+        "level": "start"
       },
       {
-        "label": "RSPCA: Pet rabbits",
-        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits"
+        "label": "RSPCA: Pet rabbits care guide",
+        "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits",
+        "level": "start"
       },
       {
-        "label": "House rabbit (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Domestic_rabbit"
+        "label": "House Rabbit Society: Diet and nutrition",
+        "url": "https://rabbit.org/care/food-diet/",
+        "level": "further"
+      },
+      {
+        "label": "British Rabbit Council: Pedigree breeds",
+        "url": "https://thebritishrabbitcouncil.org/rabbit-breeds.php",
+        "level": "advanced"
       },
       {
         "label": "r/Rabbits",
@@ -46947,11 +48225,18 @@
     "resources": [
       {
         "label": "Seed Savers Exchange: Seed saving",
-        "url": "https://seedsavers.org/learn/seed-saving/"
+        "url": "https://seedsavers.org/learn/seed-saving/",
+        "level": "start"
       },
       {
-        "label": "Seed saving (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Seed_saving"
+        "label": "Organic Seed Alliance: Seed saving guide",
+        "url": "https://seedalliance.org/publications/seed-saving-guide/",
+        "level": "further"
+      },
+      {
+        "label": "Seed Savers Exchange: Isolation methods",
+        "url": "https://seedsavers.org/learn/isolation-methods/",
+        "level": "advanced"
       },
       {
         "label": "r/seedsaving",
@@ -47096,12 +48381,24 @@
     ],
     "resources": [
       {
-        "label": "RHS: How to grow strawberries",
-        "url": "https://www.rhs.org.uk/fruit/strawberries/grow-your-own"
+        "label": "RHS: Growing fruit",
+        "url": "https://www.rhs.org.uk/fruit",
+        "level": "start"
       },
       {
-        "label": "RHS — Growing Fruit",
-        "url": "https://www.rhs.org.uk/fruit"
+        "label": "RHS: How to grow strawberries",
+        "url": "https://www.rhs.org.uk/fruit/strawberries/grow-your-own",
+        "level": "start"
+      },
+      {
+        "label": "Cornell: Berry Diagnostic Tool",
+        "url": "https://blogs.cornell.edu/berrytool/",
+        "level": "further"
+      },
+      {
+        "label": "Cornell: Commercial berry tunnel guides",
+        "url": "https://blogs.cornell.edu/berries/productions/tunnel-production/production-guides/",
+        "level": "advanced"
       },
       {
         "label": "r/gardening",
@@ -47762,11 +49059,18 @@
     "resources": [
       {
         "label": "RHS: Vegetable growing basics",
-        "url": "https://www.rhs.org.uk/advice/beginners-guide/vegetable-basics"
+        "url": "https://www.rhs.org.uk/advice/beginners-guide/vegetable-basics",
+        "level": "start"
       },
       {
-        "label": "Vegetable farming (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Vegetable_farming"
+        "label": "Charles Dowding: No-dig advice",
+        "url": "https://charlesdowding.co.uk/blogs/no-dig-resources",
+        "level": "further"
+      },
+      {
+        "label": "Chelsea Green: The New Organic Grower",
+        "url": "https://www.chelseagreen.com/product/the-new-organic-grower-3rd-edition/",
+        "level": "advanced"
       },
       {
         "label": "r/vegetablegardening",
@@ -48206,11 +49510,23 @@
     "resources": [
       {
         "label": "RHS: Worm composting",
-        "url": "https://www.rhs.org.uk/soil-composts-mulches/worm-composting"
+        "url": "https://www.rhs.org.uk/soil-composts-mulches/worm-composting",
+        "level": "start"
       },
       {
-        "label": "Vermicompost (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Vermicompost"
+        "label": "Storey Publishing: Worms Eat My Garbage",
+        "url": "https://www.hachettebookgroup.com/titles/mary-appelhof/worms-eat-my-garbage-35th-anniversary-edition/9781612129471/",
+        "level": "further"
+      },
+      {
+        "label": "NC State Extension: Vermicomposting",
+        "url": "https://composting.ces.ncsu.edu/vermicomposting-2/",
+        "level": "further"
+      },
+      {
+        "label": "NC State Extension: Commercial vermiculture",
+        "url": "https://content.ces.ncsu.edu/raising-earthworms-successfully",
+        "level": "advanced"
       },
       {
         "label": "r/Vermiculture",
@@ -71470,11 +72786,28 @@
     "resources": [
       {
         "label": "British Red Cross: Learn first aid",
-        "url": "https://www.redcross.org.uk/first-aid/learn-first-aid"
+        "url": "https://www.redcross.org.uk/first-aid/learn-first-aid",
+        "level": "start"
       },
       {
         "label": "British Red Cross: First aid videos",
-        "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/videos"
+        "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/videos",
+        "level": "start"
+      },
+      {
+        "label": "St John Ambulance: First aid courses",
+        "url": "https://shop.sja.org.uk/pages/courses",
+        "level": "further"
+      },
+      {
+        "label": "Resuscitation Council UK: How to do CPR",
+        "url": "https://www.resus.org.uk/public-resource/how-do-cpr",
+        "level": "further"
+      },
+      {
+        "label": "Resuscitation Council UK: 2025 BLS guidelines",
+        "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -71541,11 +72874,28 @@
     "resources": [
       {
         "label": "MABS: How to budget",
-        "url": "https://mabs.ie/en/managing-money/how-to-budget/"
+        "url": "https://mabs.ie/en/managing-money/how-to-budget/",
+        "level": "start"
       },
       {
-        "label": "CCPC: How to make a budget",
-        "url": "https://www.ccpc.ie/manage-your-money/day-to-day-finances/budgeting-resources/building-your-personal-budget-plan"
+        "label": "CCPC: Building a personal budget",
+        "url": "https://www.ccpc.ie/manage-your-money/day-to-day-finances/budgeting-resources/building-your-personal-budget-plan",
+        "level": "start"
+      },
+      {
+        "label": "Khan Academy: Personal finance course",
+        "url": "https://www.khanacademy.org/college-careers-more/personal-finance",
+        "level": "further"
+      },
+      {
+        "label": "SEC Investor.gov: Asset allocation guide",
+        "url": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset",
+        "level": "advanced"
+      },
+      {
+        "label": "CFP Board: Financial planning process",
+        "url": "https://www.cfp.net/ethics/compliance-resources/2022/01/guide-to-the-financial-planning-process",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -71611,11 +72961,28 @@
     "resources": [
       {
         "label": "Which?: How to wash clothes",
-        "url": "https://www.which.co.uk/reviews/washing-machines/article/how-to-wash-clothes-asb9X1S4fV88"
+        "url": "https://www.which.co.uk/reviews/washing-machines/article/how-to-wash-clothes-asb9X1S4fV88",
+        "level": "start"
       },
       {
         "label": "GINETEX: Care symbols",
-        "url": "https://www.ginetex.net/GB/labelling/care-symbols.asp"
+        "url": "https://www.ginetex.net/GB/labelling/care-symbols.asp",
+        "level": "start"
+      },
+      {
+        "label": "DLI: Consumer garment care guide",
+        "url": "https://dlionline.org/garment-care/",
+        "level": "further"
+      },
+      {
+        "label": "DLI: Drycleaning & laundry courses",
+        "url": "https://dlionline.org/membership/knowledge/school-of-drycleaning-technology/",
+        "level": "advanced"
+      },
+      {
+        "label": "Guild of Cleaners & Launderers",
+        "url": "https://gcl.org.uk/",
+        "level": "advanced"
       }
     ],
     "related": [

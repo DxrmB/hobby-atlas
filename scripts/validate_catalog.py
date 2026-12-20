@@ -22,6 +22,9 @@ VALID_DOMAINS = {
 }
 # Domains where every hobby has a beginner guide; Reddit and Wikipedia do not count.
 GUIDE_COMPLETE_DOMAINS = {"Food, Home & Practical", "Physical & Dexterity"}
+# Domains where every hobby has all three guide levels.
+THREE_LEVEL_DOMAINS = {"Food, Home & Practical"}
+RESOURCE_LEVELS = ("start", "further", "advanced")
 NOT_A_GUIDE = re.compile(r"^https?://([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)/", re.I)
 VALID_SETTINGS = {"on-screen", "indoors", "outdoors", "hybrid"}
 VALID_SOCIAL = {"solo", "either", "group"}
@@ -104,6 +107,15 @@ def main():
             if u in seen_urls:
                 errors.append(f"{hid}: duplicate resource URL '{u}'")
             seen_urls.add(u)
+            if "level" in res:
+                if res["level"] not in RESOURCE_LEVELS:
+                    errors.append(f"{hid}: invalid resource level {res['level']!r}")
+                if NOT_A_GUIDE.match(u):
+                    errors.append(f"{hid}: Reddit and Wikipedia links cannot have a level: '{u}'")
+        if h.get("domain") in THREE_LEVEL_DOMAINS:
+            missing = [lv for lv in RESOURCE_LEVELS if not any(r.get("level") == lv for r in h.get("resources", []))]
+            if missing:
+                errors.append(f"{hid}: missing guide level(s): {', '.join(missing)}")
         if h.get("domain") in GUIDE_COMPLETE_DOMAINS and all(
             NOT_A_GUIDE.match(str(res.get("url", ""))) for res in h.get("resources", [])
         ):
