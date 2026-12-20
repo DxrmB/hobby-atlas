@@ -9998,8 +9998,29 @@
     ],
     "resources": [
       {
-        "label": "Animated Knots",
-        "url": "https://www.animatedknots.com/"
+        "label": "Animated Knots by Grog: step-by-step animated knot tutorials",
+        "url": "https://www.animatedknots.com/",
+        "level": "start"
+      },
+      {
+        "label": "International Guild of Knot Tyers: global knot-tying society and publications",
+        "url": "https://igkt.net/",
+        "level": "further"
+      },
+      {
+        "label": "Des Pawson MBE: knot-tying books and marlinespike guides",
+        "url": "https://despawson.com/books/",
+        "level": "further"
+      },
+      {
+        "label": "International Guild of Knot Tyers: showcase of members' ropework",
+        "url": "https://igkt.net/guild-resources/members-work",
+        "level": "advanced"
+      },
+      {
+        "label": "International Guild of Knot Tyers: Ashley 1986 knot board showcase",
+        "url": "https://igkt.net/guild-resources/ashley-1986-knot-board",
+        "level": "advanced"
       },
       {
         "label": "r/knots",
@@ -10072,8 +10093,29 @@
     ],
     "resources": [
       {
-        "label": "Origami Resource Center",
-        "url": "https://origami-resource-center.com/modular-origami/"
+        "label": "Origami Resource Center: modular origami guide and polyhedra diagrams",
+        "url": "https://origami-resource-center.com/modular-origami/",
+        "level": "start"
+      },
+      {
+        "label": "Meenakshi Mukerji (Origamee): modular origami diagrams and folding instructions",
+        "url": "https://origamee.net/modular-diagrams",
+        "level": "further"
+      },
+      {
+        "label": "OrigamiUSA: national society, conventions, and folding resources",
+        "url": "https://origamiusa.org/",
+        "level": "further"
+      },
+      {
+        "label": "Robert J. Lang (TED Talk): The math and magic of origami",
+        "url": "https://www.ted.com/talks/robert_lang_the_math_and_magic_of_origami",
+        "level": "advanced"
+      },
+      {
+        "label": "Erik Demaine (MIT OpenCourseWare): Geometric Folding Algorithms course",
+        "url": "https://ocw.mit.edu/courses/6-849-geometric-folding-algorithms-linkages-origami-polyhedra-fall-2012/",
+        "level": "advanced"
       },
       {
         "label": "r/origami",
@@ -10135,9 +10177,9 @@
       "quick",
       "offline"
     ],
-    "summary": "Move past playground darts into tuned dihedral angles, elevator trim tabs, and John Collins' world-record 'Suzanne' design.",
+    "summary": "Move past playground darts into tuned dihedral angles, elevator trim tabs, and John Collins' former world-record 'Suzanne' design.",
     "firstTenMinutes": [
-      "Fold the 'Suzanne' world-record plane from one A4 sheet (tutorial takes 4 mins).",
+      "Fold the 'Suzanne' former world-record plane from one A4 sheet (tutorial takes 4 mins).",
       "Test glide it softly—if it stalls up, bend the trailing edge slightly down; if it dives, slightly up.",
       "Measure distance improvements across 3 trim tweaks."
     ],
@@ -10146,8 +10188,29 @@
     ],
     "resources": [
       {
-        "label": "Fold'N Fly Database",
-        "url": "https://www.foldnfly.com/"
+        "label": "Fold 'N Fly: step-by-step paper airplane folding database",
+        "url": "https://www.foldnfly.com/",
+        "level": "start"
+      },
+      {
+        "label": "WIRED & John Collins: how world-record paper airplanes are folded and flown",
+        "url": "https://www.youtube.com/watch?v=3BNg4fDJC8A",
+        "level": "further"
+      },
+      {
+        "label": "Foldable Flight: original paper airplane designs and books",
+        "url": "https://www.foldableflight.com/",
+        "level": "further"
+      },
+      {
+        "label": "John Collins (Harvard GSD): aerodynamics and paper airplane design talk",
+        "url": "https://www.youtube.com/watch?v=C65URTP2qD8",
+        "level": "advanced"
+      },
+      {
+        "label": "Fold 'N Fly: Guinness World Record paper airplanes overview",
+        "url": "https://www.foldnfly.com/lounge/world-record-paper-airplanes.php",
+        "level": "advanced"
       },
       {
         "label": "r/PaperAirplanes",
@@ -10220,12 +10283,33 @@
     ],
     "resources": [
       {
-        "label": "r/lockpicking Wiki",
-        "url": "https://www.reddit.com/r/lockpicking/wiki/index/"
+        "label": "MIT Guide to Lock Picking: foundational pin-tumbler mechanics guide (PDF)",
+        "url": "https://lpubelts.com/resources/MITGuideToLockPicking-updated.pdf",
+        "level": "start"
       },
       {
-        "label": "LPU Belt Explorer",
-        "url": "https://lpubelts.com/"
+        "label": "Lockpickers United: LPU Belt Explorer lock difficulty rankings",
+        "url": "https://lpubelts.com/",
+        "level": "further"
+      },
+      {
+        "label": "TOOOL: Open Organisation of Lockpickers learning resources",
+        "url": "https://toool.us/learning-resources/",
+        "level": "further"
+      },
+      {
+        "label": "Deviant Ollam: conference presentations on lockpicking and access control",
+        "url": "https://deviating.net/lockpicking/presentations.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Marc Weber Tobias: Locks, Safes, and Security (2nd ed.) reference",
+        "url": "https://www.securitylaboratories.org/locks-safes-and-security-second-edition/",
+        "level": "advanced"
+      },
+      {
+        "label": "r/lockpicking Wiki",
+        "url": "https://www.reddit.com/r/lockpicking/wiki/index/"
       }
     ],
     "related": [
@@ -10292,8 +10376,34 @@
     ],
     "resources": [
       {
-        "label": "iFixit Guides",
-        "url": "https://www.ifixit.com/Guide"
+        "label": "iFixit: free step-by-step device repair manuals",
+        "url": "https://www.ifixit.com/Guide",
+        "level": "start"
+      },
+      {
+        "label": "iFixit: How to Use a Multimeter repair guide",
+        "url": "https://www.ifixit.com/Guide/How+To+Use+A+Multimeter/25632",
+        "level": "start"
+      },
+      {
+        "label": "Adrian's Digital Basement: practical electronics diagnostics and repair (YouTube)",
+        "url": "https://www.youtube.com/@AdriansDigitalBasement",
+        "level": "further"
+      },
+      {
+        "label": "Louis Rossmann: board-level repair and right-to-repair commentary (YouTube)",
+        "url": "https://www.youtube.com/@rossmanngroup",
+        "level": "further"
+      },
+      {
+        "label": "CuriousMarc: vintage electronics and Apollo-era hardware restoration (YouTube)",
+        "url": "https://www.youtube.com/@CuriousMarc",
+        "level": "advanced"
+      },
+      {
+        "label": "Applied Science: deep-dive experimental engineering and repair builds (YouTube)",
+        "url": "https://www.youtube.com/@AppliedScience",
+        "level": "advanced"
       },
       {
         "label": "r/consolerepair",
@@ -10330,7 +10440,7 @@
     "nextSteps": [
       "Week 2: Practice non-destructive clip prying using an old plastic card or guitar pick on a snap-fit gadget shell without gouging the seam.",
       "Week 3: Diagnose a real intermittent fault (sticky button, drifting thumbstick, or clogged charging port) and decide honestly whether to clean, replace the part, or stop.",
-      "Week 4: Check a dead cable, battery, or fuse using continuity mode on a borrowed or starter multimeter—or plan your first no-solder battery swap."
+      "Week 4: Check an unpowered cable or fuse using continuity mode (never on a live circuit or battery) and check battery charge using DC voltage mode on a borrowed or starter multimeter—or plan your first no-solder battery swap."
     ]
   },
   {
@@ -10366,6 +10476,36 @@
       "Needle & thread (~€2)"
     ],
     "resources": [
+      {
+        "label": "Upcycle Stitches: How to Start Sashiko beginner's guide",
+        "url": "https://upcyclestitches.com/sashiko/",
+        "level": "start"
+      },
+      {
+        "label": "Sashiko Story: Japanese (Sashiko) Running Stitch tutorial (YouTube)",
+        "url": "https://www.youtube.com/watch?v=ieQMsRRJf8o",
+        "level": "start"
+      },
+      {
+        "label": "Celia Pym: textile artist specializing in visible darning and mending",
+        "url": "https://celiapym.com/",
+        "level": "further"
+      },
+      {
+        "label": "Sashiko Story: Top 5 Basic Sashiko Tips (YouTube)",
+        "url": "https://youtu.be/H464u4q_JGk",
+        "level": "further"
+      },
+      {
+        "label": "Celia Pym: Mending and Anatomy exhibition showcase",
+        "url": "https://celiapym.com/work/mending-and-anatomy/",
+        "level": "advanced"
+      },
+      {
+        "label": "Upcycle Stitches: handmade sashiko jackets and textile artwork showcase",
+        "url": "https://upcyclestitches.com/sashiko-artwork/",
+        "level": "advanced"
+      },
       {
         "label": "r/Visiblemending",
         "url": "https://www.reddit.com/r/Visiblemending/"
@@ -10404,7 +10544,7 @@
     "firstMilestone": "Close a ripped seam invisibly using a ladder stitch and reinforce one loose button with a proper thread shank so it stands firmly off the fabric.",
     "nextSteps": [
       "Week 2: Practice a running-stitch Sashiko patch on a frayed jean knee or elbow—pin scrap denim behind the hole and lock edges cleanly with neat evenly spaced rows.",
-      "Week 3: Learn Scotch darning or weave-darning over a small hole in a worn sock or sweater using a lightbulb or small glass as a makeshift darning egg.",
+      "Week 3: Learn Scotch darning or weave-darning over a small hole in a worn sock or sweater using a wooden darning egg, tennis ball, or sturdy cup/jar (avoid thin glass lightbulbs, which can shatter under pressure, and CFLs contain mercury).",
       "Week 4: Repair a high-stress item like a backpack strap or pocket corner using a tight backstitch bar tack and contrast thread so the reinforcement becomes a feature."
     ]
   },
@@ -10440,6 +10580,36 @@
       "€5 hank of paracord & scissors"
     ],
     "resources": [
+      {
+        "label": "Paracord Planet: step-by-step paracord photo tutorials",
+        "url": "https://www.paracordplanet.com/photo-tutorials/",
+        "level": "start"
+      },
+      {
+        "label": "Animated Knots by Grog: Monkey's Fist knot animation",
+        "url": "https://www.animatedknots.com/monkeys-fist-knot",
+        "level": "start"
+      },
+      {
+        "label": "The Weavers of Eternity Paracord: weave tutorials and techniques (YouTube)",
+        "url": "https://www.youtube.com/@TheWeaversofEternity",
+        "level": "further"
+      },
+      {
+        "label": "BoredParacord: paracord builds and project tutorials (YouTube)",
+        "url": "https://www.youtube.com/@BoredParacord",
+        "level": "further"
+      },
+      {
+        "label": "International Guild of Knot Tyers: members' decorative ropework showcase",
+        "url": "https://igkt.net/guild-resources/members-work",
+        "level": "advanced"
+      },
+      {
+        "label": "International Guild of Knot Tyers: Frayed Knot Arts decorative knotting gallery",
+        "url": "https://igkt.net/guild-resources/knot-galleries/frayed-knot-arts-website",
+        "level": "advanced"
+      },
       {
         "label": "r/paracord",
         "url": "https://www.reddit.com/r/paracord/"
@@ -10512,8 +10682,29 @@
     ],
     "resources": [
       {
-        "label": "Sea Lemon DIY",
-        "url": "https://www.youtube.com/c/SeaLemonDIY"
+        "label": "Sea Lemon: beginner DIY bookbinding tutorials (YouTube)",
+        "url": "https://www.youtube.com/c/SeaLemonDIY",
+        "level": "start"
+      },
+      {
+        "label": "DAS Bookbinding: traditional bookbinding video tutorial index",
+        "url": "https://dasbookbinding.com/youtube/",
+        "level": "further"
+      },
+      {
+        "label": "Society of Bookbinders: educational resources and reading lists",
+        "url": "https://www.societyofbookbinders.com/pages/resources",
+        "level": "further"
+      },
+      {
+        "label": "Guild of Book Workers: fine bookbinding exhibition gallery",
+        "url": "https://guildofbookworkers.org/gallery",
+        "level": "advanced"
+      },
+      {
+        "label": "DAS Bookbinding: traditional structural bookbinding deep dives (YouTube)",
+        "url": "https://www.youtube.com/@DASBookbinding",
+        "level": "advanced"
       },
       {
         "label": "r/bookbinding",
@@ -10586,8 +10777,29 @@
     ],
     "resources": [
       {
-        "label": "Canon Creative Park (Free)",
-        "url": "https://creativepark.canon/"
+        "label": "Canon Creative Park: free printable papercraft templates with instructions",
+        "url": "https://creativepark.canon/",
+        "level": "start"
+      },
+      {
+        "label": "Ninjatoes: free papercraft templates and build tips",
+        "url": "https://ninjatoes.com/",
+        "level": "further"
+      },
+      {
+        "label": "Paper-Replika: free scale papercraft kits and build logs",
+        "url": "https://www.paper-replika.com/",
+        "level": "further"
+      },
+      {
+        "label": "Modelik: complex historical scale card models and kits",
+        "url": "https://modelik.pl/",
+        "level": "advanced"
+      },
+      {
+        "label": "Paper-Replika: detailed Star Wars scale card model showcase",
+        "url": "https://www.paper-replika.com/index.php/star-wars",
+        "level": "advanced"
       },
       {
         "label": "r/papercraft",
@@ -10660,8 +10872,34 @@
     ],
     "resources": [
       {
-        "label": "FreeCAD",
-        "url": "https://www.freecad.org/"
+        "label": "All3DP: FreeCAD beginner tutorial for 3D printing in 8 steps",
+        "url": "https://all3dp.com/2/freecad-tutorial-3d-printing/",
+        "level": "start"
+      },
+      {
+        "label": "Onshape: free official self-paced CAD Learning Center",
+        "url": "https://learn.onshape.com/",
+        "level": "start"
+      },
+      {
+        "label": "FreeCAD: open-source parametric 3D modeler",
+        "url": "https://www.freecad.org/",
+        "level": "further"
+      },
+      {
+        "label": "MangoJelly Solutions: structured FreeCAD video courses (YouTube)",
+        "url": "https://www.youtube.com/@MangoJellySolutions",
+        "level": "further"
+      },
+      {
+        "label": "FreeCAD: advanced CAD workbenches and feature showcase",
+        "url": "https://www.freecad.org/features/",
+        "level": "advanced"
+      },
+      {
+        "label": "Teaching Tech: practical parametric CAD and 3D-printing engineering (YouTube)",
+        "url": "https://www.youtube.com/@TeachingTech",
+        "level": "advanced"
       },
       {
         "label": "r/FreeCAD",
@@ -10735,12 +10973,38 @@
     ],
     "resources": [
       {
-        "label": "r/soldering",
-        "url": "https://www.reddit.com/r/soldering/"
+        "label": "Adafruit Learning System: Guide to Excellent Soldering",
+        "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering",
+        "level": "start"
       },
       {
-        "label": "Adafruit Learn: Soldering",
-        "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering"
+        "label": "SparkFun: How to Solder through-hole beginner tutorial",
+        "url": "https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering",
+        "level": "start"
+      },
+      {
+        "label": "EEVblog: Soldering Tutorial Part 1 - Tools (YouTube)",
+        "url": "https://www.youtube.com/watch?v=J5Sb21qbpEQ",
+        "level": "further"
+      },
+      {
+        "label": "UK Health and Safety Executive: controlling rosin-based solder flux fume risks",
+        "url": "https://www.hse.gov.uk/pubns/indg249.htm",
+        "level": "further"
+      },
+      {
+        "label": "PACE Worldwide: Basic Soldering Lesson 1 - Solder & Flux (YouTube)",
+        "url": "https://www.youtube.com/watch?v=vIT4ra6Mo0s",
+        "level": "advanced"
+      },
+      {
+        "label": "Adafruit Learning System: common soldering problems and joint inspection",
+        "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering/common-problems",
+        "level": "advanced"
+      },
+      {
+        "label": "r/soldering",
+        "url": "https://www.reddit.com/r/soldering/"
       }
     ],
     "related": [
@@ -10759,7 +11023,7 @@
         "Hot-air rework stations and €150 pro irons"
       ],
       "starter": [
-        "Basic temperature-controlled iron (~€25), lead-free/rosin solder, and a €5 blink kit"
+        "Basic temperature-controlled iron (~€25), rosin-core solder (lead-free or leaded), safety glasses, good ventilation, and a €5 blink kit (wash hands after handling solder)"
       ],
       "upgrade": [
         "Brass tip cleaner, flush cutters, solder wick, and a small fume extractor fan"
@@ -10805,6 +11069,36 @@
       "Carving knife + basswood blocks + cut glove (~€25)"
     ],
     "resources": [
+      {
+        "label": "Woodcarving Illustrated: beginner carving guides and projects",
+        "url": "https://woodcarvingillustrated.com/category/get-started-carving/",
+        "level": "start"
+      },
+      {
+        "label": "Doug Linker: beginner basswood whittling tutorials (YouTube)",
+        "url": "https://www.youtube.com/@douglinker",
+        "level": "start"
+      },
+      {
+        "label": "Woodcarving Illustrated: magazine archive, tips, and techniques",
+        "url": "https://woodcarvingillustrated.com/",
+        "level": "further"
+      },
+      {
+        "label": "Woodcarving Academy: instructional woodcarving lessons (YouTube)",
+        "url": "https://www.youtube.com/@WoodcarvingAcademy",
+        "level": "further"
+      },
+      {
+        "label": "Woodcarving Illustrated: artist gallery showcase",
+        "url": "https://woodcarvingillustrated.com/category/artist-gallery/",
+        "level": "advanced"
+      },
+      {
+        "label": "Mary May: classical and architectural master woodcarving",
+        "url": "https://marymaycarving.com/",
+        "level": "advanced"
+      },
       {
         "label": "r/whittling",
         "url": "https://www.reddit.com/r/whittling/"
@@ -10877,6 +11171,31 @@
     ],
     "resources": [
       {
+        "label": "Gunpla 101: Start Here beginner building guide",
+        "url": "https://www.gunpla101.com/start-here/",
+        "level": "start"
+      },
+      {
+        "label": "Bandai Hobby: Entry Grade no-tool snap-fit Gunpla line",
+        "url": "https://global.bandai-hobby.net/en-us/brand/entry_grade_g/",
+        "level": "start"
+      },
+      {
+        "label": "Gunpla 101: panel lining, sanding, and painting tutorials",
+        "url": "https://www.gunpla101.com/category/tutorials/",
+        "level": "further"
+      },
+      {
+        "label": "ZakuAurelius: Gunpla kit reviews and build guides (YouTube)",
+        "url": "https://www.youtube.com/@ZakuAurelius",
+        "level": "further"
+      },
+      {
+        "label": "Saint-ism: completed custom-painted Gunpla gallery",
+        "url": "https://www.saint-ism.com/category/gunpla/completed-kits/",
+        "level": "advanced"
+      },
+      {
         "label": "r/Gunpla",
         "url": "https://www.reddit.com/r/Gunpla/"
       },
@@ -10948,8 +11267,34 @@
     ],
     "resources": [
       {
-        "label": "QMK Firmware Docs",
-        "url": "https://docs.qmk.fm/"
+        "label": "Switch and Click: beginner's guide to building a custom mechanical keyboard",
+        "url": "https://switchandclick.com/how-to-build-a-keyboard/",
+        "level": "start"
+      },
+      {
+        "label": "QMK Firmware: official new-user firmware tutorial",
+        "url": "https://docs.qmk.fm/newbs",
+        "level": "start"
+      },
+      {
+        "label": "QMK Firmware: official open-source keyboard firmware documentation",
+        "url": "https://docs.qmk.fm/",
+        "level": "further"
+      },
+      {
+        "label": "MechKBGuide: switches, mods, and mechanical keyboard guide",
+        "url": "https://mechkbguide.com/",
+        "level": "further"
+      },
+      {
+        "label": "ThereminGoat: deep-dive Cherry MX Brown switch analysis and teardown",
+        "url": "https://www.theremingoat.com/blog/cherry-mx-brown-switch-review",
+        "level": "advanced"
+      },
+      {
+        "label": "Chyrosran22: vintage mechanical keyboard restorations and technical deep dives (YouTube)",
+        "url": "https://www.youtube.com/@Chyrosran22",
+        "level": "advanced"
       },
       {
         "label": "r/MechanicalKeyboards",
@@ -11018,6 +11363,31 @@
       "Eraser/lino block, carving gouge, ink pad (~€15)"
     ],
     "resources": [
+      {
+        "label": "Jackson's Art: linocut carving techniques for beginners",
+        "url": "https://www.jacksonsart.com/blog/2023/05/24/linocut-carving-techniques-for-beginners/",
+        "level": "start"
+      },
+      {
+        "label": "Handprinted UK: step-by-step reduction linocut guide",
+        "url": "https://handprinted.co.uk/blogs/blog/reduction-lino-cut-1",
+        "level": "start"
+      },
+      {
+        "label": "Tate: linocut art term guide and technique overview",
+        "url": "https://www.tate.org.uk/art/art-terms/l/linocut",
+        "level": "further"
+      },
+      {
+        "label": "Laura Boswell: printmaking tutorials and studio logs (YouTube)",
+        "url": "https://www.youtube.com/@LauraBoswellPrintmaker",
+        "level": "further"
+      },
+      {
+        "label": "Tate: Pablo Picasso reduction linocut (1958) exhibition entry",
+        "url": "https://www.tate.org.uk/art/artworks/picasso-portrait-of-a-woman-after-cranach-the-younger-p11368",
+        "level": "advanced"
+      },
       {
         "label": "r/printmaking",
         "url": "https://www.reddit.com/r/printmaking/"
@@ -11090,8 +11460,29 @@
     ],
     "resources": [
       {
-        "label": "SerpaDesign Tutorials",
-        "url": "https://www.youtube.com/@SerpaDesign"
+        "label": "Terrarium Tribe: closed terrarium setup, plants, and care guide",
+        "url": "https://terrariumtribe.com/closed-terrarium/",
+        "level": "start"
+      },
+      {
+        "label": "SerpaDesign: closed terrarium and bioactive build tutorials (YouTube)",
+        "url": "https://www.youtube.com/@SerpaDesign",
+        "level": "start"
+      },
+      {
+        "label": "Terrarium Tribe: bioactive terrariums and microfauna guide",
+        "url": "https://terrariumtribe.com/bioactive-terrarium/",
+        "level": "further"
+      },
+      {
+        "label": "Terrarium Designs: long-form terrarium build tutorials (YouTube)",
+        "url": "https://www.youtube.com/@TerrariumDesigns",
+        "level": "further"
+      },
+      {
+        "label": "Terrarium Tribe: long-term sealed ecosystem case studies (incl. David Latimer)",
+        "url": "https://terrariumtribe.com/how-long-do-terrariums-last/",
+        "level": "advanced"
       },
       {
         "label": "r/terrariums",
@@ -11165,6 +11556,26 @@
     ],
     "resources": [
       {
+        "label": "Weaver Leather Supply: beginner leathercraft learning hub",
+        "url": "https://www.weaverleathersupply.com/pages/learn",
+        "level": "start"
+      },
+      {
+        "label": "Weaver Leather Supply: building a beginner leather tool kit",
+        "url": "https://www.weaverleathersupply.com/pages/building-a-beginner-leather-tool-kit",
+        "level": "start"
+      },
+      {
+        "label": "Corter Leather: practical leathercraft tutorials and patterns (YouTube)",
+        "url": "https://www.youtube.com/@Corter",
+        "level": "further"
+      },
+      {
+        "label": "Armitage Leather: traditional hand-stitched leathercraft deep dives (YouTube)",
+        "url": "https://www.youtube.com/@ArmitageLeather",
+        "level": "advanced"
+      },
+      {
         "label": "r/Leathercraft",
         "url": "https://www.reddit.com/r/Leathercraft/"
       },
@@ -11236,6 +11647,36 @@
     ],
     "resources": [
       {
+        "label": "Watch Repair Tutorials: step-by-step mechanical watch servicing (YouTube)",
+        "url": "https://www.youtube.com/@WatchRepairTutorials",
+        "level": "start"
+      },
+      {
+        "label": "Horological Society of New York: public watchmaking classes",
+        "url": "https://hs-ny.org/nyc-education",
+        "level": "start"
+      },
+      {
+        "label": "Wristwatch Revival: mechanical watch disassembly and restoration (YouTube)",
+        "url": "https://www.youtube.com/@WristwatchRevival",
+        "level": "further"
+      },
+      {
+        "label": "Chronoglide: professional watchmaking academy tutorials (YouTube)",
+        "url": "https://www.youtube.com/@Chronoglide",
+        "level": "further"
+      },
+      {
+        "label": "Roger W. Smith: bespoke handmade mechanical watch showcase",
+        "url": "https://rwsmithwatches.com/watches",
+        "level": "advanced"
+      },
+      {
+        "label": "Roger W. Smith: master watchmaking studio films (YouTube)",
+        "url": "https://www.youtube.com/user/rwsmithwatches",
+        "level": "advanced"
+      },
+      {
         "label": "r/watchmaking",
         "url": "https://www.reddit.com/r/watchmaking/"
       },
@@ -11300,7 +11741,7 @@
     "summary": "Every part of a bicycle is visible, logical, and satisfying to tune—mastering derailleur indexing, brake alignment, and puncture repair in minutes.",
     "firstTenMinutes": [
       "Watch Park Tool's crystal-clear rear derailleur adjustment video.",
-      "Flip your bike (or hang it) and practice dialing crisp shifting with the barrel adjuster.",
+      "Hang or securely support your bike (avoid flipping it upside-down when possible, as it can scratch handlebars/grips and damage the saddle) and practice dialing crisp shifting with the barrel adjuster.",
       "Learn to remove a tire and patch an inner tube cleanly in under 5 minutes."
     ],
     "gear": [
@@ -11308,8 +11749,34 @@
     ],
     "resources": [
       {
-        "label": "Park Tool Repair Help",
-        "url": "https://www.parktool.com/en-int/blog/repair-help"
+        "label": "Park Tool: step-by-step bicycle repair help library",
+        "url": "https://www.parktool.com/en-int/blog/repair-help",
+        "level": "start"
+      },
+      {
+        "label": "Park Tool: rear derailleur adjustment guide",
+        "url": "https://www.parktool.com/en-int/blog/repair-help/rear-derailleur-adjustment",
+        "level": "start"
+      },
+      {
+        "label": "Sheldon Brown: classic bicycle repair technical articles",
+        "url": "https://www.sheldonbrown.com/repairs.html",
+        "level": "further"
+      },
+      {
+        "label": "Park Tool: video repair tutorials (YouTube)",
+        "url": "https://www.youtube.com/@parktool",
+        "level": "further"
+      },
+      {
+        "label": "Sheldon Brown: complete guide to bicycle wheelbuilding",
+        "url": "https://www.sheldonbrown.com/wheelbuild.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Sheldon Brown (Jobst Brandt): working on a bicycle upside-down",
+        "url": "https://www.sheldonbrown.com/brandt/upside-down.html",
+        "level": "advanced"
       },
       {
         "label": "r/bikewrench",
@@ -11378,6 +11845,26 @@
       "Entry detector & pinpointer (~€180+, check local law)"
     ],
     "resources": [
+      {
+        "label": "National Council for Metal Detecting: beginner's guide to metal detecting",
+        "url": "https://www.ncmd.co.uk/beginners-guide/",
+        "level": "start"
+      },
+      {
+        "label": "National Council for Metal Detecting: Code of Conduct",
+        "url": "https://www.ncmd.co.uk/code-of-conduct/",
+        "level": "further"
+      },
+      {
+        "label": "National Museum of Ireland: the law on metal detecting in Ireland",
+        "url": "https://www.museum.ie/en-IE/Collections-Research/The-Law-on-Metal-Detecting-in-Ireland",
+        "level": "further"
+      },
+      {
+        "label": "Portable Antiquities Scheme: database of recorded archaeological finds",
+        "url": "https://finds.org.uk/database",
+        "level": "advanced"
+      },
       {
         "label": "r/metaldetecting",
         "url": "https://www.reddit.com/r/metaldetecting/"
@@ -16947,6 +17434,36 @@
     ],
     "resources": [
       {
+        "label": "The Army Painter: beginner miniature painting guides",
+        "url": "https://thearmypainter.com/blogs/explore/tagged/get-started",
+        "level": "start"
+      },
+      {
+        "label": "The Army Painter: core miniature painting tips from the factory team",
+        "url": "https://thearmypainter.com/blogs/explore/miniature-painting-tips-from-the-army-painter-factory-team",
+        "level": "start"
+      },
+      {
+        "label": "Vince Venturella: Hobby Cheating miniature painting series (YouTube)",
+        "url": "https://www.youtube.com/@VinceVenturella",
+        "level": "further"
+      },
+      {
+        "label": "Miniac: miniature painting techniques and reviews (YouTube)",
+        "url": "https://www.youtube.com/@Miniac",
+        "level": "further"
+      },
+      {
+        "label": "Warhammer Community: Golden Demon 2025 winners gallery (SPIEL Essen)",
+        "url": "https://www.warhammer-community.com/en-gb/articles/n4tadgwz/golden-demon-2025-winners-at-spiel-essen-revealed/",
+        "level": "advanced"
+      },
+      {
+        "label": "Duncan Rhodes Painting Academy: Painting Masters showcase gallery",
+        "url": "https://www.duncanrhodes.com/sir-coates-painting-masters/painting-masters-gallery/",
+        "level": "advanced"
+      },
+      {
         "label": "r/minipainting",
         "url": "https://www.reddit.com/r/minipainting/"
       },
@@ -17017,6 +17534,31 @@
       "€3 crochet hook + €4 ball of yarn"
     ],
     "resources": [
+      {
+        "label": "Bella Coco Crochet: free step-by-step beginner guide",
+        "url": "https://blog.bellacococrochet.com/how-to-crochet/",
+        "level": "start"
+      },
+      {
+        "label": "Crochet Guild of America: Learn to Crochet guide",
+        "url": "https://crochet.org/learn-to-crochet/",
+        "level": "start"
+      },
+      {
+        "label": "Craft Yarn Council: standardized crochet chart symbols",
+        "url": "https://www.craftyarncouncil.com/standards/crochet-chart-symbols",
+        "level": "further"
+      },
+      {
+        "label": "TL Yarn Crafts: modern crochet tutorials and patterns (YouTube)",
+        "url": "https://www.youtube.com/@TLYarnCrafts",
+        "level": "further"
+      },
+      {
+        "label": "Crochet Guild of America: design challenge winners showcase",
+        "url": "https://crochet.org/challenge-winners/",
+        "level": "advanced"
+      },
       {
         "label": "r/crochet",
         "url": "https://www.reddit.com/r/crochet/"
@@ -21900,8 +22442,44 @@
     ],
     "resources": [
       {
-        "label": "EXARC",
-        "url": "https://exarc.net/"
+        "label": "Butser Ancient Farm: free learning resources on ancient crafts and buildings",
+        "url": "https://www.butserancientfarm.co.uk/learning/resources",
+        "level": "start"
+      },
+      {
+        "label": "Butser Ancient Farm: reconstructed buildings and archaeological experiments",
+        "url": "https://www.butserancientfarm.co.uk/buildings-and-experiments",
+        "level": "start"
+      },
+      {
+        "label": "EXARC: experimental archaeology network and open-access journal",
+        "url": "https://exarc.net/",
+        "level": "further"
+      },
+      {
+        "label": "EXARC Journal: peer-reviewed experimental archaeology archive",
+        "url": "https://exarc.net/journal/issues-overview",
+        "level": "further"
+      },
+      {
+        "label": "Primitive Technology: raw-material ancient craft reconstructions (YouTube)",
+        "url": "https://www.youtube.com/@primitivetechnology9550",
+        "level": "further"
+      },
+      {
+        "label": "EXARC Journal: The Making of Roman Metal Ink Pen Nibs (2024)",
+        "url": "https://exarc.net/issue-2024-1/at/making-roman-metal-ink-pen-nibs",
+        "level": "advanced"
+      },
+      {
+        "label": "EXARC Journal: Butser Ancient Farm Horton Neolithic Building report (2024)",
+        "url": "https://exarc.net/issue-2024-1/aoam/butser-ancient-farm-horton-neolithic-building-its-construction-and-significance-interpretation",
+        "level": "advanced"
+      },
+      {
+        "label": "Sagnlandet Lejre: archaeological research and development reports",
+        "url": "https://sagnlandet.dk/en/blog/category/research-development/",
+        "level": "advanced"
       },
       {
         "label": "Experimental Archaeology (Wikipedia)",
@@ -23886,12 +24464,38 @@
     ],
     "resources": [
       {
-        "label": "Sundial (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Sundial"
+        "label": "North American Sundial Society: printable cut-out sundials for beginners",
+        "url": "https://www.sundials.org/education/cut-out-sundials",
+        "level": "start"
       },
       {
-        "label": "British Sundial Society",
-        "url": "https://www.sundialsoc.org.uk/"
+        "label": "North American Sundial Society: sundial construction guide",
+        "url": "https://www.sundials.org/education/sundial-construction",
+        "level": "start"
+      },
+      {
+        "label": "British Sundial Society: UK sundial society and resources",
+        "url": "https://www.sundialsoc.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "British Sundial Society: Making Sundials guides and templates",
+        "url": "https://sundialsoc.org.uk/making-sundials/",
+        "level": "further"
+      },
+      {
+        "label": "British Sundial Society: sundial equations and longitude calculations",
+        "url": "https://sundialsoc.org.uk/making-sundials/equations-and-calculations/",
+        "level": "advanced"
+      },
+      {
+        "label": "North American Sundial Society (Kevin Karney): Equation of Time technical guide",
+        "url": "https://www.sundials.org/education/equation-of-time-kevin-karney",
+        "level": "advanced"
+      },
+      {
+        "label": "Sundial (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sundial"
       }
     ],
     "related": [
@@ -23920,7 +24524,7 @@
       ]
     },
     "typicalWeek": "1× 30–45m layout/building session, plus quick 2m shadow checks on sunny days",
-    "firstMilestone": "Cut a horizontal cardboard sundial matching your exact latitude, align it to true north, and read solar time within 10 minutes of your clock (after accounting for DST).",
+    "firstMilestone": "Cut a horizontal cardboard sundial matching your exact latitude, align it to true north, and read solar time within 10 minutes of your clock (after accounting for longitude offset from your time zone meridian, the Equation of Time, and DST).",
     "nextSteps": [
       "Week 2: Compute every hour-line angle cleanly using tan(θ) = sin(φ) × tan(15° × h) and re-draw a cleaner full-day dial plate with half-hour ticks.",
       "Week 3: Align your gnomon against true local solar noon (not magnetic compass north!) and measure the offset between your dial and standard clock time due to longitude.",
@@ -25299,8 +25903,39 @@
         "url": "https://en.wikipedia.org/wiki/Repair_Caf%C3%A9"
       },
       {
-        "label": "iFixit Repair Guides",
-        "url": "https://www.ifixit.com/"
+        "label": "The Restart Project (Restarters Wiki): The Absolute Basics of Repair",
+        "url": "https://wiki.restarters.net/The_Absolute_Basics",
+        "level": "start"
+      },
+      {
+        "label": "iFixit: How To Use A Multimeter",
+        "url": "https://www.ifixit.com/Guide/How+To+Use+A+Multimeter/25632",
+        "level": "start"
+      },
+      {
+        "label": "iFixit: The Free Repair Manual",
+        "url": "https://www.ifixit.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Restart Project (Restarters Wiki): Diagnosing Faults",
+        "url": "https://wiki.restarters.net/Diagnosing_faults",
+        "level": "further"
+      },
+      {
+        "label": "The Restart Project (Restarters Wiki): Restarter Safety Guidelines",
+        "url": "https://wiki.restarters.net/Restarter_Safety_Guidelines",
+        "level": "further"
+      },
+      {
+        "label": "iFixit: Gadget Teardowns",
+        "url": "https://www.ifixit.com/Teardown",
+        "level": "advanced"
+      },
+      {
+        "label": "Spectruss (interview with Kyle Wiens, iFixit): How iFixit Built The World’s Biggest Repair Library",
+        "url": "https://www.youtube.com/watch?v=4XyKzpH4fRU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -32551,6 +33186,36 @@
       {
         "label": "r/Diecast",
         "url": "https://www.reddit.com/r/Diecast/"
+      },
+      {
+        "label": "The Model Car Vault: 5 Tips for Diecast Collecting",
+        "url": "https://www.youtube.com/watch?v=CvIW61FV1gg",
+        "level": "start"
+      },
+      {
+        "label": "Furiously Collecting: Hot Wheels Custom Wheel Swaps Tutorial",
+        "url": "https://www.youtube.com/watch?v=ateM8U_0lVI",
+        "level": "start"
+      },
+      {
+        "label": "Lamley Group: 1:64 Die-Cast News, Reviews & Showcases",
+        "url": "https://lamleygroup.com/",
+        "level": "further"
+      },
+      {
+        "label": "Orange Track Diecast: Hot Wheels Collector Community & Database",
+        "url": "https://orangetrackdiecast.com/",
+        "level": "further"
+      },
+      {
+        "label": "Jakarta Diecast Project: RedBull Lamborghini Huracan Custom Hot Wheels Build",
+        "url": "https://www.youtube.com/watch?v=jZ5EjcVXufA",
+        "level": "advanced"
+      },
+      {
+        "label": "Honest Diecast: The Levels of 1/64 Diecast Car Collecting",
+        "url": "https://www.youtube.com/watch?v=KlHB5PILqeg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -34083,6 +34748,31 @@
       {
         "label": "r/DIYfragrance",
         "url": "https://www.reddit.com/r/DIYfragrance/"
+      },
+      {
+        "label": "Sam Macer: How to Make Perfume — Full Perfumery Course (2024)",
+        "url": "https://www.youtube.com/watch?v=V-bWm2FnVk4",
+        "level": "start"
+      },
+      {
+        "label": "The Perfumer's Apprentice: Perfumer's Corner Learning Hub",
+        "url": "https://shop.perfumersapprentice.com/t-PerfumersCorner.aspx",
+        "level": "further"
+      },
+      {
+        "label": "International Fragrance Association (IFRA): Standards Library",
+        "url": "https://ifrafragrance.org/standards-library",
+        "level": "further"
+      },
+      {
+        "label": "Fraterworks: Raw Materials for Perfumers",
+        "url": "https://fraterworks.com/",
+        "level": "further"
+      },
+      {
+        "label": "JJ Colbourne (Effluvium): In-Depth Interview with Master Perfumer Christophe Laudamiel",
+        "url": "https://www.youtube.com/watch?v=emdQ6tLL1W0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -34113,7 +34803,7 @@
       ]
     },
     "typicalWeek": "1–2 focused bench sessions weighing small 1–5g trials plus daily blotter dry-down checks",
-    "firstMilestone": "Blend a balanced 3-note accord (top + heart + base), dilute safely to 10–15%, macerate for two weeks, and log its hourly shifts",
+    "firstMilestone": "Blend a balanced 3-note accord (top + heart + base), dilute to 10–15% in perfumer's alcohol for blotter testing (check individual IFRA limits such as 0.4% max for expressed bergamot before skin wear), macerate for two weeks, and log its hourly shifts",
     "nextSteps": [
       "Week 2: Work strictly by weight (grams), never by drops, so every promising trial is repeatable.",
       "Week 3: Create one simple 'skeleton' accord (e.g., bergamot + hedione + Iso E Super) and tweak one ratio at a time.",
@@ -35195,11 +35885,37 @@
     "resources": [
       {
         "label": "Typewriter Database",
-        "url": "https://typewriterdatabase.com/"
+        "url": "https://typewriterdatabase.com/",
+        "level": "further"
       },
       {
         "label": "r/typewriters",
         "url": "https://www.reddit.com/r/typewriters/"
+      },
+      {
+        "label": "Richard Polt (Xavier University): Basic Typewriter Restoration",
+        "url": "https://site.xavier.edu/polt/typewriters/tw-restoration.html",
+        "level": "start"
+      },
+      {
+        "label": "Bryan Sherwood: How to Use a Typewriter",
+        "url": "https://www.youtube.com/watch?v=FkUXn5bOwzk",
+        "level": "start"
+      },
+      {
+        "label": "Richard Polt (Xavier University): The Classic Typewriter Page",
+        "url": "https://site.xavier.edu/polt/typewriters/",
+        "level": "further"
+      },
+      {
+        "label": "W. W. Norton & Company: The Typewriter Revolution by Richard Polt",
+        "url": "https://wwnorton.com/books/9781581573114",
+        "level": "further"
+      },
+      {
+        "label": "Joe Van Cleave: Typewriter Repair Bible Overview (Ep. 67)",
+        "url": "https://www.youtube.com/watch?v=kH5pZ7zjFf8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35273,12 +35989,37 @@
     ],
     "resources": [
       {
-        "label": "Camera-wiki.org",
+        "label": "Camera-wiki.org - The free camera encyclopedia",
         "url": "https://camera-wiki.org/"
       },
       {
         "label": "r/AnalogCommunity",
         "url": "https://www.reddit.com/r/AnalogCommunity/"
+      },
+      {
+        "label": "Project 3635: Buying a Second-Hand Film Camera — How to Check It",
+        "url": "https://www.youtube.com/watch?v=TnZX53z9PdQ",
+        "level": "start"
+      },
+      {
+        "label": "Allan Hazle: Buying Used Film Cameras — What to Check For",
+        "url": "https://www.youtube.com/watch?v=0uetVFb6X5M",
+        "level": "start"
+      },
+      {
+        "label": "Mike Butkus: Free Camera Instruction Manuals Archive",
+        "url": "https://www.butkus.org/chinon/",
+        "level": "further"
+      },
+      {
+        "label": "Mike Eckman: Classic Film Camera Reviews & History",
+        "url": "https://www.mikeeckman.com/",
+        "level": "further"
+      },
+      {
+        "label": "Chris Sherlock: Making Special Tools for Camera Repair",
+        "url": "https://www.youtube.com/watch?v=qsfmNlb2AW8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35352,12 +36093,43 @@
     ],
     "resources": [
       {
-        "label": "Radiomuseum.org",
-        "url": "https://www.radiomuseum.org/"
+        "label": "Radiomuseum.org: Antique Radio Archive & Schematics",
+        "url": "https://www.radiomuseum.org/",
+        "level": "further"
       },
       {
         "label": "r/VintageRadios",
         "url": "https://www.reddit.com/r/VintageRadios/"
+      },
+      {
+        "label": "Phil's Old Radios (Phil Nelson): Beginner's Corner",
+        "url": "https://antiqueradio.org/begin.htm",
+        "level": "start"
+      },
+      {
+        "label": "Phil's Old Radios (Phil Nelson): First Steps in Restoration",
+        "url": "https://antiqueradio.org/FirstStepsInRestoration.htm",
+        "level": "start"
+      },
+      {
+        "label": "Phil's Old Radios (Phil Nelson): Improving Safety and Reliability of AA5 Radios",
+        "url": "https://antiqueradio.org/safety.htm",
+        "level": "further"
+      },
+      {
+        "label": "Phil's Old Radios (Phil Nelson): Powering Your Radio Safely with a Dim-Bulb Tester",
+        "url": "https://antiqueradio.org/dimbulb.htm",
+        "level": "further"
+      },
+      {
+        "label": "Mr Carlson's Lab: Tech Tips Tuesday — Isolation Transformer and Variac Safety",
+        "url": "https://www.youtube.com/watch?v=XBsQ3sZ45Fk",
+        "level": "advanced"
+      },
+      {
+        "label": "Mr Carlson's Lab: Full Tube Radio Restoration — Hammarlund HQ-120",
+        "url": "https://www.youtube.com/watch?v=J31nVC0ms0w",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35516,6 +36288,31 @@
       {
         "label": "r/Watches",
         "url": "https://www.reddit.com/r/Watches/"
+      },
+      {
+        "label": "Hodinkee: Watch 101",
+        "url": "https://www.hodinkee.com/watch101",
+        "level": "start"
+      },
+      {
+        "label": "Teddy Baldassarre: 8 Things You Need to Know About Watches — Crash Course",
+        "url": "https://www.youtube.com/watch?v=PFjYt66h_i4",
+        "level": "start"
+      },
+      {
+        "label": "Teddy Baldassarre: 75 Watch Terms You Need to Know",
+        "url": "https://www.youtube.com/watch?v=PHis9l8cJks",
+        "level": "further"
+      },
+      {
+        "label": "Grand Prix d'Horlogerie de Genève (GPHG)",
+        "url": "https://www.gphg.org/en",
+        "level": "advanced"
+      },
+      {
+        "label": "Hodinkee: Talking Watches 2 With John Mayer",
+        "url": "https://www.youtube.com/watch?v=YrXaGFCij1A",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35698,6 +36495,31 @@
       {
         "label": "Tote bag (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tote_bag"
+      },
+      {
+        "label": "Sew Sweetness: How to Make a Craft Bag",
+        "url": "https://www.youtube.com/watch?v=j2XX1EWRgBs",
+        "level": "start"
+      },
+      {
+        "label": "Sotak Handmade: Shorten a Nylon Zipper & Add Fabric Tabs",
+        "url": "https://www.youtube.com/watch?v=vTcwf2awmJE",
+        "level": "further"
+      },
+      {
+        "label": "Noodlehead (Anna Graham): Modern Bag & Accessory Patterns",
+        "url": "https://noodle-head.com/",
+        "level": "further"
+      },
+      {
+        "label": "Sotak Handmade (Svetlana Sotak): Bag Making PDF Patterns",
+        "url": "https://sotakhandmade.com/",
+        "level": "further"
+      },
+      {
+        "label": "Jess OklaRoots: Sewing the ByAnnie Leader of the Pack Backpack (Full Build)",
+        "url": "https://www.youtube.com/watch?v=0G59Szr7eQc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35764,8 +36586,9 @@
     ],
     "resources": [
       {
-        "label": "The Basketmakers' Association — Basketmaking",
-        "url": "https://basketmakersassociation.org.uk/about/basketmaking/"
+        "label": "The Basketmakers' Association: About Basketmaking",
+        "url": "https://basketmakersassociation.org.uk/about/basketmaking/",
+        "level": "further"
       },
       {
         "label": "Basket weaving (Wikipedia)",
@@ -35774,6 +36597,21 @@
       {
         "label": "r/BasketWeaving",
         "url": "https://www.reddit.com/r/BasketWeaving/"
+      },
+      {
+        "label": "Musgrove Willows: How to Weave a Round Willow Basket — Part 1: The Base",
+        "url": "https://www.youtube.com/watch?v=iaPbg3C3lLE",
+        "level": "start"
+      },
+      {
+        "label": "National Basketry Organization (US)",
+        "url": "https://nationalbasketry.org/",
+        "level": "further"
+      },
+      {
+        "label": "WoodlandsTV: Making Willow Baskets",
+        "url": "https://www.youtube.com/watch?v=Pa50Ag_bv6w",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35919,8 +36757,9 @@
     ],
     "resources": [
       {
-        "label": "The Batik Guild International — About Batik",
-        "url": "https://batikguildinternational.com/about-batik/"
+        "label": "The Batik Guild International: About Batik",
+        "url": "https://batikguildinternational.com/about-batik/",
+        "level": "further"
       },
       {
         "label": "Batik (Wikipedia)",
@@ -35929,6 +36768,26 @@
       {
         "label": "r/dyeing",
         "url": "https://www.reddit.com/r/dyeing/"
+      },
+      {
+        "label": "Dharma Trading Co.: Batik Basics with Fiber Reactive Dyes",
+        "url": "https://www.dharmatrading.com/blogs/t/batik-basics-with-fiber-reactive-dyes",
+        "level": "start"
+      },
+      {
+        "label": "Onyx Art Studios: Batik Tutorial with Wax (Beginner Pitfalls & Workflow)",
+        "url": "https://www.youtube.com/watch?v=1B6AMVWSDno",
+        "level": "start"
+      },
+      {
+        "label": "UNESCO Intangible Cultural Heritage: Indonesian Batik",
+        "url": "https://ich.unesco.org/en/RL/indonesian-batik-00170",
+        "level": "advanced"
+      },
+      {
+        "label": "UNESCO ICHCAP: Indonesia Batik Documentary",
+        "url": "https://www.youtube.com/watch?v=68MMUG1fRzM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -35958,7 +36817,7 @@
     "nextSteps": [
       "Week 2: Layer light-to-dark dye baths (yellow → green → indigo) by waxing between dips.",
       "Week 3: Try deliberate wax cracking on cooled cloth for veined texture effects.",
-      "Week 4: Iron out wax between newsprint sheets and boil-set the finished piece cleanly."
+      "Week 4: Remove remaining wax by boiling the fabric in a dedicated non-food pot with water and a dash of detergent (soda ash sets fiber-reactive dye in the dye bath, not boiling), then wash thoroughly."
     ]
   },
   {
@@ -36001,6 +36860,26 @@
       {
         "label": "r/Beading",
         "url": "https://www.reddit.com/r/Beading/"
+      },
+      {
+        "label": "Jill Wiseman Designs: Flat Even Count Peyote Stitch Tutorial",
+        "url": "https://www.youtube.com/watch?v=NjF6RSC4fNM",
+        "level": "start"
+      },
+      {
+        "label": "Jill Wiseman Designs: Flat Odd-Count Peyote Turns",
+        "url": "https://www.youtube.com/watch?v=Dvu1rW_Xolg",
+        "level": "further"
+      },
+      {
+        "label": "Jill Wiseman Designs: Beading Patterns, Kits & Tutorials Hub",
+        "url": "https://jillwisemandesigns.com/",
+        "level": "further"
+      },
+      {
+        "label": "Smithsonian Magazine: Meet the Vochol (2 Million-Bead Wixárika Artwork)",
+        "url": "https://www.smithsonianmag.com/smithsonian-institution/meet-the-vochol-163702332/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36232,6 +37111,26 @@
       {
         "label": "Greeting card (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Greeting_card"
+      },
+      {
+        "label": "Jennifer McGuire Ink: 3 Favorite Card Sizes",
+        "url": "https://www.youtube.com/watch?v=pcN2QnEW1K8",
+        "level": "start"
+      },
+      {
+        "label": "Jennifer McGuire Ink: Fast Must-Try Card Technique",
+        "url": "https://www.youtube.com/watch?v=6UxXxzbjExk",
+        "level": "start"
+      },
+      {
+        "label": "Gina K Designs: Cardmaking Supplies, Inks & Tutorials",
+        "url": "https://ginakdesigns.com/",
+        "level": "further"
+      },
+      {
+        "label": "Jennifer McGuire Ink: Interactive Card Design Showcase",
+        "url": "https://www.youtube.com/watch?v=YZESrcpGjEc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36304,6 +37203,26 @@
       {
         "label": "r/chainmailartisans",
         "url": "https://www.reddit.com/r/chainmailartisans/"
+      },
+      {
+        "label": "TheRingLord.com: European 4-in-1 Beginner Weave Series",
+        "url": "https://www.youtube.com/watch?v=jZh_zyO7sUs",
+        "level": "start"
+      },
+      {
+        "label": "Maille Artisans International League (M.A.I.L.): Weave Library & Community Hub",
+        "url": "https://www.mailleartisans.org/",
+        "level": "further"
+      },
+      {
+        "label": "Chainmailbasket.com: Archive of 1,600+ Weaves & Units",
+        "url": "https://www.chainmailbasket.com/",
+        "level": "further"
+      },
+      {
+        "label": "Tod's Workshop: Maille Making at Dover Castle",
+        "url": "https://www.youtube.com/watch?v=4VjZcPsV1vg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36376,6 +37295,31 @@
       {
         "label": "Upcycling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Upcycling"
+      },
+      {
+        "label": "coolirpa: A Beginner's Guide to Sewing — How to Use a Sewing Machine",
+        "url": "https://www.youtube.com/watch?v=oD_KpZm7OaM",
+        "level": "start"
+      },
+      {
+        "label": "The Green Wrapper: Sashiko Visible Mending on Denim Jeans",
+        "url": "https://www.youtube.com/watch?v=bj2eZcMWsNo",
+        "level": "start"
+      },
+      {
+        "label": "Fashion Revolution: Take Action & Mend Guides",
+        "url": "https://www.fashionrevolution.org/about/get-involved/",
+        "level": "further"
+      },
+      {
+        "label": "coolirpa: Upcycle Fashion Official Website",
+        "url": "https://www.coolirpa.com/",
+        "level": "further"
+      },
+      {
+        "label": "BlueprintDIY: 33 Ways to Upcycle Men's Thrift Clothes",
+        "url": "https://www.youtube.com/watch?v=Fs5ACzguDxc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36448,6 +37392,31 @@
       {
         "label": "Concrete (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Concrete"
+      },
+      {
+        "label": "QUIKRETE: Forming a Concrete Planter (Step-by-Step Guide)",
+        "url": "https://www.quikrete.com/athome/video-concrete-planter.asp",
+        "level": "start"
+      },
+      {
+        "label": "Siddhi Art Studio: Jesmonite AC100 Planter Tutorial for Beginners",
+        "url": "https://www.youtube.com/watch?v=xUT3YpWAAbA",
+        "level": "start"
+      },
+      {
+        "label": "Jesmonite Projects: Creating Your First Jesmonite Prototype",
+        "url": "https://www.jesmoniteprojects.com/post/creating-your-first-jesmonite-prototype",
+        "level": "further"
+      },
+      {
+        "label": "Concrete Countertop Institute: Professional Training & Technical Hub",
+        "url": "https://concretecountertopinstitute.com/",
+        "level": "further"
+      },
+      {
+        "label": "Modustrial Maker: Did I Push Ultra-Thin Concrete Too Far?",
+        "url": "https://www.youtube.com/watch?v=anCXjGt2rKw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36520,6 +37489,31 @@
       {
         "label": "Cosplay (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Cosplay"
+      },
+      {
+        "label": "Kamui Cosplay: How to Get Started with Foam Armor",
+        "url": "https://www.youtube.com/watch?v=dN3NHy7Asqc",
+        "level": "start"
+      },
+      {
+        "label": "SKS Props: Free EVA Foam Armor & Prop Templates",
+        "url": "https://www.sksprops.com/templates",
+        "level": "further"
+      },
+      {
+        "label": "Kamui Cosplay: Books & Patterns Library",
+        "url": "https://www.kamuicosplay.com/",
+        "level": "further"
+      },
+      {
+        "label": "Adam Savage's Tested: Inside Beverly Downen's Baldur's Gate Armor Build",
+        "url": "https://www.youtube.com/watch?v=w78xMLVEj5I",
+        "level": "advanced"
+      },
+      {
+        "label": "Adam Savage's Tested: Guide to Cosplay and Prop Electronics",
+        "url": "https://www.youtube.com/watch?v=_CaQ3xYIb0g",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36592,6 +37586,31 @@
       {
         "label": "Vinyl cutter (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Vinyl_cutter"
+      },
+      {
+        "label": "Jennifer Maker: Cricut Tutorials for Beginners — First Project Guide & Glossary",
+        "url": "https://jennifermaker.com/cricut-tutorials-for-beginners/",
+        "level": "start"
+      },
+      {
+        "label": "Jennifer Maker: Cricut Maker for Beginners — Unboxing, Setup & First Cut",
+        "url": "https://www.youtube.com/watch?v=WDauTtPdZq8",
+        "level": "start"
+      },
+      {
+        "label": "Inkscape: Official Learning Resources (Free SVG Design)",
+        "url": "https://inkscape.org/learn/",
+        "level": "further"
+      },
+      {
+        "label": "Jennifer Maker: Free Cricut Designs, Projects & SVG Files",
+        "url": "https://jennifermaker.com/free-cricut-designs/",
+        "level": "further"
+      },
+      {
+        "label": "Logos By Nick: Inkscape Complete Starter Guide for New Users",
+        "url": "https://www.youtube.com/watch?v=fzk-suGcqrc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36664,6 +37683,31 @@
       {
         "label": "Cross-stitch (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Cross-stitch"
+      },
+      {
+        "label": "Caterpillar Cross Stitch: Cross Stitch Basics — Ultimate Beginner Guide",
+        "url": "https://www.youtube.com/watch?v=u6pmb-myRKc",
+        "level": "start"
+      },
+      {
+        "label": "Royal School of Needlework: Official Hub & Education",
+        "url": "https://rsn.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Search Press: The Royal School of Needlework Book of Embroidery",
+        "url": "https://www.searchpress.com/book/9781782216063/the-royal-school-of-needlework-book-of-embroidery",
+        "level": "further"
+      },
+      {
+        "label": "Atom Heart Cross Stitch: Full Coverage Cross Stitch — Parking Method & Waste Thread",
+        "url": "https://www.youtube.com/watch?v=wOEQ17CkKeo",
+        "level": "advanced"
+      },
+      {
+        "label": "Royal School of Needlework: 'Handstitched Heritage' Exhibition",
+        "url": "https://www.youtube.com/watch?v=5HT9n4R71PQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36736,6 +37780,26 @@
       {
         "label": "r/decoupage",
         "url": "https://www.reddit.com/r/decoupage/"
+      },
+      {
+        "label": "Plaid Crafts: Mod Podge Tutorial — Basic Steps of Applying Paper to Wood",
+        "url": "https://www.youtube.com/watch?v=a9Yhxzgpd24",
+        "level": "start"
+      },
+      {
+        "label": "Plaid Crafts: Napkin Decoupage Tips and Tricks",
+        "url": "https://www.youtube.com/watch?v=oxkW7Wptcjg",
+        "level": "further"
+      },
+      {
+        "label": "The Top Drawer RVA: How to Decoupage Rice Paper onto Furniture",
+        "url": "https://www.youtube.com/watch?v=h7gl56Zw67A",
+        "level": "further"
+      },
+      {
+        "label": "Made by Marley: Make Your Decoupage Edges Disappear — Furniture Blending 101",
+        "url": "https://www.youtube.com/watch?v=N31cwwtrBvo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36808,6 +37872,31 @@
       {
         "label": "Paint by number (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Paint_by_number"
+      },
+      {
+        "label": "Diamond Art Club: New to Diamond Art Guide",
+        "url": "https://www.diamondartclub.com/pages/new-to-diamond-art",
+        "level": "start"
+      },
+      {
+        "label": "Diamonds and Washi: Diamond Painting for Beginners — Step-by-Step Tutorial",
+        "url": "https://www.youtube.com/watch?v=0Bv8n-nGQo4",
+        "level": "start"
+      },
+      {
+        "label": "Diamond Art Club: Up Your Art Game — Tips & Tricks (Multi-Placing & Workflow)",
+        "url": "https://www.diamondartclub.com/blogs/diamond-painting/diamond-art-tips-and-tricks",
+        "level": "further"
+      },
+      {
+        "label": "Diamonds and Washi: How to Seal a Finished Diamond Painting",
+        "url": "https://www.youtube.com/watch?v=I4EvOZXbgqM",
+        "level": "further"
+      },
+      {
+        "label": "Diamonds and Washi: Large-Format Canvas Walkthrough ('Dragon Seasons')",
+        "url": "https://www.youtube.com/watch?v=ysQpyF5hghM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -36880,6 +37969,21 @@
       {
         "label": "r/dioramas",
         "url": "https://www.reddit.com/r/dioramas/"
+      },
+      {
+        "label": "Black Magic Craft: Just Starting? Terrain You Should Build First",
+        "url": "https://www.youtube.com/watch?v=appzGty5DL0",
+        "level": "start"
+      },
+      {
+        "label": "Woodland Scenics: SubTerrain — Build a Layout Fast & Easy",
+        "url": "https://www.youtube.com/watch?v=GRQC12X7RIA",
+        "level": "further"
+      },
+      {
+        "label": "Boulder Creek Railroad (Luke Towan): Building the Ultimate Waterfall (Realistic Scenery Vol. 11)",
+        "url": "https://www.youtube.com/watch?v=c1QtnvgxFKA",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37031,6 +38135,26 @@
       {
         "label": "r/Dollhouses",
         "url": "https://www.reddit.com/r/Dollhouses/"
+      },
+      {
+        "label": "Bentley House Minis: Complete Foamboard Dollhouse Process",
+        "url": "https://www.youtube.com/watch?v=NYuc8cS_GtE",
+        "level": "start"
+      },
+      {
+        "label": "National Association of Miniature Enthusiasts (NAME): Miniature Tutorials",
+        "url": "https://www.miniatures.org/tutorials",
+        "level": "further"
+      },
+      {
+        "label": "Bentley House Minis: Official Site & Kits",
+        "url": "https://www.bentleyhouseminis.com/",
+        "level": "further"
+      },
+      {
+        "label": "Royal Collection Trust: A Doll's Eye View of Queen Mary's Dolls' House",
+        "url": "https://www.youtube.com/watch?v=eRIAkgwUTe8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37103,6 +38227,31 @@
       {
         "label": "Dressmaking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Dressmaking"
+      },
+      {
+        "label": "Tilly and the Buttons: Learn to Sew — Beginner Sewing Tutorials",
+        "url": "https://tillyandthebuttons.com/pages/learn-to-sew",
+        "level": "start"
+      },
+      {
+        "label": "Evelyn Wood: Learn to Sew — Getting Started the Right Way",
+        "url": "https://www.youtube.com/watch?v=mwVbw_-nDy4",
+        "level": "start"
+      },
+      {
+        "label": "Seamwork: Garment Sewing Articles & Guides",
+        "url": "https://www.seamwork.com/articles",
+        "level": "further"
+      },
+      {
+        "label": "Closet Core Patterns: Patterns & Online Sewing Classes",
+        "url": "https://closetcorepatterns.com/",
+        "level": "further"
+      },
+      {
+        "label": "Bernadette Banner: The Illusion of Tiny Victorian Waists (Historical Tailoring Analysis)",
+        "url": "https://www.youtube.com/watch?v=6GiWUCWIoJ0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37282,6 +38431,26 @@
       {
         "label": "Embroidery (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Embroidery"
+      },
+      {
+        "label": "Mary Corbet (Needle 'n Thread): Tips & Techniques for Hand Embroidery",
+        "url": "https://www.needlenthread.com/tips-techniques",
+        "level": "start"
+      },
+      {
+        "label": "Mary Corbet (Needle 'n Thread): How-To Stitch Videos",
+        "url": "https://www.needlenthread.com/videos",
+        "level": "start"
+      },
+      {
+        "label": "Search Press: The Royal School of Needlework Book of Embroidery",
+        "url": "https://www.searchpress.com/book/9781782216063/the-royal-school-of-needlework-book-of-embroidery",
+        "level": "further"
+      },
+      {
+        "label": "Real Royalty: Inside the Royal School of Needlework (Full Documentary)",
+        "url": "https://www.youtube.com/watch?v=ARDPSLMtC1Y",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37354,6 +38523,31 @@
       {
         "label": "r/enameling",
         "url": "https://www.reddit.com/r/enameling/"
+      },
+      {
+        "label": "Cooksongold: basic guide on how to enamel jewellery",
+        "url": "https://www.cooksongold.com/blog/learn/basic-guide-on-how-to-enamel/",
+        "level": "start"
+      },
+      {
+        "label": "Thompson Enamel: TEP-001 Enamel Workbook (Carpenter, Helwig & Ellis)",
+        "url": "https://thompsonenamel.com/product/tep-001-thompson-enamel-workbook-by-woodrow-carpenter-bill-helwig-and-tom-ellis/",
+        "level": "further"
+      },
+      {
+        "label": "The Enamelist Society: resources, guilds, and learning links",
+        "url": "https://www.enamelistsociety.org/useful-links",
+        "level": "further"
+      },
+      {
+        "label": "Victoria and Albert Museum: how champlevé enamelling was made",
+        "url": "https://www.youtube.com/watch?v=mKZ6RkudQf8",
+        "level": "advanced"
+      },
+      {
+        "label": "Namikawa Cloisonné Museum of Kyoto: Meiji-era cloisonné masterworks",
+        "url": "https://kyoto-museums.city.kyoto.lg.jp/en/museum/696/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37597,6 +38791,26 @@
       {
         "label": "Fuse beads (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Fuse_beads"
+      },
+      {
+        "label": "BigBossRazz: getting started with Perler beads for beginners",
+        "url": "https://www.youtube.com/watch?v=BbMsCMSY43k",
+        "level": "start"
+      },
+      {
+        "label": "Crafts With Ellen: how to make pixel art with fuse beads",
+        "url": "https://www.youtube.com/watch?v=Ye5hQZJJ5CA",
+        "level": "start"
+      },
+      {
+        "label": "Perler: the tape method for fusing large projects",
+        "url": "https://perler.com/blogs/projects/the-tape-method-for-fusing-large-projects",
+        "level": "further"
+      },
+      {
+        "label": "Urban Nation: in the studio with street bead artist Pappas Pärlor",
+        "url": "https://urban-nation.com/2018/03/in-the-studio-with-pappas-parlor/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37669,6 +38883,26 @@
       {
         "label": "r/fusedglass",
         "url": "https://www.reddit.com/r/fusedglass/"
+      },
+      {
+        "label": "Bullseye Glass: Fusing Basics video project lesson",
+        "url": "https://videos.bullseyeglass.com/videos/fusing-basics/",
+        "level": "start"
+      },
+      {
+        "label": "Warm Glass: basic knowledge for starting fused glass",
+        "url": "https://www.warm-glass.co.uk/blogs/knowledge-base/glass-basics",
+        "level": "start"
+      },
+      {
+        "label": "Glacial Art Glass: microwave kiln basics, safety, and FAQs",
+        "url": "https://www.glacialartglass.com/blogs/tips-and-tutorials/blog-everything-you-need-to-know-before-buying-a-microwave-kiln",
+        "level": "further"
+      },
+      {
+        "label": "Bullseye Glass: Emerge 2018 international kiln-glass exhibition artwork",
+        "url": "https://www.bullseyeglass.com/emerge-2018-artwork/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37690,7 +38924,7 @@
         "Safety glasses, pistol-grip glass cutter, running pliers, breaking pliers, and a COE 90/96 sample pack"
       ],
       "upgrade": [
-        "Microwave kiln for tiny pendants, slump molds for bowls, and colorful glass frit/stringers"
+        "Microwave kiln in a dedicated non-food microwave for tiny pendants, slump molds for bowls, and colorful glass frit/stringers"
       ]
     },
     "typicalWeek": "1× 90m layout session + kiln firing pickup",
@@ -37751,6 +38985,31 @@
       {
         "label": "r/lampwork",
         "url": "https://www.reddit.com/r/lampwork/"
+      },
+      {
+        "label": "Corning Museum of Glass: Foundations Vol 1 — Intro to Furnace Glassblowing with William Gudenrath",
+        "url": "https://www.youtube.com/watch?v=t1_kEvNhlps",
+        "level": "start"
+      },
+      {
+        "label": "Corning Museum of Glass: Foundations Vol 2 — Intro to Flameworking with Emilio Santini",
+        "url": "https://www.youtube.com/watch?v=KNngKMeDfD8",
+        "level": "start"
+      },
+      {
+        "label": "Corning Museum of Glass: Master Class 2 — Venetian Techniques with William Gudenrath",
+        "url": "https://www.youtube.com/watch?v=bJwJhdw2U8Y",
+        "level": "further"
+      },
+      {
+        "label": "Corning Museum of Glass: Lino Tagliapietra making 'Africa'",
+        "url": "https://www.youtube.com/watch?v=kRQUBV9BY5M",
+        "level": "advanced"
+      },
+      {
+        "label": "Corning Museum of Glass: Lucio Bubacco live-streamed flameworking demo",
+        "url": "https://www.youtube.com/watch?v=0sRPnIbph1M",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -37917,6 +39176,31 @@
       {
         "label": "r/millinery",
         "url": "https://www.reddit.com/r/millinery/"
+      },
+      {
+        "label": "Balade École Millinery: professional felt hat brim blocking tutorial",
+        "url": "https://www.youtube.com/watch?v=DgrIuyu0Dlw",
+        "level": "start"
+      },
+      {
+        "label": "Guy Morse-Brown Hat Blocks: millinery tutorial archive",
+        "url": "https://www.hatblocks.co.uk/tag/tutorial/",
+        "level": "further"
+      },
+      {
+        "label": "Guy Morse-Brown Hat Blocks: How to Make Sinamay Hats (Book 1)",
+        "url": "https://www.hatblocks.co.uk/product/how-to-make-sinamay-hats-book-1/",
+        "level": "further"
+      },
+      {
+        "label": "Victoria and Albert Museum: Millinery in Motion — Stephen Jones",
+        "url": "https://www.vam.ac.uk/articles/millinery-in-motion-stephen-jones",
+        "level": "advanced"
+      },
+      {
+        "label": "Star Sessions: Philip Treacy interview on haute couture millinery",
+        "url": "https://www.youtube.com/watch?v=2WxnnMGYbz8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38061,6 +39345,26 @@
       {
         "label": "Jewellery (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Jewellery"
+      },
+      {
+        "label": "Jewellers Academy: DIY gemstone and wire jewellery making tutorial",
+        "url": "https://www.jewellersacademy.com/blog/diy-gemstone-and-wire-jewellery-making",
+        "level": "start"
+      },
+      {
+        "label": "Fire Mountain Gems: wireworking resources and tutorials",
+        "url": "https://www.firemountaingems.com/learn/categories/wireworking-resources.html",
+        "level": "start"
+      },
+      {
+        "label": "Door 44 Studios: adjusting the size of wire jewelry designs",
+        "url": "https://www.youtube.com/watch?v=_GHv2SNcIus",
+        "level": "further"
+      },
+      {
+        "label": "The Goldsmiths' Centre: Drawn + Formed contemporary gold and silver wire exhibition",
+        "url": "https://www.goldsmiths-centre.org/news/announcing-drawn-and-formed/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38133,6 +39437,31 @@
       {
         "label": "Scrapbooking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Scrapbooking"
+      },
+      {
+        "label": "The Paper Outpost: easy beginner junk journal with basic supplies",
+        "url": "https://www.youtube.com/watch?v=K32XREUx0j8",
+        "level": "start"
+      },
+      {
+        "label": "Treasure Books: how to make a junk journal step by step for beginners",
+        "url": "https://www.youtube.com/watch?v=AakF1j3l6vI",
+        "level": "start"
+      },
+      {
+        "label": "Nik the Booksmith: simple beginner-friendly junk journal tutorial",
+        "url": "https://www.youtube.com/watch?v=CeXxQV3Ki0g",
+        "level": "further"
+      },
+      {
+        "label": "San Francisco Center for the Book: book arts classes and exhibitions",
+        "url": "https://www.sfcb.org/",
+        "level": "further"
+      },
+      {
+        "label": "Smithsonian Libraries and Archives: American Stories artists' books exhibition",
+        "url": "https://library.si.edu/exhibition/american-stories",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38205,6 +39534,31 @@
       {
         "label": "r/kintsugi",
         "url": "https://www.reddit.com/r/kintsugi/"
+      },
+      {
+        "label": "Tsugu Tsugu: 30-minute beginner urushi kintsugi tutorial in English",
+        "url": "https://www.youtube.com/watch?v=AciRBP-euj0",
+        "level": "start"
+      },
+      {
+        "label": "Chimahaga: traditional food-safe kintsugi tutorial for chipped ceramics",
+        "url": "https://www.youtube.com/watch?v=VMXML-eOteE",
+        "level": "start"
+      },
+      {
+        "label": "Tsugu Tsugu: traditional kintsugi supplies and workshop guides",
+        "url": "https://kintsugi-kit.com/",
+        "level": "further"
+      },
+      {
+        "label": "Japan House London: The Art of Kintsugi online talk and demonstration",
+        "url": "https://www.youtube.com/watch?v=E5EUaiNdsVs",
+        "level": "advanced"
+      },
+      {
+        "label": "Kyoto Journal: profile of kintsugi artist and urushi master Mio Heki",
+        "url": "https://kyotojournal.org/our-kyoto/mio-heki-kintsugi-artist-and-urushi-master/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38226,7 +39580,7 @@
         "Modern decorative kintsugi kit (2-part epoxy, gold mica, nitrile gloves, wooden spatulas), masking tape, and thrift bowls"
       ],
       "upgrade": [
-        "Traditional urushi starter kit with curing box (muro), bamboo tools, and brass/real gold dust"
+        "Traditional urushi starter kit with curing box (muro), bamboo tools, and real gold dust (or brass powder for ornamental-only pieces)"
       ]
     },
     "typicalWeek": "1× 60m careful repair + curing wait",
@@ -38277,6 +39631,26 @@
       {
         "label": "Knitting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Knitting"
+      },
+      {
+        "label": "NimbleNeedles: how to knit for beginners (continental style, slow motion)",
+        "url": "https://www.youtube.com/watch?v=zLSaApeG-vY",
+        "level": "start"
+      },
+      {
+        "label": "VeryPink Knits: Learn to Knit Your First Scarf (Part 1)",
+        "url": "https://www.youtube.com/watch?v=UMadNYkKLiI",
+        "level": "start"
+      },
+      {
+        "label": "Tin Can Knits: The Simple Collection free progressive beginner patterns",
+        "url": "https://tincanknits.com/thesimplecollection.html",
+        "level": "further"
+      },
+      {
+        "label": "Fashion and Textile Museum: Kaffe Fassett — The Power of Pattern exhibition",
+        "url": "https://fashiontextilemuseum.org/exhibitionsdisplays/kaffe-fassett-the-power-of-pattern/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38349,6 +39723,26 @@
       {
         "label": "r/kumihimo",
         "url": "https://www.reddit.com/r/kumihimo/"
+      },
+      {
+        "label": "DesignAndAdorn (Rebecca Combs): basic round braid moves and finishing",
+        "url": "https://www.youtube.com/watch?v=I_M42FU58Q0",
+        "level": "start"
+      },
+      {
+        "label": "BraidersHand: general kumihimo reference books",
+        "url": "https://braidershand.com/general-kumihimo/",
+        "level": "further"
+      },
+      {
+        "label": "Kalmbach Jewelry Books: Rebecca Combs — Kumihimo Basics & Beyond",
+        "url": "https://www.youtube.com/watch?v=fmLzIBrOzfk",
+        "level": "further"
+      },
+      {
+        "label": "Domyo: traditional hand-dyed and hand-braided kumihimo craftsmanship",
+        "url": "https://domyo.co.jp/en/craftmanship/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38421,6 +39815,26 @@
       {
         "label": "r/BobbinLace",
         "url": "https://www.reddit.com/r/BobbinLace/"
+      },
+      {
+        "label": "Jo Edkins: Bobbin Lace School and stitch guide",
+        "url": "https://www.theedkins.co.uk/jo/lace/",
+        "level": "start"
+      },
+      {
+        "label": "Jo Edkins: bobbin lace patterns for beginners",
+        "url": "https://www.theedkins.co.uk/jo/lace/patbegin.htm",
+        "level": "start"
+      },
+      {
+        "label": "Jo Edkins: CT versus TC stitch comparison",
+        "url": "https://www.theedkins.co.uk/jo/lace/otctvtc.htm",
+        "level": "further"
+      },
+      {
+        "label": "Art & History Museum Brussels: historic lace and costume collection",
+        "url": "https://www.artandhistory.museum/en/lace-costume",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38448,7 +39862,7 @@
     "typicalWeek": "2× 60m meditative tabletop sessions",
     "firstMilestone": "Complete a crisp Torchon bookmark strip with even cloth-stitch diamonds and straight footsides",
     "nextSteps": [
-      "Week 2: Distinguish cloth stitch (C-T-C-T) from half stitch (C-T) visually without checking notes.",
+      "Week 2: Distinguish cloth stitch (C-T-C; cloth stitch and twist is C-T-C-T) from half stitch (C-T) visually without checking notes.",
       "Week 3: Add simple picot edge loops for delicate bookmark borders.",
       "Week 4: Tie off threads securely in reef knots and starch-block gently off the pillow."
     ]
@@ -38493,6 +39907,26 @@
       {
         "label": "r/Lapidary",
         "url": "https://www.reddit.com/r/Lapidary/"
+      },
+      {
+        "label": "Kingsley North: step-by-step cabbing tutorial for making cabochons",
+        "url": "https://kingsleynorth.com/blogs/posts/cabbing-tutorial-how-to-make-cabochons-from-stone",
+        "level": "start"
+      },
+      {
+        "label": "Rock Tumbling Hobby: creating cabochons community guides",
+        "url": "https://rocktumbling.com/creating-cabochons/",
+        "level": "further"
+      },
+      {
+        "label": "GIA Museum: Visions in Crystal — Tom Munsteiner quartz installation",
+        "url": "https://www.gia.edu/gia-museum-visions-in-crystal",
+        "level": "advanced"
+      },
+      {
+        "label": "Atelier Tom Munsteiner: fantasy-cut gemstones and sculptures",
+        "url": "https://munsteiner-cut.de/en/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38565,6 +39999,26 @@
       {
         "label": "r/latchhook",
         "url": "https://www.reddit.com/r/latchhook/"
+      },
+      {
+        "label": "Mary Maxim: how to latch hook for beginners",
+        "url": "https://www.marymaxim.com/blogs/tutorials/how-to-latch-hook-for-beginners",
+        "level": "start"
+      },
+      {
+        "label": "Craft Club Co: complete latch-hooking rug guide",
+        "url": "https://www.craftclubco.com/pages/how-to-make-a-rug",
+        "level": "further"
+      },
+      {
+        "label": "Laura Splan: contemporary latch hook art portfolio",
+        "url": "https://www.laurasplan.com/materials/latch-hook",
+        "level": "advanced"
+      },
+      {
+        "label": "Jacinta Bunnell: latch-hook fiber art installation",
+        "url": "https://www.jacintabunnell.com/paintings-drawings/latchkey-25kzw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38637,6 +40091,31 @@
       {
         "label": "Machine embroidery (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Machine_embroidery"
+      },
+      {
+        "label": "Ink/Stitch: 01 Introduction — beginner tutorial series",
+        "url": "https://www.youtube.com/watch?v=PTcSRuCA1Aw",
+        "level": "start"
+      },
+      {
+        "label": "Ink/Stitch: basic usage documentation",
+        "url": "https://inkstitch.org/docs/basic-usage/",
+        "level": "start"
+      },
+      {
+        "label": "Ink/Stitch: official project tutorials library",
+        "url": "https://inkstitch.org/tutorials/",
+        "level": "further"
+      },
+      {
+        "label": "Hatch Academy: Embroidery Basics course overview",
+        "url": "https://hatchembroidery.com/academy/embroidery-basics",
+        "level": "further"
+      },
+      {
+        "label": "Colossal: Amanda Cobbett's free-motion embroidered fungi sculptures",
+        "url": "https://www.thisiscolossal.com/2022/02/amanda-cobbett-embroidered-fungi/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38709,6 +40188,36 @@
       {
         "label": "r/macrame",
         "url": "https://www.reddit.com/r/macrame/"
+      },
+      {
+        "label": "Bochiknot: how to start macramé (supplies and 4 essential knots)",
+        "url": "https://bochiknot.com/blogs/macrame-journey-phase-1/a-beginners-guide-to-macrame",
+        "level": "start"
+      },
+      {
+        "label": "BOCHIKNOT: beaded macramé plant hanger beginner's guide",
+        "url": "https://www.youtube.com/watch?v=Qh4yKXplx-Q",
+        "level": "start"
+      },
+      {
+        "label": "Emily Katz: Macramé for Beginners course introduction",
+        "url": "https://www.youtube.com/watch?v=o9es7f6pCAo",
+        "level": "further"
+      },
+      {
+        "label": "Bochiknot: two essential macramé reference books",
+        "url": "https://bochiknot.com/blogs/macrame-journey-phase-2/2-must-read-books-for-every-macrame-artist",
+        "level": "further"
+      },
+      {
+        "label": "Tate: Sheila Hicks fiber sculpture artist profile",
+        "url": "https://www.tate.org.uk/art/artists/sheila-hicks-20116",
+        "level": "advanced"
+      },
+      {
+        "label": "The Hepworth Wakefield: Sheila Hicks exhibition",
+        "url": "https://hepworthwakefield.org/whats-on/sheila-hicks/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38781,6 +40290,26 @@
       {
         "label": "Polymer clay (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Polymer_clay"
+      },
+      {
+        "label": "SugarCharmShop Gourmet: basics, tools, and materials for realistic miniature food",
+        "url": "https://www.youtube.com/watch?v=Js1xjtmvykk",
+        "level": "start"
+      },
+      {
+        "label": "minimik: beginner guide to making miniature food with polymer clay",
+        "url": "https://minimik.co/blogs/learn-about-miniatures/how-to-make-miniature-food-with-polymer-clay",
+        "level": "start"
+      },
+      {
+        "label": "Maive Ferrando: miniature Victoria sponge cake tutorial",
+        "url": "https://www.youtube.com/watch?v=SKMmKhIDJ-U",
+        "level": "further"
+      },
+      {
+        "label": "Shay Aaron (via Laughing Squid): realistic 1:12 miniature food showcase",
+        "url": "https://laughingsquid.com/new-astonishingly-realistic-miniature-food-by-shay-aaron/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38853,6 +40382,31 @@
       {
         "label": "r/Mosaic",
         "url": "https://www.reddit.com/r/Mosaic/"
+      },
+      {
+        "label": "Mosaic Art School: mosaic for beginners step-by-step guide",
+        "url": "https://online.mosaic.school/learn/mosaic-for-beginners",
+        "level": "start"
+      },
+      {
+        "label": "Helen Miles Mosaics: where to start and order of work explained",
+        "url": "https://www.youtube.com/watch?v=7elQqwmeCwQ",
+        "level": "start"
+      },
+      {
+        "label": "Society of American Mosaic Artists: workshops and instructors directory",
+        "url": "https://americanmosaics.org/resources/mosaic-workshops/",
+        "level": "further"
+      },
+      {
+        "label": "Society of American Mosaic Artists: Mosaic Arts International 2021 gallery",
+        "url": "https://americanmosaics.org/mosaic-arts-international/virtual-2021/",
+        "level": "advanced"
+      },
+      {
+        "label": "UNESCO World Heritage Centre: Early Christian Monuments of Ravenna mosaics",
+        "url": "https://whc.unesco.org/en/list/788/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38925,6 +40479,21 @@
       {
         "label": "r/naturaldye",
         "url": "https://www.reddit.com/r/naturaldye/"
+      },
+      {
+        "label": "Maiwa: Guide to Natural Dyes free instruction sheets",
+        "url": "https://naturaldyes.ca/instructions",
+        "level": "start"
+      },
+      {
+        "label": "Jenny Dean: Wild Colour and natural dyeing publications",
+        "url": "https://www.jennydean.co.uk/publications/",
+        "level": "further"
+      },
+      {
+        "label": "Michel Garcia: From Plant to Dye I — Colorants, Beyond the Recipe",
+        "url": "https://www.youtube.com/watch?v=KcnL2YKwSnM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -38997,6 +40566,26 @@
       {
         "label": "r/Needlefelting",
         "url": "https://www.reddit.com/r/Needlefelting/"
+      },
+      {
+        "label": "Felts By Philippa: needle felting for beginners complete tutorial",
+        "url": "https://www.youtube.com/watch?v=PnkVLApVejc",
+        "level": "start"
+      },
+      {
+        "label": "Sarafina Fiber Art: beginning needle felting Q&A and tips",
+        "url": "https://www.youtube.com/watch?v=9KTVQ72eDFQ",
+        "level": "further"
+      },
+      {
+        "label": "Stephanie Metz: needle felting a teddy bear skull ('Unnatural History')",
+        "url": "https://www.youtube.com/watch?v=zs9U5u-0_64",
+        "level": "advanced"
+      },
+      {
+        "label": "Colossal: gargantuan needle-felted masks by Paolo Del Toro",
+        "url": "https://www.thisiscolossal.com/2018/02/gargantuan-felt-masks-paolo-del-toro/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39069,6 +40658,31 @@
       {
         "label": "r/Needlepoint",
         "url": "https://www.reddit.com/r/Needlepoint/"
+      },
+      {
+        "label": "Unwind Studio: tent stitch guide (basketweave, continental, and half cross)",
+        "url": "https://www.unwind.studio/en-pt/blogs/needlepoint-stitches/tent-stitch",
+        "level": "start"
+      },
+      {
+        "label": "Coco Frank Studio: how to needlepoint tent stitch",
+        "url": "https://cocofrankstudio.com/pages/how-to-needlepoint-tent-stitch",
+        "level": "start"
+      },
+      {
+        "label": "Royal School of Needlework: Introduction to Canvaswork online course",
+        "url": "https://www.rsnonlinecourses.com/courses/introduction-to-canvaswork",
+        "level": "further"
+      },
+      {
+        "label": "Needle 'n Thread: RSN Stitch Guide Canvaswork book review",
+        "url": "https://www.needlenthread.com/2014/02/rsn-stitch-guide-canvaswork.html",
+        "level": "further"
+      },
+      {
+        "label": "Fashion and Textile Museum: Kaffe Fassett — The Power of Pattern exhibition",
+        "url": "https://fashiontextilemuseum.org/exhibitionsdisplays/kaffe-fassett-the-power-of-pattern/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39141,6 +40755,26 @@
       {
         "label": "r/papercraft",
         "url": "https://www.reddit.com/r/papercraft/"
+      },
+      {
+        "label": "Cosy Craft Club: top paper cutting tips for beginners",
+        "url": "https://cosycraft.club/blog/top-paper-cutting-tips-for-beginners",
+        "level": "start"
+      },
+      {
+        "label": "Bovey Lee: cut rice paper artist portfolio",
+        "url": "https://www.boveylee.com/",
+        "level": "further"
+      },
+      {
+        "label": "Colossal: intricate single-sheet landscapes and animals by Pippa Dyrlaga",
+        "url": "https://www.thisiscolossal.com/2020/02/pippa-dyrlaga-cut-paper/",
+        "level": "advanced"
+      },
+      {
+        "label": "Colossal: cut rice paper sculptures by Bovey Lee",
+        "url": "https://www.thisiscolossal.com/2016/01/cut-paper-rollercoasters-bovey-lee/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39213,6 +40847,26 @@
       {
         "label": "r/papercraft",
         "url": "https://www.reddit.com/r/papercraft/"
+      },
+      {
+        "label": "Lia Griffith: how to make a crepe paper dogwood branch",
+        "url": "https://www.youtube.com/watch?v=RiRKj8eKO64",
+        "level": "start"
+      },
+      {
+        "label": "Alitia St Pierre: how I learned to make crepe paper flowers",
+        "url": "https://www.youtube.com/watch?v=TyPvxFNV3IE",
+        "level": "further"
+      },
+      {
+        "label": "Alitia St Pierre: books to teach you how to make crepe paper flowers",
+        "url": "https://www.youtube.com/watch?v=HGrkVx_o75s",
+        "level": "further"
+      },
+      {
+        "label": "Colossal: giant crepe paper flower sculptures by Tiffanie Turner",
+        "url": "https://www.thisiscolossal.com/2016/06/new-giant-paper-flower-sculptures-by-tiffanie-turner/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39357,6 +41011,31 @@
       {
         "label": "r/papermaking",
         "url": "https://www.reddit.com/r/papermaking/"
+      },
+      {
+        "label": "Janie — The Craft Princess: how to make paper step-by-step beginners guide",
+        "url": "https://www.youtube.com/watch?v=Re3hHNTSgpQ",
+        "level": "start"
+      },
+      {
+        "label": "Helen Hiebert Studio: hand papermaking classes, books, and resources",
+        "url": "https://helenhiebertstudio.com/",
+        "level": "further"
+      },
+      {
+        "label": "Suzanne Redmond: interview with paper artist and author Helen Hiebert",
+        "url": "https://suzanneredmond.com/249-helen-hiebert-paper-artist-author-instructor-and-podcaster/",
+        "level": "further"
+      },
+      {
+        "label": "Dieu Donné: contemporary hand papermaking exhibitions",
+        "url": "https://www.dieudonne.org/exhibitions",
+        "level": "advanced"
+      },
+      {
+        "label": "North American Hand Papermakers: Helen Hiebert Hall of Champions profile",
+        "url": "https://www.northamericanhandpapermakers.org/hall-of-champions/helenhiebert",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39429,6 +41108,21 @@
       {
         "label": "r/polymerclay",
         "url": "https://www.reddit.com/r/polymerclay/"
+      },
+      {
+        "label": "Sculpey: polymer clay for beginners — everything you need to get started",
+        "url": "https://www.sculpey.com/blogs/blog/polymer-clay-for-beginners-everything-you-need-to-get-started",
+        "level": "start"
+      },
+      {
+        "label": "SugarCharmShop Gourmet: polymer clay tools and materials for realistic miniatures",
+        "url": "https://www.youtube.com/watch?v=Js1xjtmvykk",
+        "level": "further"
+      },
+      {
+        "label": "Kathleen Dustin: Smithsonian Craft Show and fine-art polymer clay press showcase",
+        "url": "https://kathleendustin.com/artist/press/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -39495,8 +41189,24 @@
     ],
     "resources": [
       {
-        "label": "Ceramic Arts Network",
-        "url": "https://ceramicartsnetwork.org/"
+        "label": "Florian Gadsby: A Detailed Guide to Making a Stoneware Bowl (Part 1)",
+        "url": "https://www.youtube.com/watch?v=1dWKXHUGlMM",
+        "level": "start"
+      },
+      {
+        "label": "Ceramic Arts Network: community hub and technical resource archive",
+        "url": "https://ceramicartsnetwork.org/",
+        "level": "further"
+      },
+      {
+        "label": "Ceramic Arts Network: wheel-throwing techniques archive",
+        "url": "https://ceramicartsnetwork.org/daily/wheel-throwing-techniques",
+        "level": "further"
+      },
+      {
+        "label": "British Ceramics Biennial: contemporary ceramics festival and showcase",
+        "url": "https://www.britishceramicsbiennial.com/",
+        "level": "advanced"
       },
       {
         "label": "r/Pottery",
@@ -39676,6 +41386,26 @@
     ],
     "resources": [
       {
+        "label": "Burn Savvy: Learn Wood Burning Art for Beginners (10 Steps)",
+        "url": "https://www.youtube.com/watch?v=M6HFtGCEtlo",
+        "level": "start"
+      },
+      {
+        "label": "Burn Savvy: Woodburning for Beginners (7 Tips)",
+        "url": "https://www.youtube.com/watch?v=lqcl9vx7VR0",
+        "level": "start"
+      },
+      {
+        "label": "Lora S. Irish (Art Designs Studio): pyrography patterns and guides",
+        "url": "https://artdesignsstudio.com/",
+        "level": "further"
+      },
+      {
+        "label": "Julie Bender: pyrography fine art gallery",
+        "url": "https://www.juliebender.com/",
+        "level": "advanced"
+      },
+      {
         "label": "Pyrography (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Pyrography"
       },
@@ -39747,6 +41477,26 @@
       "Slotted tool, circle sizing template, glue & paper strips (~€30)"
     ],
     "resources": [
+      {
+        "label": "Katy Sue Designs: Paper Quilling for Beginners (basic shapes and flower tutorial)",
+        "url": "https://www.youtube.com/watch?v=TASYZIJk-hc",
+        "level": "start"
+      },
+      {
+        "label": "North American Quilling Guild: community, publications, and conventions",
+        "url": "https://naqg.org/",
+        "level": "further"
+      },
+      {
+        "label": "Yulia Brodskaya: on-edge paper quilling portfolio",
+        "url": "https://www.artyulia.co.uk/",
+        "level": "advanced"
+      },
+      {
+        "label": "Sena Runa: contemporary paper quilling showcase",
+        "url": "https://www.senaruna.com/",
+        "level": "advanced"
+      },
       {
         "label": "Quilling (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Quilling"
@@ -39820,6 +41570,26 @@
     ],
     "resources": [
       {
+        "label": "Melanie Ham: Your First Quilt (complete beginner written guide)",
+        "url": "https://melaniekham.com/your-first-quilt-absolute-beginner-tutorial/",
+        "level": "start"
+      },
+      {
+        "label": "Melanie Ham: Your First Quilt (Part 1 video tutorial)",
+        "url": "https://www.youtube.com/watch?v=-TyihOEvJ8E",
+        "level": "start"
+      },
+      {
+        "label": "Modern Quilt Guild: community hub and resources",
+        "url": "https://www.themodernquiltguild.com/home",
+        "level": "further"
+      },
+      {
+        "label": "QuiltCon: winners gallery of contemporary quilts",
+        "url": "https://www.quiltcon.com/winners",
+        "level": "advanced"
+      },
+      {
         "label": "r/quilting",
         "url": "https://www.reddit.com/r/quilting/"
       },
@@ -39892,6 +41662,26 @@
     ],
     "resources": [
       {
+        "label": "Resin Obsession: Basic Tips to Learn Resin Casting",
+        "url": "https://resinobsession.com/resin-resin-resin/basic-resin-casting/",
+        "level": "start"
+      },
+      {
+        "label": "Smooth-On: epoxy and casting how-to guides",
+        "url": "https://www.smooth-on.com/how-to/",
+        "level": "further"
+      },
+      {
+        "label": "Smooth-On: How to Make an Epoxy Table Using EpoxAcast 690",
+        "url": "https://www.youtube.com/watch?v=Sa2yvv4r5oM",
+        "level": "further"
+      },
+      {
+        "label": "Blacktail Studio: DIY Epoxy River Table build (Part 2)",
+        "url": "https://www.youtube.com/watch?v=d_t0kaUBJqM",
+        "level": "advanced"
+      },
+      {
         "label": "r/ResinCasting",
         "url": "https://www.reddit.com/r/ResinCasting/"
       },
@@ -39963,6 +41753,31 @@
       "Acid-free album, cardstock, tape runner & photo prints (~€28)"
     ],
     "resources": [
+      {
+        "label": "Ali Edwards: How to Start Scrapbooking (beginner video guide)",
+        "url": "https://www.youtube.com/watch?v=oAnOxZeX-OQ",
+        "level": "start"
+      },
+      {
+        "label": "Scrapbook.com: Beginner Scrapbook Tutorials (Part 1: Creating Your First Layout)",
+        "url": "https://www.youtube.com/watch?v=yod4OmEmIPk",
+        "level": "start"
+      },
+      {
+        "label": "Becky Higgins: Getting Started with Scrapbooking",
+        "url": "https://www.beckyhiggins.com/blog-list/getting-started-with-scrapbooking",
+        "level": "further"
+      },
+      {
+        "label": "Ali Edwards: storytelling and memory-keeping hub",
+        "url": "https://www.aliedwards.com/",
+        "level": "further"
+      },
+      {
+        "label": "Smithsonian Magazine: When Copy and Paste Reigned in the Age of Scrapbooking",
+        "url": "https://www.smithsonianmag.com/history/when-copy-and-paste-reigned-age-scrapbooking-180951844/",
+        "level": "advanced"
+      },
       {
         "label": "Scrapbooking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Scrapbooking"
@@ -40037,6 +41852,31 @@
     ],
     "resources": [
       {
+        "label": "Seamwork: How to Learn to Sew (5 Steps for Beginners)",
+        "url": "https://www.seamwork.com/sewing-tutorials/how-to-learn-to-sew-5-steps-for-beginners",
+        "level": "start"
+      },
+      {
+        "label": "Threads Magazine: Teach Yourself to Sew (video)",
+        "url": "https://www.youtube.com/watch?v=DbdO7V3NPeg",
+        "level": "start"
+      },
+      {
+        "label": "Threads Magazine: garment sewing techniques and reference archive",
+        "url": "https://www.threadsmagazine.com/",
+        "level": "further"
+      },
+      {
+        "label": "Tilly and the Buttons: beginner-friendly sewing patterns and guides",
+        "url": "https://tillyandthebuttons.com/",
+        "level": "further"
+      },
+      {
+        "label": "Lasell University: The Art and Craft of Haute Couture (Kenneth D. King talk)",
+        "url": "https://www.youtube.com/watch?v=_uMYGNypIjc",
+        "level": "advanced"
+      },
+      {
         "label": "r/sewing",
         "url": "https://www.reddit.com/r/sewing/"
       },
@@ -40108,6 +41948,31 @@
       "Pair of shoe lasts, lasting pliers, veg-tan leather, awl & soling rubber (~€320)"
     ],
     "resources": [
+      {
+        "label": "Marcell Mrsan: Basic Shoemaking Method (cemented construction video)",
+        "url": "https://www.youtube.com/watch?v=Kof-qlFfw6k",
+        "level": "start"
+      },
+      {
+        "label": "Marcell Mrsan: published shoemaking books",
+        "url": "https://www.marcellmrsan.com/books",
+        "level": "further"
+      },
+      {
+        "label": "Carreducker: London bespoke shoemaking school and courses",
+        "url": "https://www.carreducker.com/",
+        "level": "further"
+      },
+      {
+        "label": "Shoegazing: World Championships in Shoemaking 2022 competition shoes",
+        "url": "https://shoegazing.com/2022/06/11/world-championships-in-shoemaking-2022-all-competition-shoes-pt-1/",
+        "level": "advanced"
+      },
+      {
+        "label": "Kirby Allison: 2023 World Championship of Shoemaking showcase",
+        "url": "https://www.youtube.com/watch?v=2NfFKgLCpMQ",
+        "level": "advanced"
+      },
       {
         "label": "Shoemaking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Shoemaking"
@@ -40252,6 +42117,31 @@
       "Butane torch, soldering block, saw, ring mandrel & copper/silver (~€145)"
     ],
     "resources": [
+      {
+        "label": "Andrew Berry: Silver Soldering bench tips and technique (Part 3)",
+        "url": "https://www.youtube.com/watch?v=HkCiMLb35sI",
+        "level": "start"
+      },
+      {
+        "label": "Andrew Berry: ring-making fundamentals tutorial",
+        "url": "https://www.youtube.com/watch?v=sWYa5yxP3pI",
+        "level": "start"
+      },
+      {
+        "label": "Ganoksin: jewelry-making forum and technical archive",
+        "url": "https://www.ganoksin.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Goldsmiths' Centre: training and silversmithing resources",
+        "url": "https://www.goldsmiths-centre.org/",
+        "level": "further"
+      },
+      {
+        "label": "Victoria and Albert Museum: Pushing silver to its limits (Ndidi Ekubia)",
+        "url": "https://www.youtube.com/watch?v=IF3hbmX2cdI",
+        "level": "advanced"
+      },
       {
         "label": "Silversmith (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Silversmith"
@@ -40409,6 +42299,31 @@
     ],
     "resources": [
       {
+        "label": "Choly Knight (Sew Desu Ne?): Free Starter Pack Plush sewing guide and pattern",
+        "url": "https://cholyknight.com/2022/01/14/starter-pack-plush/",
+        "level": "start"
+      },
+      {
+        "label": "Handmade by Ting: DIY Seal Plush Toy step-by-step beginner tutorial",
+        "url": "https://www.youtube.com/watch?v=P33oUkLMpe0",
+        "level": "start"
+      },
+      {
+        "label": "Funky Friends Factory: soft toy patterns and photo tutorials",
+        "url": "https://www.funkyfriendsfactory.com/",
+        "level": "further"
+      },
+      {
+        "label": "Shiny Happy World: approachable plushie and sewing tutorials",
+        "url": "https://shinyhappyworld.com/",
+        "level": "further"
+      },
+      {
+        "label": "Steiff Museum: history and showcase of heirloom mohair teddy bears",
+        "url": "https://corporate.steiff.com/en/museum/",
+        "level": "advanced"
+      },
+      {
         "label": "Stuffed toy (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Stuffed_toy"
       },
@@ -40480,6 +42395,31 @@
       "Wooden drop spindle & 100g Corriedale/BFL wool roving (~€55)"
     ],
     "resources": [
+      {
+        "label": "JillianEve: Drop Spindle for Beginners (complete tutorial)",
+        "url": "https://www.youtube.com/watch?v=-_et_Lnz7f4",
+        "level": "start"
+      },
+      {
+        "label": "Abby Franquemont: Introduction to Spinning (Part 1)",
+        "url": "https://www.youtube.com/watch?v=rPUORvO-GZE",
+        "level": "start"
+      },
+      {
+        "label": "PLY Magazine: quarterly deep-dive publication for handspinners",
+        "url": "https://plymagazine.com/",
+        "level": "further"
+      },
+      {
+        "label": "A Bit Twisted: Cobweb Spinning demonstration",
+        "url": "https://www.youtube.com/watch?v=zxTK5cNXvC0",
+        "level": "advanced"
+      },
+      {
+        "label": "Whispering Pines Farm: Lace Weight Spinning with Caroline Morse",
+        "url": "https://www.youtube.com/watch?v=OQF86BKEQT4",
+        "level": "advanced"
+      },
       {
         "label": "Hand spinning (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Hand_spinning"
@@ -40553,6 +42493,26 @@
     ],
     "resources": [
       {
+        "label": "LadyBerz: Stained Glass Process Part 1 (pattern, glass cutting, and foiling)",
+        "url": "https://www.youtube.com/watch?v=tk7o8ExtIQU",
+        "level": "start"
+      },
+      {
+        "label": "Makenzie Hallie: Stained Glass Foiling how-to tutorial",
+        "url": "https://www.youtube.com/watch?v=M1scpAitYRY",
+        "level": "start"
+      },
+      {
+        "label": "Stained Glass Association of America: trade association and resources",
+        "url": "https://www.stainedglass.org/",
+        "level": "further"
+      },
+      {
+        "label": "Victoria and Albert Museum: stained glass collection showcase",
+        "url": "https://www.vam.ac.uk/collections/stained-glass",
+        "level": "advanced"
+      },
+      {
         "label": "Stained glass (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Stained_glass"
       },
@@ -40614,7 +42574,7 @@
       "tactile",
       "craft"
     ],
-    "summary": "Carve smooth, palm-sized abstracts, bowls, or pendants out of forgiving soapstone, alabaster, or limestone using wood rasps and wet sandpaper. Safety: work outdoors or well ventilated, carve wet whenever sanding, and wear a P2/N95 dust mask + safety glasses to protect lungs from silica/mineral dust.",
+    "summary": "Carve smooth, palm-sized abstracts, bowls, or pendants out of forgiving soapstone, alabaster, or limestone using wood rasps and wet sandpaper. Safety: buy certified asbestos-free soapstone (natural deposits can contain tremolite asbestos), work outdoors or well ventilated, wet-sand and mist while carving, and wear a P100/FFP3 respirator + safety glasses when generating dry mineral dust.",
     "firstTenMinutes": [
       "Pick a palm-sized chunk of soft soapstone (scratches easily with a fingernail).",
       "Put on safety glasses and a P2/N95 mask outdoors; sketch side and top outlines in pencil on the stone.",
@@ -40624,6 +42584,26 @@
       "Soapstone block, rasps/files, wet sandpaper & dust mask (~€50)"
     ],
     "resources": [
+      {
+        "label": "Studiostone Creative: How to Carve a Seal in Soapstone (full step-by-step tutorial)",
+        "url": "https://www.youtube.com/watch?v=38lp5LjLWbY",
+        "level": "start"
+      },
+      {
+        "label": "Rubble Road Soapstone: How to Carve Soapstone beginner guide",
+        "url": "https://www.rubble-road.com/how-to",
+        "level": "start"
+      },
+      {
+        "label": "Sculptors Guild: professional sculpture organization",
+        "url": "https://www.sculptorsguild.org/",
+        "level": "further"
+      },
+      {
+        "label": "National Geographic: Watch a Masterpiece Emerge from a Solid Block of Stone",
+        "url": "https://www.youtube.com/watch?v=2q5IVRkXJtk",
+        "level": "advanced"
+      },
       {
         "label": "Stone carving (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Stone_carving"
@@ -40697,6 +42677,21 @@
     ],
     "resources": [
       {
+        "label": "Making Math Visible: Rings and Strings (curve-stitching guide)",
+        "url": "https://makingmathvisible.com/String-Rings/String-Rings.html",
+        "level": "start"
+      },
+      {
+        "label": "Futility Closet: Curve Stitching (Mary Everest Boole background)",
+        "url": "https://www.futilitycloset.com/2015/01/13/curve-stitching/",
+        "level": "further"
+      },
+      {
+        "label": "Hackaday: Computer-Designed Portraits, Knit By Hand (Petros Vrellis showcase)",
+        "url": "https://hackaday.com/2016/07/28/computer-designed-portraits-knit-by-hand/",
+        "level": "advanced"
+      },
+      {
         "label": "String art (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/String_art"
       },
@@ -40758,7 +42753,7 @@
       "digital",
       "craft"
     ],
-    "summary": "Print mirrored artwork with special disperse-dye ink and bake it with a heat press (~190–205 °C) so ink turns to gas and fuses permanently inside polyester coatings—never peeling like vinyl. Ensure ventilation around hot presses and never reuse dedicated sublimation printers for regular food-adjacent projects.",
+    "summary": "Print mirrored artwork with special disperse-dye ink and bake it with a heat press (~190–205 °C) so ink turns to gas and fuses permanently inside polyester coatings—never peeling like vinyl. Ensure ventilation around hot presses, and never use a food convection/toaster oven or air fryer for sublimation (once heated with sublimation ink, an appliance is no longer food-safe).",
     "firstTenMinutes": [
       "Mirror your digital design horizontally before hitting Print—especially any text.",
       "Tape the transfer sheet tight onto a clean lint-rolled blank using heat-resistant polyimide tape.",
@@ -40768,6 +42763,26 @@
       "Converted Epson EcoTank, sublimation ink/paper & heat press (~€550+)"
     ],
     "resources": [
+      {
+        "label": "Jennifer Maker: Sublimation for Beginners (complete guide and safety)",
+        "url": "https://jennifermaker.com/sublimation-for-beginners/",
+        "level": "start"
+      },
+      {
+        "label": "Jennifer Maker: Sublimation Oven vs. Convection Oven safety and setup guide",
+        "url": "https://www.youtube.com/watch?v=Gnoafklgglo",
+        "level": "further"
+      },
+      {
+        "label": "ChromaLuxe: dye-sublimation metal photo panels reference",
+        "url": "https://www.chromaluxe.com/",
+        "level": "further"
+      },
+      {
+        "label": "Unisub: How to Sublimate a ChromaLuxe Metal Photo Panel",
+        "url": "https://www.youtube.com/watch?v=4Dd4TWdauQg",
+        "level": "advanced"
+      },
       {
         "label": "r/Sublimation",
         "url": "https://www.reddit.com/r/Sublimation/"
@@ -40841,6 +42856,26 @@
     ],
     "resources": [
       {
+        "label": "Ring of Tatters: Beginners' Corner guide",
+        "url": "https://www.ringoftatters.org.uk/beginners.html",
+        "level": "start"
+      },
+      {
+        "label": "Beginning Shuttle Tatting Class: Lesson 3 (Double Stitch and the flip)",
+        "url": "https://www.youtube.com/watch?v=iMT6I5FVPe4",
+        "level": "start"
+      },
+      {
+        "label": "The Online Tatting Class (Georgia Seitz): tatting techniques archive",
+        "url": "https://theonlinetattingclass.com/tatting-techniques",
+        "level": "further"
+      },
+      {
+        "label": "Jane Eborall: Tat It And See (advanced lace patterns and techniques)",
+        "url": "http://tatitandsee.blogspot.com/",
+        "level": "advanced"
+      },
+      {
         "label": "Tatting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tatting"
       },
@@ -40902,7 +42937,7 @@
       "fun",
       "craft"
     ],
-    "summary": "Twist, pleat, or rubber-band natural cotton shirts and socks before applying vibrant fiber-reactive Procion dyes—giving crisp swirls, geodes, shibori pleats, and ice-dye watercolors. Wear nitrile gloves and avoid inhaling dry dye powder.",
+    "summary": "Twist, pleat, or rubber-band natural cotton shirts and socks before applying vibrant fiber-reactive Procion dyes—giving crisp swirls, geodes, shibori pleats, and ice-dye watercolors. Wear nitrile gloves and a dust mask when measuring dry Procion MX dye powder or soda ash to avoid inhalation.",
     "firstTenMinutes": [
       "Pre-soak a 100% cotton tee, sock pair, or tote in warm soda-ash water (~20m) and wring damp.",
       "Pinch the center, twist smoothly into a tight disc spiral, and divide cleanly with 3–4 rubber bands.",
@@ -40912,6 +42947,26 @@
       "Fiber-reactive dye kit, soda ash, rubber bands & gloves (~€28)"
     ],
     "resources": [
+      {
+        "label": "Paula Burch: How to Tie Dye (fiber-reactive dye guide)",
+        "url": "http://www.pburch.net/dyeing/howtotiedye.shtml",
+        "level": "start"
+      },
+      {
+        "label": "Dharma Trading Co.: fiber-reactive dyes and supply resource",
+        "url": "https://www.dharmatrading.com/",
+        "level": "further"
+      },
+      {
+        "label": "Museum of Fine Arts Boston: Shibori resist-dyeing guide",
+        "url": "https://www.mfa.org/programs/community-programs/art-making-at-home/shibori",
+        "level": "further"
+      },
+      {
+        "label": "Kyoto Shibori Museum: Tekumo Shibori (Edo-period tie-dyeing with fishhook tools)",
+        "url": "https://www.youtube.com/watch?v=uNbOdMGrl6A",
+        "level": "advanced"
+      },
       {
         "label": "Tie-dye (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tie-dye"
@@ -40985,6 +43040,21 @@
     ],
     "resources": [
       {
+        "label": "Amy Oxford (The Oxford Company): How to Punch Needle for Beginners step-by-step guide",
+        "url": "https://amyoxford.com/blogs/news/how-to-punch-needle",
+        "level": "start"
+      },
+      {
+        "label": "Tuft the World: tufting and punch needle supplies and community hub",
+        "url": "https://tufttheworld.com/",
+        "level": "further"
+      },
+      {
+        "label": "Trish Andersen: fine-art tufted fiber sculptures and installations portfolio",
+        "url": "https://www.trishandersenart.com/",
+        "level": "advanced"
+      },
+      {
         "label": "r/Tufting",
         "url": "https://www.reddit.com/r/Tufting/"
       },
@@ -41057,6 +43127,26 @@
     ],
     "resources": [
       {
+        "label": "Gist Yarn: Get Started Weaving on a Rigid Heddle Loom",
+        "url": "https://www.gistyarn.com/blogs/journal/start-weaving-on-a-rigid-heddle-loom",
+        "level": "start"
+      },
+      {
+        "label": "Stephanie Knipper: How to Start Weaving on a Rigid Heddle Loom (video)",
+        "url": "https://www.youtube.com/watch?v=7ypjLjHQvJg",
+        "level": "start"
+      },
+      {
+        "label": "Tate: How to Weave Like Anni Albers (video)",
+        "url": "https://www.youtube.com/watch?v=pXd1e4vekZI",
+        "level": "further"
+      },
+      {
+        "label": "Tate Modern: Anni Albers weaving exhibition showcase",
+        "url": "https://www.tate.org.uk/whats-on/tate-modern/anni-albers",
+        "level": "advanced"
+      },
+      {
         "label": "Weaving (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Weaving"
       },
@@ -41128,6 +43218,21 @@
       "Merino wool roving, bubble wrap, netting, mild soap & towel (~€45)"
     ],
     "resources": [
+      {
+        "label": "Sarafina Fiber Art: Wet Felting Basics (beginner video tutorial)",
+        "url": "https://www.youtube.com/watch?v=FlGz75lVjvc",
+        "level": "start"
+      },
+      {
+        "label": "International Feltmakers Association: community, learning, and feltmaking resources",
+        "url": "https://www.feltmakers.com/",
+        "level": "further"
+      },
+      {
+        "label": "TakeTwo Art: Marjolein Dallinga interview and sculptural wet-felting showcase",
+        "url": "https://taketwoart.com/featured_stories/marjolein-dallinga",
+        "level": "advanced"
+      },
       {
         "label": "Felt (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Felt"
@@ -41281,8 +43386,24 @@
     ],
     "resources": [
       {
-        "label": "Prusa Knowledge Base",
-        "url": "https://help.prusa3d.com/"
+        "label": "Prusa Research: Basics of 3D Printing with Josef Prusa (free beginner guide)",
+        "url": "https://www.prusa3d.com/page/basics-of-3d-printing-with-josef-prusa_490/",
+        "level": "start"
+      },
+      {
+        "label": "Prusa Knowledge Base: troubleshooting and technical reference",
+        "url": "https://help.prusa3d.com/",
+        "level": "further"
+      },
+      {
+        "label": "Teaching Tech: 3D printer calibration guide and generators",
+        "url": "https://teachingtechyt.github.io/calibration.html",
+        "level": "further"
+      },
+      {
+        "label": "CNC Kitchen: Infill pattern and shells strength testing",
+        "url": "https://www.youtube.com/watch?v=AmEaNAwFSfI",
+        "level": "advanced"
       },
       {
         "label": "r/3DPrinting",
@@ -41366,7 +43487,7 @@
     "summary": "Capture statues, shoes, terrain, or broken household parts as textured 3D meshes using photogrammetry apps on your phone or open-source desktop software. Great for archiving objects, game assets, or reverse-engineering replacement parts.",
     "firstTenMinutes": [
       "Place a matte, textured object (like a sneaker or mug with a pattern) in soft, even shade.",
-      "Install a free photogrammetry app or Meshroom on desktop and shoot 30–40 overlapping photos walking in a circle.",
+      "Install a free photogrammetry app or Meshroom on desktop (note: Meshroom's full-quality pipeline requires an NVIDIA CUDA GPU) and shoot 30–40 overlapping photos walking in a circle.",
       "Generate your first point cloud and inspect holes where glare or shadows confused the solver."
     ],
     "gear": [
@@ -41375,8 +43496,24 @@
     ],
     "resources": [
       {
-        "label": "AliceVision Meshroom",
-        "url": "https://alicevision.org/"
+        "label": "AliceVision Meshroom: official user manual and pipeline docs",
+        "url": "https://meshroom-manual.readthedocs.io/en/latest/",
+        "level": "start"
+      },
+      {
+        "label": "AliceVision: open-source photogrammetry computer vision framework",
+        "url": "https://alicevision.org/",
+        "level": "further"
+      },
+      {
+        "label": "Prof. Peter Falkingham: Meshroom 2023.1 technical notes and GPU overview",
+        "url": "https://peterfalkingham.com/2023/04/04/photogrammetry-meshroom-2023-1-released/",
+        "level": "further"
+      },
+      {
+        "label": "Adam Savage's Tested: Digitizing Objects from the Smithsonian's Collection",
+        "url": "https://www.youtube.com/watch?v=cgqv-MKbogQ",
+        "level": "advanced"
       },
       {
         "label": "r/photogrammetry",
@@ -41447,6 +43584,21 @@
       "Foam core, chipboard, or basswood strips & PVA glue"
     ],
     "resources": [
+      {
+        "label": "30X40 Design Workshop: Architectural Model Making Techniques and Tutorial",
+        "url": "https://www.youtube.com/watch?v=itD5U_WIqao",
+        "level": "start"
+      },
+      {
+        "label": "ArchDaily: The Best Materials for Architectural Models",
+        "url": "https://www.archdaily.com/904379/best-materials-for-architectural-models",
+        "level": "further"
+      },
+      {
+        "label": "Foster + Partners: architectural modelmaking studio team showcase",
+        "url": "https://www.fosterandpartners.com/people/teams/modelmaking",
+        "level": "advanced"
+      },
       {
         "label": "First In Architecture — Architectural Model Making: The Guide",
         "url": "https://www.firstinarchitecture.co.uk/architectural-model-making-the-guide/"
@@ -41525,8 +43677,24 @@
     ],
     "resources": [
       {
-        "label": "Cabaret Mechanical Theatre",
-        "url": "https://cabaret.co.uk/"
+        "label": "Cabaret Mechanical Theatre: Dug North's automata-making tips archive",
+        "url": "https://cabaret.co.uk/tag/dugs-tips/",
+        "level": "start"
+      },
+      {
+        "label": "Cabaret Mechanical Theatre: modern automata hub and exhibitions",
+        "url": "https://cabaret.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Cabaret Mechanical Theatre: Arthur Ganson kinetic sculpture profile",
+        "url": "https://cabaret.co.uk/artists/arthur-ganson/",
+        "level": "further"
+      },
+      {
+        "label": "TED: Arthur Ganson — Moving sculpture",
+        "url": "https://www.youtube.com/watch?v=bPfn01Ndc1g",
+        "level": "advanced"
       },
       {
         "label": "Automaton (Wikipedia)",
@@ -41616,6 +43784,26 @@
       {
         "label": "r/knifemaking",
         "url": "https://www.reddit.com/r/knifemaking/"
+      },
+      {
+        "label": "ABANA: National Curriculum Level I",
+        "url": "https://abana.org/education/national-curriculum/level-i/",
+        "level": "start"
+      },
+      {
+        "label": "Maximus Ironthumper: Blacksmithing for Beginners — A Cheap and Cheerful Setup",
+        "url": "https://www.youtube.com/watch?v=prkW4KDMPCA",
+        "level": "start"
+      },
+      {
+        "label": "Black Bear Forge: Simple Forgings to Build Blacksmithing Skills",
+        "url": "https://www.youtube.com/watch?v=7Cl8PohzmSk",
+        "level": "further"
+      },
+      {
+        "label": "Alec Steele: Making My First Sword, Part 1 — Forging the Damascus Steel",
+        "url": "https://www.youtube.com/watch?v=_vBmthtlhdg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -41680,7 +43868,7 @@
     ],
     "summary": "Build a seaworthy stitch-and-glue kayak, wooden dinghy, or rowing skiff in a garage or community boathouse. Combines woodworking, lofting curves, fiberglassing, and the thrill of launching something you made yourself.",
     "firstTenMinutes": [
-      "Browse stitch-and-glue kits (CLC or pygmy-style designs) to see how flat plywood panels form curved hulls.",
+      "Browse stitch-and-glue kits (such as CLC designs; Pygmy Boats closed in 2020) to see how flat plywood panels form curved hulls.",
       "Measure your workspace length—even a 3 m dinghy needs walk-around clearance and ventilation for epoxy.",
       "Check if a local maritime museum or wooden boat school runs weekend family build workshops."
     ],
@@ -41697,6 +43885,26 @@
       {
         "label": "r/boatbuilding",
         "url": "https://www.reddit.com/r/boatbuilding/"
+      },
+      {
+        "label": "Chesapeake Light Craft: Stitch and Glue Construction Guide",
+        "url": "https://clcboats.com/blogs/boatbuilding-tips/assembling-a-boat-kit-stitch-and-glue-construction",
+        "level": "start"
+      },
+      {
+        "label": "WEST SYSTEM / Gougeon Brothers: On Boat Construction (Free Book)",
+        "url": "https://www.westsystem.com/us/instruction/the-gougeon-brothers-on-boat-construction-book/",
+        "level": "further"
+      },
+      {
+        "label": "WEST SYSTEM: Epoxy Instruction Manuals",
+        "url": "https://www.westsystem.com/us/instruction/instruction-manuals/",
+        "level": "further"
+      },
+      {
+        "label": "Sampson Boat Co: Starting the Engine & Hoisting Sail — Tally Ho Moves!",
+        "url": "https://www.youtube.com/watch?v=lkZT7jtVVmM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -41770,6 +43978,26 @@
       {
         "label": "Self bow (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Self_bow"
+      },
+      {
+        "label": "Dan Santana Bows: How to Make a Board Bow — High Performance Build for Beginners",
+        "url": "https://www.youtube.com/watch?v=htMTnZiRcHk",
+        "level": "start"
+      },
+      {
+        "label": "Clay Hayes: Self Bow Building for Beginners — Complete Guide",
+        "url": "https://www.youtube.com/watch?v=8CpOJyDZJvE",
+        "level": "start"
+      },
+      {
+        "label": "Bois D'Arc Press: Traditional Bowyer's Bible Publisher",
+        "url": "https://boisdarcpress.com/",
+        "level": "further"
+      },
+      {
+        "label": "Tod's Workshop: Meet the Archer — Joe Gibbs (Heavy English Warbows)",
+        "url": "https://www.youtube.com/watch?v=GWxmsoci9G4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -41841,8 +44069,29 @@
         "url": "https://www.reddit.com/r/AnalogRepair/"
       },
       {
-        "label": "iFixit Camera Guides",
-        "url": "https://www.ifixit.com/Device/Camera"
+        "label": "iFixit: Camera Repair Guides",
+        "url": "https://www.ifixit.com/Device/Camera",
+        "level": "further"
+      },
+      {
+        "label": "Richard Haw: Repair Tools & Fundamentals",
+        "url": "https://richardhaw.com/lens-camera-repair-fundamentals/",
+        "level": "start"
+      },
+      {
+        "label": "Richard Haw: Camera and Lens Repair Essentials (Tools)",
+        "url": "https://richardhaw.com/2015/12/23/camera-and-lens-repair-essentials/",
+        "level": "start"
+      },
+      {
+        "label": "Richard Haw: Fundamentals — Screws and Drivers (1/3)",
+        "url": "https://richardhaw.com/2015/12/29/best-practices-part-1/",
+        "level": "further"
+      },
+      {
+        "label": "Allen Smith Photography: Dial Set Compur Shutter CLA Part 1",
+        "url": "https://www.youtube.com/watch?v=vfJ2lKabSxk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -41997,6 +44246,21 @@
       {
         "label": "Automotive restoration (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Automotive_restoration"
+      },
+      {
+        "label": "ChrisFix: How to Restore an Abandoned Barn Find",
+        "url": "https://www.youtube.com/watch?v=4j-vKHA19NI",
+        "level": "start"
+      },
+      {
+        "label": "Hagerty Media: How to Ready Yourself for a Restoration Project",
+        "url": "https://www.hagerty.com/media/maintenance-and-tech/how-to-ready-yourself-for-a-restoration-project/",
+        "level": "further"
+      },
+      {
+        "label": "Bad Obsession Motorsport: Project Binky Episode 1 — Austin Mini GT-Four",
+        "url": "https://www.youtube.com/watch?v=7hCPODjJO7s",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42070,6 +44334,26 @@
       {
         "label": "Engine tuning (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Engine_tuning"
+      },
+      {
+        "label": "Speeduino: Open-Source EFI Manual",
+        "url": "https://wiki.speeduino.com/en/home",
+        "level": "start"
+      },
+      {
+        "label": "High Performance Academy: EFI Tuning Fundamentals",
+        "url": "https://www.hpacademy.com/courses/efi-tuning-fundamentals",
+        "level": "further"
+      },
+      {
+        "label": "High Performance Academy: Rolling Road vs. Hub Dynos (Q&A)",
+        "url": "https://www.youtube.com/watch?v=KfE0eNFC1_s",
+        "level": "further"
+      },
+      {
+        "label": "Evans Performance Academy: EFI Advanced Part 36 — Mainline Dyno Basics",
+        "url": "https://www.youtube.com/watch?v=E2si2v7Tc6Y",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42143,6 +44427,31 @@
       {
         "label": "r/woodcarving",
         "url": "https://www.reddit.com/r/woodcarving/"
+      },
+      {
+        "label": "ECHO Tools / Ryan Cook: Basics of Chainsaw Carving",
+        "url": "https://www.youtube.com/watch?v=Ug5v_xdffJ4",
+        "level": "start"
+      },
+      {
+        "label": "STIHL: The Art of Chainsaw Carving",
+        "url": "https://www.stihl.ie/en/garden-ideas-and-advice/diy-wood-projects/garden-wood-ornaments/chainsaw-carving",
+        "level": "start"
+      },
+      {
+        "label": "Woodcarving Illustrated: Magazine & Community",
+        "url": "https://woodcarvingillustrated.com/",
+        "level": "further"
+      },
+      {
+        "label": "Carving the Cottonwood: 2026 Chetwynd International Chainsaw Carving Championship",
+        "url": "https://www.youtube.com/watch?v=hodg-VFIE4g",
+        "level": "advanced"
+      },
+      {
+        "label": "Britclip: European Speed Chainsaw Carving Championships",
+        "url": "https://www.youtube.com/watch?v=M9IFz8MRM2k",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42216,6 +44525,31 @@
       {
         "label": "r/CircuitBending",
         "url": "https://www.reddit.com/r/CircuitBending/"
+      },
+      {
+        "label": "Reed Ghazala / Anti-Theory: Circuit-Bending Guide",
+        "url": "http://www.anti-theory.com/soundart/circuitbend/",
+        "level": "start"
+      },
+      {
+        "label": "Nicolas Collins: Circuit Bending (Handmade Electronic Music PDF)",
+        "url": "http://www.nicolascollins.com/HEM3/texts/circuitbending.pdf",
+        "level": "start"
+      },
+      {
+        "label": "gearwire: Circuit Bending With Reed Ghazala",
+        "url": "https://www.youtube.com/watch?v=Wy1mdLpy0SY",
+        "level": "further"
+      },
+      {
+        "label": "Look Mum No Computer: How the Furby Organ Works",
+        "url": "https://www.youtube.com/watch?v=1M8AQmO8i1U",
+        "level": "advanced"
+      },
+      {
+        "label": "Look Mum No Computer: Speak & Spell Synth Circuit-Bent Modular",
+        "url": "https://www.youtube.com/watch?v=a3vy57_hruE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42289,6 +44623,21 @@
       {
         "label": "r/clocks",
         "url": "https://www.reddit.com/r/clocks/"
+      },
+      {
+        "label": "Scottie's Clock World: Clock Repair for Total Beginners — Lesson 1",
+        "url": "https://www.youtube.com/watch?v=DTgjueqxt5I",
+        "level": "start"
+      },
+      {
+        "label": "Jon Butt & Matthew Read: How to Repair Pendulum Clocks",
+        "url": "https://www.howtorepairpendulumclocks.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Clickspring: How to Make a Clock in the Home Machine Shop — Part 1",
+        "url": "https://www.youtube.com/watch?v=B8Y146v8HxE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42362,6 +44711,31 @@
       {
         "label": "r/lasercutting",
         "url": "https://www.reddit.com/r/lasercutting/"
+      },
+      {
+        "label": "LightBurn: Getting Started User Guide",
+        "url": "https://docs.lightburnsoftware.com/2.1/GetStarted/",
+        "level": "start"
+      },
+      {
+        "label": "LightBurn: Your First Project Tutorial",
+        "url": "https://docs.lightburnsoftware.com/legacy/SimpleProject",
+        "level": "start"
+      },
+      {
+        "label": "MakerCase: Parametric Box Generator for Laser Cutters",
+        "url": "https://www.makercase.com/",
+        "level": "further"
+      },
+      {
+        "label": "Mitchell Griest: Using MakerCase + Adobe Illustrator for Laser-Cut Box Plans",
+        "url": "https://www.youtube.com/watch?v=ihd6EjltYeI",
+        "level": "further"
+      },
+      {
+        "label": "Steve Makes Everything: Create Your Own Laser-Cut Wooden Gear Clock",
+        "url": "https://www.youtube.com/watch?v=BGuqXfwOkrk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42444,6 +44818,31 @@
       {
         "label": "Numerical control (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Numerical_control"
+      },
+      {
+        "label": "Winston Moy: Intro to CNC — Part 1: Why Choose CNC?",
+        "url": "https://www.youtube.com/watch?v=wsCmJSt-_Bo",
+        "level": "start"
+      },
+      {
+        "label": "Winston Moy: Intro to CNC — Part 4: The Setup",
+        "url": "https://www.youtube.com/watch?v=ovb-Ola9M4E",
+        "level": "start"
+      },
+      {
+        "label": "Carbide 3D Community: Complete Beginners Thread",
+        "url": "https://community.carbide3d.com/t/complete-beginners/21492",
+        "level": "further"
+      },
+      {
+        "label": "Winston Moy: Intro to CNC — Part 5: Feeds & Speeds",
+        "url": "https://www.youtube.com/watch?v=S9bceJxpqG0",
+        "level": "further"
+      },
+      {
+        "label": "Carbide 3D: Aluminum Feeds and Speeds for the Shapeoko",
+        "url": "https://www.youtube.com/watch?v=RH4AXz_rtPo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42628,6 +45027,36 @@
       {
         "label": "Robot combat (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Robot_combat"
+      },
+      {
+        "label": "NHRL: The Ultimate Guide to NHRL Robot Fighting",
+        "url": "https://www.youtube.com/watch?v=YQVIb6H_BCU",
+        "level": "start"
+      },
+      {
+        "label": "RioBotz: Combat Robot Tutorial",
+        "url": "https://www.riobotz.com/tutorial",
+        "level": "start"
+      },
+      {
+        "label": "Team Run Amok: Ask Aaron Combat Robotics Q&A",
+        "url": "https://runamok.tech/AskAaron.html",
+        "level": "further"
+      },
+      {
+        "label": "SPARC: Standardized Procedures for Robot Combat",
+        "url": "https://sparc.tools/",
+        "level": "further"
+      },
+      {
+        "label": "NHRL: Official Combat Robotics Wiki",
+        "url": "https://wiki.nhrl.io/wiki/index.php?title=NHRL",
+        "level": "further"
+      },
+      {
+        "label": "NHRL: Pro World Championships — Prime Time Finals",
+        "url": "https://www.youtube.com/watch?v=oJuqrw00sNc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42701,6 +45130,21 @@
       {
         "label": "r/metalworking",
         "url": "https://www.reddit.com/r/metalworking/"
+      },
+      {
+        "label": "Sage Reynolds: Raising a Copper Vessel, Start by Sinking",
+        "url": "https://www.youtube.com/watch?v=NKcTU7NA5Lc",
+        "level": "start"
+      },
+      {
+        "label": "Tim McCreight / Davis Publications: The Complete Metalsmith",
+        "url": "https://www.davisart.com/art-education-resources/complete-metalsmith/",
+        "level": "further"
+      },
+      {
+        "label": "Valentin Yotkov: Chasing & Repoussé Studio Showcase",
+        "url": "https://www.valentinyotkov.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42975,6 +45419,21 @@
       {
         "label": "Electric bicycle (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Electric_bicycle"
+      },
+      {
+        "label": "Grin Technologies: Start Here — How to Convert Your Bike to Electric",
+        "url": "https://ebikes.ca/resources/getting-a-kit/start-here.html",
+        "level": "start"
+      },
+      {
+        "label": "Grin Technologies: Motor Simulator Tool",
+        "url": "https://ebikes.ca/resources/web-tools/simulator.html",
+        "level": "further"
+      },
+      {
+        "label": "Grin Technologies: 2018 Sun Trip Solar Trike Build — Video #3",
+        "url": "https://www.youtube.com/watch?v=5Ne21GhaTMs",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -43151,6 +45610,21 @@
       {
         "label": "Furniture (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Furniture"
+      },
+      {
+        "label": "Thomas Johnson Antique Furniture Restoration: Furniture Repair 101",
+        "url": "https://www.youtube.com/watch?v=O-DEF14yhGU",
+        "level": "start"
+      },
+      {
+        "label": "Thomas Johnson: Antique Furniture Restoration",
+        "url": "https://www.thomasjohnsonrestoration.com/",
+        "level": "further"
+      },
+      {
+        "label": "Adam Savage's Tested / The Met: How the Met Mounts, Restores and Conserves Its Objects",
+        "url": "https://www.youtube.com/watch?v=KC0piTzTvaE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -43224,6 +45698,31 @@
       {
         "label": "Kart racing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Kart_racing"
+      },
+      {
+        "label": "thenewboston: How to Build a Go Kart — Part 1: Introduction",
+        "url": "https://www.youtube.com/watch?v=dPjWzyGmTLo",
+        "level": "start"
+      },
+      {
+        "label": "Eric Lindberg: How to Make a Wood Go Kart V2 (No Welding Required)",
+        "url": "https://www.youtube.com/watch?v=Y5k2c6W7L1I",
+        "level": "start"
+      },
+      {
+        "label": "Red Beard's Garage: Street Go Kart Build Episode 2",
+        "url": "https://www.youtube.com/watch?v=gVFj_3xVT3Q",
+        "level": "further"
+      },
+      {
+        "label": "CarsandCameras: 5 Speed Racing Kart Build (Pt. 2)",
+        "url": "https://www.youtube.com/watch?v=BHwwt04uDzM",
+        "level": "further"
+      },
+      {
+        "label": "Grind Hard Plumbing Co: Sleeper Off Road Go Kart Build",
+        "url": "https://www.youtube.com/watch?v=6yYGLeMI7H8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -43297,6 +45796,31 @@
       {
         "label": "Effects unit (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Effects_unit"
+      },
+      {
+        "label": "Aion FX: Beginner Guitar Pedal Building Resources",
+        "url": "https://aionfx.com/resource-type/for-beginners/",
+        "level": "start"
+      },
+      {
+        "label": "R.G. Keen / GeoFex: Technology of the Fuzz Face",
+        "url": "http://www.geofex.com/article_folders/fuzzface/fffram.htm",
+        "level": "further"
+      },
+      {
+        "label": "ElectroSmash Archive (MAS Effects): Circuit Analysis Library",
+        "url": "https://electrosmash.mas-effects.com/",
+        "level": "further"
+      },
+      {
+        "label": "Wampler Pedals: Designing Pedals — From Frustration to Fuzztration",
+        "url": "https://www.wamplerpedals.com/blog/talking-about-gear/2018/11/designing-pedals-from-frustration-to-fuzztration/",
+        "level": "further"
+      },
+      {
+        "label": "Reverb / JHS Pedals: Josh Scott Investigates the Legacy of the Tube Screamer",
+        "url": "https://www.youtube.com/watch?v=GKqkJ5uBdIY",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -43575,6 +46099,26 @@
       {
         "label": "Engraving (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Engraving"
+      },
+      {
+        "label": "Shaun Hughes / ROBO HOBO: Graver Sharpening and Easy Engraving Method",
+        "url": "https://www.youtube.com/watch?v=KLsEDwbODeY",
+        "level": "start"
+      },
+      {
+        "label": "Sam Alfano / iGraver: Tips & Tricks for Hand Engravers",
+        "url": "https://igraver.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Engraver's Cafe: Hand Engraving Community Forum",
+        "url": "https://engraverscafe.com/",
+        "level": "further"
+      },
+      {
+        "label": "Layne Zuelke: Firearms Engravers Guild of America (FEGA) Show 2018",
+        "url": "https://www.youtube.com/watch?v=6UVH4GgjZt4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -43746,6 +46290,26 @@
       {
         "label": "Machining (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Machining"
+      },
+      {
+        "label": "Blondihacks: Metal Lathe Tutorial 1 — Theory",
+        "url": "https://www.youtube.com/watch?v=H6Dnmd3lDzA",
+        "level": "start"
+      },
+      {
+        "label": "Blondihacks: Lathe Skills Playlist",
+        "url": "https://www.youtube.com/playlist?list=PLY67-4BrEae9Ad91LPRIhcLJM9fO-HJyN",
+        "level": "start"
+      },
+      {
+        "label": "mini-lathe.com: Hobby Mini-Lathe Reference Guide",
+        "url": "https://www.mini-lathe.com/",
+        "level": "further"
+      },
+      {
+        "label": "Clickspring: Building the Antikythera Mechanism — Episode 1",
+        "url": "https://www.youtube.com/watch?v=ML4tw_UzqZE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -43819,6 +46383,21 @@
       {
         "label": "r/xlights",
         "url": "https://www.reddit.com/r/xlights/"
+      },
+      {
+        "label": "DrZzs: Beginner's Guide to Christmas Lights and LED Shows",
+        "url": "https://www.youtube.com/watch?v=tXvtxwK3jRk",
+        "level": "start"
+      },
+      {
+        "label": "xLights: Light Sequencer and Show Scheduler",
+        "url": "https://xlights.org/",
+        "level": "further"
+      },
+      {
+        "label": "Erik Goodwin: Christmas Light Show 2025",
+        "url": "https://www.youtube.com/watch?v=ZQdX70Htf44",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -43840,7 +46419,7 @@
         "ESP32 board, 5 m addressable LED strip, 5 V power supply, inline fuse holder, and heat-shrink (~€55)"
       ],
       "upgrade": [
-        "Waterproof outdoor 12 V bullet pixels, Falcon/Kulp controller, Falcon Pi Player, and FM transmitter"
+        "Waterproof outdoor 12 V bullet pixels, Falcon/Kulp controller, Falcon Pi Player, and FM transmitter (check local low-power radio rules; e.g. US FCC Part 15 § 15.239 limits unlicensed FM to 250 µV/m at 3 m)"
       ]
     },
     "typicalWeek": "1× sequencing evening in xLights + autumn outdoor build weekends",
@@ -43984,6 +46563,31 @@
       {
         "label": "Luthier (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Luthier"
+      },
+      {
+        "label": "CMR Woodworks & Guitars: Make a Cigar Box Guitar Part 1 (C.B. Gitty Kit)",
+        "url": "https://www.youtube.com/watch?v=oEVheHPYRtA",
+        "level": "start"
+      },
+      {
+        "label": "C.B. Gitty Crafter Supply: Cigar Box Guitar Kits & Parts",
+        "url": "https://www.cbgitty.com/",
+        "level": "further"
+      },
+      {
+        "label": "Liutaio Mottola: Lutherie Information Website",
+        "url": "https://www.liutaiomottola.com/",
+        "level": "further"
+      },
+      {
+        "label": "Guild of American Luthiers: Stringed Instrument Maker Organization",
+        "url": "https://luth.org/",
+        "level": "further"
+      },
+      {
+        "label": "Ted Woodford (twoodfrd): Acoustic Guitar Neck Resetting Time",
+        "url": "https://www.youtube.com/watch?v=Vwlsofm4sqw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44057,6 +46661,31 @@
       {
         "label": "r/Scrollsaw",
         "url": "https://www.reddit.com/r/Scrollsaw/"
+      },
+      {
+        "label": "Judy Gale Roberts: Scroll Sawing for Intarsia Tips",
+        "url": "https://intarsia.com/blogs/news/scroll-sawing-tips",
+        "level": "start"
+      },
+      {
+        "label": "Cy's Corner: Intarsia Instruction Part 3 of 7 — Sawing the Project",
+        "url": "https://www.youtube.com/watch?v=KAkbdBZ_9ls",
+        "level": "start"
+      },
+      {
+        "label": "Judy Gale Roberts: Intarsia Woodworking Studio & Patterns",
+        "url": "https://intarsia.com/",
+        "level": "further"
+      },
+      {
+        "label": "Kathy Wise: Intarsia Woodworking Patterns & Books",
+        "url": "https://kathywise.com/",
+        "level": "further"
+      },
+      {
+        "label": "Highland Woodworking: Intarsia with Judy Gale Roberts (Episode 59)",
+        "url": "https://www.youtube.com/watch?v=DF222P0ztbk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44130,6 +46759,26 @@
       {
         "label": "Bladesmithing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Bladesmith"
+      },
+      {
+        "label": "Gough Custom: How to Make and Use a Filing Jig for Knife Blades",
+        "url": "https://www.youtube.com/watch?v=r9iNDRwwBQQ",
+        "level": "start"
+      },
+      {
+        "label": "Walter Sorrells: Make Your First Knife — Easy, Cheap, No Power Tools!",
+        "url": "https://www.youtube.com/watch?v=h8VEh5Ziajc",
+        "level": "start"
+      },
+      {
+        "label": "American Bladesmith Society: Education & Certification",
+        "url": "https://www.americanbladesmith.org/",
+        "level": "further"
+      },
+      {
+        "label": "Raw Craft / Anthony Bourdain: Bob Kramer, ABS Master Bladesmith",
+        "url": "https://www.youtube.com/watch?v=4x0f2b_0kn0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44202,6 +46851,31 @@
       {
         "label": "r/lego",
         "url": "https://www.reddit.com/r/lego/"
+      },
+      {
+        "label": "renzo260: Build Any LEGO Set for Free with BrickLink Studio (Tutorial)",
+        "url": "https://www.youtube.com/watch?v=fnph3r6E1ZI",
+        "level": "start"
+      },
+      {
+        "label": "HollyOnFilm: How to Make Your Own LEGO Builds (MOC)",
+        "url": "https://www.youtube.com/watch?v=7fWzUfUaN5M",
+        "level": "start"
+      },
+      {
+        "label": "Rebrickable: MOC Instructions & Parts Database",
+        "url": "https://rebrickable.com/",
+        "level": "further"
+      },
+      {
+        "label": "New Elementary: LEGO Parts, Sets and Techniques",
+        "url": "https://www.newelementary.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Brothers Brick: LEGO News, Reviews, and Fan Creations",
+        "url": "https://www.brothers-brick.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44450,7 +47124,7 @@
     "summary": "Cut paper-thin colored wood veneers with a scalpel or fret saw and assemble them like tight mosaic pieces onto box lids, coasters, or wall panels. Unlike 3D intarsia, marquetry stays completely flat and sleek under smooth lacquer or oil.",
     "firstTenMinutes": [
       "Pick up a small variety pack of sample wood veneers (walnut, maple, cherry, padauk) and painter's tape.",
-      "Lay a contrasting square of dark veneer over light veneer and slice a clean curve through both layers at once ('window method').",
+      "Lay a contrasting square of dark veneer over light veneer and slice a clean curve through both layers at once ('packet cutting' / 'double-cutting')—or cut the shape out of the background first and use that opening as a template for the contrasting insert ('window method').",
       "Swap the cut piece into the matching hole and tape the front face seamlessly."
     ],
     "gear": [
@@ -44459,6 +47133,31 @@
       "PVA wood glue, cauls & clamps"
     ],
     "resources": [
+      {
+        "label": "The Marquetry Society: step-by-step lessons and techniques",
+        "url": "https://www.marquetry.org/hows_it_done.htm",
+        "level": "start"
+      },
+      {
+        "label": "The Marquetry Society: getting started test piece",
+        "url": "https://www.marquetry.org/getting_started.htm",
+        "level": "start"
+      },
+      {
+        "label": "Art Institute of Chicago: Boulle marquetry demonstration",
+        "url": "https://www.youtube.com/watch?v=6GcXqcKVwk0",
+        "level": "further"
+      },
+      {
+        "label": "The Marquetry Society: Premier Class exhibition gallery",
+        "url": "https://www.marquetry.org/premier_class_gallery.htm",
+        "level": "advanced"
+      },
+      {
+        "label": "Silas Kopf: master marquetry studio furniture portfolio",
+        "url": "https://silaskopf.com/",
+        "level": "advanced"
+      },
       {
         "label": "Marquetry (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Marquetry"
@@ -44631,6 +47330,31 @@
     ],
     "resources": [
       {
+        "label": "myfordboy: Metal Casting at Home Part 1 (backyard foundry)",
+        "url": "https://www.youtube.com/watch?v=IYZOTt9zTv0",
+        "level": "start"
+      },
+      {
+        "label": "BackyardMetalCasting: mixing green sand guide",
+        "url": "https://www.backyardmetalcasting.com/greensand.html",
+        "level": "start"
+      },
+      {
+        "label": "BackyardMetalCasting: preventing casting defects",
+        "url": "https://www.backyardmetalcasting.com/defects.html",
+        "level": "further"
+      },
+      {
+        "label": "myfordboy: home metal casting and foundry channel",
+        "url": "https://www.youtube.com/@myfordboy",
+        "level": "further"
+      },
+      {
+        "label": "Victoria and Albert Museum: lost-wax bronze casting",
+        "url": "https://www.youtube.com/watch?v=CRfymA6HN5Y",
+        "level": "advanced"
+      },
+      {
         "label": "r/MetalCasting",
         "url": "https://www.reddit.com/r/MetalCasting/"
       },
@@ -44648,7 +47372,7 @@
     "costBreakdown": {
       "startup": "€160–350",
       "monthly": "€20–40",
-      "note": "Budget for a small propane furnace, crucible, proper tongs, and mandatory heat-rated PPE; scrap aluminum cans/parts keep material cost low."
+      "note": "Budget for a small propane furnace, crucible, proper tongs, and mandatory heat-rated PPE; cast aluminum scrap parts (e.g., old housings or brackets) melt far cleaner and with less dross than epoxy-lined beverage cans."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -44703,6 +47427,31 @@
       "Brass/aluminum stock & impact safety glasses"
     ],
     "resources": [
+      {
+        "label": "Blondihacks: bar-stock wobbler steam engine build guide",
+        "url": "https://blondihacks.com/wobbler-steam-engine-crank-and-main-bearing/",
+        "level": "start"
+      },
+      {
+        "label": "Blondihacks: getting started on the lathe",
+        "url": "https://blondihacks.com/lathe-getting-started/",
+        "level": "start"
+      },
+      {
+        "label": "Society of Model and Experimental Engineers: club and workshops",
+        "url": "https://smee.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Blondihacks: home machining and model engine channel",
+        "url": "https://www.youtube.com/@Blondihacks",
+        "level": "further"
+      },
+      {
+        "label": "Clickspring: making a skeleton clock in the home machine shop",
+        "url": "https://www.youtube.com/watch?v=B8Y146v8HxE",
+        "level": "advanced"
+      },
       {
         "label": "Model engineering (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Model_engineering"
@@ -44767,7 +47516,7 @@
     "summary": "Blend carpentry, track wiring, miniature scenery, weathering, and operations into living N- or HO-scale railway worlds—even inside a compact bookshelf or coffee table. Start with a simple oval or shelf switching puzzle before building a whole basement empire.",
     "firstTenMinutes": [
       "Choose a scale that fits your space: N-scale (tiny, big scenes in small rooms) or HO/OO (easy to detail).",
-      "Try a classic 'Inglenook Sidings' shunting puzzle on paper to see how 8 tiny track pieces create endless play.",
+      "Try a classic 'Inglenook Sidings' shunting puzzle on paper to see how 2 turnouts, 3 sidings, a headshunt, and 8 wagons create endless play.",
       "Check local model railway clubs for open days and swap-meets with bargain used rolling stock."
     ],
     "gear": [
@@ -44776,6 +47525,26 @@
       "Track cleaner, tweezers & static grass/ballast"
     ],
     "resources": [
+      {
+        "label": "NMRA: multi-part model railroading beginner's guide",
+        "url": "https://www.nmra.org/beginners-guide",
+        "level": "start"
+      },
+      {
+        "label": "Model Railroad Hobbyist: free digital magazine and community",
+        "url": "https://model-railroad-hobbyist.com/",
+        "level": "further"
+      },
+      {
+        "label": "Pendon Museum: The Vale Scene diorama showcase",
+        "url": "https://pendonmuseum.com/about/the-vale-scene",
+        "level": "advanced"
+      },
+      {
+        "label": "NMRA: Master Model Railroader Achievement Program",
+        "url": "https://www.nmra.org/master-model-railroader",
+        "level": "advanced"
+      },
       {
         "label": "r/modeltrains",
         "url": "https://www.reddit.com/r/modeltrains/"
@@ -44953,8 +47722,29 @@
     ],
     "resources": [
       {
+        "label": "Nautical Research Guild: beginner guides and how-to articles",
+        "url": "https://thenrg.org/resource/articles",
+        "level": "start"
+      },
+      {
+        "label": "Olha Batchvarov: beginner wooden ship kit walkthrough (Lowell Dory)",
+        "url": "https://www.youtube.com/watch?v=MCOIbx_DG8E",
+        "level": "start"
+      },
+      {
         "label": "Model Ship World",
-        "url": "https://modelshipworld.com/"
+        "url": "https://modelshipworld.com/",
+        "level": "further"
+      },
+      {
+        "label": "Nautical Research Guild: getting started with Model Ship World",
+        "url": "https://thenrg.org/resource/usingmsw",
+        "level": "further"
+      },
+      {
+        "label": "Nautical Research Guild: scratch-built ship model gallery",
+        "url": "https://thenrg.org/forum/gallery-scratch",
+        "level": "advanced"
       },
       {
         "label": "r/ModelShips",
@@ -45127,6 +47917,31 @@
       "Chain brush/lube, nitrile gloves & service manual"
     ],
     "resources": [
+      {
+        "label": "RevZilla The Shop Manual: how to change motorcycle oil",
+        "url": "https://www.youtube.com/watch?v=zvu-o7QyozU",
+        "level": "start"
+      },
+      {
+        "label": "Motorcycle Safety Foundation: T-CLOCS pre-ride inspection checklist (PDF)",
+        "url": "https://msf-usa.org/documents/library/t-clocs-pre-ride-inspection-checklist/",
+        "level": "start"
+      },
+      {
+        "label": "RevZilla Common Tread: motorcycle maintenance guides and articles",
+        "url": "https://www.revzilla.com/common-tread",
+        "level": "further"
+      },
+      {
+        "label": "RevZilla The Shop Manual: building a starter maintenance tool kit",
+        "url": "https://www.youtube.com/watch?v=qNlf2HMj6-I",
+        "level": "further"
+      },
+      {
+        "label": "Allen Millyard: building the Kawasaki Z2300 V12 motorcycle",
+        "url": "https://www.youtube.com/watch?v=FnXUx4cYdHA",
+        "level": "advanced"
+      },
       {
         "label": "r/Fixxit",
         "url": "https://www.reddit.com/r/Fixxit/"
@@ -45374,12 +48189,33 @@
     ],
     "resources": [
       {
-        "label": "PinWiki Repair Guide",
-        "url": "https://www.pinwiki.com/"
+        "label": "PinWiki: Beginner's Notes (safety, cleaning, fuses, coils)",
+        "url": "https://www.pinwiki.com/wiki/index.php/Beginner%27s_Notes",
+        "level": "start"
+      },
+      {
+        "label": "PinWiki: electromechanical (EM) repair guide",
+        "url": "https://www.pinwiki.com/wiki/index.php/EM_Repair",
+        "level": "further"
       },
       {
         "label": "Pinside Community",
-        "url": "https://pinside.com/"
+        "url": "https://pinside.com/",
+        "level": "further"
+      },
+      {
+        "label": "Masters Of Craft: how old pinball machines are professionally restored",
+        "url": "https://www.youtube.com/watch?v=VHZCBgQ7Xws",
+        "level": "advanced"
+      },
+      {
+        "label": "Technology Connections: how old pinball machines work",
+        "url": "https://www.youtube.com/watch?v=ue-1JoJQaEg",
+        "level": "advanced"
+      },
+      {
+        "label": "PinWiki: pinball repair wiki index",
+        "url": "https://www.pinwiki.com/"
       }
     ],
     "related": [
@@ -46152,12 +48988,38 @@
     ],
     "resources": [
       {
-        "label": "r/modelmakers",
-        "url": "https://www.reddit.com/r/modelmakers/"
+        "label": "FineScale Modeler: 12 essential tools for plastic model beginners",
+        "url": "https://www.youtube.com/watch?v=LO4CaTE_kRs",
+        "level": "start"
+      },
+      {
+        "label": "Night Shift: 15 essential modelling tools on a budget",
+        "url": "https://www.youtube.com/watch?v=uMHuPoq6WMg",
+        "level": "start"
+      },
+      {
+        "label": "FineScale Modeler: how-to articles and techniques",
+        "url": "https://finescale.com/how-to/articles/",
+        "level": "further"
       },
       {
         "label": "Scalemates Kit Database",
-        "url": "https://www.scalemates.com/"
+        "url": "https://www.scalemates.com/",
+        "level": "further"
+      },
+      {
+        "label": "IPMS/USA: national model gallery showcase",
+        "url": "https://gallery.ipmsusa.org/",
+        "level": "advanced"
+      },
+      {
+        "label": "Night Shift: armor textures and weld beads guide",
+        "url": "https://www.youtube.com/watch?v=TW65lwwfJqk",
+        "level": "advanced"
+      },
+      {
+        "label": "r/modelmakers",
+        "url": "https://www.reddit.com/r/modelmakers/"
       }
     ],
     "related": [
@@ -46224,6 +49086,26 @@
       "Safety glasses, ear protection & dust mask"
     ],
     "resources": [
+      {
+        "label": "Scroll Saw Woodworking & Crafts: beginner getting-started guides",
+        "url": "https://scrollsawer.com/category/get-started-scrolling/",
+        "level": "start"
+      },
+      {
+        "label": "Steve Good: Scroll Saw School lesson 1 (blades)",
+        "url": "https://www.youtube.com/watch?v=06Kf9h2CXJ0",
+        "level": "start"
+      },
+      {
+        "label": "Steve Good: Scrollsaw Workshop free pattern catalog",
+        "url": "https://www.stevedgood.com/catalog/",
+        "level": "further"
+      },
+      {
+        "label": "Scroll Saw Woodworking & Crafts: featured artist gallery",
+        "url": "https://scrollsawer.com/category/artist-gallery/",
+        "level": "advanced"
+      },
       {
         "label": "r/Scrollsaw",
         "url": "https://www.reddit.com/r/Scrollsaw/"
@@ -46298,6 +49180,21 @@
     ],
     "resources": [
       {
+        "label": "Fine Homebuilding: how to build a tool shed video series",
+        "url": "https://www.finehomebuilding.com/videoseries/2019/12/video-series-how-to-build-a-tool-shed",
+        "level": "start"
+      },
+      {
+        "label": "Fine Homebuilding: how to frame a gable wall",
+        "url": "https://www.finehomebuilding.com/project-guides/framing/frame-gable-wall",
+        "level": "further"
+      },
+      {
+        "label": "Fine Homebuilding: framing walls efficiently with Larry Haun",
+        "url": "https://www.youtube.com/watch?v=By0LiTlOSyM",
+        "level": "advanced"
+      },
+      {
         "label": "r/shedditors",
         "url": "https://www.reddit.com/r/shedditors/"
       },
@@ -46370,6 +49267,26 @@
       "Tweezers, bent-wire pushers, PVA glue & modeling putty"
     ],
     "resources": [
+      {
+        "label": "Folk Art in Bottles: step-by-step building instructions",
+        "url": "https://www.folkartinbottles.com/workshop/building-instructions",
+        "level": "start"
+      },
+      {
+        "label": "Folk Art in Bottles: building tips and techniques",
+        "url": "https://www.folkartinbottles.com/workshop/building-tips",
+        "level": "further"
+      },
+      {
+        "label": "Folk Art in Bottles: recommended books library",
+        "url": "https://www.folkartinbottles.com/media-library/books",
+        "level": "further"
+      },
+      {
+        "label": "Folk Art in Bottles: gallery of finished ships in bottles",
+        "url": "https://www.folkartinbottles.com/gallery/all-bottles?view=bottles",
+        "level": "advanced"
+      },
       {
         "label": "Impossible bottle (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Impossible_bottle"
@@ -46537,7 +49454,7 @@
     "firstTenMinutes": [
       "Disconnect the spark plug wire first on any mower before inspecting underneath the deck.",
       "Check for stale fuel smell—old ethanol gas varnishing carburetor jets causes ~80% of no-start yard gear.",
-      "Spray a tiny puff of starter fluid/carb cleaner into the air intake: if it pops briefly, spark & compression work!"
+      "On a 4-stroke engine, spray a tiny puff of starter fluid into the air intake (on a 2-stroke, use a small splash of properly mixed 2-stroke fuel instead—starting fluid lacks oil): if it pops briefly, spark & compression work!"
     ],
     "gear": [
       "Metric/SAE socket set & screwdrivers",
@@ -46545,6 +49462,26 @@
       "Inline spark tester, oil pan & nitrile gloves"
     ],
     "resources": [
+      {
+        "label": "Steve's Small Engine Saloon: diagnosing a lawn mower that won't start",
+        "url": "https://www.youtube.com/watch?v=6YLi7lFxi-M",
+        "level": "start"
+      },
+      {
+        "label": "Steve's Small Engine Saloon: small engine repair channel",
+        "url": "https://www.youtube.com/@StevesSmallEngineSaloon",
+        "level": "further"
+      },
+      {
+        "label": "Chickanic: practical small engine diagnostics channel",
+        "url": "https://www.youtube.com/@Chickanic",
+        "level": "further"
+      },
+      {
+        "label": "Taryl Fixes All: complete small engine total rebuild guide",
+        "url": "https://www.youtube.com/watch?v=CrrObcvvxFo",
+        "level": "advanced"
+      },
       {
         "label": "r/smallengines",
         "url": "https://www.reddit.com/r/smallengines/"
@@ -46620,6 +49557,21 @@
     ],
     "resources": [
       {
+        "label": "Will Prowse: building your first beginner solar power system",
+        "url": "https://www.youtube.com/watch?v=uobUwjCLfok",
+        "level": "start"
+      },
+      {
+        "label": "Will Prowse: off-grid solar beginner crash course",
+        "url": "https://www.youtube.com/watch?v=rRqV8BHE8lY",
+        "level": "further"
+      },
+      {
+        "label": "Victron Energy: Wiring Unlimited technical handbook (PDF)",
+        "url": "https://www.victronenergy.com/upload/documents/The_Wiring_Unlimited_book/43562-Wiring_Unlimited-pdf-en.pdf",
+        "level": "advanced"
+      },
+      {
         "label": "r/SolarDIY",
         "url": "https://www.reddit.com/r/SolarDIY/"
       },
@@ -46692,6 +49644,26 @@
       "Green birch/fruitwood blank & food-safe flax/walnut oil"
     ],
     "resources": [
+      {
+        "label": "Zed Outdoors: how to carve a spoon with Paul Adamson",
+        "url": "https://www.youtube.com/watch?v=SfkoMBfOZto",
+        "level": "start"
+      },
+      {
+        "label": "Barn the Spoon: spoon carving books, blog, and workshops",
+        "url": "https://barnthespoon.com/",
+        "level": "further"
+      },
+      {
+        "label": "Robin Wood: green woodworking craft, blog, and courses",
+        "url": "https://www.robin-wood.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Morakniv: carving masterclass with Jögge Sundqvist",
+        "url": "https://www.youtube.com/watch?v=Il6xe_s-7Ss",
+        "level": "advanced"
+      },
       {
         "label": "r/Spooncarving",
         "url": "https://www.reddit.com/r/Spooncarving/"
@@ -46766,6 +49738,26 @@
     ],
     "resources": [
       {
+        "label": "Hidden Valley Footpaths: how to make an oak shepherd's crook",
+        "url": "https://www.youtube.com/watch?v=ce1QTeN0cxA",
+        "level": "start"
+      },
+      {
+        "label": "The British Stickmakers Guild: national guild and magazine",
+        "url": "https://thebsg.org.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Heritage Crafts: stick dressing craft overview",
+        "url": "https://heritagecrafts.org.uk/craft/stick-dressing/",
+        "level": "further"
+      },
+      {
+        "label": "The Press and Journal: award-winning shepherd's crook maker at work",
+        "url": "https://www.youtube.com/watch?v=NvYiosndv5w",
+        "level": "advanced"
+      },
+      {
         "label": "Walking stick (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Walking_stick"
       },
@@ -46790,7 +49782,7 @@
         "Antler/horn steam presses — start with a simple smooth hazel thumbstick or plain hiking staff"
       ],
       "starter": [
-        "Hand saw/loppers, rasp, carving knife, rubber ferrule tip, sandpaper, and boiled linseed oil (~€45)"
+        "Hand saw/loppers, rasp, carving knife, rubber ferrule tip, sandpaper, and boiled linseed oil (~€45; dry oil-soaked rags flat outdoors—never bunch them up!)"
       ],
       "upgrade": [
         "Heat gun for straightening bends, brass spike/combi ferrules, leather lanyard tools, and varnish"
@@ -46912,6 +49904,31 @@
     ],
     "resources": [
       {
+        "label": "Appalachian Wood: cutting a square-rule mortise and tenon",
+        "url": "https://www.youtube.com/watch?v=7bfpJQoGKFM",
+        "level": "start"
+      },
+      {
+        "label": "The Heartwood School: hands-on timber framing courses",
+        "url": "https://www.heartwoodschool.com/courses",
+        "level": "further"
+      },
+      {
+        "label": "Timber Framers Guild: recommended books and manuals",
+        "url": "https://www.tfguild.org/bookstore",
+        "level": "further"
+      },
+      {
+        "label": "Timber Framers Guild: community raising projects showcase",
+        "url": "https://www.tfguild.org/community-building-projects",
+        "level": "advanced"
+      },
+      {
+        "label": "Two Guys Timberframing: full timber frame barn raising",
+        "url": "https://www.youtube.com/watch?v=0u-VG4UcMAc",
+        "level": "advanced"
+      },
+      {
         "label": "Timber Framers Guild",
         "url": "https://www.tfguild.org/"
       },
@@ -46985,6 +50002,31 @@
     ],
     "resources": [
       {
+        "label": "Paul Sellers: full hand plane restoration tutorial",
+        "url": "https://www.youtube.com/watch?v=RYyV6IUpsYk",
+        "level": "start"
+      },
+      {
+        "label": "Wood By Wright: hand-tool restoration and woodworking hub",
+        "url": "https://www.woodbywright.com/",
+        "level": "further"
+      },
+      {
+        "label": "Rex Krueger: budget hand-tool woodworking and restoration",
+        "url": "https://www.rexkrueger.com/",
+        "level": "further"
+      },
+      {
+        "label": "Hand Tool Rescue: full 1920s Protectograph restoration",
+        "url": "https://www.youtube.com/watch?v=yZOVNRJeOmY",
+        "level": "advanced"
+      },
+      {
+        "label": "Hand Tool Rescue: vintage alien-head planer restoration",
+        "url": "https://www.youtube.com/watch?v=GvlyA_oWQOc",
+        "level": "advanced"
+      },
+      {
         "label": "r/HandToolRescue",
         "url": "https://www.reddit.com/r/HandToolRescue/"
       },
@@ -47012,7 +50054,7 @@
         "Brass brush, rust-remover soak, wet/dry sandpaper, flat tile, oil, paste wax, and safety glasses (~€50)"
       ],
       "upgrade": [
-        "Diamond sharpening plates, honing guide, bench buffer, and simple electrolysis tank (outdoors!)"
+        "Diamond sharpening plates, honing guide, bench buffer, and simple electrolysis tank (outdoors, using plain mild steel anode—never stainless steel!)"
       ]
     },
     "typicalWeek": "1× weekend 90m teardown, soak & polishing session",
@@ -47057,6 +50099,31 @@
       "Heavy-duty wheel chocks & solid cribbing blocks later"
     ],
     "resources": [
+      {
+        "label": "Yesterday's Tractors: vintage tractor tune-up guide",
+        "url": "https://www.yesterdaystractors.com/tguide.htm",
+        "level": "start"
+      },
+      {
+        "label": "TractorData: tractor specifications and serial lookup database",
+        "url": "https://www.tractordata.com/",
+        "level": "further"
+      },
+      {
+        "label": "Yesterday's Tractors: Case SC restoration story",
+        "url": "https://forums.yesterdaystractors.com/pages/artint113/",
+        "level": "further"
+      },
+      {
+        "label": "Squatch253: Farmall Super M full restoration breakdown",
+        "url": "https://www.youtube.com/watch?v=HMTyQE6VnPw",
+        "level": "advanced"
+      },
+      {
+        "label": "Yesterday's Tractors: Virtual Tractor Show showcase",
+        "url": "https://www.yesterdaystractors.com/tracshow.htm",
+        "level": "advanced"
+      },
       {
         "label": "r/tractors",
         "url": "https://www.reddit.com/r/tractors/"
@@ -47234,6 +50301,26 @@
     ],
     "resources": [
       {
+        "label": "Sailrite: recovering a chair seat cushion step by step",
+        "url": "https://www.youtube.com/watch?v=qBp--nEPzdo",
+        "level": "start"
+      },
+      {
+        "label": "Sailrite: upholstery and sewing how-to library",
+        "url": "https://www.sailrite.com/learn",
+        "level": "further"
+      },
+      {
+        "label": "AMUSF: Association of Master Upholsterers and Soft Furnishers",
+        "url": "https://amusf.org/",
+        "level": "further"
+      },
+      {
+        "label": "AT Restoration Plus: traditional upholstery restoration walkthrough",
+        "url": "https://www.youtube.com/watch?v=0AMs95PAhCk",
+        "level": "advanced"
+      },
+      {
         "label": "Upholstery (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Upholstery"
       },
@@ -47306,6 +50393,31 @@
       "Flux-core/MIG welder (or makerspace access) & angle grinder"
     ],
     "resources": [
+      {
+        "label": "Welding Tips and Tricks: MIG welding basics",
+        "url": "https://www.youtube.com/watch?v=5KrwmK7df-s",
+        "level": "start"
+      },
+      {
+        "label": "Welding Tips and Tricks: MIG welding guides",
+        "url": "https://www.weldingtipsandtricks.com/mig-welding.html",
+        "level": "start"
+      },
+      {
+        "label": "American Welding Society: standards, education, and safety",
+        "url": "https://www.aws.org/",
+        "level": "further"
+      },
+      {
+        "label": "Welding Tips and Tricks: TIG welding aluminum guide",
+        "url": "https://www.weldingtipsandtricks.com/tig-welding-aluminum.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Welding Tips and Tricks: pipe welding video series",
+        "url": "https://www.weldingtipsandtricks.com/pipe-welding-videos.html",
+        "level": "advanced"
+      },
       {
         "label": "r/Welding",
         "url": "https://www.reddit.com/r/Welding/"
@@ -47388,6 +50500,31 @@
       "Spindle/bowl gouge (or carbide starter tool)"
     ],
     "resources": [
+      {
+        "label": "American Association of Woodturners: getting started guide",
+        "url": "https://www.woodturner.org/getting-started",
+        "level": "start"
+      },
+      {
+        "label": "Turn A Wood Bowl: beginner bowl gouge first-use guide",
+        "url": "https://www.youtube.com/watch?v=txMcZ4yFOfA",
+        "level": "start"
+      },
+      {
+        "label": "Turn A Wood Bowl: bowl-turning articles and guides",
+        "url": "https://turnawoodbowl.com/",
+        "level": "further"
+      },
+      {
+        "label": "American Association of Woodturners: lathe safety guide",
+        "url": "https://www.woodturner.org/safety",
+        "level": "further"
+      },
+      {
+        "label": "American Association of Woodturners: Professional Outreach Program",
+        "url": "https://www.woodturner.org/pop",
+        "level": "advanced"
+      },
       {
         "label": "AAW Woodturners",
         "url": "https://www.woodturner.org/"
@@ -47475,6 +50612,26 @@
       "Safety glasses, ear muffs, dust mask & sandpaper"
     ],
     "resources": [
+      {
+        "label": "Paul Sellers (Common Woodworking): free beginner woodworking courses",
+        "url": "https://commonwoodworking.com/",
+        "level": "start"
+      },
+      {
+        "label": "Fine Woodworking: joinery guides and techniques",
+        "url": "https://www.finewoodworking.com/project-guides/joinery",
+        "level": "further"
+      },
+      {
+        "label": "Fine Woodworking: hand tool guides",
+        "url": "https://www.finewoodworking.com/project-guides/hand-tools",
+        "level": "further"
+      },
+      {
+        "label": "Fine Woodworking: reader and master furniture gallery",
+        "url": "https://www.finewoodworking.com/gallery",
+        "level": "advanced"
+      },
       {
         "label": "Fine Woodworking",
         "url": "https://www.finewoodworking.com/"
@@ -48262,11 +51419,26 @@
     ],
     "resources": [
       {
+        "label": "RSPB: how to build a bee hotel step by step",
+        "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/build-a-bee-hotel",
+        "level": "start"
+      },
+      {
+        "label": "The Wildlife Trusts: bee hotel design and maintenance guide",
+        "url": "https://www.wildlifetrusts.org/actions/how-make-bee-hotel",
+        "level": "further"
+      },
+      {
+        "label": "MacIvor & Packer (PLOS ONE): bee hotels conservation study",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0122126",
+        "level": "advanced"
+      },
+      {
         "label": "Insect hotel (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Insect_hotel"
       },
       {
-        "label": "Xerces Society — Solitary Bees",
+        "label": "Xerces Society: invertebrate conservation organization",
         "url": "https://www.xerces.org/"
       }
     ],
@@ -48634,6 +51806,36 @@
       "Fast-draining akadama/pumice/lava soil & training pot"
     ],
     "resources": [
+      {
+        "label": "Bonsai Empire: complete beginner's guide to bonsai",
+        "url": "https://www.bonsaiempire.com/basics",
+        "level": "start"
+      },
+      {
+        "label": "Bonsai Mirai: Beginner Series — watering",
+        "url": "https://www.youtube.com/watch?v=MkkO4x5wjDI",
+        "level": "start"
+      },
+      {
+        "label": "Bonsai4Me: species guides and care articles",
+        "url": "https://bonsai4me.com/",
+        "level": "further"
+      },
+      {
+        "label": "Bonsai Mirai: horticultural bonsai resources and courses",
+        "url": "https://bonsaimirai.com/",
+        "level": "further"
+      },
+      {
+        "label": "Bonsai Empire: top 10 greatest bonsai masterpieces",
+        "url": "https://www.bonsaiempire.com/inspiration/top-10/great-bonsai",
+        "level": "advanced"
+      },
+      {
+        "label": "Black Label Bonsai: 100th Kokufu-ten exhibition walkthrough",
+        "url": "https://www.youtube.com/watch?v=gL28rd--8Yk",
+        "level": "advanced"
+      },
       {
         "label": "r/bonsaicommunity",
         "url": "https://www.reddit.com/r/bonsaicommunity/"
@@ -51404,8 +54606,34 @@
         "url": "https://en.wikipedia.org/wiki/Garden_design"
       },
       {
-        "label": "RHS — Design Your Garden",
-        "url": "https://www.rhs.org.uk/garden-design"
+        "label": "RHS: Garden design guides",
+        "url": "https://www.rhs.org.uk/garden-design",
+        "level": "start"
+      },
+      {
+        "label": "RHS: How to plan a garden border",
+        "url": "https://www.rhs.org.uk/garden-design/how-to-plan-a-border",
+        "level": "start"
+      },
+      {
+        "label": "Piet Oudolf & Noël Kingsbury: Planting: A New Perspective (Timber Press)",
+        "url": "https://www.hachettebookgroup.com/titles/piet-oudolf/planting/9781604693706/",
+        "level": "further"
+      },
+      {
+        "label": "RHS: Top 3 secrets to mimic Piet Oudolf's naturalistic planting style",
+        "url": "https://www.youtube.com/watch?v=W-3ehKUhKGA",
+        "level": "further"
+      },
+      {
+        "label": "Piet Oudolf: The High Line garden case study",
+        "url": "https://oudolf.com/garden/highline",
+        "level": "advanced"
+      },
+      {
+        "label": "RHS: Chelsea Flower Show 2024 three-week transformation",
+        "url": "https://www.youtube.com/watch?v=cEsu8R8ASwo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52656,7 +55884,7 @@
       "craft",
       "decor"
     ],
-    "summary": "A minimalist Japanese offshoot of bonsai where a small fern, ivy, or pothos has its roots sculpted into a clay-rich soil ball, wrapped in living sheet moss, and bound gracefully with cotton or jute twine to display on a saucer or hang near a window.",
+    "summary": "A minimalist Japanese offshoot of bonsai where a small fern, ivy, or pothos has its roots sculpted into a clay-rich soil ball, wrapped in living sheet moss, and bound with waxed thread or non-biodegradable cord (cotton or jute twine suits saucer display only, as it breaks down with repeated soaking when hanging) to display on a saucer or hang near a window.",
     "firstTenMinutes": [
       "Clear a tray or newspaper mat and pick one small moisture-loving plant (bird's-nest fern, ivy, or parlor palm).",
       "Soak a handful of dried sheet moss in a bowl of water so it turns soft and pliable.",
@@ -52675,6 +55903,36 @@
       {
         "label": "r/Kokedama",
         "url": "https://www.reddit.com/r/Kokedama/"
+      },
+      {
+        "label": "BBC Gardeners' World: How to make a kokedama",
+        "url": "https://www.gardenersworld.com/how-to/grow-plants/how-to-make-a-kokedama/",
+        "level": "start"
+      },
+      {
+        "label": "Brooklyn Botanic Garden: DIY kokedama moss ball guide",
+        "url": "https://www.bbg.org/article/diy_kokedama",
+        "level": "start"
+      },
+      {
+        "label": "Garden Answer: How to make kokedama (full version)",
+        "url": "https://www.youtube.com/watch?v=qsd-8x14Z8o",
+        "level": "further"
+      },
+      {
+        "label": "benjiplant: How to make kokedama — tutorial and care",
+        "url": "https://www.youtube.com/watch?v=dJQBkd436QQ",
+        "level": "further"
+      },
+      {
+        "label": "Japan Talker: Japanese art and gardening — kokedama",
+        "url": "https://www.youtube.com/watch?v=5udoTxTXL9Q",
+        "level": "advanced"
+      },
+      {
+        "label": "Makoto Azuma (AMKK): Experimental botanical sculpture portfolio",
+        "url": "https://azumamakoto.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -52690,7 +55948,7 @@
     },
     "gearTiers": {
       "skipOrBorrow": [
-        "Specialty bonsai wire cages — natural cotton/jute string dissolves slowly as roots knit the ball tight"
+        "Specialty bonsai wire cages — waxed thread, dental floss, or non-biodegradable cord holds up under repeated soaking (avoid cotton, jute, or hemp for hanging kokedama, as they break down and can drop the ball)"
       ],
       "starter": [
         "Small fern/ivy, peat-free soil + clay binding powder, sheet moss, twine, and saucer (€20)"
@@ -55800,8 +59058,29 @@
         "url": "https://en.wikipedia.org/wiki/Topiary"
       },
       {
-        "label": "RHS — Topiary",
-        "url": "https://www.rhs.org.uk/plants/types/hedges/topiary"
+        "label": "RHS: Topiary advice and pruning guide",
+        "url": "https://www.rhs.org.uk/plants/types/hedges/topiary",
+        "level": "start"
+      },
+      {
+        "label": "Jake Hobson: Niwaki: Pruning, Training and Shaping Trees the Japanese Way (Timber Press)",
+        "url": "https://www.hachettebookgroup.com/titles/jake-hobson/niwaki/9780881928358/",
+        "level": "further"
+      },
+      {
+        "label": "Niwaki: Jake Hobson on niwaki pruning",
+        "url": "https://www.youtube.com/watch?v=2RbaTWWeYPM",
+        "level": "further"
+      },
+      {
+        "label": "Levens Hall: World's oldest topiary garden (planted 1694)",
+        "url": "https://www.levenshall.co.uk/gardens",
+        "level": "advanced"
+      },
+      {
+        "label": "Horticulture Co: The world's oldest topiary garden at Levens Hall",
+        "url": "https://www.youtube.com/watch?v=zk27GBeZWxk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -57056,8 +60335,9 @@
     ],
     "resources": [
       {
-        "label": "AirbrushDOC — Beginner Guides",
-        "url": "https://www.airbrushdoc.com/beginners/"
+        "label": "AirbrushDOC: Beginner guides",
+        "url": "https://www.airbrushdoc.com/beginners/",
+        "level": "start"
       },
       {
         "label": "r/airbrush",
@@ -57066,6 +60346,31 @@
       {
         "label": "Airbrush (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Airbrush"
+      },
+      {
+        "label": "Airbrush Asylum: Want to learn how to airbrush? Start here",
+        "url": "https://www.youtube.com/watch?v=ofYUn7DcICw",
+        "level": "start"
+      },
+      {
+        "label": "Airbrush Guru: Start airbrushing right (technical guide)",
+        "url": "https://www.airbrushguru.com/start-airbrushing-right.html",
+        "level": "further"
+      },
+      {
+        "label": "AirbrushDOC: 7 airbrush control exercises (dagger strokes and trigger skill)",
+        "url": "https://airbrushdoc.com/blog/airbrush-beginner-control-exercises-dagger-strokes/",
+        "level": "further"
+      },
+      {
+        "label": "Dru Blair / School of Realism: Photorealistic airbrush gallery",
+        "url": "https://www.schoolofrealism.com/pages/gallery",
+        "level": "advanced"
+      },
+      {
+        "label": "Blair School of Realism: Dru Blair demonstrates freehand technique",
+        "url": "https://www.youtube.com/watch?v=hKHF2_dFlEw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -57949,6 +61254,31 @@
       {
         "label": "r/printmaking",
         "url": "https://www.reddit.com/r/printmaking/"
+      },
+      {
+        "label": "National Museums Liverpool: How to make an etching",
+        "url": "https://www.youtube.com/watch?v=0jzVjjRudfo",
+        "level": "start"
+      },
+      {
+        "label": "MoMA: Pressure + Ink — intaglio printmaking process",
+        "url": "https://www.youtube.com/watch?v=VRwWJyy24So",
+        "level": "start"
+      },
+      {
+        "label": "The Met: The Printed Image in the West — etching",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-etching",
+        "level": "further"
+      },
+      {
+        "label": "Jackson's Art: Intaglio printing in the studio",
+        "url": "https://www.youtube.com/watch?v=cJXg8wevq1U",
+        "level": "further"
+      },
+      {
+        "label": "Rembrandt House Museum: The Piedra Gloriosa etchings",
+        "url": "https://www.rembrandthuis.nl/en/kronieken/rembrandts-etchings-for-menasseh-ben-israels-piedra-gloriosa-a-mystery-solved/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -58463,6 +61793,26 @@
       {
         "label": "r/Assemblage",
         "url": "https://www.reddit.com/r/Assemblage/"
+      },
+      {
+        "label": "Art Gallery of Hamilton: Assemblage sculptures workshop",
+        "url": "https://www.youtube.com/watch?v=0y6jsCQguTY",
+        "level": "start"
+      },
+      {
+        "label": "Tate: Assemblage art term and key works",
+        "url": "https://www.tate.org.uk/art/art-terms/a/assemblage",
+        "level": "further"
+      },
+      {
+        "label": "Tate: Found object art term and key works",
+        "url": "https://www.tate.org.uk/art/art-terms/f/found-object",
+        "level": "further"
+      },
+      {
+        "label": "CBS Sunday Morning: The iconic sculptures of Louise Nevelson",
+        "url": "https://www.youtube.com/watch?v=Y3IZP1Rvtik",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -58537,6 +61887,31 @@
       {
         "label": "Monoprinting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Monoprinting"
+      },
+      {
+        "label": "Gelli Arts: What do I need to get started (Birgit Koopsen)",
+        "url": "https://www.youtube.com/watch?v=POR19Z7ayAY",
+        "level": "start"
+      },
+      {
+        "label": "Gelli Arts: Getting started guide",
+        "url": "https://www.gelliarts.com/pages/getting-started",
+        "level": "start"
+      },
+      {
+        "label": "Robyn McClendon: Mixed-media gel plate printing hub",
+        "url": "https://robynmcclendon.com/",
+        "level": "further"
+      },
+      {
+        "label": "Robyn McClendon: Gel printing with DIY stencils",
+        "url": "https://www.youtube.com/watch?v=gomkx0whKow",
+        "level": "further"
+      },
+      {
+        "label": "Anna Budin: Mastering acrylic paint — layered gel plate printing",
+        "url": "https://www.youtube.com/watch?v=0yYvSp5K5Uw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -58611,6 +61986,31 @@
       {
         "label": "r/crafts",
         "url": "https://www.reddit.com/r/crafts/"
+      },
+      {
+        "label": "Pébéo: How to use the outliner with Vitrail glass paint",
+        "url": "https://www.youtube.com/watch?v=88qFr5Y-edI",
+        "level": "start"
+      },
+      {
+        "label": "Pébéo: How to use Vitrail translucent glass paint",
+        "url": "https://www.youtube.com/watch?v=R8DCOhmArXE",
+        "level": "start"
+      },
+      {
+        "label": "Corning Museum of Glass: Learn about glass enameling",
+        "url": "https://www.youtube.com/watch?v=THW51ds5viE",
+        "level": "further"
+      },
+      {
+        "label": "V&A: Stained glass collection",
+        "url": "https://www.vam.ac.uk/collections/stained-glass",
+        "level": "advanced"
+      },
+      {
+        "label": "Corning Museum of Glass: Renaissance enameled glassmaking",
+        "url": "https://www.youtube.com/watch?v=Nhr2lqfwpyw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -58905,6 +62305,26 @@
       {
         "label": "r/IceCarving",
         "url": "https://www.reddit.com/r/IceCarving/"
+      },
+      {
+        "label": "Tidewater Community College: Culinary arts ice carving demonstration",
+        "url": "https://www.youtube.com/watch?v=GrXyiKUymNM",
+        "level": "start"
+      },
+      {
+        "label": "Architectural Digest: Carving an intricate ice sculpture by hand",
+        "url": "https://www.youtube.com/watch?v=PF28rzT0UTY",
+        "level": "further"
+      },
+      {
+        "label": "National Geographic: China's incredible world of snow and ice (Harbin)",
+        "url": "https://www.youtube.com/watch?v=tQD7iCGRmg4",
+        "level": "advanced"
+      },
+      {
+        "label": "Ice Alaska: World Ice Art Championships photo gallery",
+        "url": "https://www.icealaskaphotos.com/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -59345,6 +62765,36 @@
       {
         "label": "Letterpress printing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Letterpress_printing"
+      },
+      {
+        "label": "Sacramento History Museum: Typesetting and full letterpress printing process",
+        "url": "https://www.youtube.com/watch?v=1j5z5kmCmh8",
+        "level": "start"
+      },
+      {
+        "label": "Huskiana Letterpress Studio: From composing stick to galley",
+        "url": "https://www.youtube.com/watch?v=M6y_aQCnsBU",
+        "level": "start"
+      },
+      {
+        "label": "Hamilton Wood Type & Printing Museum: Learning resources",
+        "url": "https://woodtype.org/pages/learn",
+        "level": "further"
+      },
+      {
+        "label": "Briar Press: Letterpress community and press reference",
+        "url": "https://www.briarpress.org/",
+        "level": "further"
+      },
+      {
+        "label": "Hamilton Wood Type & Printing Museum: Print gallery",
+        "url": "https://woodtype.org/blogs/gallery",
+        "level": "advanced"
+      },
+      {
+        "label": "National Print Museum (Ireland): Introduction to the Vandercook proof press",
+        "url": "https://www.youtube.com/watch?v=bWoMzjryAQo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -60295,6 +63745,31 @@
       {
         "label": "r/papermache",
         "url": "https://www.reddit.com/r/papermache/"
+      },
+      {
+        "label": "Red Rocking Bird: Complete beginner's guide — flour vs glue vs paper clay",
+        "url": "https://www.youtube.com/watch?v=gTBR72qxTlc",
+        "level": "start"
+      },
+      {
+        "label": "Ultimate Paper Mache (Jonni Good): Cheap, easy, and strong paste recipe",
+        "url": "https://www.youtube.com/watch?v=kOKGn86NW8U",
+        "level": "start"
+      },
+      {
+        "label": "Ultimate Paper Mache (Jonni Good): Paper mache clay recipe",
+        "url": "https://www.youtube.com/watch?v=3oF_tKaRiBY",
+        "level": "further"
+      },
+      {
+        "label": "Dan Reeder (Gourmet Paper Mache): Sculpture books",
+        "url": "https://gourmetpapermache.com/about-my-books/",
+        "level": "further"
+      },
+      {
+        "label": "Gourmet Paper Mache (Dan Reeder): Great paper mache dragon trophy",
+        "url": "https://www.youtube.com/watch?v=7owR_XE4DaE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -60315,7 +63790,7 @@
         "Recycling-bin cardboard + newspaper, masking tape, PVA glue, and simple craft paint (~€10)"
       ],
       "upgrade": [
-        "Paper-clay pulp recipe (blended TP + glue + drywall joint compound), fine sandpaper, and clear varnish"
+        "Paper-clay pulp recipe (blended TP + glue + drywall joint compound), fine sandpaper with dust mask (sand outdoors, or smooth with a damp sponge), and clear varnish"
       ]
     },
     "typicalWeek": "2–3× 35m layering sessions (+ thorough drying between coats)",
@@ -61034,6 +64509,31 @@
       {
         "label": "Printmaking (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Printmaking"
+      },
+      {
+        "label": "Handprinted: Introduction to linocut printing for beginners",
+        "url": "https://www.youtube.com/watch?v=2PtUWMojapo",
+        "level": "start"
+      },
+      {
+        "label": "The Met: Materials and techniques — woodcut printmaking",
+        "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-woodcut",
+        "level": "start"
+      },
+      {
+        "label": "Jackson's Art Blog: Printmaking guides and techniques",
+        "url": "https://www.jacksonsart.com/blog/category/printmaking/",
+        "level": "further"
+      },
+      {
+        "label": "Handprinted: Printmaking tutorials and glossary",
+        "url": "https://handprinted.co.uk/blogs/blog",
+        "level": "further"
+      },
+      {
+        "label": "V&A: How was it made? Linocut with Wuon-Gean Ho",
+        "url": "https://www.youtube.com/watch?v=ltiskoXIK2I",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -61328,6 +64828,21 @@
       {
         "label": "r/Sandcastles",
         "url": "https://www.reddit.com/r/Sandcastles/"
+      },
+      {
+        "label": "Sand Castle University: Sand castle tutorial part 1 (hard pack)",
+        "url": "https://www.youtube.com/watch?v=dByjlkfy7uw",
+        "level": "start"
+      },
+      {
+        "label": "Siesta Key Crystal Classic: Past festival winners gallery",
+        "url": "https://www.siestakeycrystalclassic.com/about-us/past-festival-winners",
+        "level": "further"
+      },
+      {
+        "label": "Bill Konchak: Parksville Sand Sculpting Competition 2024 (4K)",
+        "url": "https://www.youtube.com/watch?v=qN7kxwQC9zI",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -61475,6 +64990,31 @@
       {
         "label": "Screen printing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Screen_printing"
+      },
+      {
+        "label": "Handprinted: Introduction to screen printing on paper",
+        "url": "https://www.youtube.com/watch?v=o2A40bkVEgI",
+        "level": "start"
+      },
+      {
+        "label": "Handprinted: How to register a screen print onto paper",
+        "url": "https://www.youtube.com/watch?v=NodW_QZ4m9A",
+        "level": "start"
+      },
+      {
+        "label": "ScreenPrinting.com (Ryonet): Tutorials and guides",
+        "url": "https://www.screenprinting.com/blogs/news",
+        "level": "further"
+      },
+      {
+        "label": "Ryonet: 3 screen making tips from pro screen printers",
+        "url": "https://www.youtube.com/watch?v=uZZnlX0buPM",
+        "level": "further"
+      },
+      {
+        "label": "The Andy Warhol Museum: Andy Warhol's silkscreen technique",
+        "url": "https://www.youtube.com/watch?v=jNM04-mhMgo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -61626,6 +65166,26 @@
       {
         "label": "Sculpture (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Sculpture"
+      },
+      {
+        "label": "Andrew Joseph Keith (Proko): How to start sculpting",
+        "url": "https://www.youtube.com/watch?v=obBddxHG_fk",
+        "level": "start"
+      },
+      {
+        "label": "Philippe Faraut Sculpting Atelier: Sculpting the portrait course",
+        "url": "https://philippe-faraut-sculpting-atelier.teachable.com/p/sculpting-the-portrait1",
+        "level": "further"
+      },
+      {
+        "label": "Tate: Sculpture art term and key works",
+        "url": "https://www.tate.org.uk/art/art-terms/s/sculpture",
+        "level": "further"
+      },
+      {
+        "label": "Philippe Faraut: Sculpting a portrait in clay",
+        "url": "https://www.youtube.com/watch?v=5ifURupB0Pk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -61781,6 +65341,31 @@
       {
         "label": "r/SignPainting",
         "url": "https://www.reddit.com/r/SignPainting/"
+      },
+      {
+        "label": "Mike Meyer: The Primers Episode 1 — Layout",
+        "url": "https://www.youtube.com/watch?v=39jMZ3OiTZg",
+        "level": "start"
+      },
+      {
+        "label": "Sean Starr: Love Letters by Mike Meyer — sign painter lessons part 1",
+        "url": "https://www.youtube.com/watch?v=3dzPkuhIRfY",
+        "level": "further"
+      },
+      {
+        "label": "BLAG (Better Letters Magazine): Sign painting journal and community",
+        "url": "https://bl.ag/about/",
+        "level": "further"
+      },
+      {
+        "label": "Gentlemen of Letters: A Dublin sign painting film",
+        "url": "https://www.youtube.com/watch?v=2ZLldclu2uo",
+        "level": "advanced"
+      },
+      {
+        "label": "BESE: The art of sign painting with Javier Matias",
+        "url": "https://www.youtube.com/watch?v=WwqxxdNbZ2E",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -61855,6 +65440,36 @@
       {
         "label": "Sneaker collecting (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Sneaker_collecting"
+      },
+      {
+        "label": "Angelus Brand: How to paint shoes — 7 beginner tips",
+        "url": "https://www.youtube.com/watch?v=EANxyPGFZU0",
+        "level": "start"
+      },
+      {
+        "label": "Angelus Direct: How-to guides for leather paint, dye, and care",
+        "url": "https://angelusdirect.com/blogs/news",
+        "level": "start"
+      },
+      {
+        "label": "DeJesus Custom Footwear: How to make custom shoes durable",
+        "url": "https://www.youtube.com/watch?v=oI9cGCNYbQ8",
+        "level": "further"
+      },
+      {
+        "label": "Angelus Brand: How to airbrush sneakers",
+        "url": "https://www.youtube.com/watch?v=D3PXxWjnNlU",
+        "level": "further"
+      },
+      {
+        "label": "DeJesus Custom Footwear: Hand-painted character custom tutorial",
+        "url": "https://www.youtube.com/watch?v=08zTCn42jYg",
+        "level": "advanced"
+      },
+      {
+        "label": "The Surgeon: Handmade custom reconstructed footwear",
+        "url": "https://www.thesurgeon.com/pages/custom-shoes",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -61929,6 +65544,26 @@
       {
         "label": "r/Woodcarving",
         "url": "https://www.reddit.com/r/Woodcarving/"
+      },
+      {
+        "label": "The Met: #MetKids — How to make a soap carving",
+        "url": "https://www.youtube.com/watch?v=Y17RweezGi8",
+        "level": "start"
+      },
+      {
+        "label": "mizutama.soap: Beginner's guide to soap carving supplies and tools",
+        "url": "https://www.youtube.com/watch?v=oNLXps1e-Uk",
+        "level": "start"
+      },
+      {
+        "label": "Khwan Carving Art: Step-by-step soap rose carving",
+        "url": "https://www.youtube.com/watch?v=pp6fHBe32mg",
+        "level": "further"
+      },
+      {
+        "label": "Andrew Smiley: The ancient Thai art of Kae-Sa-Luk carving",
+        "url": "https://www.youtube.com/watch?v=Z_lfr7LIr_4",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -63034,6 +66669,31 @@
       {
         "label": "r/WireWrapping",
         "url": "https://www.reddit.com/r/WireWrapping/"
+      },
+      {
+        "label": "That Art Teacher: Wire portrait tutorial for beginners",
+        "url": "https://www.youtube.com/watch?v=h0ko-MhTG-A",
+        "level": "start"
+      },
+      {
+        "label": "Calder Foundation: Alexander Calder's wire sculptures",
+        "url": "https://calder.org/works/wire-sculpture/",
+        "level": "further"
+      },
+      {
+        "label": "FantasyWire (Robin Wight): The art of wire sculpture introduction",
+        "url": "https://www.youtube.com/watch?v=Pfby0VtKZp8",
+        "level": "further"
+      },
+      {
+        "label": "PBS American Masters: Alexander Calder full documentary",
+        "url": "https://www.youtube.com/watch?v=VewUU7mYzTk",
+        "level": "advanced"
+      },
+      {
+        "label": "Tate: Alexander Calder overview and works",
+        "url": "https://www.tate.org.uk/art/artists/alexander-calder-848",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -63108,6 +66768,36 @@
       {
         "label": "r/woodcut",
         "url": "https://www.reddit.com/r/woodcut/"
+      },
+      {
+        "label": "Laura Boswell: Japanese woodblock printing series — Episode 1",
+        "url": "https://www.youtube.com/watch?v=iTfPaI3jJs0",
+        "level": "start"
+      },
+      {
+        "label": "David Bull: Mokuhanga woodblock printing — Beginnings (part 1)",
+        "url": "https://www.youtube.com/watch?v=2L3M7isGQbg",
+        "level": "start"
+      },
+      {
+        "label": "David Bull: Encyclopedia of Woodblock Printmaking",
+        "url": "https://woodblock.com/encyclopedia/",
+        "level": "further"
+      },
+      {
+        "label": "Laura Boswell: Japanese woodblock (mokuhanga) resources",
+        "url": "https://www.lauraboswell.co.uk/resource.php",
+        "level": "further"
+      },
+      {
+        "label": "Embassy of Japan in the UK: Reviving Yoshitoshi's Moon — woodblock demonstration and lecture",
+        "url": "https://www.youtube.com/watch?v=8HwdcNcfxKI",
+        "level": "advanced"
+      },
+      {
+        "label": "The Met: Woodblock prints in the ukiyo-e style",
+        "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style",
+        "level": "advanced"
       }
     ],
     "related": [
