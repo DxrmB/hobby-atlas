@@ -32,7 +32,7 @@ In order:
    - Visual, Audio & Expression: **done** (20 Dec 2026), all 181 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a gallery, archive, exhibition or press feature rather than an expert's own work (e.g. street-art hunting, poster collecting, instant photography), some sites block automated checks (Blender, RateYourMusic, StoryGraph, MyFigureCollection, Smithsonian Open Access), and two community hubs that stopped answering (Mural Routes, Pan On The Net) were dropped.
    - **Decided**: a hobby page shows Start here / Go further / Advanced headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`). Interests keep their source standard only.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
-3. **Find Nearby polish**: search radius (10 / 25 / 50 km), km / mi.
+3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
 4. **Link health check** every so often; remove dead links (last run 19 Dec 2026; Reddit blocks automated checks).
 5. **More interests**, with specific starter links cross-linked to hobbies.
 

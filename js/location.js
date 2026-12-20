@@ -21,11 +21,25 @@ export function haversineKm(lat1, lon1, lat2, lon2) {
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function formatDistance(km) {
+export const NEARBY_RADII_KM = [10, 25, 50];
+export const DEFAULT_NEARBY_RADIUS_KM = 25;
+const KM_PER_MILE = 1.609344;
+
+export function formatDistance(km, unit = "km") {
   if (!Number.isFinite(km)) return "";
+  if (unit === "mi") {
+    const mi = km / KM_PER_MILE;
+    if (mi < 0.1) return `${Math.max(50, Math.round(mi * 1760 / 50) * 50)} yd`;
+    if (mi < 10) return `${mi.toFixed(1)} mi`;
+    return `${Math.round(mi)} mi`;
+  }
   if (km < 1) return `${Math.max(50, Math.round(km * 1000 / 50) * 50)} m`;
   if (km < 10) return `${km.toFixed(1)} km`;
   return `${Math.round(km)} km`;
+}
+
+export function formatRadius(km, unit = "km") {
+  return unit === "mi" ? `${Math.round(km / KM_PER_MILE)} mi` : `${km} km`;
 }
 
 export function matchesLocationFilter(hobby, mode) {

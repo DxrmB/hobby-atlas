@@ -29,7 +29,7 @@ import {
   renderInterestCardHtml, renderInterestsView, countKnown,
 } from "../js/views/interests.js";
 import {
-  isValidLocation, haversineKm, formatDistance, buildOverpassQuery,
+  isValidLocation, haversineKm, formatDistance, formatRadius, buildOverpassQuery,
   buildMapLinks, matchesLocationFilter,
 } from "../js/location.js";
 
@@ -555,6 +555,14 @@ test("location-based venue finder helpers, filtering, metadata, and sanitization
   assert.equal(formatDistance(0.42), "400 m");
   assert.equal(formatDistance(3.46), "3.5 km");
   assert.equal(formatDistance(18.7), "19 km");
+  assert.equal(formatDistance(3.2, "mi"), "2.0 mi");
+  assert.equal(formatDistance(16.1, "mi"), "10 mi");
+  assert.equal(formatDistance(0.05, "mi"), "50 yd");
+  assert.equal(formatRadius(25, "mi"), "16 mi");
+  assert.equal(formatRadius(10), "10 km");
+  assert.equal(sanitizeState({ nearbyRadiusKm: 50, distanceUnit: "mi" }).nearbyRadiusKm, 50);
+  assert.equal(sanitizeState({ nearbyRadiusKm: 7, distanceUnit: "x" }).nearbyRadiusKm, 25);
+  assert.equal(sanitizeState({}).distanceUnit, "km");
 
   const ovq = buildOverpassQuery(["sport=climbing", "bad;tag=drop table"], 53.35, -6.26, 25000);
   assert.ok(ovq.includes('["sport"~"(^|;)climbing(;|$)"]'));

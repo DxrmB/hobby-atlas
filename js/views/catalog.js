@@ -5,7 +5,7 @@ import {
   escapeHtml, safeUrl, domainColor, formatShortDate,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
-import { isValidLocation, buildMapLinks, formatDistance } from "../location.js";
+import { isValidLocation, buildMapLinks, formatDistance, formatRadius, NEARBY_RADII_KM } from "../location.js";
 import { getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum } from "../engine.js";
 
 export const EXPLORE_PAGE_SIZE = 48;
@@ -225,7 +225,9 @@ export function renderCatalog(gridEl, emptyEl, items, state, _allHobbies = [], l
   }
 }
 
-export function renderNearbyResultsHtml(nearbyState) {
+export function renderNearbyResultsHtml(nearbyState, prefs = {}) {
+  const unit = prefs.distanceUnit === "mi" ? "mi" : "km";
+  const radiusKm = Number(prefs.nearbyRadiusKm) || 25;
   if (!nearbyState) return "";
   if (nearbyState.status === "loading") {
     return `<p class="nearby-msg">Searching OpenStreetMap nearby…</p>`;
@@ -236,7 +238,7 @@ export function renderNearbyResultsHtml(nearbyState) {
   if (nearbyState.status === "done") {
     const venues = nearbyState.venues || [];
     if (!venues.length) {
-      return `<p class="nearby-msg">No matching venues found within 25 km on OpenStreetMap. Try Google Maps or OpenStreetMap links above.</p>`;
+      return `<p class="nearby-msg">No matching venues found within ${escapeHtml(formatRadius(radiusKm, unit))} on OpenStreetMap. Try Google Maps or OpenStreetMap links above.</p>`;
     }
     return `<div class="nearby-list">${venues.map((v) => {
       const siteUrl = safeUrl(v.website);
@@ -250,7 +252,7 @@ export function renderNearbyResultsHtml(nearbyState) {
             ${v.address ? `<span class="nearby-addr">${escapeHtml(v.address)}</span>` : ""}
           </div>
           <div class="nearby-row-right">
-            <span class="badge tabular">${escapeHtml(formatDistance(v.distanceKm))}</span>
+            <span class="badge tabular">${escapeHtml(formatDistance(v.distanceKm, unit))}</span>
             ${mapsUrl ? `<a class="nearby-map-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" title="Open in Google Maps">Map</a>` : ""}
           </div>
         </div>`;
@@ -311,12 +313,26 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
           <button type="button" class="btn btn-sm btn-ghost" data-open-location-modal="1">${userLoc ? escapeHtml(userLoc.label) : "Set location"}</button>
         </div>
         <p class="nearby-venue-desc">${escapeHtml(hobby.location.venue)}</p>
+        ${canQueryOsm ? `
+        <div class="nearby-prefs">
+          <label>Within
+            <select id="nearby-radius" class="select-inline select-compact" aria-label="Search radius">
+              ${NEARBY_RADII_KM.map((km) => `<option value="${km}"${km === (state.nearbyRadiusKm || 25) ? " selected" : ""}>${escapeHtml(formatRadius(km, state.distanceUnit))}</option>`).join("")}
+            </select>
+          </label>
+          <label>Units
+            <select id="nearby-unit" class="select-inline select-compact" aria-label="Distance units">
+              <option value="km"${state.distanceUnit !== "mi" ? " selected" : ""}>km</option>
+              <option value="mi"${state.distanceUnit === "mi" ? " selected" : ""}>miles</option>
+            </select>
+          </label>
+        </div>` : ""}
         <div class="pill-group">
           ${canQueryOsm ? `<button type="button" class="btn btn-sm btn-primary" data-find-nearby="${escapeHtml(hobby.id)}">Find near me</button>` : ""}
           ${gmapHref ? `<a class="btn btn-sm" href="${escapeHtml(gmapHref)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
           ${osmHref ? `<a class="btn btn-sm" href="${escapeHtml(osmHref)}" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>` : ""}
         </div>
-        <div id="nearby-results" class="nearby-results">${renderNearbyResultsHtml(nearbyState)}</div>
+        <div id="nearby-results" class="nearby-results">${renderNearbyResultsHtml(nearbyState, state)}</div>
       </div>`;
   }
 

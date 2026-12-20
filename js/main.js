@@ -261,7 +261,7 @@ function setUserLocation(loc) {
 }
 
 function nearbyCacheKey(hobbyId, loc) {
-  return `${hobbyId}|${Number(loc.lat).toFixed(3)},${Number(loc.lon).toFixed(3)}`;
+  return `${hobbyId}|${Number(loc.lat).toFixed(3)},${Number(loc.lon).toFixed(3)}|${state.nearbyRadiusKm || 25}`;
 }
 
 async function runNearbyLookup(hobbyId) {
@@ -271,19 +271,19 @@ async function runNearbyLookup(hobbyId) {
   if (nearbyCache.has(key)) {
     nearbyState = { hobbyId, status: "done", venues: nearbyCache.get(key) };
     const box = document.getElementById("nearby-results");
-    if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(nearbyState);
+    if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(nearbyState, state);
     return;
   }
   nearbyState = { hobbyId, status: "loading", venues: [] };
   const box = document.getElementById("nearby-results");
-  if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(nearbyState);
+  if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(nearbyState, state);
   try {
-    const venues = await findNearbyVenues(h.location, state.location, 25);
+    const venues = await findNearbyVenues(h.location, state.location, state.nearbyRadiusKm || 25);
     nearbyCache.set(key, venues);
     if (openHobbyId === hobbyId) {
       nearbyState = { hobbyId, status: "done", venues };
       const target = document.getElementById("nearby-results");
-      if (target) target.innerHTML = renderNearbyResultsHtml(nearbyState);
+      if (target) target.innerHTML = renderNearbyResultsHtml(nearbyState, state);
     }
   } catch (err) {
     if (openHobbyId === hobbyId) {
@@ -293,7 +293,7 @@ async function runNearbyLookup(hobbyId) {
         message: err?.message || "Could not load nearby venues right now. Try the map links above.",
       };
       const target = document.getElementById("nearby-results");
-      if (target) target.innerHTML = renderNearbyResultsHtml(nearbyState);
+      if (target) target.innerHTML = renderNearbyResultsHtml(nearbyState, state);
     }
   }
 }
@@ -1243,6 +1243,22 @@ function wireEvents() {
     if (openH) openDrawer(openH.dataset.openHobby);
   });
 
+  document.getElementById("drawer-body").addEventListener("change", (e) => {
+    const radius = e.target.closest("#nearby-radius");
+    const unit = e.target.closest("#nearby-unit");
+    if (!radius && !unit) return;
+    const hobbyId = openHobbyId;
+    const searched = nearbyState?.hobbyId === hobbyId && nearbyState.status === "done";
+    if (radius) {
+      const km = Number(radius.value);
+      if (![10, 25, 50].includes(km)) return;
+      nearbyState = null;
+      mutateState("Set search radius", (s) => { s.nearbyRadiusKm = km; }, { allowUndo: false });
+      if (searched && hobbyId) runNearbyLookup(hobbyId);
+    } else {
+      mutateState("Set distance units", (s) => { s.distanceUnit = unit.value === "mi" ? "mi" : "km"; }, { allowUndo: false });
+    }
+  });
   document.getElementById("bench-root").addEventListener("change", (e) => {
     if (e.target.id === "bench-session-filter") { benchSessionFilter = e.target.value; renderAll(); }
   });
