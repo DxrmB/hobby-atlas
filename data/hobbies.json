@@ -2222,7 +2222,16 @@
       "Week 2: Combine a button and an LED with non-blocking timing (no delay).",
       "Week 3: Wire a cheap sensor (temp/light/ultrasonic) and log readings.",
       "Week 4: Put a tiny weekend gadget into a cardboard or reused container."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Hackerspace, makerspace, or electronics parts shop",
+      "search": "makerspace electronics shop",
+      "osmTags": [
+        "leisure=hackerspace",
+        "shop=radiotechnics"
+      ]
+    }
   },
   {
     "id": "self-hosting-homelab",
@@ -4721,7 +4730,16 @@
       "Week 2: Add 2-minute wrist prep circles and log 4×8–12s holds of either crow pose or foot-assisted L-sit, tracking total time.",
       "Week 3: Introduce scapular pushes and chest-to-wall handstand wall-walks (3×15s, walking your feet up the wall rather than kicking up) to train straight-arm alignment without arching.",
       "Week 4: Test the next progression lever—lift one toe off the floor in tuck L-sit or extend legs briefly out of crow—and film one angle to check form."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Calisthenics park or outdoor fitness station",
+      "search": "calisthenics park",
+      "osmTags": [
+        "sport=calisthenics",
+        "leisure=fitness_station"
+      ]
+    }
   },
   {
     "id": "pen-spinning",
@@ -5739,7 +5757,16 @@
       "Week 2: Advance to 90s jog / 2m walk intervals, focusing on quick, quiet footsteps rather than long over-striding.",
       "Week 3: Tackle the mixed block (90s and 3m jogs) while keeping effort identical on both—slow down by 15–20s/km on longer stretches.",
       "Week 4: Run your first continuous 5-minute block comfortably, and pick a flat, traffic-free local parkrun course as your target benchmark."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Running track or athletics track",
+      "search": "running track",
+      "osmTags": [
+        "sport=running",
+        "leisure=track"
+      ]
+    }
   },
   {
     "id": "rucking",
@@ -6168,7 +6195,15 @@
       "Week 2: Practice mounting smoothly from a short low line (knee height).",
       "Week 3: Walk across a 6m span keeping your eyes fixed at the far tree.",
       "Week 4: Try turning 180° at the middle of the line or walking backwards 3 steps."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Public park with sturdy trees",
+      "search": "public park",
+      "osmTags": [
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "cycling-exploration",
@@ -6535,7 +6570,17 @@
       "Week 2: Study the spectrogram ribbon inside Sound ID recordings to see how high, fast whistles differ from buzzing or descending notes.",
       "Week 3: Visit one contrasting habitat (coastal edge, woodland, or river canal) to push your regional Life List past 20 species.",
       "Week 4: Pair ear clues with a calm visual scan—track call vs. song variants (sharp alarm ticks vs. territorial melody) for 3 regular garden birds."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Bird hide, nature reserve, or park",
+      "search": "bird watching nature reserve",
+      "osmTags": [
+        "leisure=bird_hide",
+        "leisure=nature_reserve",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "inaturalist",
@@ -6629,7 +6674,17 @@
       "Week 2: Take 3-shot sets per plant—whole habit, close-up leaf/stem attachment, and flower or fruit underside—so human reviewers can verify fast.",
       "Week 3: Join a local county/park project in iNaturalist and hunt specifically for one overlooked group like lichens, ferns, or beetles.",
       "Week 4: Practice the Identify tab on the web interface by helping confirm 10 easy, unmistakable species posted by nearby beginners."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve, botanical garden, or park",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "garden:type=botanical",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "geocaching",
@@ -7282,7 +7337,17 @@
       "Week 2: Learn opposite vs. alternate branching and compound vs. simple leaves to rule out look-alike pairs faster on sight.",
       "Week 3: Focus on one high-impact hedgerow family (like Apiaceae/carrot family) to spot toxic look-alikes such as hemlock vs. harmless cow parsley.",
       "Week 4: Revisit the same walk at dusk or in rain, cataloguing 3 non-tree wild plants (e.g., cleavers, ribwort plantain, nettle) and noting their soil clues."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Botanical garden, nature reserve, or park",
+      "search": "nature reserve botanical garden",
+      "osmTags": [
+        "garden:type=botanical",
+        "leisure=nature_reserve",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "rock-mineral-id",
@@ -7381,7 +7446,18 @@
       "Week 2: Match one local beach or stone wall against your region's bedrock map to check whether cobbles came from local rock or glacial drift.",
       "Week 3: Run simple Mohs scratch checks (2.5 fingernail, ~3–3.5 solid copper coin, 5.5 knife) to separate look-alikes like milky quartz vs. soft calcite—note that modern 1, 2, and 5 euro cent coins are copper-covered steel, so their core is harder than solid copper.",
       "Week 4: Build a labeled 5-rock pocket reference tray noting luster, grain size, and wet-vs-dry color change (wet pebbles reveal hidden patterns)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Geological outcrop, fossil site, cliff, or beach",
+      "search": "geological site beach cliff",
+      "osmTags": [
+        "geological=outcrop",
+        "geological=palaeontological_site",
+        "natural=cliff",
+        "natural=beach"
+      ]
+    }
   },
   {
     "id": "aircraft-spotting",
@@ -7470,7 +7546,15 @@
       "Week 2: Map the high-altitude transatlantic corridor above your town—logging altitude (FL340–FL400), groundspeed, and airline callsigns.",
       "Week 3: Spot 3 distinct twin-aisle widebodies (e.g., A330, 787 Dreamliner's raked wingtips, A350 raccoon-mask cockpit) on the map and sky.",
       "Week 4: Pair live radar clicks with LiveATC audio (if your nearest airport is covered) to match runway approach vectors with actual landing turns."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Airport or airfield viewing area",
+      "search": "airport viewing area",
+      "osmTags": [
+        "aeroway=aerodrome"
+      ]
+    }
   },
   {
     "id": "ship-spotting-ais",
@@ -7559,7 +7643,17 @@
       "Week 2: Decode vessel color codes and hull stats—draught (depth below waterline showing full vs. empty cargo), speed in knots, and IMO number.",
       "Week 3: Follow one scheduled ferry or container feeder route across 2 days, noting how pilot boats escort large vessels into port channels.",
       "Week 4: Track an unusual non-cargo hull (research vessel, dredger, cable layer, or tall ship) and cross-check its destination wind/wave forecast."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Port, harbour, or marina",
+      "search": "harbour marina port",
+      "osmTags": [
+        "industrial=port",
+        "landuse=harbour",
+        "leisure=marina"
+      ]
+    }
   },
   {
     "id": "orient-map-compass",
@@ -7656,7 +7750,17 @@
       "Week 3: Match contour lines on your map to real hills and trails.",
       "Week 4: Try a local MapRun / permanent park course for time."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Orienteering course, nature reserve, or park",
+      "search": "orienteering course",
+      "osmTags": [
+        "sport=orienteering",
+        "leisure=nature_reserve",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "letterboxing",
@@ -10441,7 +10545,15 @@
       "Week 2: Practice non-destructive clip prying using an old plastic card or guitar pick on a snap-fit gadget shell without gouging the seam.",
       "Week 3: Diagnose a real intermittent fault (sticky button, drifting thumbstick, or clogged charging port) and decide honestly whether to clean, replace the part, or stop.",
       "Week 4: Check an unpowered cable or fuse using continuity mode (never on a live circuit or battery) and check battery charge using DC voltage mode on a borrowed or starter multimeter—or plan your first no-solder battery swap."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Hackerspace or makerspace (for tools and repair events)",
+      "search": "makerspace repair cafe",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "clothing-mending",
@@ -11035,7 +11147,15 @@
       "Week 2: Practice desoldering one component cleanly using solder wick.",
       "Week 3: Build a functional mini kit (FM radio, clock, or synth toy).",
       "Week 4: Inspect an old broken cable or remote to attempt a real repair."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Makerspace or hackerspace",
+      "search": "makerspace hackerspace",
+      "osmTags": [
+        "leisure=hackerspace"
+      ]
+    }
   },
   {
     "id": "wood-whittling",
@@ -11232,7 +11352,16 @@
       "Week 2: Try panel-lining recesses with a thin marker and wiping excess with a cotton bud.",
       "Week 3: Apply included decals and experiment with dynamic shelf poses.",
       "Week 4: Try matte topcoat or subtle metallic dry-brushing on one test part."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Scale model or hobby shop",
+      "search": "model hobby shop",
+      "osmTags": [
+        "shop=model",
+        "shop=hobby"
+      ]
+    }
   },
   {
     "id": "mechanical-keyboards",
@@ -11811,7 +11940,17 @@
       "Week 2: Adjust brake pads and check cable tension for crisp stopping.",
       "Week 3: Index your rear derailleur so every gear shifts quietly.",
       "Week 4: Build a tiny emergency saddle-bag kit and test every tool in it."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "DIY bike co-op, repair stand, or bike shop",
+      "search": "bicycle repair shop",
+      "osmTags": [
+        "service:bicycle:diy=yes",
+        "amenity=bicycle_repair_station",
+        "shop=bicycle"
+      ]
+    }
   },
   {
     "id": "metal-detecting",
@@ -11902,7 +12041,15 @@
       "Week 2: Dig clean horseshoe plugs and leave zero trace on turf.",
       "Week 3: Map out legally permitted beaches/parks in your region.",
       "Week 4: Start a small finds pouch/jar sorted by date and location."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Beach or permitted open field",
+      "search": "beach",
+      "osmTags": [
+        "natural=beach"
+      ]
+    }
   },
   {
     "id": "generative-music-strudel",
@@ -13477,7 +13624,16 @@
       "Week 2: Practice 1-minute chord-change sprints between your two trickiest chords.",
       "Week 3: Add a second strumming pattern and play along to a slow song.",
       "Week 4: Record a rough 60-second phone take so you can hear future progress."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music shop or music school",
+      "search": "music shop",
+      "osmTags": [
+        "shop=musical_instrument",
+        "amenity=music_school"
+      ]
+    }
   },
   {
     "id": "piano-keyboard",
@@ -13573,7 +13729,16 @@
       "Week 2: Learn C major and A minor triads and their inversions.",
       "Week 3: Loop a simple 2-hand ballad pattern at slow tempo.",
       "Week 4: Pick out the melody of one favorite song strictly by ear."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Music shop or music school",
+      "search": "music shop",
+      "osmTags": [
+        "shop=musical_instrument",
+        "amenity=music_school"
+      ]
+    }
   },
   {
     "id": "analog-film-photo",
@@ -13674,7 +13839,17 @@
       "Week 2: Shoot an entire walk using only Sunny 16 exposure estimates before checking.",
       "Week 3: Pick one constraint (shadows, doorways, or reflections) for 10 frames.",
       "Week 4: Review your developed contact sheet and mark the 3 frames that worked best."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Film lab, camera store, or photo shop",
+      "search": "film lab camera shop",
+      "osmTags": [
+        "craft=photographic_laboratory",
+        "shop=camera",
+        "shop=photo"
+      ]
+    }
   },
   {
     "id": "ascii-ansi-art",
@@ -14990,7 +15165,17 @@
       "Week 2: Train fabric-by-touch recognition before peeking at tags—distinguish 100% wool, linen, and cotton from shiny polyester/acrylic blends on a single rack.",
       "Week 3: Inspect the kitchen aisle systematically for heavy-gauge stainless steel (magnet test), thick cast iron, and solid wooden utensils, spotting hairline cracks or warped bottoms.",
       "Week 4: Walk through a shop with a strict 'repairable' lens—spot one item discounted purely for a loose button, dusty casing, or tarnished surface that takes 10 minutes at home to revive."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Charity shop, thrift store, or antique shop",
+      "search": "charity thrift shop",
+      "osmTags": [
+        "shop=charity",
+        "shop=second_hand",
+        "shop=antiques"
+      ]
+    }
   },
   {
     "id": "cast-iron-seasoning",
@@ -16971,7 +17156,17 @@
       "Week 2: Map the intertidal zones on one beach — notice how barnacles sit high, bladderwrack mid-shore, and kelp right at the water's edge.",
       "Week 3: Return to the same rock pool 30 minutes before dead low tide and sit still until hidden prawns and blennies emerge.",
       "Week 4: Learn to distinguish two look-alike local snails (e.g., periwinkles vs. dog whelks) by shell spire shape and aperture."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Rocky shoreline, tidal flat, or beach",
+      "search": "rocky beach tide pools",
+      "osmTags": [
+        "wetland=tidalflat",
+        "natural=shingle",
+        "natural=beach"
+      ]
+    }
   },
   {
     "id": "wildlife-tracking",
@@ -17074,7 +17269,17 @@
       "Week 2: Practice 'aging' prints — compare fresh razor-sharp edges after overnight rain to slumped, leaf-filled prints from days earlier.",
       "Week 3: Follow one single set of tracks for 20 meters to read gait changes (direct-registering walk vs. bounding hop).",
       "Week 4: Look beyond mud for secondary signs: chewed hazelnuts (squirrel split vs. mouse nibble), rubbed bark, or owl pellets."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve, national park, or park trail",
+      "search": "nature reserve",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "boundary=national_park",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "kite-flying-stunt",
@@ -17165,7 +17370,18 @@
       "Week 2: Practice holding the kite motionless at the edge of the wind window.",
       "Week 3: Fly crisp square corners and horizontal passes low across the field.",
       "Week 4: Learn tip-dragging turns and wind-range awareness."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Windy beach, open common, or large park",
+      "search": "beach or open park",
+      "osmTags": [
+        "natural=beach",
+        "leisure=common",
+        "landuse=recreation_ground",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "moss-lichen-spotting",
@@ -17437,7 +17653,15 @@
       "Week 2: Watch the afterglow window 15–25 minutes after the sun vanishes — notice how high cirrus clouds light up brightest last.",
       "Week 3: On a clear morning or evening over a flat horizon, watch for crepuscular rays or—just as the sun's upper rim appears or vanishes—a fleeting green flash.",
       "Week 4: Pick a landmark on your horizon (tree, spire, ridge) and measure roughly how many sun-widths the sunset shifted over the month."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Scenic viewpoint or overlook",
+      "search": "scenic viewpoint overlook",
+      "osmTags": [
+        "tourism=viewpoint"
+      ]
+    }
   },
   {
     "id": "cartography-qgis",
@@ -19068,7 +19292,15 @@
       "Week 2: Teach a gateway game to two friends using the goal-turn-end structure.",
       "Week 3: Try a cooperative game (Pandemic or The Crew) to compare table energy.",
       "Week 4: Track plays and ratings on BoardGameGeek to see which weight and genre click."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Board game shop or cafe",
+      "search": "board game cafe or shop",
+      "osmTags": [
+        "shop=games"
+      ]
+    }
   },
   {
     "id": "classic-card-games",
@@ -20623,7 +20855,17 @@
       "Week 2: Build simple line-of-sight terrain from stacked books or painted cardboard boxes.",
       "Week 3: Track which deployment and objective choices actually scored points.",
       "Week 4: Play against a local club opponent with your tuned list."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Local game or hobby store",
+      "search": "miniature wargaming store",
+      "osmTags": [
+        "shop=games",
+        "shop=model",
+        "shop=hobby"
+      ]
+    }
   },
   {
     "id": "murder-mystery-parties",
@@ -20908,7 +21150,15 @@
       "Week 2: Learn the 'drop catch' to deaden fast shots safely onto a flipper.",
       "Week 3: Memorize one machine's main combo shot and ignore low-value targets.",
       "Week 4: Play one casual local tournament night to swap flipper tips with regulars."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Pinball arcade or game hall",
+      "search": "pinball arcade",
+      "osmTags": [
+        "leisure=amusement_arcade"
+      ]
+    }
   },
   {
     "id": "pub-quizzes-trivia",
@@ -21000,7 +21250,16 @@
       "Week 2: Assign light roles on the picture and music-intro sheets — having one person scribe neatly saves panicked final-minute rewrites.",
       "Week 3: Practice smart educated guessing: eliminate impossible decades or continents first rather than leaving blanks.",
       "Week 4: Notice your team's recurring weak round (e.g., sports, classical music, or local geography) and invite a friend who fills that gap."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Pub or bar hosting trivia nights",
+      "search": "pub trivia night",
+      "osmTags": [
+        "amenity=pub",
+        "amenity=bar"
+      ]
+    }
   },
   {
     "id": "puzzle-hunts",
@@ -21572,7 +21831,15 @@
       "Week 2: Write two short character bonds connecting your hero to other party members.",
       "Week 3: Try a lighter rules-first indie system (e.g., Cairn or Lasers & Feelings) as a palate cleanser.",
       "Week 4: Volunteer to GM one 2-hour mini-dungeon to experience running the world."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Local game store or tabletop hub",
+      "search": "tabletop RPG game store",
+      "osmTags": [
+        "shop=games"
+      ]
+    }
   },
   {
     "id": "trading-card-games",
@@ -21673,7 +21940,16 @@
       "Week 2: Swap out 3–5 sluggish cards for cheaper singles based on what actually sat in your hand.",
       "Week 3: Try a sealed or booster-draft event where everyone starts on an equal pool.",
       "Week 4: Play against two different archetypes (fast aggro vs. slow control)."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Local game or trading card shop",
+      "search": "trading card game store",
+      "osmTags": [
+        "shop=games",
+        "shop=collector"
+      ]
+    }
   },
   {
     "id": "traditional-board-games",
@@ -22334,7 +22610,16 @@
       "Week 2: Shoot calibration dark and bias frames alongside a fresh set of light frames.",
       "Week 3: Practice background extraction and histogram stretching inside Siril.",
       "Week 4: Check a light-pollution map and plan one shoot from a darker Bortle class site."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Astronomical observatory",
+      "search": "astronomical observatory",
+      "osmTags": [
+        "observatory:type=astronomical",
+        "man_made=observatory"
+      ]
+    }
   },
   {
     "id": "aurora-chasing",
@@ -22528,7 +22813,16 @@
       "Week 2: Measure actual walking times between key landmarks (ford, ridge, sunken lane) and note how slopes or hedges break line of sight.",
       "Week 3: Layer one firsthand soldier or civilian account over your route notes, pinning where their view stopped matching the tidy headquarters map.",
       "Week 4: Draft a concise one-page 'staff ride' brief for a second site covering ground, approach routes, and three command decision points."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Historic battlefield or military museum",
+      "search": "historic battlefield site",
+      "osmTags": [
+        "historic=battlefield",
+        "museum=military"
+      ]
+    }
   },
   {
     "id": "braille",
@@ -22900,7 +23194,16 @@
       "Week 2: Learn the visual field marks for 5 core orders — Coleoptera (wing cases), Diptera (2 wings + halteres), Hymenoptera, Lepidoptera, and Hemiptera.",
       "Week 3: Survey three contrasting microhabitats (leaf litter, flower umbel, tree bark) and note how insect guilds shift by temperature and light.",
       "Week 4: Follow up on your iNaturalist IDs, record host plants in your observation notes, and revisit the same shrub at dusk to spot nocturnal replacements."
-    ]
+    ],
+    "location": {
+      "required": false,
+      "venue": "Nature reserve or park",
+      "search": "nature reserve park",
+      "osmTags": [
+        "leisure=nature_reserve",
+        "leisure=park"
+      ]
+    }
   },
   {
     "id": "esperanto",
@@ -23386,7 +23689,16 @@
       "Week 2: Compare lettering styles across a single graveyard—from 18th-century hand-cut serifs and long 's' to crisp Victorian lead-inlaid marble.",
       "Week 3: Practice raking-light photography on one illegible epitaph, transcribe it at home, and verify the surname and date against a local parish index.",
       "Week 4: Map out two neighboring burial grounds' stone types (slate, limestone, sandstone, granite) and note which minerals survived weathering best."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Historic cemetery or churchyard",
+      "search": "historic cemetery graveyard",
+      "osmTags": [
+        "amenity=grave_yard",
+        "landuse=cemetery"
+      ]
+    }
   },
   {
     "id": "heraldry",
@@ -23673,7 +23985,18 @@
       "Week 2: Learn to distinguish English bond, Flemish bond, and engineering blue-brick masonry on bridges, culverts, and factory walls.",
       "Week 3: Trace the full energy chain of one site—where water, coal, or steam entered, drove machinery, and drained or exited via tailrace or siding.",
       "Week 4: Catalog 5 surviving ironwork details (mileposts, tie-rod anchor plates, foundry stamps) with dates and GPS pins in a personal field notebook."
-    ]
+    ],
+    "location": {
+      "required": true,
+      "venue": "Historic industrial site, mine, or canal",
+      "search": "historic industrial site",
+      "osmTags": [
+        "historic=industrial",
+        "historic=mine",
+        "historic=railway",
+        "historic=canal"
+      ]
+    }
   },
   {
     "id": "latin-ancient-greek",
@@ -23857,7 +24180,15 @@
       "Week 3: Record a 60-second voice memo summarizing your day in the target language, listen back, and log the 3 missing verbs or connectors you reached for.",
       "Week 4: Book one low-pressure 20-minute language exchange (50/50 split) using a prepared topic list of five everyday questions."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "location": {
+      "required": false,
+      "venue": "Language school or class venue",
+      "search": "language school",
+      "osmTags": [
+        "amenity=language_school"
+      ]
+    }
   },
   {
     "id": "literary-translation",
