@@ -7549,8 +7549,29 @@
     ],
     "resources": [
       {
-        "label": "Art of Memory Wiki",
-        "url": "https://artofmemory.com/wiki/Main_Page/"
+        "label": "Art of Memory: How to Build a Memory Palace step-by-step guide",
+        "url": "https://artofmemory.com/blog/how-to-build-a-memory-palace/",
+        "level": "start"
+      },
+      {
+        "label": "Art of Memory: free beginner memory techniques ebook",
+        "url": "https://artofmemory.com/ebook/",
+        "level": "start"
+      },
+      {
+        "label": "Art of Memory: Memory Techniques Wiki",
+        "url": "https://artofmemory.com/wiki/Main_Page/",
+        "level": "further"
+      },
+      {
+        "label": "Memory League: competitive memory training platform",
+        "url": "https://memoryleague.com/",
+        "level": "further"
+      },
+      {
+        "label": "Joshua Foer (TED): Feats of memory anyone can do talk",
+        "url": "https://www.ted.com/talks/joshua_foer_feats_of_memory_anyone_can_do",
+        "level": "advanced"
       },
       {
         "label": "r/memorypalace",
@@ -7622,6 +7643,26 @@
       "Web browser"
     ],
     "resources": [
+      {
+        "label": "Zooniverse: volunteer getting-started guide",
+        "url": "https://www.zooniverse.org/get-involved/volunteer",
+        "level": "start"
+      },
+      {
+        "label": "Galaxy Zoo (Zooniverse): summary of community research results",
+        "url": "https://www.zooniverse.org/projects/zookeeper/galaxy-zoo/about/results",
+        "level": "further"
+      },
+      {
+        "label": "Zooniverse: peer-reviewed publications catalogue",
+        "url": "https://www.zooniverse.org/about/publications",
+        "level": "further"
+      },
+      {
+        "label": "Lintott et al. (2008, arXiv): foundational Galaxy Zoo morphology paper",
+        "url": "https://arxiv.org/abs/0804.4483",
+        "level": "advanced"
+      },
       {
         "label": "Zooniverse",
         "url": "https://www.zooniverse.org/projects"
@@ -7697,6 +7738,36 @@
     ],
     "resources": [
       {
+        "label": "Foldit: official beginner help and tutorial guide",
+        "url": "https://fold.it/help",
+        "level": "start"
+      },
+      {
+        "label": "Eterna: guided RNA puzzle progression",
+        "url": "https://eternagame.org/puzzles",
+        "level": "start"
+      },
+      {
+        "label": "Eterna: player-created strategy guides wiki",
+        "url": "https://eternagame.org/wiki/Player-Created_Guides",
+        "level": "further"
+      },
+      {
+        "label": "Stanford Das Lab: RNA design research behind Eterna",
+        "url": "https://daslab.stanford.edu/",
+        "level": "further"
+      },
+      {
+        "label": "Khatib et al. (2011, Nature Structural & Molecular Biology): retroviral protease solved by Foldit players",
+        "url": "https://www.nature.com/articles/nsmb.2119",
+        "level": "advanced"
+      },
+      {
+        "label": "David Baker (Nobel Prize 2024): protein design Nobel lecture",
+        "url": "https://www.nobelprize.org/prizes/chemistry/2024/baker/lecture/",
+        "level": "advanced"
+      },
+      {
         "label": "Eterna",
         "url": "https://eternagame.org/"
       },
@@ -7771,6 +7842,31 @@
     ],
     "resources": [
       {
+        "label": "HOT / LearnOSM: complete beginner mapping guide",
+        "url": "https://learnosm.org/en/beginner/",
+        "level": "start"
+      },
+      {
+        "label": "HOT / LearnOSM: Tasking Manager workflow guide",
+        "url": "https://learnosm.org/en/coordination/tasking-manager/",
+        "level": "further"
+      },
+      {
+        "label": "HOT / LearnOSM: JOSM desktop editor guide",
+        "url": "https://learnosm.org/en/josm/",
+        "level": "further"
+      },
+      {
+        "label": "State of the Map: GeoDesk OpenStreetMap toolkit talk (2026)",
+        "url": "https://www.youtube.com/watch?v=YI-c0mo3eOU",
+        "level": "advanced"
+      },
+      {
+        "label": "State of the Map: Perspectives on OpenStreetMap editors talk (2026)",
+        "url": "https://www.youtube.com/watch?v=ay2PKaIHTjs",
+        "level": "advanced"
+      },
+      {
         "label": "HOT Tasking Manager",
         "url": "https://tasks.hotosm.org/"
       },
@@ -7807,7 +7903,7 @@
     "typicalWeek": "2× 20–30m relaxing trace sessions",
     "firstMilestone": "Finish the iD walkthrough, square off 30 accurate buildings in a Beginner HOT square, and submit your first clean changeset.",
     "nextSteps": [
-      "Week 2: Memorize key iD shortcuts—`Q` to square building corners, `A` to draw area, `S` to unglue—and check aerial imagery offset before tracing.",
+      "Week 2: Memorize key iD shortcuts—`Q` to square building corners, `3` to add an area, `D` to disconnect lines at a shared node (`S` straightens a line)—and check aerial imagery offset before tracing.",
       "Week 3: Map connected rural highways (`unclassified` vs. `residential` vs. `track`) so roads never float disconnected from neighboring squares.",
       "Week 4: Install JOSM (free) with the BuildingsTools plugin (`B` key two-click rectangles) and check feedback comments from a validator on one completed square."
     ]
@@ -7845,6 +7941,31 @@
     ],
     "resources": [
       {
+        "label": "Wiki Education: interactive student training modules",
+        "url": "https://dashboard.wikiedu.org/training/students",
+        "level": "start"
+      },
+      {
+        "label": "Wiki Education Foundation: Editing Wikipedia brochure (PDF)",
+        "url": "https://commons.wikimedia.org/wiki/File:Editing_Wikipedia_brochure_(Wiki_Education_Foundation)_(2017).pdf",
+        "level": "start"
+      },
+      {
+        "label": "Wikimedia Foundation: Diff movement news and editor guides",
+        "url": "https://diff.wikimedia.org/",
+        "level": "further"
+      },
+      {
+        "label": "Wikimedia Meta-Wiki: The Wikipedia Library overview and eligibility",
+        "url": "https://meta.wikimedia.org/wiki/The_Wikipedia_Library",
+        "level": "further"
+      },
+      {
+        "label": "Wikimania 2006: Validation on Wikipedia talk",
+        "url": "https://www.youtube.com/watch?v=U_wm_WP3juc",
+        "level": "advanced"
+      },
+      {
         "label": "Citation Hunt",
         "url": "https://citationhunt.toolforge.org/"
       },
@@ -7875,7 +7996,7 @@
       ],
       "upgrade": [
         "Free Zotero browser extension or Citoid auto-citation paste workflow",
-        "Wikipedia Library free journal access (unlocks automatically after 500 edits & 6 months)"
+        "Wikipedia Library free journal access (unlocks after 500+ edits, 6+ months, 10+ edits in the last 30 days, and no active blocks)"
       ]
     },
     "typicalWeek": "2× 15m evening citation hunts",
@@ -7919,6 +8040,31 @@
     ],
     "resources": [
       {
+        "label": "RTL-SDR.com: introduction to SDR for shortwave listeners",
+        "url": "https://www.rtl-sdr.com/an-introduction-to-sdr-and-sdr-applications-for-shortwave-listeners/",
+        "level": "start"
+      },
+      {
+        "label": "RTL-SDR.com: official quick start setup guide",
+        "url": "https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Signal Identification Wiki: radio signal database and waterfall guide",
+        "url": "https://www.sigidwiki.com/wiki/Signal_Identification_Guide",
+        "level": "further"
+      },
+      {
+        "label": "RTL-SDR.com: big list of supported SDR software",
+        "url": "https://www.rtl-sdr.com/big-list-rtl-sdr-supported-software/",
+        "level": "further"
+      },
+      {
+        "label": "Michael Ossmann (Great Scott Gadgets): Software Defined Radio with HackRF video course",
+        "url": "https://greatscottgadgets.com/sdr/",
+        "level": "advanced"
+      },
+      {
         "label": "KiwiSDR Map",
         "url": "http://rx.linkfanel.net/"
       },
@@ -7952,7 +8098,7 @@
         "Decent wired headphones for picking weak voices out of static"
       ],
       "upgrade": [
-        "RTL-SDR Blog v4 USB dongle + dipole kit (€35–45) for local airband/NOAA satellites",
+        "RTL-SDR Blog v4 USB dongle + dipole kit (€35–45) for local airband or active weather satellites (such as Meteor-M)",
         "Active indoor magnetic loop antenna (€60–100) if exploring home HF reception"
       ]
     },
@@ -7997,8 +8143,34 @@
     ],
     "resources": [
       {
-        "label": "LCWO Trainer",
-        "url": "https://lcwo.net/"
+        "label": "LCWO (Learn CW Online): Koch-method Morse code trainer",
+        "url": "https://lcwo.net/",
+        "level": "start"
+      },
+      {
+        "label": "ARRL: Learning Morse Code guide",
+        "url": "https://www.arrl.org/learning-morse-code",
+        "level": "start"
+      },
+      {
+        "label": "CWops: CW Academy structured Morse training",
+        "url": "https://cwops.org/cw-academy/",
+        "level": "further"
+      },
+      {
+        "label": "ARRL: W1AW code practice audio archive",
+        "url": "https://www.arrl.org/code-practice-files",
+        "level": "further"
+      },
+      {
+        "label": "IARU Region 1: High Speed Telegraphy (HST) world records",
+        "url": "https://www.iaru-r1.org/about-us/committees-and-working-groups/hst/hst-world-records/",
+        "level": "advanced"
+      },
+      {
+        "label": "IARU Region 1: High Speed Telegraphy (HST) championships",
+        "url": "https://www.iaru-r1.org/about-us/committees-and-working-groups/hst/hst-championships/",
+        "level": "advanced"
       },
       {
         "label": "MorseCode.World",
@@ -8071,8 +8243,24 @@
     ],
     "resources": [
       {
-        "label": "Flags of the World",
-        "url": "https://www.fotw.info/flags/"
+        "label": "NAVA: Good Flag, Bad Flag five principles booklet",
+        "url": "https://nava.org/good-flag-bad-flag",
+        "level": "start"
+      },
+      {
+        "label": "Flags of the World: global vexillology database",
+        "url": "https://www.fotw.info/flags/",
+        "level": "further"
+      },
+      {
+        "label": "FIAV: International Federation of Vexillological Associations",
+        "url": "https://fiav.org/",
+        "level": "further"
+      },
+      {
+        "label": "Roman Mars (TED): Why city flags may be the worst-designed thing you've never noticed",
+        "url": "https://www.youtube.com/watch?v=pnv5iKB2hl4",
+        "level": "advanced"
       },
       {
         "label": "r/vexillology",
@@ -8144,6 +8332,31 @@
       "Web browser"
     ],
     "resources": [
+      {
+        "label": "CrashCourse Linguistics: Language Change and Historical Linguistics (#13)",
+        "url": "https://www.youtube.com/watch?v=dNkMC92kFLA",
+        "level": "start"
+      },
+      {
+        "label": "PBS / CrashCourse: Crash Course Linguistics full series",
+        "url": "https://www.pbs.org/show/crash-course-linguistics/",
+        "level": "start"
+      },
+      {
+        "label": "Kevin Stroud: The History of English Podcast",
+        "url": "https://historyofenglishpodcast.com/",
+        "level": "further"
+      },
+      {
+        "label": "Helen Zaltzman: The Allusionist etymology podcast",
+        "url": "https://www.theallusionist.org/",
+        "level": "further"
+      },
+      {
+        "label": "UT Austin Linguistics Research Center: Indo-European Lexicon (PIE etyma)",
+        "url": "https://lrc.la.utexas.edu/lex",
+        "level": "advanced"
+      },
       {
         "label": "Online Etymology Dictionary",
         "url": "https://www.etymonline.com/"
@@ -8219,8 +8432,29 @@
     ],
     "resources": [
       {
-        "label": "Language Construction Kit",
-        "url": "https://www.zompist.com/kit.html"
+        "label": "Mark Rosenfelder (Zompist): The Language Construction Kit",
+        "url": "https://www.zompist.com/kit.html",
+        "level": "start"
+      },
+      {
+        "label": "Language Creation Society: community hub and resources",
+        "url": "https://conlang.org/",
+        "level": "further"
+      },
+      {
+        "label": "David J. Peterson: official site and language creation guides",
+        "url": "https://artoflanguageinvention.com/",
+        "level": "further"
+      },
+      {
+        "label": "Biblaridion: Conlang Showcase – Taqva-miir",
+        "url": "https://www.youtube.com/watch?v=_xsQXVx13t0",
+        "level": "advanced"
+      },
+      {
+        "label": "Language Creation Society: Language Creation Conference",
+        "url": "https://conlang.org/language-creation-conference/",
+        "level": "advanced"
       },
       {
         "label": "r/conlangs",
@@ -8293,8 +8527,29 @@
     ],
     "resources": [
       {
-        "label": "Tofugu Hiragana Guide",
-        "url": "https://www.tofugu.com/japanese/learn-hiragana/"
+        "label": "Tofugu: Learn Hiragana complete beginner guide",
+        "url": "https://www.tofugu.com/japanese/learn-hiragana/",
+        "level": "start"
+      },
+      {
+        "label": "Tofugu: Learn Katakana complete beginner guide",
+        "url": "https://www.tofugu.com/japanese/learn-katakana/",
+        "level": "start"
+      },
+      {
+        "label": "Simon Ager (Omniglot): encyclopedia of alphabets and writing systems",
+        "url": "https://www.omniglot.com/writing/index.htm",
+        "level": "further"
+      },
+      {
+        "label": "Billy Go: Learn Korean with GO! Billy Korean",
+        "url": "https://gobillykorean.com/",
+        "level": "further"
+      },
+      {
+        "label": "NativLang: Mouth Tricks — how Classical Chinese was reworded across local languages",
+        "url": "https://www.youtube.com/watch?v=2WC05twH0s4",
+        "level": "advanced"
       },
       {
         "label": "r/languagelearning",
@@ -8323,7 +8578,7 @@
       ],
       "upgrade": [
         "Grid-ruled Japanese/Korean calligraphy sheets (€5–8) for clean proportions",
-        "AnkiMobile iOS app (€25 one-time, free on desktop/Android) for pocket script reviews"
+        "AnkiMobile iOS app (€29.99 one-time on the Irish App Store; free on desktop/Android) for pocket script reviews"
       ]
     },
     "typicalWeek": "4× 10–15m decoding & flashcard runs",
@@ -8367,6 +8622,26 @@
     ],
     "resources": [
       {
+        "label": "Anki: official Anki documentation manual",
+        "url": "https://docs.ankiweb.net/",
+        "level": "start"
+      },
+      {
+        "label": "Dr. Piotr Wozniak (SuperMemo): Twenty Rules of Formulating Knowledge",
+        "url": "https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge",
+        "level": "further"
+      },
+      {
+        "label": "Andy Matuschak: How to write good spaced-repetition prompts",
+        "url": "https://andymatuschak.org/prompts/",
+        "level": "further"
+      },
+      {
+        "label": "Michael Nielsen: Augmenting Long-Term Memory essay",
+        "url": "https://augmentingcognition.com/ltm.html",
+        "level": "advanced"
+      },
+      {
         "label": "Anki",
         "url": "https://apps.ankiweb.net/"
       },
@@ -8384,7 +8659,7 @@
     "costBreakdown": {
       "startup": "€0",
       "monthly": "€0",
-      "note": "Anki desktop, AnkiWeb sync, and AnkiDroid are completely free and open-source; only the iOS app has a one-time €25 price."
+      "note": "Anki desktop, AnkiWeb sync, and AnkiDroid are completely free and open-source; only the iOS app has a one-time €29.99 price (Irish App Store)."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -8396,7 +8671,7 @@
         "One focused curiosity deck capped strictly at 5–10 new cards per day"
       ],
       "upgrade": [
-        "Official AnkiMobile iOS app (€25 one-time) if you prefer native offline phone reviews",
+        "Official AnkiMobile iOS app (€29.99 one-time on the Irish App Store) if you prefer native offline phone reviews",
         "8BitDo Micro mini Bluetooth controller (€20) for couch review clicking"
       ]
     },
@@ -8441,12 +8716,29 @@
     ],
     "resources": [
       {
-        "label": "1000-Word Philosophy",
-        "url": "https://1000wordphilosophy.com/"
+        "label": "1000-Word Philosophy: introductory essay anthology",
+        "url": "https://1000wordphilosophy.com/",
+        "level": "start"
       },
       {
-        "label": "Stanford Encyclopedia",
-        "url": "https://plato.stanford.edu/"
+        "label": "Wi-Phi (Wireless Philosophy): open-access philosophy video lectures",
+        "url": "https://www.wi-phi.com/",
+        "level": "start"
+      },
+      {
+        "label": "Stanford University: Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/",
+        "level": "further"
+      },
+      {
+        "label": "Internet Encyclopedia of Philosophy: peer-reviewed articles",
+        "url": "https://iep.utm.edu/",
+        "level": "further"
+      },
+      {
+        "label": "Harvard University (Michael Sandel): Justice Episode 01 — The Moral Side of Murder",
+        "url": "https://www.youtube.com/watch?v=kBdfcR-8hEY",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -8514,6 +8806,26 @@
       "Phone, e-reader, or browser"
     ],
     "resources": [
+      {
+        "label": "Purdue OWL: Close Reading guide to writing about fiction",
+        "url": "https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_fiction/index.html",
+        "level": "start"
+      },
+      {
+        "label": "Clarkesworld Magazine: award-winning sci-fi and fantasy short fiction",
+        "url": "https://clarkesworldmagazine.com/",
+        "level": "further"
+      },
+      {
+        "label": "Free Speculative Fiction Online: curated free story index",
+        "url": "https://freesfonline.net/",
+        "level": "further"
+      },
+      {
+        "label": "George Saunders (Penguin Random House): A Swim in a Pond in the Rain",
+        "url": "https://www.penguinrandomhouse.com/books/609280/a-swim-in-a-pond-in-the-rain-by-george-saunders/",
+        "level": "advanced"
+      },
       {
         "label": "Standard Ebooks (Free)",
         "url": "https://standardebooks.org/"
@@ -8589,6 +8901,26 @@
     ],
     "resources": [
       {
+        "label": "Nikon MicroscopyU: Microscopy Basics guide",
+        "url": "https://www.microscopyu.com/microscopy-basics",
+        "level": "start"
+      },
+      {
+        "label": "Nikon MicroscopyU: interactive optics and microscopy tutorials",
+        "url": "https://www.microscopyu.com/tutorials",
+        "level": "further"
+      },
+      {
+        "label": "Microbehunter: amateur microscopy guides and community",
+        "url": "https://www.microbehunter.com/",
+        "level": "further"
+      },
+      {
+        "label": "Nikon Small World: international photomicrography competition gallery",
+        "url": "https://www.nikonsmallworld.com/galleries/photomicrography-competition",
+        "level": "advanced"
+      },
+      {
         "label": "Foldscope",
         "url": "https://foldscope.com/"
       },
@@ -8660,12 +8992,28 @@
     ],
     "resources": [
       {
-        "label": "OldMapsOnline",
-        "url": "https://www.oldmapsonline.org/"
+        "label": "Tailte Éireann (GeoHive): Help and FAQ guide to Irish map viewer",
+        "url": "https://www.geohive.ie/pages/help",
+        "level": "start"
       },
       {
-        "label": "Logainm (Irish Place Names)",
-        "url": "https://www.logainm.ie/en/"
+        "label": "Logainm: Placenames Database of Ireland",
+        "url": "https://www.logainm.ie/en/",
+        "level": "further"
+      },
+      {
+        "label": "National Archives of Ireland: Search the Census portal",
+        "url": "https://www.nationalarchives.ie/collections/search-the-census/",
+        "level": "further"
+      },
+      {
+        "label": "Royal Irish Academy: Irish Historic Towns Atlas research programme",
+        "url": "https://www.ria.ie/research-programmes/irish-historic-towns-atlas/",
+        "level": "advanced"
+      },
+      {
+        "label": "OldMapsOnline",
+        "url": "https://www.oldmapsonline.org/"
       }
     ],
     "related": [
@@ -8734,11 +9082,27 @@
     ],
     "resources": [
       {
-        "label": "SignBank / ISL Resources",
-        "url": "https://www.irishdeafsociety.ie/irish-sign-language/"
+        "label": "Dr. Bill Vicars (ASL University): complete free ASL 101 lessons",
+        "url": "https://www.lifeprint.com/asl101/lessons/lessons.htm",
+        "level": "start"
       },
       {
-        "label": "ASL.ms Fingerspelling",
+        "label": "Irish Deaf Society: Irish Sign Language overview and resources",
+        "url": "https://www.irishdeafsociety.ie/irish-sign-language/",
+        "level": "further"
+      },
+      {
+        "label": "SignBSL: British Sign Language video dictionary",
+        "url": "https://www.signbsl.com/",
+        "level": "further"
+      },
+      {
+        "label": "Christine Sun Kim (TED): The enchanting music of sign language",
+        "url": "https://www.ted.com/talks/christine_sun_kim_the_enchanting_music_of_sign_language",
+        "level": "advanced"
+      },
+      {
+        "label": "Dr. Bill Vicars' ASL Fingerspelling Practice Site",
         "url": "https://asl.ms/"
       }
     ],
@@ -8809,8 +9173,24 @@
     ],
     "resources": [
       {
-        "label": "Every Frame a Painting",
-        "url": "https://www.youtube.com/@everyframeapainting"
+        "label": "StudioBinder: A Beginner's Guide to Cinematography Techniques",
+        "url": "https://www.studiobinder.com/blog/cinematography-techniques-no-film-school/",
+        "level": "start"
+      },
+      {
+        "label": "Every Frame a Painting: film form and editing video essays",
+        "url": "https://www.youtube.com/@everyframeapainting",
+        "level": "further"
+      },
+      {
+        "label": "David Bordwell & Kristin Thompson: Observations on Film Art blog",
+        "url": "https://www.davidbordwell.net/blog/",
+        "level": "further"
+      },
+      {
+        "label": "Every Frame a Painting: Where Do You Put the Camera? video essay",
+        "url": "https://www.youtube.com/watch?v=wa1O3nqW5hQ",
+        "level": "advanced"
       },
       {
         "label": "r/TrueFilm",
@@ -8882,6 +9262,31 @@
       "None"
     ],
     "resources": [
+      {
+        "label": "Designing Buildings Wiki: guide to architectural styles",
+        "url": "https://www.designingbuildings.co.uk/wiki/Architectural_styles",
+        "level": "start"
+      },
+      {
+        "label": "RIBA: Explore architecture hub",
+        "url": "https://www.riba.org/explore/",
+        "level": "start"
+      },
+      {
+        "label": "Francis D.K. Ching (Wiley): A Visual Dictionary of Architecture",
+        "url": "https://www.wiley.com/en-us/shop/general-introductory-architecture/a-visual-dictionary-of-architecture-2nd-edition-p-9780470648858",
+        "level": "further"
+      },
+      {
+        "label": "National Inventory of Architectural Heritage: Buildings of Ireland guidance",
+        "url": "https://www.buildingsofireland.ie/guidance/",
+        "level": "further"
+      },
+      {
+        "label": "Stewart Hicks: The Problem With Colorful Houses architecture essay",
+        "url": "https://www.youtube.com/watch?v=RjJO-fCWR54",
+        "level": "advanced"
+      },
       {
         "label": "r/architecture",
         "url": "https://www.reddit.com/r/architecture/"
@@ -8957,12 +9362,33 @@
     ],
     "resources": [
       {
-        "label": "Infinite Mac",
-        "url": "https://infinitemac.org/"
+        "label": "Libretro / RetroArch: official documentation and beginner setup guides",
+        "url": "https://docs.libretro.com/",
+        "level": "start"
       },
       {
-        "label": "Internet Archive Software",
-        "url": "https://archive.org/details/software"
+        "label": "Internet Archive: Software Library preservation archive",
+        "url": "https://archive.org/details/software",
+        "level": "further"
+      },
+      {
+        "label": "DOSBox Staging: modern DOS emulator project",
+        "url": "https://www.dosbox-staging.org/",
+        "level": "further"
+      },
+      {
+        "label": "Computer History Museum: online exhibitions archive",
+        "url": "https://computerhistory.org/exhibits/",
+        "level": "advanced"
+      },
+      {
+        "label": "Computer History Museum: Oral History of William 'Bill' Foster (Part 1)",
+        "url": "https://www.youtube.com/watch?v=bBRN1OZD5h8",
+        "level": "advanced"
+      },
+      {
+        "label": "Infinite Mac",
+        "url": "https://infinitemac.org/"
       }
     ],
     "related": [
@@ -9030,6 +9456,31 @@
       "Web browser"
     ],
     "resources": [
+      {
+        "label": "Jarrett Walker (Human Transit): Basics of transit network design",
+        "url": "https://humantransit.org/basics",
+        "level": "start"
+      },
+      {
+        "label": "Jarrett Walker: Human Transit blog",
+        "url": "https://humantransit.org/",
+        "level": "further"
+      },
+      {
+        "label": "Cameron Booth: Transit Maps diagram critique archive",
+        "url": "https://transitmap.net/",
+        "level": "further"
+      },
+      {
+        "label": "TransitCenter: in-depth transit planning research publications",
+        "url": "https://transitcenter.org/publications/",
+        "level": "advanced"
+      },
+      {
+        "label": "RMTransit: The Very ... Light Rail? analysis",
+        "url": "https://www.youtube.com/watch?v=5fK-HtlpS9I",
+        "level": "advanced"
+      },
       {
         "label": "MetroDreamin'",
         "url": "https://metrodreamin.com/"
@@ -9104,6 +9555,31 @@
       "Binoculars (€30–€60) or entry telescope"
     ],
     "resources": [
+      {
+        "label": "Sky & Telescope: Stargazing Basics guide",
+        "url": "https://skyandtelescope.org/astronomy-resources/stargazing-basics/",
+        "level": "start"
+      },
+      {
+        "label": "Astronomy Ireland: national astronomy society",
+        "url": "https://astronomy.ie/",
+        "level": "further"
+      },
+      {
+        "label": "Ed Ting: practical telescope reviews and observing guides",
+        "url": "https://www.youtube.com/@edting",
+        "level": "further"
+      },
+      {
+        "label": "NASA: Astronomy Picture of the Day showcase",
+        "url": "https://science.nasa.gov/apod/",
+        "level": "advanced"
+      },
+      {
+        "label": "NASA: Hubble Space Telescope image gallery",
+        "url": "https://science.nasa.gov/mission/hubble/multimedia/hubble-images/",
+        "level": "advanced"
+      },
       {
         "label": "r/telescopes",
         "url": "https://www.reddit.com/r/telescopes/"
@@ -15569,6 +16045,21 @@
       {
         "label": "r/gis",
         "url": "https://www.reddit.com/r/gis/"
+      },
+      {
+        "label": "QGIS Project: Official training manual for learning GIS and map-making",
+        "url": "https://docs.qgis.org/latest/en/docs/training_manual/",
+        "level": "start"
+      },
+      {
+        "label": "Spatial Thoughts: Introduction to QGIS free full course",
+        "url": "https://courses.spatialthoughts.com/introduction-to-qgis.html",
+        "level": "further"
+      },
+      {
+        "label": "NACIS / John Nelson: Intricate (Fake) Wooden Elevation Maps talk",
+        "url": "https://www.youtube.com/watch?v=Mtw7-_UG5uM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15642,6 +16133,21 @@
       {
         "label": "JetPunk Quizzes",
         "url": "https://www.jetpunk.com/"
+      },
+      {
+        "label": "National Academic Quiz Tournaments (NAQT): How to Play Quiz Bowl video guide",
+        "url": "https://www.youtube.com/watch?v=Z1_AfFYGORQ",
+        "level": "start"
+      },
+      {
+        "label": "Quizbowl Packet Archive: Free repository of past tournament question sets",
+        "url": "https://www.quizbowlpackets.com/",
+        "level": "further"
+      },
+      {
+        "label": "National Academic Quiz Tournaments (NAQT): 2026 HSNCT Final (Lexington A vs. Stevenson A)",
+        "url": "https://www.youtube.com/watch?v=q_JrPCtegzo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15708,12 +16214,33 @@
     ],
     "resources": [
       {
-        "label": "Fonts In Use",
-        "url": "https://fontsinuse.com/"
+        "label": "Fonts In Use: Curated archive of real-world typeface usage",
+        "url": "https://fontsinuse.com/",
+        "level": "further"
       },
       {
         "label": "r/identifythisfont",
         "url": "https://www.reddit.com/r/identifythisfont/"
+      },
+      {
+        "label": "Matthew Butterick: Practical Typography online book",
+        "url": "https://practicaltypography.com/",
+        "level": "start"
+      },
+      {
+        "label": "Matthew Butterick: Identifying Fonts guide",
+        "url": "https://practicaltypography.com/identifying-fonts.html",
+        "level": "start"
+      },
+      {
+        "label": "Typographica: Typeface reviews, commentary, and annual best-of lists",
+        "url": "https://typographica.org/",
+        "level": "further"
+      },
+      {
+        "label": "Typographics / Jonathan Hoefler: Uncharacteristic Characters conference talk",
+        "url": "https://www.youtube.com/watch?v=KUqtEJ9U-e8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15786,6 +16313,21 @@
       {
         "label": "Internet Archive",
         "url": "https://archive.org/"
+      },
+      {
+        "label": "Internet Archive: Wayback Machine general information guide",
+        "url": "https://help.archive.org/help/wayback-machine-general-information/",
+        "level": "start"
+      },
+      {
+        "label": "Archive Team: Community wiki for web and digital preservation projects",
+        "url": "https://wiki.archiveteam.org/",
+        "level": "further"
+      },
+      {
+        "label": "Jason Scott / Internet Archive: BBS: The Documentary (8-part series)",
+        "url": "https://archive.org/details/BBS.The.Documentary",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -15851,12 +16393,24 @@
     ],
     "resources": [
       {
-        "label": "The Evolution of Trust",
-        "url": "https://ncase.me/trust/"
+        "label": "Nicky Case: The Evolution of Trust interactive game-theory guide",
+        "url": "https://ncase.me/trust/",
+        "level": "start"
       },
       {
-        "label": "Explorable Explanations",
-        "url": "https://explorabl.es/"
+        "label": "Explorable Explanations: Curated hub of interactive learning essays",
+        "url": "https://explorabl.es/",
+        "level": "further"
+      },
+      {
+        "label": "Yale University (Ben Polak): ECON 159 Game Theory open course",
+        "url": "https://oyc.yale.edu/economics/econ-159",
+        "level": "further"
+      },
+      {
+        "label": "Bret Victor: Explorable Explanations foundational essay and reactive examples",
+        "url": "https://worrydream.com/ExplorableExplanations/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -17674,6 +18228,21 @@
       {
         "label": "Flight Simulator (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Flight_simulator"
+      },
+      {
+        "label": "FlightGear Project: New to FlightGear beginner guide",
+        "url": "https://wiki.flightgear.org/New_to_FlightGear",
+        "level": "start"
+      },
+      {
+        "label": "Federal Aviation Administration (FAA): Airplane Flying Handbook",
+        "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+        "level": "further"
+      },
+      {
+        "label": "British Avgeek: VATSIM Oceanic Tutorial (Cross the Pond basics)",
+        "url": "https://www.youtube.com/watch?v=pdUlMZrUqv8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -18782,6 +19351,26 @@
       {
         "label": "r/trivia",
         "url": "https://www.reddit.com/r/trivia/"
+      },
+      {
+        "label": "International Quizzing Association: World Quizzing Championships sample questions",
+        "url": "https://www.worldquizzing.com/wqc/questions/",
+        "level": "start"
+      },
+      {
+        "label": "International Quizzing Association: World Quizzing Championships overview and archive",
+        "url": "https://www.worldquizzing.com/about-us/",
+        "level": "further"
+      },
+      {
+        "label": "LearnedLeague: Established online trivia league community",
+        "url": "https://learnedleague.com/",
+        "level": "further"
+      },
+      {
+        "label": "QuizzingTV (IQA): 2026 International Quizzing Championships Individual Quiz Final",
+        "url": "https://www.youtube.com/watch?v=H7W9-6YHU74",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -18952,6 +19541,26 @@
       {
         "label": "Pub Quiz (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Pub_quiz"
+      },
+      {
+        "label": "Academic Competition Federation (ACF): Guides to Question Writing",
+        "url": "https://acf-quizbowl.com/writing/guides",
+        "level": "start"
+      },
+      {
+        "label": "Partnership for Academic Competition Excellence (PACE): Tournament and writing resources",
+        "url": "https://www.pace-nsc.org/resources/",
+        "level": "further"
+      },
+      {
+        "label": "International Quizzing Association: World Quizzing Championships sample questions",
+        "url": "https://www.worldquizzing.com/wqc/questions/",
+        "level": "advanced"
+      },
+      {
+        "label": "BBC Two: Only Connect (benchmark lateral-thinking quiz format)",
+        "url": "https://www.bbc.co.uk/programmes/b00lskhg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -19895,6 +20504,26 @@
       {
         "label": "Raspberry Shake",
         "url": "https://raspberryshake.org/"
+      },
+      {
+        "label": "Raspberry Shake: Guide to visualizing live seismic waveforms",
+        "url": "https://manual.raspberryshake.org/traces.html",
+        "level": "start"
+      },
+      {
+        "label": "U.S. Geological Survey (USGS): Earthquake Hazards education portal",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/education",
+        "level": "further"
+      },
+      {
+        "label": "ObsPy Project: Official Python tutorial for seismic waveform processing",
+        "url": "https://docs.obspy.org/tutorial/",
+        "level": "further"
+      },
+      {
+        "label": "IRIS Earthquake Science: 3-component Seismograms explained",
+        "url": "https://www.youtube.com/watch?v=Za_22xo7ZQQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -19963,12 +20592,32 @@
     ],
     "resources": [
       {
-        "label": "Archaeology (Wikipedia)",
+        "label": "Archaeological excavation (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Archaeological_excavation"
       },
       {
         "label": "Archaeology Magazine",
         "url": "https://www.archaeology.org/"
+      },
+      {
+        "label": "Archaeological Institute of America: Archaeological Fieldwork Opportunities Bulletin",
+        "url": "https://www.archaeological.org/programs/professionals/fieldwork/afob/",
+        "level": "start"
+      },
+      {
+        "label": "Council for British Archaeology: Get Involved in community digs",
+        "url": "https://www.archaeologyuk.org/get-involved.html",
+        "level": "start"
+      },
+      {
+        "label": "Chartered Institute for Archaeologists (CIfA): Codes, Standards, and Guidance",
+        "url": "https://www.archaeologists.net/work/standards",
+        "level": "further"
+      },
+      {
+        "label": "Time Team Official: The Big Ancient Greek Dig (Vlochos feature-length excavation)",
+        "url": "https://www.youtube.com/watch?v=f_48Ngfo-r8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -20042,6 +20691,21 @@
       {
         "label": "Astrophotography (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Astrophotography"
+      },
+      {
+        "label": "Nebula Photos (Nico Carver): Orion Nebula without a Star Tracker or Telescope guide",
+        "url": "https://www.youtube.com/watch?v=iuMZG-SyDCU",
+        "level": "start"
+      },
+      {
+        "label": "Siril Team: Official calibration, stacking, and processing tutorials",
+        "url": "https://siril.org/tutorials/",
+        "level": "further"
+      },
+      {
+        "label": "Royal Museums Greenwich: Astronomy Photographer of the Year showcase",
+        "url": "https://www.rmg.co.uk/whats-on/astronomy-photographer-year",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -20245,7 +20909,7 @@
       "skill",
       "accessibility"
     ],
-    "summary": "Learn the logical six-dot Braille cell pattern—letters K–T mirror A–J with dot 3 added—then progress from visual decoding to embossing short notes and labels using an inexpensive pocket slate and stylus.",
+    "summary": "Learn the logical six-dot Braille cell pattern—letters K–T repeat A–J with dot 3 added—then progress from visual decoding to embossing short notes and labels using an inexpensive pocket slate and stylus.",
     "firstTenMinutes": [
       "Open a Unified English Braille (UEB) chart and notice the simple repeating pattern across A–J, K–T, and U–Z.",
       "Decode a real elevator plaque or medicine box label using a photo or your fingertips.",
@@ -20257,12 +20921,28 @@
     ],
     "resources": [
       {
-        "label": "UEB Online",
-        "url": "https://uebonline.org/"
+        "label": "UEB Online (NextSense): Free Unified English Braille training courses",
+        "url": "https://uebonline.org/",
+        "level": "start"
       },
       {
         "label": "Braille (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Braille"
+      },
+      {
+        "label": "Hadley: Basic Braille by Sight reading series",
+        "url": "https://hadleyhelps.org/workshops/basic-braille-by-sight-reading-series",
+        "level": "further"
+      },
+      {
+        "label": "National Federation of the Blind: Library of Congress NLS Braille Certification program",
+        "url": "https://nfb.org/programs-services/braille-certification",
+        "level": "further"
+      },
+      {
+        "label": "National Federation of the Blind: Braille: Unlocking the Code",
+        "url": "https://www.youtube.com/watch?v=BmnXyw2pV_s",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -20336,6 +21016,21 @@
       {
         "label": "Crystal growth (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Crystal_growth"
+      },
+      {
+        "label": "Crystalverse: How to Grow Beautiful Crystals at Home beginner guide",
+        "url": "https://crystalverse.com/growing-crystals/",
+        "level": "start"
+      },
+      {
+        "label": "Chemical Institute of Canada: National Crystal Growing Competition handbook and rules",
+        "url": "https://www.cheminst.ca/discover/national-crystal-growing-competition/",
+        "level": "further"
+      },
+      {
+        "label": "Crystalverse: I Grew a Crystal That Looks Too Perfect to Be Real (single-crystal showcase)",
+        "url": "https://www.youtube.com/watch?v=Y74D6EFnwUU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -20347,7 +21042,7 @@
     "costBreakdown": {
       "startup": "€10–20",
       "monthly": "€2–5",
-      "note": "Food-grade alum, Epsom salt, or copper sulfate alternatives are inexpensive; reuse the same jars."
+      "note": "Potassium alum and Epsom salt are inexpensive beginner choices; avoid copper sulfate until you are ready for gloves, goggles, dedicated non-food gear, and hazardous-waste disposal."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -20549,12 +21244,28 @@
     ],
     "resources": [
       {
-        "label": "lernu.net",
-        "url": "https://lernu.net/en"
+        "label": "lernu.net: Free multilingual beginner course in Esperanto",
+        "url": "https://lernu.net/en",
+        "level": "start"
       },
       {
         "label": "r/Esperanto",
         "url": "https://www.reddit.com/r/Esperanto/"
+      },
+      {
+        "label": "Bertilo Wennergren: Plena Manlibro de Esperanta Gramatiko (PMEG)",
+        "url": "https://bertilow.com/pmeg/",
+        "level": "further"
+      },
+      {
+        "label": "Universala Esperanto-Asocio: uea.facila graded news articles",
+        "url": "https://uea.facila.org/",
+        "level": "further"
+      },
+      {
+        "label": "Claude Piron: Lecture on the international language Esperanto",
+        "url": "https://www.youtube.com/watch?v=Jb1txDSvmZ8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -20781,6 +21492,21 @@
       {
         "label": "r/Genealogy",
         "url": "https://www.reddit.com/r/Genealogy/"
+      },
+      {
+        "label": "U.S. National Archives (NARA): Resources for Genealogists and Family Historians",
+        "url": "https://www.archives.gov/research/genealogy",
+        "level": "start"
+      },
+      {
+        "label": "Board for Certification of Genealogists: Ethics and Standards (Genealogical Proof Standard)",
+        "url": "https://bcgcertification.org/ethics-standards",
+        "level": "further"
+      },
+      {
+        "label": "National Genealogical Society / BCG (Laura DeGrazia, CG): Standards talk",
+        "url": "https://www.youtube.com/watch?v=H8cgO4JXm5o",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -20929,6 +21655,26 @@
       {
         "label": "r/heraldry",
         "url": "https://www.reddit.com/r/heraldry/"
+      },
+      {
+        "label": "The Heraldry Society: About Heraldry introductory guide",
+        "url": "https://www.theheraldrysociety.com/about-heraldry/",
+        "level": "start"
+      },
+      {
+        "label": "Arthur Charles Fox-Davies: A Complete Guide to Heraldry (Project Gutenberg)",
+        "url": "https://www.gutenberg.org/ebooks/41617",
+        "level": "further"
+      },
+      {
+        "label": "The Heraldry Society: Education and examination resources",
+        "url": "https://www.theheraldrysociety.com/education/",
+        "level": "further"
+      },
+      {
+        "label": "The Heraldry Society: Members' Arms showcase",
+        "url": "https://www.theheraldrysociety.com/members-arms/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21003,6 +21749,26 @@
       {
         "label": "High-Altitude Balloon (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/High-altitude_balloon"
+      },
+      {
+        "label": "Dave Akerman: High Altitude Ballooning, From The Ground Up guide",
+        "url": "https://www.daveakerman.com/?p=1732",
+        "level": "start"
+      },
+      {
+        "label": "UK High Altitude Society (UKHAS): Official wiki and beginner guides",
+        "url": "https://ukhas.org.uk/doku.php?id=start",
+        "level": "further"
+      },
+      {
+        "label": "Project Horus: radiosonde_auto_rx open-source tracking software",
+        "url": "https://github.com/projecthorus/radiosonde_auto_rx",
+        "level": "further"
+      },
+      {
+        "label": "Dave Akerman: Buzz — To 40km and beyond! flight report",
+        "url": "https://www.daveakerman.com/?p=108",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21151,6 +21917,26 @@
       {
         "label": "r/latin",
         "url": "https://www.reddit.com/r/latin/"
+      },
+      {
+        "label": "The Latin Library: Latin 101 grammar handouts",
+        "url": "https://www.thelatinlibrary.com/101/",
+        "level": "start"
+      },
+      {
+        "label": "LatinTutorial: Basic English Grammar for Learning Latin (Part I)",
+        "url": "https://www.youtube.com/watch?v=dKG68y2VC0Y",
+        "level": "start"
+      },
+      {
+        "label": "Dickinson College Commentaries: Annotated Latin and Ancient Greek texts",
+        "url": "https://dcc.dickinson.edu/",
+        "level": "further"
+      },
+      {
+        "label": "Latinitas Animi Causa (Andrew Morehouse): Classical vs. Ecclesiastical Latin Pronunciation",
+        "url": "https://www.youtube.com/watch?v=1TI20vXB1Mk",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21171,7 +21957,7 @@
       ],
       "starter": [
         "Browser pinned to Perseus Word Study Tool (or Logeion) plus a ruled notebook for paradigms",
-        "Free public-domain reader or graded PDF like early chapters of Familia Romana"
+        "Free public-domain Latin reader or grammar (e.g., Allen & Greenough on Dickinson College Commentaries or The Latin Library handouts) — note that Familia Romana is still copyrighted"
       ],
       "upgrade": [
         "Print copy of Lingua Latina per se Illustrata (Familia Romana) or Athenaze Book 1",
@@ -21225,6 +22011,21 @@
       {
         "label": "Spaced Repetition (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Spaced_repetition"
+      },
+      {
+        "label": "Paul Nation (Victoria University of Wellington): What do you need to know to learn a foreign language? (PDF)",
+        "url": "https://www.wgtn.ac.nz/lals/media/files/2015/february/foreign-language_1125.pdf",
+        "level": "start"
+      },
+      {
+        "label": "Anki: Official user manual and spaced-repetition documentation",
+        "url": "https://docs.ankiweb.net/",
+        "level": "further"
+      },
+      {
+        "label": "Stephen Krashen: Lecture on comprehensible input and language acquisition",
+        "url": "https://www.youtube.com/watch?v=NiTsduRreug",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21447,6 +22248,26 @@
       {
         "label": "r/AskHistorians",
         "url": "https://www.reddit.com/r/AskHistorians/"
+      },
+      {
+        "label": "U.S. Military Academy (West Point): Digital History Center campaign atlases",
+        "url": "https://dhc.westpoint.edu/atlases/",
+        "level": "start"
+      },
+      {
+        "label": "Bret Devereaux (UNC Chapel Hill): A Collection of Unmitigated Pedantry",
+        "url": "https://acoup.blog/",
+        "level": "further"
+      },
+      {
+        "label": "Bret Devereaux: Logistics, How Did They Do It? (Part I)",
+        "url": "https://acoup.blog/2022/07/15/collections-logistics-how-did-they-do-it-part-i-the-problem/",
+        "level": "advanced"
+      },
+      {
+        "label": "University of Oxford Classics (Roel Konijnendijk): Amateurism in Greek Warfare lecture",
+        "url": "https://www.youtube.com/watch?v=8eGjs-lLsGM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21519,8 +22340,24 @@
         "url": "https://en.wikipedia.org/wiki/Aarne%E2%80%93Thompson%E2%80%93Uther_Index"
       },
       {
-        "label": "Folklore Electronic Texts",
-        "url": "https://sites.pitt.edu/~dash/folktexts.html"
+        "label": "D. L. Ashliman (University of Pittsburgh): Folklore Electronic Texts archive",
+        "url": "https://sites.pitt.edu/~dash/folktexts.html",
+        "level": "further"
+      },
+      {
+        "label": "American Folklore Society: What Is Folklore? introductory guide",
+        "url": "https://americanfolkloresociety.org/resources/what-is-folklore/",
+        "level": "start"
+      },
+      {
+        "label": "Stith Thompson: Motif-Index of Folk-Literature, Vol. I (Internet Archive)",
+        "url": "https://archive.org/details/B-001-002-578",
+        "level": "advanced"
+      },
+      {
+        "label": "Harvard HeroesX (Gregory Nagy): Welcome to the Ancient Greek Hero",
+        "url": "https://www.youtube.com/watch?v=XeMwZxd62b0",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21589,12 +22426,28 @@
     ],
     "resources": [
       {
-        "label": "MIT OpenCourseWare",
-        "url": "https://ocw.mit.edu/"
+        "label": "MIT OpenCourseWare: Free online university course materials",
+        "url": "https://ocw.mit.edu/",
+        "level": "further"
       },
       {
         "label": "Class Central",
         "url": "https://www.classcentral.com/"
+      },
+      {
+        "label": "Barbara Oakley & Terrence Sejnowski (Coursera): Learning How to Learn course",
+        "url": "https://www.coursera.org/learn/learning-how-to-learn",
+        "level": "start"
+      },
+      {
+        "label": "Harvard University: CS50x open online course",
+        "url": "https://cs50.harvard.edu/x/",
+        "level": "further"
+      },
+      {
+        "label": "MIT OpenCourseWare (Patrick Winston): How to Speak lecture",
+        "url": "https://www.youtube.com/watch?v=Unzc731iCUY",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21656,7 +22509,7 @@
     "firstTenMinutes": [
       "Draft five non-yes/no starter prompts (e.g., 'Walk me through your childhood kitchen' or 'What vanished from this street?').",
       "Place your phone on a soft cloth near the speaker in a quiet room and record a 10-second level check.",
-      "Always start with verbal consent, the date, and names so future listeners have full context."
+      "Always start with informed verbal consent, the date, and names so future listeners have full context, and collect a signed release form or deed of gift before archiving or sharing publicly."
     ],
     "gear": [
       "Smartphone voice recorder"
@@ -21669,6 +22522,36 @@
       {
         "label": "Oral History (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Oral_history"
+      },
+      {
+        "label": "Baylor University Institute for Oral History: Introduction to Oral History Manual (PDF)",
+        "url": "https://library.web.baylor.edu/sites/g/files/ecbvkj1806/files/2024-12/intro_manual_2016.pdf",
+        "level": "start"
+      },
+      {
+        "label": "StoryCorps: Great Questions List",
+        "url": "https://storycorps.org/participate/great-questions/",
+        "level": "start"
+      },
+      {
+        "label": "Oral History Association: Principles and Best Practices",
+        "url": "https://oralhistory.org/principles-and-best-practices-revised-2018/",
+        "level": "further"
+      },
+      {
+        "label": "Oral History Association: Independent Practitioners' Toolkit (PDF)",
+        "url": "https://oralhistory.org/wp-content/uploads/2021/10/Independent_Practitioners_Toolkit_for_Oral_Historians_2020-2021.pdf",
+        "level": "further"
+      },
+      {
+        "label": "Oral History Association: The Oral History Review Journal",
+        "url": "https://oralhistory.org/publications/oral-history-review/",
+        "level": "advanced"
+      },
+      {
+        "label": "Oral History Society: Narrating the Nation Archive Feature",
+        "url": "https://ohs.org.uk/general-interest/narrating-the-nation-a-polyphonic-archive/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21728,7 +22611,7 @@
     ],
     "summary": "Treat historical cursive—secretary hand, copperplate, or old parish registers—like a visual cipher: spot repeatable letter shapes, expand common scribal abbreviations, and transcribe wills, letters, or ship logs line by line.",
     "firstTenMinutes": [
-      "Open the UK National Archives free Palaeography tutorial and select a Beginner document.",
+      "Open the UK National Archives 'Reading old documents' page (its older Palaeography tutorial is now hosted on the UK Government Web Archive) or Cambridge's English Handwriting 1500–1700 course and select a Beginner document.",
       "Build a quick mini-alphabet of 5 odd letters (like the long 's' or secretary 'e') straight from that page.",
       "Transcribe two lines before toggling the answer key to verify your guesses."
     ],
@@ -21737,12 +22620,33 @@
     ],
     "resources": [
       {
-        "label": "National Archives: Reading Old Documents",
-        "url": "https://www.nationalarchives.gov.uk/help-with-your-research/reading-old-documents/"
+        "label": "The National Archives: Reading Old Documents",
+        "url": "https://www.nationalarchives.gov.uk/help-with-your-research/reading-old-documents/",
+        "level": "further"
       },
       {
         "label": "Palaeography (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Palaeography"
+      },
+      {
+        "label": "University of Cambridge: English Handwriting 1500–1700 Online Course Lessons",
+        "url": "https://www.english.cam.ac.uk/ceres/ehoc/lessons.html",
+        "level": "start"
+      },
+      {
+        "label": "University of Cambridge: English Handwriting Alphabets Reference",
+        "url": "https://www.english.cam.ac.uk/ceres/ehoc/alphabets.html",
+        "level": "further"
+      },
+      {
+        "label": "University of Cambridge: Dating and Describing Historical Hands",
+        "url": "https://www.english.cam.ac.uk/ceres/ehoc/datdescr.html",
+        "level": "advanced"
+      },
+      {
+        "label": "University of Cambridge: Sample Semi-Diplomatic Transcriptions",
+        "url": "https://www.english.cam.ac.uk/ceres/ehoc/samples.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21819,6 +22723,36 @@
       {
         "label": "r/radioastronomy",
         "url": "https://www.reddit.com/r/radioastronomy/"
+      },
+      {
+        "label": "Society of Amateur Radio Astronomers: Beginner's Tab",
+        "url": "https://www.radio-astronomy.org/node/248",
+        "level": "start"
+      },
+      {
+        "label": "Society of Amateur Radio Astronomers: Introduction to Radio Astronomy",
+        "url": "https://www.radio-astronomy.org/node/240",
+        "level": "start"
+      },
+      {
+        "label": "NRAO (Condon & Ransom): Essential Radio Astronomy Textbook",
+        "url": "https://www.cv.nrao.edu/~sransom/web/xxx.html",
+        "level": "further"
+      },
+      {
+        "label": "Society of Amateur Radio Astronomers: Hydrogen Line Galaxy Observation Tutorial (PDF)",
+        "url": "https://www.radio-astronomy.org/pdf/hydrogen%20line%20galaxy%20observation%20tutorial.pdf",
+        "level": "further"
+      },
+      {
+        "label": "Astropeiler Stockert e.V.: Observations with the 25-m Radio Telescope",
+        "url": "https://www.astropeiler.de/en/beobachtungen-mit-dem-25-meter-spiegel/",
+        "level": "advanced"
+      },
+      {
+        "label": "Society of Amateur Radio Astronomers: Journal Article Index (1983–2021)",
+        "url": "https://www.radio-astronomy.org/node/209",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -21875,7 +22809,7 @@
     ],
     "summary": "Pick up classic phonetic pen-and-paper shorthand like Gregg or Pitman so fast curved strokes replace slow longhand letters—handy for private journaling, fast meeting notes, and rhythmic daily pen drills.",
     "firstTenMinutes": [
-      "Open the free Gregg Shorthand Simplified online archive and skim Lesson 1's basic vowel and consonant curves.",
+      "Open the free Gregg Shorthand online archive (which primarily hosts the 1929 Anniversary Manual PDF, plus Simplified overview and brief-form pages) and skim Lesson 1's basic vowel and consonant curves.",
       "Copy the first 10 common brief forms (I, the, and, in, to) five times smoothly on lined paper.",
       "Write one short sentence phonetically, ignoring silent letters like the 'k' in 'know'."
     ],
@@ -21884,12 +22818,38 @@
     ],
     "resources": [
       {
-        "label": "Gregg Shorthand Archive",
-        "url": "https://greggshorthand.github.io/"
+        "label": "Gregg Shorthand Archive: Anniversary & Historic Manuals",
+        "url": "https://greggshorthand.github.io/",
+        "level": "further"
       },
       {
         "label": "r/shorthand",
         "url": "https://www.reddit.com/r/shorthand/"
+      },
+      {
+        "label": "Let's Love Teeline Together: Beginner's Series",
+        "url": "https://www.letsloveteelinetogether.com/lltt-beginners-series",
+        "level": "start"
+      },
+      {
+        "label": "Gregg Shorthand Archive: Anniversary Edition Manual (PDF)",
+        "url": "https://greggshorthand.github.io/Annivman.pdf",
+        "level": "start"
+      },
+      {
+        "label": "Frederick O'Brien: teeline.online Interactive Practice",
+        "url": "https://teeline.online/",
+        "level": "further"
+      },
+      {
+        "label": "Gregg Shorthand Archive: Martin Dupraw's NSRA Speed Contest Notes",
+        "url": "https://greggshorthand.github.io/repnotb3.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Gregg Shorthand Archive: Judge's Charge to the Jury Reporting Specimen",
+        "url": "https://greggshorthand.github.io/jc.html",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -22032,12 +22992,42 @@
     ],
     "resources": [
       {
-        "label": "NASA Missions",
+        "label": "NASA: Missions",
         "url": "https://www.nasa.gov/missions/"
       },
       {
         "label": "r/spaceflight",
         "url": "https://www.reddit.com/r/spaceflight/"
+      },
+      {
+        "label": "NASA/JPL: Basics of Space Flight Course",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+        "level": "start"
+      },
+      {
+        "label": "NASA/JPL: Gravity & Mechanics (Basics of Space Flight Ch. 3)",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/",
+        "level": "start"
+      },
+      {
+        "label": "Next Spaceflight: Launch Schedule & Mission Tracker",
+        "url": "https://nextspaceflight.com/",
+        "level": "further"
+      },
+      {
+        "label": "NASA: Spot The Station Pass Tracker",
+        "url": "https://www.nasa.gov/spot-the-station/",
+        "level": "further"
+      },
+      {
+        "label": "NASA/JPL: Deep Space Network Now Live Telemetry",
+        "url": "https://eyes.nasa.gov/apps/dsn-now/",
+        "level": "advanced"
+      },
+      {
+        "label": "NASA/JPL: Eyes on the Solar System 3D Trajectory Viewer",
+        "url": "https://eyes.nasa.gov/apps/solar-system/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -22699,6 +23689,21 @@
       {
         "label": "r/commonplacebook",
         "url": "https://www.reddit.com/r/commonplacebook/"
+      },
+      {
+        "label": "Ryan Holiday: The Notecard System Guide",
+        "url": "https://ryanholiday.net/the-notecard-system-the-key-for-remembering-organizing-and-using-everything-you-read/",
+        "level": "start"
+      },
+      {
+        "label": "Yale University Library: (Not) Reading in Early Modern England Exhibition",
+        "url": "https://onlineexhibits.library.yale.edu/s/not-reading/page/home",
+        "level": "further"
+      },
+      {
+        "label": "Yale University Library: Historical Commonplace Books Exhibition Page",
+        "url": "https://onlineexhibits.library.yale.edu/s/not-reading/page/commonplace-book",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -23110,6 +24115,21 @@
       {
         "label": "SCORE Mentoring",
         "url": "https://www.score.org/"
+      },
+      {
+        "label": "MENTOR: Elements of Effective Practice for Mentoring",
+        "url": "https://mentoring.org/resource/elements-of-effective-practice-for-mentoring/",
+        "level": "start"
+      },
+      {
+        "label": "MENTOR: Mentoring Resource Library",
+        "url": "https://mentoring.org/resource-library/",
+        "level": "further"
+      },
+      {
+        "label": "The Chronicle of Evidence-Based Mentoring: Research & Practice",
+        "url": "https://www.evidencebasedmentoring.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -23176,12 +24196,33 @@
     ],
     "resources": [
       {
-        "label": "Stanford Encyclopedia of Philosophy",
-        "url": "https://plato.stanford.edu/"
+        "label": "Stanford Encyclopedia of Philosophy: Peer-Reviewed Reference",
+        "url": "https://plato.stanford.edu/",
+        "level": "further"
       },
       {
         "label": "r/philosophy",
         "url": "https://www.reddit.com/r/philosophy/"
+      },
+      {
+        "label": "CrashCourse: What is Philosophy? (#1)",
+        "url": "https://www.youtube.com/watch?v=1A_CAkYt3GY",
+        "level": "start"
+      },
+      {
+        "label": "Jim Pryor (NYU): Guidelines on Reading Philosophy",
+        "url": "https://www.jimpryor.net/teaching/guidelines/reading.html",
+        "level": "start"
+      },
+      {
+        "label": "Internet Encyclopedia of Philosophy: Peer-Reviewed Articles",
+        "url": "https://iep.utm.edu/",
+        "level": "further"
+      },
+      {
+        "label": "Open Yale Courses: Philosophy and the Science of Human Nature (PHIL 181)",
+        "url": "https://oyc.yale.edu/philosophy/phil-181",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -23427,6 +24468,26 @@
       {
         "label": "The StoryGraph",
         "url": "https://thestorygraph.com/"
+      },
+      {
+        "label": "Farnam Street: Summary of Mortimer Adler's How to Read a Book",
+        "url": "https://fs.blog/how-to-read-a-book/",
+        "level": "start"
+      },
+      {
+        "label": "Literary Hub: Books, Essays & Criticism",
+        "url": "https://lithub.com/",
+        "level": "further"
+      },
+      {
+        "label": "The New York Review of Books: Long-Form Criticism",
+        "url": "https://www.nybooks.com/",
+        "level": "advanced"
+      },
+      {
+        "label": "Open Yale Courses: Introduction to Theory of Literature (ENGL 300)",
+        "url": "https://oyc.yale.edu/english/engl-300",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -23737,6 +24798,21 @@
       {
         "label": "Tutor (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Tutor"
+      },
+      {
+        "label": "Open Oregon Educational Resources: Tutor Handbook",
+        "url": "https://openoregon.pressbooks.pub/tutorhandbook/",
+        "level": "start"
+      },
+      {
+        "label": "Reading Partners: Volunteer Literacy Program Hub",
+        "url": "https://readingpartners.org/",
+        "level": "further"
+      },
+      {
+        "label": "TED (Sal Khan): Let's Teach for Mastery — Not Test Scores",
+        "url": "https://www.ted.com/talks/sal_khan_let_s_teach_for_mastery_not_test_scores",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -25928,6 +27004,21 @@
       {
         "label": "Food history (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Food_history"
+      },
+      {
+        "label": "Tasting History with Max Miller: Historical Recipes Archive",
+        "url": "https://www.tastinghistory.com/recipes",
+        "level": "start"
+      },
+      {
+        "label": "Oxford Food Symposium: Kitchen Table Archive",
+        "url": "https://www.oxfordsymposium.org.uk/kitchen-table/",
+        "level": "further"
+      },
+      {
+        "label": "Oxford Food Symposium: Annual Symposiums & Scholarship",
+        "url": "https://www.oxfordsymposium.org.uk/symposiums/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -29462,6 +30553,26 @@
       {
         "label": "r/Antiques",
         "url": "https://www.reddit.com/r/Antiques/"
+      },
+      {
+        "label": "BADA: Buying and Selling Antiques Advice",
+        "url": "https://www.bada.org/advice/buying-and-selling-antiques",
+        "level": "start"
+      },
+      {
+        "label": "LAPADA: Collectors' Guides Archive",
+        "url": "https://lapada.org/guides/",
+        "level": "start"
+      },
+      {
+        "label": "BADA: Care of Antiques Guide",
+        "url": "https://www.bada.org/advice/care-antiques",
+        "level": "further"
+      },
+      {
+        "label": "Victoria and Albert Museum: Explore the Collections",
+        "url": "https://www.vam.ac.uk/collections",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -29486,7 +30597,7 @@
         "Camera phone for recording maker's marks"
       ],
       "upgrade": [
-        "365nm UV torch for uranium glass and repairs",
+        "365nm UV torch for uranium glass and repairs (never shine into eyes; wear UV400 safety glasses for prolonged use)",
         "Category-specific reference monographs",
         "Archival catalog notebook"
       ]
@@ -29699,6 +30810,31 @@
       {
         "label": "r/Banknotes",
         "url": "https://www.reddit.com/r/Banknotes/"
+      },
+      {
+        "label": "International Bank Note Society: Introduction to Banknotes and Banknote Collecting",
+        "url": "https://www.theibns.org/joomla/index.php?option=com_content&view=article&id=682",
+        "level": "start"
+      },
+      {
+        "label": "International Bank Note Society: Grading Standards",
+        "url": "https://www.theibns.org/joomla/index.php?option=com_content&view=article&id=4&Itemid=25",
+        "level": "further"
+      },
+      {
+        "label": "PMG: Paper Money Grading Scale",
+        "url": "https://www.pmgnotes.com/paper-money-grading/grading-scale/",
+        "level": "further"
+      },
+      {
+        "label": "International Bank Note Society: Banknote of 2025 Nominations Showcase",
+        "url": "https://www.theibns.org/joomla/index.php?option=com_content&view=article&id=978%3Abanknote-of-2025-nominations&catid=39%3Abanknote-of-2025&Itemid=51",
+        "level": "advanced"
+      },
+      {
+        "label": "Bank of England: Bank of England Museum",
+        "url": "https://www.bankofengland.co.uk/museum",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -29723,9 +30859,9 @@
         "Small flat binder"
       ],
       "upgrade": [
-        "365nm UV lamp for fluorescence security features",
-        "Cotton archival gloves",
-        "Standard Catalog of World Paper Money reference"
+        "365nm UV lamp for fluorescence security features (never shine into eyes; wear UV400 eye protection for extended use)",
+        "Clean, dry bare hands (no lotions) — avoid cotton gloves for paper notes, as they reduce dexterity and can snag or transfer dirt",
+        "Reference catalog (such as the online Numista catalogue or used editions of the Standard Catalog of World Paper Money, whose print updates ended around 2019)"
       ]
     },
     "typicalWeek": "30–45m cataloging new notes, inspecting security threads, and reading monetary history",
@@ -29777,6 +30913,31 @@
       {
         "label": "r/bookclub",
         "url": "https://www.reddit.com/r/bookclub/"
+      },
+      {
+        "label": "ReadingGroupGuides.com: Starting a Book Group Guide",
+        "url": "https://www.readinggroupguides.com/starting-a-book-group",
+        "level": "start"
+      },
+      {
+        "label": "ReadingGroupGuides.com: Discussion Guides Library",
+        "url": "https://www.readinggroupguides.com/guides",
+        "level": "further"
+      },
+      {
+        "label": "The Booker Prizes: Official Reading Guides",
+        "url": "https://thebookerprizes.com/features/reading-guides",
+        "level": "further"
+      },
+      {
+        "label": "Great Books Foundation: The Shared Inquiry Discussion Method",
+        "url": "https://www.greatbooks.org/nonprofit-organization/what-is-shared-inquiry/",
+        "level": "advanced"
+      },
+      {
+        "label": "BBC Radio 4: A Good Read Book Discussion Programme",
+        "url": "https://www.bbc.co.uk/programmes/b006v8jn",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -29931,6 +31092,21 @@
       {
         "label": "r/spotted",
         "url": "https://www.reddit.com/r/spotted/"
+      },
+      {
+        "label": "PetaPixel: The Automotive Photography Survival Guide",
+        "url": "https://petapixel.com/2024/10/16/the-automotive-photography-survival-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Hagerty Media: Car Profiles & Automotive History",
+        "url": "https://www.hagerty.com/media/car-profiles/",
+        "level": "further"
+      },
+      {
+        "label": "Pebble Beach Concours d'Elegance: History & Traditions Showcase",
+        "url": "https://www.pebblebeachconcours.net/history-traditions/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -30246,12 +31422,33 @@
     ],
     "resources": [
       {
-        "label": "Numista",
-        "url": "https://en.numista.com/"
+        "label": "Numista: Collaborative Coin Catalogue & Community",
+        "url": "https://en.numista.com/",
+        "level": "further"
       },
       {
         "label": "r/coins",
         "url": "https://www.reddit.com/r/coins/"
+      },
+      {
+        "label": "American Numismatic Association: 10 Rules of Coin Collecting",
+        "url": "https://www.money.org/ten-rules/",
+        "level": "start"
+      },
+      {
+        "label": "American Numismatic Association: Education Hub",
+        "url": "https://www.money.org/education/",
+        "level": "start"
+      },
+      {
+        "label": "NGC: Coin Grading Scale (1–70)",
+        "url": "https://www.ngccoin.com/coin-grading/grading-scale/",
+        "level": "further"
+      },
+      {
+        "label": "American Numismatic Association: Expert Numismatic Videos",
+        "url": "https://www.money.org/videos/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -30278,7 +31475,7 @@
       ],
       "upgrade": [
         "0.01g pocket digital scale for authenticity checks",
-        "Reference catalog (Red Book, Krause, or Numista Plus)",
+        "Reference catalog (Red Book, the free Numista catalogue, or older editions of Krause's Standard Catalog of World Coins, whose regular print editions stopped around 2019–2020)",
         "Compact desiccated storage box"
       ]
     },
@@ -31284,12 +32481,33 @@
     ],
     "resources": [
       {
-        "label": "David Rumsey Map Collection",
-        "url": "https://www.davidrumsey.com/"
+        "label": "David Rumsey Map Collection: Historical Map Archive",
+        "url": "https://www.davidrumsey.com/",
+        "level": "further"
       },
       {
         "label": "r/oldmaps",
         "url": "https://www.reddit.com/r/oldmaps/"
+      },
+      {
+        "label": "International Map Collectors' Society: Guide to Collecting Maps",
+        "url": "https://www.imcos.org/about-us/collecting/",
+        "level": "start"
+      },
+      {
+        "label": "International Map Collectors' Society: IMCoS Journal",
+        "url": "https://www.imcos.org/journals/",
+        "level": "further"
+      },
+      {
+        "label": "NEDCC: Preservation Leaflet 4.1 — Storage & Handling for Paper Artifacts",
+        "url": "https://www.nedcc.org/free-resources/preservation-leaflets/4.-storage-and-handling/4.1-storage-methods-and-handling-practices",
+        "level": "advanced"
+      },
+      {
+        "label": "International Map Collectors' Society: Awards in Cartographic Scholarship",
+        "url": "https://www.imcos.org/about-us/awards/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -31369,6 +32587,26 @@
       {
         "label": "r/Militariacollecting",
         "url": "https://www.reddit.com/r/Militariacollecting/"
+      },
+      {
+        "label": "Orders & Medals Society of America: Research Introduction",
+        "url": "https://www.omsa.org/research-introduction/",
+        "level": "start"
+      },
+      {
+        "label": "Orders & Medals Society of America: British Medal Rolls Guide",
+        "url": "https://www.omsa.org/british-medal-rolls/",
+        "level": "further"
+      },
+      {
+        "label": "Orders & Medals Society of America: Illustrated Guide to US Military Ribbons (PDF)",
+        "url": "https://www.omsa.org/wp-content/uploads/2025/06/Illustrated-Guide-United-States-Military-Specification-MIL-DTL-11589-Ribbons-August-2024.pdf",
+        "level": "further"
+      },
+      {
+        "label": "Orders & Medals Society of America: Example British Medal Research Articles",
+        "url": "https://www.omsa.org/example-british-medal-research-articles/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -31448,6 +32686,36 @@
       {
         "label": "r/Minerals",
         "url": "https://www.reddit.com/r/Minerals/"
+      },
+      {
+        "label": "Natural History Museum (London): Rocks and Minerals Guide",
+        "url": "https://www.nhm.ac.uk/discover/rocks-and-minerals.html",
+        "level": "start"
+      },
+      {
+        "label": "Geology.com: Mineral Properties, Photos & Descriptions",
+        "url": "https://geology.com/minerals/",
+        "level": "start"
+      },
+      {
+        "label": "Geology.com: Crystal Habits and Forms of Minerals",
+        "url": "https://geology.com/minerals/crystal-habit/",
+        "level": "further"
+      },
+      {
+        "label": "The Mineralogical Record: Specimen Collecting Magazine",
+        "url": "https://mineralogicalrecord.com/",
+        "level": "further"
+      },
+      {
+        "label": "Natural History Museum (London): Mineralogy Collections",
+        "url": "https://www.nhm.ac.uk/our-science/services/collections/mineralogy.html",
+        "level": "advanced"
+      },
+      {
+        "label": "Tucson Gem & Mineral Society: Annual Show Showcase",
+        "url": "https://www.tgms.org/show",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -31472,7 +32740,7 @@
         "Printed acid-free locality tags"
       ],
       "upgrade": [
-        "Filtered 365nm long-wave UV flashlight",
+        "Filtered 365nm long-wave UV flashlight (with UV400/polycarbonate safety glasses; never shine into eyes)",
         "Small acrylic risers and directional shelf LED",
         "Regional mineral-show budget"
       ]
@@ -31480,7 +32748,7 @@
     "typicalWeek": "30m cataloging localities, inspecting faces under loupe/UV light, and checking show calendars",
     "firstMilestone": "Assemble 6 labeled specimens representing six different crystal habits (cubic, hexagonal, bladed, druzy, etc.)",
     "nextSteps": [
-      "Week 2: Learn which minerals are light-sensitive (e.g., amethyst, realgar, pink fluorite) or water-soluble (halite, selenite).",
+      "Week 2: Learn which minerals are light-sensitive (e.g., amethyst, realgar, pink fluorite), toxic (e.g., realgar contains arsenic and breaks down into powdery pararealgar in light—keep enclosed, avoid dust, and wash hands after handling), or water-soluble (halite, selenite).",
       "Week 3: Visit a local gem and mineral show to compare natural terminations against repaired or synthetic pieces.",
       "Week 4: Record seller, date, chemical formula, and exact mine/locality in a permanent specimen catalog."
     ]
@@ -31684,6 +32952,26 @@
       {
         "label": "r/MuseumPros",
         "url": "https://www.reddit.com/r/MuseumPros/"
+      },
+      {
+        "label": "Tate: A Guide to Slow Looking",
+        "url": "https://www.tate.org.uk/art/guide-slow-looking",
+        "level": "start"
+      },
+      {
+        "label": "Victoria and Albert Museum: Audio Guide",
+        "url": "https://www.vam.ac.uk/audioguide/",
+        "level": "further"
+      },
+      {
+        "label": "Getty: Education Resources",
+        "url": "https://www.getty.edu/education/",
+        "level": "further"
+      },
+      {
+        "label": "Getty: Conservation Institute",
+        "url": "https://www.getty.edu/conservation-institute/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -32002,6 +33290,31 @@
       {
         "label": "r/postcards",
         "url": "https://www.reddit.com/r/postcards/"
+      },
+      {
+        "label": "Postcrossing: About the Global Postcard Exchange",
+        "url": "https://www.postcrossing.com/about",
+        "level": "start"
+      },
+      {
+        "label": "The Ephemera Society (UK): Exploring Ephemera",
+        "url": "https://ephemera-society.org.uk/resources/exploring-ephemera/",
+        "level": "start"
+      },
+      {
+        "label": "Postcard History: Collector Articles & Research Magazine",
+        "url": "https://postcardhistory.net/",
+        "level": "further"
+      },
+      {
+        "label": "Newberry Library: Postcard Collections",
+        "url": "https://www.newberry.org/collection/subjects/postcards",
+        "level": "advanced"
+      },
+      {
+        "label": "University of Oxford (Digital Bodleian): Ephemera Collection",
+        "url": "https://digital.bodleian.ox.ac.uk/collections/ephemera/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -32160,6 +33473,36 @@
       {
         "label": "r/BookCollecting",
         "url": "https://www.reddit.com/r/BookCollecting/"
+      },
+      {
+        "label": "Bauman Rare Books: Rare Books 101 Guide Series",
+        "url": "https://www.baumanrarebooks.com/blog/category/rarebooks101/",
+        "level": "start"
+      },
+      {
+        "label": "Bauman Rare Books: Rare Books 101 — Caring for Your Rare Books",
+        "url": "https://www.baumanrarebooks.com/blog/rare-books-part-ii/",
+        "level": "start"
+      },
+      {
+        "label": "Rare Book School (University of Virginia): Course Catalog",
+        "url": "https://rarebookschool.org/course-catalog/",
+        "level": "further"
+      },
+      {
+        "label": "ACRL Rare Books & Manuscripts Section: Guidelines & Standards",
+        "url": "https://rbms.info/standards/",
+        "level": "further"
+      },
+      {
+        "label": "The Grolier Club: Highlights of the Collection",
+        "url": "https://www.grolierclub.org/Default.aspx?p=dynamicmodule&pageid=384897&ssid=322518&vnf=1",
+        "level": "advanced"
+      },
+      {
+        "label": "University of Oxford (Digital Bodleian): Incunabula and Blockbooks",
+        "url": "https://digital.bodleian.ox.ac.uk/collections/incunabula/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -32543,6 +33886,31 @@
       {
         "label": "r/philately",
         "url": "https://www.reddit.com/r/philately/"
+      },
+      {
+        "label": "Association of British Philatelic Societies: Getting Started guide to stamp collecting",
+        "url": "https://www.abps.org.uk/learn/",
+        "level": "start"
+      },
+      {
+        "label": "StampWorld: free online world stamp catalogue",
+        "url": "https://www.stampworld.com/en/",
+        "level": "further"
+      },
+      {
+        "label": "Royal Philatelic Society London: John Sacher Library and research collections",
+        "url": "https://home.rpsl.org.uk/collections/library/",
+        "level": "further"
+      },
+      {
+        "label": "Fédération Internationale de Philatélie: Grand Prix Club (top world exhibition winners)",
+        "url": "https://grandprixclub.f-i-p.ch/",
+        "level": "advanced"
+      },
+      {
+        "label": "Association of British Philatelic Societies: competitive online philatelic exhibits",
+        "url": "https://www.abps.org.uk/competitions/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -32568,7 +33936,7 @@
       ],
       "upgrade": [
         "Plastic perforation gauge",
-        "Watermark detection fluid & black tray",
+        "Watermark detection fluid (prefer non-toxic, non-flammable fluid; heptane-based fluids are highly flammable and require ventilation away from flames) & black tray",
         "Specialized regional catalog (Scott, Stanley Gibbons, or Michel)"
       ]
     },
@@ -32781,6 +34149,31 @@
       {
         "label": "r/trains",
         "url": "https://www.reddit.com/r/trains/"
+      },
+      {
+        "label": "Trains Magazine: Railfanning guides and overview",
+        "url": "https://www.trains.com/railfanning/",
+        "level": "start"
+      },
+      {
+        "label": "Trains Magazine: ABCs of Railroading primer",
+        "url": "https://www.trains.com/trn/train-basics/abcs-of-railroading/",
+        "level": "start"
+      },
+      {
+        "label": "Realtime Trains: live UK timetable and detailed workings tracker",
+        "url": "https://www.realtimetrains.co.uk/",
+        "level": "further"
+      },
+      {
+        "label": "Railway Signs and Signals of Great Britain: illustrated signalling reference",
+        "url": "https://www.railsigns.uk/",
+        "level": "further"
+      },
+      {
+        "label": "OpenTrainTimes: live UK signalling track diagrams",
+        "url": "https://www.opentraintimes.com/maps",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -32805,7 +34198,7 @@
         "Weatherproof layer for breezy platforms"
       ],
       "upgrade": [
-        "Compact 8× binoculars for far freight headcodes",
+        "Compact 8× binoculars for distant locomotive numbers, unit codes, liveries, and signal aspects",
         "Printed regional spotting fleet book",
         "Rail scanner (check local laws before using)"
       ]
@@ -33249,12 +34642,38 @@
     ],
     "resources": [
       {
-        "label": "UNESCO World Heritage List",
-        "url": "https://whc.unesco.org/en/list/"
+        "label": "UNESCO World Heritage Centre: official World Heritage List and interactive map",
+        "url": "https://whc.unesco.org/en/list/",
+        "level": "further"
       },
       {
         "label": "r/travel",
         "url": "https://www.reddit.com/r/travel/"
+      },
+      {
+        "label": "UNESCO World Heritage Centre: World Heritage Convention overview",
+        "url": "https://whc.unesco.org/en/about/",
+        "level": "start"
+      },
+      {
+        "label": "UNESCO World Heritage Centre: The Criteria for Selection (i–x)",
+        "url": "https://whc.unesco.org/en/criteria/",
+        "level": "start"
+      },
+      {
+        "label": "UNESCO World Heritage Centre: resource manuals and publications",
+        "url": "https://whc.unesco.org/en/resourcemanuals/",
+        "level": "further"
+      },
+      {
+        "label": "UNESCO World Heritage Centre: Operational Guidelines for implementing the Convention",
+        "url": "https://whc.unesco.org/en/guidelines/",
+        "level": "advanced"
+      },
+      {
+        "label": "UNESCO World Heritage Centre: List of World Heritage in Danger",
+        "url": "https://whc.unesco.org/en/danger/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -40944,7 +42363,7 @@
     ],
     "summary": "Unlike listen-only WebSDR radio monitoring, amateur (ham) radio lets licensed operators transmit two-way voice, digital modes, and Morse code over local repeaters, satellites, or worldwide HF skywaves. Join a local club, pass an entry-level exam, and build simple wire antennas.",
     "firstTenMinutes": [
-      "Look up your country's entry-level amateur radio license (e.g., Technician, Foundation, or HAREC) and sample quiz.",
+      "Look up your country's starter amateur radio license (e.g., US Technician, UK Foundation, or CEPT full HAREC in single-tier countries like Ireland) and sample quiz.",
       "Listen—transmit only after licensed!—on WebSDR or a local repeater streaming feed to hear ham etiquette.",
       "Find a nearby radio club; members routinely lend handheld radios and run free exam-prep nights."
     ],
@@ -40955,12 +42374,42 @@
     ],
     "resources": [
       {
-        "label": "ARRL (Amateur Radio)",
+        "label": "ARRL: national amateur radio association home page",
         "url": "https://www.arrl.org/"
       },
       {
         "label": "r/amateurradio",
         "url": "https://www.reddit.com/r/amateurradio/"
+      },
+      {
+        "label": "Radio Society of Great Britain: Getting Started in Amateur Radio",
+        "url": "https://rsgb.org/main/get-started-in-amateur-radio/",
+        "level": "start"
+      },
+      {
+        "label": "ARRL: Getting Licensed guide",
+        "url": "https://www.arrl.org/getting-licensed",
+        "level": "start"
+      },
+      {
+        "label": "HamStudy.org: free spaced-repetition license study tools",
+        "url": "https://hamstudy.org/",
+        "level": "further"
+      },
+      {
+        "label": "ARRL: Operating Specialties overview",
+        "url": "https://www.arrl.org/operating-specialties",
+        "level": "further"
+      },
+      {
+        "label": "ARRL: DXCC (DX Century Club) worldwide operating award program",
+        "url": "https://www.arrl.org/dxcc",
+        "level": "advanced"
+      },
+      {
+        "label": "ARRL: Contest Calendar for competitive operating",
+        "url": "https://www.arrl.org/contest-calendar",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -42309,12 +43758,42 @@
     ],
     "resources": [
       {
-        "label": "National Association of Rocketry",
+        "label": "National Association of Rocketry: official organisation home page",
         "url": "https://www.nar.org/"
       },
       {
-        "label": "OpenRocket Simulator",
+        "label": "OpenRocket Simulator: free rocket design and flight simulator home page",
         "url": "https://openrocket.info/"
+      },
+      {
+        "label": "National Association of Rocketry: The Sport Rocketry Hobby introduction",
+        "url": "https://www.nar.org/TheSportRocketryHobby",
+        "level": "start"
+      },
+      {
+        "label": "National Association of Rocketry: Model Rocket Safety Code",
+        "url": "https://www.nar.org/content.aspx?page_id=22&club_id=114127&module_id=669234",
+        "level": "start"
+      },
+      {
+        "label": "OpenRocket: official tutorials",
+        "url": "https://openrocket.info/tutorials/",
+        "level": "further"
+      },
+      {
+        "label": "OpenRocket: official user guide documentation",
+        "url": "https://openrocket.readthedocs.io/en/latest/",
+        "level": "further"
+      },
+      {
+        "label": "National Association of Rocketry: High Power Rocketry Certification (Levels 1–3)",
+        "url": "https://www.nar.org/HPRCertification",
+        "level": "advanced"
+      },
+      {
+        "label": "BPS.Space (Joe Barnard): Build Signal R2 thrust-vector-controlled rocket manual and tuning guide",
+        "url": "https://bps.space/pages/build-signal-r2",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44947,6 +46426,36 @@
       {
         "label": "r/antscanada",
         "url": "https://www.reddit.com/r/antscanada/"
+      },
+      {
+        "label": "AntsCanada: Starting Your Ant Colony guide",
+        "url": "https://www.antscanada.com/pages/starting-your-ant-colony",
+        "level": "start"
+      },
+      {
+        "label": "AntsCanada: How to Do a Test Tube Setup for New Queen Ants (Tutorial #35)",
+        "url": "https://www.youtube.com/watch?v=HfzUILyCz8o",
+        "level": "start"
+      },
+      {
+        "label": "Formiculture: Ant Keeping Guide for Beginners",
+        "url": "https://www.formiculture.com/forum/36-ant-keeping-guide-for-beginners/",
+        "level": "further"
+      },
+      {
+        "label": "Formiculture: species care sheets forum",
+        "url": "https://www.formiculture.com/forum/27-ant-care-sheets/",
+        "level": "further"
+      },
+      {
+        "label": "Formiculture: long-term Ant Keeping Journals",
+        "url": "https://www.formiculture.com/forum/13-ant-keeping-journals/",
+        "level": "advanced"
+      },
+      {
+        "label": "AntsCanada: How to Make Your Own Formicarium (Tutorial #30)",
+        "url": "https://www.youtube.com/watch?v=5zs8RRsF9TM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -45182,12 +46691,37 @@
     ],
     "resources": [
       {
-        "label": "Bat Conservation Trust",
+        "label": "Bat Conservation Trust: official organisation home page",
         "url": "https://www.bats.org.uk/"
       },
       {
         "label": "Bat detector (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Bat_detector"
+      },
+      {
+        "label": "Bat Conservation Trust: guide to bat detectors",
+        "url": "https://www.bats.org.uk/about-bats/bat-detectors-1",
+        "level": "start"
+      },
+      {
+        "label": "Bat Conservation Trust: flight, food and echolocation",
+        "url": "https://www.bats.org.uk/about-bats/flight-food-and-echolocation-2",
+        "level": "start"
+      },
+      {
+        "label": "Bat Conservation Trust: National Bat Monitoring Programme getting started",
+        "url": "https://www.bats.org.uk/our-work/national-bat-monitoring-programme/getting-started",
+        "level": "further"
+      },
+      {
+        "label": "Bat Conservation Trust: NBMP field surveys overview",
+        "url": "https://www.bats.org.uk/our-work/national-bat-monitoring-programme/surveys",
+        "level": "further"
+      },
+      {
+        "label": "Bat Conservation Trust: British Bat Survey (BBatS) passive acoustic monitoring",
+        "url": "https://www.bats.org.uk/our-work/science-research/passive-acoustic-surveys/british-bat-survey",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -45211,7 +46745,7 @@
         "Borrowed heterodyne detector from a free local bat-trust or park ranger walk"
       ],
       "upgrade": [
-        "Entry-level handheld heterodyne detector (e.g., Batbox Baton or Magenta Bat4) with volume knob",
+        "Entry-level handheld detector such as Magenta Bat4 (heterodyne, tuneable) or Batbox Baton (frequency division, non-tuned)",
         "Phone audio recorder plugged into line-out to capture calls for slow-motion spectrogram ID"
       ]
     },
@@ -45807,12 +47341,37 @@
     ],
     "resources": [
       {
-        "label": "Butterfly Conservation",
+        "label": "Butterfly Conservation: official organisation home page",
         "url": "https://butterfly-conservation.org/"
       },
       {
         "label": "Lepidopterology (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Lepidopterology"
+      },
+      {
+        "label": "Monarch Watch: Rearing Monarchs beginner guide",
+        "url": "https://monarchwatch.org/rear/",
+        "level": "start"
+      },
+      {
+        "label": "Butterfly Conservation: Identify a butterfly guide",
+        "url": "https://butterfly-conservation.org/butterflies/identify-a-butterfly",
+        "level": "further"
+      },
+      {
+        "label": "Monarch Watch: Monarch Tagging Program",
+        "url": "https://monarchwatch.org/tagging/",
+        "level": "further"
+      },
+      {
+        "label": "Monarch Watch: Monarch Migration science overview",
+        "url": "https://monarchwatch.org/migration/",
+        "level": "advanced"
+      },
+      {
+        "label": "Butterfly Conservation: UK Butterfly Recorders' Meeting",
+        "url": "https://butterfly-conservation.org/butterflies/uk-butterfly-recorders-meeting",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -45958,8 +47517,33 @@
         "url": "https://en.wikipedia.org/wiki/Camera_trap"
       },
       {
-        "label": "Mammal Society",
+        "label": "Mammal Society: official organisation home page",
         "url": "https://www.mammal.org.uk/"
+      },
+      {
+        "label": "MammalWeb: Get Started with camera trapping",
+        "url": "https://www.mammalweb.org/en/get-started",
+        "level": "start"
+      },
+      {
+        "label": "Will Burrard-Lucas: Learn to Set Up a High-Quality Camera Trap",
+        "url": "https://willbl.com/learn/camera-trapping/",
+        "level": "start"
+      },
+      {
+        "label": "MammalWeb: animal ID and camera-trap guides",
+        "url": "https://www.mammalweb.org/en/learn-dropdown/learn",
+        "level": "further"
+      },
+      {
+        "label": "Will Burrard-Lucas: Camera Traps project archive",
+        "url": "https://blog.burrard-lucas.com/cat/projects/camera-traps/",
+        "level": "further"
+      },
+      {
+        "label": "Will Burrard-Lucas: African Black Panther camera-trap showcase",
+        "url": "https://willbl.com/african-black-panther/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48349,6 +49933,26 @@
       {
         "label": "r/herping",
         "url": "https://www.reddit.com/r/herping/"
+      },
+      {
+        "label": "Amphibian and Reptile Conservation: Amphibians & Reptiles species hub",
+        "url": "https://www.arc-trust.org/amphibians-reptiles/",
+        "level": "start"
+      },
+      {
+        "label": "Amphibian and Reptile Conservation: Amphibian and Reptile Survey Protocols",
+        "url": "https://www.arc-trust.org/our-work/surveys-monitoring/amphibian-and-reptile-survey-protocols/",
+        "level": "further"
+      },
+      {
+        "label": "Amphibian and Reptile Conservation: Herpetofauna Workers Meeting 2027",
+        "url": "https://www.arc-trust.org/news-events/events/herpetofauna-workers-meeting-2027/",
+        "level": "advanced"
+      },
+      {
+        "label": "Society for the Study of Amphibians and Reptiles: academic publications and conservation series",
+        "url": "https://ssarherps.org/publications/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48833,6 +50437,31 @@
       {
         "label": "r/isopods",
         "url": "https://www.reddit.com/r/isopods/"
+      },
+      {
+        "label": "Aquarimax Pets (Rus Wilson): Isopod Care complete guide",
+        "url": "https://www.aquarimax.com/isopod-care/",
+        "level": "start"
+      },
+      {
+        "label": "Aquarimax Pets (Rus Wilson): How to Keep Isopods (Real Isopod Hours)",
+        "url": "https://youtu.be/-FmHLIFHGDk",
+        "level": "start"
+      },
+      {
+        "label": "British Myriapod and Isopod Group: Finding woodlice field guide",
+        "url": "https://bmig.org.uk/page/collecting-woodlice",
+        "level": "further"
+      },
+      {
+        "label": "British Myriapod and Isopod Group: Identification resources",
+        "url": "https://bmig.org.uk/page/identification",
+        "level": "further"
+      },
+      {
+        "label": "British Myriapod and Isopod Group: Woodlouse and Waterlouse Recording Scheme",
+        "url": "https://bmig.org.uk/page/woodlice-waterlice-recording-scheme",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -49462,8 +51091,33 @@
         "url": "https://en.wikipedia.org/wiki/Moth_trap"
       },
       {
-        "label": "Butterfly Conservation — Moths",
+        "label": "Butterfly Conservation: Moths hub",
         "url": "https://butterfly-conservation.org/moths"
+      },
+      {
+        "label": "UKMoths: Top 20 Moths for Beginners",
+        "url": "https://www.ukmoths.org.uk/top-20/",
+        "level": "start"
+      },
+      {
+        "label": "Butterfly Conservation: Moth recording guide",
+        "url": "https://butterfly-conservation.org/moths/moth-recording",
+        "level": "further"
+      },
+      {
+        "label": "Garden Moth Scheme: citizen-science results and recording",
+        "url": "https://www.gardenmothscheme.org.uk/results",
+        "level": "further"
+      },
+      {
+        "label": "Butterfly Conservation: National Moth Recording Scheme",
+        "url": "https://butterfly-conservation.org/our-work/recording-and-monitoring/national-moth-recording-scheme",
+        "level": "advanced"
+      },
+      {
+        "label": "Butterfly Conservation: UK Moth Recorders' Meeting",
+        "url": "https://butterfly-conservation.org/moths/uk-moth-recorders-meeting",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -49697,6 +51351,36 @@
       {
         "label": "r/mycology",
         "url": "https://www.reddit.com/r/mycology/"
+      },
+      {
+        "label": "MushroomExpert (Michael Kuo): Studying Mushrooms field guide",
+        "url": "https://www.mushroomexpert.com/studying.html",
+        "level": "start"
+      },
+      {
+        "label": "First Nature: Fungi families picture gallery and ID guide",
+        "url": "https://www.first-nature.com/fungi/~id-guide.php",
+        "level": "start"
+      },
+      {
+        "label": "MushroomExpert (Michael Kuo): Key to Major Groups of Mushrooms",
+        "url": "https://www.mushroomexpert.com/major_groups.html",
+        "level": "further"
+      },
+      {
+        "label": "British Mycological Society: Identification resources",
+        "url": "https://www.britmycolsoc.org.uk/identification.html",
+        "level": "further"
+      },
+      {
+        "label": "MushroomExpert (Michael Kuo): Using a Microscope to Study Mushrooms",
+        "url": "https://www.mushroomexpert.com/microscope.html",
+        "level": "advanced"
+      },
+      {
+        "label": "First Nature: Microscopy of spores, hyphae, cystidia, and trama",
+        "url": "https://www.first-nature.com/fungi/~microscopy.php",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -49718,7 +51402,7 @@
         "10× jeweler's loupe, black/white cardstock for spore prints, mirror, and notebook (€5–15)"
       ],
       "upgrade": [
-        "Authoritative regional print key, local mycological-society foray membership, and basic KOH test kit"
+        "Authoritative regional print key, local mycological-society foray membership, and basic 3–10% KOH test kit (corrosive alkali: wear nitrile gloves and eye protection, store in plastic)"
       ]
     },
     "typicalWeek": "1× 60–90m autumn woodland foray + 15m overnight spore-print check",
@@ -49838,12 +51522,32 @@
     ],
     "resources": [
       {
-        "label": "Wild Wonder Foundation",
+        "label": "Wild Wonder Foundation: official organisation home page",
         "url": "https://wildwonder.org/"
       },
       {
         "label": "r/naturejournaling",
         "url": "https://www.reddit.com/r/naturejournaling/"
+      },
+      {
+        "label": "Wild Wonder Foundation: Your Quick Start Guide to Nature Journaling (free zine)",
+        "url": "https://www.wildwonder.org/store/p/nj-zine",
+        "level": "start"
+      },
+      {
+        "label": "Wild Wonder Foundation: Free Recorded Classes",
+        "url": "https://www.wildwonder.org/store/recorded-classes",
+        "level": "further"
+      },
+      {
+        "label": "Wild Wonder Foundation: Read a Nature Book reading list",
+        "url": "https://www.wildwonder.org/books",
+        "level": "further"
+      },
+      {
+        "label": "Wild Wonder Foundation: 2026 Wild Wonder Nature Journaling Conference",
+        "url": "https://www.wildwonder.org/wild-wonder-conference-2026",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50338,7 +52042,7 @@
       "biology",
       "family"
     ],
-    "summary": "Sweep a gentle figure-eight net through a calm park pond to fill a white tray with miniature freshwater predators and grazers — great diving beetles, damselfly nymphs, snails, and fairy-like daphnia. Biosecurity & safety: watch slippery steep banks, never dip near fast rivers, return every creature gently within 15 minutes, and rinse/dry nets between ponds to avoid spreading invasive weeds or amphibian fungus.",
+    "summary": "Sweep a gentle figure-eight net through a calm park pond to fill a white tray with miniature freshwater predators and grazers — great diving beetles, damselfly nymphs, snails, and fairy-like daphnia. Biosecurity & safety: watch slippery steep banks, never dip near fast rivers, wash hands thoroughly with soap afterward (pond water can carry harmful bacteria), return every creature gently within 15 minutes, and rinse/dry nets between ponds to avoid spreading invasive weeds or amphibian fungus.",
     "firstTenMinutes": [
       "Find a safe, gently sloped public dipping platform or park pond (many nature reserves even lend nets).",
       "Fill a shallow white tray with clear pond water first so tiny swimming shapes pop against white.",
@@ -50351,12 +52055,28 @@
     ],
     "resources": [
       {
-        "label": "Pond dipping — RSPB",
-        "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/pond-dipping"
+        "label": "RSPB: Pond dipping beginner guide",
+        "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/pond-dipping",
+        "level": "start"
       },
       {
-        "label": "Freshwater Habitats Trust",
+        "label": "Freshwater Habitats Trust: official organisation home page",
         "url": "https://freshwaterhabitats.org.uk/"
+      },
+      {
+        "label": "Freshwater Habitats Trust: Survey Methods Hub",
+        "url": "https://freshwaterhabitats.org.uk/advice-resources/survey-methods-hub/",
+        "level": "further"
+      },
+      {
+        "label": "Field Studies Council: Freshwater Name Trail fold-out ID guide",
+        "url": "https://www.field-studies-council.org/shop/publications/freshwater-name-trail/",
+        "level": "further"
+      },
+      {
+        "label": "Freshwater Habitats Trust: Advice and Resources technical hub",
+        "url": "https://freshwaterhabitats.org.uk/advice-resources/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -50675,6 +52395,36 @@
       {
         "label": "r/reptiles",
         "url": "https://www.reddit.com/r/reptiles/"
+      },
+      {
+        "label": "ReptiFiles: Leopard Gecko Care Guide",
+        "url": "https://reptifiles.com/leopard-gecko/care-guide",
+        "level": "start"
+      },
+      {
+        "label": "ReptiFiles: Corn Snake Care Guide",
+        "url": "https://reptifiles.com/corn-snake/care-guide",
+        "level": "start"
+      },
+      {
+        "label": "ReptiFiles: evidence-based Care Sheets library",
+        "url": "https://reptifiles.com/care-sheets",
+        "level": "further"
+      },
+      {
+        "label": "ReptiFiles: Leopard Gecko Lighting, Temperature & Humidity Guide",
+        "url": "https://reptifiles.com/leopard-gecko/care-guide/leopard-gecko-lighting-heating-humidity",
+        "level": "further"
+      },
+      {
+        "label": "Arcadia Reptile: Lighting (UVB and solar index systems)",
+        "url": "https://arcadiareptile.com/lighting/",
+        "level": "advanced"
+      },
+      {
+        "label": "ReptiFiles: About Us & research-based husbandry standards",
+        "url": "https://reptifiles.com/about",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51271,7 +53021,7 @@
     "summary": "Keep peaceful, low-odor Indian or giant leaf/stick insects (phasmids) in a tall mesh enclosure lined with fresh bramble, oak, or privet twigs — fascinating camouflage masters that sway like wind-blown twigs. Ethics: NEVER release captive stick insects or sweep eggs into garden compost (freeze unwanted eggs 48h to prevent invasive spread!).",
     "firstTenMinutes": [
       "Check you have reliable year-round access to clean, pesticide-free bramble (blackberry) leaves nearby.",
-      "Pick a calm beginner species like Indian stick insect (Carausius morosus) or Sungay/Vietnamese stick insect.",
+      "Pick a calm beginner species like Indian stick insect (Carausius morosus), Sunny/Sungaya stick insect (Sungaya inexpectata), or Vietnamese stick insect (Medauroidea extradentata).",
       "Check the enclosure height rule: tanks must be at least 3× taller than the insect's body length for safe shedding."
     ],
     "gear": [
@@ -51285,8 +53035,28 @@
         "url": "https://en.wikipedia.org/wiki/Phasmatodea"
       },
       {
-        "label": "Phasmid Study Group",
+        "label": "Phasmid Study Group: official society home page",
         "url": "https://phasmidstudygroup.org/"
+      },
+      {
+        "label": "Phasmid Study Group: Basic Phasmid Care guide",
+        "url": "https://phasmidstudygroup.org/index.php/phasmids/species-care/looking-after-stick-insects",
+        "level": "start"
+      },
+      {
+        "label": "Amateur Entomologists' Society: Stick insects and Leaf insects (Order Phasmatodea)",
+        "url": "https://www.amentsoc.org/insects/fact-files/orders/phasmatodea.html",
+        "level": "further"
+      },
+      {
+        "label": "Phasmid Study Group: Phasmid Naming guide by Phil Bragg",
+        "url": "https://phasmidstudygroup.org/index.php/phasmids/species-care/naming",
+        "level": "further"
+      },
+      {
+        "label": "Phasmida Species File: global taxonomic database of stick and leaf insects",
+        "url": "https://phasmida.speciesfile.org/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51433,6 +53203,36 @@
       {
         "label": "r/tarantulas",
         "url": "https://www.reddit.com/r/tarantulas/"
+      },
+      {
+        "label": "Tom's Big Spiders (Tom Moran): Beginner Guides",
+        "url": "https://tomsbigspiders.com/beginner-guides/",
+        "level": "start"
+      },
+      {
+        "label": "The Tarantula Collective: Tarantula & Invertebrate Care Guides",
+        "url": "https://www.thetarantulacollective.com/caresheets",
+        "level": "start"
+      },
+      {
+        "label": "Tom's Big Spiders (Tom Moran): Husbandry Notes by Species",
+        "url": "https://tomsbigspiders.com/husbandry-notes-by-species/",
+        "level": "further"
+      },
+      {
+        "label": "British Tarantula Society: Our Journal",
+        "url": "https://www.thebts.co.uk/bts-journal/",
+        "level": "further"
+      },
+      {
+        "label": "British Tarantula Society: annual Lectures",
+        "url": "https://www.thebts.co.uk/bts-lectures/",
+        "level": "advanced"
+      },
+      {
+        "label": "Tom's Big Spiders (Tom Moran): Theraphosa apophysis (Pinkfoot Goliath Birdeater) complete care",
+        "url": "https://tomsbigspiders.com/2026/02/01/theraphosa-apophysis-the-pinkfoot-goliath-birdeater-complete-care/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -51893,12 +53693,42 @@
     ],
     "resources": [
       {
-        "label": "Smithsonian Global Volcanism Program",
+        "label": "Smithsonian Global Volcanism Program: global volcano database and weekly reports",
         "url": "https://volcano.si.edu/"
       },
       {
         "label": "r/Volcanoes",
         "url": "https://www.reddit.com/r/Volcanoes/"
+      },
+      {
+        "label": "U.S. Geological Survey: Understanding volcanic hazards can save lives",
+        "url": "https://www.usgs.gov/programs/VHP/understanding-volcanic-hazards-can-save-lives",
+        "level": "start"
+      },
+      {
+        "label": "U.S. Geological Survey: Comprehensive volcano monitoring guide",
+        "url": "https://www.usgs.gov/programs/VHP/comprehensive-monitoring-provides-timely-warnings-volcano-reawakening",
+        "level": "start"
+      },
+      {
+        "label": "U.S. Geological Survey: Volcano Updates live alerts",
+        "url": "https://www.usgs.gov/programs/VHP/volcano-updates",
+        "level": "further"
+      },
+      {
+        "label": "U.S. Geological Survey: Hawaiian Volcano Observatory",
+        "url": "https://www.usgs.gov/observatories/hvo",
+        "level": "further"
+      },
+      {
+        "label": "U.S. Geological Survey: The 2018 eruption of Kīlauea — insights, puzzles, and opportunities for volcano science",
+        "url": "https://www.usgs.gov/publications/2018-eruption-kilauea-insights-puzzles-and-opportunities-volcano-science",
+        "level": "advanced"
+      },
+      {
+        "label": "U.S. Geological Survey HVO: Photo & Video Chronology — Kīlauea summit eruption episode 58",
+        "url": "https://www.usgs.gov/observatories/hvo/news/photo-video-chronology-kilauea-summit-eruption-episode-58",
+        "level": "advanced"
       }
     ],
     "related": [
