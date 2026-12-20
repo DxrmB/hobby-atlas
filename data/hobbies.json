@@ -44482,7 +44482,7 @@
       "wrenching",
       "outdoors"
     ],
-    "summary": "Fast off-road bashers, buggies, and trucks, split evenly between outdoor driving and satisfying bench wrenching. Store and charge LiPo batteries in a fire-safe bag and keep spare suspension arms handy.",
+    "summary": "Fast off-road bashers, buggies, and trucks, split evenly between outdoor driving and satisfying bench wrenching. Store and charge LiPo batteries in a fire-safe bag, never leave them charging unattended, and keep spare suspension arms handy.",
     "firstTenMinutes": [
       "Pick your terrain first: driveway or skatepark (stadium truck or buggy) vs. grass and dirt (short-course or monster truck).",
       "Read a beginner brushed vs. brushless motor comparison to match speed to your driving space.",
@@ -44501,6 +44501,36 @@
       {
         "label": "r/radiocontrol",
         "url": "https://www.reddit.com/r/radiocontrol/"
+      },
+      {
+        "label": "AMain Hobbies: Things to know before starting RC cars",
+        "url": "https://www.youtube.com/watch?v=fv9XCd6zBhY",
+        "level": "start"
+      },
+      {
+        "label": "AMain Hobbies: 10 RC tips for beginners",
+        "url": "https://www.youtube.com/watch?v=cnian4LF-lQ",
+        "level": "start"
+      },
+      {
+        "label": "ROAR Racing: Official rules and competition classes",
+        "url": "https://www.roarracing.com/rules.php",
+        "level": "further"
+      },
+      {
+        "label": "Battery University: BU-304b safe lithium battery handling",
+        "url": "https://batteryuniversity.com/article/bu-304b-making-lithium-ion-safe",
+        "level": "further"
+      },
+      {
+        "label": "LiveRC: IFMAR 2026 1/8 scale off-road World Championship finals",
+        "url": "https://www.youtube.com/watch?v=9aS8Zw8z7xo",
+        "level": "advanced"
+      },
+      {
+        "label": "RC Racing TV: IFMAR ISTC Mod World Championship 2026 A-Main 1",
+        "url": "https://www.youtube.com/watch?v=EpxPv4NfxRE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44574,6 +44604,36 @@
       {
         "label": "Radio-controlled helicopter (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Radio-controlled_helicopter"
+      },
+      {
+        "label": "RC Helicopter Fun: Hover exercises and training guide",
+        "url": "https://www.rchelicopterfun.com/rc-helicopter-training.html",
+        "level": "start"
+      },
+      {
+        "label": "RealFlight: RC helicopter hovering and orientation practice",
+        "url": "https://www.youtube.com/watch?v=bVPAwdPxHYQ",
+        "level": "start"
+      },
+      {
+        "label": "RC Helicopter Fun: Collective pitch vs fixed pitch guide",
+        "url": "https://www.rchelicopterfun.com/collective-pitch.html",
+        "level": "further"
+      },
+      {
+        "label": "RC Helicopter Fun: Choosing an RC flight simulator",
+        "url": "https://www.rchelicopterfun.com/rc-flight-simulator.html",
+        "level": "further"
+      },
+      {
+        "label": "Alan Szabo Jr.: Align T-Rex 800E DFC 3D flight demonstration",
+        "url": "https://www.youtube.com/watch?v=PptMrBFAO-A",
+        "level": "advanced"
+      },
+      {
+        "label": "RCHeliJet: Tareq Alsaadi extreme 3D RC helicopter flight",
+        "url": "https://www.youtube.com/watch?v=QSiwyoQldfo",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44630,7 +44690,7 @@
     ],
     "summary": "Pilot fixed-wing foam trainers, soaring thermal gliders, or DIY dollar-tree foamboard planes from open fields. Start completely free with RC flight simulators and local club 'buddy-box' trainer days. SAFETY: obey local aviation rules/height ceilings, keep wide clear of spectators and trees, and store/charge LiPo packs safely.",
     "firstTenMinutes": [
-      "Download a free PC RC flight simulator (like PicaSim or Phoenix-style trainer) to practice flying toward yourself.",
+      "Download a free PC RC flight simulator (like PicaSim) to practice flying toward yourself.",
       "Find a nearby RC flying club—most happily offer free dual-control 'buddy-box' first flights to newcomers.",
       "Learn the #1 fixed-wing rule: if nose-down feels reversed coming toward you, steer under the low wing."
     ],
@@ -44640,12 +44700,42 @@
     ],
     "resources": [
       {
-        "label": "Flite Test Beginner Guides",
+        "label": "Flite Test: RC aviation community and homepage",
         "url": "https://www.flitetest.com/"
       },
       {
         "label": "r/RCPlanes",
         "url": "https://www.reddit.com/r/RCPlanes/"
+      },
+      {
+        "label": "Flite Test: Beginner RC plane building and flying guide",
+        "url": "https://beginner.flitetest.com/",
+        "level": "start"
+      },
+      {
+        "label": "Flite Test: Beginner Series Ep. 1 – how to choose an RC plane",
+        "url": "https://www.youtube.com/watch?v=dOziFzntXq4",
+        "level": "start"
+      },
+      {
+        "label": "British Model Flying Association: Getting started with model flying",
+        "url": "https://bmfa.org/getting-started",
+        "level": "further"
+      },
+      {
+        "label": "PicaSim: Free open-source RC flight simulator",
+        "url": "https://www.rowlhouse.co.uk/PicaSim/",
+        "level": "further"
+      },
+      {
+        "label": "Academy of Model Aeronautics: Team USA at FAI F3A World Championships",
+        "url": "https://www.youtube.com/watch?v=EsJXNdYZW-4",
+        "level": "advanced"
+      },
+      {
+        "label": "Eitan Rotbart: 2023 F3K DLG World Championship quick turnaround",
+        "url": "https://www.youtube.com/watch?v=6i2vZiqFkjU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -44719,6 +44809,31 @@
       {
         "label": "r/rccars",
         "url": "https://www.reddit.com/r/rccars/"
+      },
+      {
+        "label": "Harley Designs: Axial SCX10 III complete beginner overview",
+        "url": "https://www.youtube.com/watch?v=3Vgw4jpUqk4",
+        "level": "start"
+      },
+      {
+        "label": "AMain Hobbies: Basic RC mistakes and how to avoid them",
+        "url": "https://www.youtube.com/watch?v=MaScAM9LGkw",
+        "level": "start"
+      },
+      {
+        "label": "Harley Designs: How to build custom links (crawler basics)",
+        "url": "https://www.youtube.com/watch?v=N-n_8qglh6w",
+        "level": "further"
+      },
+      {
+        "label": "Harley Designs: Moonbuggy chassis build-along series",
+        "url": "https://www.youtube.com/watch?v=keYbSd4wikw",
+        "level": "further"
+      },
+      {
+        "label": "SORRCA Nationals 2026: Class 2 competition finals",
+        "url": "https://www.youtube.com/watch?v=0lWbg9C84bQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -45855,10 +45970,10 @@
       "trees",
       "architecture"
     ],
-    "summary": "Build elevated wooden decks, lofts, or backyard forts suspended safely between healthy mature trees using arborist-approved sliding attachment bolts (TABs) so trees sway and grow without girdling. SAFETY: check local building permits, assess tree health with a certified arborist, calculate structural loads, and use proper fall-protection harnesses whenever working off the ground.",
+    "summary": "Build elevated wooden decks, lofts, or backyard forts suspended safely between healthy mature trees using arborist-approved Treehouse Attachment Bolts (TABs) paired with sliding brackets so trees sway and grow without girdling. SAFETY: check local building permits, assess tree health with a certified arborist, calculate structural loads, and use proper fall-protection harnesses whenever working off the ground.",
     "firstTenMinutes": [
       "Check your backyard trees with an arborist's eye: look for thick trunks (>30 cm), zero decay cavities, and balanced crowns.",
-      "Learn why sliding Treehouse Attachment Bolts (TABs) protect living trees far better than wrapping tight cables or nailing 20 screws.",
+      "Learn why Treehouse Attachment Bolts (TABs) paired with sliding brackets protect living trees far better than wrapping tight cables or nailing 20 screws.",
       "Sketch a simple 1-tree or 2-tree platform footprint with clear guardrail heights and safe access ladder geometry."
     ],
     "gear": [
@@ -45874,6 +45989,36 @@
       {
         "label": "r/treehouse",
         "url": "https://www.reddit.com/r/treehouse/"
+      },
+      {
+        "label": "Nelson Treehouse: Treehousing instructional guide",
+        "url": "https://nelsontreehouse.com/learn/treehousing-the-instructional-guide/",
+        "level": "start"
+      },
+      {
+        "label": "Nelson Treehouse: Treehouse Attachment Bolt (TAB) installation tips",
+        "url": "https://www.youtube.com/watch?v=biIiqbFscCM",
+        "level": "start"
+      },
+      {
+        "label": "Nelson Treehouse: Hardware highlight – the TAB explained",
+        "url": "https://nelsontreehouse.com/blog/hardware-highlight-tab/",
+        "level": "further"
+      },
+      {
+        "label": "Nelson Treehouse: Instructional video library",
+        "url": "https://nelsontreehouse.com/learn/videos/",
+        "level": "further"
+      },
+      {
+        "label": "Pete Nelson (TEDxFargo): Build More Treehouses!",
+        "url": "https://www.youtube.com/watch?v=OwRHDam46qY",
+        "level": "advanced"
+      },
+      {
+        "label": "Pete Nelson (TEDxFargo): Treehouses NOW",
+        "url": "https://www.youtube.com/watch?v=if66-Yi5x0U",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -46268,12 +46413,46 @@
     ],
     "resources": [
       {
-        "label": "Alpine Garden Society",
-        "url": "https://www.alpinegardensociety.net/"
+        "label": "Alpine Garden Society: Society homepage",
+        "url": "https://alpinegardensociety.net/"
       },
       {
         "label": "Alpine garden (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Alpine_garden"
+      },
+      {
+        "label": "Royal Horticultural Society: How to grow alpines",
+        "url": "https://www.rhs.org.uk/plants/types/alpines/growing-guide",
+        "level": "start"
+      },
+      {
+        "label": "Alpine Garden Society: Beginners articles and guides",
+        "url": "https://alpinegardensociety.net/news/category/beginners",
+        "level": "start"
+      },
+      {
+        "label": "North American Rock Garden Society: Crevice gardens guide",
+        "url": "https://www.nargs.org/crevice-gardens",
+        "level": "further"
+      },
+      {
+        "label": "Alpine Garden Society: Annual seed exchange",
+        "url": "https://alpinegardensociety.net/seed-exchange",
+        "level": "further"
+      },
+      {
+        "label": "Alpine Garden Society: Creating a crevice garden for small spaces (Chris Dixon)",
+        "url": "https://www.youtube.com/watch?v=bZmZT4XNH-Q",
+        "level": "advanced"
+      },
+      {
+        "label": "Alpine Garden Society: Crevice mini gardens at Ashwood Nurseries",
+        "url": "https://www.youtube.com/watch?v=42WW7hUpNjg",
+        "level": "advanced"
+      },
+      {
+        "label": "Alpine Garden Society",
+        "url": "https://www.alpinegardensociety.net/"
       }
     ],
     "related": [
@@ -46295,7 +46474,7 @@
         "Shallow drainage-holed trough, horticultural grit, loam compost, top-dressing gravel, and 3–5 alpines (€45)"
       ],
       "upgrade": [
-        "Cold frame for wet-winter species, DIY hypertufa troughs, and seed-raising trays for wild-collected species"
+        "Cold frame for wet-winter species, DIY hypertufa troughs, and seed-raising trays for garden-grown or society seed-exchange species"
       ]
     },
     "typicalWeek": "15m watering check in dry spells plus seasonal top-dressing",
@@ -46346,6 +46525,36 @@
       {
         "label": "r/AnimalRescue",
         "url": "https://www.reddit.com/r/AnimalRescue/"
+      },
+      {
+        "label": "Fear Free: Free Shelter Program training for staff and volunteers",
+        "url": "https://fearfreeshelters.com/",
+        "level": "start"
+      },
+      {
+        "label": "Maddie's Fund: Maddie's University free animal welfare courses",
+        "url": "https://university.maddiesfund.org/",
+        "level": "start"
+      },
+      {
+        "label": "UC Davis Koret Shelter Medicine Program: Resource Center",
+        "url": "https://www.sheltermedicine.com/library/",
+        "level": "further"
+      },
+      {
+        "label": "ASPCApro: Shelter and rescue guidelines hub",
+        "url": "https://www.aspcapro.org/",
+        "level": "further"
+      },
+      {
+        "label": "Maddie's Fund Education: Elements of a model shelter medicine program (Dr. Jan Scarlett)",
+        "url": "https://www.youtube.com/watch?v=G0wvDbPwKzw",
+        "level": "advanced"
+      },
+      {
+        "label": "Cornell University Vet Medicine: Maddie's Shelter Medicine Program",
+        "url": "https://www.youtube.com/watch?v=CLkokZwarPc",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -46796,6 +47005,36 @@
       {
         "label": "Beachcombing (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Beachcombing"
+      },
+      {
+        "label": "The Shark Trust: Great Eggcase Hunt citizen science guide",
+        "url": "https://www.sharktrust.org/citizen-science/great-eggcase-hunt",
+        "level": "start"
+      },
+      {
+        "label": "Cumbria Wildlife Trust: Guide to rockpooling and shore exploring",
+        "url": "https://www.youtube.com/watch?v=2iQATjHTtoU",
+        "level": "start"
+      },
+      {
+        "label": "The Shark Trust: Shark and ray eggcase identification guide",
+        "url": "https://www.sharktrust.org/citizen-science/great-eggcase-hunt/identify",
+        "level": "further"
+      },
+      {
+        "label": "Beachcombing Magazine: Sea glass articles and identification guides",
+        "url": "https://www.beachcombingmagazine.com/blogs/news/tagged/sea-glass",
+        "level": "further"
+      },
+      {
+        "label": "Marine Conservation Society: UK beach clean conservation hub",
+        "url": "https://www.mcsuk.org/what-you-can-do/beach-clean/",
+        "level": "further"
+      },
+      {
+        "label": "Beachcombing Magazine: North American Sea Glass Association Virtual Festival talk (Lisa Hall)",
+        "url": "https://www.youtube.com/watch?v=gfzfKzRaATw",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -46953,6 +47192,36 @@
       {
         "label": "r/bees",
         "url": "https://www.reddit.com/r/bees/"
+      },
+      {
+        "label": "British Beekeepers Association: Getting started with beekeeping",
+        "url": "https://www.bbka.org.uk/Pages/Category/getting-started-with-beekeeping",
+        "level": "start"
+      },
+      {
+        "label": "Penn State Extension: Beekeeping Basics comprehensive guide",
+        "url": "https://extension.psu.edu/beekeeping-basics",
+        "level": "start"
+      },
+      {
+        "label": "Honey Bee Health Coalition: Tools for Varroa Management",
+        "url": "https://honeybeehealthcoalition.org/resources/varroa-management/",
+        "level": "further"
+      },
+      {
+        "label": "University of Guelph Honey Bee Research Centre: Hive location and setup",
+        "url": "https://www.youtube.com/watch?v=rhGPVFupkzA",
+        "level": "further"
+      },
+      {
+        "label": "University of Guelph Honey Bee Research Centre: Queen rearing grafting technique",
+        "url": "https://www.youtube.com/watch?v=sM-80-H0rR0",
+        "level": "advanced"
+      },
+      {
+        "label": "University of Guelph Honey Bee Research Centre: Queen cell building Part I",
+        "url": "https://www.youtube.com/watch?v=mS5YGK9OX5E",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -47108,6 +47377,36 @@
       {
         "label": "r/whatsthisbird",
         "url": "https://www.reddit.com/r/whatsthisbird/"
+      },
+      {
+        "label": "National Audubon Society: How to start birding",
+        "url": "https://www.audubon.org/birding/how-to-start-birding",
+        "level": "start"
+      },
+      {
+        "label": "Cornell Lab of Ornithology: Inside Birding – Size and Shape",
+        "url": "https://www.youtube.com/watch?v=ridajl8uic0",
+        "level": "start"
+      },
+      {
+        "label": "National Audubon Society: Identifying birds guide",
+        "url": "https://www.audubon.org/birding/identifying-birds",
+        "level": "further"
+      },
+      {
+        "label": "Cornell Lab of Ornithology: Inside Birding – Color Pattern",
+        "url": "https://www.youtube.com/watch?v=2rT7he15Js0",
+        "level": "further"
+      },
+      {
+        "label": "National Audubon Society: Guide to binoculars",
+        "url": "https://www.audubon.org/gear/binocular-guide",
+        "level": "further"
+      },
+      {
+        "label": "Noah Strycker (TEDxSalem): Birding Without Borders – record global Big Year",
+        "url": "https://www.youtube.com/watch?v=AGgq5FdaaA8",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -47274,6 +47573,36 @@
       {
         "label": "r/Bushcraft",
         "url": "https://www.reddit.com/r/Bushcraft/"
+      },
+      {
+        "label": "Paul Kirtley: Bushcraft skills articles and tutorials",
+        "url": "https://paulkirtley.co.uk/Topics/bushcraft/bushcraft-skills/",
+        "level": "start"
+      },
+      {
+        "label": "Paul Kirtley: Developing bushcraft skills through patience and discipline",
+        "url": "https://www.youtube.com/watch?v=F5oYqIRK4M4",
+        "level": "start"
+      },
+      {
+        "label": "Leave No Trace: The 7 Principles of outdoor ethics",
+        "url": "https://lnt.org/why/7-principles/",
+        "level": "further"
+      },
+      {
+        "label": "Frontier Bushcraft: Courses and expedition hub",
+        "url": "https://frontierbushcraft.com/",
+        "level": "further"
+      },
+      {
+        "label": "Paul Kirtley & Mors Kochanski: Global Bushcraft Symposium 2019 conversation",
+        "url": "https://www.youtube.com/watch?v=IAEmmUS3mJI",
+        "level": "advanced"
+      },
+      {
+        "label": "Paul Kirtley: Global Bushcraft Symposium 2019 keynote",
+        "url": "https://www.youtube.com/watch?v=t5X0QO5zw_o",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -47443,6 +47772,36 @@
       {
         "label": "r/butterfly",
         "url": "https://www.reddit.com/r/butterfly/"
+      },
+      {
+        "label": "Butterfly Conservation: Identify a butterfly guide",
+        "url": "https://butterfly-conservation.org/butterflies/identify-a-butterfly",
+        "level": "start"
+      },
+      {
+        "label": "Butterfly Conservation Yorkshire: Butterfly identification training",
+        "url": "https://www.youtube.com/watch?v=6Bl_9V3BvaI",
+        "level": "start"
+      },
+      {
+        "label": "Butterfly Conservation: Recording and monitoring guide",
+        "url": "https://butterfly-conservation.org/butterflies/recording-and-monitoring",
+        "level": "further"
+      },
+      {
+        "label": "UK Butterfly Monitoring Scheme: Transect guidance and recording forms",
+        "url": "https://ukbms.org/guidance-recording-forms",
+        "level": "further"
+      },
+      {
+        "label": "North American Butterfly Association: Seasonal Butterfly Counts",
+        "url": "https://naba.org/butterfly-counts/",
+        "level": "advanced"
+      },
+      {
+        "label": "The Xerces Society: Natural history of monarch butterflies lecture",
+        "url": "https://www.youtube.com/watch?v=RmKJKSlHrFM",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -47625,6 +47984,36 @@
       {
         "label": "r/CampingPorn",
         "url": "https://www.reddit.com/r/CampingPorn/"
+      },
+      {
+        "label": "U.S. National Park Service: Finding and setting up a campsite",
+        "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+        "level": "start"
+      },
+      {
+        "label": "REI: How to set up a campsite",
+        "url": "https://www.youtube.com/watch?v=LXSe3TsOJKM",
+        "level": "start"
+      },
+      {
+        "label": "U.S. National Park Service: Leave No Trace Seven Principles",
+        "url": "https://www.nps.gov/articles/leave-no-trace-seven-principles.htm",
+        "level": "further"
+      },
+      {
+        "label": "REI: Camping checklist",
+        "url": "https://www.youtube.com/watch?v=c-UMk-TGmbo",
+        "level": "further"
+      },
+      {
+        "label": "Homemade Wanderlust: Thru-hike gear breakdown for an 800-mile trail",
+        "url": "https://www.youtube.com/watch?v=qRXk46kiDC4",
+        "level": "advanced"
+      },
+      {
+        "label": "Miranda Goes Outside: Multi-year tested backpacking gear setup",
+        "url": "https://www.youtube.com/watch?v=uNt_0MYH4WE",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -47692,12 +48081,42 @@
     ],
     "resources": [
       {
-        "label": "International Carnivorous Plant Society",
+        "label": "International Carnivorous Plant Society: Society homepage",
         "url": "https://www.carnivorousplants.org/"
       },
       {
         "label": "r/SavageGarden",
         "url": "https://www.reddit.com/r/SavageGarden/"
+      },
+      {
+        "label": "International Carnivorous Plant Society: Growing guides hub",
+        "url": "https://www.carnivorousplants.org/grow/guides",
+        "level": "start"
+      },
+      {
+        "label": "California Carnivores: Best beginner's guide to growing Venus flytraps",
+        "url": "https://www.youtube.com/watch?v=nx_zvnxYhas",
+        "level": "start"
+      },
+      {
+        "label": "Barry Rice: The Carnivorous Plant FAQ",
+        "url": "https://www.sarracenia.com/faq.html",
+        "level": "further"
+      },
+      {
+        "label": "International Carnivorous Plant Society: Growing Sarracenia",
+        "url": "https://www.carnivorousplants.org/grow/guides/Sarracenia",
+        "level": "further"
+      },
+      {
+        "label": "California Carnivores: Greenhouse Nepenthes collection tour",
+        "url": "https://www.youtube.com/watch?v=rc_-VTDARgY",
+        "level": "advanced"
+      },
+      {
+        "label": "International Carnivorous Plant Society: Growing Dionaea muscipula",
+        "url": "https://www.carnivorousplants.org/grow/guides/Dionaea",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -47771,6 +48190,36 @@
       {
         "label": "r/CarpFishing",
         "url": "https://www.reddit.com/r/CarpFishing/"
+      },
+      {
+        "label": "Korda: Carp fishing how-to guides",
+        "url": "https://kordatackle.com/knowledge/how-to-guides",
+        "level": "start"
+      },
+      {
+        "label": "Korda TV: How to tie a BASIX carp hair rig",
+        "url": "https://www.youtube.com/watch?v=Gf03uQiewl0",
+        "level": "start"
+      },
+      {
+        "label": "Korda TV: Boilie and pellet masterclass with Danny Fairbrass",
+        "url": "https://www.youtube.com/watch?v=fVt40ct6sLM",
+        "level": "further"
+      },
+      {
+        "label": "Korda TV: Masterclass Vol. 7 – Summer carp fishing",
+        "url": "https://www.youtube.com/watch?v=abaV6Euyo9g",
+        "level": "further"
+      },
+      {
+        "label": "Korda TV: Masterclass 8 – Winter carp fishing with Danny Fairbrass",
+        "url": "https://www.youtube.com/watch?v=uUtxeItj380",
+        "level": "advanced"
+      },
+      {
+        "label": "World Carp Classic 2026: Inside the international carp championship",
+        "url": "https://www.youtube.com/watch?v=1tFLtYIy3AU",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -47928,7 +48377,7 @@
     ],
     "resources": [
       {
-        "label": "Community Gardening Assoc.",
+        "label": "American Community Gardening Association: Homepage",
         "url": "https://www.communitygarden.org/"
       },
       {
@@ -47938,6 +48387,36 @@
       {
         "label": "r/gardening",
         "url": "https://www.reddit.com/r/gardening/"
+      },
+      {
+        "label": "American Community Gardening Association: Community garden resources",
+        "url": "https://www.communitygarden.org/resources",
+        "level": "start"
+      },
+      {
+        "label": "Royal Horticultural Society: How to start an allotment with Guy Barter",
+        "url": "https://www.youtube.com/watch?v=JzoY3jhwQYg",
+        "level": "start"
+      },
+      {
+        "label": "Social Farms & Gardens: Community growing publications and resources",
+        "url": "https://www.farmgarden.org.uk/services-and-support/publications-and-resources",
+        "level": "further"
+      },
+      {
+        "label": "Royal Horticultural Society: Grow your own fruit, vegetables, and herbs",
+        "url": "https://www.rhs.org.uk/advice/grow-your-own",
+        "level": "further"
+      },
+      {
+        "label": "Charles Dowding: No-dig market garden tour (May 2026)",
+        "url": "https://www.youtube.com/watch?v=WtbkTwN6FCE",
+        "level": "advanced"
+      },
+      {
+        "label": "Charles Dowding: Evening tour of a no-dig market garden",
+        "url": "https://www.youtube.com/watch?v=jsBWHZaY22g",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48105,12 +48584,37 @@
     ],
     "resources": [
       {
-        "label": "The Conservation Volunteers",
+        "label": "The Conservation Volunteers: Charity homepage",
         "url": "https://www.tcv.org.uk/"
       },
       {
         "label": "Conservation biology (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Conservation_biology"
+      },
+      {
+        "label": "The Conservation Volunteers: Volunteering guide",
+        "url": "https://www.tcv.org.uk/getinvolved/volunteering/",
+        "level": "start"
+      },
+      {
+        "label": "The Conservation Volunteers: Find a Green Gym",
+        "url": "https://www.tcv.org.uk/greengym/find-green-gym/",
+        "level": "start"
+      },
+      {
+        "label": "The Conservation Volunteers: Free practical conservation handbooks",
+        "url": "https://conservationhandbooks.com/",
+        "level": "further"
+      },
+      {
+        "label": "The Conservation Volunteers: Sir David Attenborough on conservation volunteering",
+        "url": "https://www.youtube.com/watch?v=Wn2BcqTgv48",
+        "level": "advanced"
+      },
+      {
+        "label": "The Wildlife Trusts: 2026 conservation impact overview",
+        "url": "https://www.youtube.com/watch?v=lJh4d2zTP7Q",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48179,12 +48683,42 @@
     ],
     "resources": [
       {
-        "label": "NomadMania",
+        "label": "NomadMania: Global travel tracking platform",
         "url": "https://nomadmania.com/"
       },
       {
-        "label": "Travelers' Century Club",
+        "label": "Travelers' Century Club: Club homepage",
         "url": "https://travelerscenturyclub.org/"
+      },
+      {
+        "label": "NomadMania: World regions tracking framework",
+        "url": "https://nomadmania.com/regions/",
+        "level": "start"
+      },
+      {
+        "label": "Travelers' Century Club: Official countries and territories list",
+        "url": "https://travelerscenturyclub.org/countries-and-territories/",
+        "level": "start"
+      },
+      {
+        "label": "Most Traveled People: Global region tracker",
+        "url": "https://mtp.travel/",
+        "level": "further"
+      },
+      {
+        "label": "NomadMania: Verified UN Masters list",
+        "url": "https://nomadmania.com/un-masters/",
+        "level": "further"
+      },
+      {
+        "label": "Zero to Travel: Interview with Harry Mitsidis (founder of NomadMania)",
+        "url": "https://www.youtube.com/watch?v=rJx7aZr87Pw",
+        "level": "advanced"
+      },
+      {
+        "label": "Lexie Alford (TEDxKlagenfurt): Youngest person to visit every country",
+        "url": "https://www.youtube.com/watch?v=kidwSFte8-E",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48439,8 +48973,38 @@
         "url": "https://en.wikipedia.org/wiki/Conformation_show"
       },
       {
-        "label": "The Kennel Club",
-        "url": "https://www.thekennelclub.org.uk/"
+        "label": "The Royal Kennel Club: UK dog health, welfare, and shows hub",
+        "url": "https://www.royalkennelclub.com/"
+      },
+      {
+        "label": "American Kennel Club: Get started in conformation dog shows",
+        "url": "https://www.akc.org/sports/conformation/get-started/",
+        "level": "start"
+      },
+      {
+        "label": "The Royal Kennel Club: How to get started in dog showing",
+        "url": "https://www.youtube.com/watch?v=mZcu77tKSHo",
+        "level": "start"
+      },
+      {
+        "label": "American Kennel Club: Conformation sports hub",
+        "url": "https://www.akc.org/sports/conformation/",
+        "level": "further"
+      },
+      {
+        "label": "The Westminster Kennel Club: Dog shows hub",
+        "url": "https://www.westminsterkennelclub.org/dog-shows/",
+        "level": "further"
+      },
+      {
+        "label": "Crufts: Best in Show at Crufts 2025",
+        "url": "https://www.youtube.com/watch?v=K-pjKClC2K4",
+        "level": "advanced"
+      },
+      {
+        "label": "Crufts: World's greatest dog show overview",
+        "url": "https://crufts.org.uk/",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48513,6 +49077,36 @@
       {
         "label": "r/Dogtraining",
         "url": "https://www.reddit.com/r/Dogtraining/"
+      },
+      {
+        "label": "Kikopup (Emily Larlham): What to train your puppy first",
+        "url": "https://www.youtube.com/watch?v=YF7boyICV7M",
+        "level": "start"
+      },
+      {
+        "label": "Kikopup (Emily Larlham): First-week puppy training walkthrough",
+        "url": "https://www.youtube.com/watch?v=sibw416B6wo",
+        "level": "start"
+      },
+      {
+        "label": "Karen Pryor Clicker Training: Positive reinforcement resources",
+        "url": "https://clickertraining.com/",
+        "level": "further"
+      },
+      {
+        "label": "IAABC: International Association of Animal Behavior Consultants",
+        "url": "https://iaabc.org/",
+        "level": "further"
+      },
+      {
+        "label": "Crufts: Agility Championship Final 2020",
+        "url": "https://www.youtube.com/watch?v=TKrwnoa-hMI",
+        "level": "advanced"
+      },
+      {
+        "label": "Crufts: Agility Championship Small/Medium Final 2026",
+        "url": "https://www.youtube.com/watch?v=r1aFgPrqHmQ",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48651,7 +49245,7 @@
       "tradition",
       "stewardship"
     ],
-    "summary": "The ancient art of partnering with a trained raptor (like a Harris's hawk or red-tailed hawk) to fly free in open country. Legal & welfare note: falconry is strictly regulated worldwide — start with licensed experience days, written exams, approved mews inspections, and a 2-year mentorship under a master falconer before ever keeping a bird.",
+    "summary": "The ancient art of partnering with a trained raptor (like a Harris's hawk or red-tailed hawk) to fly free in open country. Legal & welfare note: falconry rules vary by country (for example, the US mandates exams, mews inspections, and a 2-year apprenticeship, while the UK does not require a falconry license for common captive-bred species like Harris's hawks) — check your national laws, follow welfare codes, and seek experienced mentorship before ever keeping a bird.",
     "firstTenMinutes": [
       "Look up your country/state's official falconry association rules, exam syllabus, and sponsorship process.",
       "Book a half-day taster session at a reputable, welfare-accredited falconry center.",
@@ -48668,8 +49262,38 @@
         "url": "https://en.wikipedia.org/wiki/Falconry"
       },
       {
-        "label": "International Association for Falconry",
+        "label": "International Association for Falconry: Global federation homepage",
         "url": "https://iaf.org/"
+      },
+      {
+        "label": "British Falconers' Club: What is falconry?",
+        "url": "https://britishfalconersclub.co.uk/what-is-falconry/",
+        "level": "start"
+      },
+      {
+        "label": "Falconry Told: How to become a falconer",
+        "url": "https://www.youtube.com/watch?v=-JT4VnoVH8A",
+        "level": "start"
+      },
+      {
+        "label": "British Falconers' Club: Falconry Welfare Code",
+        "url": "https://britishfalconersclub.co.uk/falconry-welfare-code/",
+        "level": "further"
+      },
+      {
+        "label": "International Association for Falconry: UNESCO and falconry",
+        "url": "https://iaf.org/unesco-falconry",
+        "level": "further"
+      },
+      {
+        "label": "UNESCO: Falconry as Intangible Cultural Heritage of Humanity",
+        "url": "https://ich.unesco.org/en/RL/falconry-a-living-human-heritage-01708",
+        "level": "advanced"
+      },
+      {
+        "label": "UNESCO: Falconry, a living human heritage documentary film",
+        "url": "https://www.youtube.com/watch?v=lBPtM8V-Qus",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48836,6 +49460,31 @@
       {
         "label": "r/Fishingmemes",
         "url": "https://www.reddit.com/r/Fishingmemes/"
+      },
+      {
+        "label": "Take Me Fishing: A beginner's guide to freshwater fishing",
+        "url": "https://www.youtube.com/watch?v=Rh4U1XaG5qc",
+        "level": "start"
+      },
+      {
+        "label": "Take Me Fishing: Fishing 101 – top FAQs for beginners",
+        "url": "https://www.youtube.com/watch?v=kLzKDWSqchs",
+        "level": "start"
+      },
+      {
+        "label": "Animated Knots by Grog: Step-by-step fishing knots",
+        "url": "https://www.animatedknots.com/fishing-knots",
+        "level": "further"
+      },
+      {
+        "label": "Take Me Fishing: 5 best freshwater fishing lures for beginners",
+        "url": "https://www.youtube.com/watch?v=nhCl88xGfF0",
+        "level": "further"
+      },
+      {
+        "label": "Bassmaster: 2024 Bassmaster Classic championship coverage",
+        "url": "https://www.youtube.com/watch?v=he_0b6oS94s",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -48995,12 +49644,42 @@
     ],
     "resources": [
       {
-        "label": "RHS — Flowers",
+        "label": "Royal Horticultural Society: Perennials overview",
         "url": "https://www.rhs.org.uk/plants/types/perennials"
       },
       {
         "label": "r/gardening",
         "url": "https://www.reddit.com/r/gardening/"
+      },
+      {
+        "label": "Floret Flowers (Erin Benzakein): Cut flower growing resources",
+        "url": "https://www.floretflowers.com/resource/",
+        "level": "start"
+      },
+      {
+        "label": "Floret Flower Farm: How to start flowers from seed",
+        "url": "https://www.youtube.com/watch?v=w8eMKX8eKIM",
+        "level": "start"
+      },
+      {
+        "label": "Sarah Raven: Gardening and cut-flower growing guides",
+        "url": "https://www.sarahraven.com/blogs/growing-guides",
+        "level": "further"
+      },
+      {
+        "label": "Royal Horticultural Society: How to grow perennial plants",
+        "url": "https://www.rhs.org.uk/plants/types/perennials/growing-guide",
+        "level": "further"
+      },
+      {
+        "label": "Floret Flower Farm: Fall cutting garden tour",
+        "url": "https://www.youtube.com/watch?v=e9BUm-26tPo",
+        "level": "advanced"
+      },
+      {
+        "label": "BBC Gardeners' World Magazine: Sarah Raven's cut-flower secrets",
+        "url": "https://www.youtube.com/watch?v=joVCHv_vlIg",
+        "level": "advanced"
       }
     ],
     "related": [
@@ -49068,7 +49747,7 @@
     ],
     "resources": [
       {
-        "label": "Trout Unlimited",
+        "label": "Trout Unlimited: Coldwater conservation homepage",
         "url": "https://www.tu.org/"
       },
       {
@@ -49078,6 +49757,36 @@
       {
         "label": "r/flyfishing",
         "url": "https://www.reddit.com/r/flyfishing/"
+      },
+      {
+        "label": "Orvis Learning Center: Basics of fly fishing video lessons",
+        "url": "https://howtoflyfish.orvis.com/video-lessons/the-basics-of-fly-fishing",
+        "level": "start"
+      },
+      {
+        "label": "Orvis Guide to Fly Fishing (Tom Rosenbauer): Basics of fly fishing",
+        "url": "https://www.youtube.com/watch?v=KhNT-Nj7M8k",
+        "level": "start"
+      },
+      {
+        "label": "Orvis Learning Center: Reading water video lesson",
+        "url": "https://howtoflyfish.orvis.com/video-lessons/the-basics-of-fly-fishing/chapter-eight-reading-water",
+        "level": "further"
+      },
+      {
+        "label": "The Orvis Company: Fly casting lessons – the basic fly cast",
+        "url": "https://www.youtube.com/watch?v=oDJJ6W23gHw",
+        "level": "further"
+      },
+      {
+        "label": "Orvis Guide to Fly Fishing (Tom Rosenbauer): How to find trout",
+        "url": "https://www.youtube.com/watch?v=RgZp7_qrbwA",
+        "level": "advanced"
+      },
+      {
+        "label": "Orvis Guide to Fly Fishing (Tom Rosenbauer): How to find trout (Part 2)",
+        "url": "https://www.youtube.com/watch?v=dy4btgNgHUw",
+        "level": "advanced"
       }
     ],
     "related": [
