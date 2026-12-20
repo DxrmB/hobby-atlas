@@ -16,14 +16,14 @@ Living plan for **Hobby Atlas**.
 - **Location-based discovery**: nearby venues via OpenStreetMap Overpass + Nominatim and map links, no API keys, local-only storage.
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 378 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill. 123 (Food, Home & Practical) have all three guide levels.
+- **Explore** (`data/hobbies.json`): 945 hobbies across 8 domains. 139 have `location` metadata. 378 link only to Reddit or Wikipedia. 40 are labelled Daily-life skill. 276 (Food, Home & Practical and Physical & Dexterity) have all three guide levels.
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
 In order:
 1. **Finish hobbies one domain at a time**, starting with the one Charlie cares about most: meet the strict guide standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
    - Food, Home & Practical: **done** (20 Dec 2026), all 123 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a certification body or competition home page; hair braiding's is a magazine feature.
-   - Physical & Dexterity: has a beginner guide for all 153 (enforced by `make validate`); not yet checked against the strict standard. Videos were not watched. Weakest picks: pen spinning, balloon modelling, VR, paintball, line dancing, kizomba, aerial silks, acrobatics, jazz dance.
+   - Physical & Dexterity: **done** (20 Dec 2026), all 153 have all three levels (enforced by `make validate`) and risky advice was checked. Links resolve and video titles and channels were confirmed; videos were not watched. Weakest picks: some Advanced links are a rulebook, syllabus, records page or leaderboard rather than footage (e.g. acrobatics, adult ballet, breathwork, massage, VR), and a few videos are fan uploads (belly dance, square dancing).
    - Other six domains: not started.
    - **Decided**: a hobby page shows Start here / Go further / Advanced headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`). Interests keep their source standard only.
 2. **Expand `location` metadata** for remaining venue, park and club hobbies.
