@@ -318,7 +318,7 @@ async function runNearbyLookup(hobbyId, target = "primary") {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
+  const keys = ["status", "domain", "cost", "location", "weather", "access", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -530,6 +530,8 @@ function syncFilterInputsFromState() {
   setVal("filter-setting", filters.setting);
   setVal("filter-cost", filters.cost);
   setVal("filter-location", filters.location || "all");
+  setVal("filter-weather", filters.weather || "all");
+  setVal("filter-access", filters.access || "all");
   setVal("filter-social", filters.social);
   setVal("filter-commitment", filters.commitment);
   setVal("filter-energy", filters.energy);
@@ -556,6 +558,8 @@ function syncFilterInputsFromState() {
     "filter-setting": "setting",
     "filter-cost": "cost",
     "filter-location": "location",
+    "filter-weather": "weather",
+    "filter-access": "access",
     "filter-social": "social",
     "filter-commitment": "commitment",
     "filter-energy": "energy",
@@ -1056,7 +1060,7 @@ function wireEvents() {
     if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   };
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
-  bindFilter("filter-cost", "cost"); bindFilter("filter-location", "location"); bindFilter("filter-social", "social");
+  bindFilter("filter-cost", "cost"); bindFilter("filter-location", "location"); bindFilter("filter-weather", "weather"); bindFilter("filter-access", "access"); bindFilter("filter-social", "social");
   bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
   bindFilter("filter-setup", "setup"); bindFilter("filter-session", "session");
   bindFilter("filter-learning", "learningCurve");

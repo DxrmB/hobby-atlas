@@ -1750,7 +1750,9 @@
       "Week 3: Memorize 10 versatile anchor constants (like π×10⁷ seconds/year and 3×10⁸ m/s) to cut lookup guessing out of chains.",
       "Week 4: Check every estimate two independent ways (top-down vs. bottom-up) and track your average log-error shrinking over 15 new questions."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "forecasting-metaculus",
@@ -4205,7 +4207,9 @@
       "Week 2: Practice simple declarer planning before playing from dummy—counting sure winners (in Notrump) or total losers (in a suit contract).",
       "Week 3: Learn the two most essential beginner conventions: 1NT opening bounds (15–17 HCP balanced) and simple Stayman (2♣) to locate 4-4 major fits.",
       "Week 4: Add defensive counting—leading fourth-best against Notrump and keeping mental track of high cards left in each suit."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "poker-game-theory",
@@ -5432,7 +5436,9 @@
       "Week 2: Link basic bounce → side swing → basic bounce without tripping.",
       "Week 3: Drill your first crisscross every 4th jump.",
       "Week 4: Record a 20-second clip to check wrist position and rope arc."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "shadowboxing-footwork",
@@ -5846,7 +5852,9 @@
         "sport=running",
         "leisure=track"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "rucking",
@@ -5927,7 +5935,9 @@
       "Week 2: Increase distance to 4 km at the same 5 kg load while consciously checking brisk posture (ears over shoulders, short steps).",
       "Week 3: Add a gentle hill loop or 5 minutes of curb step-ups mid-walk to build posterior-chain stamina without extra weight.",
       "Week 4: Step weight up by 2 kg (to ~7 kg) on one shorter 25-minute outing and track pace per km against your unloaded walking baseline."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "darts-practice",
@@ -6108,7 +6118,9 @@
         "sport=disc_golf",
         "leisure=disc_golf_course"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "bouldering",
@@ -6288,7 +6300,9 @@
       "osmTags": [
         "leisure=park"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "cycling-exploration",
@@ -6366,7 +6380,9 @@
       "Week 2: Plan a winding 10km loop targeting dead-ends and side lanes.",
       "Week 3: Push your neighborhood completion map up by 5%.",
       "Week 4: Ride a loop in the opposite direction to discover new cafés or views."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "archery",
@@ -6454,7 +6470,9 @@
       "osmTags": [
         "sport=archery"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "streetcomplete",
@@ -6555,7 +6573,9 @@
       "Week 2: Filter quest types to focus on pedestrian accessibility (tactile paving, kerb heights, sidewalk presence) across one transit corridor.",
       "Week 3: Install or toggle Every Door to add missing shop opening hours, bike racks, and recycling bins that StreetComplete skips.",
       "Week 4: Review your public OSM edit heatmap on OSMCha and tackle a cluster of missing house numbers or park footpaths."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "merlin-bird-id",
@@ -6672,7 +6692,9 @@
         "leisure=nature_reserve",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "inaturalist",
@@ -6779,7 +6801,9 @@
         "garden:type=botanical",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "geocaching",
@@ -6874,7 +6898,9 @@
       "Week 2: Decode your first 'Hint' encryption (ROT13) only after searching 5 minutes, and read the 3 most recent logs to spot container size clues.",
       "Week 3: Attempt a short Multi-Cache where Stage 1 gives plaque numbers that compute Stage 2's final GPS coordinates.",
       "Week 4: Solve one Mystery/Puzzle cache from your desk before heading out—and keep an eye out for Trackable tags moving toward a goal."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "cloud-spotting",
@@ -6975,7 +7001,9 @@
       "Week 2: Compare morning cirrus or altostratus sheets against a live pressure/radar map to spot incoming warm fronts 6–12 hours ahead.",
       "Week 3: Learn species suffixes—cumulus humilis (fair-weather puffs) vs. congestus (cauliflower towers) vs. cumulonimbus anvil tops.",
       "Week 4: Hunt one rare accessory feature (virga rain curtains, lenticular lenses, crepuscular rays, or kelvin-helmholtz waves) and note wind shear."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "naked-eye-astronomy",
@@ -7070,7 +7098,9 @@
       "Week 2: Track the Moon across 3 clear evenings, noting how it shifts ~13° eastward against background stars and spotting the terminator line.",
       "Week 3: Learn averted vision (looking slightly beside a dim object) to pick up the Pleiades cluster count or faint Andromeda haze from a darker spot.",
       "Week 4: Check a Bortle light-pollution map to plan one 20-minute trip away from streetlights, and compare bright star colors (orange Betelgeuse/Arcturus vs. blue-white Rigel/Vega)."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "satellite-spotting",
@@ -7165,7 +7195,9 @@
       "Week 2: Add Tiangong (Chinese Space Station) and watch how its orange-white steady dot contrasts with blinking aircraft wing strobes.",
       "Week 3: Check Heavens-Above's 'Daily predictions for brighter satellites' list and spot 3 dimmer magnitude +1 to +2 polar-orbit passes.",
       "Week 4: Spot a bright satellite tumbling (periodic gentle pulsing flash from spent rocket stages) or catch an evening Starlink string if scheduled."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "walking-micro-routes",
@@ -7262,7 +7294,9 @@
       "Week 2: Sync your recorded GPX routes into CityStrides (or inspect in QGIS/OsmAnd) and draw out 3 'stub' dead-ends left hanging.",
       "Week 3: Plan a single continuous 'zero-backtrack' puzzle route linking 5 streets you have never stepped onto despite living nearby.",
       "Week 4: Measure your town completion percentage jump and photograph one quirky hidden shortcut, plaque, or lane discovered off the main drag."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "phone-macro-photo",
@@ -7352,7 +7386,9 @@
       "Week 2: Practice tap-to-focus plus dragging the sun/exposure slider slightly down so bright skies and highlights keep rich texture.",
       "Week 3: Shoot one 'high-contrast light & geometry' walk strictly in monochrome mode (black-and-white filter preview) to read shapes instead of color.",
       "Week 4: Pick one constraint (textures from 10 cm away or framing through arches/leaves) and build a cohesive 6-shot mini-series in Snapseed."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "foraging-id",
@@ -7454,7 +7490,9 @@
         "leisure=nature_reserve",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "rock-mineral-id",
@@ -7566,7 +7604,9 @@
         "natural=cliff",
         "natural=beach"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "aircraft-spotting",
@@ -7665,7 +7705,9 @@
       "osmTags": [
         "aeroway=aerodrome"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "ship-spotting-ais",
@@ -7766,7 +7808,9 @@
         "landuse=harbour",
         "leisure=marina"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "orient-map-compass",
@@ -7874,7 +7918,9 @@
         "leisure=nature_reserve",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "letterboxing",
@@ -7974,7 +8020,9 @@
       "Week 2: Calibrate your personal pace count (steps per 10 meters) along a straight footpath so classic 'walk 35 paces east' clues hit dead-on.",
       "Week 3: Sketch your own tiny signature symbol (3–5 cm) and try carving a starter eraser stamp with a craft blade or linocut gouge.",
       "Week 4: Write a clever draft 4-line riddle for a familiar landmark walk and test it with a friend to refine sightline ambiguity."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "astrophotography-phone",
@@ -8068,7 +8116,9 @@
       "Week 2: Shoot RAW (DNG) with manual infinity focus pulled slightly back until bright stars look tightest, comparing ISO 800 vs. 1600 vs. 3200.",
       "Week 3: Follow the 500-rule (~15–20s max on wide lens) to prevent star trails, and shoot 10 identical frames in a row for noise reduction.",
       "Week 4: Stack those 10 frames in Sequator or Siril (free) and gently stretch contrast to pull out faint Milky Way dust or Pleiades glow."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "memory-palace",
@@ -9432,7 +9482,9 @@
       "Week 2: Contrast two eras—pair a tight golden-age puzzle story (Asimov or Bradbury) with a speculative literary piece (Borges' 'Library of Babel' or Ted Chiang).",
       "Week 3: Pay attention to the opening 3 sentences and closing twist line of each story, spotting how economical setups carry emotional weight.",
       "Week 4: Sample an unfamiliar genre via Standard Ebooks (classic ghost story, noir detective, or translated fable) to build a 5-author personal shortlist."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "microscopy-foldscope",
@@ -9901,7 +9953,9 @@
       "Week 2: Pick one street block and date its buildings by decade using clues like roof pitch, chimney count, window-pane divisions, and facade symmetry.",
       "Week 3: Learn to spot structural honesty versus ornament—distinguish load-bearing arches and buttresses from decorative pilasters and faux stone quoins.",
       "Week 4: Build a personal map of 10 favorite local facades across at least 3 eras, noting which street materials repeat across the neighborhood."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "retro-computing-emulation",
@@ -10207,7 +10261,9 @@
         "man_made=observatory",
         "amenity=planetarium"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "knot-tying",
@@ -10492,7 +10548,9 @@
       "Week 2: Fold three distinct classes from Fold'N Fly—a distance dart, a hang-time glider, and a boomerang plane—and log flight time versus distance across 5 throws each.",
       "Week 3: Experiment systematically with dihedral angle (shallow V vs. flat vs. winglets) on the exact same airframe to observe roll stability and spiral recovery.",
       "Week 4: Build a precision paper plane using a ruler crease technique and run a 10-throw consistency challenge aiming to land within a 1-meter target zone."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "lockpicking-locksport",
@@ -10585,7 +10643,10 @@
       "Week 2: Practice feeling each pin click without peeking at the lock.",
       "Week 3: Master light vs. heavy tension control to detect binding pins.",
       "Week 4: Work up to a lock containing spool/security pins for counter-rotation."
-    ]
+    ],
+    "ageLegal": {
+      "note": "In Ireland, owning lock picks is legal, but carrying them away from home risks prosecution under s.15 of the Criminal Justice (Theft and Fraud Offences) Act 2001 if intended for theft or burglary, or without lawful excuse for adapted tools."
+    }
   },
   {
     "id": "electronics-repair",
@@ -11402,7 +11463,9 @@
       "Week 2: Practice push cuts, paring cuts, and stop cuts on scrap wood.",
       "Week 3: Carve the same simple shape twice — compare symmetry and clean facets.",
       "Week 4: Finish a favorite carving with food-safe mineral oil or beeswax."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "scale-models-gunpla",
@@ -11799,7 +11862,9 @@
       "Week 2: Tune the water cycle—if glass stays opaque all day, crack the lid for 2 hours; if bone dry with crisp moss, mist lightly once and log the jar's sweet spot.",
       "Week 3: Forage a tiny piece of weathered bark or angular stone to add vertical hardscape relief, creating miniature hills and shadow depth in a second jar.",
       "Week 4: Experiment with pairing two moss textures plus one humidity-loving fern or cutting (e.g. fittonia) in a larger recycled vessel, observing growth direction toward indirect light."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "leathercraft",
@@ -12209,7 +12274,9 @@
       "osmTags": [
         "natural=beach"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "generative-music-strudel",
@@ -13108,7 +13175,9 @@
       "Week 2: Practice 'blind contour' and big-shape-first framing—spend the first 60 seconds sketching the largest enclosing rectangle or silhouette before adding windows or details.",
       "Week 3: Add simple two-value depth using diagonal hatching or one gray marker pass strictly on shadow planes to make flat linework pop.",
       "Week 4: Sketch a bustling street corner or café interior with at least one loose background figure, using height-at-eye-level cues to keep perspective grounded."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "calligraphy-handlettering",
@@ -13413,7 +13482,9 @@
       "Week 2: Practice mic discipline—hold totally still with zero fabric rustle, angle your phone away from direct wind, and leave 5 seconds of quiet room tone at the head and tail.",
       "Week 3: Learn basic cleanup in Audacity: apply a gentle high-pass filter (around 80–120Hz) to strip wind rumble without hollowing out the texture, and make a seamless crossfaded ambient loop.",
       "Week 4: Record a contrasting 'near vs. far' soundscape pair (e.g. ticking clock/kettle close-up vs. distant harbor or train station) and contribute your cleanest clip to Freesound under CC0/CC-BY."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "harmonica-tin-whistle",
@@ -14049,7 +14120,9 @@
           "shop=photo"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "ascii-ansi-art",
@@ -15388,7 +15461,9 @@
         "shop=second_hand",
         "shop=antiques"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "cast-iron-seasoning",
@@ -17288,7 +17363,9 @@
       "Week 2: Practice clean articulation on the hand flute by tapping one finger like an ocarina tone hole to jump predictable intervals.",
       "Week 3: Work on pucker whistling pitch stability and add a gentle jaw-based vibrato on held notes.",
       "Week 4: Learn one local bird phrase (e.g., blackbird or great tit) and compare your pitch contour against a recording."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "tide-pool-exploring",
@@ -17399,7 +17476,9 @@
         "natural=shingle",
         "natural=beach"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "wildlife-tracking",
@@ -17514,7 +17593,9 @@
         "boundary=national_park",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "kite-flying-stunt",
@@ -17617,7 +17698,9 @@
         "landuse=recreation_ground",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "moss-lichen-spotting",
@@ -17716,7 +17799,9 @@
       "Week 2: Mist a dry tuft of wall moss with a tiny drop of water and watch it unfurl green within seconds.",
       "Week 3: Compare sunny south-facing walls against shady north-facing walls and count which hosts thicker moss cushions.",
       "Week 4: Learn five hyper-common species in your region (such as orange Xanthoria lichen or silver-tipped Bryum moss) so you recognize them at a glance."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "stone-skipping",
@@ -17803,7 +17888,9 @@
       "Week 2: Sort 10 found stones into 'best' and 'worst' shapes before throwing, then verify your prediction on actual skip counts.",
       "Week 3: Film one throw in slow motion on your phone to check whether your stones nose-dive (too steep) or tumble (not enough spin).",
       "Week 4: Practice sidearm hip rotation over a calm stretch to add distance without losing the flat release."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "sunrise-sunset-chasing",
@@ -17901,7 +17988,9 @@
       "osmTags": [
         "tourism=viewpoint"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "cartography-qgis",
@@ -18174,7 +18263,9 @@
       "Week 2: Spot three Geometric Sans faces (Futura, Avant Garde, or Century Gothic) in the wild by looking for near-circular 'O's and single-story 'a's.",
       "Week 3: Compare book covers to learn Humanist vs. Old Style serifs — look for slanted 'e' crossbars and warm diagonal stress.",
       "Week 4: Look up one favorite café or book-cover font on Fonts In Use and note its designer, release year, and historical twin."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "archive-internet-archaeology",
@@ -19250,7 +19341,13 @@
       "osmTags": [
         "sport=airsoft"
       ]
-    }
+    },
+    "ageLegal": {
+      "minAge": 16,
+      "note": "In Ireland, replicas at or under 1 joule are exempt from firearm licensing; buying one under 16 is illegal (many retailers and sites set 18+) and carrying one in public without reasonable excuse is an offence. Over 1 joule requires a firearm certificate."
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "arcade-gaming",
@@ -19463,7 +19560,9 @@
       "Week 2: Practice checking common hiding spots in an image clue: compass bearings, latitude/longitude fragments, odd border notches, and first-letter acrostics.",
       "Week 3: Pick one active free community hunt thread and verify one proposed theory against real map terrain and street signs.",
       "Week 4: Build a neat 1-page clue log separating verified facts from wild speculation — the discipline that keeps hunt teams from chasing rabbit holes."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "board-games",
@@ -19966,7 +20065,9 @@
       "Week 2: Memorize 10 classic crossword conventions — tense matching, abbreviation cues ('in brief'), and plural-to-plural endings.",
       "Week 3: Step up to Tuesday and Wednesday puzzles, learning to solve the theme reveal early so long entries click into place faster.",
       "Week 4: Do one puzzle purely from 'downs first' or sweep all 3-letter anchors first to build speed without relying on guesses."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "dominoes",
@@ -20834,7 +20935,9 @@
       "Week 2: Borrow or thrift one distinctive prop that anchors your character's vibe.",
       "Week 3: Practice 'yes, and' collaborative scenes that give other players a spotlight.",
       "Week 4: Volunteer as an NPC for a session to see how organizers pace drama and combat."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "logic-puzzles",
@@ -20935,7 +21038,9 @@
       "Week 2: Learn three classic Slitherlink patterns (adjacent 3–3 walls, diagonal 3–3 corners, and 0–3 edges) and watch harder grids open up.",
       "Week 3: Try Nurikabe or Akari (Light Up) to shift from loop-drawing logic to region-connectivity and reachability reasoning.",
       "Week 4: Tackle one verbal Knights & Knaves riddle set and verify your solution by checking every speaker's claim against a truth table."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "mechanical-puzzles",
@@ -21337,7 +21442,9 @@
       "osmTags": [
         "sport=paintball"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "pinball",
@@ -21640,7 +21747,9 @@
       "Week 2: Memorize the classic hunt extraction toolkit — indexing (A=1..Z=26), Braille, Semaphore, Morse, and reading first letters of sorted clues.",
       "Week 3: Practice knowing when to call 'stuck' after 20 minutes and hand a puzzle to a fresh teammate with clean notes on your sheet.",
       "Week 4: Sign up for one live free weekend online hunt (such as Galactic or Teammate Hunt) as a casual small team — even solving five puzzles feels electric."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "quiz-setting",
@@ -21733,7 +21842,9 @@
       "Week 2: Audit your last questions for 'gettable hooks' — replace obscure trivia dates with clues players can actually deduce from general knowledge.",
       "Week 3: Build a signature 'Connections' or 'Only Connect'-style final round where four answers hide a surprising shared link.",
       "Week 4: Time a test read-through aloud, cutting bloated wording so every question ends squarely on what players need to name."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "recreational-maths",
@@ -22127,7 +22238,9 @@
       "osmTags": [
         "shop=games"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "trading-card-games",
@@ -22629,7 +22742,9 @@
       "Week 2: Play a couple of online Codenames or Wavelength-style clue rounds focusing on crisp 2-word links that avoid the opponent's traps.",
       "Week 3: Practice 'rack balancing' in tile games — dump duplicate vowels early and hold high-flexibility hooks like S, E, R, T.",
       "Week 4: Host a zero-gear kitchen-table round of Botticelli or Contact with friends using nothing but quick lateral clues."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "amateur-seismology",
@@ -22816,7 +22931,9 @@
       "Week 2: Join a local archaeological society talk or lab finds-washing evening.",
       "Week 3: Practice drawing a simple scaled sketch plan of a wall or garden boundary.",
       "Week 4: Volunteer for a fieldwalking survey day to spot surface pottery safely."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "astrophotography",
@@ -22912,7 +23029,9 @@
         "observatory:type=astronomical",
         "man_made=observatory"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "aurora-chasing",
@@ -23013,7 +23132,9 @@
       "Week 2: Scout two north-facing horizons on a light-pollution map (Bortle 4 or lower) and test a 5-second handheld-braced night exposure of stars.",
       "Week 3: Track a coronal hole high-speed stream across 3 days and correlate sudden southward Bz dips with live magnetometer spikes near your latitude.",
       "Week 4: Set up a free threshold alert for Kp ≥ 5 and practice locking focus to infinity in the dark using distant streetlights or bright stars."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "battlefield-touring",
@@ -23118,7 +23239,9 @@
         "historic=battlefield",
         "museum=military"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "braille",
@@ -23393,7 +23516,9 @@
       "Week 2: Build a crisp pinhole-and-screen cardboard viewer and test projection contrast on a clear midday sun using the shade of a tree canopy as a bonus.",
       "Week 3: Study a historical eclipse cloud-climatology map along the next path of totality to compare two backup viewing towns.",
       "Week 4: Practice the difference between umbra, penumbra, and annularity with a torch, tennis ball, and coin, then run a 2-minute gear check before the next lunar eclipse."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "entomology",
@@ -23498,7 +23623,9 @@
         "leisure=nature_reserve",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "esperanto",
@@ -23696,7 +23823,9 @@
       "Week 2: Twist a 1-meter length of two-ply cordage and test its breaking weight.",
       "Week 3: Shape a small clay pinch pot or Roman oil lamp copying museum dimensions.",
       "Week 4: Write a one-page test summary comparing your tool marks to published archaeological photos."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "fossil-hunting",
@@ -23799,7 +23928,9 @@
       "venue": "Coastal cliffs, quarry, or geology trail",
       "search": "fossil beach geology",
       "osmTags": []
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "genealogy-family-history",
@@ -23996,7 +24127,9 @@
         "amenity=grave_yard",
         "landuse=cemetery"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "heraldry",
@@ -24185,7 +24318,9 @@
       "Week 2: Run 3 simulated launches across different jet-stream days on the SondeHub Predictor, noting how wind shear changes the landing distance.",
       "Week 3: Read a live Skew-T atmospheric profile from a balloon you tracked to spot the tropopause inversion where temperature stops dropping.",
       "Week 4: Identify the radiosonde hardware family launched nearest you (e.g., Vaisala RS41 or Meteomodem M20) and research amateur radio club HAB launches in your region."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "industrial-archaeology",
@@ -24297,7 +24432,9 @@
         "historic=railway",
         "historic=canal"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "latin-ancient-greek",
@@ -24493,7 +24630,9 @@
       "osmTags": [
         "amenity=language_school"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "literary-translation",
@@ -24699,7 +24838,9 @@
       "Week 2: Rinse and dry a fresh batch of flat-roof gutter sediment through a fine kitchen sieve.",
       "Week 3: Practice visual tests on ordinary gravel—dark fusion crust, regmaglypts, and high density.",
       "Week 4: Verify legal collecting rules before scanning any public dry lakebed or strewn field."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "military-history",
@@ -25280,7 +25421,9 @@
       "Week 2: Calibrate your SDR gain on a quiet frequency far from local Wi-Fi routers.",
       "Week 3: Tune toward a distant VHF beacon or FM station during a meteor shower to log pings.",
       "Week 4: Map out a DIY 1420 MHz hydrogen-line horn or cantenna build plan."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "shorthand",
@@ -25480,7 +25623,9 @@
       "Week 2: Verify finder scopes are capped or removed so nobody accidentally sights the unfiltered Sun.",
       "Week 3: Track the same sunspot group every two days to watch solar rotation carry it across the disk.",
       "Week 4: Log sunspot counts alongside NOAA's daily space-weather report."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "spaceflight-following",
@@ -25687,7 +25832,9 @@
       "Week 2: Learn to separate straight-line gust fronts (shelf clouds) from rotating storm bases (wall clouds, inflow notches) using official training case studies.",
       "Week 3: Track a thunderstorm's 30-minute lifecycle across both base reflectivity and Doppler velocity scans to spot inbound/outbound wind shifts.",
       "Week 4: Log a personal lightning safety protocol (if you hear thunder, move immediately to safe shelter and stay at least 30 minutes after the last thunder) and build a saved checklist of three regional weather links (outlook, radar, surface winds/dewpoints)."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "sundial-making",
@@ -25787,7 +25934,9 @@
       "Week 2: Compute every hour-line angle cleanly using tan(θ) = sin(φ) × tan(15° × h) and re-draw a cleaner full-day dial plate with half-hour ticks.",
       "Week 3: Align your gnomon against true local solar noon (not magnetic compass north!) and measure the offset between your dial and standard clock time due to longitude.",
       "Week 4: Add a small printed Equation of Time correction table to the dial base, or experiment with a vertical south-facing wall dial for a sunny window."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "aromatherapy",
@@ -25973,7 +26122,9 @@
       "Week 2: Ask one open question about a place they lived or a favorite song and really listen.",
       "Week 3: Bring a small shared activity—a photo album, newspaper quiz, or deck of cards.",
       "Week 4: Check in with your volunteer coordinator to confirm boundaries and keep the rhythm sustainable."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "book-reviewing",
@@ -26175,7 +26326,9 @@
         "leisure=sauna",
         "amenity=public_bath"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "adult-colouring-books",
@@ -26548,7 +26701,9 @@
         "boundary=national_park",
         "leisure=park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "hosting-travellers",
@@ -26812,7 +26967,9 @@
       "Week 2: Aim to speak less than 40% of the time—practice asking 'What options have you already tried?'",
       "Week 3: Share one real mistake you made at their stage and what it taught you.",
       "Week 4: Review progress together and confirm whether the cadence still fits both schedules."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "philosophy-reading",
@@ -26905,7 +27062,9 @@
       "Week 2: Steelman an objection to the author's main claim as strongly as you can.",
       "Week 3: Pair your primary text with a companion overview on the Stanford Encyclopedia of Philosophy.",
       "Week 4: Attend one local philosophy café, Meetup group, or structured online reading circle."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "mat-pilates",
@@ -27090,7 +27249,9 @@
         "sport=martial_arts",
         "amenity=community_centre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "daily-reading",
@@ -27506,7 +27667,9 @@
         "sport=martial_arts",
         "amenity=community_centre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "tutoring",
@@ -27592,7 +27755,9 @@
       "Week 2: Have the student explain the solved problem back to you in their own words.",
       "Week 3: Keep a 2-line post-session log of what clicked and where they stumbled.",
       "Week 4: Swap one drill into a quick game or real-world example to keep energy high."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "volunteering",
@@ -27679,7 +27844,9 @@
       "Week 2: Ask regulars which recurring shift needs the most reliable extra pair of hands.",
       "Week 3: Try a completely different task type (e.g. outdoor cleanup vs indoor sorting) to see what energizes you.",
       "Week 4: Put one recurring shift on your calendar so helping becomes effortless rather than debated each month."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "daily-walking",
@@ -27786,7 +27953,9 @@
       "Week 2: Anchor one walk to an existing cue—like right after morning coffee or lunch.",
       "Week 3: Save one longer 45-minute weekend loop featuring a park, bridge, or bakery stop.",
       "Week 4: Invite a friend for a 'walk-and-catch-up' instead of sitting indoors."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "yoga",
@@ -27971,7 +28140,9 @@
       "Week 2: Dial vent adjustments to hold 120°C for 3 straight hours without big swings.",
       "Week 3: Try the 3-2-1 or unwrapped rib test to feel how tug-off-the-bone tenderness works.",
       "Week 4: Experiment with fruitwood vs. oak smoke and keep a cook log of weather and times."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "cake-cookie-decorating",
@@ -28159,7 +28330,9 @@
       "Week 2: Test direct-on-coal roasting (sweet potatoes or peppers buried in ash).",
       "Week 3: Bake simple skillet flatbread or bannock right beside the embers.",
       "Week 4: Coordinate a two-dish camp dinner using coals under and over a lidded pot."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "cast-iron-cooking",
@@ -28798,7 +28971,11 @@
       "Week 2: Track bubbles slowing and take a second hydrometer reading 3 days apart.",
       "Week 3: Add tannin/acid balance with steeped black tea or crabapple juice next batch.",
       "Week 4: Experiment with safe backsweetening (non-fermentable sweetener) or dry-hopping."
-    ]
+    ],
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, making cider at home for personal use is legal without a licence (18+ to buy alcohol); selling it or distilling spirits is illegal."
+    }
   },
   {
     "id": "cocktail-making",
@@ -28886,7 +29063,11 @@
       "Week 2: Master the stirred Old Fashioned template (spirit + sugar + bitters + dilution).",
       "Week 3: Practice expressing citrus oils over the glass and testing dry vs. sweet vermouth.",
       "Week 4: Build a seasonal zero-proof mocktail using house shrub or spiced tea syrup."
-    ]
+    ],
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, you must be 18+ to buy alcohol or drink in public; home consumption under 18 needs parental consent."
+    }
   },
   {
     "id": "coffee-roasting",
@@ -28990,7 +29171,9 @@
           "shop=coffee"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "coffee-tasting",
@@ -29179,7 +29362,9 @@
       "Week 2: Smoke flaky sea salt, whole almonds, and butter for instant kitchen upgrades.",
       "Week 3: Try cold-smoked dry-cured salmon (gravlax-style cure + Cure #1/safe temp rules), freezing the raw fish first (-20°C for 7 days) to kill parasites.",
       "Week 4: Compare light cherry vs. bold hickory smoke times (1h vs. 3h)."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "cookie-decorating",
@@ -29366,7 +29551,13 @@
           "shop=alcohol"
         ]
       }
-    }
+    },
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, you must be 18+ to buy alcohol or drink in public; home consumption under 18 needs parental consent."
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "dehydrating-and-jerky",
@@ -29641,7 +29832,9 @@
           "shop=farm"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "fermenting-preserving",
@@ -29833,6 +30026,10 @@
           "shop=wine"
         ]
       }
+    },
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, you must be 18+ to buy alcohol or drink in public; home consumption under 18 needs parental consent."
     }
   },
   {
@@ -30016,7 +30213,9 @@
         "amenity=marketplace",
         "amenity=fast_food"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "gingerbread-houses",
@@ -30279,7 +30478,9 @@
       "Week 2: Grill high-heat vegetables (asparagus, halved romaine, scallions) with char and crunch.",
       "Week 3: Try skewers and flatbread directly over white-hot coals.",
       "Week 4: Experiment with brushing herb-oil bundles or simple compound butter right at rest."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "home-baking",
@@ -30554,7 +30755,11 @@
       "Week 2: Monitor fermentation temp and let yeast finish cleaning up before bottling.",
       "Week 3: Measure priming sugar carefully in grams for safe, even carbonation.",
       "Week 4: Try steeping specialty grains or dry-hopping a small SMaSH (single malt & hop) batch."
-    ]
+    ],
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, brewing beer at home for personal use is legal without a licence (18+ to buy alcohol); selling it or distilling spirits is illegal."
+    }
   },
   {
     "id": "hosting-dinner-parties",
@@ -31161,7 +31366,11 @@
       "Week 2: Check gravity readings and rack off heavy sediment once clear.",
       "Week 3: Start a berry melomel (blackberry/blueberry) or spiced apple cyser.",
       "Week 4: Learn safe stabilization (sorbate + metabisulfite) before backsweetening with honey."
-    ]
+    ],
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, making mead at home for personal use is legal without a licence (18+ to buy alcohol); selling it or distilling spirits is illegal."
+    }
   },
   {
     "id": "miso-and-koji",
@@ -31508,7 +31717,9 @@
       "Week 2: Put ice, cups, and one batch drink away from the kitchen stove to stop bottlenecks.",
       "Week 3: Build a 3-stage playlist (arrival chill, peak upbeat, late wind-down).",
       "Week 4: Do a 5-minute post-party debrief noting what ran out or sat untouched."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "pasta-making",
@@ -31969,7 +32180,9 @@
         "amenity=restaurant",
         "amenity=cafe"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "sausage-making",
@@ -32418,7 +32631,9 @@
         "amenity=marketplace",
         "amenity=fast_food"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "supper-club-hosting",
@@ -33073,6 +33288,10 @@
           "shop=alcohol"
         ]
       }
+    },
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, you must be 18+ to buy alcohol or drink in public; distilling spirits at home without a Revenue licence is illegal."
     }
   },
   {
@@ -33167,6 +33386,10 @@
           "shop=wine"
         ]
       }
+    },
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, making wine at home for personal use is legal without a licence (18+ to buy alcohol); selling it or distilling spirits is illegal."
     }
   },
   {
@@ -33261,6 +33484,10 @@
           "shop=wine"
         ]
       }
+    },
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, you must be 18+ to buy alcohol or drink in public; home consumption under 18 needs parental consent."
     }
   },
   {
@@ -33552,7 +33779,9 @@
           "shop=second_hand"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "art-prints",
@@ -33674,7 +33903,9 @@
           "shop=art"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "art-toys",
@@ -33775,7 +34006,9 @@
         "shop=model",
         "shop=collector"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "banknote-collecting",
@@ -34004,7 +34237,9 @@
           "shop=books"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "bottle-digging",
@@ -34101,7 +34336,9 @@
       "Week 2: Learn to spot applied vs tooled vs machine-made lips (ABM) to narrow manufacturing dates to a decade.",
       "Week 3: Practice safe cleaning—never shock cold glass with boiling water, and keep delicate labels dry.",
       "Week 4: Always backfill your holes completely and pack out modern broken glass or scrap safely."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "car-spotting",
@@ -34191,7 +34428,9 @@
       "Week 2: Learn how to tell standard trims from rare homologation or special-edition packages by brakes, vents, and badges.",
       "Week 3: Practice clean three-quarter front angles at crouching height to make everyday street shots pop.",
       "Week 4: Explore r/exoticspotting and r/StreetviewCarSpotting for armchair hunts on rainy days."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "cassette-collecting",
@@ -34408,7 +34647,9 @@
       "osmTags": [
         "historic=castle"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "coaster-riding",
@@ -34510,7 +34751,9 @@
       "osmTags": [
         "tourism=theme_park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "coin-collecting",
@@ -35348,7 +35591,9 @@
           "shop=art"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "gig-going",
@@ -35571,7 +35816,9 @@
       "osmTags": [
         "leisure=stadium"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "hi-fi-listening",
@@ -35782,7 +36029,9 @@
       "Week 2: Test old bridges, ferry landings, and fishing piers where items realistically dropped.",
       "Week 3: Keep strong magnets strictly away from phones, pacemakers, bank cards, and watches.",
       "Week 4: Always dispose of rusted scrap safely rather than leaving hazards on the towpath."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "manga-collecting",
@@ -36424,7 +36673,9 @@
         "wetland=tidalflat",
         "natural=beach"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "museums-and-heritage",
@@ -36528,7 +36779,9 @@
       "osmTags": [
         "tourism=museum"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "opera",
@@ -36633,7 +36886,9 @@
       "osmTags": [
         "amenity=theatre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "perfume-making",
@@ -36844,7 +37099,9 @@
       "Week 2: Follow cited guests or books mentioned in episodes to turn audio listening into real rabbit holes.",
       "Week 3: Try one radio-documentary or field-recorded soundscape series to appreciate audio craft.",
       "Week 4: Share one episode pick in a tiny swap thread with a friend and compare reactions."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "postcard-collecting",
@@ -37179,7 +37436,9 @@
         "shop=books",
         "shop=antiques"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "retro-game-collecting",
@@ -37706,7 +37965,9 @@
       "Week 2: Check artists' social tags after walks to discover hidden side-street pieces and studio prints.",
       "Week 3: Shoot one straight-on architectural shot plus one macro texture detail of spray, stencil, or wheatpaste.",
       "Week 4: Revisit a legal-wall zone a month later to build a before-and-after timeline."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "theatre-going",
@@ -37919,7 +38180,9 @@
       "osmTags": [
         "railway=station"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "typewriters",
@@ -38573,7 +38836,9 @@
       "osmTags": [
         "heritage=1"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "bag-making",
@@ -38775,7 +39040,9 @@
       "Week 2: Experiment with twining rows to lock base spokes evenly before turning sides up.",
       "Week 3: Try a lashed or braided border rim to keep tensions crisp.",
       "Week 4: Test coiled pine-needle or paper-twine baskets using a tapestry needle."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "bath-bomb-making",
@@ -39634,7 +39901,9 @@
       "Week 2: Experiment with pigment marbling by folding two toned mixes lightly.",
       "Week 3: Try crushed stone chips or glass aggregate wet-sanded flat for terrazzo coasters.",
       "Week 4: Build a reusable two-part cardboard or melamine mold for larger trays or bookends."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "cosplay",
@@ -40646,7 +40915,9 @@
       "Week 2: Set string lines and A-frame batter guides to keep both wall faces sloping evenly inward.",
       "Week 3: Pack angular hearting stones tightly inside the core to eliminate hollow voids.",
       "Week 4: Cap the wall with tight vertical cope stones that lock the top course under tension."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "embroidery",
@@ -40939,7 +41210,9 @@
       "Week 2: Learn platform abrading—lightly grinding sharp edges strengthens them for longer flakes.",
       "Week 3: Practice consistent spacing for neat pressure-flaked serrated edges.",
       "Week 4: Attempt a notched projectile point and log angles that caused hinge fractures."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "flower-arranging",
@@ -42341,7 +42614,9 @@
       "Week 2: Rinse every rock and barrel thoroughly between grit stages so coarse grit never scratches polish.",
       "Week 3: Try hand-sanding a soft stone (soapstone/serpentine) wet through 220→2000 grit.",
       "Week 4: Wire-wrap or bezel-set your favorite polished stone into a wearable pendant."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "latch-hook",
@@ -42864,7 +43139,9 @@
       "Week 2: Follow andamento—let tile rows curve and flow around focal motifs rather than random fill.",
       "Week 3: Try dark charcoal grout vs. bright white grout to see how dramatically colors shift.",
       "Week 4: Mosaic a terracotta flower pot using weather-rated adhesive and exterior sealer."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "natural-dyeing",
@@ -42951,7 +43228,9 @@
       "Week 2: Label every swatch with fiber type, mordant, dye ratio, and steep time in a sample notebook.",
       "Week 3: Try bundle dyeing—roll pressed petals and onion skins inside damp silk or cotton and steam.",
       "Week 4: Shift colors dramatically by dipping half a dyed swatch in an iron-water bath."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "needle-felting",
@@ -43881,7 +44160,9 @@
       "Week 2: Change blotting sheets once after 3 days on juicier flowers to keep bright original colors.",
       "Week 3: Label species name, date, and location in a small botanical field journal.",
       "Week 4: Arrange dried blooms symmetrically inside a double-glass floating frame away from direct sun."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "pyrography",
@@ -45310,7 +45591,9 @@
         "craft=stonemason",
         "craft=sculptor"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "string-art",
@@ -45695,7 +45978,9 @@
       "Week 2: Check primary color neighbors (avoid mixing orange+blue directly unless you want earthy brown).",
       "Week 3: Try ice dyeing—dust dry dye powder over ice cubes resting on banded cloth for watercolor splits.",
       "Week 4: Experiment with crisp Japanese shibori accordion pleats clamped between wooden blocks."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "tufting-and-punch-needle",
@@ -46077,7 +46362,9 @@
         "shop=florist",
         "shop=garden_centre"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "3d-printing",
@@ -46284,7 +46571,9 @@
       "osmTags": [
         "leisure=hackerspace"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "architectural-model-making",
@@ -46593,7 +46882,9 @@
       "osmTags": [
         "craft=blacksmith"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "boat-building",
@@ -46684,7 +46975,9 @@
       "Week 2: Glass and saturate the exterior seams with proper ventilation and gloves.",
       "Week 3: Fit gunwales, bulkheads, and seats while checking hull symmetry.",
       "Week 4: Fair, sand, and apply UV-protective marine varnish before your launch checklist."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "bow-making",
@@ -46776,7 +47069,9 @@
       "Week 2: Cut clean string nocks and build a simple braided tillering rope.",
       "Week 3: Remove wood in tiny scraper strokes, exercising the limbs 30 times after each adjustment.",
       "Week 4: Test-shoot light arrows safely at a proper target backstop and finish with linseed oil."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "camera-repair",
@@ -46966,7 +47261,9 @@
       "osmTags": [
         "amenity=car_wash"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "car-restoration",
@@ -47063,7 +47360,9 @@
         "shop=car_parts",
         "shop=car_repair"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "car-tuning",
@@ -47164,7 +47463,9 @@
         "shop=car_parts",
         "shop=car_repair"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "chainsaw-carving",
@@ -47260,7 +47561,9 @@
       "Week 2: Practice smooth plunge-free feathering cuts and learn proper chain sharpening.",
       "Week 3: Carve a simple sitting owl using big geometric planes before rounding edges.",
       "Week 4: Seal end-grain with anchorseal or outdoor oil to reduce drying cracks."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "circuit-bending",
@@ -47877,7 +48180,9 @@
       "osmTags": [
         "leisure=hackerspace"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "coppersmithing",
@@ -48178,7 +48483,9 @@
           "shop=hobby"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "e-bike-building",
@@ -48273,7 +48580,9 @@
       "osmTags": [
         "leisure=hackerspace"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "fpv-drones",
@@ -48391,7 +48700,9 @@
           "shop=hobby"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "furniture-restoration",
@@ -48575,7 +48886,9 @@
       "Week 2: Check chain tension, master-link clip direction, and secure a full chain guard.",
       "Week 3: Tune sprocket gear ratio for acceleration vs. top speed on your riding space.",
       "Week 4: Inspect every castle nut, cotter pin, and weld crack after the first hour of running."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "guitar-pedal-building",
@@ -48885,7 +49198,9 @@
       "Week 2: Program nearby repeaters and practice clear callsign exchange habits.",
       "Week 3: Build a simple quarter-wave ground-plane or J-pole antenna from coax/wire.",
       "Week 4: Try Parks on the Air (POTA) listening or bounce a signal off an FM ham satellite."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "hand-engraving",
@@ -49268,7 +49583,9 @@
       "Week 2: Calculate amp draw at 100% white and size your inline DC fuse and wire gauge.",
       "Week 3: Build a 1-minute effect sequence in xLights timed strictly to music beats.",
       "Week 4: Mount pixels cleanly inside PVC/coroplast channels with weatherproof glands."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "home-automation",
@@ -49642,7 +49959,9 @@
       "Week 2: Leave the edge about a dime's thickness before heat-treat to avoid warping or cracking.",
       "Week 3: Hand-sand sequentially (120→220→400 grit) changing direction each grit to catch scratches.",
       "Week 4: Test edge geometry in the kitchen and sew a simple stitched leather sheath."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "lego-building",
@@ -50144,7 +50463,9 @@
       "osmTags": [
         "leisure=hackerspace"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "metal-casting",
@@ -50240,7 +50561,9 @@
       "Week 2: Add proper risers and thin air vents so molten metal fills sharp corners without shrinkage.",
       "Week 3: Pre-warm molds and steel tools carefully near the lid to drive out every drop of moisture.",
       "Week 4: Try casting a 3D-printed pattern cleanly using a split two-part sand flask."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "model-engineering",
@@ -50561,7 +50884,12 @@
         "shop=hobby",
         "shop=toys"
       ]
-    }
+    },
+    "ageLegal": {
+      "note": "In Ireland, IAA S.I. 25/2023 exempts small paper, wood or frangible rockets up to 500 g from airspace permission when flown safely; larger rockets need IAA permission and propellant motors require Department of Justice import and storage permission."
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "model-ship-building",
@@ -50765,7 +51093,9 @@
       "Week 2: Learn sail-trim basics: sheet in tightly upwind, ease out gently running downwind.",
       "Week 3: Read surface ripples on the pond to spot approaching puffs 5 seconds early.",
       "Week 4: Always keep receiver electronics dry and double-check hatch tape before launch."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "motorcycle-maintenance",
@@ -50873,7 +51203,9 @@
         "shop=motorcycle_repair",
         "shop=motorcycle"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "pc-building",
@@ -51398,7 +51730,9 @@
         "shop=hobby",
         "shop=toys"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "rc-cars-and-planes",
@@ -51510,7 +51844,9 @@
         "shop=hobby",
         "shop=toys"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "rc-helicopters",
@@ -51628,7 +51964,9 @@
           "shop=hobby"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "rc-planes",
@@ -51746,7 +52084,9 @@
           "shop=hobby"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "rc-rock-crawling",
@@ -51853,7 +52193,9 @@
         "shop=hobby",
         "shop=toys"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "robotics",
@@ -52250,7 +52592,9 @@
       "Week 2: Check diagonal measurements (`A→C == B→D`) before fastening floor sheathing.",
       "Week 3: Install proper drip edge, underlayment, and roof flashing so winter rain sheds cleanly.",
       "Week 4: Hang a square, non-sagging door with a diagonal compression brace from bottom-hinge to top-latch."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "ship-in-a-bottle",
@@ -52547,7 +52891,9 @@
       "Week 3: Practice diagnosing 2-stroke fuel-line cracks and primer bulbs on string trimmers.",
       "Week 4: Always stabilize fuel or drain tanks before winter storage so jets stay crystal clean."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "solar-projects",
@@ -52633,7 +52979,9 @@
       "Week 2: Check open-circuit panel voltage in sun and tilt angle vs. flat shading losses.",
       "Week 3: Install proper DC disconnect switch so you can service cables safely anytime.",
       "Week 4: Log cloud vs. full-sun harvest watts over a week to right-size battery autonomy."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "spoon-carving",
@@ -52724,7 +53072,9 @@
       "Week 2: Keep green wood blanks sealed inside a ziplock bag in the fridge between sessions so they stay soft.",
       "Week 3: Try 'burnishing' the dry carved surface with a smooth pebble for a glossy natural sheen.",
       "Week 4: Bake a finished walnut-oiled spoon lightly in the oven for a warm toasted patina."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "stick-making",
@@ -52815,7 +53165,9 @@
       "Week 2: Hang green stems vertically under slight weight or in bundles to season straight for months.",
       "Week 3: Warm bent sections gently (never scorching!) to coax curves straight over a knee or jig.",
       "Week 4: Whip a neat paracord or leather wrist grip around the thumb notch."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "synth-diy",
@@ -53016,7 +53368,9 @@
       "Week 2: Drill slightly offset ('drawbore') peg holes so oak pegs pull shoulders dead-tight.",
       "Week 3: Tune chisel bevels razor-sharp on a wet stone—clean paring slashes effort in half.",
       "Week 4: Always plan clear lifting paths and two-person calls before rolling heavy bents upright."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "tool-restoration",
@@ -53209,7 +53563,9 @@
       "Week 2: Bleed air cleanly from diesel fuel lines or inspect breaker points on petrol magnetos.",
       "Week 3: Inspect radiator hoses, fan belt, and clean decades of oily chaff off cooling fins.",
       "Week 4: Always verify PTO shields and brakes before taking a restored tractor to a village rally."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "treehouse-building",
@@ -53310,7 +53666,9 @@
       "Week 2: Keep decking gaps ~5–10 cm clear around living trunks so bark expands freely for decades.",
       "Week 3: Install sturdy waist-high guardrails with tight baluster spacing before inviting anyone up.",
       "Week 4: Inspect hardware annually for bark overgrowth, rot pockets, and loose fasteners."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "upholstery",
@@ -53507,7 +53865,9 @@
         "craft=blacksmith",
         "leisure=hackerspace"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "woodturning",
@@ -53847,7 +54207,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "animal-rescue",
@@ -53960,7 +54322,9 @@
       "osmTags": [
         "amenity=animal_shelter"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "ant-keeping",
@@ -54145,7 +54509,9 @@
       "Week 2: Test ammonia and nitrite every 3 days to watch beneficial bacteria establish.",
       "Week 3: Dial in timer or siphon flow so roots get both oxygen and wet cycles.",
       "Week 4: Log pH drift (aiming ~6.8–7.0 compromise for fish, microbes, and greens)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "backpacking",
@@ -54250,7 +54616,9 @@
           "shop=outdoor"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "bat-detecting",
@@ -54361,7 +54729,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "beachcombing",
@@ -54475,7 +54845,9 @@
       "osmTags": [
         "natural=beach"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "bee-hotels",
@@ -54563,7 +54935,9 @@
       "Week 2: Check for any bird pecking and add a 2cm-spaced wire guard if needed.",
       "Week 3: Log the date the first bees inspect tubes and note what nearby blossoms they visit.",
       "Week 4: Plan a single patch of native spring/summer pollen plants within 50m."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "beekeeping",
@@ -54674,7 +55048,9 @@
       "osmTags": [
         "craft=beekeeper"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "bird-keeping",
@@ -54880,7 +55256,9 @@
         "leisure=nature_reserve",
         "leisure=bird_hide"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "bonsai",
@@ -55000,7 +55378,9 @@
         "shop=garden_centre",
         "shop=florist"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "bushcraft",
@@ -55118,7 +55498,9 @@
           "shop=outdoor"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "butterfly-rearing",
@@ -55216,7 +55598,9 @@
       "Week 2: Gently mist only if dry indoors and keep direct hot sun off the mesh cage.",
       "Week 3: Record dates of each instar shed, chrysalis color shift, and emergence.",
       "Week 4: Plant extra nectar and host species in a sunny corner so wild butterflies come to you."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "butterfly-watching",
@@ -55331,7 +55715,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "camera-trapping",
@@ -55439,7 +55825,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "camping",
@@ -55559,7 +55947,9 @@
         "tourism=camp_site",
         "tourism=caravan_site"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "carnivorous-plants",
@@ -55670,7 +56060,9 @@
         "shop=garden_centre",
         "shop=florist"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "carp-fishing",
@@ -55780,7 +56172,9 @@
       "osmTags": [
         "leisure=fishing"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "cat-training",
@@ -55981,7 +56375,9 @@
         "leisure=garden",
         "landuse=allotments"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "composting",
@@ -56069,7 +56465,9 @@
       "Week 3: If it sits cold and dry, water gently like a wrung-out sponge and add coffee grounds.",
       "Week 4: Top-dress a garden bed or pot with finished screened compost."
     ],
-    "dailyLife": true
+    "dailyLife": true,
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "conservation-work",
@@ -56179,7 +56577,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "country-counting",
@@ -56286,7 +56686,9 @@
       "Week 2: Sketch one overlooked neighboring country or border region you could visit via train or budget bus for a deep 3-day weekend.",
       "Week 3: Compare two different regional frameworks (e.g., Travelers' Century Club vs NomadMania regions) and pick the one that best rewards slow travel over airport hops.",
       "Week 4: Build a mini dossier for your next target country covering 3 local dishes, 1 historical turning point, basic greeting phrases, and realistic seasonal weather."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "dog-agility",
@@ -56382,7 +56784,9 @@
       "osmTags": [
         "leisure=dog_park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "dog-grooming",
@@ -56574,7 +56978,9 @@
       "Week 2: Match your jogging speed to your dog's natural effortless trot (never pulling ahead).",
       "Week 3: Practice calm teeth checks and gentle hands-on exams from a friend acting as judge.",
       "Week 4: Review show etiquette — generous spacing, gracious sportsmanship, and plenty of rest breaks."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "dog-training-and-agility",
@@ -56684,7 +57090,9 @@
         "leisure=dog_park",
         "amenity=animal_training"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "duck-keeping",
@@ -56766,7 +57174,9 @@
       "Week 2: Keep ducklings/young birds on waterfowl-safe feed with proper niacin to protect legs.",
       "Week 3: Set water bowls over a gravel/slate splash pad to stop muddy trenching.",
       "Week 4: Hot-compost dirty duck bedding to kill pathogens before using it on food crops (or wait 90–120 days before harvest)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "falconry",
@@ -56867,7 +57277,9 @@
       "Week 2: Master the falconer's knot (one-handed tether knot) on a thick paracord loop.",
       "Week 3: Attend a local club field meet as a respectful beater/observer.",
       "Week 4: Study native raptor ecology, quarantine health signs, and quarry laws."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "fastpacking",
@@ -56967,7 +57379,9 @@
           "shop=outdoor"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "fishing",
@@ -57088,7 +57502,9 @@
           "shop=fishing"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "fishkeeping",
@@ -57298,7 +57714,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "fly-fishing",
@@ -57420,7 +57838,9 @@
           "shop=fishing"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "foraging",
@@ -57526,7 +57946,9 @@
       "osmTags": [
         "leisure=nature_reserve"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "fruit-trees",
@@ -57624,7 +58046,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "game-hunting",
@@ -57715,7 +58139,13 @@
       "Week 2: Practice quiet walking, wind checking, and judging distances accurately outdoors.",
       "Week 3: Study target-animal anatomy for clean, humane vital-zone shot placement.",
       "Week 4: Learn field-dressing cooling hygiene and simple wild-game recipes."
-    ]
+    ],
+    "ageLegal": {
+      "minAge": 16,
+      "note": "In Ireland, hunting with a firearm requires age 16+, a Garda firearm certificate, landowner permission and (for deer) an NPWS licence with approved training; 14+ may hold a supervised training certificate."
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "garden-bird-feeding",
@@ -57818,7 +58248,9 @@
       "Week 2: Keep a tiny notebook tally by your kettle to spot seasonal arrival patterns.",
       "Week 3: Add a suet block or unsalted peanuts to pull in woodpeckers, nuthatches, and wrens.",
       "Week 4: If you notice any fluffed-up lethargic birds, take feeders down and disinfect for 2 weeks."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "garden-design",
@@ -57932,7 +58364,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "gardening",
@@ -58045,7 +58479,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "gold-panning",
@@ -58141,7 +58577,9 @@
       "Week 2: Learn to read inside bends, behind big boulders, and bedrock cracks where heavy gold drops.",
       "Week 3: Distinguish real gold (malleable, stays golden in shade) from shiny fool's pyrite/mica.",
       "Week 4: Keep an index card inside each vial logging river, bend, and conditions."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "grafting",
@@ -58254,7 +58692,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "grape-growing",
@@ -58357,7 +58797,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "guinea-pig-keeping",
@@ -58552,7 +58994,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "hiking",
@@ -58660,7 +59104,9 @@
         "boundary=national_park",
         "tourism=viewpoint"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "homesteading",
@@ -58748,7 +59194,9 @@
       "Week 2: Start a kitchen-scrap compost bin or wormery to close your food loop.",
       "Week 3: Preserve one jar of quick-pickled veggies or fruit jam using tested acidity ratios.",
       "Week 4: Repair one broken home item or mend a worn pair of trousers instead of replacing it."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "houseplants",
@@ -59013,7 +59461,9 @@
       "Week 2: Check hole depth right away — keep lures hovering 15–45cm off the bottom.",
       "Week 3: Try gentle lift-drop-pause jigging cadences; cold fish often strike right on the dead pause.",
       "Week 4: Pack a thermos of hot broth and spare dry wool gloves inside a ziplock bag."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "isopod-keeping",
@@ -59196,7 +59646,9 @@
       "Week 2: Check feet, vents, and crop fullness calmly once a week so health habits feel natural.",
       "Week 3: Add a sheltered shallow tub of dry soil + wood ash for dust bathing.",
       "Week 4: Hot-compost coop shavings for 6–12 months before using around leafy vegetables."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "kokedama",
@@ -59417,7 +59869,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "lighthouse-hunting",
@@ -59531,7 +59985,9 @@
       "osmTags": [
         "man_made=lighthouse"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "litter-picking",
@@ -59622,7 +60078,9 @@
       "Week 2: Sort clean aluminum cans and glass bottles separately where curbside recycling allows.",
       "Week 3: Invite a friend or join one monthly neighborhood clean-up morning.",
       "Week 4: Log weird or bulky fly-tipped hazards to your local council reporting app."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "lure-fishing",
@@ -59733,7 +60191,9 @@
           "shop=fishing"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "microgreens",
@@ -59947,7 +60407,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "motorcycle-touring",
@@ -60043,7 +60505,13 @@
       "Week 2: Pack a flat tire plug kit + mini 12V compressor and practice finding your chain tension spec.",
       "Week 3: Build a habit of 10-minute hydration/stretch pauses every 90 minutes before fatigue creeps in.",
       "Week 4: Load a curated GPX twisty route onto OsmAnd or Calimoto for offline navigation."
-    ]
+    ],
+    "ageLegal": {
+      "minAge": 16,
+      "note": "In Ireland, road riding needs a motorcycle licence: AM or A1 from 16, A2 from 18, and A from 20 (progressive) or 24 (direct access)."
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "mushroom-growing",
@@ -60236,7 +60704,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "national-park-bagging",
@@ -60339,7 +60809,9 @@
       "osmTags": [
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "nature-journaling",
@@ -60442,7 +60914,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "orchid-growing",
@@ -60658,7 +61132,9 @@
         "tourism=camp_site",
         "tourism=caravan_site"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "peak-bagging",
@@ -60754,7 +61230,9 @@
       "Week 2: Read contour spacing on your next hill's map to estimate steepness and pace yourself using Naismith's Rule (5 km/h plus 1 hr per 600 m ascent).",
       "Week 3: Compare valley weather forecasts against dedicated mountain summit forecasts (wind chill, cloud base, precipitation) and rehearse a hard turnaround time.",
       "Week 4: Practice taking one compass bearing off a mapped ridge junction in clear weather so you trust your map-reading skills before mist ever rolls in."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "permaculture",
@@ -60854,7 +61332,9 @@
       "Week 2: Log shadow positions at 9 AM, noon, and 4 PM across your space to separate deep-shade corners from high-heat microclimates.",
       "Week 3: Trace where rain actually flows during a heavy shower (roof downspouts, puddling dips, baked high spots) before planning any path or bed.",
       "Week 4: Run one tiny zero-cost feedback test—like sheet-mulching a 1 m² cardboard-and-leaf patch or moving culinary herbs into Zone 1 right by the kitchen door."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "pigeon-racing",
@@ -60947,7 +61427,9 @@
       "Week 2: Study the three orientation cues homing pigeons combine—sun compass, geomagnetic field, and local olfactory/landscape landmarks.",
       "Week 3: Ask a veteran fancier to walk you through loft ventilation, dry-floor hygiene, and why over-crowding triggers respiratory disease.",
       "Week 4: Follow one club's Saturday race release weather (headwind vs tailwind, overcast skies) and track arrival-time spreads across short vs long lofts."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "pilgrimage-trails",
@@ -61047,7 +61529,9 @@
       "Week 2: Map the classic waymarker symbols, municipal shelters, and train-accessible trailheads along one famous route you want to section-hike.",
       "Week 3: Test a back-to-back weekend pair (two 12 km walks on consecutive days) to catch sock friction, strap chafing, and realistic recovery pace.",
       "Week 4: Build a minimalist packing list trimmed down by item weight, and read one historical account explaining why pilgrims originally crossed your chosen corridor."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "pond-dipping",
@@ -61146,7 +61630,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "pond-keeping",
@@ -61253,7 +61739,9 @@
         "shop=pet",
         "shop=garden_centre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "quail-keeping",
@@ -61335,7 +61823,9 @@
       "Week 2: Scatter a shallow pie tin of dry sand so quail can fluff and keep feathers clean.",
       "Week 3: Add evergreen sprigs or cardboard hide boxes — feeling sheltered stops bullying.",
       "Week 4: Try pickling excess speckled quail eggs in spiced cider vinegar, kept in the fridge."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "rabbit-keeping",
@@ -61650,7 +62140,9 @@
         "tourism=camp_site",
         "tourism=caravan_site"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "scout-and-guide-leading",
@@ -61753,7 +62245,9 @@
       "Week 2: Complete your national association's free online safeguarding and data-privacy modules alongside your volunteer check paperwork.",
       "Week 3: Co-lead one crisp 15-minute skill station (such as clove hitch/reef knot relay, basic compass pacing, or safe camp-stove briefing).",
       "Week 4: Debrief with your section leader on age-appropriate risk assessments and pick one upcoming seasonal hike or camp day to help plan."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "sea-fishing",
@@ -61865,7 +62359,9 @@
           "shop=fishing"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "seed-saving",
@@ -61947,7 +62443,9 @@
       "Week 2: Learn the difference between dry seeds (beans/lettuce) and wet seeds (tomato/cucumber ferment).",
       "Week 3: Run a quick 10-seed damp-paper-towel germination test before sowing whole beds.",
       "Week 4: Share five labeled packets at a neighborhood seed swap or library box."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "snorkelling",
@@ -62060,7 +62558,9 @@
           "shop=scuba_diving"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "soft-fruit-growing",
@@ -62162,7 +62662,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "spearfishing",
@@ -62279,7 +62781,9 @@
           "shop=scuba_diving"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "stick-insect-keeping",
@@ -62371,7 +62875,10 @@
       "Week 2: Mist gently in the evening so insects sip tiny dew droplets directly off leaves.",
       "Week 3: Never pull a freshly molted insect — wait until its soft legs harden completely.",
       "Week 4: Always inspect old leaf litter and freeze discarded eggs/substrate for 48h before binning."
-    ]
+    ],
+    "ageLegal": {
+      "note": "In Ireland, never release stick insects or eggs into the wild; under the Wildlife Acts it is an offence to release wild animals or eggs without a licence, and invasive species rules apply to listed non-natives (freeze unwanted eggs 48h)."
+    }
   },
   {
     "id": "succulents-and-cacti",
@@ -62691,7 +63198,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "trail-maintenance",
@@ -62792,7 +63301,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "urban-exploration",
@@ -62889,7 +63400,9 @@
       "Week 2: Pair modern photos with 1900s archival postcards/maps to uncover original stories.",
       "Week 3: Shoot on overcast days or blue hour for clean interior contrast without harsh glare.",
       "Week 4: Never publicly share exact vulnerable coordinates online — protect sites from vandalism."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "vanlife",
@@ -62996,7 +63509,9 @@
         "tourism=camp_site",
         "tourism=caravan_site"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "vegetable-gardening",
@@ -63096,7 +63611,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "volcano-watching",
@@ -63211,7 +63728,9 @@
       "osmTags": [
         "natural=volcano"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "note-systems",
@@ -63295,7 +63814,9 @@
       "Week 2: Turn lecture or class notes into self-test questions.",
       "Week 3: Add a weekly review.",
       "Week 4: Link related notes and delete what you never open."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "waterfall-hunting",
@@ -63397,7 +63918,9 @@
       "osmTags": [
         "waterway=waterfall"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "whale-watching",
@@ -63495,7 +64018,9 @@
       "Week 2: Watch seabirds first — churning gannets and gulls often point straight to feeding whales.",
       "Week 3: Log date, time, wind, and direction of travel to contribute to citizen-science databases.",
       "Week 4: Always dress two full layers warmer than town when heading onto windy cliff tops or water."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "wildlife-gardening",
@@ -63608,7 +64133,9 @@
           "shop=garden_centre"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "wildlife-watching",
@@ -63715,7 +64242,9 @@
         "leisure=nature_reserve",
         "boundary=national_park"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "worm-farming",
@@ -64332,7 +64861,9 @@
           "shop=craft"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "cartooning",
@@ -64720,7 +65251,9 @@
         "shop=camera",
         "shop=photo"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "darkroom-printing",
@@ -65458,7 +65991,9 @@
       "Week 2: Drill swirls, starbursts, and tapered outlines on a washable plastic practice board until your hand relaxes.",
       "Week 3: Try a 1-stroke flat brush loaded with a rainbow split cake—instant flowers and dragon scales in seconds.",
       "Week 4: Learn fast hygiene habits (fresh sponge per face, clean water rinses, never painting over broken skin)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "fan-fiction",
@@ -65653,7 +66188,9 @@
         "amenity=library",
         "amenity=arts_centre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "film-game-scoring",
@@ -65852,7 +66389,9 @@
         "amenity=studio",
         "amenity=cinema"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "fluid-art",
@@ -66036,7 +66575,9 @@
       "Week 2: Experiment with mechanical joins (drilled holes, tiny bolts, twisted wire) for sturdier heirloom builds.",
       "Week 3: Try unifying wildly mismatched colours with one coat of matte charcoal or off-white primer so form dominates.",
       "Week 4: Sort intriguing finds into shoeboxes by silhouette (wheels, tubes, flats, texture pieces)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "gel-printing",
@@ -66350,7 +66891,9 @@
       "Week 2: Drill 'tags' (one-line handwriting) and simple rounded 'throw-ups' focussing strictly on rhythm and balance.",
       "Week 3: Practice can distance (closer = crisp thin outline; farther = dusty soft fill) on scrap plywood with a respirator on.",
       "Week 4: Always follow legal-wall etiquette—don't cap fresher pieces unnecessarily and pack out every empty can and cap."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "graphic-design",
@@ -66633,7 +67176,9 @@
       "Week 2: Let tempered blocks sit 15 minutes outdoors so surface tension relaxes before taking firm chisel strokes (prevents cracking).",
       "Week 3: Try simple 'directional freezing' inside a bowl to craft clear frosted ice centerpieces for drinks or candles.",
       "Week 4: Smooth chisel facets briefly with a warm splash of cool water for glassy light refraction."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "ink-wash-painting",
@@ -66836,7 +67381,9 @@
         "shop=camera",
         "shop=photo"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "interior-styling",
@@ -67315,7 +67862,9 @@
           "shop=craft"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "live-streaming",
@@ -67585,7 +68134,9 @@
       "Week 2: Cut the first 10 seconds of throat-clearing—open straight with the problem, question, or prettiest shot.",
       "Week 3: Shoot wide/medium/close-up B-roll for every spoken step so visual pacing stays lively.",
       "Week 4: Record clean voiceover under a duvet or blanket if rooms echo—instant studio warmth for €0."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "manuscript-illumination",
@@ -67767,7 +68318,9 @@
       "Week 2: Respect water physics—rivers ALWAYS split upstream and merge downstream toward the sea (never coast-to-coast!).",
       "Week 3: Draw tiny stippled trees in clusters instead of individual circles, and scatter a faint wind-rose compass in open ocean.",
       "Week 4: Age paper gently with a cool black tea wash (iron flat once dry) before framing or tucking into a TTRPG binder."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "memoir-life-writing",
@@ -68616,7 +69169,9 @@
       "Week 2: Lay down a crisp drop shadow under lettering and fold shapes—concrete texture makes contrast pop from across the street.",
       "Week 3: Try a simple anamorphic 3D illusion (stretching one object vertically) viewed through your phone camera at one standing spot.",
       "Week 4: Check for local seasonal chalk festivals—they offer welcoming camaraderie and fresh concrete squares."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "personal-style",
@@ -68818,7 +69373,9 @@
         "shop=camera",
         "shop=photo"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "picture-book-writing",
@@ -69027,7 +69584,9 @@
         "amenity=library",
         "amenity=arts_centre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "plein-air-painting",
@@ -69127,7 +69686,9 @@
       "Week 2: Squint heavily at the landscape to collapse busy tree leaves into simple dark and light value silhouettes.",
       "Week 3: Paint the exact same park bench or view twice—once at overcast noon, once at warm golden hour.",
       "Week 4: Always pack a dark umbrella/brim hat and wet-wipe pouch; comfort doubles painting focus."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "podcasting",
@@ -69337,7 +69898,9 @@
         "amenity=library",
         "amenity=arts_centre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "printmaking",
@@ -69744,7 +70307,9 @@
       "Week 2: Let the shape of the rock pick the subject (a wedge begs to be a slice of pizza; a long oval becomes a sleeping fox).",
       "Week 3: Try symmetrical radial dot mandalas—place 4 compass dots first, then slowly step outwards in concentric rings.",
       "Week 4: Always leave rocks strictly on safe urban benches/gardens (never natural wilderness trails, keeping Leave No Trace clean)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "sand-sculpting",
@@ -69829,7 +70394,9 @@
       "Week 2: Keep a spray bottle handy—spritz fine mist before fine carving so edges never crumble in sea breeze.",
       "Week 3: Try the 'drip castle' method first, then advance to hard-packed crisp geometric reliefs.",
       "Week 4: Always knock deep holes flat before heading home (wildlife and evening runners safety!)."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "scratchboard-art",
@@ -70331,7 +70898,9 @@
       "Week 2: Test the 'J-cut'—start the next clip's crisp sound effect (pour, snap, click) 0.2 seconds before the image cuts.",
       "Week 3: Try one visual 'loop' ending where the final spoken word or motion blends seamlessly back into frame 1.",
       "Week 4: Always record 100% real foreground ambient sound (sizzle, footsteps, page flip)—crisp SFX outperforms loud background songs."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "sign-painting",
@@ -70821,7 +71390,9 @@
       "osmTags": [
         "amenity=studio"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "stop-motion-animation",
@@ -71004,7 +71575,9 @@
       "Week 2: Stick to 4–5 strong harmonious paint pots—fewer colours read far stronger from across the street.",
       "Week 3: Paint large background flat fields first with a roller, then finish crisp foreground outlines last.",
       "Week 4: Offer one clean joyful design to a local community garden or café once you've photographed 2 completed walls."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "street-photography",
@@ -71100,7 +71673,9 @@
       "Week 2: Switch your preview to monochrome (B&W) for one whole walk so distracting billboards fade and light/shadow dominate.",
       "Week 3: Shoot one walk looking exclusively for reflections (puddles, shop windows, train glass) and layered depth.",
       "Week 4: Shoot respectfully, smile warmly if spotted, delete photos gracefully if asked, and check local consent laws before publishing identifiable portraits (for example, KunstUrhG § 22 in Germany requires consent outside specific exceptions)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "super-8-filmmaking",
@@ -71196,7 +71771,9 @@
       "Week 2: Shoot steady deliberate 5-to-8-second takes—at €0.50 per second, shaky rapid pans drain rolls instantly.",
       "Week 3: Remember camera viewfinder filters: daylight film needs the internal orange tungsten filter switched OFF/bulb icon appropriately.",
       "Week 4: Always label exposed cartridges right away and avoid airport X-ray CT scanners (ask politely for hand inspection!)."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "timelapse-filming",
@@ -71293,7 +71870,9 @@
       "Week 2: Match interval to speed—1–2 sec for rushing clouds/crowds; 5–10 sec for slow sunsets; 5–15 min for sprouting plants.",
       "Week 3: Shoot on dramatic partly-cloudy evenings—solid grey or solid blue skies make boring static timelapses.",
       "Week 4: Always leave the phone locked cleanly out of harsh direct sun so it never thermal-throttles mid-sunset."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "travel-writing",
@@ -71395,7 +71974,9 @@
         "amenity=library",
         "amenity=arts_centre"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "video-essays",
@@ -71713,7 +72294,9 @@
           "shop=craft"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "webcomics",
@@ -71900,7 +72483,9 @@
       "Week 2: Track silver bath pH, specific gravity, and ambient temperature—wet plate reacts visibly to humid summer vs crisp winter days.",
       "Week 3: Remember collodion sees mostly blue/UV light: vivid blue skies blow stark white while freckles and red lips turn dramatic dark.",
       "Week 4: Always dispose of spent silver/fixer safely through municipal hazardous-chemical collection points."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "wildlife-photography",
@@ -71986,7 +72571,9 @@
       "Week 2: Drop down to the animal's eye level (crouch or sit on a low mat)—shooting steeply downward rarely feels intimate.",
       "Week 3: Shoot with the morning sun behind your back so the animal's eye catches a tiny crisp living catchlight.",
       "Week 4: Always obey ethical distance (if an animal pauses eating, tenses, or shifts away, calmly back up!)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "wire-sculpture",
@@ -72300,7 +72887,9 @@
         "shop=car_parts",
         "shop=car_repair"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "zine-making",
@@ -72994,7 +73583,9 @@
       "Week 2: Record real household foley (ice cubes, crumpled paper, squeaky hinges) instead of relying on stock packs.",
       "Week 3: Cut dead air carefully while keeping natural comedic or dramatic breaths.",
       "Week 4: Share your short pilot with a friend or indie audio drama feedback group."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "audiobook-narrating",
@@ -74322,7 +74913,9 @@
         "amenity=dancing_school",
         "leisure=dance"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "burlesque",
@@ -74503,7 +75096,9 @@
       "Week 2: Smile and make brief friendly eye contact with passersby—connection beats raw speed every time.",
       "Week 3: Track which songs or tricks actually make pedestrians slow down and pause.",
       "Week 4: Always respect neighboring shopkeepers and rotate pitches every hour cleanly."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "cajon",
@@ -75543,7 +76138,9 @@
       "Week 2: Practice 'flowing' opponent arguments in parallel columns so you answer their actual strongest claim.",
       "Week 3: Cut filler words by replacing 'um/like' with a confident 1-second silent breath.",
       "Week 4: Always end speeches with a crisp 20-second weighing summary ('why our impact matters more')."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "diabolo",
@@ -75640,7 +76237,9 @@
       "Week 2: Keep your dominant hand doing 90% of the pumping rhythm while your off hand stays calm.",
       "Week 3: Measure string length cleanly from ankle to shoulder—overly long string tangles tosses.",
       "Week 4: Learn the Trapeze and Elevator climb once your spin speed feels rock solid."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "djing",
@@ -76382,7 +76981,9 @@
       "Week 2: Stand sideways next to a wall to train flat parallel planes cleanly.",
       "Week 3: Explore local community 'flow jams' in parks—spinning beside others doubles progression speed.",
       "Week 4: Always learn fire safety protocols from certified fire-safety mentors before ever considering lit props."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "flute",
@@ -76595,7 +77196,9 @@
         "amenity=dancing_school",
         "leisure=dance"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "hand-drums",
@@ -76702,7 +77305,9 @@
           "shop=musical_instrument"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "handpan",
@@ -76815,7 +77420,9 @@
           "shop=musical_instrument"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "harp",
@@ -77106,7 +77713,9 @@
       "Week 2: Ask club veterans for exact pattern sheets before ordering linen or wool fabric.",
       "Week 3: Wear natural wool/linen near cooking fires—synthetics melt violently onto skin from stray embers.",
       "Week 4: Pick one historic trade (card weaving, herbalism, horn-carving, fife) to demonstrate to visitors."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "home-recording",
@@ -77298,7 +77907,9 @@
       "Week 2: Practice hooping in your 'awkward' non-dominant direction for 3 minutes every session.",
       "Week 3: Try simple off-body hand isolations (ghosting the center dot while the hoop rotates).",
       "Week 4: Learn the vortex transition to pull the hoop cleanly from waist to overhead smoothly."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "improv-comedy",
@@ -78750,7 +79361,9 @@
           "shop=musical_instrument"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "modular-synths",
@@ -79054,7 +79667,9 @@
           "shop=musical_instrument"
         ]
       }
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "organ",
@@ -79466,7 +80081,9 @@
       "Week 2: Replace every 'um' with a confident silent pause—silence reads as authority to listeners.",
       "Week 3: Volunteer for spontaneous 1-minute 'Table Topics' prompts to build fast mental organization.",
       "Week 4: Open speeches with a crisp story or question instead of 'Hi, my name is and today I'm talking about...'"
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "puppetry",
@@ -80165,7 +80782,9 @@
         "amenity=dancing_school",
         "leisure=dance"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "singing",
@@ -80364,7 +80983,9 @@
       "Week 2: Enter scenes late and leave early—trim any small-talk opener until joke #1 lands in 10 seconds.",
       "Week 3: Shoot simple over-the-shoulder closeups so deadpan reaction faces punch twice as hard.",
       "Week 4: Always end on the highest absurdity peak (don't linger awkwardly explaining the joke)."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "spoken-word",
@@ -81407,7 +82028,9 @@
       "Week 2: Put weight into the saddle, NOT standing heavily on the pedals—the seat holds you up!",
       "Week 3: Look far ahead down the path instead of staring straight at your knees.",
       "Week 4: Once free-riding feels natural, unlock the proud Free Mount (no wall needed!)."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "ventriloquism",
@@ -81910,7 +82533,9 @@
       "Week 2: Write step-by-step instructions and have someone follow them.",
       "Week 3: Add headings and lists to a longer document.",
       "Week 4: Ask a reader to summarise your writing back to you."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "west-coast-swing",
@@ -82511,7 +83136,9 @@
       "osmTags": [
         "sport=axe_throwing"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "barre",
@@ -82702,7 +83329,9 @@
       "osmTags": [
         "sport=baseball"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "bmx",
@@ -82796,7 +83425,9 @@
         "sport=bmx",
         "sport=skateboard"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "bodyboarding",
@@ -82893,7 +83524,9 @@
       "osmTags": [
         "sport=surfing"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "bodybuilding",
@@ -83262,7 +83895,9 @@
       "Week 2: Practice passing cyclists and walkers calmly with a consistent 'on by' cue.",
       "Week 3: Build distance gradually on soft earth or grass to protect both sets of joints.",
       "Week 4: Join a local weekend parkrun or social canicross meetup in cool morning temperatures."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "canyoning",
@@ -83364,7 +83999,9 @@
       "osmTags": [
         "sport=canyoning"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "capoeira",
@@ -83575,7 +84212,9 @@
         "sport=caving",
         "natural=cave_entrance"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "clay-shooting",
@@ -83668,7 +84307,13 @@
       "osmTags": [
         "sport=shooting"
       ]
-    }
+    },
+    "ageLegal": {
+      "minAge": 16,
+      "note": "In Ireland, a Garda firearm certificate requires age 16+ (or 14+ for a supervised training certificate with parental consent) at approved ranges or grounds."
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "coaching-youth-sport",
@@ -83755,7 +84400,9 @@
       "Week 2: Complete your club's safeguarding and basic first-aid orientation.",
       "Week 3: Swap long line drills for small-sided games so nobody stands waiting.",
       "Week 4: Ask a head coach for feedback on pacing, voice clarity, and encouraging effort over score."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "coasteering",
@@ -83859,7 +84506,9 @@
         "sport=coasteering",
         "natural=beach"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "cornhole",
@@ -83937,7 +84586,9 @@
       "Week 2: Practice imparting a flat pancake spin so bags stop tumbling off the edge.",
       "Week 3: Learn cancellation scoring quickly in your head after every frame.",
       "Week 4: Experiment with placing a blocker bag gently in front of the hole or pushing it in."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "cricket",
@@ -84030,7 +84681,9 @@
       "osmTags": [
         "sport=cricket"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "croquet",
@@ -84127,7 +84780,9 @@
       "osmTags": [
         "sport=croquet"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "cross-country-skiing",
@@ -84224,7 +84879,9 @@
         "piste:type=nordic",
         "sport=skiing"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "crossfit",
@@ -84518,7 +85175,9 @@
           "shop=bicycle"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "dance-fitness",
@@ -84611,7 +85270,9 @@
         "amenity=dancing_school",
         "leisure=dance"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "dodgeball",
@@ -84788,7 +85449,9 @@
         "sport=rowing",
         "sport=canoe"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": false
   },
   {
     "id": "fencing",
@@ -84979,7 +85642,9 @@
       "osmTags": [
         "sport=field_hockey"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "five-a-side-football",
@@ -85072,7 +85737,9 @@
       "osmTags": [
         "sport=soccer"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "flying-trapeze",
@@ -85160,7 +85827,9 @@
         "leisure=sports_centre",
         "sport=gymnastics"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "freediving",
@@ -85267,7 +85936,9 @@
         "sport=scuba_diving",
         "leisure=swimming_pool"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "gliding",
@@ -85368,7 +86039,9 @@
       "osmTags": [
         "sport=gliding"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "golf",
@@ -85462,7 +86135,9 @@
         "leisure=golf_course",
         "sport=golf"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "gravel-cycling",
@@ -85563,7 +86238,9 @@
       "osmTags": [
         "shop=bicycle"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "hacky-sack",
@@ -85648,7 +86325,9 @@
       "Week 2: Learn a soft toe stall—cushioning the bag on your laces like catching an egg.",
       "Week 3: Add outside-of-foot kicks to rescue errant wide bounces.",
       "Week 4: Invite friends to a casual no-hands park circle keeping track of your group record."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "handball",
@@ -86045,7 +86724,9 @@
         "leisure=horse_riding",
         "sport=equestrian"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "hot-air-ballooning",
@@ -86147,7 +86828,9 @@
       "osmTags": [
         "aeroway=aerodrome"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "ice-climbing",
@@ -86253,7 +86936,9 @@
       "osmTags": [
         "sport=ice_climbing"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "ice-hockey",
@@ -86453,7 +87138,9 @@
         "leisure=ice_rink",
         "sport=ice_skating"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "indoor-cycling",
@@ -86659,7 +87346,9 @@
         "sport=skateboard",
         "leisure=ice_rink"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "judo",
@@ -86964,7 +87653,12 @@
       "osmTags": [
         "sport=karting"
       ]
-    }
+    },
+    "ageLegal": {
+      "note": "In Ireland, Motorsport Ireland Kart Junior licences start at age 6 (under-18s need a Minor Entrant licence holder); arrive-and-drive tracks set their own higher age and height minimums."
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "kayaking-and-canoeing",
@@ -87080,7 +87774,9 @@
         "sport=canoe",
         "amenity=boat_rental"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "kendo",
@@ -87385,7 +88081,9 @@
       "osmTags": [
         "sport=kitesurfing"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "krav-maga",
@@ -87675,7 +88373,9 @@
       "osmTags": [
         "sport=lacrosse"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "lawn-bowls",
@@ -87772,7 +88472,9 @@
       "osmTags": [
         "sport=bowls"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "longboarding",
@@ -87878,7 +88580,9 @@
       "osmTags": [
         "sport=skateboard"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "mixed-martial-arts",
@@ -88086,7 +88790,9 @@
         "sport=mtb",
         "route=mtb"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "mountaineering",
@@ -88195,7 +88901,9 @@
           "shop=outdoor"
         ]
       }
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "muay-thai",
@@ -88394,7 +89102,9 @@
       "osmTags": [
         "sport=netball"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "obstacle-racing",
@@ -88487,7 +89197,9 @@
       "Week 2: Add two 30-second dead hangs and slow bear crawls to build shoulder stability.",
       "Week 3: Practice running smoothly immediately after a heavy sandbag or dumbbell carry.",
       "Week 4: Grab a friend for a local OCR group workout—team energy makes walls feel half as tall."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "open-water-swimming",
@@ -88594,7 +89306,9 @@
       "osmTags": [
         "leisure=swimming_area"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "paddleboarding",
@@ -88701,7 +89415,9 @@
         "amenity=boat_rental",
         "leisure=marina"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "padel",
@@ -88803,7 +89519,9 @@
       "osmTags": [
         "sport=padel"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "paragliding",
@@ -88910,7 +89628,9 @@
       "osmTags": [
         "sport=paragliding"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "paramotoring",
@@ -89017,7 +89737,9 @@
         "sport=paragliding",
         "aeroway=aerodrome"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "parkour",
@@ -89120,7 +89842,9 @@
       "osmTags": [
         "sport=parkour"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "pickleball",
@@ -89213,7 +89937,9 @@
       "osmTags": [
         "sport=pickleball"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "pickup-basketball",
@@ -89316,7 +90042,9 @@
       "osmTags": [
         "sport=basketball"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "pool-and-snooker",
@@ -89637,7 +90365,9 @@
       "osmTags": [
         "sport=boules"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "road-cycling",
@@ -89735,7 +90465,9 @@
       "osmTags": [
         "shop=bicycle"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "rock-climbing",
@@ -89828,7 +90560,9 @@
         "sport=climbing",
         "leisure=climbing"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "roller-derby",
@@ -90018,7 +90752,9 @@
       "osmTags": [
         "sport=roller_skating"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "roundnet",
@@ -90101,7 +90837,9 @@
       "Week 2: Practice hitting crisp flat 'sets' high above the net so your partner chooses their angle.",
       "Week 3: Try gentle open-hand flick serves that dip quickly right past the receiver.",
       "Week 4: Search for local free park pickup groups to try playful rotating doubles matches."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "rowing",
@@ -90203,7 +90941,9 @@
       "osmTags": [
         "sport=rowing"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "rugby",
@@ -90306,7 +91046,9 @@
         "sport=rugby_union",
         "sport=rugby_league"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "sailing",
@@ -90419,7 +91161,9 @@
         "sport=sailing",
         "leisure=marina"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "scrambling",
@@ -90527,7 +91271,9 @@
           "shop=outdoor"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "scuba-diving",
@@ -90635,7 +91381,9 @@
           "shop=scuba_diving"
         ]
       }
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "shuffleboard",
@@ -90840,7 +91588,9 @@
       "osmTags": [
         "sport=skateboard"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "ski-touring",
@@ -90938,7 +91688,9 @@
         "piste:type=downhill",
         "sport=skiing"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "skiing",
@@ -91044,7 +91796,9 @@
         "piste:type=downhill",
         "sport=skiing"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "skydiving",
@@ -91151,7 +91905,13 @@
         "sport=skydiving",
         "sport=parachuting"
       ]
-    }
+    },
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, the Irish Aviation Authority sets no single statutory minimum age; Republic of Ireland clubs (e.g. Irish Parachute Club) require 18+ (Northern Ireland dropzones allow 16+ with parental consent)."
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "snowboarding",
@@ -91252,7 +92012,9 @@
         "piste:type=downhill",
         "sport=skiing"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "snowshoeing",
@@ -91350,7 +92112,9 @@
       "Week 2: Learn to switchback uphill gracefully—snowshoes cannot step straight backward easily.",
       "Week 3: Pack an extra dry mid-layer and insulated sit pad for a calm hot-tea forest break.",
       "Week 4: Always stay well clear of avalanche terrain slopes steeper than 30° without formal training."
-    ]
+    ],
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "softball",
@@ -91448,7 +92212,9 @@
         "sport=softball",
         "sport=baseball"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "squash",
@@ -91737,7 +92503,9 @@
       "osmTags": [
         "sport=surfing"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "swimming",
@@ -92156,6 +92924,10 @@
       "osmTags": [
         "sport=shooting"
       ]
+    },
+    "ageLegal": {
+      "minAge": 16,
+      "note": "In Ireland, a Garda firearm certificate requires age 16+ (or 14+ for a supervised training certificate with parental consent); proof of competence is required."
     }
   },
   {
@@ -92356,7 +93128,9 @@
       "osmTags": [
         "sport=tennis"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "touch-rugby",
@@ -92449,7 +93223,9 @@
       "osmTags": [
         "sport=rugby_union"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "track-days",
@@ -92547,7 +93323,13 @@
         "sport=motor",
         "sport=karting"
       ]
-    }
+    },
+    "ageLegal": {
+      "minAge": 18,
+      "note": "In Ireland, open car track days (e.g. Mondello Park) generally require a full driving licence (age 18+ for cars); race events require a Motorsport Ireland licence."
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "trail-motorcycling",
@@ -92644,7 +93426,13 @@
         "shop=motorcycle_repair",
         "shop=motorcycle"
       ]
-    }
+    },
+    "ageLegal": {
+      "minAge": 16,
+      "note": "In Ireland, there is no legal green-lane network and off-road riding on Coillte land is banned; legal riding requires a taxed, insured, road-legal bike and licence (16+ A1, 18+ A2, 20+/24+ A) on public roads or private land with written permission."
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "trail-running",
@@ -92741,7 +93529,9 @@
       "Week 2: Keep arms wide slightly on technical descents for effortless dynamic balance.",
       "Week 3: Try a friendly local weekend trail-group run to discover hidden neighborhood singletrack.",
       "Week 4: Always pack a tiny windbreaker and whistle if venturing beyond popular park paths."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": true
   },
   {
     "id": "trampolining",
@@ -92931,7 +93721,9 @@
       "Week 2: Practice tying Blake's hitch and double bowline knots neatly at home on cord.",
       "Week 3: Learn to spot deadwood ('widowmakers'), fungal conks, and lightning cracks from the ground.",
       "Week 4: Always use a cambium saver sleeve so moving ropes never burn live tree bark."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "triathlon",
@@ -93035,7 +93827,9 @@
         "leisure=swimming_pool",
         "leisure=track"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "ultimate-frisbee",
@@ -93123,7 +93917,9 @@
       "Week 2: Learn the forehand 'flick' grip (peace-sign fingers tucked inside the rim) with a buddy.",
       "Week 3: Practice making sharp V-cuts toward the disc then sprinting deep when defenders chase tight.",
       "Week 4: Always uphold Spirit of the Game—call fouls calmly and celebrate great defense."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": false
   },
   {
     "id": "via-ferrata",
@@ -93220,7 +94016,9 @@
       "Week 2: Check mountain lightning radar before every outing—steel cables turn into lightning rods.",
       "Week 3: Practice moving both feet up cleanly before repositioning your upper handhold.",
       "Week 4: Always leave generous spacing between climbers so one slip never hits the person below."
-    ]
+    ],
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "volleyball",
@@ -93322,7 +94120,9 @@
       "osmTags": [
         "sport=volleyball"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "wakeboarding",
@@ -93424,7 +94224,9 @@
       "osmTags": [
         "sport=wakeboarding"
       ]
-    }
+    },
+    "weather": "seasonal",
+    "needsCar": true
   },
   {
     "id": "walking-football",
@@ -93521,7 +94323,9 @@
       "osmTags": [
         "sport=soccer"
       ]
-    }
+    },
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "white-water-rafting",
@@ -93627,7 +94431,9 @@
         "sport=rafting",
         "sport=canoe"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "windsurfing",
@@ -93733,7 +94539,9 @@
       "osmTags": [
         "sport=windsurfing"
       ]
-    }
+    },
+    "weather": "fair-weather",
+    "needsCar": true
   },
   {
     "id": "wrestling",
@@ -93923,7 +94731,9 @@
       "Week 2: Learn choking and severe bleeding.",
       "Week 3: Learn burns, breaks and head injuries.",
       "Week 4: Look for a certified hands-on course near you."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "personal-budgeting",
@@ -94010,7 +94820,9 @@
       "Week 2: Log spending every few days.",
       "Week 3: Cut or swap one want you do not miss.",
       "Week 4: Write next month's budget from real numbers."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   },
   {
     "id": "laundry-care",
@@ -94274,6 +95086,8 @@
       "Week 2: Compare two other quotes before your next renewal.",
       "Week 3: Ask one question about what the other side needs before making an offer.",
       "Week 4: Role-play a harder conversation with a friend."
-    ]
+    ],
+    "weather": "all-weather",
+    "needsCar": false
   }
 ]

@@ -8,6 +8,8 @@ const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
 const VALID_SKILL_CEILING = new Set(["casual", "deep", "infinite"]);
 const VALID_LEVELS = new Set(["low", "medium", "high"]);
 const VALID_LOCATION_MODES = new Set(["all", "anywhere", "venue", "has-nearby"]);
+const VALID_WEATHER = new Set(["all-weather", "fair-weather", "seasonal"]);
+const VALID_ACCESS = new Set(["all", "no-car", "car"]);
 const VALID_QUIZ_COST = new Set(["free", "low", "moderate", "high"]);
 const VALID_QUIZ_SETTINGS = new Set(["on-screen", "indoors", "outdoors", "hybrid"]);
 const VALID_QUIZ_SETUP = new Set(["quick", "prep", "heavy", "any"]);
@@ -130,6 +132,8 @@ export function createDefaultFilters() {
     setting: "all",
     cost: "all",
     location: "all",
+    weather: "all",
+    access: "all",
     dailyLife: false,
     social: "all",
     commitment: "all",
@@ -442,6 +446,10 @@ export function applyUrlToFilters(filters) {
     if (params.get("cost")) filters.cost = params.get("cost");
     const locParam = params.get("loc");
     if (locParam && VALID_LOCATION_MODES.has(locParam)) filters.location = locParam;
+    const weatherParam = params.get("weather");
+    if (weatherParam && VALID_WEATHER.has(weatherParam)) filters.weather = weatherParam;
+    const accessParam = params.get("access");
+    if (accessParam && VALID_ACCESS.has(accessParam)) filters.access = accessParam;
     if (params.get("daily") === "1") filters.dailyLife = true;
     if (params.get("social")) filters.social = params.get("social");
     if (params.get("commitment")) filters.commitment = params.get("commitment");
@@ -488,6 +496,8 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.setting !== "all") params.set("setting", filters.setting);
     if (filters.cost !== "all") params.set("cost", filters.cost);
     if (filters.location && filters.location !== "all") params.set("loc", filters.location);
+    if (filters.weather && filters.weather !== "all") params.set("weather", filters.weather);
+    if (filters.access && filters.access !== "all") params.set("access", filters.access);
     if (filters.dailyLife) params.set("daily", "1");
     if (filters.social !== "all") params.set("social", filters.social);
     if (filters.commitment !== "all") params.set("commitment", filters.commitment);

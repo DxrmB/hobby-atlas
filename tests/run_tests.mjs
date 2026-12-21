@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 
 import {
   DOMAIN_META, SETUP_LABELS, SESSION_LABELS, LEARNING_CURVE_LABELS,
+  WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
   escapeHtml, safeUrl,
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
@@ -1514,4 +1515,121 @@ print("PY_OK")
 `;
   const out = execFileSync("python3", ["-c", pyCheck], { cwd: ROOT, encoding: "utf8" });
   assert.ok(out.includes("PY_OK"));
+});
+
+test("B4 ageLegal: required hobbies covered, Ireland wording, badges, drawer note, no hiding or filter", () => {
+  const requiredIds = [
+    "cocktail-making", "whisky-tasting", "wine-tasting", "food-and-wine-pairing",
+    "craft-beer-tasting", "homebrewing", "wine-making", "mead-making", "cider-making",
+    "target-shooting", "clay-shooting", "game-hunting", "airsoft",
+    "track-days", "motorcycle-touring", "trail-motorcycling", "karting", "skydiving",
+    "model-rocketry", "lockpicking-locksport", "stick-insect-keeping",
+  ];
+  const byId = new Map(hobbies.map((h) => [h.id, h]));
+  for (const id of requiredIds) {
+    const h = byId.get(id);
+    assert.ok(h, `missing B4 hobby ${id}`);
+    assert.ok(h.ageLegal && typeof h.ageLegal === "object", `${id} missing ageLegal`);
+    assert.ok(typeof h.ageLegal.note === "string" && h.ageLegal.note.includes("Ireland"), `${id} ageLegal.note must mention Ireland`);
+    if ("minAge" in h.ageLegal) {
+      assert.ok(Number.isInteger(h.ageLegal.minAge) && h.ageLegal.minAge >= 0, `${id} invalid minAge`);
+    }
+  }
+  assert.equal(formatAgeLegalBadge({ minAge: 18, note: "Ireland" }), "18+");
+  assert.equal(formatAgeLegalBadge({ note: "Ireland" }), "Legal note");
+
+  const state = createDefaultState();
+  const cocktail = byId.get("cocktail-making");
+  const locksport = byId.get("lockpicking-locksport");
+  assert.match(renderCardHtml({ hobby: cocktail, quizMatch: null, affinity: null }, state), /class="badge badge-legal"[^>]*>18\+</);
+  assert.match(renderCardHtml({ hobby: locksport, quizMatch: null, affinity: null }, state), /class="badge badge-legal"[^>]*>Legal note</);
+  assert.match(renderListHtml([{ hobby: cocktail, quizMatch: null }], state), /class="list-tag is-legal"[^>]*>18\+</);
+
+  // Drawer renders the legal callout note with escaped text
+  const headerEl = { innerHTML: "" };
+  const bodyEl = { innerHTML: "" };
+  const footerEl = { innerHTML: "" };
+  const prevDoc = globalThis.document;
+  globalThis.document = {
+    getElementById: (id) => (id === "drawer-header-content" ? headerEl : id === "drawer-body" ? bodyEl : id === "drawer-footer" ? footerEl : null),
+  };
+  try {
+    renderDetailDrawer(cocktail, hobbies, state);
+    assert.match(bodyEl.innerHTML, /age-legal-note/);
+    assert.ok(bodyEl.innerHTML.includes("Ireland"));
+    renderDetailDrawer(locksport, hobbies, state);
+    assert.match(bodyEl.innerHTML, /Legal note/);
+    assert.ok(bodyEl.innerHTML.includes("Criminal Justice (Theft and Fraud Offences) Act 2001"));
+  } finally {
+    globalThis.document = prevDoc;
+  }
+
+  // Nothing is hidden on default filters
+  const allDefault = filterAndSortHobbies(hobbies, state, createDefaultFilters());
+  for (const id of requiredIds) {
+    assert.ok(allDefault.some((it) => it.hobby.id === id), `default Explore must not hide ${id}`);
+  }
+});
+
+test("B5 weather and needsCar: outdoor/hybrid coverage, filtering, pills, drawer specs, and cache bump", () => {
+  const validWeather = new Set(["all-weather", "fair-weather", "seasonal"]);
+  const outdoorHybrid = hobbies.filter((h) => h.setting === "outdoors" || h.setting === "hybrid");
+  assert.ok(outdoorHybrid.length > 0, "expected outdoor/hybrid hobbies");
+  for (const h of outdoorHybrid) {
+    assert.ok(validWeather.has(h.weather), `${h.id} missing/invalid weather: ${h.weather}`);
+    assert.equal(typeof h.needsCar, "boolean", `${h.id} needs boolean needsCar`);
+  }
+  const byId = new Map(hobbies.map((h) => [h.id, h]));
+  assert.equal(byId.get("animal-rescue").needsCar, true);
+  assert.equal(byId.get("skydiving").weather, "fair-weather");
+  assert.equal(byId.get("skydiving").needsCar, true);
+  assert.equal(byId.get("skiing").weather, "seasonal");
+  assert.equal(byId.get("daily-walking").weather, "all-weather");
+  assert.equal(byId.get("daily-walking").needsCar, false);
+
+  const state = createDefaultState();
+  for (const w of validWeather) {
+    const res = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), weather: w });
+    assert.ok(res.length > 0, `expected hobbies for weather=${w}`);
+    assert.ok(res.every((it) => it.hobby.weather === w), `all results must have weather=${w}`);
+  }
+
+  const carYes = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), access: "car" });
+  const carNo = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), access: "no-car" });
+  assert.ok(carYes.length > 0 && carNo.length > 0);
+  assert.ok(carYes.every((it) => it.hobby.needsCar === true));
+  assert.ok(carNo.every((it) => it.hobby.needsCar !== true));
+  assert.equal(carYes.length + carNo.length, hobbies.length);
+
+  // Active filter pills
+  const pillBox = { innerHTML: "" };
+  renderActiveFilterPills(pillBox, { ...createDefaultFilters(), weather: "fair-weather", access: "no-car" }, hobbies);
+  assert.ok(pillBox.innerHTML.includes(`Weather: ${WEATHER_LABELS["fair-weather"]}`));
+  assert.ok(pillBox.innerHTML.includes(ACCESS_LABELS["no-car"]));
+  assert.ok(pillBox.innerHTML.includes('data-clear-filter="weather"'));
+  assert.ok(pillBox.innerHTML.includes('data-clear-filter="access"'));
+
+  // Drawer renders Weather & Getting there spec boxes for outdoor/hybrid hobbies
+  const headerEl = { innerHTML: "" };
+  const bodyEl = { innerHTML: "" };
+  const footerEl = { innerHTML: "" };
+  const prevDoc = globalThis.document;
+  globalThis.document = {
+    getElementById: (id) => (id === "drawer-header-content" ? headerEl : id === "drawer-body" ? bodyEl : id === "drawer-footer" ? footerEl : null),
+  };
+  try {
+    renderDetailDrawer(byId.get("skydiving"), hobbies, state);
+    assert.ok(bodyEl.innerHTML.includes("Weather") && bodyEl.innerHTML.includes("Fair-weather"));
+    assert.ok(bodyEl.innerHTML.includes("Getting there") && bodyEl.innerHTML.includes("Car usually needed"));
+    renderDetailDrawer(byId.get("cocktail-making"), hobbies, state);
+    assert.ok(!bodyEl.innerHTML.includes('<div class="spec-k">Weather</div>'));
+    assert.ok(!bodyEl.innerHTML.includes('<div class="spec-k">Getting there</div>'));
+  } finally {
+    globalThis.document = prevDoc;
+  }
+
+  // Service worker cache bumped to >= v44
+  const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const cacheMatch = swSrc.match(/CACHE_NAME\s*=\s*"hobby-atlas-v(\d+)"/);
+  assert.ok(cacheMatch && Number(cacheMatch[1]) >= 44, `expected sw.js cache >= v44, got ${cacheMatch?.[0]}`);
 });
