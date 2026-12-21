@@ -8,7 +8,7 @@ import {
   isValidLocation, geocodeLocation, requestBrowserLocation, findNearbyVenues,
 } from "./location.js";
 import {
-  createDefaultState, createDefaultFilters, sanitizeState, loadState,
+  createDefaultState, createDefaultFilters, sanitizeState, sanitizeQuiz, loadState,
   saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, searchRelevance } from "./engine.js";
@@ -16,7 +16,7 @@ import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
-import { QUIZ_STEPS, getQuizDraft, renderQuizView } from "./views/quiz.js";
+import { QUIZ_STEPS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
@@ -50,9 +50,11 @@ function allHobbies() { return [...state.custom, ...baseHobbies]; }
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
 function getInterestById(id) { return interestsData?.interests?.find((it) => it.id === id) || null; }
 
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+
 function persistState() {
-  saveState(state, () => {
-    showToast("Local browser storage is full — export a JSON backup");
+  return saveState(state, () => {
+    showToast("Could not save: storage full — export a JSON backup");
   });
 }
 
@@ -60,7 +62,7 @@ function persistState() {
 function keepThroughUndo(mutator) {
   mutator(state);
   undoStack.patch(mutator);
-  persistState();
+  return persistState();
 }
 
 function applyTheme() {
@@ -76,25 +78,26 @@ function applyTheme() {
 }
 
 function mutateState(label, mutator, { toast = null, allowUndo = true } = {}) {
+  let saved;
   if (allowUndo) {
     undoStack.push(label, state);
     mutator(state);
-    persistState();
+    saved = persistState();
   } else {
-    keepThroughUndo(mutator);
+    saved = keepThroughUndo(mutator);
   }
   renderAll();
-  if (toast) showToast(toast, allowUndo ? () => performUndo() : null);
+  if (toast && saved) showToast(toast, allowUndo ? () => performUndo() : null);
 }
 
 function performUndo() {
   const prev = undoStack.pop();
   if (!prev) { showToast("Nothing to undo"); return; }
   state = prev.state;
-  persistState();
+  const saved = persistState();
   applyTheme();
   renderAll();
-  showToast(`Undid: ${prev.label}`);
+  if (saved) showToast(`Undid: ${prev.label}`);
 }
 
 function toggleListMember(listKey, hobbyId, labelAdd, labelRemove) {
@@ -908,8 +911,11 @@ function toggleTheme() {
 }
 
 function saveQuiz() {
-  const quiz = structuredClone(quizDraft);
+  if (countAnsweredQuizSteps(quizDraft) === 0) return false;
+  const quiz = sanitizeQuiz(structuredClone(quizDraft));
+  if (!quiz) return false;
   keepThroughUndo((s) => { s.quiz = quiz; });
+  return true;
 }
 
 function wireEvents() {
@@ -1292,6 +1298,10 @@ function wireEvents() {
       renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     if (e.target.closest("[data-quiz-show-results]")) {
+      if (countAnsweredQuizSteps(quizDraft) === 0) {
+        showToast("Answer at least one question to see matches");
+        return;
+      }
       saveQuiz();
       quizUi = { phase: "results", stepIndex: quizUi.stepIndex || 0 };
       renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
@@ -1312,7 +1322,10 @@ function wireEvents() {
       return;
     }
     if (e.target.closest("[data-quiz-apply]")) {
-      saveQuiz();
+      if (!saveQuiz()) {
+        showToast("Answer at least one question to apply a match profile");
+        return;
+      }
       filters = createDefaultFilters(); filters.sort = "match";
       showToast("Match profile applied"); switchView("explore"); return;
     }
@@ -1498,14 +1511,18 @@ function wireEvents() {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      showToast("That file is too large (max 5 MB) — nothing changed");
+      return;
+    }
     try {
       const parsed = JSON.parse(await file.text());
       if (!isBackup(parsed)) throw new Error("not a backup");
       undoStack.push("Import backup file", state);
       state = sanitizeState(parsed);
-      persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
+      const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
-      showToast(`Imported ${file.name}`, () => performUndo());
+      if (saved) showToast(`Imported ${file.name}`, () => performUndo());
     } catch { showToast("That file is not a Hobby Atlas backup — nothing changed"); }
   });
   document.getElementById("import-apply-btn").addEventListener("click", () => {
@@ -1514,9 +1531,9 @@ function wireEvents() {
       if (!isBackup(parsed)) throw new Error("not a backup");
       undoStack.push("Import state", state);
       state = sanitizeState(parsed);
-      persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
+      const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
-      showToast("Backup imported", () => performUndo());
+      if (saved) showToast("Backup imported", () => performUndo());
     } catch { showToast("That is not a Hobby Atlas backup — nothing changed"); }
   });
   document.getElementById("reset-state-btn").addEventListener("click", () => {
@@ -1524,9 +1541,9 @@ function wireEvents() {
     undoStack.push("Reset all state", state);
     state = createDefaultState(); filters = createDefaultFilters(); quizDraft = getQuizDraft(state); quizUi = { phase: "step", stepIndex: 0 }; benchSessionFilter = "all";
     nearbyCache.clear(); nearbyState = null;
-    persistState(); applyTheme(); renderAll();
+    const saved = persistState(); applyTheme(); renderAll();
     document.getElementById("io-modal").close();
-    showToast("All local data reset", () => performUndo());
+    if (saved) showToast("All local data reset", () => performUndo());
   });
 
   const cmdInput = document.getElementById("cmd-input"), cmdList = document.getElementById("cmd-list");

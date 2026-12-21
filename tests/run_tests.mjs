@@ -1678,3 +1678,217 @@ test("E interests fixes: unique hostnames, hub replacements, swaps, and casing",
     .map((p) => p.url);
   assert.ok(kaneUrls.length >= 2 && kaneUrls.every((u) => u === "https://www.youtube.com/@KanePixels"));
 });
+
+test("remapMergedIds preserves colliding keys structurally without rewriting unrelated text", () => {
+  const mergedNotes1 = sanitizeState({
+    notes: { "3d-modelling": "old note", "blender-3d": "new note" },
+  });
+  const mergedNotes2 = sanitizeState({
+    notes: { "blender-3d": "new note", "3d-modelling": "old note" },
+  });
+  assert.equal(mergedNotes1.notes["blender-3d"], "new note\n\nold note");
+  assert.equal(mergedNotes2.notes["blender-3d"], "new note\n\nold note");
+  assert.equal(mergedNotes1.notes["3d-modelling"], undefined);
+
+  const dupNotes = sanitizeState({
+    notes: { "3d-modelling": "same text", "blender-3d": "same text" },
+  });
+  assert.equal(dupNotes.notes["blender-3d"], "same text");
+
+  // Unrelated note values equal to a merged hobby ID are not rewritten
+  const literalVal = sanitizeState({
+    notes: { lichess: "canoeing" },
+    sessions: [{ id: "s1", hobbyId: "3d-modelling", date: "2026-12-20", minutes: 20, rating: 4, note: "canoeing" }],
+    custom: [{ id: "my-c", name: "canoeing", related: ["3d-modelling", "blender-3d"] }],
+    interests: { custom: [{ id: "ci-1", name: "Water", relatedHobbies: ["canoeing", "kayaking-and-canoeing"] }] },
+  });
+  assert.equal(literalVal.notes.lichess, "canoeing");
+  assert.equal(literalVal.sessions[0].hobbyId, "blender-3d");
+  assert.equal(literalVal.sessions[0].note, "canoeing");
+  assert.equal(literalVal.custom[0].name, "canoeing");
+  assert.deepEqual(literalVal.custom[0].related, ["blender-3d"]);
+  assert.deepEqual(literalVal.interests.custom[0].relatedHobbies, ["kayaking-and-canoeing"]);
+
+  // Ratings: canonical wins regardless of key order; invalid canonical falls back to valid old
+  const r1 = sanitizeState({ ratings: { "3d-modelling": 3, "blender-3d": 5 } });
+  const r2 = sanitizeState({ ratings: { "blender-3d": 5, "3d-modelling": 3 } });
+  const r3 = sanitizeState({ ratings: { "blender-3d": "bad", "3d-modelling": 4 } });
+  assert.equal(r1.ratings["blender-3d"], 5);
+  assert.equal(r2.ratings["blender-3d"], 5);
+  assert.equal(r3.ratings["blender-3d"], 4);
+
+  // quizRejections: canonical wins; invalid canonical falls back to valid old
+  const rej = sanitizeState({
+    quizRejections: {
+      "3d-modelling": { reason: "cost", cost: "low" },
+      "blender-3d": { reason: "setup", setup: "heavy" },
+      "canoeing": { reason: "setting", setting: "outdoors" },
+      "kayaking-and-canoeing": { reason: "bogus" },
+    },
+  });
+  assert.equal(rej.quizRejections["blender-3d"].reason, "setup");
+  assert.equal(rej.quizRejections["kayaking-and-canoeing"].reason, "setting");
+
+  // stepsDone & nextStepsDone union and dedupe
+  const steps = sanitizeState({
+    stepsDone: { "3d-modelling": [0, 2], "blender-3d": [1, 2] },
+    nextStepsDone: { "canoeing": [0], "kayaking-and-canoeing": [1] },
+    sessionUnits: { "3d-modelling": "renders", "blender-3d": "scenes" },
+    projects: [{ id: "p1", hobbyId: "3d-modelling", title: "Donut" }],
+    gearInventory: [{ id: "g1", hobbyId: "canoeing", name: "Paddle" }],
+    shortlisted: ["3d-modelling", "blender-3d"],
+  });
+  assert.deepEqual(steps.stepsDone["blender-3d"].sort(), [0, 1, 2]);
+  assert.deepEqual(steps.nextStepsDone["kayaking-and-canoeing"].sort(), [0, 1]);
+  assert.equal(steps.sessionUnits["blender-3d"], "scenes");
+  assert.equal(steps.projects[0].hobbyId, "blender-3d");
+  assert.equal(steps.gearInventory[0].hobbyId, "kayaking-and-canoeing");
+  assert.deepEqual(steps.shortlisted, ["blender-3d"]);
+});
+
+test("sanitizeState hardens malformed backups, caps sizes, and blocks prototype keys", () => {
+  for (const bad of [null, undefined, 42, "str", true, []]) {
+    assert.deepEqual(sanitizeState(bad), createDefaultState());
+  }
+
+  const huge = "x".repeat(25000);
+  const protoNotes = JSON.parse('{"__proto__":{"polluted":true},"constructor":"bad","prototype":"bad","lichess":"ok"}');
+  const protoRatings = JSON.parse('{"__proto__":5,"lichess":4,"arr":[5],"bool":true}');
+  const protoRejects = JSON.parse('{"__proto__":{"reason":"cost"},"bouldering":{"reason":"cost","cost":"moderate"}}');
+  const protoSteps = JSON.parse('{"__proto__":[1],"lichess":[0,1,1,"bad",-1,1001]}');
+  const protoUnits = JSON.parse('{"__proto__":"evil","lichess":"games"}');
+  const protoPatch = JSON.parse('{"__proto__":{"x":1},"cost":"free","dailyLife":true,"nested":{}}');
+
+  const malformed = sanitizeState({
+    shortlisted: [null, 42, {}, "__proto__", "lichess", "a".repeat(500), "lichess"],
+    dismissed: Array.from({ length: 3000 }, (_, i) => `h-${i}`),
+    ratings: protoRatings,
+    notes: { ...protoNotes, badNum: 123, badObj: { a: 1 }, badArr: ["x"], huge },
+    stepsDone: protoSteps,
+    nextStepsDone: { bad: "not-array", lichess: [2] },
+    quizRejections: protoRejects,
+    sessionUnits: protoUnits,
+    savedPresets: [{ id: "p1", label: "Test", patch: protoPatch }],
+    sessions: [
+      { id: "s1", hobbyId: "lichess", date: "2026-12-20", minutes: Infinity, rating: 5, note: huge, extra: "drop-me" },
+      { id: "s2", hobbyId: 999, date: "2026-12-20", minutes: 10 },
+    ],
+    hobbyBudget: true,
+    location: { lat: null, lon: null, label: "Null Island" },
+    gearInventory: [{ id: "g1", name: "Item", url: "javascript:alert(1)", price: true }],
+    custom: [
+      null,
+      "bad",
+      { id: "no-name" },
+      { id: "num-name", name: 123 },
+      { id: "ok-c", name: "z".repeat(500), tagline: 42, tags: [null, "tag-" + "t".repeat(100)], resources: [{ label: "Bad", url: "javascript:alert(1)" }, { label: "Good", url: "https://example.com" }], firstTenMinutes: [null, "Step 1"] },
+    ],
+    interests: {
+      following: [null, "cryptids", "__proto__"],
+      notes: { ...protoNotes, cryptids: 999, "navajo-folklore": huge },
+      ratings: protoRatings,
+    },
+    quiz: { settings: [], domains: [] },
+  });
+
+  // Prototype was never polluted
+  assert.equal(({}).polluted, undefined);
+  assert.equal(Object.hasOwn(malformed.ratings, "__proto__"), false);
+  assert.equal(Object.hasOwn(malformed.notes, "__proto__"), false);
+  assert.equal(Object.hasOwn(malformed.notes, "constructor"), false);
+  assert.equal(Object.hasOwn(malformed.notes, "prototype"), false);
+  assert.equal(Object.hasOwn(malformed.quizRejections, "__proto__"), false);
+  assert.equal(Object.hasOwn(malformed.stepsDone, "__proto__"), false);
+  assert.equal(Object.hasOwn(malformed.sessionUnits, "__proto__"), false);
+  assert.equal(Object.hasOwn(malformed.savedPresets[0].patch, "__proto__"), false);
+  assert.equal(Object.hasOwn(malformed.interests.notes, "__proto__"), false);
+
+  // Types and caps enforced
+  assert.deepEqual(malformed.ratings, { lichess: 4 });
+  assert.equal(malformed.notes.badNum, undefined);
+  assert.equal(malformed.notes.badObj, undefined);
+  assert.equal(malformed.notes.badArr, undefined);
+  assert.equal(malformed.notes.huge.length, 10000);
+  assert.deepEqual(malformed.stepsDone, { lichess: [0, 1] });
+  assert.deepEqual(malformed.nextStepsDone, { lichess: [2] });
+  assert.equal(malformed.dismissed.length, 2000);
+  assert.equal(malformed.shortlisted.length, 2);
+  assert.equal(malformed.shortlisted[0], "lichess");
+  assert.equal(malformed.shortlisted[1].length, 120);
+  assert.deepEqual(malformed.savedPresets[0].patch, { cost: "free", dailyLife: true });
+  assert.equal(malformed.sessions.length, 1);
+  assert.equal(malformed.sessions[0].minutes, 0);
+  assert.equal(malformed.sessions[0].note.length, 2000);
+  assert.equal("extra" in malformed.sessions[0], false);
+  assert.equal(malformed.hobbyBudget, null);
+  assert.equal(malformed.location, null);
+  assert.equal(malformed.gearInventory[0].url, "");
+  assert.equal(malformed.gearInventory[0].price, null);
+  assert.equal(malformed.custom.length, 1);
+  assert.equal(malformed.custom[0].name.length, 120);
+  assert.equal(malformed.custom[0].tagline, "");
+  assert.equal(malformed.custom[0].tags.length, 1);
+  assert.equal(malformed.custom[0].tags[0].length, 60);
+  assert.equal(malformed.custom[0].resources.length, 1);
+  assert.deepEqual(malformed.custom[0].firstTenMinutes, ["Step 1"]);
+  assert.deepEqual(malformed.interests.following, ["cryptids"]);
+  assert.equal(malformed.interests.notes.cryptids, undefined);
+  assert.equal(malformed.interests.notes["navajo-folklore"].length, 10000);
+  assert.equal(malformed.quiz, null);
+
+  // Rendering with sanitized malformed backup must not throw
+  const all = [...malformed.custom, ...hobbies];
+  const qBox = { innerHTML: "" };
+  assert.doesNotThrow(() => renderQuizView(qBox, getQuizDraft(malformed), all, malformed, { phase: "results" }));
+  const intNodes = { "[data-int-summary]": { textContent: "" }, "[data-int-grid]": { innerHTML: "" }, "[data-int-empty]": { classList: { toggle() {} } } };
+  const intBox = { innerHTML: "", querySelector: (sel) => intNodes[sel] || null };
+  assert.doesNotThrow(() => renderInterestsView(intBox, interests, createInterestFilters(), malformed));
+});
+
+test("saveState surfaces quota errors and main.js guards file import size, quota toasts, and empty quiz saves", async () => {
+  const { saveState } = await import("../js/state.js");
+  const prevStorage = globalThis.localStorage;
+  let capturedErr = null;
+  globalThis.localStorage = {
+    setItem() { throw new Error("QuotaExceededError"); },
+  };
+  try {
+    const ok = saveState(createDefaultState(), (err) => { capturedErr = err; });
+    assert.equal(ok, false);
+    assert.ok(capturedErr && capturedErr.message === "QuotaExceededError");
+  } finally {
+    globalThis.localStorage = prevStorage;
+  }
+
+  const mainJs = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+  // 5 MB file import cap checked before reading file text
+  const capMatch = mainJs.match(/MAX_IMPORT_BYTES\s*=\s*5\s*\*\s*1024\s*\*\s*1024/);
+  assert.ok(capMatch, "expected 5 MB MAX_IMPORT_BYTES constant in js/main.js");
+  const sizeCheckIdx = mainJs.indexOf("file.size > MAX_IMPORT_BYTES");
+  const readTextIdx = mainJs.indexOf("file.text()");
+  assert.ok(sizeCheckIdx > -1 && readTextIdx > sizeCheckIdx, "file size cap must run before file.text()");
+
+  // Every saveState call goes through persistState, which returns the boolean and shows storage-full toast
+  const saveCalls = mainJs.match(/\bsaveState\(/g) || [];
+  assert.equal(saveCalls.length, 1, "all saves in js/main.js should go through persistState()");
+  assert.ok(mainJs.includes("return saveState(state,"));
+  assert.ok(mainJs.includes("Could not save: storage full"));
+
+  // Success toasts after persistState must not overwrite the storage-full error toast
+  assert.ok(mainJs.includes("if (toast && saved) showToast("));
+  assert.ok(mainJs.includes("if (saved) showToast(`Undid:"));
+  assert.ok(mainJs.includes("if (saved) showToast(`Imported ${file.name}`"));
+  assert.ok(mainJs.includes('if (saved) showToast("Backup imported"'));
+  assert.ok(mainJs.includes('if (saved) showToast("All local data reset"'));
+
+  // Empty quiz draft is rejected by saveQuiz, Skip to matches, Apply, and sanitizeState
+  assert.equal(countAnsweredQuizSteps({}), 0);
+  assert.equal(countAnsweredQuizSteps({ settings: [], domains: [] }), 0);
+  assert.equal(sanitizeState({ quiz: {} }).quiz, null);
+  const emptyQuizFiltered = filterAndSortHobbies(hobbies, sanitizeState({ quiz: {} }), createDefaultFilters());
+  assert.ok(emptyQuizFiltered.every((item) => item.quizMatch === null), "empty sanitized quiz must not produce 0% match badges");
+
+  assert.match(mainJs, /function saveQuiz\(\)\s*\{\s*if \(countAnsweredQuizSteps\(quizDraft\) === 0\) return false;/);
+  assert.match(mainJs, /data-quiz-show-results[\s\S]{0,200}countAnsweredQuizSteps\(quizDraft\) === 0/);
+  assert.match(mainJs, /data-quiz-apply[\s\S]{0,120}if \(!saveQuiz\(\)\)/);
+});

@@ -20,8 +20,103 @@ const VALID_QUIZ_VIBE = new Set(["sharp-logic", "chill-unwind", "tactile-hands",
 const VALID_QUIZ_SOCIAL = new Set(["solo", "group", "any"]);
 const VALID_QUIZ_DAILY = new Set(["yes", "any"]);
 
+const MAX_ID_LEN = 120;
+const MAX_LIST_SIZE = 2000;
+const MAX_MAP_KEYS = 2000;
+const MAX_NOTE_LEN = 10000;
+const MAX_SESSION_NOTE_LEN = 2000;
+const MAX_CUSTOM_HOBBIES = 200;
+const MAX_URL_LEN = 2000;
+const MAX_TAG_LEN = 60;
+const MAX_STEPS_LEN = 100;
+const VALID_SOCIAL = new Set(["solo", "group", "either"]);
+const VALID_COMMITMENT = new Set(["zero", "light", "ongoing"]);
+const VALID_RESOURCE_LEVELS = new Set(["start", "further", "advanced", "tool"]);
+const VALID_REJECT_REASONS = new Set(["cost", "setup", "session", "vibe", "setting", "none"]);
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function isSafeKey(k) {
+  return typeof k === "string" && k.length > 0 && !UNSAFE_KEYS.has(k);
+}
+
+function isPlainObject(v) {
+  return Boolean(v && typeof v === "object" && !Array.isArray(v));
+}
+
+function toFiniteNumber(v) {
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  if (typeof v === "string" && v.trim() !== "") {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+}
+
+function parseValidRating(v) {
+  const n = toFiniteNumber(v);
+  return n !== null && Number.isInteger(n) && n >= 1 && n <= 5 ? n : null;
+}
+
+function isValidRejection(v) {
+  return isPlainObject(v) && VALID_REJECT_REASONS.has(v.reason);
+}
+
+function sanitizeIdList(raw, maxItems = MAX_LIST_SIZE) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const id = item.trim().slice(0, MAX_ID_LEN);
+    if (!id || !isSafeKey(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+    if (out.length >= maxItems) break;
+  }
+  return out;
+}
+
+function sanitizeShortlisted(rawShortlisted, rawPaused) {
+  const out = [];
+  const seen = new Set();
+  for (const src of [rawShortlisted, rawPaused]) {
+    if (!Array.isArray(src)) continue;
+    for (const item of src) {
+      if (typeof item !== "string") continue;
+      const id = item.trim().slice(0, MAX_ID_LEN);
+      if (!id || !isSafeKey(id) || seen.has(id)) continue;
+      seen.add(id);
+      out.push(id);
+      if (out.length >= MAX_LIST_SIZE) return out;
+    }
+  }
+  return out;
+}
+
+function sanitizeStringArray(raw, maxLen, maxItems) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const s = item.trim().slice(0, maxLen);
+    if (!s || seen.has(s)) continue;
+    seen.add(s);
+    out.push(s);
+    if (out.length >= maxItems) break;
+  }
+  return out;
+}
+
+function sanitizeHttpUrl(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > MAX_URL_LEN || !/^https?:\/\//i.test(trimmed)) return "";
+  return trimmed;
+}
+
 export function sanitizeQuiz(raw) {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  if (!isPlainObject(raw)) return null;
   const out = {};
   if (VALID_QUIZ_COST.has(raw.maxCost)) out.maxCost = raw.maxCost;
   if (Array.isArray(raw.settings)) {
@@ -30,9 +125,11 @@ export function sanitizeQuiz(raw) {
   }
   if (VALID_QUIZ_SETUP.has(raw.maxSetup)) {
     out.maxSetup = raw.maxSetup;
-  } else if (raw.maxSetup !== undefined && raw.maxSetup !== null && raw.maxSetup !== "" && Number.isFinite(Number(raw.maxSetup))) {
-    const num = Number(raw.maxSetup);
-    out.maxSetup = num >= 999 ? "any" : num >= 30 ? "heavy" : num >= 10 ? "prep" : "quick";
+  } else {
+    const num = toFiniteNumber(raw.maxSetup);
+    if (num !== null) {
+      out.maxSetup = num >= 999 ? "any" : num >= 30 ? "heavy" : num >= 10 ? "prep" : "quick";
+    }
   }
   if (VALID_QUIZ_SESSION.has(raw.session)) out.session = raw.session;
   if (VALID_QUIZ_VENUE.has(raw.venue)) out.venue = raw.venue;
@@ -41,10 +138,10 @@ export function sanitizeQuiz(raw) {
   if (VALID_QUIZ_SOCIAL.has(raw.social)) out.social = raw.social;
   if (VALID_QUIZ_DAILY.has(raw.dailyLife)) out.dailyLife = raw.dailyLife;
   if (Array.isArray(raw.domains)) {
-    const valid = [...new Set(raw.domains.filter((d) => typeof d === "string" && d.trim()).map((d) => d.trim()))];
+    const valid = sanitizeStringArray(raw.domains, 80, 20);
     if (valid.length > 0) out.domains = valid;
   }
-  return out;
+  return Object.keys(out).length > 0 ? out : null;
 }
 
 function setupMinutesToBucket(mins) {
@@ -64,21 +161,100 @@ function sessionMinutesToBucket(range) {
   return "flexible";
 }
 
-function migrateCustomHobby(h) {
-  if (!h || typeof h !== "object") return h;
-  const next = { ...h };
-  if (!VALID_SETUP.has(next.setup)) {
-    next.setup = setupMinutesToBucket(next.setupMinutes);
+function sanitizeCustomHobby(h) {
+  if (!isPlainObject(h)) return null;
+  if (typeof h.id !== "string" || typeof h.name !== "string") return null;
+  const id = h.id.trim().slice(0, MAX_ID_LEN);
+  const name = h.name.trim().slice(0, 120);
+  if (!id || !isSafeKey(id) || !name) return null;
+
+  const next = {
+    id,
+    name,
+    domain: typeof h.domain === "string" && h.domain.trim() ? h.domain.trim().slice(0, 80) : "Making, Fixing & Craft",
+    tagline: typeof h.tagline === "string" ? h.tagline.trim().slice(0, 200) : "",
+    summary: typeof h.summary === "string" ? h.summary.trim().slice(0, 2000) : "",
+    setting: VALID_QUIZ_SETTINGS.has(h.setting) ? h.setting : "indoors",
+    social: VALID_SOCIAL.has(h.social) ? h.social : "solo",
+    cost: VALID_QUIZ_COST.has(h.cost) ? h.cost : "free",
+    commitment: VALID_COMMITMENT.has(h.commitment) ? h.commitment : "zero",
+    energy: VALID_LEVELS.has(h.energy) ? h.energy : "low",
+    mentalLoad: VALID_LEVELS.has(h.mentalLoad) ? h.mentalLoad : "low",
+    setup: VALID_SETUP.has(h.setup) ? h.setup : setupMinutesToBucket(h.setupMinutes),
+    session: VALID_SESSION.has(h.session) ? h.session : sessionMinutesToBucket(h.sessionMinutes),
+    learningCurve: VALID_LEARNING_CURVE.has(h.learningCurve) ? h.learningCurve : "easy",
+    skillCeiling: VALID_SKILL_CEILING.has(h.skillCeiling) ? h.skillCeiling : "deep",
+    dailyLife: h.dailyLife === true,
+    tags: sanitizeStringArray(h.tags, MAX_TAG_LEN, 20),
+    related: sanitizeIdList(h.related, 30),
+    firstTenMinutes: sanitizeStringArray(h.firstTenMinutes, 300, 12),
+    resources: Array.isArray(h.resources)
+      ? h.resources
+          .filter((r) => isPlainObject(r) && typeof r.label === "string" && r.label.trim())
+          .map((r) => {
+            const url = sanitizeHttpUrl(r.url);
+            if (!url) return null;
+            const entry = { label: r.label.trim().slice(0, 120), url };
+            if (VALID_RESOURCE_LEVELS.has(r.level)) entry.level = r.level;
+            return entry;
+          })
+          .filter(Boolean)
+          .slice(0, 20)
+      : [],
+    isCustom: true,
+  };
+  if (typeof h.icon === "string" && h.icon.trim()) next.icon = h.icon.trim().slice(0, 40);
+  if (VALID_WEATHER.has(h.weather)) next.weather = h.weather;
+  if (typeof h.needsCar === "boolean") next.needsCar = h.needsCar;
+  if (typeof h.typicalWeek === "string" && h.typicalWeek.trim()) next.typicalWeek = h.typicalWeek.trim().slice(0, 200);
+  if (typeof h.firstMilestone === "string" && h.firstMilestone.trim()) next.firstMilestone = h.firstMilestone.trim().slice(0, 200);
+  if (Array.isArray(h.nextSteps)) next.nextSteps = sanitizeStringArray(h.nextSteps, 240, 10);
+  if (isPlainObject(h.gearTiers)) {
+    next.gearTiers = {
+      skipOrBorrow: sanitizeStringArray(h.gearTiers.skipOrBorrow, 160, 12),
+      starter: sanitizeStringArray(h.gearTiers.starter, 160, 12),
+      upgrade: sanitizeStringArray(h.gearTiers.upgrade, 160, 12),
+    };
   }
-  if (!VALID_SESSION.has(next.session)) {
-    next.session = sessionMinutesToBucket(next.sessionMinutes);
+  if (isPlainObject(h.costBreakdown)) {
+    const cb = {
+      startup: typeof h.costBreakdown.startup === "string" ? h.costBreakdown.startup.trim().slice(0, 40) : "€0",
+      monthly: typeof h.costBreakdown.monthly === "string" ? h.costBreakdown.monthly.trim().slice(0, 40) : "€0",
+      note: typeof h.costBreakdown.note === "string" ? h.costBreakdown.note.trim().slice(0, 240) : "",
+    };
+    for (const key of ["startupEurMin", "startupEurMax", "monthlyEurMin", "monthlyEurMax"]) {
+      const n = toFiniteNumber(h.costBreakdown[key]);
+      if (n !== null && Number.isInteger(n) && n >= 0) cb[key] = n;
+    }
+    next.costBreakdown = cb;
   }
-  if (!VALID_LEARNING_CURVE.has(next.learningCurve)) {
-    next.learningCurve = "easy";
+  if (isPlainObject(h.location)) {
+    const loc = {
+      kind: h.location.kind === "shop" ? "shop" : "venue",
+      required: h.location.kind !== "shop" && h.location.required === true,
+      venue: typeof h.location.venue === "string" ? h.location.venue.trim().slice(0, 140) : "",
+      osmTags: sanitizeStringArray(h.location.osmTags, 80, 12),
+    };
+    if (typeof h.location.search === "string" && h.location.search.trim()) {
+      loc.search = h.location.search.trim().slice(0, 100);
+    }
+    next.location = loc;
   }
-  delete next.setupMinutes;
-  delete next.sessionMinutes;
   return next;
+}
+
+function sanitizeCustomHobbies(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of raw) {
+    const h = sanitizeCustomHobby(item);
+    if (!h || seen.has(h.id)) continue;
+    seen.add(h.id);
+    out.push(h);
+    if (out.length >= MAX_CUSTOM_HOBBIES) break;
+  }
+  return out;
 }
 
 export function createDefaultState() {
@@ -164,38 +340,200 @@ const MERGED_HOBBY_IDS = {
   "philosophy-reading": "philosophy-thought-experiments",
 };
 
+function mapHobbyId(id) {
+  return typeof id === "string" && Object.hasOwn(MERGED_HOBBY_IDS, id) ? MERGED_HOBBY_IDS[id] : id;
+}
+
+function remapIdArray(arr) {
+  if (!Array.isArray(arr)) return arr;
+  return arr.map((x) => (typeof x === "string" ? mapHobbyId(x) : x));
+}
+
+function mergeNotes(existing, incoming) {
+  const a = typeof existing === "string" ? existing.trim() : "";
+  const b = typeof incoming === "string" ? incoming.trim() : "";
+  if (!a) return b;
+  if (!b) return a;
+  if (a === b) return a;
+  return `${a}\n\n${b}`;
+}
+
+function mergeStepArrays(existing, incoming) {
+  const a = Array.isArray(existing) ? existing : [];
+  const b = Array.isArray(incoming) ? incoming : [];
+  return [...a, ...b];
+}
+
+function remapIdMap(obj, mergeExisting = null) {
+  if (!isPlainObject(obj)) return obj;
+  // Two-pass into a null-prototype map so canonical keys always take precedence
+  // over merged aliases regardless of object key order.
+  const out = Object.create(null);
+  const entries = Object.entries(obj).filter(([k]) => isSafeKey(k));
+  for (const [k, v] of entries) {
+    if (!Object.hasOwn(MERGED_HOBBY_IDS, k)) out[k] = v;
+  }
+  for (const [k, v] of entries) {
+    if (!Object.hasOwn(MERGED_HOBBY_IDS, k)) continue;
+    const to = MERGED_HOBBY_IDS[k];
+    if (!isSafeKey(to)) continue;
+    if (!Object.hasOwn(out, to)) {
+      out[to] = v;
+    } else if (mergeExisting) {
+      out[to] = mergeExisting(out[to], v);
+    }
+  }
+  return out;
+}
+
+function remapHobbyIdField(arr) {
+  if (!Array.isArray(arr)) return arr;
+  return arr.map((item) => {
+    if (!isPlainObject(item) || typeof item.hobbyId !== "string") return item;
+    const mapped = mapHobbyId(item.hobbyId);
+    return mapped === item.hobbyId ? item : { ...item, hobbyId: mapped };
+  });
+}
+
 function remapMergedIds(raw) {
-  if (!raw || typeof raw !== "object") return raw;
-  let json = JSON.stringify(raw);
-  for (const [from, to] of Object.entries(MERGED_HOBBY_IDS)) json = json.replaceAll(`"${from}"`, `"${to}"`);
-  return JSON.parse(json);
+  if (!isPlainObject(raw)) return raw;
+  const next = { ...raw };
+  for (const key of ["dismissed", "shortlisted", "active", "paused", "tried", "skipped", "compare", "recentPicks"]) {
+    if (Array.isArray(raw[key])) next[key] = remapIdArray(raw[key]);
+  }
+  if (isPlainObject(raw.ratings)) {
+    next.ratings = remapIdMap(raw.ratings, (a, b) => (parseValidRating(a) !== null ? a : b));
+  }
+  if (isPlainObject(raw.notes)) {
+    next.notes = remapIdMap(raw.notes, mergeNotes);
+  }
+  if (isPlainObject(raw.stepsDone)) {
+    next.stepsDone = remapIdMap(raw.stepsDone, mergeStepArrays);
+  }
+  if (isPlainObject(raw.nextStepsDone)) {
+    next.nextStepsDone = remapIdMap(raw.nextStepsDone, mergeStepArrays);
+  }
+  if (isPlainObject(raw.quizRejections)) {
+    next.quizRejections = remapIdMap(raw.quizRejections, (a, b) => (isValidRejection(a) ? a : b));
+  }
+  if (isPlainObject(raw.sessionUnits)) {
+    next.sessionUnits = remapIdMap(raw.sessionUnits, (a, b) => (typeof a === "string" && a.trim() ? a : b));
+  }
+  for (const key of ["projects", "gearInventory", "sessions"]) {
+    if (Array.isArray(raw[key])) next[key] = remapHobbyIdField(raw[key]);
+  }
+  if (Array.isArray(raw.custom)) {
+    next.custom = raw.custom.map((h) => (
+      isPlainObject(h) && Array.isArray(h.related)
+        ? { ...h, related: remapIdArray(h.related) }
+        : h
+    ));
+  }
+  if (isPlainObject(raw.interests) && Array.isArray(raw.interests.custom)) {
+    next.interests = {
+      ...raw.interests,
+      custom: raw.interests.custom.map((it) => (
+        isPlainObject(it) && Array.isArray(it.relatedHobbies)
+          ? { ...it, relatedHobbies: remapIdArray(it.relatedHobbies) }
+          : it
+      )),
+    };
+  }
+  return next;
 }
 
 function sanitizeRatings(raw) {
   const out = {};
-  for (const [k, v] of Object.entries(raw && typeof raw === "object" ? raw : {})) {
-    const n = Number(v);
-    if (k && Number.isInteger(n) && n >= 1 && n <= 5) out[k] = n;
+  if (!isPlainObject(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (!isSafeKey(k) || k.length > MAX_ID_LEN) continue;
+    const n = parseValidRating(v);
+    if (n !== null) {
+      out[k] = n;
+      count += 1;
+      if (count >= MAX_MAP_KEYS) break;
+    }
+  }
+  return out;
+}
+
+function sanitizeNotes(raw) {
+  const out = {};
+  if (!isPlainObject(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (!isSafeKey(k) || k.length > MAX_ID_LEN) continue;
+    if (typeof v !== "string") continue;
+    out[k] = v.slice(0, MAX_NOTE_LEN);
+    count += 1;
+    if (count >= MAX_MAP_KEYS) break;
+  }
+  return out;
+}
+
+function sanitizeStepsMap(raw) {
+  const out = {};
+  if (!isPlainObject(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (!isSafeKey(k) || k.length > MAX_ID_LEN) continue;
+    if (!Array.isArray(v)) continue;
+    const indices = [];
+    const seen = new Set();
+    for (const n of v) {
+      if (!Number.isInteger(n) || n < 0 || n >= 1000 || seen.has(n)) continue;
+      seen.add(n);
+      indices.push(n);
+      if (indices.length >= MAX_STEPS_LEN) break;
+    }
+    if (indices.length > 0) {
+      out[k] = indices;
+      count += 1;
+      if (count >= MAX_MAP_KEYS) break;
+    }
+  }
+  return out;
+}
+
+function sanitizePresetPatch(raw) {
+  const out = {};
+  if (!isPlainObject(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (!isSafeKey(k) || k.length > 40) continue;
+    if (typeof v === "string") out[k] = v.slice(0, 120);
+    else if (typeof v === "boolean") out[k] = v;
+    else continue;
+    count += 1;
+    if (count >= 25) break;
   }
   return out;
 }
 
 function sanitizeSessions(raw) {
   if (!Array.isArray(raw)) return [];
-  return raw
-    .filter((s) => s && typeof s === "object" && typeof s.hobbyId === "string")
-    .slice(0, 1000)
-    .map((s, i) => {
-      const rating = Number(s.rating);
-      return {
-        ...s,
-        id: typeof s.id === "string" && s.id ? s.id : `sess-import-${i}`,
-        date: /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : "",
-        minutes: Math.max(0, Number(s.minutes) || 0),
-        rating: Number.isInteger(rating) && rating >= 1 && rating <= 5 ? rating : 0,
-        note: typeof s.note === "string" ? s.note : "",
-      };
-    });
+  const out = [];
+  for (let i = 0; i < raw.length && out.length < 1000; i++) {
+    const s = raw[i];
+    if (!isPlainObject(s) || typeof s.hobbyId !== "string") continue;
+    const hobbyId = s.hobbyId.trim().slice(0, MAX_ID_LEN);
+    if (!hobbyId || !isSafeKey(hobbyId)) continue;
+    const rawMins = toFiniteNumber(s.minutes);
+    const entry = {
+      id: typeof s.id === "string" && s.id.trim() ? s.id.trim().slice(0, MAX_ID_LEN) : `sess-import-${out.length}`,
+      hobbyId,
+      date: typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : "",
+      minutes: rawMins !== null && rawMins >= 0 ? Math.min(rawMins, 10080) : 0,
+      rating: parseValidRating(s.rating) || 0,
+      note: typeof s.note === "string" ? s.note.slice(0, MAX_SESSION_NOTE_LEN) : "",
+    };
+    const qty = toFiniteNumber(s.quantity);
+    if (qty !== null && qty >= 0) entry.quantity = qty;
+    if (typeof s.unit === "string" && s.unit.trim()) entry.unit = s.unit.trim().slice(0, 24);
+    out.push(entry);
+  }
+  return out;
 }
 
 // Any JSON parses, so check it looks like a backup before it replaces saved data.
@@ -206,148 +544,165 @@ export function isBackup(raw) {
 }
 
 export function sanitizeState(raw) {
-  raw = remapMergedIds(raw);
   const def = createDefaultState();
-  if (!raw || typeof raw !== "object") return def;
+  if (!isPlainObject(raw)) return def;
+  raw = remapMergedIds(raw);
   const savedPresets = Array.isArray(raw.savedPresets)
     ? raw.savedPresets
-        .filter((p) => p && typeof p.id === "string" && typeof p.label === "string" && p.patch && typeof p.patch === "object")
+        .filter((p) => isPlainObject(p) && typeof p.id === "string" && p.id.trim() && typeof p.label === "string" && p.label.trim() && isPlainObject(p.patch))
         .slice(0, 12)
+        .map((p) => ({
+          id: p.id.trim().slice(0, MAX_ID_LEN),
+          label: p.label.trim().slice(0, 80),
+          patch: sanitizePresetPatch(p.patch),
+        }))
     : [];
-  const rawInt = raw.interests && typeof raw.interests === "object" ? raw.interests : {};
+  const rawInt = isPlainObject(raw.interests) ? raw.interests : {};
   const rawSavedLinks = Array.isArray(rawInt.savedLinks) ? rawInt.savedLinks : [];
   const seenLinkKeys = new Set();
   const savedLinks = [];
   for (const l of rawSavedLinks) {
-    if (!l || typeof l !== "object" || typeof l.url !== "string" || !/^https?:\/\//i.test(l.url.trim())) continue;
-    const url = l.url.trim();
-    const interestId = typeof l.interestId === "string" ? l.interestId : "";
+    if (!isPlainObject(l)) continue;
+    const url = sanitizeHttpUrl(l.url);
+    if (!url) continue;
+    const interestId = typeof l.interestId === "string" ? l.interestId.trim().slice(0, MAX_ID_LEN) : "";
     const dedupKey = `${interestId}|${url}`;
     if (seenLinkKeys.has(dedupKey)) continue;
     seenLinkKeys.add(dedupKey);
     savedLinks.push({
-      id: typeof l.id === "string" && l.id.trim() ? l.id.trim() : `link-${savedLinks.length + 1}`,
+      id: typeof l.id === "string" && l.id.trim() ? l.id.trim().slice(0, MAX_ID_LEN) : `link-${savedLinks.length + 1}`,
       interestId,
-      title: typeof l.title === "string" ? l.title.trim().slice(0, 140) : url,
+      title: typeof l.title === "string" ? l.title.trim().slice(0, 140) : url.slice(0, 140),
       url,
       format: typeof l.format === "string" ? l.format.trim().slice(0, 32) : "article",
       done: l.done === true,
-      savedAt: typeof l.savedAt === "string" ? l.savedAt : "",
+      savedAt: typeof l.savedAt === "string" ? l.savedAt.slice(0, 40) : "",
     });
     if (savedLinks.length >= 300) break;
   }
   const intRatings = sanitizeRatings(rawInt.ratings);
   const rawIntCustom = Array.isArray(rawInt.custom) ? rawInt.custom : [];
-  const intCustom = rawIntCustom
-    .filter((it) => it && typeof it === "object" && typeof it.id === "string" && typeof it.name === "string" && it.name.trim())
-    .map((it) => {
-      const picks = Array.isArray(it.starterPicks)
-        ? it.starterPicks
-            .filter((p) => p && typeof p.title === "string" && p.title.trim())
-            .map((p) => ({
-              title: p.title.trim().slice(0, 120),
-              format: typeof p.format === "string" && p.format.trim() ? p.format.trim().slice(0, 32) : "article",
-              url: typeof p.url === "string" && /^https?:\/\//i.test(p.url.trim()) ? p.url.trim() : "",
-              note: typeof p.note === "string" ? p.note.trim().slice(0, 220) : "",
-            }))
-            .slice(0, 10)
-        : [];
-      const formats = Array.isArray(it.formats)
-        ? [...new Set(it.formats.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 32)))]
-        : [...new Set(picks.map((p) => p.format))];
-      return {
-        id: it.id.trim().slice(0, 80),
-        name: it.name.trim().slice(0, 80),
-        tagline: typeof it.tagline === "string" ? it.tagline.trim().slice(0, 140) : "Personal topic",
-        summary: typeof it.summary === "string" ? it.summary.trim().slice(0, 600) : "",
-        theme: typeof it.theme === "string" && it.theme.trim() ? it.theme.trim().slice(0, 40) : "science",
-        cadence: it.cadence === "news-driven" ? "news-driven" : "timeless",
-        tones: Array.isArray(it.tones) ? [...new Set(it.tones.filter((x) => typeof x === "string").slice(0, 5))] : [],
-        formats: formats.length ? formats : ["article"],
-        rabbitHoles: Array.isArray(it.rabbitHoles)
-          ? it.rabbitHoles.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 200)).slice(0, 12)
-          : [],
-        starterPicks: picks,
-        relatedInterests: Array.isArray(it.relatedInterests) ? [...new Set(it.relatedInterests.filter((x) => typeof x === "string"))] : [],
-        relatedHobbies: Array.isArray(it.relatedHobbies) ? [...new Set(it.relatedHobbies.filter((x) => typeof x === "string"))] : [],
-        isCustom: true,
-      };
-    })
-    .slice(0, 100);
+  const seenIntCustomIds = new Set();
+  const intCustom = [];
+  for (const it of rawIntCustom) {
+    if (!isPlainObject(it) || typeof it.id !== "string" || typeof it.name !== "string") continue;
+    const id = it.id.trim().slice(0, 80);
+    const name = it.name.trim().slice(0, 80);
+    if (!id || !isSafeKey(id) || !name || seenIntCustomIds.has(id)) continue;
+    seenIntCustomIds.add(id);
+    const picks = Array.isArray(it.starterPicks)
+      ? it.starterPicks
+          .filter((p) => isPlainObject(p) && typeof p.title === "string" && p.title.trim())
+          .map((p) => ({
+            title: p.title.trim().slice(0, 120),
+            format: typeof p.format === "string" && p.format.trim() ? p.format.trim().slice(0, 32) : "article",
+            url: sanitizeHttpUrl(p.url),
+            note: typeof p.note === "string" ? p.note.trim().slice(0, 220) : "",
+          }))
+          .slice(0, 10)
+      : [];
+    const formats = Array.isArray(it.formats)
+      ? sanitizeStringArray(it.formats, 32, 15)
+      : [...new Set(picks.map((p) => p.format))];
+    intCustom.push({
+      id,
+      name,
+      tagline: typeof it.tagline === "string" ? it.tagline.trim().slice(0, 140) : "Personal topic",
+      summary: typeof it.summary === "string" ? it.summary.trim().slice(0, 600) : "",
+      theme: typeof it.theme === "string" && it.theme.trim() ? it.theme.trim().slice(0, 40) : "science",
+      cadence: it.cadence === "news-driven" ? "news-driven" : "timeless",
+      tones: sanitizeStringArray(it.tones, 40, 10),
+      formats: formats.length ? formats : ["article"],
+      rabbitHoles: sanitizeStringArray(it.rabbitHoles, 200, 12),
+      starterPicks: picks,
+      relatedInterests: sanitizeIdList(it.relatedInterests, 30),
+      relatedHobbies: sanitizeIdList(it.relatedHobbies, 30),
+      isCustom: true,
+    });
+    if (intCustom.length >= 100) break;
+  }
   const interestsState = {
-    following: Array.isArray(rawInt.following) ? [...new Set(rawInt.following.filter((x) => typeof x === "string"))] : [],
-    curious: Array.isArray(rawInt.curious) ? [...new Set(rawInt.curious.filter((x) => typeof x === "string"))] : [],
-    dismissed: Array.isArray(rawInt.dismissed) ? [...new Set(rawInt.dismissed.filter((x) => typeof x === "string"))] : [],
-    notes: rawInt.notes && typeof rawInt.notes === "object" ? { ...rawInt.notes } : {},
+    following: sanitizeIdList(rawInt.following),
+    curious: sanitizeIdList(rawInt.curious),
+    dismissed: sanitizeIdList(rawInt.dismissed),
+    notes: sanitizeNotes(rawInt.notes),
     savedLinks,
     ratings: intRatings,
     custom: intCustom,
   };
-  const rawRejects = raw.quizRejections && typeof raw.quizRejections === "object" ? raw.quizRejections : {};
-  const validRejectReasons = new Set(["cost", "setup", "session", "vibe", "setting", "none"]);
+  const rawRejects = isPlainObject(raw.quizRejections) ? raw.quizRejections : {};
   const quizRejections = {};
+  let rejectCount = 0;
   for (const [k, v] of Object.entries(rawRejects)) {
-    if (!k || !v || typeof v !== "object") continue;
-    if (!validRejectReasons.has(v.reason)) continue;
+    if (!isSafeKey(k) || k.length > MAX_ID_LEN || !isValidRejection(v)) continue;
+    const setupNum = toFiniteNumber(v.setupMinutes);
     quizRejections[k] = {
       reason: v.reason,
-      cost: typeof v.cost === "string" ? v.cost : undefined,
+      cost: typeof v.cost === "string" ? v.cost.slice(0, 32) : undefined,
       setup: VALID_SETUP.has(v.setup)
         ? v.setup
-        : (Number.isFinite(Number(v.setupMinutes)) ? setupMinutesToBucket(v.setupMinutes) : undefined),
+        : (setupNum !== null ? setupMinutesToBucket(setupNum) : undefined),
       session: VALID_SESSION.has(v.session) ? v.session : undefined,
-      setting: typeof v.setting === "string" ? v.setting : undefined,
-      energy: typeof v.energy === "string" ? v.energy : undefined,
-      mentalLoad: typeof v.mentalLoad === "string" ? v.mentalLoad : undefined,
-      domain: typeof v.domain === "string" ? v.domain : undefined,
-      tags: Array.isArray(v.tags)
-        ? [...new Set(v.tags.filter((t) => typeof t === "string" && t.trim()).map((t) => t.trim()))].slice(0, 12)
-        : undefined,
+      setting: typeof v.setting === "string" ? v.setting.slice(0, 32) : undefined,
+      energy: typeof v.energy === "string" ? v.energy.slice(0, 32) : undefined,
+      mentalLoad: typeof v.mentalLoad === "string" ? v.mentalLoad.slice(0, 32) : undefined,
+      domain: typeof v.domain === "string" ? v.domain.slice(0, 80) : undefined,
+      tags: Array.isArray(v.tags) ? sanitizeStringArray(v.tags, MAX_TAG_LEN, 12) : undefined,
     };
+    rejectCount += 1;
+    if (rejectCount >= MAX_MAP_KEYS) break;
   }
   const validProjStatus = new Set(["idea", "active", "done"]);
   const projects = Array.isArray(raw.projects)
     ? raw.projects
-        .filter((p) => p && typeof p.id === "string" && typeof p.hobbyId === "string" && typeof p.title === "string" && p.title.trim())
+        .filter((p) => isPlainObject(p) && typeof p.id === "string" && p.id.trim() && isSafeKey(p.id.trim()) && typeof p.hobbyId === "string" && p.hobbyId.trim() && isSafeKey(p.hobbyId.trim()) && typeof p.title === "string" && p.title.trim())
+        .slice(0, 300)
         .map((p) => ({
-          id: p.id,
-          hobbyId: p.hobbyId,
+          id: p.id.trim().slice(0, MAX_ID_LEN),
+          hobbyId: p.hobbyId.trim().slice(0, MAX_ID_LEN),
           title: p.title.trim().slice(0, 120),
           status: validProjStatus.has(p.status) ? p.status : "idea",
           milestone: typeof p.milestone === "string" ? p.milestone.trim().slice(0, 120) : "",
-          createdAt: typeof p.createdAt === "string" ? p.createdAt : "",
+          createdAt: typeof p.createdAt === "string" ? p.createdAt.slice(0, 40) : "",
         }))
-        .slice(0, 300)
     : [];
-  const rawUnits = raw.sessionUnits && typeof raw.sessionUnits === "object" ? raw.sessionUnits : {};
+  const rawUnits = isPlainObject(raw.sessionUnits) ? raw.sessionUnits : {};
   const sessionUnits = {};
+  let unitCount = 0;
   for (const [k, v] of Object.entries(rawUnits)) {
-    if (typeof v === "string" && v.trim()) sessionUnits[k] = v.trim().slice(0, 24);
+    if (!isSafeKey(k) || k.length > MAX_ID_LEN) continue;
+    if (typeof v === "string" && v.trim()) {
+      sessionUnits[k] = v.trim().slice(0, 24);
+      unitCount += 1;
+      if (unitCount >= MAX_MAP_KEYS) break;
+    }
   }
   const validGearPriorities = new Set(["low", "medium", "high"]);
   const gearInventory = Array.isArray(raw.gearInventory)
     ? raw.gearInventory
-        .filter((g) => g && typeof g.id === "string" && typeof g.name === "string" && g.name.trim())
-        .map((g) => ({
-          id: g.id,
-          hobbyId: typeof g.hobbyId === "string" ? g.hobbyId : "",
-          name: g.name.trim().slice(0, 100),
-          status: g.status === "owned" ? "owned" : "wishlist",
-          price: g.price !== null && g.price !== "" && Number.isFinite(Number(g.price)) && Number(g.price) >= 0 ? Number(g.price) : null,
-          url: typeof g.url === "string" ? g.url.trim() : "",
-          priority: validGearPriorities.has(g.priority) ? g.priority : "medium",
-          note: typeof g.note === "string" ? g.note.trim().slice(0, 160) : "",
-        }))
+        .filter((g) => isPlainObject(g) && typeof g.id === "string" && g.id.trim() && isSafeKey(g.id.trim()) && typeof g.name === "string" && g.name.trim())
         .slice(0, 500)
+        .map((g) => {
+          const priceNum = toFiniteNumber(g.price);
+          return {
+            id: g.id.trim().slice(0, MAX_ID_LEN),
+            hobbyId: typeof g.hobbyId === "string" ? g.hobbyId.trim().slice(0, MAX_ID_LEN) : "",
+            name: g.name.trim().slice(0, 100),
+            status: g.status === "owned" ? "owned" : "wishlist",
+            price: priceNum !== null && priceNum >= 0 ? priceNum : null,
+            url: sanitizeHttpUrl(g.url),
+            priority: validGearPriorities.has(g.priority) ? g.priority : "medium",
+            note: typeof g.note === "string" ? g.note.trim().slice(0, 160) : "",
+          };
+        })
     : [];
-  const parsedBudget = raw.hobbyBudget !== null && raw.hobbyBudget !== "" && Number.isFinite(Number(raw.hobbyBudget)) && Number(raw.hobbyBudget) >= 0
-    ? Number(raw.hobbyBudget)
-    : null;
+  const budgetNum = toFiniteNumber(raw.hobbyBudget);
+  const parsedBudget = budgetNum !== null && budgetNum >= 0 ? budgetNum : null;
   let location = null;
-  if (raw.location && typeof raw.location === "object") {
-    const lat = Number(raw.location.lat);
-    const lon = Number(raw.location.lon);
-    if (Number.isFinite(lat) && Number.isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+  if (isPlainObject(raw.location)) {
+    const lat = toFiniteNumber(raw.location.lat);
+    const lon = toFiniteNumber(raw.location.lon);
+    if (lat !== null && lon !== null && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
       location = {
         label: typeof raw.location.label === "string" && raw.location.label.trim()
           ? raw.location.label.trim().slice(0, 80)
@@ -357,6 +712,7 @@ export function sanitizeState(raw) {
       };
     }
   }
+  const radiusNum = toFiniteNumber(raw.nearbyRadiusKm);
   const rawLayout = raw.viewLayout;
   const viewLayout = (rawLayout === "list" || rawLayout === "compact" || rawLayout === "table") ? "list" : "grid";
   return {
@@ -364,36 +720,31 @@ export function sanitizeState(raw) {
     theme: raw.theme === "dark" ? "dark" : "light",
     viewLayout,
     timerSound: raw.timerSound !== false,
-    dismissed: Array.isArray(raw.dismissed) ? [...new Set(raw.dismissed)] : [],
+    dismissed: sanitizeIdList(raw.dismissed),
     // Pause was removed; anything paused stays on the Bench as shortlisted.
-    shortlisted: [...new Set([
-      ...(Array.isArray(raw.shortlisted) ? raw.shortlisted : []),
-      ...(Array.isArray(raw.paused) ? raw.paused.filter((x) => typeof x === "string") : []),
-    ])],
-    active: Array.isArray(raw.active) ? [...new Set(raw.active.filter((x) => typeof x === "string"))] : [],
+    shortlisted: sanitizeShortlisted(raw.shortlisted, raw.paused),
+    active: sanitizeIdList(raw.active),
     paused: [],
-    tried: Array.isArray(raw.tried) ? [...new Set(raw.tried)] : [],
-    skipped: Array.isArray(raw.skipped) ? [...new Set(raw.skipped)] : [],
-    compare: Array.isArray(raw.compare) ? [...new Set(raw.compare)].slice(0, 4) : [],
+    tried: sanitizeIdList(raw.tried),
+    skipped: sanitizeIdList(raw.skipped),
+    compare: sanitizeIdList(raw.compare, 4),
     savedPresets,
     cozyMode: raw.cozyMode === true,
     hobbyBudget: parsedBudget,
     location,
-    nearbyRadiusKm: [10, 25, 50].includes(Number(raw.nearbyRadiusKm)) ? Number(raw.nearbyRadiusKm) : 25,
+    nearbyRadiusKm: [10, 25, 50].includes(radiusNum) ? radiusNum : 25,
     distanceUnit: raw.distanceUnit === "mi" ? "mi" : "km",
-    recentPicks: Array.isArray(raw.recentPicks)
-      ? [...new Set(raw.recentPicks.filter((x) => typeof x === "string" && x.trim()))].slice(0, MAX_RECENT_PICKS)
-      : [],
+    recentPicks: sanitizeIdList(raw.recentPicks, MAX_RECENT_PICKS),
     ratings: sanitizeRatings(raw.ratings),
-    notes: raw.notes && typeof raw.notes === "object" ? { ...raw.notes } : {},
-    stepsDone: raw.stepsDone && typeof raw.stepsDone === "object" ? { ...raw.stepsDone } : {},
-    nextStepsDone: raw.nextStepsDone && typeof raw.nextStepsDone === "object" ? { ...raw.nextStepsDone } : {},
+    notes: sanitizeNotes(raw.notes),
+    stepsDone: sanitizeStepsMap(raw.stepsDone),
+    nextStepsDone: sanitizeStepsMap(raw.nextStepsDone),
     quizRejections,
     projects,
     sessionUnits,
     gearInventory,
     sessions: sanitizeSessions(raw.sessions),
-    custom: Array.isArray(raw.custom) ? raw.custom.map(migrateCustomHobby) : [],
+    custom: sanitizeCustomHobbies(raw.custom),
     quiz: sanitizeQuiz(raw.quiz),
     interests: interestsState,
   };
