@@ -193,14 +193,17 @@ def main():
                         f"{hid}: cost '{h.get('cost')}' does not match derived tier '{expected_cost}' "
                         f"(startup {s_min}–{s_max}, monthly {m_min}–{m_max})"
                     )
-        if "gearTiers" in h:
+        if "gear" in h:
+            errors.append(f"{hid}: legacy gear field found (use gearTiers.starter)")
+        if "gearTiers" not in h or not isinstance(h["gearTiers"], dict):
+            errors.append(f"{hid}: missing gearTiers object")
+        else:
             gt = h["gearTiers"]
-            if not isinstance(gt, dict):
-                errors.append(f"{hid}: gearTiers must be an object")
-            else:
-                for key in ("skipOrBorrow", "starter", "upgrade"):
-                    if key in gt and (not isinstance(gt[key], list) or not all(isinstance(x, str) and x.strip() for x in gt[key])):
-                        errors.append(f"{hid}: gearTiers.{key} must be a list of non-empty strings")
+            for key in ("skipOrBorrow", "starter", "upgrade"):
+                if key in gt and (not isinstance(gt[key], list) or not all(isinstance(x, str) and x.strip() for x in gt[key])):
+                    errors.append(f"{hid}: gearTiers.{key} must be a list of non-empty strings")
+            if not isinstance(gt.get("starter"), list) or len(gt["starter"]) < 1:
+                errors.append(f"{hid}: gearTiers.starter must be a non-empty list of strings")
         if "typicalWeek" in h and (not isinstance(h["typicalWeek"], str) or not h["typicalWeek"].strip()):
             errors.append(f"{hid}: typicalWeek must be a non-empty string")
         if "firstMilestone" in h and (not isinstance(h["firstMilestone"], str) or not h["firstMilestone"].strip()):

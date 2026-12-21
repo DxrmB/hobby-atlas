@@ -70,12 +70,8 @@ Effort: S small, M medium, L large.
 **A3. Pick for Me** (S, high) — **done** (21 Dec 2026)
 - Split the picker into "From my bench" and "Surprise me (untried)", skips hobbies rated 2 stars or less and `location.required` hobbies when "I'm at home" is checked, tracks a capped `recentPicks` list in `state`, and shares `matchesSettingFilter` with Explore.
 
-**A4. Explore search and filters** (S, high)
-- Search is substring matching (`js/engine.js:441`): "art" matches 343 hobbies, only 97 have a word starting with "art" (start, part, smart). Match word starts, and rank name and tag hits above summary hits. Search also reads `gear`, which B6 removes.
-- Active-filter pills are missing for `dailyLife` and `status` (`renderActiveFilterPills`, `js/views/catalog.js:26`), so they cannot be seen or cleared from the strip.
-- Add a `skillCeiling` filter (shown on every card, not filterable).
-- Hybrid: the Indoors and Outdoors filters hide all 135 hybrid hobbies (`js/engine.js:415`). Default: they also show hybrid. Also settle what "hybrid" means: the quiz says "Screen plus hands-on" but Animal Rescue is hybrid for indoor plus outdoor.
-- Fresh Explore: 448 quick-setup hobbies tie on rank. `spreadByDomain` mixes domains but keeps catalog order inside each. Pick a better tie-break (design detail).
+**A4. Explore search and filters** (S, high) — **done** (21 Dec 2026)
+- Word-start search (`searchRelevance`) ranking name > tags > tagline > summary/domain/setting/`gearTiers.starter`; active-filter pills for `dailyLife`, `status`, and `skillCeiling`; new `skillCeiling` filter; `matchesSettingFilter` includes `hybrid` for Indoors and Outdoors (clarified UI wording as mix of indoor, outdoor, or screen); deterministic fresh Explore tie-break (related in-degree + daily-life + non-Reddit/Wikipedia guide count + average tag frequency, then name) across all 8 domains.
 
 **A5. UI polish from the screenshots** (S each, mostly phone)
 Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: link pills clip and the footer wraps to three rows on the phone hobby page.
@@ -115,8 +111,8 @@ Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: li
 **B5. Weather and getting there** (M)
 - New fields on the 232 outdoor and 135 hybrid hobbies: `weather` (all-weather, fair-weather, seasonal) and `needsCar` (or a broader `access`). Explore filter, plus a quiz option (can sit in A1's venue question). Today Stargazing, Sailing and Skydiving are all just "Outdoors", and Animal Rescue's gear list assumes a car.
 
-**B6. Remove the duplicate `gear` field** (S, medium)
-- All 950 entries have both `gear` and `gearTiers.starter`, and they differ. The drawer reads `gearTiers` (`getHobbyGearTiers`); Compare (`js/views/catalog.js:508`) and search (`js/engine.js:440`) read `gear`. Drop `gear`, read `gearTiers.starter` everywhere, and update `validate_catalog.py`, the build script and tests.
+**B6. Remove the duplicate `gear` field** (S, medium) — **done** (21 Dec 2026)
+- Dropped `gear` from all 950 entries in `data/hobbies.json` without merging; search, Compare, and `getHobbyGearTiers` now read `gearTiers.starter` everywhere; `scripts/validate_catalog.py` rejects `gear` and requires non-empty `gearTiers.starter`.
 
 **B7. Primary tools stuck under "Also"** (S, medium)
 - 232 links that are not Reddit or Wikipedia have no `level`, so they render under "Also" (`js/views/catalog.js:349`): the hobby's own site (NandGame, PCPartPicker, Geocaching, Heavens-Above, Citation Hunt). That breaks the decision that Also is for Reddit and Wikipedia.

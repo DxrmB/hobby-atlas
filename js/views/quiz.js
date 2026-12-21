@@ -44,7 +44,7 @@ export const QUIZ_STEPS = [
       { val: "on-screen", label: "On-Screen", sub: "Browser, PC, or phone", icon: "terminal" },
       { val: "indoors", label: "Indoors Offline", sub: "Away from screens", icon: "home" },
       { val: "outdoors", label: "Outdoors", sub: "Walks, parks, fresh air", icon: "trees" },
-      { val: "hybrid", label: "Hybrid", sub: "Screen plus hands-on", icon: "layers" },
+      { val: "hybrid", label: "Hybrid", sub: "Mix of indoor, outdoor, or screen", icon: "layers" },
     ],
   },
   {

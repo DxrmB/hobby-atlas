@@ -5,6 +5,7 @@ const VALID_VIEWS = new Set(["explore", "quiz", "bench", "interests"]);
 const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
 const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
+const VALID_SKILL_CEILING = new Set(["casual", "deep", "infinite"]);
 const VALID_LEVELS = new Set(["low", "medium", "high"]);
 const VALID_LOCATION_MODES = new Set(["all", "anywhere", "venue", "has-nearby"]);
 const VALID_QUIZ_COST = new Set(["free", "low", "moderate", "high"]);
@@ -137,6 +138,7 @@ export function createDefaultFilters() {
     setup: "all",
     session: "all",
     learningCurve: "all",
+    skillCeiling: "all",
     status: "remaining",
     tag: null,
     similarTo: null,
@@ -452,6 +454,8 @@ export function applyUrlToFilters(filters) {
     if (sessionParam && VALID_SESSION.has(sessionParam)) filters.session = sessionParam;
     const curveParam = params.get("learningCurve");
     if (curveParam && VALID_LEARNING_CURVE.has(curveParam)) filters.learningCurve = curveParam;
+    const ceilingParam = params.get("skillCeiling");
+    if (ceilingParam && VALID_SKILL_CEILING.has(ceilingParam)) filters.skillCeiling = ceilingParam;
     if (params.get("status")) filters.status = params.get("status");
     if (params.get("tag")) filters.tag = params.get("tag");
     if (params.get("similar")) filters.similarTo = params.get("similar");
@@ -492,6 +496,7 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.setup && filters.setup !== "all") params.set("setup", filters.setup);
     if (filters.session && filters.session !== "all") params.set("session", filters.session);
     if (filters.learningCurve && filters.learningCurve !== "all") params.set("learningCurve", filters.learningCurve);
+    if (filters.skillCeiling && filters.skillCeiling !== "all") params.set("skillCeiling", filters.skillCeiling);
     if (filters.status !== "remaining") params.set("status", filters.status);
     if (filters.tag) params.set("tag", filters.tag);
     if (filters.similarTo) params.set("similar", filters.similarTo);
