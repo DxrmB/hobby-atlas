@@ -1,5 +1,6 @@
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
+export const MAX_RECENT_PICKS = 8;
 const VALID_VIEWS = new Set(["explore", "quiz", "bench", "interests"]);
 const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
 const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
@@ -97,6 +98,7 @@ export function createDefaultState() {
     location: null,
     nearbyRadiusKm: 25,
     distanceUnit: "km",
+    recentPicks: [],
     ratings: {},
     notes: {},
     stepsDone: {},
@@ -372,6 +374,9 @@ export function sanitizeState(raw) {
     location,
     nearbyRadiusKm: [10, 25, 50].includes(Number(raw.nearbyRadiusKm)) ? Number(raw.nearbyRadiusKm) : 25,
     distanceUnit: raw.distanceUnit === "mi" ? "mi" : "km",
+    recentPicks: Array.isArray(raw.recentPicks)
+      ? [...new Set(raw.recentPicks.filter((x) => typeof x === "string" && x.trim()))].slice(0, MAX_RECENT_PICKS)
+      : [],
     ratings: sanitizeRatings(raw.ratings),
     notes: raw.notes && typeof raw.notes === "object" ? { ...raw.notes } : {},
     stepsDone: raw.stepsDone && typeof raw.stepsDone === "object" ? { ...raw.stepsDone } : {},

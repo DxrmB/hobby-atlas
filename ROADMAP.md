@@ -64,14 +64,11 @@ Effort: S small, M medium, L large.
 - Reason chips: put distinctive reasons (vibe, domain, daily-life, session) ahead of "Free", "Indoors", "Quick setup".
 - Done when: tests cover each rule; a Solo + Free + Indoors answer puts no group hobby in the top 10; step 1 with "No Limit" no longer shows a Logic & Puzzles pick on top.
 
-**A2. Find Similar and recommendations** (S, high)
-- `computeSimilarityMap` (`js/engine.js:315`) returns a median of 754 of 949 hobbies (lowest 471) because a matching setting, energy or mental load alone gives a score above 0. Add a minimum score and a top-N cap, weight tags by rarity (so `#safety` or `#outdoors` do not swamp specific tags), and add cost, social and session similarity.
-- `computeAffinityMap` (`js/engine.js:256`) seeds from every logged session even at 1 or 2 stars, and a 1-star hobby adds +0.33 weight. Seed only from 4+ stars (or unrated active and shortlisted) and treat 2 stars or less as negative.
+**A2. Find Similar and recommendations** (S, high) — **done** (21 Dec 2026)
+- Added `SIMILARITY_MIN_SCORE` (10), `SIMILARITY_MAX_RESULTS` (24), rarity-weighted tags (leading reason chips), and cost/social/session similarity to `computeSimilarityMap` (median dropped from 754 to 24 capped, 26 uncapped); `computeAffinityMap` seeds only from 4+ stars (or unrated active/shortlisted) and treats 2 stars or less as negative.
 
-**A3. Pick for Me** (S, high)
-- `preferStack` defaults to true (`js/engine.js:205`): once one hobby is shortlisted it always picks from the bench, and with one hobby it returns that hobby every time. Split into "From my bench" and "Surprise me (untried)".
-- Skip hobbies rated 2 stars or less, skip `location.required` hobbies when the user says they are at home, and keep a short list of recent picks (today only the last one is excluded, so A, B, A repeats).
-- The setting check lets hybrid through for Indoors only (`js/engine.js:214`); make it match Explore (A4).
+**A3. Pick for Me** (S, high) — **done** (21 Dec 2026)
+- Split the picker into "From my bench" and "Surprise me (untried)", skips hobbies rated 2 stars or less and `location.required` hobbies when "I'm at home" is checked, tracks a capped `recentPicks` list in `state`, and shares `matchesSettingFilter` with Explore.
 
 **A4. Explore search and filters** (S, high)
 - Search is substring matching (`js/engine.js:441`): "art" matches 343 hobbies, only 97 have a word starting with "art" (start, part, smart). Match word starts, and rank name and tag hits above summary hits. Search also reads `gear`, which B6 removes.

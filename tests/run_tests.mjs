@@ -11,11 +11,12 @@ import {
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
-  createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup,
+  createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup, MAX_RECENT_PICKS,
 } from "../js/state.js";
 import {
   scoreHobbyForQuiz, computeSimilarityMap, computeAffinityMap, filterAndSortHobbies,
   getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum, pickContextHobby,
+  SIMILARITY_MIN_SCORE, SIMILARITY_MAX_RESULTS, matchesSettingFilter,
 } from "../js/engine.js";
 import {
   renderDetailDrawer,
@@ -935,4 +936,193 @@ test("cost tiers match numeric costBreakdown bounds and agree across filters, ba
   assert.equal(lowOrFree.length, hobbies.filter((h) => h.cost === "free" || h.cost === "low").length);
   const modOrLess = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), cost: "moderate-or-less" });
   assert.equal(modOrLess.length, hobbies.filter((h) => h.cost !== "high").length);
+});
+
+test("A2 similarity map: min score, top-N cap, rarity-weighted tags, and cost/social/session similarity", () => {
+  // Catalog-wide cap and minimum score
+  const sizes = hobbies.map((h) => computeSimilarityMap(h, hobbies).size).sort((a, b) => a - b);
+  assert.ok(sizes[sizes.length - 1] <= SIMILARITY_MAX_RESULTS, `max size ${sizes[sizes.length - 1]} exceeded cap ${SIMILARITY_MAX_RESULTS}`);
+  assert.ok(sizes[Math.floor(sizes.length / 2)] <= SIMILARITY_MAX_RESULTS);
+  assert.ok(sizes[0] >= 1, `expected every hobby to keep at least 1 similar hobby, got min ${sizes[0]}`);
+  const sampleMap = computeSimilarityMap(hobbies.find((h) => h.id === "nandgame"), hobbies);
+  for (const entry of sampleMap.values()) {
+    assert.ok(entry.sim >= SIMILARITY_MIN_SCORE, `entry below min score: ${entry.sim}`);
+  }
+
+  // Unrelated hobby sharing only setting, energy, mentalLoad, cost, social, session is excluded
+  const target = {
+    id: "t-src", name: "Source", domain: "Puzzles & Games",
+    setting: "indoors", energy: "low", mentalLoad: "low",
+    cost: "free", social: "solo", session: "flexible", tags: ["rare-gem"], related: [],
+  };
+  const attrsOnly = {
+    ...target, id: "t-attrs", name: "Attrs Only", domain: "Food, Home & Practical", tags: ["other"],
+  };
+  const rareMatch = {
+    ...target, id: "t-rare", name: "Rare Match", domain: "Food, Home & Practical", tags: ["rare-gem", "common-tag"],
+  };
+  const commonMatch = {
+    ...target, id: "t-common", name: "Common Match", domain: "Food, Home & Practical", tags: ["common-tag"],
+  };
+  const fillers = Array.from({ length: 12 }, (_, i) => ({
+    id: `f-${i}`, name: `Filler ${i}`, domain: "Outdoors & Nature",
+    setting: "outdoors", energy: "high", mentalLoad: "high",
+    cost: "high", social: "group", session: "full-day", tags: ["common-tag"], related: [],
+  }));
+  const synCatalog = [target, attrsOnly, rareMatch, commonMatch, ...fillers];
+  const strictMap = computeSimilarityMap(target, synCatalog);
+  assert.equal(strictMap.has("t-attrs"), false, "attribute-only match across domains should be below min score");
+
+  const openMap = computeSimilarityMap(target, synCatalog, { minScore: 0, limit: Infinity });
+  const targetWithCommon = { ...target, tags: ["rare-gem", "common-tag"] };
+  const rarityMap = computeSimilarityMap(targetWithCommon, [targetWithCommon, rareMatch, commonMatch, ...fillers], { minScore: 0, limit: Infinity });
+  assert.ok(rarityMap.get("t-rare").sim > rarityMap.get("t-common").sim, "rare tag should outscore common tag");
+  assert.ok(rarityMap.get("t-rare").reason.startsWith("#rare-gem"), "reason should lead with rarest shared tag");
+  assert.ok(openMap.get("t-rare").sim > openMap.get("t-attrs").sim);
+
+  // Cost, social, and session similarity each increase score
+  const base = {
+    id: "dim-t", name: "Base", domain: "Making, Fixing & Craft",
+    setting: "indoors", energy: "low", mentalLoad: "low",
+    cost: "free", social: "solo", session: "flexible", tags: [], related: [],
+  };
+  const sameCost = { ...base, id: "same-cost", cost: "free", social: "group", session: "full-day" };
+  const diffCost = { ...base, id: "diff-cost", cost: "high", social: "group", session: "full-day" };
+  const sameSocial = { ...base, id: "same-soc", cost: "high", social: "solo", session: "full-day" };
+  const eitherSocial = { ...base, id: "either-soc", cost: "high", social: "either", session: "full-day" };
+  const sameSession = { ...base, id: "same-sess", cost: "high", social: "group", session: "flexible" };
+  const dimMap = computeSimilarityMap(base, [base, sameCost, diffCost, sameSocial, eitherSocial, sameSession], { minScore: 0, limit: Infinity });
+  assert.ok(dimMap.get("same-cost").sim > dimMap.get("diff-cost").sim, "matching cost should raise similarity");
+  assert.ok(dimMap.get("same-soc").sim > dimMap.get("either-soc").sim, "exact social match should beat either");
+  assert.ok(dimMap.get("either-soc").sim > dimMap.get("diff-cost").sim, "either social should beat mismatch");
+  assert.ok(dimMap.get("same-sess").sim > dimMap.get("diff-cost").sim, "matching session should raise similarity");
+});
+
+test("A2 affinity map: seeds only from 4+ stars or unrated active/shortlisted, treats <=2 stars as negative", () => {
+  const mk = (id, domain, tags, related = []) => ({
+    id, name: id, domain, tags, related,
+    setting: "indoors", energy: "low", mentalLoad: "low", cost: "free", social: "solo", session: "flexible",
+  });
+  const catalog = [
+    mk("seed-a", "Puzzles & Games", ["alpha", "shared"]),
+    mk("peer-a", "Puzzles & Games", ["alpha", "shared"]),
+    mk("peer-a-rel", "Science, Observation & Learning", ["other"], []),
+    mk("seed-b", "Making, Fixing & Craft", ["beta", "shared"]),
+    mk("peer-b", "Making, Fixing & Craft", ["beta", "shared"]),
+    mk("neutral", "Outdoors & Nature", ["gamma"]),
+    mk("peer-g", "Outdoors & Nature", ["gamma"]),
+  ];
+  catalog[0].related = ["peer-a-rel"];
+
+  // Unrated session-only hobby does NOT seed
+  const sessOnly = { ...createDefaultState(), sessions: [{ id: "s1", hobbyId: "seed-a", date: "2026-12-20", minutes: 20, rating: 0, note: "" }] };
+  assert.equal(computeAffinityMap(catalog, sessOnly).size, 0, "unrated session alone must not seed affinity");
+
+  // 1-star or 2-star overall rating does NOT seed
+  const lowRated = { ...createDefaultState(), ratings: { "seed-a": 1 } };
+  assert.equal(computeAffinityMap(catalog, lowRated).size, 0, "1-star rating must not seed affinity");
+
+  // 1-star session rating (even without overall rating) does NOT seed
+  const lowSess = { ...createDefaultState(), sessions: [{ id: "s2", hobbyId: "seed-a", date: "2026-12-20", minutes: 20, rating: 2, note: "" }] };
+  assert.equal(computeAffinityMap(catalog, lowSess).size, 0, "2-star session must not seed affinity");
+
+  // 3-star rating does NOT seed
+  const midRated = { ...createDefaultState(), ratings: { "seed-a": 3 } };
+  assert.equal(computeAffinityMap(catalog, midRated).size, 0, "3-star rating must not seed affinity");
+
+  // 4-star and 5-star ratings DO seed (5 > 4)
+  const r4 = computeAffinityMap(catalog, { ...createDefaultState(), ratings: { "seed-a": 4 } });
+  const r5 = computeAffinityMap(catalog, { ...createDefaultState(), ratings: { "seed-a": 5 } });
+  assert.ok(r4.has("peer-a") && r5.has("peer-a"));
+  assert.ok(r5.get("peer-a").sim > r4.get("peer-a").sim, "5-star seed should weigh more than 4-star");
+
+  // Unrated active/shortlisted DO seed
+  const unratedActive = computeAffinityMap(catalog, { ...createDefaultState(), active: ["seed-a"] });
+  assert.ok(unratedActive.has("peer-a"), "unrated active hobby should seed affinity");
+  const unratedShort = computeAffinityMap(catalog, { ...createDefaultState(), shortlisted: ["seed-b"] });
+  assert.ok(unratedShort.has("peer-b"), "unrated shortlisted hobby should seed affinity");
+
+  // <=2 stars acts as negative: drops self even if active, lowers related/tag peers, 1-star hits harder than 2-star
+  const baseWithSeedB = computeAffinityMap(catalog, { ...createDefaultState(), ratings: { "seed-b": 5 } });
+  const neg2 = computeAffinityMap(catalog, { ...createDefaultState(), active: ["seed-a"], ratings: { "seed-b": 5, "seed-a": 2 } });
+  const neg1 = computeAffinityMap(catalog, { ...createDefaultState(), active: ["seed-a"], ratings: { "seed-b": 5, "seed-a": 1 } });
+  assert.equal(neg1.has("seed-a"), false, "1-star hobby must not be recommended");
+  const scoreOrZero = (map, id) => map.get(id)?.sim ?? 0;
+  assert.ok(scoreOrZero(neg2, "peer-a") < scoreOrZero(baseWithSeedB, "peer-a"), "2-star hobby should lower score of matching peer");
+  assert.ok(scoreOrZero(neg1, "peer-a") <= scoreOrZero(neg2, "peer-a"), "1-star penalty should be at least as strong as 2-star");
+});
+
+test("A3 Pick for Me: bench vs surprise modes, low-rating skip, at-home skip, recent picks, and shared setting helper", () => {
+  const mk = (id, overrides = {}) => ({
+    id, name: id, tagline: id, domain: "Puzzles & Games",
+    cost: "free", setting: "indoors", social: "solo",
+    setup: "quick", session: "flexible", learningCurve: "easy",
+    commitment: "zero", energy: "low", mentalLoad: "low", tags: [], ...overrides,
+  });
+  const pool = [
+    mk("a"),
+    mk("b"),
+    mk("c"),
+    mk("venue-only", { location: { required: true, osmTags: ["sport=climbing"] } }),
+    mk("hybrid-one", { setting: "hybrid" }),
+  ];
+
+  // mode: "bench" picks only from bench, returns null when empty
+  const benchOnlyState = { ...createDefaultState(), shortlisted: ["a"] };
+  assert.equal(pickContextHobby(pool, benchOnlyState, createDefaultFilters(), { mode: "bench" }).hobby.id, "a");
+  assert.equal(pickContextHobby(pool, benchOnlyState, createDefaultFilters(), { mode: "bench", setting: "outdoors" }).hobby, null);
+
+  // mode: "surprise" picks only untried non-bench hobbies, returns null when exhausted
+  const triedState = { ...createDefaultState(), shortlisted: ["a"], tried: ["b", "c", "hybrid-one"] };
+  assert.equal(pickContextHobby(pool, triedState, createDefaultFilters(), { mode: "surprise" }).hobby.id, "venue-only");
+  assert.equal(pickContextHobby(pool, triedState, createDefaultFilters(), { mode: "surprise", atHome: true }).hobby, null);
+
+  // Skips hobbies rated <= 2 (both overall and session ratings)
+  const lowRatedState = {
+    ...createDefaultState(),
+    shortlisted: ["a", "b", "c"],
+    ratings: { a: 1 },
+    sessions: [{ id: "s1", hobbyId: "b", date: "2026-12-20", minutes: 10, rating: 2, note: "" }],
+  };
+  assert.equal(pickContextHobby(pool, lowRatedState, createDefaultFilters(), { mode: "bench" }).hobby.id, "c");
+
+  // atHome skips location.required hobbies
+  const venueState = { ...createDefaultState(), active: ["venue-only"] };
+  assert.equal(pickContextHobby(pool, venueState, createDefaultFilters(), { mode: "bench", atHome: true }).hobby, null);
+  assert.equal(pickContextHobby(pool, venueState, createDefaultFilters(), { mode: "bench", atHome: false }).hobby.id, "venue-only");
+
+  // Recent picks cycles through pool without A, B, A repeats
+  const threeState = { ...createDefaultState(), active: ["a", "b", "c"] };
+  const picked = [];
+  let recent = [];
+  for (let i = 0; i < 4; i++) {
+    const res = pickContextHobby(pool, threeState, createDefaultFilters(), { mode: "bench", recentIds: recent });
+    assert.ok(res.hobby);
+    picked.push(res.hobby.id);
+    recent = [res.hobby.id, ...recent.filter((id) => id !== res.hobby.id)].slice(0, MAX_RECENT_PICKS);
+  }
+  assert.equal(new Set(picked.slice(0, 3)).size, 3, `expected all 3 hobbies before repeat, got ${picked.slice(0, 3).join(", ")}`);
+  assert.equal(picked[3], picked[0], `expected least-recent hobby on 4th pick, got ${picked.join(", ")}`);
+
+  // sanitizeState keeps recentPicks optional, deduped, and capped
+  assert.deepEqual(sanitizeState({}).recentPicks, []);
+  const sanRecent = sanitizeState({ recentPicks: ["a", "a", 42, "", "b", "c", "d", "e", "f", "g", "h", "i", "j"] });
+  assert.deepEqual(sanRecent.recentPicks, ["a", "b", "c", "d", "e", "f", "g", "h"]);
+  assert.equal(sanRecent.recentPicks.length, MAX_RECENT_PICKS);
+
+  // Shared setting helper keeps picker and Explore identical for hybrid
+  const exploreIndoors = filterAndSortHobbies(pool, createDefaultState(), { ...createDefaultFilters(), setting: "indoors" }).map((x) => x.hobby.id);
+  assert.equal(exploreIndoors.includes("hybrid-one"), false);
+  assert.equal(matchesSettingFilter(pool.find((h) => h.id === "hybrid-one"), "indoors"), false);
+  assert.equal(matchesSettingFilter(pool.find((h) => h.id === "hybrid-one"), "hybrid"), true);
+  const hybridState = { ...createDefaultState(), active: ["hybrid-one"] };
+  assert.equal(pickContextHobby(pool, hybridState, createDefaultFilters(), { mode: "bench", setting: "indoors" }).hobby, null);
+  assert.equal(pickContextHobby(pool, hybridState, createDefaultFilters(), { mode: "bench", setting: "hybrid" }).hobby.id, "hybrid-one");
+
+  // UI split wording exists in index.html
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(indexHtml.includes("From my bench"));
+  assert.ok(indexHtml.includes("Surprise me (untried)"));
+  assert.ok(indexHtml.includes('id="picker-at-home"'));
+  assert.ok(indexHtml.includes('<option value="hybrid">Hybrid</option>'));
 });

@@ -157,7 +157,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
           <span class="view-bar-meta">Your saved hobbies, notes &amp; sessions</span>
         </div>
         <div class="view-bar-actions">
-          <button type="button" class="btn btn-sm btn-primary" data-open-picker="1">Pick for Me</button>
+          <button type="button" class="btn btn-sm btn-primary" data-open-picker="bench">Pick for Me</button>
         </div>
       </header>
 

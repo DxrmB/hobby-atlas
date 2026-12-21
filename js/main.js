@@ -9,7 +9,7 @@ import {
 } from "./location.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, loadState,
-  saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl, isBackup,
+  saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, searchRelevance } from "./engine.js";
 import {
@@ -34,7 +34,7 @@ const initialUrlCtx = readUrlContext();
 let activeView = initialUrlCtx.view;
 let openHobbyId = null;
 let exploreLimit = EXPLORE_PAGE_SIZE;
-let pickerLastId = null;
+let pickerMode = "surprise";
 let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
 let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
@@ -706,29 +706,51 @@ function openDismissedModal() {
   if (!dlg.open) dlg.showModal();
 }
 
+function syncPickerModeUi() {
+  const benchBtn = document.getElementById("picker-mode-bench");
+  const surpriseBtn = document.getElementById("picker-mode-surprise");
+  if (benchBtn) {
+    const isBench = pickerMode === "bench";
+    benchBtn.classList.toggle("active", isBench);
+    benchBtn.setAttribute("aria-pressed", String(isBench));
+  }
+  if (surpriseBtn) {
+    const isSurprise = pickerMode === "surprise";
+    surpriseBtn.classList.toggle("active", isSurprise);
+    surpriseBtn.setAttribute("aria-pressed", String(isSurprise));
+  }
+}
+
 function renderPickerResult() {
   const out = document.getElementById("picker-result");
   if (!out) return;
   const maxTime = document.getElementById("picker-time")?.value || "short";
   const energy = document.getElementById("picker-energy")?.value || "all";
   const setting = document.getElementById("picker-setting")?.value || "all";
-  const preferStack = Boolean(document.getElementById("picker-prefer-stack")?.checked);
+  const atHome = Boolean(document.getElementById("picker-at-home")?.checked);
   const freeOnly = Boolean(document.getElementById("picker-free-only")?.checked);
   const { hobby: h, source, poolSize } = pickContextHobby(allHobbies(), state, filters, {
+    mode: pickerMode,
     maxTime,
     energy,
     setting,
-    preferStack,
+    atHome,
     freeOnly,
-    excludeId: pickerLastId,
+    recentIds: state.recentPicks,
   });
   if (!h) {
-    out.innerHTML = `<p style="margin:0;color:var(--muted);font-size:0.86rem">No hobbies match those constraints right now. Try broadening time, energy, or setting.</p>`;
+    const emptyMsg = pickerMode === "bench"
+      ? "Nothing on your bench matches those constraints right now. Try broadening your filters or switch to Surprise me (untried)."
+      : "No untried hobbies match those constraints right now. Try broadening time, energy, or setting.";
+    out.innerHTML = `<p style="margin:0;color:var(--muted);font-size:0.86rem">${escapeHtml(emptyMsg)}</p>`;
     return;
   }
-  pickerLastId = h.id;
+  keepThroughUndo((s) => {
+    const prev = Array.isArray(s.recentPicks) ? s.recentPicks : [];
+    s.recentPicks = [h.id, ...prev.filter((id) => id !== h.id)].slice(0, MAX_RECENT_PICKS);
+  });
   const isStarred = state.shortlisted.includes(h.id);
-  const sourceLabel = source === "stack" ? "From your Bench" : source === "filtered" ? "From filtered Explore" : "From full catalog";
+  const sourceLabel = source === "stack" ? "From your bench" : source === "filtered" ? "Untried · filtered Explore" : "Untried · full catalog";
   out.innerHTML = `
     <div class="picker-result-head">
       <div class="picker-result-title-row">
@@ -755,8 +777,9 @@ function renderPickerResult() {
     </div>`;
 }
 
-function openPickerModal() {
-  pickerLastId = null;
+function openPickerModal(defaultMode = "surprise") {
+  pickerMode = defaultMode === "bench" ? "bench" : "surprise";
+  syncPickerModeUi();
   renderPickerResult();
   const dlg = document.getElementById("picker-modal");
   if (dlg && !dlg.open) dlg.showModal();
@@ -861,10 +884,19 @@ function wireEvents() {
   });
   document.getElementById("location-btn")?.addEventListener("click", openLocationModal);
   document.getElementById("dismissed-btn").addEventListener("click", openDismissedModal);
-  document.getElementById("open-picker-btn")?.addEventListener("click", openPickerModal);
+  document.getElementById("open-picker-btn")?.addEventListener("click", () => openPickerModal("surprise"));
   document.getElementById("picker-reroll-btn")?.addEventListener("click", renderPickerResult);
-  ["picker-time", "picker-energy", "picker-setting", "picker-prefer-stack", "picker-free-only"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("change", () => { pickerLastId = null; renderPickerResult(); });
+  ["picker-mode-bench", "picker-mode-surprise"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", (e) => {
+      const next = e.currentTarget?.dataset?.pickerMode;
+      if (next !== "bench" && next !== "surprise") return;
+      pickerMode = next;
+      syncPickerModeUi();
+      renderPickerResult();
+    });
+  });
+  ["picker-time", "picker-energy", "picker-setting", "picker-at-home", "picker-free-only"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", renderPickerResult);
   });
   document.getElementById("picker-result")?.addEventListener("click", (e) => {
     const openBtn = e.target.closest("[data-picker-open]");
@@ -1276,7 +1308,7 @@ function wireEvents() {
     }
     const delSess = e.target.closest("[data-delete-session]");
     if (delSess) { mutateState("Delete session log", (s) => { s.sessions = s.sessions.filter((x) => x.id !== delSess.dataset.deleteSession); }, { toast: "Removed session" }); return; }
-    if (e.target.closest("[data-open-picker]")) { openPickerModal(); return; }
+    if (e.target.closest("[data-open-picker]")) { openPickerModal("bench"); return; }
     const openH = e.target.closest("[data-open-hobby]");
     if (openH) openDrawer(openH.dataset.openHobby);
   });
@@ -1284,7 +1316,7 @@ function wireEvents() {
   document.getElementById("bench-root").addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     if (e.target.closest("button, a, input, select")) return;
-    if (e.target.closest("[data-open-picker]")) { openPickerModal(); return; }
+    if (e.target.closest("[data-open-picker]")) { openPickerModal("bench"); return; }
     const openH = e.target.closest("[data-open-hobby]");
     if (!openH) return;
     e.preventDefault();
