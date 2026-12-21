@@ -30,7 +30,8 @@
     "resources": [
       {
         "label": "NandGame",
-        "url": "https://nandgame.com/"
+        "url": "https://nandgame.com/",
+        "level": "tool"
       },
       {
         "label": "r/nandgame",
@@ -122,7 +123,8 @@
     "resources": [
       {
         "label": "Project Euler",
-        "url": "https://projecteuler.net/archives"
+        "url": "https://projecteuler.net/archives",
+        "level": "tool"
       },
       {
         "label": "r/projecteuler",
@@ -214,7 +216,8 @@
     "resources": [
       {
         "label": "Bandit Wargame",
-        "url": "https://overthewire.org/wargames/bandit/"
+        "url": "https://overthewire.org/wargames/bandit/",
+        "level": "tool"
       },
       {
         "label": "r/overthewire",
@@ -303,7 +306,8 @@
     "resources": [
       {
         "label": "picoCTF",
-        "url": "https://picoctf.org/"
+        "url": "https://picoctf.org/",
+        "level": "tool"
       },
       {
         "label": "r/picoCTF",
@@ -402,7 +406,8 @@
     "resources": [
       {
         "label": "SQL Murder Mystery",
-        "url": "https://mystery.knightlab.com/"
+        "url": "https://mystery.knightlab.com/",
+        "level": "tool"
       },
       {
         "label": "SQLZoo: Interactive SQL Tutorial",
@@ -503,11 +508,13 @@
     "resources": [
       {
         "label": "Regex Crossword",
-        "url": "https://regexcrossword.com/"
+        "url": "https://regexcrossword.com/",
+        "level": "tool"
       },
       {
         "label": "Regex101",
-        "url": "https://regex101.com/"
+        "url": "https://regex101.com/",
+        "level": "tool"
       },
       {
         "label": "RegexOne: Interactive regular expressions tutorial",
@@ -593,11 +600,13 @@
     "resources": [
       {
         "label": "Zetamac",
-        "url": "https://arithmetic.zetamac.com/"
+        "url": "https://arithmetic.zetamac.com/",
+        "level": "tool"
       },
       {
         "label": "Mental Math Trainer",
-        "url": "https://www.mathtrainer.org/"
+        "url": "https://www.mathtrainer.org/",
+        "level": "tool"
       },
       {
         "label": "World Mental Calculation: Learning and training guide",
@@ -687,11 +696,13 @@
     "resources": [
       {
         "label": "Monkeytype",
-        "url": "https://monkeytype.com/"
+        "url": "https://monkeytype.com/",
+        "level": "tool"
       },
       {
         "label": "Keybr",
-        "url": "https://www.keybr.com/"
+        "url": "https://www.keybr.com/",
+        "level": "tool"
       },
       {
         "label": "TypingClub: Structured free touch-typing curriculum",
@@ -786,7 +797,8 @@
     "resources": [
       {
         "label": "VimGolf",
-        "url": "https://www.vimgolf.com/"
+        "url": "https://www.vimgolf.com/",
+        "level": "tool"
       },
       {
         "label": "r/vim",
@@ -881,7 +893,8 @@
     "resources": [
       {
         "label": "code.golf",
-        "url": "https://code.golf/"
+        "url": "https://code.golf/",
+        "level": "tool"
       },
       {
         "label": "Code Golf Stack Exchange: Community Q&A hub",
@@ -976,7 +989,8 @@
     "resources": [
       {
         "label": "Advent of Code",
-        "url": "https://adventofcode.com/"
+        "url": "https://adventofcode.com/",
+        "level": "tool"
       },
       {
         "label": "r/adventofcode",
@@ -1066,11 +1080,13 @@
     "resources": [
       {
         "label": "Codeforces",
-        "url": "https://codeforces.com/problemset"
+        "url": "https://codeforces.com/problemset",
+        "level": "tool"
       },
       {
         "label": "CSES Problem Set",
-        "url": "https://cses.fi/problemset/"
+        "url": "https://cses.fi/problemset/",
+        "level": "tool"
       },
       {
         "label": "USACO Guide: Structured competitive programming roadmap",
@@ -1171,7 +1187,8 @@
       },
       {
         "label": "Shadertoy",
-        "url": "https://www.shadertoy.com/"
+        "url": "https://www.shadertoy.com/",
+        "level": "tool"
       },
       {
         "label": "kishimisu: An introduction to Shader Art Coding (full video tutorial)",
@@ -1257,7 +1274,8 @@
     "resources": [
       {
         "label": "Web Game of Life",
-        "url": "https://copy.sh/life/"
+        "url": "https://copy.sh/life/",
+        "level": "tool"
       },
       {
         "label": "LifeWiki: Conway's Game of Life encyclopedia and community hub",
@@ -1353,11 +1371,13 @@
     "resources": [
       {
         "label": "CryptoHack",
-        "url": "https://cryptohack.org/"
+        "url": "https://cryptohack.org/",
+        "level": "tool"
       },
       {
         "label": "Puzzle Baron Cryptograms",
-        "url": "https://cryptograms.puzzlebaron.com/"
+        "url": "https://cryptograms.puzzlebaron.com/",
+        "level": "tool"
       },
       {
         "label": "Simon Singh: The Black Chamber interactive classical cipher guide",
@@ -1458,7 +1478,8 @@
     "resources": [
       {
         "label": "Bellingcat Challenges",
-        "url": "https://challenge.bellingcat.com/"
+        "url": "https://challenge.bellingcat.com/",
+        "level": "tool"
       },
       {
         "label": "r/PictureGame",
@@ -1567,7 +1588,8 @@
       },
       {
         "label": "Catppuccin Palette",
-        "url": "https://catppuccin.com/"
+        "url": "https://catppuccin.com/",
+        "level": "tool"
       },
       {
         "label": "Hyprland: Official compositor documentation and setup wiki",
@@ -1760,7 +1782,8 @@
     "resources": [
       {
         "label": "Metaculus",
-        "url": "https://www.metaculus.com/"
+        "url": "https://www.metaculus.com/",
+        "level": "tool"
       },
       {
         "label": "r/forecasting",
@@ -1864,7 +1887,8 @@
     "resources": [
       {
         "label": "Our World in Data",
-        "url": "https://ourworldindata.org/"
+        "url": "https://ourworldindata.org/",
+        "level": "tool"
       },
       {
         "label": "r/dataisbeautiful",
@@ -1967,7 +1991,8 @@
     "resources": [
       {
         "label": "Open Steno Project",
-        "url": "https://www.openstenoproject.org/"
+        "url": "https://www.openstenoproject.org/",
+        "level": "tool"
       },
       {
         "label": "Di Does Digital: Typey Type drills and steno dictionary lookup",
@@ -2063,7 +2088,8 @@
     "resources": [
       {
         "label": "Helmut Neemann: Digital, a logic designer and circuit simulator",
-        "url": "https://github.com/hneemann/Digital"
+        "url": "https://github.com/hneemann/Digital",
+        "level": "tool"
       },
       {
         "label": "r/TuringComplete",
@@ -2165,7 +2191,8 @@
     "resources": [
       {
         "label": "Wokwi Simulator",
-        "url": "https://wokwi.com/"
+        "url": "https://wokwi.com/",
+        "level": "tool"
       },
       {
         "label": "r/arduino",
@@ -2380,7 +2407,8 @@
     "resources": [
       {
         "label": "Simon Tatham: Portable Puzzle Collection (Play in Browser)",
-        "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
+        "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+        "level": "tool"
       },
       {
         "label": "r/puzzles",
@@ -2576,7 +2604,8 @@
     "resources": [
       {
         "label": "Nonograms.org: Free Nonogram Puzzles",
-        "url": "https://www.nonograms.org/"
+        "url": "https://www.nonograms.org/",
+        "level": "tool"
       },
       {
         "label": "r/nonograms",
@@ -2771,11 +2800,13 @@
     "resources": [
       {
         "label": "KenKen Official: Free Math Puzzles",
-        "url": "https://www.kenkenpuzzle.com/"
+        "url": "https://www.kenkenpuzzle.com/",
+        "level": "tool"
       },
       {
         "label": "Kakuro Online: Free Daily Grids",
-        "url": "https://www.kakuros.com/"
+        "url": "https://www.kakuros.com/",
+        "level": "tool"
       },
       {
         "label": "KenKen Official: Rules and How to Solve",
@@ -2864,11 +2895,13 @@
     "resources": [
       {
         "label": "Travle: Daily Country-Route Puzzle",
-        "url": "https://travle.earth/"
+        "url": "https://travle.earth/",
+        "level": "tool"
       },
       {
         "label": "Globle: Daily Geography Guessing Game",
-        "url": "https://globle-game.com/"
+        "url": "https://globle-game.com/",
+        "level": "tool"
       },
       {
         "label": "GeoGuessr (Seterra): Interactive World Map Quizzes & Learn Mode",
@@ -2953,7 +2986,8 @@
     "resources": [
       {
         "label": "OpenGuessr: Free GeoGuessr Alternative",
-        "url": "https://openguessr.com/"
+        "url": "https://openguessr.com/",
+        "level": "tool"
       },
       {
         "label": "Plonk It: GeoGuessr Country Guide",
@@ -3039,7 +3073,8 @@
     "resources": [
       {
         "label": "Minesweeper Online: Play & Leaderboards",
-        "url": "https://minesweeper.online/"
+        "url": "https://minesweeper.online/",
+        "level": "tool"
       },
       {
         "label": "r/Minesweeper",
@@ -3335,7 +3370,8 @@
     "resources": [
       {
         "label": "PyChess: Free Online Chess Variants",
-        "url": "https://www.pychess.org/"
+        "url": "https://www.pychess.org/",
+        "level": "tool"
       },
       {
         "label": "r/xiangqi",
@@ -3429,7 +3465,8 @@
     "resources": [
       {
         "label": "TETR.IO: Browser Competitive Tetris",
-        "url": "https://tetr.io/"
+        "url": "https://tetr.io/",
+        "level": "tool"
       },
       {
         "label": "Hard Drop: Tetris Wiki",
@@ -3520,7 +3557,8 @@
     "resources": [
       {
         "label": "Puzzle Baron: Logic Grid Puzzles",
-        "url": "https://logic.puzzlebaron.com/"
+        "url": "https://logic.puzzlebaron.com/",
+        "level": "tool"
       },
       {
         "label": "r/logicpuzzles",
@@ -3613,7 +3651,8 @@
     "resources": [
       {
         "label": "Minute Cryptic: Daily Cryptic Clue",
-        "url": "https://www.minutecryptic.com/"
+        "url": "https://www.minutecryptic.com/",
+        "level": "tool"
       },
       {
         "label": "r/crossword",
@@ -3897,7 +3936,8 @@
     "resources": [
       {
         "label": "Board Game Arena: Play Board Games Online",
-        "url": "https://boardgamearena.com/"
+        "url": "https://boardgamearena.com/",
+        "level": "tool"
       },
       {
         "label": "r/boardgames",
@@ -3996,7 +4036,8 @@
       },
       {
         "label": "csTimer: Speedcubing Practice Timer",
-        "url": "https://cstimer.net/"
+        "url": "https://cstimer.net/",
+        "level": "tool"
       },
       {
         "label": "r/Cubers",
@@ -4093,7 +4134,8 @@
     "resources": [
       {
         "label": "Bridge Base Online (BBO): Play Online Bridge",
-        "url": "https://www.bridgebase.com/"
+        "url": "https://www.bridgebase.com/",
+        "level": "tool"
       },
       {
         "label": "r/bridge",
@@ -4292,7 +4334,8 @@
     "resources": [
       {
         "label": "osu!: official game site and downloads",
-        "url": "https://osu.ppy.sh/"
+        "url": "https://osu.ppy.sh/",
+        "level": "tool"
       },
       {
         "label": "r/rhythmgames",
@@ -4396,7 +4439,8 @@
     "resources": [
       {
         "label": "Speedrun.com: community leaderboards and game guides",
-        "url": "https://www.speedrun.com/"
+        "url": "https://www.speedrun.com/",
+        "level": "tool"
       },
       {
         "label": "r/speedrun",
@@ -4500,7 +4544,8 @@
     "resources": [
       {
         "label": "Tomkin Press: Ironsworn family of tabletop RPGs (redirects from ironswornrpg.com)",
-        "url": "https://www.ironswornrpg.com/"
+        "url": "https://www.ironswornrpg.com/",
+        "level": "tool"
       },
       {
         "label": "r/Solo_Roleplaying",
@@ -4599,7 +4644,8 @@
       },
       {
         "label": "Button Shy Games: 18-card wallet game publisher",
-        "url": "https://buttonshygames.com/"
+        "url": "https://buttonshygames.com/",
+        "level": "tool"
       },
       {
         "label": "Stonemaier Games (Jamey Stegmaier): how to design a tabletop game",
@@ -6435,7 +6481,8 @@
     "resources": [
       {
         "label": "StreetComplete: official app homepage",
-        "url": "https://streetcomplete.app/"
+        "url": "https://streetcomplete.app/",
+        "level": "tool"
       },
       {
         "label": "r/openstreetmap",
@@ -6535,7 +6582,8 @@
     "resources": [
       {
         "label": "Cornell Lab: Merlin Bird ID app",
-        "url": "https://merlin.allaboutbirds.org/"
+        "url": "https://merlin.allaboutbirds.org/",
+        "level": "tool"
       },
       {
         "label": "r/birding",
@@ -6651,7 +6699,8 @@
     "resources": [
       {
         "label": "iNaturalist: community biodiversity platform",
-        "url": "https://www.inaturalist.org/"
+        "url": "https://www.inaturalist.org/",
+        "level": "tool"
       },
       {
         "label": "r/iNaturalist",
@@ -6756,7 +6805,8 @@
     "resources": [
       {
         "label": "Geocaching: official platform and map",
-        "url": "https://www.geocaching.com/"
+        "url": "https://www.geocaching.com/",
+        "level": "tool"
       },
       {
         "label": "r/geocaching",
@@ -6851,7 +6901,8 @@
     "resources": [
       {
         "label": "World Meteorological Organization: International Cloud Atlas",
-        "url": "https://cloudatlas.wmo.int/en/home.html"
+        "url": "https://cloudatlas.wmo.int/en/home.html",
+        "level": "tool"
       },
       {
         "label": "r/CLOUDS",
@@ -6950,7 +7001,8 @@
     "resources": [
       {
         "label": "Stellarium: online star map",
-        "url": "https://stellarium-web.org/"
+        "url": "https://stellarium-web.org/",
+        "level": "tool"
       },
       {
         "label": "r/astronomy",
@@ -7043,11 +7095,13 @@
     "resources": [
       {
         "label": "Heavens-Above: satellite pass predictions",
-        "url": "https://www.heavens-above.com/"
+        "url": "https://www.heavens-above.com/",
+        "level": "tool"
       },
       {
         "label": "NASA: Spot The Station",
-        "url": "https://spotthestation.nasa.gov/"
+        "url": "https://spotthestation.nasa.gov/",
+        "level": "tool"
       },
       {
         "label": "The Planetary Society: How to spot the ISS",
@@ -7138,11 +7192,13 @@
     "resources": [
       {
         "label": "CityStrides: street-completion tracker",
-        "url": "https://citystrides.com/"
+        "url": "https://citystrides.com/",
+        "level": "tool"
       },
       {
         "label": "Wandrer: road and trail exploration tracker",
-        "url": "https://wandrer.earth/"
+        "url": "https://wandrer.earth/",
+        "level": "tool"
       },
       {
         "label": "CityStrides: Getting-started overview and platform guide",
@@ -7323,7 +7379,8 @@
     "resources": [
       {
         "label": "Woodland Trust: British trees guide",
-        "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/"
+        "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/",
+        "level": "tool"
       },
       {
         "label": "r/foraging",
@@ -7427,7 +7484,8 @@
       },
       {
         "label": "Mindat: mineral and locality database",
-        "url": "https://www.mindat.org/"
+        "url": "https://www.mindat.org/",
+        "level": "tool"
       },
       {
         "label": "British Geological Survey: Rocks and minerals guide",
@@ -7534,7 +7592,8 @@
     "resources": [
       {
         "label": "ADS-B Exchange: live aircraft radar map",
-        "url": "https://globe.adsbexchange.com/"
+        "url": "https://globe.adsbexchange.com/",
+        "level": "tool"
       },
       {
         "label": "r/Planespotting",
@@ -7632,7 +7691,8 @@
     "resources": [
       {
         "label": "VesselFinder: live AIS vessel tracking",
-        "url": "https://www.vesselfinder.com/"
+        "url": "https://www.vesselfinder.com/",
+        "level": "tool"
       },
       {
         "label": "r/Ships",
@@ -7731,7 +7791,8 @@
     "resources": [
       {
         "label": "OpenTopoMap: topographic map viewer",
-        "url": "https://opentopomap.org/"
+        "url": "https://opentopomap.org/",
+        "level": "tool"
       },
       {
         "label": "r/orienteering",
@@ -7839,7 +7900,8 @@
     "resources": [
       {
         "label": "Atlas Quest: letterboxing community and clues",
-        "url": "https://www.atlasquest.com/"
+        "url": "https://www.atlasquest.com/",
+        "level": "tool"
       },
       {
         "label": "r/letterboxing",
@@ -8146,11 +8208,13 @@
       },
       {
         "label": "Zooniverse",
-        "url": "https://www.zooniverse.org/projects"
+        "url": "https://www.zooniverse.org/projects",
+        "level": "tool"
       },
       {
         "label": "Galaxy Zoo",
-        "url": "https://www.zooniverse.org/projects/zookeeper/galaxy-zoo"
+        "url": "https://www.zooniverse.org/projects/zookeeper/galaxy-zoo",
+        "level": "tool"
       }
     ],
     "related": [
@@ -8251,11 +8315,13 @@
       },
       {
         "label": "Eterna",
-        "url": "https://eternagame.org/"
+        "url": "https://eternagame.org/",
+        "level": "tool"
       },
       {
         "label": "Foldit",
-        "url": "https://fold.it/"
+        "url": "https://fold.it/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -8351,11 +8417,13 @@
       },
       {
         "label": "HOT Tasking Manager",
-        "url": "https://tasks.hotosm.org/"
+        "url": "https://tasks.hotosm.org/",
+        "level": "tool"
       },
       {
         "label": "OpenStreetMap",
-        "url": "https://www.openstreetmap.org/"
+        "url": "https://www.openstreetmap.org/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -8450,7 +8518,8 @@
       },
       {
         "label": "Citation Hunt",
-        "url": "https://citationhunt.toolforge.org/"
+        "url": "https://citationhunt.toolforge.org/",
+        "level": "tool"
       },
       {
         "label": "r/wikipedia",
@@ -8550,11 +8619,13 @@
       },
       {
         "label": "KiwiSDR Map",
-        "url": "http://rx.linkfanel.net/"
+        "url": "http://rx.linkfanel.net/",
+        "level": "tool"
       },
       {
         "label": "WebSDR Twente",
-        "url": "http://websdr.ewi.utwente.nl:8901/"
+        "url": "http://websdr.ewi.utwente.nl:8901/",
+        "level": "tool"
       },
       {
         "label": "r/RTLSDR",
@@ -8657,7 +8728,8 @@
       },
       {
         "label": "MorseCode.World",
-        "url": "https://morsecode.world/"
+        "url": "https://morsecode.world/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -8842,7 +8914,8 @@
       },
       {
         "label": "Online Etymology Dictionary",
-        "url": "https://www.etymonline.com/"
+        "url": "https://www.etymonline.com/",
+        "level": "tool"
       },
       {
         "label": "r/etymology",
@@ -9125,7 +9198,8 @@
       },
       {
         "label": "Anki",
-        "url": "https://apps.ankiweb.net/"
+        "url": "https://apps.ankiweb.net/",
+        "level": "tool"
       },
       {
         "label": "r/Anki",
@@ -9309,7 +9383,8 @@
       },
       {
         "label": "Standard Ebooks (Free)",
-        "url": "https://standardebooks.org/"
+        "url": "https://standardebooks.org/",
+        "level": "tool"
       },
       {
         "label": "r/shortstories",
@@ -9404,7 +9479,8 @@
       },
       {
         "label": "Foldscope",
-        "url": "https://foldscope.com/"
+        "url": "https://foldscope.com/",
+        "level": "tool"
       },
       {
         "label": "r/microscopy",
@@ -9496,7 +9572,8 @@
       },
       {
         "label": "OldMapsOnline",
-        "url": "https://www.oldmapsonline.org/"
+        "url": "https://www.oldmapsonline.org/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -9587,7 +9664,8 @@
       },
       {
         "label": "Dr. Bill Vicars' ASL Fingerspelling Practice Site",
-        "url": "https://asl.ms/"
+        "url": "https://asl.ms/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -9875,7 +9953,8 @@
       },
       {
         "label": "Infinite Mac",
-        "url": "https://infinitemac.org/"
+        "url": "https://infinitemac.org/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -9971,7 +10050,8 @@
       },
       {
         "label": "MetroDreamin'",
-        "url": "https://metrodreamin.com/"
+        "url": "https://metrodreamin.com/",
+        "level": "tool"
       },
       {
         "label": "r/TransitDiagrams",
@@ -10074,7 +10154,8 @@
       },
       {
         "label": "Stellarium",
-        "url": "https://stellarium-web.org/"
+        "url": "https://stellarium-web.org/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -12154,11 +12235,13 @@
     "resources": [
       {
         "label": "Strudel REPL",
-        "url": "https://strudel.cc/"
+        "url": "https://strudel.cc/",
+        "level": "tool"
       },
       {
         "label": "Sonic Pi",
-        "url": "https://sonic-pi.net/"
+        "url": "https://sonic-pi.net/",
+        "level": "tool"
       },
       {
         "label": "Strudel: Getting Started interactive workshop",
@@ -12264,7 +12347,8 @@
       },
       {
         "label": "VCV Rack (Free)",
-        "url": "https://vcvrack.com/"
+        "url": "https://vcvrack.com/",
+        "level": "tool"
       },
       {
         "label": "Gordon Reid (Sound On Sound): Synth Secrets Part 1 — What's In A Sound?",
@@ -12350,7 +12434,8 @@
     "resources": [
       {
         "label": "BeepBox",
-        "url": "https://www.beepbox.co/"
+        "url": "https://www.beepbox.co/",
+        "level": "tool"
       },
       {
         "label": "r/chiptunes",
@@ -12460,7 +12545,8 @@
       },
       {
         "label": "musictheory.net",
-        "url": "https://www.musictheory.net/"
+        "url": "https://www.musictheory.net/",
+        "level": "tool"
       },
       {
         "label": "musictheory.net: structured music theory lessons",
@@ -12555,11 +12641,13 @@
     "resources": [
       {
         "label": "MusicTheory Ear Trainer",
-        "url": "https://www.musictheory.net/exercises/ear-interval"
+        "url": "https://www.musictheory.net/exercises/ear-interval",
+        "level": "tool"
       },
       {
         "label": "ToneGym",
-        "url": "https://www.tonegym.co/"
+        "url": "https://www.tonegym.co/",
+        "level": "tool"
       },
       {
         "label": "Rick Beato: Ear Training 101 — Mastering Intervals",
@@ -12655,7 +12743,8 @@
     "resources": [
       {
         "label": "Lospec Pixel Editor",
-        "url": "https://lospec.com/pixel-editor/"
+        "url": "https://lospec.com/pixel-editor/",
+        "level": "tool"
       },
       {
         "label": "r/PixelArt",
@@ -12764,7 +12853,8 @@
     "resources": [
       {
         "label": "Blender",
-        "url": "https://www.blender.org/"
+        "url": "https://www.blender.org/",
+        "level": "tool"
       },
       {
         "label": "r/blender",
@@ -13143,7 +13233,8 @@
     "resources": [
       {
         "label": "Kern Type Game",
-        "url": "https://type.method.ac/"
+        "url": "https://type.method.ac/",
+        "level": "tool"
       },
       {
         "label": "r/typography",
@@ -13242,7 +13333,8 @@
     "resources": [
       {
         "label": "Freesound Archive",
-        "url": "https://freesound.org/"
+        "url": "https://freesound.org/",
+        "level": "tool"
       },
       {
         "label": "r/fieldrecording",
@@ -13538,7 +13630,8 @@
     "resources": [
       {
         "label": "Azgaar Map Generator",
-        "url": "https://azgaar.github.io/Fantasy-Map-Generator/"
+        "url": "https://azgaar.github.io/Fantasy-Map-Generator/",
+        "level": "tool"
       },
       {
         "label": "r/worldbuilding",
@@ -13636,7 +13729,8 @@
     "resources": [
       {
         "label": "JustinGuitar (Free)",
-        "url": "https://www.justinguitar.com/"
+        "url": "https://www.justinguitar.com/",
+        "level": "tool"
       },
       {
         "label": "r/Guitar",
@@ -13751,7 +13845,8 @@
       },
       {
         "label": "musictheory.net",
-        "url": "https://www.musictheory.net/"
+        "url": "https://www.musictheory.net/",
+        "level": "tool"
       },
       {
         "label": "Bill Hilton: How To Play Piano for Beginners — Lesson 1",
@@ -13977,11 +14072,13 @@
     "resources": [
       {
         "label": "ASCIIFlow",
-        "url": "https://asciiflow.com/"
+        "url": "https://asciiflow.com/",
+        "level": "tool"
       },
       {
         "label": "lvllvl Editor",
-        "url": "https://lvllvl.com/"
+        "url": "https://lvllvl.com/",
+        "level": "tool"
       },
       {
         "label": "Glyph Drawing Club (Heikki Lotvonen): usage tutorial for modular text art",
@@ -15873,7 +15970,8 @@
       },
       {
         "label": "Brainfuck Visualizer",
-        "url": "https://ashupk.github.io/Brainfuck/brainfuck-visualizer-master/index.html"
+        "url": "https://ashupk.github.io/Brainfuck/brainfuck-visualizer-master/index.html",
+        "level": "tool"
       },
       {
         "label": "Daniel B. Cristofani: Brainfuck introduction and reference",
@@ -15968,7 +16066,8 @@
     "resources": [
       {
         "label": "CSSBattle",
-        "url": "https://cssbattle.dev/"
+        "url": "https://cssbattle.dev/",
+        "level": "tool"
       },
       {
         "label": "r/css",
@@ -16270,7 +16369,8 @@
     "resources": [
       {
         "label": "Mahjong Soul: official English Riichi Mahjong client",
-        "url": "https://mahjongsoul.game.yo-star.com/"
+        "url": "https://mahjongsoul.game.yo-star.com/",
+        "level": "tool"
       },
       {
         "label": "r/Mahjong",
@@ -16374,7 +16474,8 @@
     "resources": [
       {
         "label": "Crosshare: free browser crossword constructor",
-        "url": "https://crosshare.org/construct"
+        "url": "https://crosshare.org/construct",
+        "level": "tool"
       },
       {
         "label": "r/crossword",
@@ -16476,7 +16577,8 @@
     "resources": [
       {
         "label": "Jigsaw Explorer: free online jigsaw puzzles",
-        "url": "https://www.jigsawexplorer.com/"
+        "url": "https://www.jigsawexplorer.com/",
+        "level": "tool"
       },
       {
         "label": "r/Jigsawpuzzles",
@@ -16578,11 +16680,13 @@
     "resources": [
       {
         "label": "Interactive Fiction Database (IFDB): catalog of text adventures and IF",
-        "url": "https://ifdb.org/"
+        "url": "https://ifdb.org/",
+        "level": "tool"
       },
       {
         "label": "Twine: open-source tool for interactive, nonlinear stories",
-        "url": "https://twinery.org/"
+        "url": "https://twinery.org/",
+        "level": "tool"
       },
       {
         "label": "Emily Short: interactive fiction resources and getting started guide",
@@ -17203,7 +17307,8 @@
     "resources": [
       {
         "label": "iNaturalist: community biodiversity platform",
-        "url": "https://www.inaturalist.org/"
+        "url": "https://www.inaturalist.org/",
+        "level": "tool"
       },
       {
         "label": "r/TidePooling",
@@ -17532,7 +17637,8 @@
     "resources": [
       {
         "label": "British and Irish Bryological Society: homepage",
-        "url": "https://www.britishbryologicalsociety.org.uk/"
+        "url": "https://www.britishbryologicalsociety.org.uk/",
+        "level": "tool"
       },
       {
         "label": "r/Lichen",
@@ -17716,7 +17822,8 @@
     "resources": [
       {
         "label": "timeanddate: sunrise and sunset calculator",
-        "url": "https://www.timeanddate.com/sun/"
+        "url": "https://www.timeanddate.com/sun/",
+        "level": "tool"
       },
       {
         "label": "Les Cowley (Atmospheric Optics): Rays and Shadows guide",
@@ -17814,7 +17921,8 @@
     "resources": [
       {
         "label": "QGIS",
-        "url": "https://qgis.org/"
+        "url": "https://qgis.org/",
+        "level": "tool"
       },
       {
         "label": "r/gis",
@@ -17902,11 +18010,13 @@
     "resources": [
       {
         "label": "QB Reader",
-        "url": "https://www.qbreader.org/"
+        "url": "https://www.qbreader.org/",
+        "level": "tool"
       },
       {
         "label": "JetPunk Quizzes",
-        "url": "https://www.jetpunk.com/"
+        "url": "https://www.jetpunk.com/",
+        "level": "tool"
       },
       {
         "label": "National Academic Quiz Tournaments (NAQT): How to Play Quiz Bowl video guide",
@@ -18084,11 +18194,13 @@
     "resources": [
       {
         "label": "Marginalia Search",
-        "url": "https://search.marginalia.nu/"
+        "url": "https://search.marginalia.nu/",
+        "level": "tool"
       },
       {
         "label": "Internet Archive",
-        "url": "https://archive.org/"
+        "url": "https://archive.org/",
+        "level": "tool"
       },
       {
         "label": "Internet Archive: Wayback Machine general information guide",
@@ -18553,11 +18665,13 @@
     "resources": [
       {
         "label": "Radiooooo",
-        "url": "https://radiooooo.com/"
+        "url": "https://radiooooo.com/",
+        "level": "tool"
       },
       {
         "label": "Rate Your Music Charts",
-        "url": "https://rateyourmusic.com/charts/"
+        "url": "https://rateyourmusic.com/charts/",
+        "level": "tool"
       },
       {
         "label": "deep cuts: How to Find New Music guide",
@@ -18650,11 +18764,13 @@
     "resources": [
       {
         "label": "Color Method Game",
-        "url": "https://color.method.ac/"
+        "url": "https://color.method.ac/",
+        "level": "tool"
       },
       {
         "label": "Realtime Colors",
-        "url": "https://www.realtimecolors.com/"
+        "url": "https://www.realtimecolors.com/",
+        "level": "tool"
       },
       {
         "label": "Marco Bucci: Colour Harmony — 10 Minutes To Better Painting Ep 5",
@@ -20253,7 +20369,8 @@
     "resources": [
       {
         "label": "Nexus Mods",
-        "url": "https://www.nexusmods.com/"
+        "url": "https://www.nexusmods.com/",
+        "level": "tool"
       },
       {
         "label": "r/modding",
@@ -21723,7 +21840,8 @@
     "resources": [
       {
         "label": "RetroArch: Official emulator frontend home page",
-        "url": "https://www.retroarch.com/"
+        "url": "https://www.retroarch.com/",
+        "level": "tool"
       },
       {
         "label": "r/retrogaming",
@@ -22227,7 +22345,8 @@
     "resources": [
       {
         "label": "HowLongToBeat: Game completion length database and tracker",
-        "url": "https://howlongtobeat.com/"
+        "url": "https://howlongtobeat.com/",
+        "level": "tool"
       },
       {
         "label": "r/patientgamers",
@@ -22524,11 +22643,13 @@
     "resources": [
       {
         "label": "USGS Earthquake Map",
-        "url": "https://earthquake.usgs.gov/earthquakes/map/"
+        "url": "https://earthquake.usgs.gov/earthquakes/map/",
+        "level": "tool"
       },
       {
         "label": "Raspberry Shake",
-        "url": "https://raspberryshake.org/"
+        "url": "https://raspberryshake.org/",
+        "level": "tool"
       },
       {
         "label": "Raspberry Shake: Guide to visualizing live seismic waveforms",
@@ -22620,7 +22741,8 @@
       },
       {
         "label": "Archaeology Magazine",
-        "url": "https://www.archaeology.org/"
+        "url": "https://www.archaeology.org/",
+        "level": "tool"
       },
       {
         "label": "Archaeological Institute of America: Archaeological Fieldwork Opportunities Bulletin",
@@ -22803,11 +22925,13 @@
     "resources": [
       {
         "label": "NOAA Space Weather Prediction Center: live forecasts",
-        "url": "https://www.swpc.noaa.gov/"
+        "url": "https://www.swpc.noaa.gov/",
+        "level": "tool"
       },
       {
         "label": "SpaceWeatherLive: real-time auroral data",
-        "url": "https://www.spaceweatherlive.com/"
+        "url": "https://www.spaceweatherlive.com/",
+        "level": "tool"
       },
       {
         "label": "NOAA Space Weather Prediction Center: Aurora phenomenon guide",
@@ -22902,7 +23026,8 @@
     "resources": [
       {
         "label": "American Battlefield Trust: preservation and learning hub",
-        "url": "https://www.battlefields.org/"
+        "url": "https://www.battlefields.org/",
+        "level": "tool"
       },
       {
         "label": "Battlefield Archaeology (Wikipedia)",
@@ -23688,7 +23813,8 @@
     "resources": [
       {
         "label": "FamilySearch",
-        "url": "https://www.familysearch.org/"
+        "url": "https://www.familysearch.org/",
+        "level": "tool"
       },
       {
         "label": "r/Genealogy",
@@ -23797,7 +23923,8 @@
       },
       {
         "label": "Find a Grave: Cemetery records and memorial database",
-        "url": "https://www.findagrave.com/"
+        "url": "https://www.findagrave.com/",
+        "level": "tool"
       },
       {
         "label": "Gravestone (Wikipedia)",
@@ -23975,7 +24102,8 @@
     "resources": [
       {
         "label": "SondeHub",
-        "url": "https://sondehub.org/"
+        "url": "https://sondehub.org/",
+        "level": "tool"
       },
       {
         "label": "High-Altitude Balloon (Wikipedia)",
@@ -24094,7 +24222,8 @@
       },
       {
         "label": "Historic England: National heritage agency",
-        "url": "https://historicengland.org.uk/"
+        "url": "https://historicengland.org.uk/",
+        "level": "tool"
       },
       {
         "label": "Industrial Archaeology (Wikipedia)",
@@ -24181,7 +24310,8 @@
     "resources": [
       {
         "label": "Perseus Digital Library",
-        "url": "https://www.perseus.tufts.edu/"
+        "url": "https://www.perseus.tufts.edu/",
+        "level": "tool"
       },
       {
         "label": "r/latin",
@@ -24581,7 +24711,8 @@
     "resources": [
       {
         "label": "Imperial War Museums",
-        "url": "https://www.iwm.org.uk/"
+        "url": "https://www.iwm.org.uk/",
+        "level": "tool"
       },
       {
         "label": "r/AskHistorians",
@@ -24769,7 +24900,8 @@
       },
       {
         "label": "Class Central",
-        "url": "https://www.classcentral.com/"
+        "url": "https://www.classcentral.com/",
+        "level": "tool"
       },
       {
         "label": "Barbara Oakley & Terrence Sejnowski (Coursera): Learning How to Learn course",
@@ -24855,7 +24987,8 @@
     "resources": [
       {
         "label": "Oral History Association",
-        "url": "https://oralhistory.org/"
+        "url": "https://oralhistory.org/",
+        "level": "tool"
       },
       {
         "label": "Oral History (Wikipedia)",
@@ -25056,7 +25189,8 @@
     "resources": [
       {
         "label": "NASA Radio JOVE",
-        "url": "https://radiojove.gsfc.nasa.gov/"
+        "url": "https://radiojove.gsfc.nasa.gov/",
+        "level": "tool"
       },
       {
         "label": "r/radioastronomy",
@@ -25289,7 +25423,8 @@
       },
       {
         "label": "NASA / ESA: Solar and Heliospheric Observatory (SOHO) live solar data",
-        "url": "https://soho.nascom.nasa.gov/"
+        "url": "https://soho.nascom.nasa.gov/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -25357,7 +25492,8 @@
     "resources": [
       {
         "label": "NASA: Missions",
-        "url": "https://www.nasa.gov/missions/"
+        "url": "https://www.nasa.gov/missions/",
+        "level": "tool"
       },
       {
         "label": "r/spaceflight",
@@ -25491,7 +25627,8 @@
       },
       {
         "label": "NOAA / NWS: Storm Prediction Center outlooks and products",
-        "url": "https://www.spc.noaa.gov/"
+        "url": "https://www.spc.noaa.gov/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -25848,11 +25985,13 @@
     "resources": [
       {
         "label": "The StoryGraph",
-        "url": "https://thestorygraph.com/"
+        "url": "https://thestorygraph.com/",
+        "level": "tool"
       },
       {
         "label": "Goodreads",
-        "url": "https://www.goodreads.com/"
+        "url": "https://www.goodreads.com/",
+        "level": "tool"
       },
       {
         "label": "UNC Writing Center: Book reviews guide",
@@ -26337,7 +26476,8 @@
       },
       {
         "label": "iNaturalist: Citizen-science species observation and ID network",
-        "url": "https://www.inaturalist.org/"
+        "url": "https://www.inaturalist.org/",
+        "level": "tool"
       },
       {
         "label": "Shinrin-yoku (Wikipedia)",
@@ -26600,7 +26740,8 @@
       },
       {
         "label": "SCORE Mentoring",
-        "url": "https://www.score.org/"
+        "url": "https://www.score.org/",
+        "level": "tool"
       },
       {
         "label": "MENTOR: Elements of Effective Practice for Mentoring",
@@ -26957,11 +27098,13 @@
     "resources": [
       {
         "label": "Project Gutenberg",
-        "url": "https://www.gutenberg.org/"
+        "url": "https://www.gutenberg.org/",
+        "level": "tool"
       },
       {
         "label": "The StoryGraph",
-        "url": "https://thestorygraph.com/"
+        "url": "https://thestorygraph.com/",
+        "level": "tool"
       },
       {
         "label": "Farnam Street: Summary of Mortimer Adler's How to Read a Book",
@@ -27182,7 +27325,8 @@
       },
       {
         "label": "Insight Timer",
-        "url": "https://insighttimer.com/"
+        "url": "https://insighttimer.com/",
+        "level": "tool"
       },
       {
         "label": "Cleveland Clinic: What sound baths are and what to expect",
@@ -27369,7 +27513,8 @@
     "resources": [
       {
         "label": "Khan Academy",
-        "url": "https://www.khanacademy.org/"
+        "url": "https://www.khanacademy.org/",
+        "level": "tool"
       },
       {
         "label": "Tutor (Wikipedia)",
@@ -27567,7 +27712,8 @@
       },
       {
         "label": "AllTrails: Trail maps and walking route directory",
-        "url": "https://www.alltrails.com/"
+        "url": "https://www.alltrails.com/",
+        "level": "tool"
       },
       {
         "label": "Walking (Wikipedia)",
@@ -33196,7 +33342,8 @@
     "resources": [
       {
         "label": "AniList",
-        "url": "https://anilist.co/"
+        "url": "https://anilist.co/",
+        "level": "tool"
       },
       {
         "label": "r/anime",
@@ -33878,7 +34025,8 @@
       },
       {
         "label": "Society for Historical Archaeology: Historic Glass Bottle portal",
-        "url": "https://sha.org/bottle/"
+        "url": "https://sha.org/bottle/",
+        "level": "tool"
       },
       {
         "label": "r/BottleDigging",
@@ -34278,7 +34426,8 @@
       },
       {
         "label": "Roller Coaster DataBase (RCDB): Global coaster encyclopedia",
-        "url": "https://rcdb.com/"
+        "url": "https://rcdb.com/",
+        "level": "tool"
       },
       {
         "label": "r/rollercoasters",
@@ -34889,7 +35038,8 @@
     "resources": [
       {
         "label": "MyFigureCollection",
-        "url": "https://myfigurecollection.net/"
+        "url": "https://myfigurecollection.net/",
+        "level": "tool"
       },
       {
         "label": "r/AnimeFigures",
@@ -35198,7 +35348,8 @@
     "resources": [
       {
         "label": "setlist.fm",
-        "url": "https://www.setlist.fm/"
+        "url": "https://www.setlist.fm/",
+        "level": "tool"
       },
       {
         "label": "r/concerts",
@@ -35941,7 +36092,8 @@
     "resources": [
       {
         "label": "Mindat.org",
-        "url": "https://www.mindat.org/"
+        "url": "https://www.mindat.org/",
+        "level": "tool"
       },
       {
         "label": "r/Minerals",
@@ -36186,7 +36338,8 @@
       },
       {
         "label": "Port of London Authority: Thames foreshore permits and rules",
-        "url": "https://pla.co.uk/thames-foreshore-permits"
+        "url": "https://pla.co.uk/thames-foreshore-permits",
+        "level": "tool"
       },
       {
         "label": "Mudlark (Wikipedia)",
@@ -37464,7 +37617,8 @@
     "resources": [
       {
         "label": "Street Art Cities",
-        "url": "https://streetartcities.com/"
+        "url": "https://streetartcities.com/",
+        "level": "tool"
       },
       {
         "label": "r/streetart",
@@ -37871,7 +38025,8 @@
     "resources": [
       {
         "label": "Camera-wiki.org - The free camera encyclopedia",
-        "url": "https://camera-wiki.org/"
+        "url": "https://camera-wiki.org/",
+        "level": "tool"
       },
       {
         "label": "r/AnalogCommunity",
@@ -38090,7 +38245,8 @@
     "resources": [
       {
         "label": "Discogs",
-        "url": "https://www.discogs.com/"
+        "url": "https://www.discogs.com/",
+        "level": "tool"
       },
       {
         "label": "r/vinyl",
@@ -40419,7 +40575,8 @@
       },
       {
         "label": "Dry Stone Walling Association: UK craft body",
-        "url": "https://www.dswa.org.uk/"
+        "url": "https://www.dswa.org.uk/",
+        "level": "tool"
       },
       {
         "label": "Dry stone (Wikipedia)",
@@ -46138,7 +46295,8 @@
       },
       {
         "label": "First In Architecture — Architectural Model Making: The Guide",
-        "url": "https://www.firstinarchitecture.co.uk/architectural-model-making-the-guide/"
+        "url": "https://www.firstinarchitecture.co.uk/architectural-model-making-the-guide/",
+        "level": "tool"
       },
       {
         "label": "Architectural model (Wikipedia)",
@@ -46318,7 +46476,8 @@
     "resources": [
       {
         "label": "ABANA (Blacksmith Assoc.)",
-        "url": "https://abana.org/"
+        "url": "https://abana.org/",
+        "level": "tool"
       },
       {
         "label": "r/Blacksmith",
@@ -47202,7 +47361,8 @@
     "resources": [
       {
         "label": "NAWCC (Clock Collectors)",
-        "url": "https://www.nawcc.org/"
+        "url": "https://www.nawcc.org/",
+        "level": "tool"
       },
       {
         "label": "r/clocks",
@@ -47288,7 +47448,8 @@
     "resources": [
       {
         "label": "Inkscape",
-        "url": "https://inkscape.org/"
+        "url": "https://inkscape.org/",
+        "level": "tool"
       },
       {
         "label": "r/lasercutting",
@@ -47502,7 +47663,8 @@
       },
       {
         "label": "GitHub",
-        "url": "https://github.com/"
+        "url": "https://github.com/",
+        "level": "tool"
       },
       {
         "label": "The Odin Project: Foundations project-based web development course",
@@ -48514,11 +48676,13 @@
     "resources": [
       {
         "label": "TryHackMe",
-        "url": "https://tryhackme.com/"
+        "url": "https://tryhackme.com/",
+        "level": "tool"
       },
       {
         "label": "Hack The Box",
-        "url": "https://www.hackthebox.com/"
+        "url": "https://www.hackthebox.com/",
+        "level": "tool"
       },
       {
         "label": "OverTheWire: Bandit beginner Linux and SSH wargame",
@@ -48614,7 +48778,8 @@
     "resources": [
       {
         "label": "ARRL: national amateur radio association home page",
-        "url": "https://www.arrl.org/"
+        "url": "https://www.arrl.org/",
+        "level": "tool"
       },
       {
         "label": "r/amateurradio",
@@ -48810,7 +48975,8 @@
       },
       {
         "label": "OpenWrt",
-        "url": "https://openwrt.org/"
+        "url": "https://openwrt.org/",
+        "level": "tool"
       },
       {
         "label": "VoidStar Security: beginner's guide to building a hardware hacking lab",
@@ -49010,7 +49176,8 @@
     "resources": [
       {
         "label": "WLED Project",
-        "url": "https://kno.wled.ge/"
+        "url": "https://kno.wled.ge/",
+        "level": "tool"
       },
       {
         "label": "r/xlights",
@@ -49095,7 +49262,8 @@
     "resources": [
       {
         "label": "Home Assistant",
-        "url": "https://www.home-assistant.io/"
+        "url": "https://www.home-assistant.io/",
+        "level": "tool"
       },
       {
         "label": "r/homeassistant",
@@ -49470,7 +49638,8 @@
     "resources": [
       {
         "label": "BrickLink Studio",
-        "url": "https://www.bricklink.com/v3/studio/download.page"
+        "url": "https://www.bricklink.com/v3/studio/download.page",
+        "level": "tool"
       },
       {
         "label": "r/lego",
@@ -49670,11 +49839,13 @@
     "resources": [
       {
         "label": "Godot Engine",
-        "url": "https://godotengine.org/"
+        "url": "https://godotengine.org/",
+        "level": "tool"
       },
       {
         "label": "itch.io Game Jams",
-        "url": "https://itch.io/jams"
+        "url": "https://itch.io/jams",
+        "level": "tool"
       },
       {
         "label": "Brackeys: How to make a Video Game (Godot beginner tutorial)",
@@ -49860,7 +50031,8 @@
     "resources": [
       {
         "label": "Meshtastic",
-        "url": "https://meshtastic.org/"
+        "url": "https://meshtastic.org/",
+        "level": "tool"
       },
       {
         "label": "r/meshtastic",
@@ -50268,11 +50440,13 @@
     "resources": [
       {
         "label": "National Association of Rocketry: official organisation home page",
-        "url": "https://www.nar.org/"
+        "url": "https://www.nar.org/",
+        "level": "tool"
       },
       {
         "label": "OpenRocket Simulator: free rocket design and flight simulator home page",
-        "url": "https://openrocket.info/"
+        "url": "https://openrocket.info/",
+        "level": "tool"
       },
       {
         "label": "National Association of Rocketry: The Sport Rocketry Hobby introduction",
@@ -50693,7 +50867,8 @@
     "resources": [
       {
         "label": "PCPartPicker",
-        "url": "https://pcpartpicker.com/"
+        "url": "https://pcpartpicker.com/",
+        "level": "tool"
       },
       {
         "label": "r/buildapc",
@@ -50803,7 +50978,8 @@
       },
       {
         "label": "DrawingBots.com: Pen plotters, drawing robots, and CNC art hub",
-        "url": "https://drawingbots.net/"
+        "url": "https://drawingbots.net/",
+        "level": "tool"
       },
       {
         "label": "Dan Catt: What is a drawing machine? Pen plotter introduction (video)",
@@ -50934,7 +51110,8 @@
       },
       {
         "label": "PinWiki: pinball repair wiki index",
-        "url": "https://www.pinwiki.com/"
+        "url": "https://www.pinwiki.com/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -51000,7 +51177,8 @@
     "resources": [
       {
         "label": "Raspberry Pi Projects",
-        "url": "https://projects.raspberrypi.org/"
+        "url": "https://projects.raspberrypi.org/",
+        "level": "tool"
       },
       {
         "label": "r/raspberry_pi",
@@ -51440,7 +51618,8 @@
     "resources": [
       {
         "label": "Flite Test: RC aviation community and homepage",
-        "url": "https://www.flitetest.com/"
+        "url": "https://www.flitetest.com/",
+        "level": "tool"
       },
       {
         "label": "r/RCPlanes",
@@ -51668,7 +51847,8 @@
       },
       {
         "label": "ROS (Robot Operating System)",
-        "url": "https://www.ros.org/"
+        "url": "https://www.ros.org/",
+        "level": "tool"
       },
       {
         "label": "Paul McWhorter: Arduino Tutorial 1 — setting up and programming for beginners",
@@ -52754,7 +52934,8 @@
       },
       {
         "label": "Timber Framers Guild",
-        "url": "https://www.tfguild.org/"
+        "url": "https://www.tfguild.org/",
+        "level": "tool"
       },
       {
         "label": "Timber framing (Wikipedia)",
@@ -53341,7 +53522,8 @@
       },
       {
         "label": "AAW Woodturners",
-        "url": "https://www.woodturner.org/"
+        "url": "https://www.woodturner.org/",
+        "level": "tool"
       },
       {
         "label": "r/turning",
@@ -53445,7 +53627,8 @@
       },
       {
         "label": "Fine Woodworking",
-        "url": "https://www.finewoodworking.com/"
+        "url": "https://www.finewoodworking.com/",
+        "level": "tool"
       },
       {
         "label": "r/woodworking",
@@ -53530,7 +53713,8 @@
     "resources": [
       {
         "label": "Alpine Garden Society: Society homepage",
-        "url": "https://alpinegardensociety.net/"
+        "url": "https://alpinegardensociety.net/",
+        "level": "tool"
       },
       {
         "label": "Alpine garden (Wikipedia)",
@@ -53568,7 +53752,8 @@
       },
       {
         "label": "Alpine Garden Society",
-        "url": "https://www.alpinegardensociety.net/"
+        "url": "https://www.alpinegardensociety.net/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -54055,7 +54240,8 @@
     "resources": [
       {
         "label": "Bat Conservation Trust: official organisation home page",
-        "url": "https://www.bats.org.uk/"
+        "url": "https://www.bats.org.uk/",
+        "level": "tool"
       },
       {
         "label": "Bat detector (Wikipedia)",
@@ -54298,7 +54484,8 @@
       },
       {
         "label": "Xerces Society: invertebrate conservation organization",
-        "url": "https://www.xerces.org/"
+        "url": "https://www.xerces.org/",
+        "level": "tool"
       }
     ],
     "related": [
@@ -54920,7 +55107,8 @@
     "resources": [
       {
         "label": "Butterfly Conservation: official organisation home page",
-        "url": "https://butterfly-conservation.org/"
+        "url": "https://butterfly-conservation.org/",
+        "level": "tool"
       },
       {
         "label": "Lepidopterology (Wikipedia)",
@@ -55136,7 +55324,8 @@
       },
       {
         "label": "Mammal Society: official organisation home page",
-        "url": "https://www.mammal.org.uk/"
+        "url": "https://www.mammal.org.uk/",
+        "level": "tool"
       },
       {
         "label": "MammalWeb: Get Started with camera trapping",
@@ -55356,7 +55545,8 @@
     "resources": [
       {
         "label": "International Carnivorous Plant Society: Society homepage",
-        "url": "https://www.carnivorousplants.org/"
+        "url": "https://www.carnivorousplants.org/",
+        "level": "tool"
       },
       {
         "label": "r/SavageGarden",
@@ -55659,7 +55849,8 @@
     "resources": [
       {
         "label": "American Community Gardening Association: Homepage",
-        "url": "https://www.communitygarden.org/"
+        "url": "https://www.communitygarden.org/",
+        "level": "tool"
       },
       {
         "label": "Community gardening (Wikipedia)",
@@ -55865,7 +56056,8 @@
     "resources": [
       {
         "label": "The Conservation Volunteers: Charity homepage",
-        "url": "https://www.tcv.org.uk/"
+        "url": "https://www.tcv.org.uk/",
+        "level": "tool"
       },
       {
         "label": "Conservation biology (Wikipedia)",
@@ -55975,11 +56167,13 @@
     "resources": [
       {
         "label": "NomadMania: Global travel tracking platform",
-        "url": "https://nomadmania.com/"
+        "url": "https://nomadmania.com/",
+        "level": "tool"
       },
       {
         "label": "Travelers' Century Club: Club homepage",
-        "url": "https://travelerscenturyclub.org/"
+        "url": "https://travelerscenturyclub.org/",
+        "level": "tool"
       },
       {
         "label": "NomadMania: World regions tracking framework",
@@ -56270,7 +56464,8 @@
       },
       {
         "label": "The Royal Kennel Club: UK dog health, welfare, and shows hub",
-        "url": "https://www.royalkennelclub.com/"
+        "url": "https://www.royalkennelclub.com/",
+        "level": "tool"
       },
       {
         "label": "American Kennel Club: Get started in conformation dog shows",
@@ -56561,7 +56756,8 @@
       },
       {
         "label": "International Association for Falconry: Global federation homepage",
-        "url": "https://iaf.org/"
+        "url": "https://iaf.org/",
+        "level": "tool"
       },
       {
         "label": "British Falconers' Club: What is falconry?",
@@ -56970,7 +57166,8 @@
     "resources": [
       {
         "label": "Royal Horticultural Society: Perennials overview",
-        "url": "https://www.rhs.org.uk/plants/types/perennials"
+        "url": "https://www.rhs.org.uk/plants/types/perennials",
+        "level": "tool"
       },
       {
         "label": "r/gardening",
@@ -57087,7 +57284,8 @@
     "resources": [
       {
         "label": "Trout Unlimited: Coldwater conservation homepage",
-        "url": "https://www.tu.org/"
+        "url": "https://www.tu.org/",
+        "level": "tool"
       },
       {
         "label": "Fly fishing (Wikipedia)",
@@ -57504,7 +57702,8 @@
     "resources": [
       {
         "label": "RSPB: Make your own bird feeder",
-        "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/feed-the-birds"
+        "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/feed-the-birds",
+        "level": "tool"
       },
       {
         "label": "r/birdfeeding",
@@ -57931,7 +58130,8 @@
       },
       {
         "label": "RHS — Plant Propagation",
-        "url": "https://www.rhs.org.uk/propagation"
+        "url": "https://www.rhs.org.uk/propagation",
+        "level": "tool"
       },
       {
         "label": "SkillCult: Grafting Lesson #1 — Introduction and possibilities",
@@ -59624,7 +59824,8 @@
       },
       {
         "label": "Butterfly Conservation: Moths hub",
-        "url": "https://butterfly-conservation.org/moths"
+        "url": "https://butterfly-conservation.org/moths",
+        "level": "tool"
       },
       {
         "label": "UKMoths: Top 20 Moths for Beginners",
@@ -60122,7 +60323,8 @@
     "resources": [
       {
         "label": "Wild Wonder Foundation: official organisation home page",
-        "url": "https://wildwonder.org/"
+        "url": "https://wildwonder.org/",
+        "level": "tool"
       },
       {
         "label": "r/naturejournaling",
@@ -60444,7 +60646,8 @@
       },
       {
         "label": "Peakbagger.com",
-        "url": "https://www.peakbagger.com/"
+        "url": "https://www.peakbagger.com/",
+        "level": "tool"
       },
       {
         "label": "Walkhighlands: Munros and Munro bagging guide",
@@ -60833,7 +61036,8 @@
       },
       {
         "label": "Freshwater Habitats Trust: official organisation home page",
-        "url": "https://freshwaterhabitats.org.uk/"
+        "url": "https://freshwaterhabitats.org.uk/",
+        "level": "tool"
       },
       {
         "label": "Freshwater Habitats Trust: Survey Methods Hub",
@@ -62062,7 +62266,8 @@
       },
       {
         "label": "Phasmid Study Group: official society home page",
-        "url": "https://phasmidstudygroup.org/"
+        "url": "https://phasmidstudygroup.org/",
+        "level": "tool"
       },
       {
         "label": "Phasmid Study Group: Basic Phasmid Care guide",
@@ -62874,7 +63079,8 @@
     "resources": [
       {
         "label": "Smithsonian Global Volcanism Program: global volcano database and weekly reports",
-        "url": "https://volcano.si.edu/"
+        "url": "https://volcano.si.edu/",
+        "level": "tool"
       },
       {
         "label": "r/Volcanoes",
@@ -63582,7 +63788,8 @@
       },
       {
         "label": "Krita (Free Animation & Painting)",
-        "url": "https://krita.org/"
+        "url": "https://krita.org/",
+        "level": "tool"
       },
       {
         "label": "Krita: Official animation user manual",
@@ -64607,11 +64814,13 @@
     "resources": [
       {
         "label": "Photopea (Free Browser Editor)",
-        "url": "https://www.photopea.com/"
+        "url": "https://www.photopea.com/",
+        "level": "tool"
       },
       {
         "label": "Smithsonian Open Access",
-        "url": "https://www.si.edu/openaccess"
+        "url": "https://www.si.edu/openaccess",
+        "level": "tool"
       },
       {
         "label": "Skills Factory: Complete Photopea tutorial for beginners (video)",
@@ -64704,7 +64913,8 @@
     "resources": [
       {
         "label": "Krita (Free Digital Painting)",
-        "url": "https://krita.org/"
+        "url": "https://krita.org/",
+        "level": "tool"
       },
       {
         "label": "r/DigitalPainting",
@@ -65229,7 +65439,8 @@
     "resources": [
       {
         "label": "Archive of Our Own (AO3)",
-        "url": "https://archiveofourown.org/"
+        "url": "https://archiveofourown.org/",
+        "level": "tool"
       },
       {
         "label": "r/FanFiction",
@@ -66117,7 +66328,8 @@
     "resources": [
       {
         "label": "Inkscape (Free Vector Design)",
-        "url": "https://inkscape.org/"
+        "url": "https://inkscape.org/",
+        "level": "tool"
       },
       {
         "label": "r/graphic_design",
@@ -66977,7 +67189,8 @@
     "resources": [
       {
         "label": "Line of Action (Free Timed Poses)",
-        "url": "https://line-of-action.com/"
+        "url": "https://line-of-action.com/",
+        "level": "tool"
       },
       {
         "label": "Figure drawing (Wikipedia)",
@@ -67080,7 +67293,8 @@
     "resources": [
       {
         "label": "OBS Studio (Free)",
-        "url": "https://obsproject.com/"
+        "url": "https://obsproject.com/",
+        "level": "tool"
       },
       {
         "label": "r/Twitch",
@@ -67262,7 +67476,8 @@
       },
       {
         "label": "DaVinci Resolve (Free)",
-        "url": "https://www.blackmagicdesign.com/products/davinciresolve"
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+        "level": "tool"
       },
       {
         "label": "Casey Faris: Introduction to DaVinci Resolve full beginner course",
@@ -67724,7 +67939,8 @@
     "resources": [
       {
         "label": "TouchDesigner (Free Non-Commercial)",
-        "url": "https://derivative.ca/"
+        "url": "https://derivative.ca/",
+        "level": "tool"
       },
       {
         "label": "r/vjing",
@@ -68480,7 +68696,8 @@
       },
       {
         "label": "Darktable (Free RAW Editor)",
-        "url": "https://www.darktable.org/"
+        "url": "https://www.darktable.org/",
+        "level": "tool"
       },
       {
         "label": "Mango Street: Photography terminology every beginner should know",
@@ -68888,7 +69105,8 @@
     "resources": [
       {
         "label": "Audacity (Free Audio Editor)",
-        "url": "https://www.audacityteam.org/"
+        "url": "https://www.audacityteam.org/",
+        "level": "tool"
       },
       {
         "label": "r/podcasting",
@@ -70001,7 +70219,8 @@
       },
       {
         "label": "Kdenlive",
-        "url": "https://kdenlive.org/"
+        "url": "https://kdenlive.org/",
+        "level": "tool"
       },
       {
         "label": "Blackmagic Design: Official DaVinci Resolve Training (free videos and books)",
@@ -71251,7 +71470,8 @@
     "resources": [
       {
         "label": "MagicaVoxel (Free)",
-        "url": "https://ephtracy.github.io/"
+        "url": "https://ephtracy.github.io/",
+        "level": "tool"
       },
       {
         "label": "r/VOXEL",
@@ -72755,7 +72975,8 @@
       },
       {
         "label": "LibriVox",
-        "url": "https://librivox.org/"
+        "url": "https://librivox.org/",
+        "level": "tool"
       },
       {
         "label": "LibriVox: Recording guide for volunteer audiobook narrators",
@@ -75407,7 +75628,8 @@
       },
       {
         "label": "Mixxx (Free DJ Software)",
-        "url": "https://mixxx.org/"
+        "url": "https://mixxx.org/",
+        "level": "tool"
       },
       {
         "label": "Club Ready DJ School: 7 free beginner DJ lessons",
@@ -75839,7 +76061,8 @@
       },
       {
         "label": "JustinGuitar: Free Course Hub",
-        "url": "https://www.justinguitar.com/"
+        "url": "https://www.justinguitar.com/",
+        "level": "tool"
       },
       {
         "label": "JustinGuitar: Beginner Guitar Course (Grade 1)",
@@ -79136,7 +79359,8 @@
       },
       {
         "label": "Toastmasters International",
-        "url": "https://www.toastmasters.org/"
+        "url": "https://www.toastmasters.org/",
+        "level": "tool"
       },
       {
         "label": "TED / Julian Treasure: How to Speak So That People Want to Listen",
@@ -80535,7 +80759,8 @@
       },
       {
         "label": "The Moth Storytelling",
-        "url": "https://themoth.org/"
+        "url": "https://themoth.org/",
+        "level": "tool"
       },
       {
         "label": "The Moth: storytelling tips and tricks",
@@ -89067,7 +89292,8 @@
     "resources": [
       {
         "label": "WPBSA: World Professional Billiards and Snooker Association home page",
-        "url": "https://wpbsa.com/"
+        "url": "https://wpbsa.com/",
+        "level": "tool"
       },
       {
         "label": "Cue sports (Wikipedia)",
@@ -90056,7 +90282,8 @@
     "resources": [
       {
         "label": "World Sailing",
-        "url": "https://www.sailing.org/"
+        "url": "https://www.sailing.org/",
+        "level": "tool"
       },
       {
         "label": "Sailing (Wikipedia)",
@@ -90170,7 +90397,8 @@
       },
       {
         "label": "British Mountaineering Council: Scrambling articles",
-        "url": "https://www.thebmc.co.uk/en/articles/scrambling"
+        "url": "https://www.thebmc.co.uk/en/articles/scrambling",
+        "level": "tool"
       },
       {
         "label": "BMC TV: How to move when scrambling",
@@ -90386,7 +90614,8 @@
       },
       {
         "label": "International Shuffleboard Association: Official home page",
-        "url": "https://world-shuffleboard.org/"
+        "url": "https://world-shuffleboard.org/",
+        "level": "tool"
       },
       {
         "label": "Shuffleboard UK: How to play floor shuffleboard",
@@ -90683,7 +90912,8 @@
     "resources": [
       {
         "label": "FIS (International Ski and Snowboard Federation)",
-        "url": "https://www.fis-ski.com/"
+        "url": "https://www.fis-ski.com/",
+        "level": "tool"
       },
       {
         "label": "Alpine skiing (Wikipedia)",
@@ -92586,7 +92816,8 @@
       },
       {
         "label": "Tree Climbers International",
-        "url": "https://treeclimbing.com/"
+        "url": "https://treeclimbing.com/",
+        "level": "tool"
       },
       {
         "label": "Tree Climbers International: Basic Tree Climbing course overview",
@@ -92869,7 +93100,8 @@
       },
       {
         "label": "UIAA (International Climbing and Mountaineering Federation)",
-        "url": "https://www.theuiaa.org/"
+        "url": "https://www.theuiaa.org/",
+        "level": "tool"
       },
       {
         "label": "Petzl: Via ferrata activity guide and gear overview",
