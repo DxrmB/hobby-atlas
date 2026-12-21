@@ -751,6 +751,9 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
 
     if (filters.dailyLife && !h.dailyLife) continue;
     if (filters.location && filters.location !== "all" && !matchesLocationFilter(h, filters.location)) continue;
+    if (filters.weather && filters.weather !== "all" && h.weather !== filters.weather) continue;
+    if (filters.access === "no-car" && h.needsCar === true) continue;
+    if (filters.access === "car" && h.needsCar !== true) continue;
 
     if (filters.social === "solo" && h.social === "group") continue;
     if (filters.social === "group" && h.social === "solo") continue;

@@ -1819,6 +1819,37 @@ dialog.cmd-modal {
   .int-row .hairline-meta { display: none; }
 }
 
+/* B4: Age / legal note badges and drawer callout */
+.badge-legal {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 32%, transparent);
+  font-weight: 600;
+}
+.list-tag.is-legal {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 32%, transparent);
+}
+.age-legal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent);
+  border-radius: var(--radius-md);
+}
+.age-legal-note .badge-legal {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.age-legal-note p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
 /* Phones: keep the top of Explore short so hobbies show without scrolling. */
 @media (max-width: 600px) {
   .quiz-banner-card { flex-wrap: nowrap; padding: 9px 12px; gap: 10px; }

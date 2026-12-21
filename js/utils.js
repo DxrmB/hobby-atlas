@@ -36,6 +36,13 @@ export const LEARNING_CURVE_LABELS = { easy: "Easy", moderate: "Moderate", steep
 export const LEARNING_CURVE_ORDER = { easy: 0, moderate: 1, steep: 2 };
 export const CEILING_LABELS = { casual: "Casual", deep: "Deep", infinite: "Infinite" };
 export const SETTING_LABELS = { "on-screen": "On-screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Hybrid" };
+export const WEATHER_LABELS = { "all-weather": "All-weather", "fair-weather": "Fair-weather", seasonal: "Seasonal" };
+export const ACCESS_LABELS = { "no-car": "No car needed", car: "Car usually needed" };
+export function formatAgeLegalBadge(ageLegal) {
+  if (!ageLegal || typeof ageLegal !== "object") return "";
+  if (Number.isInteger(ageLegal.minAge) && ageLegal.minAge >= 0) return `${ageLegal.minAge}+`;
+  return "Legal note";
+}
 export const QUIZ_REJECTION_REASONS = {
   cost: "Too pricey",
   setup: "Too much setup",

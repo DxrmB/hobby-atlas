@@ -18,7 +18,7 @@ Living plan for **Hobby Atlas**.
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata (363 venues, 157 required, 96 with separate `supplies` shop searches; 113 shop-only). None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata (363 venues, 157 required, 96 with separate `supplies` shop searches; 113 shop-only). None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished). 21 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`). All 367 outdoor and hybrid hobbies (232 outdoors, 135 hybrid) have `weather` (203 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (233 false, 134 true).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -102,13 +102,13 @@ Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: li
 - Updated `VIBE_TAGS` in `js/engine.js` (`offline`→`mindful` in `chill-unwind`, dropped `wrenching` in `tactile-hands` since it merged to `mechanical`) so every referenced tag is in `scripts/allowed_tags.json`.
 - `#safety`: kept at **85** hobbies; 201 candidate hobbies whose summaries mention safety/PPE/hazard/legal cues (177 high-signal, 24 medium-signal) were written to a review list without auto-applying.
 
-**B4. Age / legal note** (M)
-- New optional field (short note, optional minimum age) shown as a badge on the card and the page. Nothing is hidden and there is no filter.
-- Starting list: alcohol (Cocktail Making, Whisky Tasting, Wine Tasting, Wine Making, Homebrewing, Mead Making, Cider Making, Craft Beer Tasting, Food & Wine Pairing); firearms (Target Shooting, Clay Shooting, Game Hunting; check Airsoft); vehicles and aviation (Track Days, Motorcycle Touring, Skydiving; check Trail Motorcycling and Karting). None of the alcohol hobbies has an age or legal note today.
-- Fact-check each rule for Ireland (same standard as other risky advice) and say "Ireland" in the note. Round two adds Model Rocketry (motors, airspace), Locksport (carrying picks in public) and Stick Insect Keeping (do not release non-native species). Validator: every listed hobby must have the field.
+**B4. Age / legal note** (M) — **done** (21 Dec 2026)
+- Added optional `ageLegal` (`{ note, minAge? }`) to all 21 required hobbies: 9 alcohol (`18+`), 4 firearms/airsoft (`16+`, noting retailer/site 18+ practice on airsoft), 5 vehicles/aviation (`track-days` 18+, `motorcycle-touring` and `trail-motorcycling` 16+, `skydiving` 18+ club rule in RoI vs 16+ NI, `karting` legal note without `minAge` since MI Junior licences start at 6 while rental tracks vary), plus `model-rocketry`, `lockpicking-locksport`, and `stick-insect-keeping` (`Legal note`). Every note mentions Ireland and was fact-checked against official sources (`citizensinformation.ie`, `gov.ie`, `irishstatutebook.ie`, `iaa.ie`, `npws.ie`, `revenue.ie`, `motorsportireland.com`, `coillte.ie`).
+- Shown as a badge on cards/list rows and as a callout note on the hobby page; no filter and nothing hidden. Enforced on `AGE_LEGAL_REQUIRED_IDS` in `scripts/validate_catalog.py`.
 
-**B5. Weather and getting there** (M)
-- New fields on the 232 outdoor and 135 hybrid hobbies: `weather` (all-weather, fair-weather, seasonal) and `needsCar` (or a broader `access`). Explore filter, plus a quiz option (can sit in A1's venue question). Today Stargazing, Sailing and Skydiving are all just "Outdoors", and Animal Rescue's gear list assumes a car.
+**B5. Weather and getting there** (M) — **done** (21 Dec 2026)
+- Added `weather` (`all-weather` | `fair-weather` | `seasonal`) and boolean `needsCar` (kept simpler than a broader `access` enum) to all 367 outdoor and hybrid hobbies (232 outdoors, 135 hybrid): **203 all-weather, 108 fair-weather, 56 seasonal**; **233 no car needed, 134 car usually needed** (e.g. `animal-rescue` is `needsCar: true`).
+- Added Explore **Weather** and **Getting there** filters with URL sync and active-filter pills (`no-car` includes indoor/on-screen hobbies as well as outdoor/hybrid `needsCar: false`), and Weather / Getting there spec boxes on outdoor/hybrid hobby pages. Skipped a Match Quiz hook to avoid crowding the 10-question quiz or conflicting with concurrent A5 edits. Enforced by `scripts/validate_catalog.py`.
 
 **B6. Remove the duplicate `gear` field** (S, medium) — **done** (21 Dec 2026)
 - Dropped `gear` from all 950 entries in `data/hobbies.json` without merging; search, Compare, and `getHobbyGearTiers` now read `gearTiers.starter` everywhere; `scripts/validate_catalog.py` rejects `gear` and requires non-empty `gearTiers.starter`.

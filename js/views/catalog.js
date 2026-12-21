@@ -2,6 +2,7 @@ import {
   DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS,
   SETUP_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_LABELS, SESSION_SHORT,
   LEARNING_CURVE_LABELS, CEILING_LABELS, DAILY_LIFE_LABEL, DAILY_LIFE_BADGE,
+  WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
   escapeHtml, safeUrl, domainColor, formatShortDate,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
@@ -43,6 +44,8 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
     const locLabels = { anywhere: "Do anywhere", venue: "Needs a venue", "has-nearby": "Find Nearby ready" };
     pills.push({ key: "location", label: locLabels[filters.location] || filters.location });
   }
+  if (filters.weather && filters.weather !== "all") pills.push({ key: "weather", label: `Weather: ${WEATHER_LABELS[filters.weather] || filters.weather}` });
+  if (filters.access && filters.access !== "all") pills.push({ key: "access", label: ACCESS_LABELS[filters.access] || filters.access });
   if (filters.social !== "all") pills.push({ key: "social", label: SOCIAL_FILTER_LABELS[filters.social] || filters.social });
   if (filters.commitment !== "all") pills.push({ key: "commitment", label: `Commitment: ${capitalise(filters.commitment)}` });
   if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${capitalise(filters.energy)}` });
@@ -75,6 +78,7 @@ export function renderCardHtml(item, state) {
   const activeBadge = isActive ? `<span class="badge badge-active">Active</span>` : "";
   const costBadge = h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
   const venueBadge = h.location?.required ? `<span class="badge badge-venue" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>` : "";
+  const legalBadge = h.ageLegal ? `<span class="badge badge-legal" title="${escapeHtml(h.ageLegal.note)}">${escapeHtml(formatAgeLegalBadge(h.ageLegal))}</span>` : "";
   const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
 
   return `
@@ -102,6 +106,7 @@ export function renderCardHtml(item, state) {
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
             ${venueBadge}
+            ${legalBadge}
             ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
             ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
             ${h.learningCurve && h.skillCeiling ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
@@ -140,6 +145,7 @@ export function renderListHtml(items, state) {
     const statusChips = [];
     if (isActive) statusChips.push(`<span class="list-tag is-active">Active</span>`);
     if (h.location?.required) statusChips.push(`<span class="list-tag" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>`);
+    if (h.ageLegal) statusChips.push(`<span class="list-tag is-legal" title="${escapeHtml(h.ageLegal.note)}">${escapeHtml(formatAgeLegalBadge(h.ageLegal))}</span>`);
     if (rating) statusChips.push(`<span class="list-tag is-rating tabular">★ ${rating}/5</span>`);
     if (showMatch && quizMatch) {
       statusChips.push(`<span class="badge badge-match tabular" title="${escapeHtml((quizMatch.reasons || []).join(" · "))}">${quizMatch.score}%</span>`);
@@ -455,8 +461,17 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${s.note ? ` — ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
 
+  const ageLegalHtml = hobby.ageLegal
+    ? `<div class="age-legal-note"><span class="badge badge-legal">${escapeHtml(formatAgeLegalBadge(hobby.ageLegal))}</span><p>${escapeHtml(hobby.ageLegal.note)}</p></div>`
+    : "";
+  const weatherAccessBoxes = [
+    hobby.weather ? `<div class="spec-box"><div class="spec-k">Weather</div><div class="spec-v">${escapeHtml(WEATHER_LABELS[hobby.weather] || hobby.weather)}</div></div>` : "",
+    typeof hobby.needsCar === "boolean" ? `<div class="spec-box"><div class="spec-k">Getting there</div><div class="spec-v">${escapeHtml(hobby.needsCar ? ACCESS_LABELS.car : ACCESS_LABELS["no-car"])}</div></div>` : "",
+  ].join("");
+
   bodyEl.innerHTML = `
     <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
+    ${ageLegalHtml}
     <div class="spec-grid">
       <div class="spec-box"><div class="spec-k">Cost to start</div><div class="spec-v">${escapeHtml(costInfo.startup)}</div></div>
       <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
@@ -464,6 +479,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <div class="spec-box"><div class="spec-k">Session</div><div class="spec-v">${escapeHtml(SESSION_LABELS[hobby.session] || hobby.session || "Flexible")}</div></div>
       <div class="spec-box"><div class="spec-k">Learning Curve</div><div class="spec-v">${escapeHtml(LEARNING_CURVE_LABELS[hobby.learningCurve] || hobby.learningCurve || "Easy")}</div></div>
       <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(CEILING_LABELS[hobby.skillCeiling] || hobby.skillCeiling)}</div></div>
+      ${weatherAccessBoxes}
     </div>
     <p class="drawer-text"><strong>Monthly:</strong> ${escapeHtml(costInfo.monthly)}${costInfo.note ? ` · ${escapeHtml(costInfo.note)}` : ""}</p>
     ${nearbyHtml}

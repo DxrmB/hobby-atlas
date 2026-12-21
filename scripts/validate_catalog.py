@@ -55,6 +55,19 @@ VALID_LEARNING_CURVE = {"easy", "moderate", "steep"}
 VALID_COMMIT = {"zero", "light", "ongoing"}
 VALID_LEVELS = {"low", "medium", "high"}
 VALID_CEILINGS = {"casual", "deep", "infinite"}
+VALID_WEATHER = {"all-weather", "fair-weather", "seasonal"}
+# Hobbies required to carry an Ireland-fact-checked ageLegal note (B4).
+AGE_LEGAL_REQUIRED_IDS = {
+    # Alcohol
+    "cocktail-making", "whisky-tasting", "wine-tasting", "food-and-wine-pairing",
+    "craft-beer-tasting", "homebrewing", "wine-making", "mead-making", "cider-making",
+    # Firearms & airsoft
+    "target-shooting", "clay-shooting", "game-hunting", "airsoft",
+    # Vehicles & aviation
+    "track-days", "motorcycle-touring", "trail-motorcycling", "karting", "skydiving",
+    # Round-two additions
+    "model-rocketry", "lockpicking-locksport", "stick-insect-keeping",
+}
 VALID_INTEREST_CADENCES = {"timeless", "news-driven"}
 VALID_INTEREST_FORMATS = {"podcast", "documentary", "video-essay", "book", "essay", "article", "film", "newsletter", "live-feed", "community", "oral-history"}
 
@@ -181,6 +194,32 @@ def main():
             errors.append(f"{hid}: {h['domain']} hobbies need a beginner guide")
         if "dailyLife" in h and h["dailyLife"] is not True:
             errors.append(f"{hid}: dailyLife must be true or omitted")
+        if hid in AGE_LEGAL_REQUIRED_IDS and "ageLegal" not in h:
+            errors.append(f"{hid}: missing required ageLegal object")
+        if "ageLegal" in h:
+            al = h["ageLegal"]
+            if not isinstance(al, dict):
+                errors.append(f"{hid}: ageLegal must be an object")
+            else:
+                note = al.get("note")
+                if not isinstance(note, str) or not note.strip():
+                    errors.append(f"{hid}: ageLegal.note must be a non-empty string")
+                elif "Ireland" not in note:
+                    errors.append(f"{hid}: ageLegal.note must mention 'Ireland'")
+                if "minAge" in al:
+                    ma = al["minAge"]
+                    if isinstance(ma, bool) or not isinstance(ma, int) or ma < 0 or ma > 100:
+                        errors.append(f"{hid}: ageLegal.minAge must be an integer between 0 and 100 (got {ma!r})")
+        if h.get("setting") in ("outdoors", "hybrid"):
+            if h.get("weather") not in VALID_WEATHER:
+                errors.append(f"{hid}: outdoor/hybrid hobby needs valid weather (got {h.get('weather')!r})")
+            if not isinstance(h.get("needsCar"), bool):
+                errors.append(f"{hid}: outdoor/hybrid hobby needs boolean needsCar (got {h.get('needsCar')!r})")
+        else:
+            if "weather" in h and h["weather"] not in VALID_WEATHER:
+                errors.append(f"{hid}: invalid weather {h.get('weather')!r}")
+            if "needsCar" in h and not isinstance(h["needsCar"], bool):
+                errors.append(f"{hid}: needsCar must be a boolean (got {h.get('needsCar')!r})")
         if "costBreakdown" not in h or not isinstance(h["costBreakdown"], dict):
             errors.append(f"{hid}: missing costBreakdown object")
         else:
