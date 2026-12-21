@@ -12276,7 +12276,10 @@
       ]
     },
     "weather": "fair-weather",
-    "needsCar": true
+    "needsCar": true,
+    "ageLegal": {
+      "note": "In Ireland, using a detection device to search for archaeological objects requires prior written Ministerial consent under the National Monuments Acts (even on private land); using or possessing one at a protected monument or archaeological site is banned, and any archaeological find must be reported to the National Museum of Ireland within 96 hours."
+    }
   },
   {
     "id": "generative-music-strudel",
@@ -41428,7 +41431,7 @@
     "icon": "flame",
     "setting": "indoors",
     "social": "group",
-    "cost": "free",
+    "cost": "moderate",
     "setup": "heavy",
     "session": "half-day",
     "learningCurve": "steep",
@@ -41499,13 +41502,13 @@
       "enamelling"
     ],
     "costBreakdown": {
-      "startup": "€0",
-      "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
+      "startup": "€60–120",
+      "monthly": "€0–60",
+      "startupEurMin": 60,
+      "startupEurMax": 120,
       "monthlyEurMin": 0,
-      "monthlyEurMax": 0,
-      "note": "Open-studio demos and viewing galleries are free; expect €60–120 per guided hands-on paperweight or ornament session."
+      "monthlyEurMax": 60,
+      "note": "Covers a guided beginner paperweight or ornament session (open-studio demos and viewing galleries are free to watch)."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -51880,7 +51883,7 @@
     "icon": "plane",
     "setting": "outdoors",
     "social": "either",
-    "cost": "free",
+    "cost": "moderate",
     "setup": "prep",
     "session": "block",
     "learningCurve": "moderate",
@@ -51946,13 +51949,13 @@
       "model-rocketry"
     ],
     "costBreakdown": {
-      "startup": "€0",
-      "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
-      "monthlyEurMin": 0,
-      "monthlyEurMax": 0,
-      "note": "Begin free on PicaSim or at a local club buddy-box intro day; later, a DIY foamboard trainer or micro warbird runs €80–150."
+      "startup": "€100–220",
+      "monthly": "€5–20",
+      "startupEurMin": 100,
+      "startupEurMax": 220,
+      "monthlyEurMin": 5,
+      "monthlyEurMax": 20,
+      "note": "Covers an entry foam trainer or DIY foamboard kit with radio, battery, and charger; free PicaSim and club buddy-box days let you test before buying."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -52420,7 +52423,7 @@
     "icon": "home",
     "setting": "outdoors",
     "social": "either",
-    "cost": "moderate",
+    "cost": "high",
     "setup": "heavy",
     "session": "full-day",
     "learningCurve": "moderate",
@@ -52471,13 +52474,13 @@
       "household-diy-fixes"
     ],
     "costBreakdown": {
-      "startup": "€80–150",
+      "startup": "€500–2,000+",
       "monthly": "€0–20",
-      "startupEurMin": 80,
-      "startupEurMax": 150,
+      "startupEurMin": 500,
+      "startupEurMax": 2000,
       "monthlyEurMin": 0,
       "monthlyEurMax": 20,
-      "note": "Reflects basic framing hand/layout tools and plans; lumber, siding, and roofing materials run €500–2,000+ depending on shed size."
+      "note": "Includes lumber, siding, roofing, and basic framing hand/layout tools; final cost depends on shed size and foundation."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -53380,7 +53383,7 @@
     "icon": "settings",
     "setting": "outdoors",
     "social": "either",
-    "cost": "low",
+    "cost": "high",
     "setup": "heavy",
     "session": "full-day",
     "learningCurve": "steep",
@@ -53442,13 +53445,13 @@
       "tool-restoration"
     ],
     "costBreakdown": {
-      "startup": "€10–25",
-      "monthly": "€10–50+",
-      "startupEurMin": 10,
-      "startupEurMax": 25,
-      "monthlyEurMin": 10,
-      "monthlyEurMax": 50,
-      "note": "Start with manuals, degreaser, penetrating oil, and club volunteering; purchasing and fully restoring your own vintage tractor costs thousands."
+      "startup": "€1,000–3,000+",
+      "monthly": "€50–150+",
+      "startupEurMin": 1000,
+      "startupEurMax": 3000,
+      "monthlyEurMin": 50,
+      "monthlyEurMax": 150,
+      "note": "Reflects buying a project vintage tractor plus basic tools, fluids, and parts; start cheaper by volunteering on a club or family tractor first."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -57183,7 +57186,10 @@
       "Week 4: Study native raptor ecology, quarantine health signs, and quarry laws."
     ],
     "weather": "fair-weather",
-    "needsCar": true
+    "needsCar": true,
+    "ageLegal": {
+      "note": "In Ireland, practising falconry or keeping birds of prey requires annual NPWS licences under the Wildlife Act 1976 (S.I. No. 8/1984) — both a possession licence and a falconry licence — plus a Conservation Ranger inspection of housing and husbandry."
+    }
   },
   {
     "id": "fastpacking",
@@ -61241,7 +61247,7 @@
     "icon": "bird",
     "setting": "outdoors",
     "social": "group",
-    "cost": "free",
+    "cost": "high",
     "setup": "prep",
     "session": "half-day",
     "learningCurve": "steep",
@@ -61296,13 +61302,13 @@
       "orient-map-compass"
     ],
     "costBreakdown": {
-      "startup": "€0",
-      "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
-      "monthlyEurMin": 0,
-      "monthlyEurMax": 0,
-      "note": "Learning navigation science and visiting a local homing-pigeon club's basketing evening costs nothing; building your own loft and bird care is a major long-term commitment."
+      "startup": "€200–500+",
+      "monthly": "€25–60",
+      "startupEurMin": 200,
+      "startupEurMax": 500,
+      "monthlyEurMin": 25,
+      "monthlyEurMax": 60,
+      "note": "Reflects starter birds, a basic loft, transport basket, and club/ring fees; visiting a local club's basketing evening first is free."
     },
     "gearTiers": {
       "skipOrBorrow": [
