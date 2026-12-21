@@ -1,11 +1,14 @@
-import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, LEARNING_CURVE_ORDER } from "./utils.js";
+import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, SETTING_LABELS, LEARNING_CURVE_ORDER } from "./utils.js";
 import { matchesLocationFilter } from "./location.js";
+
+const COMMITMENT_ORDER = { zero: 0, light: 1, ongoing: 2 };
+const VALID_SETTINGS = new Set(["on-screen", "indoors", "outdoors", "hybrid"]);
 
 function normalizeQuizSetupRank(val) {
   if (val === "quick") return 0;
   if (val === "prep") return 1;
   if (val === "heavy") return 2;
-  if (val === "any" || val === "all" || val === undefined || val === null) return 3;
+  if (val === "any" || val === "all" || val === undefined || val === null || val === "") return 3;
   const num = Number(val);
   if (Number.isFinite(num)) {
     if (num >= 999) return 3;
@@ -23,67 +26,187 @@ const VIBE_TAGS = {
   "active-body": ["cardio", "strength", "balance", "fitness", "endurance", "team-sport", "coordination", "reflexes"],
 };
 
+const LEARNING_CURVE_BY_COMMITMENT = {
+  zero: { easy: 6, moderate: 4, steep: 2 },
+  light: { moderate: 6, easy: 4, steep: 3 },
+  ongoing: { steep: 6, moderate: 4, easy: 2 },
+};
+
+const SESSION_REASON_LABELS = {
+  flexible: "Drop-in",
+  short: SESSION_SHORT.short,
+  block: SESSION_SHORT.block,
+  "half-day": SESSION_SHORT["half-day"],
+  "full-day": SESSION_SHORT["full-day"],
+};
+
+const COMMITMENT_REASON_LABELS = {
+  zero: "Zero commitment",
+  light: "Light routine",
+  ongoing: "Ongoing",
+};
+
 export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
-  if (!quiz) return { score: 0, reasons: [] };
-  let points = 0, maxPoints = 0;
-  const reasons = [];
+  if (!quiz || typeof quiz !== "object") return { score: 0, reasons: [] };
+  let points = 0;
+  let maxPoints = 0;
+  let dealbreakerFactor = 1;
+  const distinctiveReasons = [];
+  const genericReasons = [];
 
-  maxPoints += 22;
-  const maxCostRank = COST_ORDER[quiz.maxCost] ?? 3;
   const hobbyCostRank = COST_ORDER[hobby.cost] ?? 1;
-  if (hobbyCostRank <= maxCostRank) { points += 22; if (hobby.cost === "free") reasons.push("Free"); }
-  else if (hobbyCostRank === maxCostRank + 1) points += 6;
 
-  maxPoints += 20;
-  const wantedSettings = Array.isArray(quiz.settings) && quiz.settings.length ? quiz.settings : ["on-screen", "indoors", "outdoors", "hybrid"];
-  if (wantedSettings.includes(hobby.setting)) { points += 20; reasons.push(hobby.setting); }
-  else if (hobby.setting === "hybrid") points += 14;
-
-  maxPoints += 16;
-  const maxSetupRank = normalizeQuizSetupRank(quiz.maxSetup);
-  const hobbySetupRank = SETUP_ORDER[hobby.setup] ?? 0;
-  if (hobbySetupRank <= maxSetupRank) { points += 16; if (hobby.setup === "quick") reasons.push("Quick setup"); }
-  else if (hobbySetupRank === maxSetupRank + 1) points += 7;
-
-  maxPoints += 14;
-  if (quiz.commitment === "any" || hobby.commitment === quiz.commitment) { points += 14; if (hobby.commitment === "zero") reasons.push("Zero commitment"); }
-  else if (quiz.commitment === "light" && hobby.commitment === "zero") points += 11;
-  else if (quiz.commitment === "zero" && hobby.commitment === "light") points += 5;
-
-  maxPoints += 14;
-  if (quiz.vibe === "any") points += 14;
-  else if (quiz.vibe === "sharp-logic") { if (hobby.mentalLoad === "high") { points += 14; reasons.push("Deep logic"); } else if (hobby.mentalLoad === "medium") points += 9; else points += 3; }
-  else if (quiz.vibe === "chill-unwind") { if (hobby.energy === "low" && hobby.mentalLoad === "low") { points += 14; reasons.push("Relaxing"); } else if (hobby.energy === "low") points += 9; else points += 2; }
-  else if (quiz.vibe === "active-body") { if (hobby.energy === "high") { points += 14; reasons.push("Active"); } else if (hobby.energy === "medium") points += 10; else points += 2; }
-  else if (quiz.vibe === "tactile-hands") {
-    const tactileTags = ["hands-on", "dexterity", "craft", "mechanical", "tactile", "cooking"];
-    if ((hobby.tags || []).some((t) => tactileTags.includes(t)) || hobby.domain === "Making, Fixing & Craft") { points += 14; reasons.push("Hands-on"); }
-    else if (hobby.setting === "indoors") points += 6;
+  // Budget (dealbreaker)
+  if (Object.hasOwn(COST_ORDER, quiz.maxCost)) {
+    maxPoints += 22;
+    const maxCostRank = COST_ORDER[quiz.maxCost];
+    if (hobbyCostRank <= maxCostRank) {
+      points += 22;
+      if (hobby.cost === "free") genericReasons.push("Free");
+    } else {
+      dealbreakerFactor *= hobbyCostRank === maxCostRank + 1 ? 0.25 : 0.15;
+    }
   }
 
-  maxPoints += 8;
-  if (quiz.social === "any") points += 8;
-  else if (quiz.social === "solo") { if (hobby.social === "solo") { points += 8; reasons.push("Solo"); } else if (hobby.social === "either") points += 7; }
-  else if (quiz.social === "group") { if (hobby.social === "group") { points += 8; reasons.push("Social"); } else if (hobby.social === "either") points += 6; }
+  // Setting (dealbreaker)
+  const wantedSettings = Array.isArray(quiz.settings)
+    ? quiz.settings.filter((s) => VALID_SETTINGS.has(s))
+    : [];
+  if (wantedSettings.length > 0) {
+    maxPoints += 20;
+    if (wantedSettings.includes(hobby.setting)) {
+      points += 20;
+      genericReasons.push(SETTING_LABELS[hobby.setting] || hobby.setting);
+    } else {
+      // Hybrid hobbies no longer keep most setting points when Hybrid was not picked.
+      if (hobby.setting === "hybrid") points += 4;
+      dealbreakerFactor *= 0.25;
+    }
+  }
 
-  // Graded signals, so a perfect score is rare instead of shared by hundreds.
+  // Solo / group (dealbreaker)
+  if (quiz.social === "solo" || quiz.social === "group") {
+    maxPoints += 16;
+    if (quiz.social === "solo") {
+      if (hobby.social === "solo") { points += 16; genericReasons.push("Solo"); }
+      else if (hobby.social === "either") points += 13;
+      else dealbreakerFactor *= 0.2;
+    } else if (quiz.social === "group") {
+      if (hobby.social === "group") { points += 16; genericReasons.push("Social"); }
+      else if (hobby.social === "either") points += 12;
+      else dealbreakerFactor *= 0.2;
+    }
+  }
+
+  // Stay home vs venue required (uses location.required)
+  if (quiz.venue === "home" || quiz.venue === "venue") {
+    maxPoints += 14;
+    const needsVenue = !matchesLocationFilter(hobby, "anywhere");
+    if (quiz.venue === "home") {
+      if (!needsVenue) { points += 14; distinctiveReasons.push("At home"); }
+    } else if (needsVenue) {
+      points += 14;
+      distinctiveReasons.push("Needs a venue");
+    } else if (hobby.location) {
+      points += 5;
+    }
+  }
+
+  // Setup time
+  const hasSetupAnswer = quiz.maxSetup !== undefined && quiz.maxSetup !== null && quiz.maxSetup !== "" && quiz.maxSetup !== "any" && quiz.maxSetup !== "all";
+  const maxSetupRank = hasSetupAnswer ? normalizeQuizSetupRank(quiz.maxSetup) : 3;
+  if (hasSetupAnswer && maxSetupRank < 3) {
+    maxPoints += 16;
+    const hobbySetupRank = SETUP_ORDER[hobby.setup] ?? 0;
+    if (hobbySetupRank <= maxSetupRank) {
+      points += 16;
+      if (hobby.setup === "quick") genericReasons.push("Quick setup");
+    } else if (hobbySetupRank === maxSetupRank + 1) {
+      points += 6;
+    }
+  }
+
+  // Time per session
+  if (Object.hasOwn(SESSION_ORDER, quiz.session)) {
+    maxPoints += 14;
+    const maxSessionRank = SESSION_ORDER[quiz.session];
+    const hobbySessionRank = SESSION_ORDER[hobby.session] ?? 0;
+    if (hobbySessionRank <= maxSessionRank) {
+      points += 14;
+      const sessReason = SESSION_REASON_LABELS[hobby.session];
+      if (sessReason) distinctiveReasons.push(sessReason);
+    } else if (hobbySessionRank === maxSessionRank + 1) {
+      points += 5;
+    }
+  }
+
+  // Commitment (symmetric distance scoring) + matching learningCurve bonus
+  if (Object.hasOwn(COMMITMENT_ORDER, quiz.commitment)) {
+    maxPoints += 14;
+    const wantCommit = COMMITMENT_ORDER[quiz.commitment];
+    const hobbyCommit = COMMITMENT_ORDER[hobby.commitment];
+    if (hobbyCommit !== undefined) {
+      const dist = Math.abs(wantCommit - hobbyCommit);
+      if (dist === 0) {
+        points += 14;
+        distinctiveReasons.push(COMMITMENT_REASON_LABELS[hobby.commitment]);
+      } else if (dist === 1) {
+        points += 8;
+      }
+    }
+    const curveTable = LEARNING_CURVE_BY_COMMITMENT[quiz.commitment];
+    if (curveTable) {
+      maxPoints += 6;
+      points += curveTable[hobby.learningCurve] ?? 3;
+    }
+  }
+
+  // Activity / vibe
   const vibeTags = VIBE_TAGS[quiz.vibe];
   if (vibeTags) {
+    maxPoints += 14;
+    if (quiz.vibe === "sharp-logic") {
+      if (hobby.mentalLoad === "high") { points += 14; distinctiveReasons.push("Deep logic"); }
+      else if (hobby.mentalLoad === "medium") points += 9;
+      else points += 3;
+    } else if (quiz.vibe === "chill-unwind") {
+      if (hobby.energy === "low" && hobby.mentalLoad === "low") { points += 14; distinctiveReasons.push("Relaxing"); }
+      else if (hobby.energy === "low") points += 9;
+      else points += 2;
+    } else if (quiz.vibe === "active-body") {
+      if (hobby.energy === "high") { points += 14; distinctiveReasons.push("Active"); }
+      else if (hobby.energy === "medium") points += 10;
+      else points += 2;
+    } else if (quiz.vibe === "tactile-hands") {
+      if ((hobby.tags || []).some((t) => vibeTags.includes(t)) || hobby.domain === "Making, Fixing & Craft") {
+        points += 14;
+        distinctiveReasons.push("Hands-on");
+      } else if (hobby.setting === "indoors") {
+        points += 6;
+      }
+    }
+
+    // Graded tag signals, so a perfect score is rare instead of shared by hundreds.
     maxPoints += 18;
     points += Math.min(3, (hobby.tags || []).filter((t) => vibeTags.includes(t)).length) * 6;
   }
-  maxPoints += 6;
-  points += { easy: 6, moderate: 4, steep: 2 }[hobby.learningCurve] ?? 3;
 
+  // Domains
   if (Array.isArray(quiz.domains) && quiz.domains.length > 0) {
     maxPoints += 16;
-    if (quiz.domains.includes(hobby.domain)) { points += 16; reasons.push(hobby.domain.split(",")[0]); }
+    if (quiz.domains.includes(hobby.domain)) {
+      points += 16;
+      distinctiveReasons.push(hobby.domain.split(",")[0]);
+    }
   }
 
-  // "Yes" only ranks daily-life skills higher; nothing is hidden.
+  // "Yes" only ranks daily-life skills higher (capped to ~+12–15); nothing is hidden.
   if (quiz.dailyLife === "yes") {
-    maxPoints += 30;
-    if (hobby.dailyLife) { points += 30; reasons.unshift("Daily-life skill"); }
+    maxPoints += 14;
+    if (hobby.dailyLife) {
+      points += 14;
+      distinctiveReasons.unshift("Daily-life skill");
+    }
   }
 
   let penalty = 0;
@@ -92,6 +215,7 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
     if (rejEntries.length > 0) {
       let costHits = 0;
       let setupHits = 0;
+      let sessionHits = 0;
       let vibeHits = 0;
       let settingHits = 0;
       for (const rej of rejEntries) {
@@ -101,23 +225,31 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
           if (hobbyCostRank >= rejCostRank) costHits += 1;
         } else if (rej.reason === "setup") {
           const rejSetupRank = SETUP_ORDER[rej.setup] ?? 1;
+          if ((SETUP_ORDER[hobby.setup] ?? 0) >= Math.max(1, rejSetupRank)) setupHits += 1;
+        } else if (rej.reason === "session") {
           const rejSessionRank = SESSION_ORDER[rej.session] ?? 1;
-          if ((SETUP_ORDER[hobby.setup] ?? 0) >= Math.max(1, rejSetupRank) || (SESSION_ORDER[hobby.session] ?? 0) >= Math.max(1, rejSessionRank)) {
-            setupHits += 1;
-          }
+          if ((SESSION_ORDER[hobby.session] ?? 0) >= Math.max(1, rejSessionRank)) sessionHits += 1;
         } else if (rej.reason === "vibe") {
-          if (rej.domain && hobby.domain === rej.domain) vibeHits += 1;
-          else if (rej.energy && rej.mentalLoad && hobby.energy === rej.energy && hobby.mentalLoad === rej.mentalLoad) vibeHits += 0.6;
+          const rejTags = new Set(Array.isArray(rej.tags) ? rej.tags : []);
+          const sharedTags = rejTags.size > 0 ? (hobby.tags || []).filter((t) => rejTags.has(t)).length : 0;
+          const sameEnergy = Boolean(rej.energy && hobby.energy === rej.energy);
+          const sameMental = Boolean(rej.mentalLoad && hobby.mentalLoad === rej.mentalLoad);
+          if (sharedTags >= 2) vibeHits += 1;
+          else if (sameEnergy && sameMental && sharedTags >= 1) vibeHits += 0.9;
+          else if (sameEnergy && sameMental) vibeHits += 0.6;
+          else if (sharedTags >= 1 && (sameEnergy || sameMental)) vibeHits += 0.4;
         } else if (rej.reason === "setting") {
           if (rej.setting && hobby.setting === rej.setting) settingHits += 1;
         }
       }
-      penalty = Math.min(28, costHits * 10 + setupHits * 8 + vibeHits * 8 + settingHits * 10);
+      penalty = Math.min(28, costHits * 10 + setupHits * 8 + sessionHits * 8 + vibeHits * 8 + settingHits * 10);
     }
   }
 
-  const rawPct = Math.round((points / maxPoints) * 100) - Math.round(penalty);
-  return { score: Math.max(0, Math.min(100, rawPct)), reasons: reasons.slice(0, 3) };
+  if (maxPoints === 0) return { score: 0, reasons: [] };
+  const rawPct = Math.round((points / maxPoints) * 100 * dealbreakerFactor) - Math.round(penalty);
+  const reasons = [...distinctiveReasons, ...genericReasons].slice(0, 3);
+  return { score: Math.max(0, Math.min(100, rawPct)), reasons };
 }
 
 export function getHobbyCostBreakdown(hobby) {

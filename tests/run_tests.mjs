@@ -23,7 +23,7 @@ import {
   renderCardHtml, renderListHtml, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
-import { getQuizDraft, renderQuizView } from "../js/views/quiz.js";
+import { QUIZ_STEPS, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
 import {
   createInterestFilters, getInterestStatus, filterInterests,
   renderInterestCardHtml, renderInterestsView, countKnown,
@@ -196,7 +196,7 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(list.includes('aria-label="Dismiss"'));
   assert.ok(!list.includes("badge-match"), "list should hide Quiz Match % when no quiz profile exists");
 
-  const quizState = { ...state, quiz: getQuizDraft(state) };
+  const quizState = { ...state, quiz: { maxCost: "free", settings: ["on-screen", "indoors"], social: "solo" } };
   const quizItems = filterAndSortHobbies(hobbies, quizState, createDefaultFilters());
   const boulderingItem = quizItems.find((x) => x.hobby.id === "bouldering");
   const chessItem = quizItems.find((x) => x.hobby.id === "lichess");
@@ -226,10 +226,15 @@ test("views render cleanly and escape untrusted content", () => {
 
   const quizBox = { innerHTML: "" };
   renderQuizView(quizBox, getQuizDraft(state), hobbies, state);
-  assert.ok(quizBox.innerHTML.includes("data-quiz-compare-top"));
+  assert.ok(!quizBox.innerHTML.includes("data-quiz-compare-top"), "unanswered step 1 hides teaser Compare Top 3 box");
+  assert.ok(!quizBox.innerHTML.includes('aria-pressed="true"'), "step 1 has no pre-selected answer");
   assert.ok(quizBox.innerHTML.includes("quiz-stage"), "default quiz without saved profile should show guided step stage");
 
-  const quizWithProfile = { ...state, quiz: getQuizDraft(state) };
+  const answeredDraft = { maxCost: "free", social: "solo", settings: ["indoors"] };
+  renderQuizView(quizBox, answeredDraft, hobbies, state, { phase: "step", stepIndex: 2 });
+  assert.ok(quizBox.innerHTML.includes("data-quiz-compare-top"), "teaser appears once enough steps are answered");
+
+  const quizWithProfile = { ...state, quiz: answeredDraft };
   renderQuizView(quizBox, getQuizDraft(quizWithProfile), hobbies, quizWithProfile);
   assert.ok(quizBox.innerHTML.includes("quiz-results"), "quiz with saved profile should show results showcase");
   assert.ok(quizBox.innerHTML.includes("data-quiz-dismiss"));
@@ -674,7 +679,7 @@ test("front page and quiz mix domains, and merged hobbies keep saved data", () =
   const hobbies = JSON.parse(fs.readFileSync(new URL("../data/hobbies.json", import.meta.url), "utf8"));
   const front = filterAndSortHobbies(hobbies, createDefaultState(), createDefaultFilters()).slice(0, 8);
   assert.equal(new Set(front.map((r) => r.hobby.domain)).size, 8);
-  const quiz = { ...getQuizDraft(createDefaultState()), vibe: "sharp-logic" };
+  const quiz = { maxCost: "high", settings: ["on-screen", "indoors", "outdoors", "hybrid"], maxSetup: "any", commitment: "zero", vibe: "sharp-logic", social: "solo" };
   const perfect = hobbies.filter((h) => scoreHobbyForQuiz(h, quiz).score === 100);
   assert.ok(perfect.length < 20, `${perfect.length} hobbies score 100%`);
   const san = sanitizeState({ shortlisted: ["3d-modelling", "blender-3d"], ratings: { "3d-modelling": 4 } });
@@ -692,15 +697,164 @@ test("daily-life skills: filter, badge, and quiz question rank without hiding", 
   assert.ok(renderCardHtml(only[0], state).includes("badge-daily"));
   assert.ok(renderListHtml(only.slice(0, 1), state).includes("badge-daily"));
 
-  const quiz = { ...getQuizDraft(state), dailyLife: "yes" };
+  const quiz = { maxCost: "high", settings: ["on-screen", "indoors", "outdoors", "hybrid"], dailyLife: "yes" };
   const skill = hobbies.find((h) => h.id === "home-cooking");
   const other = hobbies.find((h) => h.id === "lichess");
   const any = { ...quiz, dailyLife: "any" };
-  assert.ok(scoreHobbyForQuiz(skill, quiz).score > scoreHobbyForQuiz(skill, any).score);
+  assert.ok(scoreHobbyForQuiz(skill, quiz).score >= scoreHobbyForQuiz(skill, any).score);
   assert.ok(scoreHobbyForQuiz(other, quiz).score < scoreHobbyForQuiz(other, any).score);
   assert.equal(scoreHobbyForQuiz(skill, quiz).reasons[0], "Daily-life skill");
   assert.equal(filterAndSortHobbies(hobbies, { ...state, quiz }, createDefaultFilters()).length, hobbies.length);
-  assert.equal(getQuizDraft({ quiz: { maxCost: "low" } }).dailyLife, "any", "old profiles default to Don't mind");
+  assert.equal(getQuizDraft({ quiz: { maxCost: "low" } }).dailyLife, undefined, "old profiles leave omitted dailyLife unanswered");
+});
+
+test("A1 match quiz: unanswered start, dealbreakers, new questions, symmetry, rejections, and reason order", () => {
+  const byId = new Map(hobbies.map((h) => [h.id, h]));
+  const state = createDefaultState();
+
+  // 1. Unanswered start — no hidden DEFAULT_QUIZ merge
+  const emptyDraft = getQuizDraft(state);
+  assert.deepEqual(emptyDraft, {});
+  assert.equal(countAnsweredQuizSteps(emptyDraft), 0);
+  assert.deepEqual(scoreHobbyForQuiz(hobbies[0], emptyDraft), { score: 0, reasons: [] });
+
+  // Step 1 with only "No Limit" budget gives every hobby the same score, hides teaser, and does not put Logic & Puzzles on top
+  const noLimitDraft = { maxCost: "high" };
+  assert.equal(countAnsweredQuizSteps(noLimitDraft), 1);
+  assert.ok(countAnsweredQuizSteps(noLimitDraft) < TEASER_MIN_ANSWERS);
+  const scores = new Set(hobbies.map((h) => scoreHobbyForQuiz(h, noLimitDraft).score));
+  assert.equal(scores.size, 1, "No Limit alone should not secretly rank by hidden defaults");
+  const qBox = { innerHTML: "" };
+  renderQuizView(qBox, noLimitDraft, hobbies, state, { phase: "step", stepIndex: 0 });
+  assert.ok(!qBox.innerHTML.includes("quiz-teaser-bar"), "step 1 should hide teaser bar");
+  assert.ok(!qBox.innerHTML.includes("Compare Top 3"), "step 1 should hide Compare Top 3");
+  renderQuizView(qBox, noLimitDraft, hobbies, state, { phase: "results" });
+  const topName = qBox.innerHTML.match(/<h3 class="quiz-result-name">([^<]+)<\/h3>/)[1];
+  const topHobby = hobbies.find((h) => escapeHtml(h.name) === topName);
+  assert.ok(topHobby && topHobby.domain !== "Logic, Math & Computing" && topHobby.domain !== "Puzzles & Games", `expected non-Logic/Puzzles top pick on No Limit, got ${topHobby?.name} (${topHobby?.domain})`);
+
+  // 2. QUIZ_STEPS includes session and venue while keeping maxSetup and commitment
+  const fields = QUIZ_STEPS.map((s) => s.field);
+  for (const req of ["maxCost", "social", "settings", "venue", "maxSetup", "session", "commitment", "vibe", "dailyLife", "domains"]) {
+    assert.ok(fields.includes(req), `missing quiz step ${req}`);
+  }
+
+  // 3. Dealbreakers: Solo + Free + Indoors puts NO group hobby in top 10 (and keeps them visible at low score)
+  const sfiQuiz = { maxCost: "free", social: "solo", settings: ["indoors"] };
+  const sfiRanked = hobbies
+    .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, sfiQuiz) }))
+    .sort((a, b) => b.score - a.score);
+  assert.equal(sfiRanked.length, hobbies.length, "dealbreakers must not hide hobbies");
+  assert.ok(sfiRanked.slice(0, 10).every((r) => r.hobby.social !== "group"), "no group hobby should appear in top 10 for Solo + Free + Indoors");
+  const sampleGroup = hobbies.find((h) => h.social === "group" && h.cost === "free" && h.setting === "indoors") || hobbies.find((h) => h.social === "group");
+  assert.ok(scoreHobbyForQuiz(sampleGroup, sfiQuiz).score <= 25, `group hobby scored too high: ${scoreHobbyForQuiz(sampleGroup, sfiQuiz).score}`);
+
+  // Budget dealbreaker
+  const freeOnly = { maxCost: "free" };
+  const highCostHobby = hobbies.find((h) => h.cost === "high");
+  assert.ok(scoreHobbyForQuiz(highCostHobby, freeOnly).score === 0);
+  const lowCostHobby = hobbies.find((h) => h.cost === "low");
+  assert.ok(scoreHobbyForQuiz(lowCostHobby, { maxCost: "free", social: "solo" }).score <= 25);
+
+  // Hybrid hobby must not keep most setting points when Hybrid was not picked
+  const hybridHobby = { id: "t-hyb", domain: "Making, Fixing & Craft", cost: "free", setting: "hybrid", social: "solo", setup: "quick", session: "flexible", commitment: "zero", learningCurve: "easy", energy: "low", mentalLoad: "low", tags: [] };
+  const indoorHobby = { ...hybridHobby, id: "t-ind", setting: "indoors" };
+  assert.ok(scoreHobbyForQuiz(hybridHobby, { settings: ["indoors"] }).score <= 20, "hybrid should not keep most setting points when unpicked");
+  assert.equal(scoreHobbyForQuiz(indoorHobby, { settings: ["indoors"] }).score, 100);
+  assert.equal(scoreHobbyForQuiz(hybridHobby, { settings: ["indoors", "hybrid"] }).score, 100);
+
+  // 4. Venue & session questions
+  const bouldering = byId.get("bouldering");
+  const chess = byId.get("lichess");
+  assert.ok(scoreHobbyForQuiz(bouldering, { venue: "venue" }).score > scoreHobbyForQuiz(chess, { venue: "venue" }).score);
+  assert.ok(scoreHobbyForQuiz(chess, { venue: "home" }).score > scoreHobbyForQuiz(bouldering, { venue: "home" }).score);
+  assert.ok(scoreHobbyForQuiz(chess, { session: "flexible" }).score > scoreHobbyForQuiz(bouldering, { session: "flexible" }).score);
+
+  // 5. Tactile vibe list includes wood, textiles, wrenching
+  for (const tag of ["wood", "textiles", "wrenching"]) {
+    const tagged = { ...indoorHobby, id: `t-${tag}`, setting: "outdoors", tags: [tag] };
+    const plain = { ...indoorHobby, id: `t-plain-${tag}`, setting: "outdoors", tags: [] };
+    assert.ok(scoreHobbyForQuiz(tagged, { vibe: "tactile-hands" }).score > scoreHobbyForQuiz(plain, { vibe: "tactile-hands" }).score, `tactile-hands should boost #${tag}`);
+  }
+
+  // 6. Commitment symmetry + learningCurve bonus flips to steep for ongoing
+  const baseH = { id: "t-c", domain: "Puzzles & Games", cost: "free", setting: "indoors", social: "solo", setup: "quick", session: "flexible", learningCurve: "moderate", energy: "low", mentalLoad: "low", tags: [] };
+  const cNeutral = { ...baseH, learningCurve: undefined };
+  assert.equal(
+    scoreHobbyForQuiz({ ...cNeutral, commitment: "light" }, { commitment: "ongoing" }).score,
+    scoreHobbyForQuiz({ ...cNeutral, commitment: "ongoing" }, { commitment: "light" }).score,
+    "ongoing vs light should be symmetric"
+  );
+  assert.equal(
+    scoreHobbyForQuiz({ ...cNeutral, commitment: "zero" }, { commitment: "light" }).score,
+    scoreHobbyForQuiz({ ...cNeutral, commitment: "light" }, { commitment: "zero" }).score,
+    "light vs zero should be symmetric"
+  );
+  assert.equal(
+    scoreHobbyForQuiz({ ...cNeutral, commitment: "zero" }, { commitment: "ongoing" }).score,
+    scoreHobbyForQuiz({ ...cNeutral, commitment: "ongoing" }, { commitment: "zero" }).score,
+    "ongoing vs zero should be symmetric"
+  );
+  const cZero = { ...baseH, commitment: "zero" };
+  const cOngoing = { ...baseH, commitment: "ongoing" };
+  assert.ok(
+    scoreHobbyForQuiz({ ...cOngoing, learningCurve: "steep" }, { commitment: "ongoing" }).score
+    > scoreHobbyForQuiz({ ...cOngoing, learningCurve: "easy" }, { commitment: "ongoing" }).score,
+    "ongoing should reward steep learning curve"
+  );
+  assert.ok(
+    scoreHobbyForQuiz({ ...cZero, learningCurve: "easy" }, { commitment: "zero" }).score
+    > scoreHobbyForQuiz({ ...cZero, learningCurve: "steep" }, { commitment: "zero" }).score,
+    "zero commitment should reward easy learning curve"
+  );
+
+  // 7. Daily-life bonus capped (~+12 to +15), never outweighs budget (22)
+  const nonSkillFree = { ...baseH, cost: "free", dailyLife: false };
+  const skillModerate = { ...baseH, cost: "moderate", dailyLife: true };
+  const dailyQuiz = { maxCost: "free", dailyLife: "yes" };
+  assert.ok(scoreHobbyForQuiz(nonSkillFree, dailyQuiz).score > scoreHobbyForQuiz(skillModerate, dailyQuiz).score, "dailyLife bonus must not override budget");
+  const baseWithNoDaily = scoreHobbyForQuiz({ ...baseH, dailyLife: false }, { maxCost: "free", settings: ["indoors"], dailyLife: "yes" }).score;
+  const skillWithDaily = scoreHobbyForQuiz({ ...baseH, dailyLife: true }, { maxCost: "free", settings: ["indoors"], dailyLife: "yes" }).score;
+  assert.ok(skillWithDaily - baseWithNoDaily > 0 && skillWithDaily - baseWithNoDaily <= 25);
+
+  // 8. quizRejections: vibe does not bury the whole domain; setup and session are split
+  const knitting = byId.get("knitting");
+  const woodworking = byId.get("woodworking");
+  const crochet = byId.get("crochet-amigurumi");
+  const vibeRej = { knitting: { reason: "vibe", domain: knitting.domain, energy: knitting.energy, mentalLoad: knitting.mentalLoad, tags: knitting.tags } };
+  const allOn = { maxCost: "high", settings: ["on-screen", "indoors", "outdoors", "hybrid"] };
+  assert.equal(scoreHobbyForQuiz(woodworking, allOn, vibeRej).score, scoreHobbyForQuiz(woodworking, allOn).score, "rejecting Knitting must not penalise Woodworking");
+  assert.ok(scoreHobbyForQuiz(crochet, allOn, vibeRej).score < scoreHobbyForQuiz(crochet, allOn).score, "rejecting Knitting should penalise Crochet");
+
+  const quickLong = { ...baseH, setup: "quick", session: "half-day" };
+  const heavyFlex = { ...baseH, setup: "heavy", session: "flexible" };
+  assert.equal(scoreHobbyForQuiz(quickLong, allOn, { x: { reason: "setup", setup: "prep", session: "block" } }).score, scoreHobbyForQuiz(quickLong, allOn).score, "setup rejection must not hit long sessions");
+  assert.ok(scoreHobbyForQuiz(heavyFlex, allOn, { x: { reason: "setup", setup: "prep", session: "block" } }).score < scoreHobbyForQuiz(heavyFlex, allOn).score);
+  assert.equal(scoreHobbyForQuiz(heavyFlex, allOn, { x: { reason: "session", setup: "prep", session: "block" } }).score, scoreHobbyForQuiz(heavyFlex, allOn).score, "session rejection must not hit heavy setup");
+  assert.ok(scoreHobbyForQuiz(quickLong, allOn, { x: { reason: "session", setup: "prep", session: "block" } }).score < scoreHobbyForQuiz(quickLong, allOn).score);
+
+  // Backwards-compatible sanitizeState for legacy quiz & rejections
+  const legacySan = sanitizeState({
+    quiz: { maxSetup: 30, maxCost: "moderate", dailyLife: "yes", unknown: "x" },
+    quizRejections: {
+      old: { reason: "vibe", energy: "low", mentalLoad: "low", domain: "Making, Fixing & Craft" },
+      sess: { reason: "session", session: "block" },
+    },
+  });
+  assert.equal(legacySan.quiz.maxSetup, "heavy");
+  assert.equal(legacySan.quiz.maxCost, "moderate");
+  assert.equal(legacySan.quiz.dailyLife, "yes");
+  assert.equal(legacySan.quiz.session, undefined);
+  assert.equal(legacySan.quiz.venue, undefined);
+  assert.equal(legacySan.quizRejections.sess.reason, "session");
+  assert.equal(legacySan.quizRejections.old.tags, undefined);
+
+  // 9. Reason chips put distinctive reasons ahead of Free/Indoors/Quick setup
+  const reasonHobby = { ...baseH, dailyLife: true, domain: "Making, Fixing & Craft", session: "short", mentalLoad: "high" };
+  const reasonQuiz = { maxCost: "free", settings: ["indoors"], maxSetup: "quick", social: "solo", session: "short", vibe: "sharp-logic", domains: ["Making, Fixing & Craft"], dailyLife: "yes" };
+  const reasons = scoreHobbyForQuiz(reasonHobby, reasonQuiz).reasons;
+  assert.deepEqual(reasons, ["Daily-life skill", "30–60m", "Deep logic"]);
+  assert.ok(!reasons.includes("Free") && !reasons.includes("Indoors") && !reasons.includes("Quick setup"));
 });
 
 test("undo keeps later edits, imports are checked, offline and standalone are complete", () => {

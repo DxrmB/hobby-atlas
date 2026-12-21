@@ -208,6 +208,7 @@ function rejectQuizHobby(hobbyId, reason) {
         energy: h?.energy,
         mentalLoad: h?.mentalLoad,
         domain: h?.domain,
+        tags: Array.isArray(h?.tags) ? h.tags.slice(0, 12) : [],
       };
     },
     { toast: reason === "none" ? `Hidden "${name}"` : `Re-ranked away from "${reasonLabel}"` }
@@ -928,6 +929,7 @@ function wireEvents() {
 
   document.getElementById("quiz-banner").addEventListener("click", (e) => {
     if (e.target.closest("[data-start-quiz]") || e.target.closest("[data-retake-quiz]")) {
+      quizDraft = {};
       quizUi = { phase: "step", stepIndex: 0 };
       switchView("quiz");
       return;
@@ -1213,7 +1215,7 @@ function wireEvents() {
       quizUi = { phase: "results", stepIndex: quizUi.stepIndex || 0 };
       renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
-    if (e.target.closest("[data-quiz-retake]")) { quizUi = { phase: "step", stepIndex: 0 }; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "step", stepIndex: 0 }; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const starBtn = e.target.closest("[data-quiz-star]");
     if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.quizStar, "Shortlisted", "Removed from shortlist"); return; }
     const rejReasonBtn = e.target.closest("[data-quiz-reject-reason]");
