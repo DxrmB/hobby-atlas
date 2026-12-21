@@ -329,21 +329,63 @@ function maxSessionRankFromOpt(maxTime) {
   return 4;
 }
 
+export const SIMILARITY_MIN_SCORE = 10;
+export const SIMILARITY_MAX_RESULTS = 24;
+
+export function matchesSettingFilter(hobby, setting) {
+  if (!setting || setting === "all") return true;
+  return hobby?.setting === setting;
+}
+
+function getEffectiveRatings(state) {
+  const effective = new Map();
+  const sessRatings = new Map();
+  for (const s of state?.sessions || []) {
+    const r = Number(s?.rating);
+    if (s?.hobbyId && Number.isInteger(r) && r >= 1 && r <= 5) {
+      if (!sessRatings.has(s.hobbyId)) sessRatings.set(s.hobbyId, []);
+      sessRatings.get(s.hobbyId).push(r);
+    }
+  }
+  for (const [id, list] of sessRatings) {
+    effective.set(id, list.reduce((sum, r) => sum + r, 0) / list.length);
+  }
+  for (const [id, r] of Object.entries(state?.ratings || {})) {
+    const n = Number(r);
+    if (id && Number.isInteger(n) && n >= 1 && n <= 5) {
+      effective.set(id, n);
+    }
+  }
+  return effective;
+}
+
 export function pickContextHobby(allHobbies, state, filters, opts = {}) {
   const maxSessionRank = maxSessionRankFromOpt(opts.maxTime);
   const energy = opts.energy || "all";
   const setting = opts.setting || "all";
   const freeOnly = Boolean(opts.freeOnly);
-  const preferStack = opts.preferStack !== false;
-  const excludeId = opts.excludeId || null;
+  const atHome = Boolean(opts.atHome);
+  const mode = opts.mode === "bench" || opts.mode === "surprise" ? opts.mode : null;
+  const preferStack = opts.preferStack === true;
   const dismissed = new Set(state?.dismissed || []);
+  const triedSet = new Set(state?.tried || []);
   const stackIds = new Set([...(state?.active || []), ...(state?.shortlisted || [])]);
+  const effectiveRatings = getEffectiveRatings(state);
+
+  const rawRecent = [
+    ...(opts.excludeId ? [opts.excludeId] : []),
+    ...(Array.isArray(opts.recentIds) ? opts.recentIds : (opts.recentIds instanceof Set ? [...opts.recentIds] : (Array.isArray(state?.recentPicks) ? state.recentPicks : []))),
+  ];
+  const recentList = [...new Set(rawRecent.filter((id) => typeof id === "string" && id))];
 
   const fits = (h) => {
     if (dismissed.has(h.id)) return false;
+    const effRating = effectiveRatings.get(h.id);
+    if (effRating !== undefined && effRating <= 2) return false;
+    if (atHome && h.location?.required) return false;
     if (freeOnly && h.cost !== "free") return false;
     if (energy !== "all" && h.energy !== energy) return false;
-    if (setting !== "all" && h.setting !== setting && !(setting === "indoors" && h.setting === "hybrid")) return false;
+    if (!matchesSettingFilter(h, setting)) return false;
     const hSessRank = SESSION_ORDER[h.session] ?? 0;
     const hSetupRank = SETUP_ORDER[h.setup] ?? 0;
     if (hSessRank > maxSessionRank) return false;
@@ -354,40 +396,81 @@ export function pickContextHobby(allHobbies, state, filters, opts = {}) {
 
   let pool = [];
   let source = "catalog";
-  if (preferStack && stackIds.size > 0) {
-    const stackPool = (allHobbies || []).filter((h) => stackIds.has(h.id) && fits(h));
-    if (stackPool.length > 0) {
-      pool = stackPool;
-      source = "stack";
-    }
-  }
-  if (pool.length === 0) {
-    const filteredPool = filterAndSortHobbies(allHobbies || [], state, filters || {}).map((it) => it.hobby).filter(fits);
+  if (mode === "bench") {
+    pool = (allHobbies || []).filter((h) => stackIds.has(h.id) && fits(h));
+    source = "stack";
+  } else if (mode === "surprise") {
+    const isUntried = (h) => !triedSet.has(h.id) && !stackIds.has(h.id) && fits(h);
+    const filteredPool = filterAndSortHobbies(allHobbies || [], state, filters || {}).map((it) => it.hobby).filter(isUntried);
     if (filteredPool.length > 0) {
       pool = filteredPool;
       source = "filtered";
+    } else {
+      pool = (allHobbies || []).filter(isUntried);
+      source = "catalog";
+    }
+  } else {
+    if (preferStack && stackIds.size > 0) {
+      const stackPool = (allHobbies || []).filter((h) => stackIds.has(h.id) && fits(h));
+      if (stackPool.length > 0) {
+        pool = stackPool;
+        source = "stack";
+      }
+    }
+    if (pool.length === 0) {
+      const filteredPool = filterAndSortHobbies(allHobbies || [], state, filters || {}).map((it) => it.hobby).filter(fits);
+      if (filteredPool.length > 0) {
+        pool = filteredPool;
+        source = "filtered";
+      }
+    }
+    if (pool.length === 0) {
+      pool = (allHobbies || []).filter(fits);
+      source = "catalog";
     }
   }
-  if (pool.length === 0) {
-    pool = (allHobbies || []).filter(fits);
-    source = "catalog";
-  }
+
   if (pool.length === 0) return { hobby: null, source, poolSize: 0 };
-  const candidates = pool.length > 1 && excludeId ? pool.filter((h) => h.id !== excludeId) : pool;
-  const choice = candidates[Math.floor(Math.random() * candidates.length)];
+  const recentSet = new Set(recentList);
+  const fresh = pool.filter((h) => !recentSet.has(h.id));
+  let choice;
+  if (fresh.length > 0) {
+    choice = fresh[Math.floor(Math.random() * fresh.length)];
+  } else if (pool.length > 1) {
+    let bestIdx = -1;
+    let leastRecent = [];
+    for (const h of pool) {
+      const idx = recentList.indexOf(h.id);
+      if (idx > bestIdx) { bestIdx = idx; leastRecent = [h]; }
+      else if (idx === bestIdx) leastRecent.push(h);
+    }
+    choice = leastRecent[Math.floor(Math.random() * leastRecent.length)];
+  } else {
+    choice = pool[0];
+  }
   return { hobby: choice, source, poolSize: pool.length };
 }
 
 export function computeAffinityMap(allHobbies, state, interestsData = null) {
   const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
   const dismissedSet = new Set(state.dismissed || []);
-  const seedIds = new Set([
-    ...(state.active || []),
-    ...(state.shortlisted || []),
-    ...Object.entries(state.ratings || {}).filter(([, r]) => r >= 4).map(([id]) => id),
-    ...(state.sessions || []).map((s) => s.hobbyId),
-  ]);
+  const activeSet = new Set(state.active || []);
+  const shortlistedSet = new Set(state.shortlisted || []);
+  const effectiveRatings = getEffectiveRatings(state);
+
+  const seedIds = new Set();
+  const negativeIds = new Set();
+  for (const [id, r] of effectiveRatings) {
+    if (!hobbyById.has(id)) continue;
+    if (r >= 4) seedIds.add(id);
+    else if (r <= 2) negativeIds.add(id);
+  }
+  for (const id of [...activeSet, ...shortlistedSet]) {
+    if (hobbyById.has(id) && !effectiveRatings.has(id)) seedIds.add(id);
+  }
+
   const seeds = [...seedIds].map((id) => hobbyById.get(id)).filter(Boolean);
+  const negSeeds = [...negativeIds].map((id) => hobbyById.get(id)).filter(Boolean);
 
   const interestBoosts = new Map();
   const followingSet = new Set(state.interests?.following || []);
@@ -410,7 +493,8 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
 
   const domainWeights = new Map(), tagWeights = new Map(), directRelated = new Map();
   for (const s of seeds) {
-    const ratingBoost = state.ratings?.[s.id] ? state.ratings[s.id] / 3 : 1;
+    const rating = effectiveRatings.get(s.id);
+    const ratingBoost = rating ? rating / 3 : 1;
     domainWeights.set(s.domain, (domainWeights.get(s.domain) || 0) + 1.5 * ratingBoost);
     for (const t of s.tags || []) tagWeights.set(t, (tagWeights.get(t) || 0) + 1.2 * ratingBoost);
     for (const relId of s.related || []) {
@@ -419,9 +503,20 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
     }
   }
 
+  const negDomainWeights = new Map(), negTagWeights = new Map(), negDirectWeights = new Map();
+  for (const n of negSeeds) {
+    const rating = effectiveRatings.get(n.id);
+    const negBoost = (3 - rating) * 0.75; // 2 stars -> 0.75, 1 star -> 1.5
+    negDomainWeights.set(n.domain, (negDomainWeights.get(n.domain) || 0) + 0.4 * negBoost);
+    for (const t of n.tags || []) negTagWeights.set(t, (negTagWeights.get(t) || 0) + 1.2 * negBoost);
+    for (const relId of n.related || []) {
+      negDirectWeights.set(relId, (negDirectWeights.get(relId) || 0) + 6 * negBoost);
+    }
+  }
+
   const scores = new Map();
   for (const h of allHobbies) {
-    if (seedIds.has(h.id) || dismissedSet.has(h.id)) continue;
+    if (seedIds.has(h.id) || negativeIds.has(h.id) || dismissedSet.has(h.id) || activeSet.has(h.id) || shortlistedSet.has(h.id)) continue;
     let sim = 0;
     const sources = directRelated.get(h.id) || [];
     if (sources.length > 0) sim += 8 * sources.length;
@@ -432,7 +527,11 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
     for (const t of h.tags || []) {
       const w = tagWeights.get(t) || 0;
       if (w > 0) { sim += w * 1.6; matchedTags.push(t); }
+      const nw = negTagWeights.get(t) || 0;
+      if (nw > 0) sim -= nw * 1.6;
     }
+    sim -= negDirectWeights.get(h.id) || 0;
+    sim -= (negDomainWeights.get(h.domain) || 0) * 1.4;
     if (sim > 0) {
       const reason = sources.length > 0 ? `Related to ${sources.slice(0, 2).join(" & ")}`
         : intBoost ? `From interest: ${intBoost.names.join(" & ")}`
@@ -444,13 +543,26 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
   return scores;
 }
 
-export function computeSimilarityMap(target, allHobbies) {
+export function computeSimilarityMap(target, allHobbies, opts = {}) {
   if (!target) return new Map();
+  const minScore = opts.minScore ?? SIMILARITY_MIN_SCORE;
+  const limit = opts.limit ?? SIMILARITY_MAX_RESULTS;
   const targetTags = new Set(target.tags || []);
   const directRelated = new Set(target.related || []);
-  const out = new Map();
+  const catalog = Array.isArray(allHobbies) ? allHobbies : [];
+  const totalCount = Math.max(catalog.length, 1);
+  const logN = Math.log(Math.max(totalCount, 2));
+  const tagDf = new Map();
+  for (const h of catalog) {
+    for (const t of new Set(h.tags || [])) tagDf.set(t, (tagDf.get(t) || 0) + 1);
+  }
+  const tagWeight = (tag) => {
+    const df = Math.min(tagDf.get(tag) || 1, totalCount);
+    return 1.2 + 4.0 * Math.pow(1 - Math.log(df) / logN, 2);
+  };
 
-  for (const h of allHobbies) {
+  const candidates = [];
+  for (const h of catalog) {
     if (h.id === target.id) continue;
     let sim = 0;
     const parts = [];
@@ -461,18 +573,39 @@ export function computeSimilarityMap(target, allHobbies) {
     if (h.domain === target.domain) {
       sim += 4;
     }
-    const sharedTags = (h.tags || []).filter((t) => targetTags.has(t));
+    const sharedTags = [...new Set(h.tags || [])].filter((t) => targetTags.has(t));
     if (sharedTags.length) {
-      sim += sharedTags.length * 3.2;
-      parts.push(sharedTags.slice(0, 2).map((t) => `#${t}`).join(" "));
+      const weighted = sharedTags.map((t) => ({ t, w: tagWeight(t) })).sort((a, b) => b.w - a.w || a.t.localeCompare(b.t));
+      for (const item of weighted) sim += item.w;
+      parts.push(weighted.slice(0, 2).map((x) => `#${x.t}`).join(" "));
     }
-    if (h.setting === target.setting) sim += 1.5;
-    if (h.mentalLoad === target.mentalLoad) sim += 1;
-    if (h.energy === target.energy) sim += 1;
-    if (sim > 0) {
+    if (h.setting && h.setting === target.setting) sim += 1.5;
+    if (h.mentalLoad && h.mentalLoad === target.mentalLoad) sim += 1;
+    if (h.energy && h.energy === target.energy) sim += 1;
+    if (Object.hasOwn(COST_ORDER, h.cost) && Object.hasOwn(COST_ORDER, target.cost)) {
+      const cd = Math.abs(COST_ORDER[h.cost] - COST_ORDER[target.cost]);
+      if (cd === 0) sim += 1.2;
+      else if (cd === 1) sim += 0.4;
+    }
+    if (h.social && target.social) {
+      if (h.social === target.social) sim += 1.2;
+      else if (h.social === "either" || target.social === "either") sim += 0.5;
+    }
+    if (Object.hasOwn(SESSION_ORDER, h.session) && Object.hasOwn(SESSION_ORDER, target.session)) {
+      const sd = Math.abs(SESSION_ORDER[h.session] - SESSION_ORDER[target.session]);
+      if (sd === 0) sim += 1.2;
+      else if (sd === 1) sim += 0.5;
+    }
+    if (sim > 0 && sim >= minScore) {
       const reason = parts.length ? `${parts.join(" · ")}` : h.domain;
-      out.set(h.id, { sim, reason });
+      candidates.push({ id: h.id, sim, reason });
     }
+  }
+
+  candidates.sort((a, b) => b.sim - a.sim || a.id.localeCompare(b.id));
+  const out = new Map();
+  for (const item of candidates.slice(0, limit)) {
+    out.set(item.id, { sim: item.sim, reason: item.reason });
   }
   return out;
 }
@@ -544,7 +677,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (filters.status === "untried" && (isTried || isDismissed)) continue;
 
     if (filters.domain !== "all" && h.domain !== filters.domain) continue;
-    if (filters.setting !== "all" && h.setting !== filters.setting) continue;
+    if (!matchesSettingFilter(h, filters.setting)) continue;
     if (filters.cost === "free" && h.cost !== "free") continue;
     if (filters.cost === "low-or-free" && !["free", "low"].includes(h.cost)) continue;
     if (filters.cost === "moderate-or-less" && h.cost === "high") continue;

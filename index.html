@@ -306,6 +306,10 @@
   <dialog id="picker-modal" class="modal">
     <div class="modal-head"><h2>Pick for Me</h2><button class="icon-btn" data-close="picker-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
+      <div class="segmented picker-mode-row" role="group" aria-label="Pick source">
+        <button id="picker-mode-bench" class="seg-btn" type="button" data-picker-mode="bench" aria-pressed="false">From my bench</button>
+        <button id="picker-mode-surprise" class="seg-btn active" type="button" data-picker-mode="surprise" aria-pressed="true">Surprise me (untried)</button>
+      </div>
       <div class="form-grid-2">
         <label class="field">Available time
           <select id="picker-time">
@@ -329,10 +333,11 @@
             <option value="on-screen">On-screen</option>
             <option value="indoors">Indoors (offline)</option>
             <option value="outdoors">Outdoors</option>
+            <option value="hybrid">Hybrid</option>
           </select>
         </label>
         <div class="picker-checks">
-          <label class="picker-check"><input id="picker-prefer-stack" type="checkbox" checked /> Prefer my Bench</label>
+          <label class="picker-check"><input id="picker-at-home" type="checkbox" /> I'm at home</label>
           <label class="picker-check"><input id="picker-free-only" type="checkbox" /> Free only (€0)</label>
         </div>
       </div>
