@@ -44,6 +44,7 @@ THREE_LEVEL_DOMAINS = {
 }
 RESOURCE_LEVELS = ("start", "further", "advanced")
 NOT_A_GUIDE = re.compile(r"^https?://([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)/", re.I)
+EUR_RANGE_RE = re.compile(r"^€([\d,]+)(?:–([\d,]+)\+?)?$")
 VALID_SETTINGS = {"on-screen", "indoors", "outdoors", "hybrid"}
 VALID_SOCIAL = {"solo", "either", "group"}
 VALID_COSTS = {"free", "low", "moderate", "high"}
@@ -64,6 +65,24 @@ def load_valid_icons() -> set[str]:
     if not match:
         return set()
     return set(re.findall(r'^\s*["\']([a-z0-9-]+)["\']\s*:', match.group(1), flags=re.MULTILINE))
+
+def parse_eur_range(value: str) -> tuple[int, int] | None:
+    m = EUR_RANGE_RE.fullmatch(value.strip())
+    if not m:
+        return None
+    lo = int(m.group(1).replace(",", ""))
+    hi = int(m.group(2).replace(",", "")) if m.group(2) else lo
+    return lo, hi
+
+def derive_cost_tier(s_min: int, s_max: int, m_min: int, m_max: int) -> str:
+    if s_min == 0 and s_max == 0 and m_min == 0 and m_max == 0:
+        return "free"
+    base = max(s_min, m_min)
+    if base < 30:
+        return "low"
+    if base < 150:
+        return "moderate"
+    return "high"
 
 def main():
     items = json.loads(DATA.read_text(encoding="utf-8"))
@@ -140,10 +159,40 @@ def main():
             errors.append(f"{hid}: {h['domain']} hobbies need a beginner guide")
         if "dailyLife" in h and h["dailyLife"] is not True:
             errors.append(f"{hid}: dailyLife must be true or omitted")
-        if "costBreakdown" in h:
+        if "costBreakdown" not in h or not isinstance(h["costBreakdown"], dict):
+            errors.append(f"{hid}: missing costBreakdown object")
+        else:
             cb = h["costBreakdown"]
-            if not isinstance(cb, dict) or not str(cb.get("startup", "")).strip() or not str(cb.get("monthly", "")).strip():
+            startup_str = str(cb.get("startup", "")).strip()
+            monthly_str = str(cb.get("monthly", "")).strip()
+            if not startup_str or not monthly_str:
                 errors.append(f"{hid}: costBreakdown needs non-empty startup and monthly strings")
+            nums = {}
+            for key in ("startupEurMin", "startupEurMax", "monthlyEurMin", "monthlyEurMax"):
+                val = cb.get(key)
+                if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+                    errors.append(f"{hid}: costBreakdown.{key} must be a non-negative integer (got {val!r})")
+                else:
+                    nums[key] = val
+            if len(nums) == 4:
+                s_min, s_max = nums["startupEurMin"], nums["startupEurMax"]
+                m_min, m_max = nums["monthlyEurMin"], nums["monthlyEurMax"]
+                if s_max < s_min:
+                    errors.append(f"{hid}: costBreakdown.startupEurMax ({s_max}) < startupEurMin ({s_min})")
+                if m_max < m_min:
+                    errors.append(f"{hid}: costBreakdown.monthlyEurMax ({m_max}) < monthlyEurMin ({m_min})")
+                parsed_startup = parse_eur_range(startup_str)
+                if parsed_startup is not None and parsed_startup != (s_min, s_max):
+                    errors.append(f"{hid}: costBreakdown startup '{startup_str}' does not match ({s_min}, {s_max})")
+                parsed_monthly = parse_eur_range(monthly_str)
+                if parsed_monthly is not None and parsed_monthly != (m_min, m_max):
+                    errors.append(f"{hid}: costBreakdown monthly '{monthly_str}' does not match ({m_min}, {m_max})")
+                expected_cost = derive_cost_tier(s_min, s_max, m_min, m_max)
+                if h.get("cost") != expected_cost:
+                    errors.append(
+                        f"{hid}: cost '{h.get('cost')}' does not match derived tier '{expected_cost}' "
+                        f"(startup {s_min}–{s_max}, monthly {m_min}–{m_max})"
+                    )
         if "gearTiers" in h:
             gt = h["gearTiers"]
             if not isinstance(gt, dict):
