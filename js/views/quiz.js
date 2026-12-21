@@ -2,19 +2,11 @@ import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
   LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, escapeHtml,
 } from "../utils.js";
+import { sanitizeQuiz } from "../state.js";
 import { scoreHobbyForQuiz, spreadByDomain } from "../engine.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
-const DEFAULT_QUIZ = {
-  maxCost: "free",
-  settings: ["on-screen", "indoors", "outdoors"],
-  maxSetup: "quick",
-  commitment: "zero",
-  vibe: "sharp-logic",
-  social: "solo",
-  dailyLife: "any",
-  domains: [],
-};
+export const TEASER_MIN_ANSWERS = 3;
 
 export const QUIZ_STEPS = [
   {
@@ -22,7 +14,7 @@ export const QUIZ_STEPS = [
     type: "single",
     shortLabel: "Budget",
     question: "What’s your starting budget?",
-    subtitle: "Choose what fits right now — you can always broaden it later.",
+    subtitle: "Over-budget hobbies drop far down the list — nothing gets hidden.",
     options: [
       { val: "free", label: "Strictly Free", sub: "Use what you own", icon: "wallet" },
       { val: "low", label: "Low (<€30)", sub: "Small starter items", icon: "coins" },
@@ -31,11 +23,23 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    field: "social",
+    type: "single",
+    shortLabel: "Social",
+    question: "Solo or with others?",
+    subtitle: "A mismatch drops far down the list — hobbies marked Either fit both.",
+    options: [
+      { val: "solo", label: "Solo", sub: "Independent focus", icon: "user" },
+      { val: "group", label: "Social / Group", sub: "Shared with others", icon: "users" },
+      { val: "any", label: "Either", sub: "No preference", icon: "globe" },
+    ],
+  },
+  {
     field: "settings",
     type: "multi",
     shortLabel: "Setting",
     question: "Where would you like to do it?",
-    subtitle: "Pick as many as you like.",
+    subtitle: "Pick as many as you like. Unpicked settings drop far down the list.",
     options: [
       { val: "on-screen", label: "On-Screen", sub: "Browser, PC, or phone", icon: "terminal" },
       { val: "indoors", label: "Indoors Offline", sub: "Away from screens", icon: "home" },
@@ -44,11 +48,23 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    field: "venue",
+    type: "single",
+    shortLabel: "Venue",
+    question: "Stay home or go to a venue?",
+    subtitle: "Uses whether a hobby needs a gym, studio, club, or dedicated site.",
+    options: [
+      { val: "home", label: "Stay home", sub: "No special venue needed", icon: "home" },
+      { val: "venue", label: "Go to a venue", sub: "Gym, studio, club, or site", icon: "map-pin" },
+      { val: "any", label: "Either", sub: "Home or out & about", icon: "globe" },
+    ],
+  },
+  {
     field: "maxSetup",
     type: "single",
     shortLabel: "Setup",
     question: "How much setup are you up for?",
-    subtitle: "Choose what fits right now before a typical session.",
+    subtitle: "Before a typical session starts.",
     options: [
       { val: "quick", label: "Quick (<10m)", sub: "Jump right in", icon: "zap" },
       { val: "prep", label: "Some Prep (10–30m)", sub: "Getting tools out", icon: "timer" },
@@ -57,11 +73,24 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    field: "session",
+    type: "single",
+    shortLabel: "Session",
+    question: "How long per session?",
+    subtitle: "Pick the longest block you usually want to spend at once.",
+    options: [
+      { val: "flexible", label: "Drop-in (<30m)", sub: "Pick up briefly", icon: "zap" },
+      { val: "short", label: "Up to 1 hr", sub: "30–60 min sessions", icon: "timer" },
+      { val: "block", label: "1–3 hours", sub: "Focused block", icon: "clock" },
+      { val: "any", label: "Any length", sub: "Half-day & full-day too", icon: "compass" },
+    ],
+  },
+  {
     field: "commitment",
     type: "single",
     shortLabel: "Commitment",
     question: "What kind of commitment feels good?",
-    subtitle: "Choose what fits right now — casual drop-in or a longer arc.",
+    subtitle: "Casual drop-in or a deeper ongoing arc.",
     options: [
       { val: "zero", label: "Zero", sub: "Pick up & stop anytime", icon: "feather" },
       { val: "light", label: "Light Routine", sub: "Occasional practice", icon: "clock" },
@@ -74,7 +103,7 @@ export const QUIZ_STEPS = [
     type: "single",
     shortLabel: "Activity",
     question: "What kind of energy are you after?",
-    subtitle: "Choose what fits right now.",
+    subtitle: "Pick the feel that sounds best right now.",
     options: [
       { val: "sharp-logic", label: "Logic & Puzzles", sub: "Strategy and systems", icon: "brain" },
       { val: "chill-unwind", label: "Calm & Low-Strain", sub: "Easy wind-down", icon: "wind" },
@@ -84,23 +113,11 @@ export const QUIZ_STEPS = [
     ],
   },
   {
-    field: "social",
-    type: "single",
-    shortLabel: "Social",
-    question: "Solo or with others?",
-    subtitle: "Choose what fits right now.",
-    options: [
-      { val: "solo", label: "Solo", sub: "Independent focus", icon: "user" },
-      { val: "group", label: "Social / Group", sub: "Shared with others", icon: "users" },
-      { val: "any", label: "Either", sub: "No preference", icon: "globe" },
-    ],
-  },
-  {
     field: "dailyLife",
     type: "single",
     shortLabel: "Daily life",
     question: "Do you want your hobby to be practical in daily life?",
-    subtitle: "Yes ranks daily-life skills higher — nothing gets hidden.",
+    subtitle: "Yes gives daily-life skills a modest boost — nothing gets hidden.",
     options: [
       { val: "yes", label: "Yes", sub: "Skills you’ll use anyway", icon: "wrench" },
       { val: "any", label: "Don’t mind", sub: "No preference", icon: "globe" },
@@ -124,7 +141,21 @@ export const QUIZ_STEPS = [
 ];
 
 export function getQuizDraft(state) {
-  return structuredClone({ ...DEFAULT_QUIZ, ...state?.quiz });
+  return sanitizeQuiz(state?.quiz) || {};
+}
+
+export function countAnsweredQuizSteps(draft) {
+  if (!draft || typeof draft !== "object") return 0;
+  let n = 0;
+  for (const step of QUIZ_STEPS) {
+    const val = draft[step.field];
+    if (step.type === "multi") {
+      if (Array.isArray(val) && val.length > 0) n += 1;
+    } else if (val !== undefined && val !== null && val !== "") {
+      n += 1;
+    }
+  }
+  return n;
 }
 
 function rankHobbies(allHobbies, draft, state) {
@@ -133,16 +164,22 @@ function rankHobbies(allHobbies, draft, state) {
   const ranked = (allHobbies || [])
     .filter((h) => !dismissed.has(h.id))
     .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
-    .sort((a, b) => b.score - a.score || (SETUP_ORDER[a.hobby.setup] ?? 9) - (SETUP_ORDER[b.hobby.setup] ?? 9));
+    .sort((a, b) =>
+      b.score - a.score
+      || (SETUP_ORDER[a.hobby.setup] ?? 9) - (SETUP_ORDER[b.hobby.setup] ?? 9)
+      || a.hobby.name.localeCompare(b.hobby.name)
+    );
   return spreadByDomain(ranked, (p) => p.score, (p) => p.hobby.domain);
 }
 
 function formatStepSummary(step, draft) {
   if (step.type === "single") {
-    const match = step.options.find((o) => String(o.val) === String(draft[step.field]));
+    const val = draft?.[step.field];
+    if (val === undefined || val === null || val === "") return "Any";
+    const match = step.options.find((o) => String(o.val) === String(val));
     return match ? match.label : "Any";
   }
-  const selected = Array.isArray(draft[step.field]) ? draft[step.field] : [];
+  const selected = Array.isArray(draft?.[step.field]) ? draft[step.field] : [];
   if (selected.length === 0) return step.optional ? "Any domain" : "Any";
   const labels = selected.map((v) => step.options.find((o) => o.val === v)?.label || v);
   if (labels.length <= 2) return labels.join(", ");
@@ -150,13 +187,14 @@ function formatStepSummary(step, draft) {
   return `${labels.length} selected`;
 }
 
-function renderStepView(step, stepIndex, draft, ranked, topThreeIds) {
+function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCount) {
   const totalSteps = QUIZ_STEPS.length;
   const pct = Math.round(((stepIndex + 1) / totalSteps) * 100);
   const strongCount = ranked.filter((p) => p.score >= 70).length;
   const topPick = ranked[0] || null;
   const isFirst = stepIndex === 0;
   const isLast = stepIndex === totalSteps - 1;
+  const showTeaser = answeredCount >= TEASER_MIN_ANSWERS && ranked.length > 0;
 
   const dotsHtml = QUIZ_STEPS.map((s, i) => {
     const cls = i === stepIndex ? "is-active" : (i < stepIndex ? "is-done" : "");
@@ -164,9 +202,10 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds) {
   }).join("");
 
   const optionsHtml = step.options.map((o) => {
+    const rawVal = draft?.[step.field];
     const isSelected = step.type === "multi"
-      ? (Array.isArray(draft[step.field]) && draft[step.field].includes(o.val))
-      : String(draft[step.field]) === String(o.val);
+      ? (Array.isArray(rawVal) && rawVal.includes(o.val))
+      : (rawVal !== undefined && rawVal !== null && String(rawVal) === String(o.val));
     const dataAttr = step.type === "multi"
       ? `data-quiz-multi="${escapeHtml(step.field)}"`
       : `data-quiz-single="${escapeHtml(step.field)}"`;
@@ -182,9 +221,15 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds) {
       </button>`;
   }).join("");
 
-  const teaserText = topPick
-    ? `${strongCount > 0 ? `${strongCount} strong ${strongCount === 1 ? "match" : "matches"} so far` : `${ranked.length} hobbies ranked`} — Top pick: <strong>${escapeHtml(topPick.hobby.name)}</strong> <span class="tabular">(${topPick.score}%)</span>`
-    : "No remaining hobbies to match.";
+  const teaserHtml = showTeaser
+    ? `
+      <div class="quiz-teaser-bar">
+        <p class="quiz-teaser-copy">${topPick
+          ? `${strongCount > 0 ? `${strongCount} strong ${strongCount === 1 ? "match" : "matches"} so far` : `${ranked.length} hobbies ranked`} — Top pick: <strong>${escapeHtml(topPick.hobby.name)}</strong> <span class="tabular">(${topPick.score}%)</span>`
+          : "No remaining hobbies to match."}</p>
+        <button type="button" class="btn btn-ghost btn-sm quiz-teaser-compare" data-quiz-compare-top="1" data-top-ids="${escapeHtml(topThreeIds)}"${ranked.length < 2 ? " disabled" : ""}>Compare Top 3</button>
+      </div>`
+    : "";
 
   const nextBtnHtml = isLast
     ? `<button type="button" class="btn btn-solid quiz-nav-next" data-quiz-show-results="1">See My Matches →</button>`
@@ -215,10 +260,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds) {
         </div>
       </section>
 
-      <div class="quiz-teaser-bar">
-        <p class="quiz-teaser-copy">${teaserText}</p>
-        <button type="button" class="btn btn-ghost btn-sm quiz-teaser-compare" data-quiz-compare-top="1" data-top-ids="${escapeHtml(topThreeIds)}"${ranked.length < 2 ? " disabled" : ""}>Compare Top 3</button>
-      </div>
+      ${teaserHtml}
 
       <footer class="quiz-stage-nav">
         <button type="button" class="btn btn-ghost quiz-nav-back" data-quiz-prev="1"${isFirst ? " disabled" : ""}>← Back</button>
@@ -292,6 +334,7 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
             <div class="quiz-reject-chips">
               <button type="button" class="chip" data-quiz-reject-reason="cost" data-hobby-id="${escapeHtml(h.id)}">Too pricey</button>
               <button type="button" class="chip" data-quiz-reject-reason="setup" data-hobby-id="${escapeHtml(h.id)}">Too much setup</button>
+              <button type="button" class="chip" data-quiz-reject-reason="session" data-hobby-id="${escapeHtml(h.id)}">Sessions too long</button>
               <button type="button" class="chip" data-quiz-reject-reason="vibe" data-hobby-id="${escapeHtml(h.id)}">Wrong vibe</button>
               <button type="button" class="chip" data-quiz-reject-reason="setting" data-hobby-id="${escapeHtml(h.id)}">Not my setting</button>
               <button type="button" class="chip" data-quiz-reject-reason="none" data-hobby-id="${escapeHtml(h.id)}">Just hide</button>
@@ -381,10 +424,11 @@ export function renderQuizView(container, draft, allHobbies, state, ui = {}) {
   const rawStep = Number.isInteger(ui?.stepIndex) ? ui.stepIndex : 0;
   const stepIndex = Math.max(0, Math.min(QUIZ_STEPS.length - 1, rawStep));
 
+  const answeredCount = countAnsweredQuizSteps(draft);
   const ranked = rankHobbies(allHobbies, draft, state);
   const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
 
   container.innerHTML = phase === "results"
     ? renderResultsView(draft, ranked, topThreeIds, state, ui)
-    : renderStepView(QUIZ_STEPS[stepIndex], stepIndex, draft, ranked, topThreeIds);
+    : renderStepView(QUIZ_STEPS[stepIndex], stepIndex, draft, ranked, topThreeIds, answeredCount);
 }

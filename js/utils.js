@@ -38,7 +38,8 @@ export const CEILING_LABELS = { casual: "Casual", deep: "Deep", infinite: "Infin
 export const SETTING_LABELS = { "on-screen": "On-screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Hybrid" };
 export const QUIZ_REJECTION_REASONS = {
   cost: "Too pricey",
-  setup: "Too much setup/time",
+  setup: "Too much setup",
+  session: "Sessions too long",
   vibe: "Wrong energy/vibe",
   setting: "Not my setting",
   none: "Just not interested",

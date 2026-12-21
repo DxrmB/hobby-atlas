@@ -6,6 +6,42 @@ const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-d
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
 const VALID_LEVELS = new Set(["low", "medium", "high"]);
 const VALID_LOCATION_MODES = new Set(["all", "anywhere", "venue", "has-nearby"]);
+const VALID_QUIZ_COST = new Set(["free", "low", "moderate", "high"]);
+const VALID_QUIZ_SETTINGS = new Set(["on-screen", "indoors", "outdoors", "hybrid"]);
+const VALID_QUIZ_SETUP = new Set(["quick", "prep", "heavy", "any"]);
+const VALID_QUIZ_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day", "any"]);
+const VALID_QUIZ_VENUE = new Set(["home", "venue", "any"]);
+const VALID_QUIZ_COMMITMENT = new Set(["zero", "light", "ongoing", "any"]);
+const VALID_QUIZ_VIBE = new Set(["sharp-logic", "chill-unwind", "tactile-hands", "active-body", "any"]);
+const VALID_QUIZ_SOCIAL = new Set(["solo", "group", "any"]);
+const VALID_QUIZ_DAILY = new Set(["yes", "any"]);
+
+export function sanitizeQuiz(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const out = {};
+  if (VALID_QUIZ_COST.has(raw.maxCost)) out.maxCost = raw.maxCost;
+  if (Array.isArray(raw.settings)) {
+    const valid = [...new Set(raw.settings.filter((s) => VALID_QUIZ_SETTINGS.has(s)))];
+    if (valid.length > 0) out.settings = valid;
+  }
+  if (VALID_QUIZ_SETUP.has(raw.maxSetup)) {
+    out.maxSetup = raw.maxSetup;
+  } else if (raw.maxSetup !== undefined && raw.maxSetup !== null && raw.maxSetup !== "" && Number.isFinite(Number(raw.maxSetup))) {
+    const num = Number(raw.maxSetup);
+    out.maxSetup = num >= 999 ? "any" : num >= 30 ? "heavy" : num >= 10 ? "prep" : "quick";
+  }
+  if (VALID_QUIZ_SESSION.has(raw.session)) out.session = raw.session;
+  if (VALID_QUIZ_VENUE.has(raw.venue)) out.venue = raw.venue;
+  if (VALID_QUIZ_COMMITMENT.has(raw.commitment)) out.commitment = raw.commitment;
+  if (VALID_QUIZ_VIBE.has(raw.vibe)) out.vibe = raw.vibe;
+  if (VALID_QUIZ_SOCIAL.has(raw.social)) out.social = raw.social;
+  if (VALID_QUIZ_DAILY.has(raw.dailyLife)) out.dailyLife = raw.dailyLife;
+  if (Array.isArray(raw.domains)) {
+    const valid = [...new Set(raw.domains.filter((d) => typeof d === "string" && d.trim()).map((d) => d.trim()))];
+    if (valid.length > 0) out.domains = valid;
+  }
+  return out;
+}
 
 function setupMinutesToBucket(mins) {
   const n = Number(mins);
@@ -239,7 +275,7 @@ export function sanitizeState(raw) {
     custom: intCustom,
   };
   const rawRejects = raw.quizRejections && typeof raw.quizRejections === "object" ? raw.quizRejections : {};
-  const validRejectReasons = new Set(["cost", "setup", "vibe", "setting", "none"]);
+  const validRejectReasons = new Set(["cost", "setup", "session", "vibe", "setting", "none"]);
   const quizRejections = {};
   for (const [k, v] of Object.entries(rawRejects)) {
     if (!k || !v || typeof v !== "object") continue;
@@ -255,6 +291,9 @@ export function sanitizeState(raw) {
       energy: typeof v.energy === "string" ? v.energy : undefined,
       mentalLoad: typeof v.mentalLoad === "string" ? v.mentalLoad : undefined,
       domain: typeof v.domain === "string" ? v.domain : undefined,
+      tags: Array.isArray(v.tags)
+        ? [...new Set(v.tags.filter((t) => typeof t === "string" && t.trim()).map((t) => t.trim()))].slice(0, 12)
+        : undefined,
     };
   }
   const validProjStatus = new Set(["idea", "active", "done"]);
@@ -343,16 +382,7 @@ export function sanitizeState(raw) {
     gearInventory,
     sessions: sanitizeSessions(raw.sessions),
     custom: Array.isArray(raw.custom) ? raw.custom.map(migrateCustomHobby) : [],
-    quiz: raw.quiz && typeof raw.quiz === "object"
-      ? {
-          ...raw.quiz,
-          maxSetup: ["quick", "prep", "heavy", "any"].includes(raw.quiz.maxSetup)
-            ? raw.quiz.maxSetup
-            : (Number.isFinite(Number(raw.quiz.maxSetup))
-                ? (Number(raw.quiz.maxSetup) >= 999 ? "any" : Number(raw.quiz.maxSetup) >= 30 ? "heavy" : Number(raw.quiz.maxSetup) >= 10 ? "prep" : "quick")
-                : "quick"),
-        }
-      : null,
+    quiz: sanitizeQuiz(raw.quiz),
     interests: interestsState,
   };
 }
