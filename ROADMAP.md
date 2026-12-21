@@ -18,7 +18,7 @@ Living plan for **Hobby Atlas**.
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished). 194 controlled tags (enforced by `scripts/allowed_tags.json`, 0 used once).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -100,12 +100,11 @@ Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: li
 - Round two: in a 40-entry sample 10 had location problems: 5 shop-only, 4 venue plus shop mixed (Drums and Percussion, Encaustic Painting, Ink Wash, Lap Steel), 1 broken. Sound Baths is `required: true` but has empty `osmTags` and an at-home starter. Also check every `required: true` entry has at least one `osmTags` value.
 - Fold in the open live-Overpass check from milestone 2.
 
-**B3. Tag taxonomy** (M, high)
-- 1,149 unique tags, 648 used once (dead-end badges when clicked), 24 singular/plural pairs (indoor/indoors, electronic/electronics) and spelling splits (relaxing/relaxation, color/colour). Collapse to about 150–250 controlled tags; the validator enforces the list.
-- Remove tags that repeat a structured field (`#offline`, `#indoor(s)`, `#outdoors`, `#quick`, `#free`, `#zero-commitment`). Three on-screen hobbies carry `#offline` (Simon Tatham's Puzzles, Curiosity Flashcard Deck Building, Local-First Knowledge Vaults).
-- `#safety`: 85 hobbies carry it. Gemini's keyword scan found about 145 more whose summary has a safety warning; treat that as a check list, not a fact.
-- `#balance` is an Active-quiz vibe tag and gives Cocktail Making Active points; this pass removes that.
-- After this, move quiz vibe scoring onto the controlled tags (A1).
+**B3. Tag taxonomy** (M, high) — **done** (21 Dec 2026)
+- Collapsed 1,149 unique tags (648 used once, 4,155 total occurrences) to **194 controlled tags** (0 used once, 3,235 total occurrences) stored in `scripts/allowed_tags.json` and enforced by `scripts/validate_catalog.py`. Every hobby has at least 2 unique tags.
+- Removed tags that repeat structured fields (`#offline`, `#indoor`, `#indoors`, `#outdoors`, `#quick`, `#free`, `#zero-commitment`, `#solo`, `#solo-friendly`, `#group`, `#easy`, `#deep`, `#casual`, `#active`, `#budget`, etc.), merged singular/plural pairs and spelling splits (`relaxation`→`relaxing`, `color`→`colour`, `watercolour`→`painting`, `humour`→`comedy`, `electronic`→`electronics`, `mechanics`→`mechanical`, etc.), and dropped `#balance` from `cocktail-making`.
+- Updated `VIBE_TAGS` in `js/engine.js` (`offline`→`mindful` in `chill-unwind`, dropped `wrenching` in `tactile-hands` since it merged to `mechanical`) so every referenced tag is in `scripts/allowed_tags.json`.
+- `#safety`: kept at **85** hobbies; 201 candidate hobbies whose summaries mention safety/PPE/hazard/legal cues (177 high-signal, 24 medium-signal) were written to a review list without auto-applying.
 
 **B4. Age / legal note** (M)
 - New optional field (short note, optional minimum age) shown as a badge on the card and the page. Nothing is hidden and there is no filter.

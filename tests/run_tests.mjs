@@ -771,8 +771,8 @@ test("A1 match quiz: unanswered start, dealbreakers, new questions, symmetry, re
   assert.ok(scoreHobbyForQuiz(chess, { venue: "home" }).score > scoreHobbyForQuiz(bouldering, { venue: "home" }).score);
   assert.ok(scoreHobbyForQuiz(chess, { session: "flexible" }).score > scoreHobbyForQuiz(bouldering, { session: "flexible" }).score);
 
-  // 5. Tactile vibe list includes wood, textiles, wrenching
-  for (const tag of ["wood", "textiles", "wrenching"]) {
+  // 5. Tactile vibe list includes wood, textiles, mechanical
+  for (const tag of ["wood", "textiles", "mechanical"]) {
     const tagged = { ...indoorHobby, id: `t-${tag}`, setting: "outdoors", tags: [tag] };
     const plain = { ...indoorHobby, id: `t-plain-${tag}`, setting: "outdoors", tags: [] };
     assert.ok(scoreHobbyForQuiz(tagged, { vibe: "tactile-hands" }).score > scoreHobbyForQuiz(plain, { vibe: "tactile-hands" }).score, `tactile-hands should boost #${tag}`);
@@ -1125,4 +1125,43 @@ test("A3 Pick for Me: bench vs surprise modes, low-rating skip, at-home skip, re
   assert.ok(indexHtml.includes("Surprise me (untried)"));
   assert.ok(indexHtml.includes('id="picker-at-home"'));
   assert.ok(indexHtml.includes('<option value="hybrid">Hybrid</option>'));
+});
+
+test("B3 tag taxonomy: controlled list, no structured repeats, VIBE_TAGS valid, no singletons", () => {
+  const allowedTags = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/allowed_tags.json"), "utf8"));
+  const allowedSet = new Set(allowedTags);
+  assert.ok(allowedTags.length >= 150 && allowedTags.length <= 250, `expected 150-250 allowed tags, got ${allowedTags.length}`);
+  assert.equal(allowedSet.size, allowedTags.length, "allowed_tags.json must have unique entries");
+
+  const banned = new Set(["offline", "indoor", "indoors", "outdoors", "quick", "free", "zero-commitment", "solo", "solo-friendly", "group", "easy", "deep", "casual", "active", "budget"]);
+  for (const b of banned) {
+    assert.ok(!allowedSet.has(b), `banned structured-field tag #${b} must not be in allowed_tags.json`);
+  }
+
+  const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"), "utf8"));
+  const counts = new Map();
+  for (const h of hobbies) {
+    assert.ok(Array.isArray(h.tags) && h.tags.length >= 2, `${h.id} must have at least 2 tags`);
+    assert.equal(new Set(h.tags).size, h.tags.length, `${h.id} has duplicate tags`);
+    for (const t of h.tags) {
+      assert.ok(allowedSet.has(t), `${h.id} uses disallowed tag #${t}`);
+      counts.set(t, (counts.get(t) || 0) + 1);
+    }
+  }
+  const singletons = [...counts.entries()].filter(([, c]) => c === 1).map(([t]) => t);
+  assert.deepEqual(singletons, [], `expected 0 single-use tags, got: ${singletons.join(", ")}`);
+
+  const cocktail = hobbies.find((h) => h.id === "cocktail-making");
+  assert.ok(cocktail && !cocktail.tags.includes("balance"), "cocktail-making must not carry #balance");
+
+  // Every tag referenced in VIBE_TAGS must exist in allowed_tags.json
+  const engineSrc = fs.readFileSync(path.join(ROOT, "js/engine.js"), "utf8");
+  const vibeMatch = engineSrc.match(/const VIBE_TAGS = \{([\s\S]*?)\n\};/);
+  assert.ok(vibeMatch, "could not locate VIBE_TAGS in js/engine.js");
+  const vibeTags = [...vibeMatch[1].matchAll(/:\s*\[([^\]]*)\]/g)]
+    .flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+  assert.ok(vibeTags.length >= 20, `expected VIBE_TAGS entries, got ${vibeTags.length}`);
+  for (const vt of vibeTags) {
+    assert.ok(allowedSet.has(vt), `VIBE_TAGS references unknown tag #${vt}`);
+  }
 });
