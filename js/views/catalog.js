@@ -273,7 +273,7 @@ export function renderNearbyResultsHtml(nearbyState, prefs = {}) {
   return "";
 }
 
-const RESOURCE_LEVELS = [["start", "Start here"], ["further", "Go further"], ["advanced", "Advanced"]];
+const RESOURCE_LEVELS = [["start", "Start here"], ["further", "Go further"], ["advanced", "Advanced"], ["tool", "Tools & sites"]];
 
 export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null) {
   const headerEl = document.getElementById("drawer-header-content");

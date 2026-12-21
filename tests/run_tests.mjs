@@ -145,13 +145,14 @@ test("hobby drawer groups guide links by level", () => {
     return els["drawer-body"].innerHTML;
   };
   const link = (label, level) => ({ label, url: `https://example.com/${label}`, level });
-  const levelled = draw([link("adv", "advanced"), link("extra"), link("go", "further"), link("first", "start")]);
+  const levelled = draw([link("adv", "advanced"), link("extra"), link("site", "tool"), link("go", "further"), link("first", "start")]);
   const flat = draw([link("plain")]);
   globalThis.document = prevDocument;
-  const order = ["Start here", ">first ", "Go further", ">go ", "Advanced", ">adv ", "Also", ">extra "].map((t) => levelled.indexOf(t));
+  const order = ["Start here", ">first ", "Go further", ">go ", "Advanced", ">adv ", "Tools & sites", ">site ", "Also", ">extra "].map((t) => levelled.indexOf(t));
   assert.ok(order.every((pos, i) => pos > (order[i - 1] ?? -1)), `unexpected order: ${order}`);
   assert.ok(flat.includes(">plain "));
   assert.ok(!flat.includes("Start here"));
+  assert.ok(!flat.includes("Tools & sites"));
 });
 
 test("views render cleanly and escape untrusted content", () => {
@@ -1434,4 +1435,83 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
   assert.ok(layoutCss.includes(".search-hint { display: none; }"));
   const cacheMatch = swSrc.match(/CACHE_NAME\s*=\s*"hobby-atlas-v(\d+)"/);
   assert.ok(cacheMatch && Number(cacheMatch[1]) >= 43, `expected sw.js cache >= v43, got ${cacheMatch?.[0]}`);
+});
+
+test("B7 resource levels: non-Reddit/Wikipedia links have level, tools sit above Also, and tool does not satisfy guide levels", () => {
+  const NOT_A_GUIDE = /^https?:\/\/([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)\//i;
+  const GUIDE_LEVELS = ["start", "further", "advanced"];
+  const VALID_LEVELS = new Set([...GUIDE_LEVELS, "tool"]);
+
+  let toolCount = 0;
+  for (const h of hobbies) {
+    for (const r of h.resources || []) {
+      const url = String(r.url || "");
+      const isExtra = NOT_A_GUIDE.test(url);
+      if ("level" in r) {
+        assert.ok(VALID_LEVELS.has(r.level), `${h.id} has invalid resource level ${r.level}`);
+        assert.equal(isExtra, false, `${h.id} Reddit/Wikipedia link cannot have a level: ${url}`);
+        if (r.level === "tool") toolCount += 1;
+      } else {
+        assert.equal(isExtra, true, `${h.id} non-Reddit/Wikipedia link missing level: ${url}`);
+      }
+    }
+    for (const lv of GUIDE_LEVELS) {
+      assert.ok(
+        (h.resources || []).some((r) => r.level === lv),
+        `${h.id} missing required guide level '${lv}' (tool links must not count)`
+      );
+    }
+  }
+  assert.ok(toolCount > 0, "expected migrated tool links in data/hobbies.json");
+
+  const els = {};
+  const prevDocument = globalThis.document;
+  globalThis.document = { getElementById: (id) => (els[id] ||= { innerHTML: "" }) };
+  try {
+    renderDetailDrawer(hobbies.find((h) => h.id === "nandgame"), hobbies, createDefaultState());
+  } finally {
+    globalThis.document = prevDocument;
+  }
+  const body = els["drawer-body"].innerHTML;
+  const toolsIdx = body.indexOf("Tools & sites");
+  const nandIdx = body.indexOf(">NandGame ");
+  const alsoIdx = body.indexOf(">Also<");
+  assert.ok(toolsIdx > -1 && nandIdx > toolsIdx, "NandGame tool link should render under Tools & sites");
+  assert.ok(alsoIdx === -1 || nandIdx < alsoIdx, "NandGame tool link must not render under Also");
+
+  // Confirm validate_catalog.py rejects unlevelled non-Reddit/Wiki, level on Reddit/Wiki, and tool-only guide coverage
+  const pyCheck = `
+import json, tempfile, sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+import validate_catalog as vc
+
+base = json.loads(vc.DATA.read_text(encoding="utf-8"))
+
+def fails(mutator):
+    doc = json.loads(json.dumps(base))
+    mutator(doc)
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
+        json.dump(doc, tf)
+        tmp = Path(tf.name)
+    old = vc.DATA
+    vc.DATA = tmp
+    try:
+        vc.main()
+    except SystemExit as e:
+        return e.code == 1
+    finally:
+        vc.DATA = old
+        tmp.unlink(missing_ok=True)
+    return False
+
+assert fails(lambda d: d[0]["resources"].append({"label": "NoLvl", "url": "https://example.com/nolvl"})), "missing level should fail"
+assert fails(lambda d: d[0]["resources"].append({"label": "BadWiki", "url": "https://en.wikipedia.org/wiki/Test", "level": "tool"})), "tool on wikipedia should fail"
+assert fails(lambda d: d[0]["resources"].append({"label": "BadReddit", "url": "https://www.reddit.com/r/test/", "level": "tool"})), "tool on reddit should fail"
+assert fails(lambda d: [r.__setitem__("level", "tool") for r in d[0]["resources"] if r.get("level") == "start"]), "tool replacing start guide should fail"
+assert fails(lambda d: d[0]["resources"].append({"label": "BadLvl", "url": "https://example.com/badlvl", "level": "other"})), "invalid level should fail"
+print("PY_OK")
+`;
+  const out = execFileSync("python3", ["-c", pyCheck], { cwd: ROOT, encoding: "utf8" });
+  assert.ok(out.includes("PY_OK"));
 });

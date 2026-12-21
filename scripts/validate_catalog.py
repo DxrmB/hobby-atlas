@@ -43,7 +43,8 @@ THREE_LEVEL_DOMAINS = {
     "Making, Fixing & Craft",
     "Visual, Audio & Expression",
 }
-RESOURCE_LEVELS = ("start", "further", "advanced")
+GUIDE_LEVELS = ("start", "further", "advanced")
+RESOURCE_LEVELS = GUIDE_LEVELS + ("tool",)
 NOT_A_GUIDE = re.compile(r"^https?://([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)/", re.I)
 EUR_RANGE_RE = re.compile(r"^€([\d,]+)(?:–([\d,]+)\+?)?$")
 VALID_SETTINGS = {"on-screen", "indoors", "outdoors", "hybrid"}
@@ -171,8 +172,10 @@ def main():
                     errors.append(f"{hid}: invalid resource level {res['level']!r}")
                 if NOT_A_GUIDE.match(u):
                     errors.append(f"{hid}: Reddit and Wikipedia links cannot have a level: '{u}'")
+            elif not NOT_A_GUIDE.match(u):
+                errors.append(f"{hid}: non-Reddit/Wikipedia resource needs a level ({', '.join(RESOURCE_LEVELS)}): '{u}'")
         if h.get("domain") in THREE_LEVEL_DOMAINS:
-            missing = [lv for lv in RESOURCE_LEVELS if not any(r.get("level") == lv for r in h.get("resources", []))]
+            missing = [lv for lv in GUIDE_LEVELS if not any(r.get("level") == lv for r in h.get("resources", []))]
             if missing:
                 errors.append(f"{hid}: missing guide level(s): {', '.join(missing)}")
         if h.get("domain") in GUIDE_COMPLETE_DOMAINS and all(
