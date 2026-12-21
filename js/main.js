@@ -301,7 +301,7 @@ async function runNearbyLookup(hobbyId) {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
+  const keys = ["status", "domain", "cost", "location", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -514,6 +514,7 @@ function syncFilterInputsFromState() {
   setVal("filter-setup", filters.setup);
   setVal("filter-session", filters.session);
   setVal("filter-learning", filters.learningCurve);
+  setVal("filter-ceiling", filters.skillCeiling);
   setVal("filter-status", filters.status);
   setVal("sort-select", filters.sort);
   const matchOpt = document.querySelector('#sort-select option[value="match"]');
@@ -539,6 +540,7 @@ function syncFilterInputsFromState() {
     "filter-setup": "setup",
     "filter-session": "session",
     "filter-learning": "learningCurve",
+    "filter-ceiling": "skillCeiling",
     "filter-status": "status",
   };
   for (const [id, key] of Object.entries(selectMap)) {
@@ -820,11 +822,13 @@ function getCommandItems(query) {
     { type: "cmd", id: "toggle-theme", label: "Toggle Light / Dark Theme", sub: "Theme" },
     { type: "cmd", id: "undo", label: "Undo Last Action", sub: "Action" },
   ];
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const hobbyMatches = allHobbies()
-    .filter((h) => !q || `${h.name} ${h.tagline} ${(h.tags || []).join(" ")}`.toLowerCase().includes(q))
-    .sort((a, b) => (q ? searchRelevance(b, q, q.split(/\s+/)) - searchRelevance(a, q, q.split(/\s+/)) : 0))
+    .map((h) => ({ h, rel: q ? searchRelevance(h, q, terms) : 0 }))
+    .filter((x) => !q || x.rel > 0)
+    .sort((a, b) => b.rel - a.rel)
     .slice(0, q ? 10 : 5)
-    .map((h) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost}${h.location?.required ? " · Venue" : ""}` }));
+    .map(({ h }) => ({ type: "hobby", id: h.id, label: h.name, sub: `${h.domain} · ${COST_LABELS[h.cost] || h.cost}${h.location?.required ? " · Venue" : ""}` }));
   const interestMatches = (interestsData?.interests || [])
     .filter((it) => q && `${it.name} ${it.tagline} ${(it.rabbitHoles || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, 6)
@@ -1026,6 +1030,7 @@ function wireEvents() {
   bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
   bindFilter("filter-setup", "setup"); bindFilter("filter-session", "session");
   bindFilter("filter-learning", "learningCurve");
+  bindFilter("filter-ceiling", "skillCeiling");
   bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
 

@@ -125,6 +125,10 @@
                   <select id="filter-learning"><option value="all">Any</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select>
                 </div>
                 <div class="filter-group">
+                  <label class="filter-label" for="filter-ceiling">Skill Ceiling</label>
+                  <select id="filter-ceiling"><option value="all">Any</option><option value="casual">Casual</option><option value="deep">Deep</option><option value="infinite">Infinite</option></select>
+                </div>
+                <div class="filter-group filter-span-2">
                   <label class="filter-label" for="filter-commitment">Commitment</label>
                   <select id="filter-commitment"><option value="all">Any</option><option value="zero">Zero</option><option value="light">Light Routine</option><option value="ongoing">Ongoing</option></select>
                 </div>
@@ -136,7 +140,7 @@
               <div class="filter-grid-2">
                 <div class="filter-group filter-span-2">
                   <label class="filter-label" for="filter-setting">Setting</label>
-                  <select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (Offline)</option><option value="outdoors">Outdoors</option><option value="hybrid">Hybrid</option></select>
+                  <select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (incl. hybrid)</option><option value="outdoors">Outdoors (incl. hybrid)</option><option value="hybrid">Hybrid (mixed settings)</option></select>
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="filter-energy">Physical Energy</label>
@@ -331,9 +335,9 @@
           <select id="picker-setting">
             <option value="all" selected>Anywhere</option>
             <option value="on-screen">On-screen</option>
-            <option value="indoors">Indoors (offline)</option>
-            <option value="outdoors">Outdoors</option>
-            <option value="hybrid">Hybrid</option>
+            <option value="indoors">Indoors (incl. hybrid)</option>
+            <option value="outdoors">Outdoors (incl. hybrid)</option>
+            <option value="hybrid">Hybrid (mixed settings)</option>
           </select>
         </label>
         <div class="picker-checks">

@@ -16,7 +16,7 @@ import {
 import {
   scoreHobbyForQuiz, computeSimilarityMap, computeAffinityMap, filterAndSortHobbies,
   getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum, pickContextHobby,
-  SIMILARITY_MIN_SCORE, SIMILARITY_MAX_RESULTS, matchesSettingFilter,
+  SIMILARITY_MIN_SCORE, SIMILARITY_MAX_RESULTS, matchesSettingFilter, searchRelevance,
 } from "../js/engine.js";
 import {
   renderDetailDrawer,
@@ -259,9 +259,14 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, saved
   }
 
   // Fallback helpers work cleanly for minimal/custom entries
-  const minimal = { id: "min-test", name: "Test", domain: "Puzzles & Games", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", setting: "indoors", social: "solo", skillCeiling: "casual", gear: ["Paper & pen"] };
+  const minimal = { id: "min-test", name: "Test", domain: "Puzzles & Games", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", setting: "indoors", social: "solo", skillCeiling: "casual", gearTiers: { starter: ["Paper & pen"] } };
   assert.equal(getHobbyCostBreakdown(minimal).startup, "€0");
-  assert.ok(getHobbyGearTiers(minimal).skipOrBorrow.length > 0);
+  assert.ok(getHobbyGearTiers(minimal).skipOrBorrow.length === 0);
+  assert.deepEqual(getHobbyGearTiers(minimal).starter, ["Paper & pen"]);
+  const noGear = { ...minimal };
+  delete noGear.gearTiers;
+  assert.ok(getHobbyGearTiers(noGear).skipOrBorrow.length > 0);
+  assert.deepEqual(getHobbyGearTiers(noGear).starter, ["None"]);
   assert.ok(getHobbyMomentum(minimal).nextSteps.length >= 2);
 
   // State sanitization supports new fields cleanly and stays backwards-compatible
@@ -1112,11 +1117,15 @@ test("A3 Pick for Me: bench vs surprise modes, low-rating skip, at-home skip, re
 
   // Shared setting helper keeps picker and Explore identical for hybrid
   const exploreIndoors = filterAndSortHobbies(pool, createDefaultState(), { ...createDefaultFilters(), setting: "indoors" }).map((x) => x.hobby.id);
-  assert.equal(exploreIndoors.includes("hybrid-one"), false);
-  assert.equal(matchesSettingFilter(pool.find((h) => h.id === "hybrid-one"), "indoors"), false);
+  assert.equal(exploreIndoors.includes("hybrid-one"), true);
+  assert.equal(matchesSettingFilter(pool.find((h) => h.id === "hybrid-one"), "indoors"), true);
+  assert.equal(matchesSettingFilter(pool.find((h) => h.id === "hybrid-one"), "outdoors"), true);
+  assert.equal(matchesSettingFilter(pool.find((h) => h.id === "hybrid-one"), "on-screen"), false);
   assert.equal(matchesSettingFilter(pool.find((h) => h.id === "hybrid-one"), "hybrid"), true);
   const hybridState = { ...createDefaultState(), active: ["hybrid-one"] };
-  assert.equal(pickContextHobby(pool, hybridState, createDefaultFilters(), { mode: "bench", setting: "indoors" }).hobby, null);
+  assert.equal(pickContextHobby(pool, hybridState, createDefaultFilters(), { mode: "bench", setting: "indoors" }).hobby.id, "hybrid-one");
+  assert.equal(pickContextHobby(pool, hybridState, createDefaultFilters(), { mode: "bench", setting: "outdoors" }).hobby.id, "hybrid-one");
+  assert.equal(pickContextHobby(pool, hybridState, createDefaultFilters(), { mode: "bench", setting: "on-screen" }).hobby, null);
   assert.equal(pickContextHobby(pool, hybridState, createDefaultFilters(), { mode: "bench", setting: "hybrid" }).hobby.id, "hybrid-one");
 
   // UI split wording exists in index.html
@@ -1124,5 +1133,98 @@ test("A3 Pick for Me: bench vs surprise modes, low-rating skip, at-home skip, re
   assert.ok(indexHtml.includes("From my bench"));
   assert.ok(indexHtml.includes("Surprise me (untried)"));
   assert.ok(indexHtml.includes('id="picker-at-home"'));
-  assert.ok(indexHtml.includes('<option value="hybrid">Hybrid</option>'));
+  assert.ok(indexHtml.includes('<option value="hybrid">Hybrid (mixed settings)</option>'));
+});
+
+test("A4 Explore search, pills, skillCeiling filter, hybrid setting, and fresh tie-break", () => {
+  const state = createDefaultState();
+
+  // Word-start matching: "art" excludes substring-only hits like "start", "part", "smart"
+  const artResults = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), query: "art" });
+  assert.ok(artResults.length > 0 && artResults.length < 150, `expected word-start "art" hits (<150), got ${artResults.length}`);
+  const wordStartArt = /(?:^|[^a-z0-9])art/i;
+  for (const { hobby: h } of artResults) {
+    const text = [h.name, h.tagline, h.summary, h.domain, h.setting, ...(h.tags || []), ...(h.gearTiers?.starter || [])].join(" ");
+    assert.ok(wordStartArt.test(text), `expected word starting with "art" in ${h.id}`);
+  }
+
+  // Ranking: name hit > tag hit > tagline hit > summary/gear hit
+  const synth = [
+    { id: "s-sum", name: "Alpha", tagline: "Beta", summary: "Includes zenith craft", domain: "Making, Fixing & Craft", setting: "indoors", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", social: "solo", skillCeiling: "casual", tags: [], gearTiers: { starter: ["Tool"] }, resources: [], related: [] },
+    { id: "s-line", name: "Gamma", tagline: "Zenith practice", summary: "Calm", domain: "Making, Fixing & Craft", setting: "indoors", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", social: "solo", skillCeiling: "casual", tags: [], gearTiers: { starter: ["Tool"] }, resources: [], related: [] },
+    { id: "s-tag", name: "Delta", tagline: "Calm", summary: "Nice", domain: "Making, Fixing & Craft", setting: "indoors", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", social: "solo", skillCeiling: "casual", tags: ["zenith"], gearTiers: { starter: ["Tool"] }, resources: [], related: [] },
+    { id: "s-name", name: "Modern Zenith", tagline: "Calm", summary: "Nice", domain: "Making, Fixing & Craft", setting: "indoors", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", social: "solo", skillCeiling: "casual", tags: [], gearTiers: { starter: ["Tool"] }, resources: [], related: [] },
+    { id: "s-sub", name: "Bezenith", tagline: "Unrelated", summary: "Not word start", domain: "Making, Fixing & Craft", setting: "indoors", cost: "free", setup: "quick", session: "flexible", learningCurve: "easy", commitment: "zero", energy: "low", mentalLoad: "low", social: "solo", skillCeiling: "casual", tags: [], gearTiers: { starter: ["Tool"] }, resources: [], related: [] },
+  ];
+  const ranked = filterAndSortHobbies(synth, state, { ...createDefaultFilters(), query: "zenith" }).map((r) => r.hobby.id);
+  assert.deepEqual(ranked, ["s-name", "s-tag", "s-line", "s-sum"]);
+  assert.ok(searchRelevance(synth[3], "zenith", ["zenith"]) > searchRelevance(synth[2], "zenith", ["zenith"]));
+  assert.ok(searchRelevance(synth[2], "zenith", ["zenith"]) > searchRelevance(synth[1], "zenith", ["zenith"]));
+  assert.ok(searchRelevance(synth[1], "zenith", ["zenith"]) > searchRelevance(synth[0], "zenith", ["zenith"]));
+  assert.equal(searchRelevance(synth[4], "zenith", ["zenith"]), 0);
+
+  // Active-filter pills include dailyLife, status, and skillCeiling
+  const pillsBox = { innerHTML: "" };
+  renderActiveFilterPills(pillsBox, { ...createDefaultFilters(), dailyLife: true, status: "shortlisted", skillCeiling: "infinite" }, hobbies);
+  assert.ok(pillsBox.innerHTML.includes('data-clear-filter="dailyLife"'));
+  assert.ok(pillsBox.innerHTML.includes("Daily-life skill"));
+  assert.ok(pillsBox.innerHTML.includes('data-clear-filter="status"'));
+  assert.ok(pillsBox.innerHTML.includes("Status: Shortlisted"));
+  assert.ok(pillsBox.innerHTML.includes('data-clear-filter="skillCeiling"'));
+  assert.ok(pillsBox.innerHTML.includes("Ceiling: Infinite"));
+  // Default status "remaining" does not show a pill
+  renderActiveFilterPills(pillsBox, createDefaultFilters(), hobbies);
+  assert.ok(!pillsBox.innerHTML.includes('data-clear-filter="status"'));
+
+  // skillCeiling filter works for every bucket
+  for (const bucket of ["casual", "deep", "infinite"]) {
+    const res = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), skillCeiling: bucket });
+    const expected = hobbies.filter((h) => h.skillCeiling === bucket).length;
+    assert.equal(res.length, expected);
+    assert.ok(res.every((r) => r.hobby.skillCeiling === bucket));
+  }
+
+  // Indoors and Outdoors filters include all hybrid hobbies
+  const hybridCount = hobbies.filter((h) => h.setting === "hybrid").length;
+  const indoorsCount = hobbies.filter((h) => h.setting === "indoors").length;
+  const outdoorsCount = hobbies.filter((h) => h.setting === "outdoors").length;
+  assert.equal(filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), setting: "indoors" }).length, indoorsCount + hybridCount);
+  assert.equal(filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), setting: "outdoors" }).length, outdoorsCount + hybridCount);
+  assert.equal(filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), setting: "hybrid" }).length, hybridCount);
+
+  // Fresh Explore tie-break: deterministic, all 8 domains in top 8, and replaces niche catalog-order top entries
+  const front1 = filterAndSortHobbies(hobbies, state, createDefaultFilters()).slice(0, 8).map((r) => r.hobby);
+  const front2 = filterAndSortHobbies(hobbies, state, createDefaultFilters()).slice(0, 8).map((r) => r.hobby);
+  assert.deepEqual(front1.map((h) => h.id), front2.map((h) => h.id));
+  assert.equal(new Set(front1.map((h) => h.domain)).size, 8);
+  assert.ok(!front1.some((h) => h.id === "nandgame"), "fresh top 8 should not lead with NandGame");
+  assert.ok(!front1.some((h) => h.id === "streetcomplete"), "fresh top 8 should not lead with StreetComplete");
+  const quizHybrid = QUIZ_STEPS.find((s) => s.field === "settings").options.find((o) => o.val === "hybrid");
+  assert.equal(quizHybrid.sub, "Mix of indoor, outdoor, or screen");
+});
+
+test("B6 duplicate gear field removed: data, validator, search, and Compare use gearTiers.starter", () => {
+  for (const h of hobbies) {
+    assert.equal("gear" in h, false, `unexpected legacy gear field on ${h.id}`);
+    assert.ok(Array.isArray(h.gearTiers?.starter) && h.gearTiers.starter.length > 0, `missing gearTiers.starter on ${h.id}`);
+  }
+
+  // Search matches gearTiers.starter content
+  const target = hobbies.find((h) => (h.gearTiers?.starter || []).some((s) => s.toLowerCase().includes("regex101")));
+  assert.ok(target, "expected hobby with regex101 in gearTiers.starter");
+  const found = filterAndSortHobbies(hobbies, createDefaultState(), { ...createDefaultFilters(), query: "regex101" });
+  assert.ok(found.some((r) => r.hobby.id === target.id), "search should match gearTiers.starter");
+
+  // Compare renders gearTiers.starter
+  const cmpBox = { innerHTML: "" };
+  const sample = hobbies.slice(0, 2);
+  renderCompareModalBody(cmpBox, sample, createDefaultState());
+  for (const h of sample) {
+    assert.ok(cmpBox.innerHTML.includes(escapeHtml(h.gearTiers.starter.join(", "))), `compare should show gearTiers.starter for ${h.id}`);
+  }
+
+  // Service worker cache bumped for B6/A4 changes
+  const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const cacheMatch = swSrc.match(/CACHE_NAME\s*=\s*"hobby-atlas-v(\d+)"/);
+  assert.ok(cacheMatch && Number(cacheMatch[1]) >= 41, `expected sw.js cache >= v41, got ${cacheMatch?.[0]}`);
 });

@@ -277,7 +277,7 @@ export function getHobbyGearTiers(hobby) {
       upgrade: Array.isArray(hobby.gearTiers.upgrade) ? hobby.gearTiers.upgrade : [],
     };
   }
-  const baseGear = Array.isArray(hobby?.gear) && hobby.gear.length ? hobby.gear : ["None"];
+  const baseGear = Array.isArray(hobby?.gearTiers?.starter) && hobby.gearTiers.starter.length ? hobby.gearTiers.starter : ["None"];
   if (hobby?.cost === "free") {
     return {
       skipOrBorrow: ["Paid courses, premium apps, and specialized gear — skip until week 3+"],
@@ -334,6 +334,9 @@ export const SIMILARITY_MAX_RESULTS = 24;
 
 export function matchesSettingFilter(hobby, setting) {
   if (!setting || setting === "all") return true;
+  if (setting === "indoors" || setting === "outdoors") {
+    return hobby?.setting === setting || hobby?.setting === "hybrid";
+  }
   return hobby?.setting === setting;
 }
 
@@ -615,17 +618,80 @@ export function getTopRecommendations(allHobbies, state, limit = 6, interestsDat
   return allHobbies.filter((h) => map.has(h.id)).map((h) => ({ hobby: h, ...map.get(h.id) })).sort((a, b) => b.sim - a.sim).slice(0, limit);
 }
 
-// Name hits outrank tag and description hits, so "climb" lists climbing before Parkour.
+const NOT_A_GUIDE_RE = /^https?:\/\/([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)\//i;
+
+function splitSearchWords(text) {
+  return String(text || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
+
+function termMatchesWordStart(term, words, rawTokens = []) {
+  return words.some((w) => w.startsWith(term)) || rawTokens.some((tok) => tok.startsWith(term));
+}
+
+function extractHobbySearchFields(hobby) {
+  const nameRaw = String(hobby?.name || "").toLowerCase();
+  const nameWords = splitSearchWords(nameRaw);
+  const nameTokens = nameRaw.split(/\s+/).filter(Boolean);
+  const tagText = (hobby?.tags || []).join(" ").toLowerCase();
+  const tagWords = splitSearchWords(tagText);
+  const taglineText = String(hobby?.tagline || "").toLowerCase();
+  const taglineWords = splitSearchWords(taglineText);
+  const starterGear = Array.isArray(hobby?.gearTiers?.starter) ? hobby.gearTiers.starter : [];
+  const otherText = [hobby?.summary, hobby?.domain, hobby?.setting, ...starterGear]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  const otherWords = splitSearchWords(otherText);
+  const otherTokens = otherText.split(/\s+/).filter(Boolean);
+  return { nameRaw, nameWords, nameTokens, tagWords, taglineWords, otherWords, otherTokens };
+}
+
+// Word-start matching: name hits outrank tag hits, which outrank tagline and summary/domain/gear hits.
 export function searchRelevance(hobby, q, terms) {
-  const name = hobby.name.toLowerCase();
-  if (name === q) return 5;
-  if (name.startsWith(q)) return 4;
-  const words = name.split(/[^a-z0-9]+/);
-  if (terms.every((t) => words.some((w) => w.startsWith(t)))) return 3;
-  const tags = (hobby.tags || []).join(" ").toLowerCase();
-  if (terms.every((t) => name.includes(t) || tags.includes(t))) return 2;
-  const tagline = String(hobby.tagline || "").toLowerCase();
-  return terms.every((t) => name.includes(t) || tags.includes(t) || tagline.includes(t)) ? 1 : 0;
+  const norm = typeof q === "string" ? q.trim().toLowerCase() : "";
+  const cleanTerms = (Array.isArray(terms) ? terms : [])
+    .map((t) => String(t || "").toLowerCase().replace(/^#+/, ""))
+    .filter(Boolean);
+  if (!cleanTerms.length) return 0;
+
+  const f = extractHobbySearchFields(hobby);
+  if (norm && f.nameRaw === norm) return 6;
+  if (norm && f.nameRaw.startsWith(norm)) return 5;
+  if (cleanTerms.every((t) => termMatchesWordStart(t, f.nameWords, f.nameTokens))) return 4;
+  const nameAndTagWords = [...f.nameWords, ...f.tagWords];
+  const nameAndTagTokens = [...f.nameTokens, ...f.tagWords];
+  if (cleanTerms.every((t) => termMatchesWordStart(t, nameAndTagWords, nameAndTagTokens))) return 3;
+  const nameTagTaglineWords = [...nameAndTagWords, ...f.taglineWords];
+  if (cleanTerms.every((t) => termMatchesWordStart(t, nameTagTaglineWords, nameAndTagTokens))) return 2;
+  const allWords = [...nameTagTaglineWords, ...f.otherWords];
+  const allTokens = [...nameAndTagTokens, ...f.otherTokens];
+  return cleanTerms.every((t) => termMatchesWordStart(t, allWords, allTokens)) ? 1 : 0;
+}
+
+// Deterministic tie-breaker for equal-rank hobbies (especially fresh Explore):
+// favours graph hubs (related in-degree), daily-life practicality, curated non-wiki/reddit guide count,
+// and broadly shared themes (average tag frequency) over obscure catalog-order entries.
+function computeFreshTieScores(allHobbies) {
+  const inDegree = new Map();
+  const tagDf = new Map();
+  for (const h of allHobbies) {
+    for (const relId of h.related || []) {
+      inDegree.set(relId, (inDegree.get(relId) || 0) + 1);
+    }
+    for (const tag of new Set(h.tags || [])) {
+      tagDf.set(tag, (tagDf.get(tag) || 0) + 1);
+    }
+  }
+  const scores = new Map();
+  for (const h of allHobbies) {
+    const deg = inDegree.get(h.id) || 0;
+    const tags = h.tags || [];
+    const avgDf = tags.length ? tags.reduce((sum, t) => sum + (tagDf.get(t) || 0), 0) / tags.length : 0;
+    const qualityRes = (h.resources || []).filter((r) => !NOT_A_GUIDE_RE.test(String(r?.url || ""))).length;
+    const dailyBonus = h.dailyLife ? 2 : 0;
+    scores.set(h.id, deg + dailyBonus + 0.5 * qualityRes + 0.05 * avgDf);
+  }
+  return scores;
 }
 
 // Within a run of equal scores, take one domain at a time so no single domain
@@ -695,15 +761,17 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (filters.setup && filters.setup !== "all" && h.setup !== filters.setup) continue;
     if (filters.session && filters.session !== "all" && h.session !== filters.session) continue;
     if (filters.learningCurve && filters.learningCurve !== "all" && h.learningCurve !== filters.learningCurve) continue;
+    if (filters.skillCeiling && filters.skillCeiling !== "all" && h.skillCeiling !== filters.skillCeiling) continue;
     if (filters.tag && !(h.tags || []).includes(filters.tag)) continue;
 
     if (similarTarget) {
       if (h.id !== similarTarget.id && !similarity.has(h.id)) continue;
     }
 
+    let searchScore = 0;
     if (terms.length > 0) {
-      const hay = [h.name, h.tagline, h.summary, h.domain, h.setting, ...(h.tags || []), ...(h.gear || [])].join(" ").toLowerCase();
-      if (!terms.every((t) => hay.includes(t))) continue;
+      searchScore = searchRelevance(h, q, terms);
+      if (searchScore === 0) continue;
     }
 
     const simEntry = similarity ? (h.id === similarTarget.id ? { sim: 999, reason: "Source hobby" } : similarity.get(h.id)) : null;
@@ -713,10 +781,12 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
       quizMatch: state.quiz ? scoreHobbyForQuiz(h, state.quiz, state.quizRejections) : null,
       affinity: simEntry || affinity.get(h.id) || null,
       simScore: simEntry ? simEntry.sim : 0,
+      searchScore,
     });
   }
 
   const sort = filters.sort === "match" && !state.quiz ? "recommended" : filters.sort;
+  const freshTieScores = sort === "recommended" ? computeFreshTieScores(allHobbies) : null;
   const rank = (x) => (x.quizMatch?.score || 0) * 1.2 + (x.affinity?.sim || 0) * 4 - (SETUP_ORDER[x.hobby.setup] ?? 9) * 1.5;
   filtered.sort((a, b) => {
     const ha = a.hobby, hb = b.hobby;
@@ -730,10 +800,14 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || sa - sb || ta - tb;
     if (sort === "recommended") {
       if (terms.length > 0) {
-        const byRelevance = searchRelevance(hb, q, terms) - searchRelevance(ha, q, terms);
+        const byRelevance = b.searchScore - a.searchScore;
         if (byRelevance) return byRelevance;
       }
-      return rank(b) - rank(a);
+      const byRank = rank(b) - rank(a);
+      if (Math.abs(byRank) > 0.01) return byRank;
+      const byTie = (freshTieScores.get(hb.id) || 0) - (freshTieScores.get(ha.id) || 0);
+      if (Math.abs(byTie) > 0.001) return byTie;
+      return ha.name.localeCompare(hb.name);
     }
     if (sort === "setup") return sa - sb || ta - tb || ha.name.localeCompare(hb.name);
     if (sort === "session") return ta - tb || sa - sb || ha.name.localeCompare(hb.name);

@@ -1,7 +1,7 @@
 import {
   DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS,
   SETUP_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_LABELS, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, CEILING_LABELS, DAILY_LIFE_BADGE,
+  LEARNING_CURVE_LABELS, CEILING_LABELS, DAILY_LIFE_LABEL, DAILY_LIFE_BADGE,
   escapeHtml, safeUrl, domainColor, formatShortDate,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
@@ -21,12 +21,22 @@ export function renderDomainStrip(container, _allHobbies, _state, activeDomain) 
 
 const COST_FILTER_LABELS = { free: "Free", "low-or-free": "< €30", "moderate-or-less": "< €150", low: "Low (<€30)", moderate: "Moderate", high: "High (€150+)" };
 const SOCIAL_FILTER_LABELS = { solo: "Solo-friendly", group: "Social / group" };
+const STATUS_FILTER_LABELS = {
+  active: "Active Stack",
+  shortlisted: "Shortlisted",
+  tried: "Tried",
+  untried: "Untried",
+  dismissed: "Dismissed",
+  "all-active": "All Active",
+};
 const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function renderActiveFilterPills(container, filters, allHobbies = []) {
   const pills = [];
   if (filters.query) pills.push({ key: "query", label: `Search: "${filters.query}"` });
+  if (filters.status && filters.status !== "remaining") pills.push({ key: "status", label: `Status: ${STATUS_FILTER_LABELS[filters.status] || capitalise(filters.status)}` });
   if (filters.domain !== "all") pills.push({ key: "domain", label: filters.domain });
+  if (filters.dailyLife) pills.push({ key: "dailyLife", label: DAILY_LIFE_LABEL });
   if (filters.setting !== "all") pills.push({ key: "setting", label: SETTING_LABELS[filters.setting] || filters.setting });
   if (filters.cost !== "all") pills.push({ key: "cost", label: `Budget: ${COST_FILTER_LABELS[filters.cost] || filters.cost}` });
   if (filters.location && filters.location !== "all") {
@@ -40,6 +50,7 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
   if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Session: ${SESSION_SHORT[filters.session] || filters.session}` });
   if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: `Curve: ${LEARNING_CURVE_LABELS[filters.learningCurve] || filters.learningCurve}` });
+  if (filters.skillCeiling && filters.skillCeiling !== "all") pills.push({ key: "skillCeiling", label: `Ceiling: ${CEILING_LABELS[filters.skillCeiling] || filters.skillCeiling}` });
   if (filters.tag) pills.push({ key: "tag", label: `#${filters.tag}` });
   if (filters.similarTo) {
     const src = allHobbies.find((h) => h.id === filters.similarTo);
@@ -505,7 +516,7 @@ export function renderCompareModalBody(container, hobbies, state) {
           ${row("Mental Load", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.mentalLoad)}</td>`)}
           ${row("Social Mode", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.social)}</td>`)}
           ${row("Skill Ceiling", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.skillCeiling)}</td>`)}
-          ${row("Gear", (h) => `<td>${escapeHtml((h.gear || []).join(", "))}</td>`)}
+          ${row("Gear", (h) => `<td>${escapeHtml(getHobbyGearTiers(h).starter.join(", "))}</td>`)}
           ${row("Actions", (h) => `
             <td>
               <div class="pill-group">
