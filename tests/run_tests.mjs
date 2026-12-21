@@ -1792,6 +1792,8 @@ test("audit fixes: sw.js fallbacks, light-theme WCAG contrast, and no nested but
   }
   // Bench active-stack row keeps sibling role="button" (no nested button inside it)
   assert.ok(!/<div class="hairline-row bench-row"[^>]*role="button"/.test(fragments.bench), "bench-row should not carry role=button");
+});
+
 test("remapMergedIds preserves colliding keys structurally without rewriting unrelated text", () => {
   const mergedNotes1 = sanitizeState({
     notes: { "3d-modelling": "old note", "blender-3d": "new note" },
