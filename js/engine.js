@@ -21,8 +21,8 @@ function normalizeQuizSetupRank(val) {
 
 const VIBE_TAGS = {
   "sharp-logic": ["puzzles", "logic", "strategy", "deduction", "math", "coding", "computing", "systems", "optimization"],
-  "chill-unwind": ["relaxing", "low-impact", "patience", "nature", "observation", "reading", "sensory", "offline"],
-  "tactile-hands": ["hands-on", "craft", "dexterity", "tactile", "mechanical", "cooking", "wrenching", "wood", "textiles"],
+  "chill-unwind": ["relaxing", "low-impact", "patience", "nature", "observation", "reading", "sensory", "mindful"],
+  "tactile-hands": ["hands-on", "craft", "dexterity", "tactile", "mechanical", "cooking", "wood", "textiles"],
   "active-body": ["cardio", "strength", "balance", "fitness", "endurance", "team-sport", "coordination", "reflexes"],
 };
 

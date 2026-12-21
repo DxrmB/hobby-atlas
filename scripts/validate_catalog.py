@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "hobbies.json"
 INTERESTS_DATA = ROOT / "data" / "interests.json"
+ALLOWED_TAGS_FILE = ROOT / "scripts" / "allowed_tags.json"
 ICONS_JS = ROOT / "js" / "icons.js"
 
 VALID_DOMAINS = {
@@ -86,8 +87,19 @@ def derive_cost_tier(s_min: int, s_max: int, m_min: int, m_max: int) -> str:
 
 def main():
     items = json.loads(DATA.read_text(encoding="utf-8"))
-    valid_icons = load_valid_icons()
+    allowed_tags = set()
     errors = []
+    if ALLOWED_TAGS_FILE.exists():
+        raw_allowed = json.loads(ALLOWED_TAGS_FILE.read_text(encoding="utf-8"))
+        if not isinstance(raw_allowed, list) or not all(isinstance(t, str) and t.strip() for t in raw_allowed):
+            errors.append("scripts/allowed_tags.json must be a list of non-empty strings")
+        elif len(raw_allowed) != len(set(raw_allowed)):
+            errors.append("scripts/allowed_tags.json contains duplicate tags")
+        else:
+            allowed_tags = set(raw_allowed)
+    else:
+        errors.append("Missing scripts/allowed_tags.json")
+    valid_icons = load_valid_icons()
     if ICONS_JS.exists() and not valid_icons:
         errors.append("Could not parse icon keys from js/icons.js")
     ids = [h.get("id") for h in items]
@@ -129,6 +141,16 @@ def main():
             errors.append(f"{hid}: invalid skillCeiling")
         if not isinstance(h.get("firstTenMinutes"), list) or len(h["firstTenMinutes"]) < 2:
             errors.append(f"{hid}: needs at least 2 firstTenMinutes steps")
+        tags = h.get("tags")
+        if not isinstance(tags, list) or len(tags) < 2 or not all(isinstance(t, str) and t.strip() for t in tags):
+            errors.append(f"{hid}: needs at least 2 non-empty string tags")
+        else:
+            if len(tags) != len(set(tags)):
+                errors.append(f"{hid}: duplicate tags found")
+            if allowed_tags:
+                bad_tags = [t for t in tags if t not in allowed_tags]
+                if bad_tags:
+                    errors.append(f"{hid}: tag(s) outside allowed_tags.json: {', '.join(bad_tags)}")
         if len(h.get("related", [])) != len(set(h.get("related", []))):
             errors.append(f"{hid}: duplicate related IDs")
         for r in h.get("related", []):
