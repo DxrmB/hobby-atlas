@@ -18,7 +18,7 @@ Living plan for **Hobby Atlas**.
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata (363 venues, 157 required, 96 with separate `supplies` shop searches; 113 shop-only). None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -97,11 +97,11 @@ Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: li
 - Updated 147 hobbies: 39 `free → low`, 57 `moderate → low`, 43 `high → moderate`, 7 `low → moderate`, 1 `high → low`. New baseline (21 Dec 2026): 290 Free, 262 Low, 313 Moderate, 85 High.
 - Enforced by `scripts/validate_catalog.py` (checks integer bounds, sync with display strings, and derived `cost` tier). Free filter, card badges, filter dropdown/pills (`< €30`, `< €150`), and quiz budget answers all agree on `cost`.
 
-**B2. Find Nearby: venue vs shop** (S, medium to high)
-- Add `location.kind`: `venue` (where you do it) or `shop` (where you buy supplies). 114 hobbies have only `shop=*` tags, so Paper Marbling and PC Building show a craft or computer shop in the same box as an animal shelter. Show shops as "Where to buy supplies", or drop them.
-- Audit `location.required`: Track Days and Capoeira say `false` but need a circuit or a class (140 of 476 are `true`).
-- Round two: in a 40-entry sample 10 had location problems: 5 shop-only, 4 venue plus shop mixed (Drums and Percussion, Encaustic Painting, Ink Wash, Lap Steel), 1 broken. Sound Baths is `required: true` but has empty `osmTags` and an at-home starter. Also check every `required: true` entry has at least one `osmTags` value.
-- Fold in the open live-Overpass check from milestone 2.
+**B2. Find Nearby: venue vs shop** (S, medium to high) — **done** (21 Dec 2026)
+- Added `location.kind` (`venue` or `shop`) to all 476 location entries: 363 `venue` (265 venue-only, 96 with a separate `supplies` object splitting out `shop=*` tags, 2 optional venues with empty `osmTags`: `sound-baths`, `fossil-hunting`) and 113 `shop` (all `required: false`, `shop=*` tags only). Reclassified `boardgame-club-meetup` from shop-only to `venue` (`amenity=library`, `amenity=cafe`, `amenity=community_centre`) with `supplies` (`shop=games`).
+- Audited `location.required`: now 157 `true` and 319 `false` (19 `false → true`, including Track Days and Capoeira; 2 `true → false`: Sound Baths and Barre). Filled `osmTags` on the remaining 8 `required: true` entries plus `barre` using existing catalog tags.
+- Updated `js/location.js`, `js/views/catalog.js`, and `js/main.js` so shops render separately under **Where to buy supplies** (and Compare labels them `Supplies`), and enforced the schema in `scripts/validate_catalog.py` plus tests in `tests/run_tests.mjs`.
+- Live Overpass check: unverified (endpoints unreachable from the sandbox; still open from milestone 2).
 
 **B3. Tag taxonomy** (M, high)
 - 1,149 unique tags, 648 used once (dead-end badges when clicked), 24 singular/plural pairs (indoor/indoors, electronic/electronics) and spelling splits (relaxing/relaxation, color/colour). Collapse to about 150–250 controlled tags; the validator enforces the list.

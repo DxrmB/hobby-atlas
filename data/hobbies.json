@@ -2316,13 +2316,20 @@
       "Week 4: Put a tiny weekend gadget into a cardboard or reused container."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Hackerspace, makerspace, or electronics parts shop",
-      "search": "makerspace electronics shop",
+      "venue": "Hackerspace or makerspace",
+      "search": "makerspace",
       "osmTags": [
-        "leisure=hackerspace",
-        "shop=radiotechnics"
-      ]
+        "leisure=hackerspace"
+      ],
+      "supplies": {
+        "label": "Electronics parts shop",
+        "search": "electronics shop",
+        "osmTags": [
+          "shop=radiotechnics"
+        ]
+      }
     }
   },
   {
@@ -4928,6 +4935,7 @@
       "Week 4: Test the next progression lever—lift one toe off the floor in tuck L-sit or extend legs briefly out of crow—and film one angle to check form."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Calisthenics park or outdoor fitness station",
       "search": "calisthenics park",
@@ -6003,6 +6011,7 @@
       "Week 4: Run your first continuous 5-minute block comfortably, and pick a flat, traffic-free local parkrun course as your target benchmark."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Running track or athletics track",
       "search": "running track",
@@ -6179,6 +6188,7 @@
       "Week 4: Play a solo 501 leg tracking your 3-dart average."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Pub, darts club, or home board",
       "search": "darts club pub",
@@ -6274,6 +6284,7 @@
       "Week 4: Log your score on the same 9 holes to compare progress."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Disc golf course",
       "search": "disc golf course",
@@ -6370,6 +6381,7 @@
       "Week 4: Project one problem slightly above your grade over two sessions."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Bouldering or climbing gym",
       "search": "bouldering gym climbing wall",
@@ -6461,6 +6473,7 @@
       "Week 4: Try turning 180° at the middle of the line or walking backwards 3 steps."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Public park with sturdy trees",
       "search": "public park",
@@ -6633,6 +6646,7 @@
       "Week 4: Track your first 30-arrow score at a comfortable distance."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Archery range or club",
       "search": "archery range club",
@@ -6852,6 +6866,7 @@
       "Week 4: Pair ear clues with a calm visual scan—track call vs. song variants (sharp alarm ticks vs. territorial melody) for 3 regular garden birds."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Bird hide, nature reserve, or park",
       "search": "bird watching nature reserve",
@@ -6960,6 +6975,7 @@
       "Week 4: Practice the Identify tab on the web interface by helping confirm 10 easy, unmistakable species posted by nearby beginners."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve, botanical garden, or park",
       "search": "nature reserve",
@@ -7651,6 +7667,7 @@
       "Week 4: Revisit the same walk at dusk or in rain, cataloguing 3 non-tree wild plants (e.g., cleavers, ribwort plantain, nettle) and noting their soil clues."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Botanical garden, nature reserve, or park",
       "search": "nature reserve botanical garden",
@@ -7764,6 +7781,7 @@
       "Week 4: Build a labeled 5-rock pocket reference tray noting luster, grain size, and wet-vs-dry color change (wet pebbles reveal hidden patterns)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Geological outcrop, fossil site, cliff, or beach",
       "search": "geological site beach cliff",
@@ -7868,6 +7886,7 @@
       "Week 4: Pair live radar clicks with LiveATC audio (if your nearest airport is covered) to match runway approach vectors with actual landing turns."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Airport or airfield viewing area",
       "search": "airport viewing area",
@@ -7969,6 +7988,7 @@
       "Week 4: Track an unusual non-cargo hull (research vessel, dredger, cable layer, or tall ship) and cross-check its destination wind/wave forecast."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Port, harbour, or marina",
       "search": "harbour marina port",
@@ -8080,6 +8100,7 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Orienteering course, nature reserve, or park",
       "search": "orienteering course",
@@ -10483,6 +10504,7 @@
       "Week 4: Visit a public star party to look through larger club telescopes free."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dark-sky park, observatory, or astronomy club",
       "search": "observatory planetarium astronomy club",
@@ -10991,6 +11013,7 @@
       "Week 4: Check an unpowered cable or fuse using continuity mode (never on a live circuit or battery) and check battery charge using DC voltage mode on a borrowed or starter multimeter—or plan your first no-solder battery swap."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Hackerspace or makerspace (for tools and repair events)",
       "search": "makerspace repair cafe",
@@ -11617,6 +11640,7 @@
       "Week 4: Inspect an old broken cable or remote to attempt a real repair."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace hackerspace",
@@ -11830,6 +11854,7 @@
       "Week 4: Try matte topcoat or subtle metallic dry-brushing on one test part."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Scale model or hobby shop",
       "search": "model hobby shop",
@@ -12442,14 +12467,21 @@
       "Week 4: Build a tiny emergency saddle-bag kit and test every tool in it."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "DIY bike co-op, repair stand, or bike shop",
-      "search": "bicycle repair shop",
+      "venue": "DIY bike co-op or repair stand",
+      "search": "bicycle repair station",
       "osmTags": [
         "service:bicycle:diy=yes",
-        "amenity=bicycle_repair_station",
-        "shop=bicycle"
-      ]
+        "amenity=bicycle_repair_station"
+      ],
+      "supplies": {
+        "label": "Bike shop",
+        "search": "bike shop",
+        "osmTags": [
+          "shop=bicycle"
+        ]
+      }
     }
   },
   {
@@ -12547,6 +12579,7 @@
       "Week 4: Start a small finds pouch/jar sorted by date and location."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Beach or permitted open field",
       "search": "beach",
@@ -14194,13 +14227,20 @@
       "Week 4: Record a rough 60-second phone take so you can hear future progress."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music shop or music school",
-      "search": "music shop",
+      "venue": "Music school",
+      "search": "music school",
       "osmTags": [
-        "shop=musical_instrument",
         "amenity=music_school"
-      ]
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -14303,13 +14343,20 @@
       "Week 4: Pick out the melody of one favorite song strictly by ear."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music shop or music school",
-      "search": "music shop",
+      "venue": "Music school",
+      "search": "music school",
       "osmTags": [
-        "shop=musical_instrument",
         "amenity=music_school"
-      ]
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -14417,14 +14464,21 @@
       "Week 4: Review your developed contact sheet and mark the 3 frames that worked best."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Film lab, camera store, or photo shop",
-      "search": "film lab camera shop",
+      "venue": "Film lab",
+      "search": "film lab",
       "osmTags": [
-        "craft=photographic_laboratory",
-        "shop=camera",
-        "shop=photo"
-      ]
+        "craft=photographic_laboratory"
+      ],
+      "supplies": {
+        "label": "Camera or photo shop",
+        "search": "camera shop",
+        "osmTags": [
+          "shop=camera",
+          "shop=photo"
+        ]
+      }
     }
   },
   {
@@ -15799,6 +15853,7 @@
       "Week 4: Walk through a shop with a strict 'repairable' lens—spot one item discounted purely for a loose button, dusty casing, or tarnished surface that takes 10 minutes at home to revive."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Charity shop, thrift store, or antique shop",
       "search": "charity thrift shop",
@@ -17499,6 +17554,7 @@
       "Week 4: Play a friendly best-of-5 to 11 tracking serve points won."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Table tennis club, park table, or community hall",
       "search": "table tennis club",
@@ -17594,6 +17650,7 @@
       "Week 4: Try rotating doubles court positioning with a partner."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Badminton court or sports hall",
       "search": "badminton court",
@@ -17874,6 +17931,7 @@
       "Week 4: Learn to distinguish two look-alike local snails (e.g., periwinkles vs. dog whelks) by shell spire shape and aperture."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Rocky shoreline, tidal flat, or beach",
       "search": "rocky beach tide pools",
@@ -17991,6 +18049,7 @@
       "Week 4: Look beyond mud for secondary signs: chewed hazelnuts (squirrel split vs. mouse nibble), rubbed bark, or owl pellets."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve, national park, or park trail",
       "search": "nature reserve",
@@ -18096,6 +18155,7 @@
       "Week 4: Learn tip-dragging turns and wind-range awareness."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Windy beach, open common, or large park",
       "search": "beach or open park",
@@ -18391,6 +18451,7 @@
       "Week 4: Pick a landmark on your horizon (tree, spire, ridge) and measure roughly how many sun-widths the sunset shifted over the month."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Scenic viewpoint or overlook",
       "search": "scenic viewpoint overlook",
@@ -19669,12 +19730,22 @@
       "Week 4: Volunteer to teach one light 20-minute opener game you learned earlier to a brand-new attendee."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
-      "venue": "Board game cafe or hobby shop",
-      "search": "board game cafe store",
+      "venue": "Library, cafe, or community centre",
+      "search": "board game cafe",
       "osmTags": [
-        "shop=games"
-      ]
+        "amenity=library",
+        "amenity=cafe",
+        "amenity=community_centre"
+      ],
+      "supplies": {
+        "label": "Board game shop",
+        "search": "board game shop",
+        "osmTags": [
+          "shop=games"
+        ]
+      }
     }
   },
   {
@@ -19770,6 +19841,7 @@
       "Week 4: Play an objective-heavy scenario (capture the flag or medic rules) with a new squad."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Airsoft field or arena",
       "search": "airsoft field",
@@ -19883,6 +19955,7 @@
       "Week 4: Visit with a friend and trade high scores across three different machines."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Arcade or retro barcade",
       "search": "arcade barcade",
@@ -20098,6 +20171,7 @@
       "Week 4: Track plays and ratings on BoardGameGeek to see which weight and genre click."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Board game shop or cafe",
       "search": "board game cafe or shop",
@@ -20722,6 +20796,7 @@
       "Week 4: If planning a live venue, compare enthusiast ratings (e.g., Morty or TERPECA lists) to pick a room known for tactile, fair puzzles."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Escape room venue",
       "search": "escape room",
@@ -21725,6 +21800,7 @@
       "Week 4: Play against a local club opponent with your tuned list."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Local game or hobby store",
       "search": "miniature wargaming store",
@@ -21927,6 +22003,7 @@
       "Week 4: Try a capture-the-flag or scenario field day with larger teams."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Paintball field",
       "search": "paintball field",
@@ -22032,6 +22109,7 @@
       "Week 4: Play one casual local tournament night to swap flipper tips with regulars."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Pinball arcade or game hall",
       "search": "pinball arcade",
@@ -22136,6 +22214,7 @@
       "Week 4: Notice your team's recurring weak round (e.g., sports, classical music, or local geography) and invite a friend who fills that gap."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Pub or bar hosting trivia nights",
       "search": "pub trivia night",
@@ -22741,6 +22820,7 @@
       "Week 4: Volunteer to GM one 2-hour mini-dungeon to experience running the world."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Local game store or tabletop hub",
       "search": "tabletop RPG game store",
@@ -22854,6 +22934,7 @@
       "Week 4: Play against two different archetypes (fast aggro vs. slow control)."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Local game or trading card shop",
       "search": "trading card game store",
@@ -23552,6 +23633,7 @@
       "Week 4: Check a light-pollution map and plan one shoot from a darker Bortle class site."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Astronomical observatory",
       "search": "astronomical observatory",
@@ -23763,6 +23845,7 @@
       "Week 4: Draft a concise one-page 'staff ride' brief for a second site covering ground, approach routes, and three command decision points."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Historic battlefield or military museum",
       "search": "historic battlefield site",
@@ -24160,6 +24243,7 @@
       "Week 4: Follow up on your iNaturalist IDs, record host plants in your observation notes, and revisit the same shrub at dusk to spot nocturnal replacements."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or park",
       "search": "nature reserve park",
@@ -24478,6 +24562,7 @@
       "Week 4: Post an uncleaned mystery find to r/fossilid with a coin for scale to confirm ID."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Coastal cliffs, quarry, or geology trail",
       "search": "fossil beach geology",
@@ -24675,6 +24760,7 @@
       "Week 4: Map out two neighboring burial grounds' stone types (slate, limestone, sandstone, granite) and note which minerals survived weathering best."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Historic cemetery or churchyard",
       "search": "historic cemetery graveyard",
@@ -24983,6 +25069,7 @@
       "Week 4: Catalog 5 surviving ironwork details (mileposts, tie-rod anchor plates, foundry stamps) with dates and GPS pins in a personal field notebook."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Historic industrial site, mine, or canal",
       "search": "historic industrial site",
@@ -25186,6 +25273,7 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Language school or class venue",
       "search": "language school",
@@ -26930,6 +27018,7 @@
       "Week 4: Visit a local community sauna or open-water swimming group with a buddy and practice safe gradual rewarming."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Sauna, bathhouse, or swim spot",
       "search": "sauna cold plunge bathhouse",
@@ -27321,6 +27410,7 @@
       "Week 4: Bring a small thermos of warm tea to anchor your pause under the canopy."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Woodland, nature reserve or park",
       "search": "woodland nature reserve",
@@ -27792,6 +27882,7 @@
       "Week 4: Revisit the same beginner video and notice how much smoother spinal roll-ups feel."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Pilates studio (or mat at home)",
       "search": "pilates studio",
@@ -27887,6 +27978,7 @@
       "Week 4: Experiment with a 5-minute standing stillness ('Zhan Zhuang') at the end of your flow."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Community hall or martial arts school",
       "search": "tai chi class",
@@ -27991,13 +28083,20 @@
       "Week 4: Jot one sentence about the book in a log or tell a friend the best idea you took from it."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Library or bookshop",
+      "venue": "Library",
       "search": "library",
       "osmTags": [
-        "amenity=library",
-        "shop=books"
-      ]
+        "amenity=library"
+      ],
+      "supplies": {
+        "label": "Bookshop",
+        "search": "bookshop",
+        "osmTags": [
+          "shop=books"
+        ]
+      }
     }
   },
   {
@@ -28107,6 +28206,7 @@
       "Week 4: Take notes on the 3 most common failures at your café (usually cords, fuses, or jammed switches)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Community hall or makerspace running repair events",
       "search": "repair cafe",
@@ -28206,7 +28306,8 @@
       "Week 4: Attend one local live sound bath if curious—feeling room vibrations in person differs sharply from headphones."
     ],
     "location": {
-      "required": true,
+      "kind": "venue",
+      "required": false,
       "venue": "Wellness studio or sound bath event",
       "search": "sound bath wellness studio",
       "osmTags": []
@@ -28305,6 +28406,7 @@
       "Week 4: Attend one local drop-in class so an instructor can check your knee tracking and shoulder tension."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Community hall or martial arts school",
       "search": "tai chi class",
@@ -28702,6 +28804,7 @@
       "Week 4: Practice 5 minutes of unguided sun salutations plus seated breathing with zero video playing."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Yoga studio (or practice at home)",
       "search": "yoga studio",
@@ -29385,6 +29488,7 @@
       "Week 4: Pair one flight with honey, fig jam, walnuts, or crisp apple slices."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Cheesemonger or deli",
       "search": "cheese shop",
@@ -29580,6 +29684,7 @@
       "Week 4: Pair a bright single-origin dark square with espresso, black tea, or red wine."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Chocolate shop or chocolatier",
       "search": "chocolate shop",
@@ -29867,13 +29972,20 @@
       "Week 4: Try a natural-process Ethiopian or Kenyan green bean for dramatic fruit aromatics."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Specialty coffee shop or roaster",
-      "search": "coffee roaster",
+      "venue": "Specialty coffee cafe",
+      "search": "specialty coffee",
       "osmTags": [
-        "shop=coffee",
         "amenity=cafe"
-      ]
+      ],
+      "supplies": {
+        "label": "Coffee roaster or bean shop",
+        "search": "coffee roaster",
+        "osmTags": [
+          "shop=coffee"
+        ]
+      }
     }
   },
   {
@@ -29969,13 +30081,20 @@
       "Week 4: Attend a local specialty roaster's public cupping to calibrate your vocabulary."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Specialty coffee shop or roaster",
-      "search": "coffee roaster",
+      "venue": "Specialty coffee cafe",
+      "search": "specialty coffee",
       "osmTags": [
-        "shop=coffee",
         "amenity=cafe"
-      ]
+      ],
+      "supplies": {
+        "label": "Coffee roaster or bean shop",
+        "search": "coffee roaster",
+        "osmTags": [
+          "shop=coffee"
+        ]
+      }
     }
   },
   {
@@ -30251,14 +30370,21 @@
       "Week 4: Track serving temp—notice how a stout opens up as it warms from 5°C to 12°C."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Craft brewery, taproom or pub",
       "search": "craft brewery",
       "osmTags": [
         "craft=brewery",
-        "amenity=pub",
-        "shop=alcohol"
-      ]
+        "amenity=pub"
+      ],
+      "supplies": {
+        "label": "Bottle shop or off-licence",
+        "search": "craft beer shop",
+        "osmTags": [
+          "shop=alcohol"
+        ]
+      }
     }
   },
   {
@@ -30538,13 +30664,20 @@
       "Week 4: Arrive near closing time once to spot bargains on imperfect preserving produce."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Farmers' market or food market",
+      "venue": "Farmers' market",
       "search": "farmers market",
       "osmTags": [
-        "amenity=marketplace",
-        "shop=farm"
-      ]
+        "amenity=marketplace"
+      ],
+      "supplies": {
+        "label": "Farm shop",
+        "search": "farm shop",
+        "osmTags": [
+          "shop=farm"
+        ]
+      }
     }
   },
   {
@@ -30731,13 +30864,20 @@
       "Week 4: Plan a 2-course dinner for friends designed around two intentional wine pairings."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Wine shop or winery",
-      "search": "wine shop",
+      "venue": "Winery or tasting room",
+      "search": "winery",
       "osmTags": [
-        "shop=wine",
         "craft=winery"
-      ]
+      ],
+      "supplies": {
+        "label": "Wine shop",
+        "search": "wine shop",
+        "osmTags": [
+          "shop=wine"
+        ]
+      }
     }
   },
   {
@@ -30922,6 +31062,7 @@
       "Week 4: Share a clean printable map of your favorite crawl with visiting friends."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Street food market or takeaway",
       "search": "street food market",
@@ -32985,6 +33126,7 @@
       "Week 4: Edit a review down to 120 sharp, fair words worthy of sharing with a friend."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Restaurants and cafes",
       "search": "restaurant",
@@ -33460,6 +33602,7 @@
       "Week 4: Recreate one favorite cheap street bite at home using market spices."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Street food market or takeaway",
       "search": "street food market",
@@ -33967,6 +34110,7 @@
       "Week 4: Attend an introductory local tea-school gathering to feel real host-guest etiquette."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Tea shop or tea house",
       "search": "tea shop",
@@ -34146,13 +34290,20 @@
       "Week 4: Attend a shop dram night or swap small labeled sample vials with a friend."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Distillery or whisky shop",
+      "venue": "Distillery",
       "search": "whisky distillery",
       "osmTags": [
-        "craft=distillery",
-        "shop=alcohol"
-      ]
+        "craft=distillery"
+      ],
+      "supplies": {
+        "label": "Whisky or spirits shop",
+        "search": "whisky shop",
+        "osmTags": [
+          "shop=alcohol"
+        ]
+      }
     }
   },
   {
@@ -34239,13 +34390,20 @@
       "Week 4: Age bottles sideways in a dark cool spot for 3–6 months and note how flavors round out."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Wine shop or winery",
-      "search": "wine shop",
+      "venue": "Winery",
+      "search": "winery",
       "osmTags": [
-        "shop=wine",
         "craft=winery"
-      ]
+      ],
+      "supplies": {
+        "label": "Wine shop",
+        "search": "wine shop",
+        "osmTags": [
+          "shop=wine"
+        ]
+      }
     }
   },
   {
@@ -34331,13 +34489,20 @@
       "Week 4: Cover labels with foil bags and let friends guess red grapes blindly."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
-      "venue": "Winery, wine bar, or tasting room",
+      "venue": "Winery or tasting room",
       "search": "wine tasting winery",
       "osmTags": [
-        "craft=winery",
-        "shop=wine"
-      ]
+        "craft=winery"
+      ],
+      "supplies": {
+        "label": "Wine shop",
+        "search": "wine shop",
+        "osmTags": [
+          "shop=wine"
+        ]
+      }
     }
   },
   {
@@ -34631,14 +34796,21 @@
       "Week 4: Keep a simple provenance log noting where each find came from, purchase price, and condition notes."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Antique shop, flea market or second-hand shop",
-      "search": "antiques",
+      "venue": "Flea market",
+      "search": "flea market",
       "osmTags": [
-        "shop=antiques",
-        "amenity=marketplace",
-        "shop=second_hand"
-      ]
+        "amenity=marketplace"
+      ],
+      "supplies": {
+        "label": "Antique or second-hand shop",
+        "search": "antiques",
+        "osmTags": [
+          "shop=antiques",
+          "shop=second_hand"
+        ]
+      }
     }
   },
   {
@@ -34754,13 +34926,20 @@
       "Week 4: Plan a small two- or three-piece wall pairing or seasonal portfolio rotation."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art gallery or print shop",
+      "venue": "Art gallery",
       "search": "art gallery",
       "osmTags": [
-        "tourism=gallery",
-        "shop=art"
-      ]
+        "tourism=gallery"
+      ],
+      "supplies": {
+        "label": "Art or print shop",
+        "search": "print shop",
+        "osmTags": [
+          "shop=art"
+        ]
+      }
     }
   },
   {
@@ -34861,6 +35040,7 @@
       "Week 4: Try trading a duplicate blind-box pull with a local collector instead of buying blindly."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Toy, model or collectors' shop",
       "search": "collectors shop",
@@ -34979,6 +35159,7 @@
       "Week 4: Add a brief index card beside each note summarizing the political era when it circulated."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Collectors' shop or antique dealer",
       "search": "collectors shop",
@@ -35093,13 +35274,20 @@
       "Week 4: Compare your group's diverging interpretations to spot reading blind spots for next month."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Library or bookshop",
+      "venue": "Library",
       "search": "library",
       "osmTags": [
-        "amenity=library",
-        "shop=books"
-      ]
+        "amenity=library"
+      ],
+      "supplies": {
+        "label": "Bookshop",
+        "search": "bookshop",
+        "osmTags": [
+          "shop=books"
+        ]
+      }
     }
   },
   {
@@ -35397,6 +35585,7 @@
       "Week 4: Design and print a folded J-card sleeve for your first homemade mixtape."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Record shop or second-hand shop",
       "search": "record shop",
@@ -35519,6 +35708,7 @@
       "Week 4: Pin every visited castle on a personal map layer with era, condition, and access notes."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Castle or fortification",
       "search": "castle",
@@ -35624,6 +35814,7 @@
       "Week 4: Rate each coaster's pacing, restraints, and smoothness in your credit log to clarify your top 5."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Amusement or theme park",
       "search": "theme park roller coaster",
@@ -35737,6 +35928,7 @@
       "Week 4: Visit a local coin club or browse r/AncientCoins and r/Silverbugs to explore a new era or metal."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Collectors' shop or antique dealer",
       "search": "collectors shop",
@@ -35845,10 +36037,15 @@
       "Week 4: Bring a friend to a different neighborhood room and compare audience energy."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Comedy club or open-mic venue",
       "search": "comedy club",
-      "osmTags": []
+      "osmTags": [
+        "amenity=theatre",
+        "amenity=bar",
+        "amenity=pub"
+      ]
     }
   },
   {
@@ -35949,6 +36146,7 @@
       "Week 4: Organize your short box by publisher or creative team with labeled dividers."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Bookshop or comic and collectors' shop",
       "search": "comic shop",
@@ -36071,6 +36269,7 @@
       "Week 4: Log model maker, year, scale, and color variation in a simple spreadsheet."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Toy, model or collectors' shop",
       "search": "collectors shop",
@@ -36282,6 +36481,7 @@
       "Week 4: Keep accessories and spare hands in labeled zip bags inside a single tidy parts organizer."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Toy, model or collectors' shop",
       "search": "collectors shop",
@@ -36387,6 +36587,7 @@
       "Week 4: Rate each sample strictly by whether you would miss it—only full-bottle genuine 9/10 loves."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Perfumery or fragrance shop",
       "search": "perfume shop",
@@ -36495,14 +36696,21 @@
       "Week 4: Revisit one recurring artist across two different shows to track how their materials evolve."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Art gallery or museum",
       "search": "art gallery",
       "osmTags": [
         "tourism=gallery",
-        "tourism=museum",
-        "shop=art"
-      ]
+        "tourism=museum"
+      ],
+      "supplies": {
+        "label": "Art shop",
+        "search": "art shop",
+        "osmTags": [
+          "shop=art"
+        ]
+      }
     }
   },
   {
@@ -36608,6 +36816,7 @@
       "Week 4: Track the best- and worst-sounding venues in your city in your personal gig journal."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Live music venue, theatre or club",
       "search": "live music venue",
@@ -36731,6 +36940,7 @@
       "Week 4: Plot a custom map of every ground within your county or metro region to tick off seasonally."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Football or sports stadium",
       "search": "stadium",
@@ -36842,6 +37052,7 @@
       "Week 4: Keep a short 'reference album' notebook describing what each recording tests (transient speed, stage depth, low end)."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Hi-fi shop or music shop",
       "search": "hi-fi shop",
@@ -37066,6 +37277,7 @@
       "Week 4: Cull any volume you would not reread by trading locally or donating to a library."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Bookshop or comic and collectors' shop",
       "search": "comic shop",
@@ -37282,6 +37494,7 @@
       "Week 4: Write a one-paragraph provenance card for each piece so its history stays attached."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Collectors' shop or antique dealer",
       "search": "collectors shop",
@@ -37404,6 +37617,7 @@
       "Week 4: Record seller, date, chemical formula, and exact mine/locality in a permanent specimen catalog."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Collectors' shop or antique dealer",
       "search": "collectors shop",
@@ -37511,6 +37725,7 @@
       "Week 4: Build a neat binder mixing acquired cinema stills with your own saved movie ticket stubs."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Collectors' shop or antique dealer",
       "search": "collectors shop",
@@ -37628,6 +37843,7 @@
       "Week 4: Keep a tide-and-stretch journal noting how winter storms uncover new shingle patches."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Tidal foreshore or beach",
       "search": "foreshore",
@@ -37738,6 +37954,7 @@
       "Week 4: Attend a free lunchtime curator talk or volunteer tour to catch behind-the-scenes details."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Museum or heritage site",
       "search": "museum heritage site",
@@ -37848,6 +38065,7 @@
       "Week 4: Log each production with cast, conductor, staging vibe, and standout musical moment."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Opera house or theatre",
       "search": "opera house",
@@ -37964,6 +38182,7 @@
       "Week 4: Always label every vial immediately with formula code, date, and percentage concentration."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Perfumery or fragrance shop",
       "search": "perfume shop",
@@ -38184,6 +38403,7 @@
       "Week 4: Always hold old corners gently and avoid rubber bands that snap and scar paper."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Collectors' shop or antique dealer",
       "search": "collectors shop",
@@ -38291,14 +38511,21 @@
       "Week 4: Log artist, event date, print size, and edition run on a tiny slip tucked behind the frame."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art shop, gallery or framer",
-      "search": "poster shop",
+      "venue": "Art gallery",
+      "search": "art gallery",
       "osmTags": [
-        "shop=art",
-        "shop=frame",
         "tourism=gallery"
-      ]
+      ],
+      "supplies": {
+        "label": "Art shop or framer",
+        "search": "poster shop",
+        "osmTags": [
+          "shop=art",
+          "shop=frame"
+        ]
+      }
     }
   },
   {
@@ -38414,6 +38641,7 @@
       "Week 4: Keep prized copies away from damp exterior walls, direct sunlight, and food."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Antiquarian bookshop or antique dealer",
       "search": "antiquarian bookshop",
@@ -38536,6 +38764,7 @@
       "Week 4: Track loose vs complete-in-box condition and test battery-backed saves regularly."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Retro games shop or second-hand shop",
       "search": "retro games shop",
@@ -38635,6 +38864,7 @@
       "Week 4: Rotate pairs across days so foam cushions decompress and interiors air out fully."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Sneaker or shoe shop",
       "search": "sneaker shop",
@@ -38756,6 +38986,7 @@
       "Week 4: Track purchase price and date in a spreadsheet so collecting stays intentional and fun."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Card, games or collectors' shop",
       "search": "trading card shop",
@@ -38873,6 +39104,7 @@
       "Week 4: Learn to measure perforation teeth per 2cm to tell near-identical reissues apart."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Collectors' shop or antique dealer",
       "search": "collectors shop",
@@ -39077,6 +39309,7 @@
       "Week 4: Attend a post-show Q&A or talkback session to hear actors and designers dissect choices."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Theatre or performing arts venue",
       "search": "theatre",
@@ -39192,6 +39425,7 @@
       "Week 4: Visit a heritage railway gala day to log preserved steam and vintage diesel classes."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Railway station or heritage railway",
       "search": "railway station",
@@ -39417,6 +39651,7 @@
       "Week 4: Always use Japanese JIS screwdrivers on Japanese camera bodies—standard Phillips bits strip screws immediately."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Camera shop or second-hand shop",
       "search": "camera shop",
@@ -39644,6 +39879,7 @@
       "Week 4: Track stylus hours gently and replace needles before they wear into distortion."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Record shop or second-hand shop",
       "search": "record shop",
@@ -39761,6 +39997,7 @@
       "Week 4: Always tape the backs of the lugs with masking tape before changing straps on prized watches."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Watch shop or jeweller",
       "search": "watch shop",
@@ -39878,6 +40115,7 @@
       "Week 4: Always follow designated pathways and conservation rules to leave fragile stonework and ecosystems untouched."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "World Heritage Site",
       "search": "world heritage site",
@@ -39987,6 +40225,7 @@
       "Week 4: Customize pocket layout and strap hardware for a daily-carry bag."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -40373,6 +40612,7 @@
       "Week 4: Practice tying off thread securely inside rows and finishing with jump rings or clasps."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -40466,6 +40706,7 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Stationery or art shop",
       "search": "stationery shop",
@@ -40558,6 +40799,7 @@
       "Week 4: Blend two compatible fragrance oils (e.g., cedar + citrus) for a signature scent."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -40663,6 +40905,7 @@
       "Week 4: Pair a carved linocut or watercolor wash with hand-lettered envelopes."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -40869,6 +41112,7 @@
       "Week 4: Finish raw edges cleanly with bias tape, French seams, or decorative Sashiko stitching."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -41182,6 +41426,7 @@
       "Week 4: Design your own simple vector decals in Inkscape instead of relying on templates."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -41292,6 +41537,7 @@
       "Week 4: Convert an 8×8 or 16×16 pixel sprite into a custom pattern."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -41398,6 +41644,7 @@
       "Week 4: Build 4–5 light topcoats with gentle fine-grit sanding between dried layers."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -41508,6 +41755,7 @@
       "Week 4: Frame your finished canvas or seal coasters with thin clear varnish."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -41608,6 +41856,7 @@
       "Week 4: Frame a scene in a wooden box or clear display cube with simple lighting."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -41796,6 +42045,7 @@
       "Week 4: Hide a simple battery-powered LED lamp inside a bead lampshade."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -41906,6 +42156,7 @@
       "Week 4: Press every single seam as you go and finish interiors with French or zigzag seams."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -42123,6 +42374,7 @@
       "Week 4: Embroider a subtle pocket accent directly onto a denim jacket or tote."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -42413,6 +42665,7 @@
       "Week 4: Change vase water every 2 days and re-snip tips to push vase life past 10 days."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Florist or garden centre",
       "search": "florist",
@@ -42518,6 +42771,7 @@
       "Week 4: Design an original 16×16 magnet or multi-board pixel wall piece."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -42623,13 +42877,20 @@
       "Week 4: Experiment with transparent overlays and bubble trapping for depth."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Glass studio or craft shop",
+      "venue": "Glass studio",
       "search": "stained glass studio",
       "osmTags": [
-        "craft=glaziery",
-        "shop=craft"
-      ]
+        "craft=glaziery"
+      ],
+      "supplies": {
+        "label": "Craft supply shop",
+        "search": "craft shop",
+        "osmTags": [
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -42744,6 +43005,7 @@
       "Week 4: Book one supervised introductory session to feel the heat, timing, and annealer workflow."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Glassblowing hot shop or studio",
       "search": "glassblowing studio workshop",
@@ -43043,6 +43305,7 @@
       "Week 4: Swap out spent blooms while preserving the longer-lasting structural branch."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Florist or garden centre",
       "search": "florist",
@@ -43148,6 +43411,7 @@
       "Week 4: Assemble a multi-strand necklace with clean crimp-bead finishes."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -43258,6 +43522,7 @@
       "Week 4: Fill a double-page spread documenting one week of receipts, notes, and tickets."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -43464,6 +43729,7 @@
       "Week 4: Knit your first hat in the round using circular needles and decreases."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -43569,6 +43835,7 @@
       "Week 4: Try a flat 10- or 12-strand pattern for a colorful bookmark or camera strap."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -43866,6 +44133,7 @@
       "Week 4: Design your own simple graphic pillow using graph paper and bulk acrylic yarn."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -43976,6 +44244,7 @@
       "Week 4: Digitize your own logo or line-art icon using free Inkscape + Ink/Stitch."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -44092,6 +44361,7 @@
       "Week 4: Design a textured mini wall hanging on a found driftwood branch."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -44197,6 +44467,7 @@
       "Week 4: Mount finished mini foods as keychain charms, earrings, or 1:12 dollhouse dishes."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -44494,6 +44765,7 @@
       "Week 4: Wrap wool around a simple twisted wire armature for poseable tiny limbs."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -44604,6 +44876,7 @@
       "Week 4: Add one decorative stitch (brick, Hungarian, or Rhodes) for subtle 3D texture."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -44710,6 +44983,7 @@
       "Week 4: Design your own simple nature silhouette ensuring every island connects back to the frame."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -44815,6 +45089,7 @@
       "Week 4: Build wired leaves and bend stems organically for asymmetric vase height."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -44930,6 +45205,7 @@
       "Week 4: Use your favorite marbled sheet as custom endpapers or wrap for a bound notebook."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -45040,6 +45316,7 @@
       "Week 4: Bind your handmade sheets directly into a rustic pamphlet-stitched notebook."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -45140,6 +45417,7 @@
       "Week 4: Sand edges wet under running water (avoid breathing dry plastic dust) and buff glossy."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -45245,6 +45523,7 @@
       "Week 4: Test two overlapping glaze dips on a test tile before committing your favorite piece."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Pottery or ceramics studio",
       "search": "pottery studio ceramics class",
@@ -45546,6 +45825,7 @@
       "Week 4: Experiment with 3D beehive cones and layered shading for framed botanical art."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -45651,6 +45931,7 @@
       "Week 4: Machine-stitch crisp binding strips around your first baby quilt or lap throw."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -45757,6 +46038,7 @@
       "Week 4: Always cure 7+ days fully before setting warm mugs on coasters (resin softens under high heat)."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -45867,6 +46149,7 @@
       "Week 4: Keep an open shoebox on your desk to collect future tickets and postcards effortlessly."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -45978,6 +46261,7 @@
       "Week 4: Branch into Dressmaking, Bag Making, or Quilting once straight seams feel effortless."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -46384,6 +46668,7 @@
       "Week 4: Try a simple two-color drop swirl before moving up to layered designs."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or ingredients shop",
       "search": "craft shop",
@@ -46494,6 +46779,7 @@
       "Week 4: Design a custom 3D pattern using a simple side gusset panel for stand-up volume."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -46605,6 +46891,7 @@
       "Week 4: Knit or weave a tiny swatch from your own handspun skein."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -46710,13 +46997,20 @@
       "Week 4: Experiment with black patina after scrubbing off flux cleanly for a crisp leaded look."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Glass studio or craft shop",
+      "venue": "Glass studio",
       "search": "stained glass studio",
       "osmTags": [
-        "craft=glaziery",
-        "shop=craft"
-      ]
+        "craft=glaziery"
+      ],
+      "supplies": {
+        "label": "Craft supply shop",
+        "search": "craft shop",
+        "osmTags": [
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -46815,6 +47109,7 @@
       "Week 4: Warm finished dry stone lightly and buff with natural beeswax to deepen natural colors."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Stonemason or sculpture studio",
       "search": "stonemason",
@@ -46915,6 +47210,7 @@
       "Week 4: Experiment with a classic cardioid or modular multiplication circle using evenly spaced pins."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Craft or hobby shop",
       "search": "craft shop",
@@ -47116,6 +47412,7 @@
       "Week 4: Add a second shuttle or ball thread to weave graceful chains linking rings."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Fabric, sewing or haberdashery shop",
       "search": "fabric shop",
@@ -47313,6 +47610,7 @@
       "Week 4: Test combining flat loop-pile outlines against shaved cut-pile color blocks."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -47418,6 +47716,7 @@
       "Week 4: Experiment with simple twill or houndstooth stripes by alternating light/dark warps."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -47518,6 +47817,7 @@
       "Week 4: Fuse silk scarf scraps into wool layers (nuno felting) for delicate ruffled wearables."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Wool or craft shop",
       "search": "wool shop",
@@ -47610,6 +47910,7 @@
       "Week 4: Strip old foliage in spring and reuse the exact same grapevine frame for dried grasses."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Florist or garden centre",
       "search": "florist",
@@ -47725,6 +48026,7 @@
       "Week 4: Design one simple bracket yourself in CAD and iterate on the fit."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Library or makerspace (optional)",
       "search": "3d printer library makerspace",
@@ -47826,6 +48128,7 @@
       "Week 4: Export a scaled mesh for 3D printing or use it as a reference in CAD."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -47930,6 +48233,7 @@
       "Week 4: Photograph the model near a sunny window to study realistic shadow angles."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -48031,6 +48335,7 @@
       "Week 4: Paint and enclose the gearbox so only the crank and moving story show."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -48148,6 +48453,7 @@
       "Week 4: Drift or fit your own set of simple pickup tongs or punch tool."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Blacksmithing forge or workshop",
       "search": "blacksmith forge class",
@@ -48448,6 +48754,7 @@
       "Week 4: Document a teardown photo log so reassembly of complex helicoids stays stress-free."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Camera shop or repair shop",
       "search": "camera repair",
@@ -48541,6 +48848,7 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Car wash or detailing shop",
       "search": "car wash",
@@ -48641,6 +48949,7 @@
       "Week 4: Replace aging rubber brake/fuel lines and flush fluids before the first shake-down."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Car parts shop or garage",
       "search": "car parts shop",
@@ -48747,6 +49056,7 @@
       "Week 4: Back up your stock ROM twice and learn recovery procedures before making tiny tweaks."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Car parts shop or garage",
       "search": "car parts shop",
@@ -48960,6 +49270,7 @@
       "Week 4: Drill clean holes, reassemble the case, and record a weird 60-second loop."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -49162,6 +49473,7 @@
       "Week 4: Sand lightly and oil or mask edges to eliminate smoke residue."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Fab lab or makerspace",
       "search": "makerspace laser cutter fab lab",
@@ -49272,6 +49584,7 @@
       "Week 4: Design a two-sided flipped carve using alignment dowel pins."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Fab lab or makerspace",
       "search": "makerspace CNC router",
@@ -49493,6 +49806,7 @@
       "Week 4: Enter a friendly local tournament to learn more in 3 minutes of fighting than months online."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -49802,14 +50116,21 @@
       "Week 4: Always review wind aloft and battery return-to-home margins before takeoff."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "RC flying field or model shop",
+      "venue": "RC flying field",
       "search": "rc flying club",
       "osmTags": [
-        "sport=model_aerodrome",
-        "shop=model",
-        "shop=hobby"
-      ]
+        "sport=model_aerodrome"
+      ],
+      "supplies": {
+        "label": "Model or hobby shop",
+        "search": "model hobby shop",
+        "osmTags": [
+          "shop=model",
+          "shop=hobby"
+        ]
+      }
     }
   },
   {
@@ -49904,6 +50225,7 @@
       "Week 4: Re-check spoke tension, axle nuts, and torque arm bolts after 100 km."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -50019,14 +50341,21 @@
       "Week 4: Replace a bent prop or motor plug and log your first outdoor park flight with a spotter."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "RC flying field or model shop",
+      "venue": "RC flying field",
       "search": "rc flying club",
       "osmTags": [
-        "sport=model_aerodrome",
-        "shop=model",
-        "shop=hobby"
-      ]
+        "sport=model_aerodrome"
+      ],
+      "supplies": {
+        "label": "Model or hobby shop",
+        "search": "model hobby shop",
+        "osmTags": [
+          "shop=model",
+          "shop=hobby"
+        ]
+      }
     }
   },
   {
@@ -50325,6 +50654,7 @@
       "Week 4: Design custom knob labels using paint markers, waterslide decals, or stamped aluminum."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -50745,6 +51075,7 @@
       "Week 4: Reflash a retired router with clean OpenWrt firmware."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -50850,6 +51181,7 @@
       "Week 4: Zero a dial indicator on a 4-jaw chuck to hold an off-center part accurately."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -51448,6 +51780,7 @@
       "Week 4: Share your MOC instructions or photos on Rebrickable for feedback."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -51861,6 +52194,7 @@
       "Week 4: Design a compact solar-powered waterproof case for reliable off-grid relaying."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -52073,6 +52407,7 @@
       "Week 4: Study boiler code certificates and hydro-testing before ever building a live-steam vessel."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -52178,6 +52513,7 @@
       "Week 4: Lightly weather boxcars with chalk pastels or washes so plastic loses its toy shine."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -52295,6 +52631,7 @@
       "Week 4: Design your own custom fin shape in OpenRocket and check stability margin (1–2 calibers)."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -52403,6 +52740,7 @@
       "Week 4: Run beeswax over rigging thread to tame fuzzy fibers and tie crisp clove hitches."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -52622,6 +52960,7 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Motorcycle shop or workshop",
       "search": "motorcycle shop",
@@ -52734,6 +53073,7 @@
       "Week 4: Practice upgrading/re-pasting an older friend's PC or turning spare parts into a homelab node."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Computer shop",
       "search": "computer shop",
@@ -52849,6 +53189,7 @@
       "Week 4: Experiment with textured watercolor paper and slower pen speeds for painterly ink bleed."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -53057,6 +53398,7 @@
       "Week 4: Mount the finished build into a neat wooden or 3D-printed box and live with it daily."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -53167,6 +53509,7 @@
       "Week 4: Always pack a tennis ball tied to strong twine so a dead battery isn't stranded mid-pond."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -53284,6 +53627,7 @@
       "Week 4: Always storage-charge LiPo packs (~3.8 V/cell) if leaving them parked longer than a few days."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -53401,14 +53745,21 @@
       "Week 4: Always inspect rotor blade grips, links, and tail belt tension after any hard landing."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "RC flying field or model shop",
+      "venue": "RC flying field",
       "search": "rc flying club",
       "osmTags": [
-        "sport=model_aerodrome",
-        "shop=model",
-        "shop=hobby"
-      ]
+        "sport=model_aerodrome"
+      ],
+      "supplies": {
+        "label": "Model or hobby shop",
+        "search": "model hobby shop",
+        "osmTags": [
+          "shop=model",
+          "shop=hobby"
+        ]
+      }
     }
   },
   {
@@ -53517,14 +53868,21 @@
       "Week 4: Repair a dented foam nose cleanly with hot glue and packing tape (badges of honor!)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "RC flying field or model shop",
+      "venue": "RC flying field",
       "search": "rc flying club",
       "osmTags": [
-        "sport=model_aerodrome",
-        "shop=model",
-        "shop=hobby"
-      ]
+        "sport=model_aerodrome"
+      ],
+      "supplies": {
+        "label": "Model or hobby shop",
+        "search": "model hobby shop",
+        "osmTags": [
+          "shop=model",
+          "shop=hobby"
+        ]
+      }
     }
   },
   {
@@ -53629,6 +53987,7 @@
       "Week 4: Dry and lube metal bearings/driveshafts after splashing through muddy puddles."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -53746,6 +54105,7 @@
       "Week 4: Log sensor readings over Wi-Fi or Bluetooth so you can debug twitchy steering live."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -53857,6 +54217,7 @@
       "Week 4: Dry-brush light highlights on raised rivets and edges to bring depth alive."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -54259,6 +54620,7 @@
       "Week 4: Visit a local routed-track club night to test multi-lane digital or endurance racing."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Model or hobby shop",
       "search": "hobby shop",
@@ -54755,6 +55117,7 @@
       "Week 4: Design and wire a simple diode low-pass filter on stripboard to tame harsh square waves."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or hackerspace",
       "search": "makerspace",
@@ -55375,6 +55738,7 @@
       "Week 4: Always keep an eye on hot slag smoldering for 30 minutes after your last weld."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Makerspace or welding workshop",
       "search": "welding workshop makerspace",
@@ -55490,6 +55854,7 @@
       "Week 4: Always stop the lathe and remove the tool rest before holding sandpaper against the wood."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Woodturning club or community woodshop",
       "search": "woodturning club workshop",
@@ -55600,6 +55965,7 @@
       "Week 4: Finish cleanly with wipe-on oil or hardwax oil (always dry oily rags flat outdoors!)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Makerspace or community woodshop",
       "search": "community woodshop makerspace",
@@ -55719,13 +56085,20 @@
       "Week 4: Try propagating a rosette offset (sempervivum chick) in pure coarse grit."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -55837,6 +56210,7 @@
       "Week 4: Log your hours, check free shelter webinars on quarantine/vaccination protocols, and share one calm, realistic adoption bio or photo to help a resident get noticed."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Animal shelter or rescue centre",
       "search": "animal shelter",
@@ -56134,14 +56508,21 @@
       "Week 4: Plan a 2-night ridge or forest loop with a printed emergency bail-out trail."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Outdoor shop, hut or campsite",
-      "search": "outdoor shop",
+      "venue": "Campsite or wilderness hut",
+      "search": "campsite",
       "osmTags": [
-        "shop=outdoor",
         "tourism=wilderness_hut",
         "tourism=camp_site"
-      ]
+      ],
+      "supplies": {
+        "label": "Outdoor gear shop",
+        "search": "outdoor gear shop",
+        "osmTags": [
+          "shop=outdoor"
+        ]
+      }
     }
   },
   {
@@ -56247,6 +56628,7 @@
       "Week 4: Log weather conditions (air temp, wind, cloud cover) alongside bat arrival times after sunset and submit verified sightings to your local recording group."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -56364,6 +56746,7 @@
       "Week 4: Track one low-pressure storm and revisit your beach the morning after high tide to observe fresh drift lines, storm-tossed kelp holdfasts, and driftwood origins."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Public beach or shoreline",
       "search": "beach shoreline",
@@ -56571,6 +56954,7 @@
       "Week 4: Review integrated varroa-mite monitoring (alcohol wash or sugar roll)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Apiary or beekeeping supplier",
       "search": "beekeeping",
@@ -56663,6 +57047,7 @@
       "Week 4: Practice calm target training with a spray of millet so handling stays stress-free."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -56784,6 +57169,7 @@
       "Week 4: Join one free local bird-club morning walk to borrow optics, learn a tricky lookalike pair (like willow warbler vs chiffchaff or downy vs hairy), and start a monthly patch list."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve, wetland, or park",
       "search": "nature reserve birdwatching",
@@ -56908,6 +57294,7 @@
       "Week 4: Research your species' exact repotting window so you never bare-root at the wrong season."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Garden centre or specialist plant shop",
       "search": "garden centre",
@@ -57025,14 +57412,21 @@
       "Week 4: Learn five useful native woods (best tinder, best bow-drill, best spoon carving)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Outdoor shop, hut or campsite",
-      "search": "outdoor shop",
+      "venue": "Campsite or wilderness hut",
+      "search": "campsite",
       "osmTags": [
-        "shop=outdoor",
         "tourism=wilderness_hut",
         "tourism=camp_site"
-      ]
+      ],
+      "supplies": {
+        "label": "Outdoor gear shop",
+        "search": "outdoor gear shop",
+        "osmTags": [
+          "shop=outdoor"
+        ]
+      }
     }
   },
   {
@@ -57245,6 +57639,7 @@
       "Week 4: Walk the exact same 500-meter sunny stretch once under warm calm sun and once under cloud to record how flight activity spikes with direct sunlight."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -57356,6 +57751,7 @@
       "Week 4: Log timestamps to map peak movement hours across weather shifts."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -57481,6 +57877,7 @@
       "Week 4: Try one upgraded meal on a camp stove or cast-iron skillet."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Campsite",
       "search": "campsite",
@@ -57597,6 +57994,7 @@
       "Week 4: Try planting a tiny leaf cutting from a Cape sundew in damp live sphagnum."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Garden centre or specialist plant shop",
       "search": "garden centre",
@@ -57713,6 +58111,7 @@
       "Week 4: Experiment with simple PVA mesh nuggets around your hookbait to cut tangles."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Carp lake or fishery",
       "search": "fishing lake fishery",
@@ -57921,6 +58320,7 @@
       "Week 4: Take responsibility for one small task (deadheading herbs, saving calendula seeds, or turning Bay 1 compost) and put your name on the local allotment list if you want a plot."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Community garden or allotment",
       "search": "community garden allotment",
@@ -58127,6 +58527,7 @@
       "Week 4: Ask your ranger lead which free seasonal training days (first aid, species ID survey, or traditional hedge-laying intro) open next for regular volunteers."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -58337,6 +58738,7 @@
       "Week 4: Keep sessions under 5 minutes and end on a burst of tug play while energy is high."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dog training club or agility field",
       "search": "dog agility training",
@@ -58432,6 +58834,7 @@
       "Week 4: Desensitize your dog to a low-speed hairdryer sound using treats at a distance."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -58654,6 +59057,7 @@
       "Week 4: Practice calm decompression sniffing walks — sniffing lowers arousal and boosts focus."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dog park or dog training club",
       "search": "dog training",
@@ -58947,14 +59351,21 @@
       "Week 4: Trim camp transitions down to 15 minutes from arriving to sleeping."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Outdoor shop, hut or campsite",
-      "search": "outdoor shop",
+      "venue": "Campsite or wilderness hut",
+      "search": "campsite",
       "osmTags": [
-        "shop=outdoor",
         "tourism=wilderness_hut",
         "tourism=camp_site"
-      ]
+      ],
+      "supplies": {
+        "label": "Outdoor gear shop",
+        "search": "outdoor gear shop",
+        "osmTags": [
+          "shop=outdoor"
+        ]
+      }
     }
   },
   {
@@ -59067,13 +59478,20 @@
       "Week 4: Try one new method — either light jig lures or freelined bread on warm evenings."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Lake, river, pier, or tackle shop",
-      "search": "fishing spot tackle shop",
+      "venue": "Lake, river, or pier",
+      "search": "fishing spot",
       "osmTags": [
-        "leisure=fishing",
-        "shop=fishing"
-      ]
+        "leisure=fishing"
+      ],
+      "supplies": {
+        "label": "Tackle shop",
+        "search": "tackle shop",
+        "osmTags": [
+          "shop=fishing"
+        ]
+      }
     }
   },
   {
@@ -59163,6 +59581,7 @@
       "Week 4: Research peaceful community stocking ratios and acclimate your first small shoal slowly."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -59279,13 +59698,20 @@
       "Week 4: Map out one autumn bulb cluster so spring starts glowing early."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -59399,13 +59825,20 @@
       "Week 4: Spend 5 minutes flipping a wet river rock (gently replaced!) to see what insects live there."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "River, stream, or fly shop",
-      "search": "fly fishing river shop",
+      "venue": "River or stream",
+      "search": "fly fishing river",
       "osmTags": [
-        "leisure=fishing",
-        "shop=fishing"
-      ]
+        "leisure=fishing"
+      ],
+      "supplies": {
+        "label": "Tackle shop",
+        "search": "tackle shop",
+        "osmTags": [
+          "shop=fishing"
+        ]
+      }
     }
   },
   {
@@ -59510,6 +59943,7 @@
       "Week 4: Preserve one small jar of blackberry jam, elderflower cordial, or wild-garlic salt."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Public woodland, park, or guided walk",
       "search": "nature reserve woodland",
@@ -59606,13 +60040,20 @@
       "Week 4: Thin crowded June fruitlets so the remaining fruit grows larger and saves branch strain."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -59922,13 +60363,20 @@
       "Week 4: Lay out shapes with a garden hose or string in real life before cutting turf or buying pots."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -60034,13 +60482,20 @@
       "Week 4: Start a simple seasonal garden log noting bloom dates, frosts, and favorite performers."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -60247,13 +60702,20 @@
       "Week 4: Gently remove any lower suckers sprouting below the graft union."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -60349,13 +60811,20 @@
       "Week 4: Throw fine mesh bags or bird netting over bunches before birds notice the color turn."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -60445,6 +60914,7 @@
       "Week 4: Practice calm lap-towel nail trims for 2 paws at a time with cucumber rewards."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -60552,6 +61022,7 @@
       "Week 4: Submit sightings to a regional herp atlas or iNaturalist with sensitive locations obscured so rare hibernacula and breeding ponds stay protected."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -60663,6 +61134,7 @@
       "Week 4: Tackle a new trailhead with 300–500m of elevation gain using a steady rhythmic pace."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve, national park or viewpoint",
       "search": "hiking trail",
@@ -60859,6 +61331,7 @@
       "Week 4: Snip below a pothos leaf node, root it in a glass jar, and gift it to a friend."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Garden centre or specialist plant shop",
       "search": "garden centre",
@@ -61350,13 +61823,20 @@
       "Week 4: Experiment with wrapping a tiny spring bulb (muscari/narcissus) for seasonal gifts."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -61452,13 +61932,20 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -61569,6 +62056,7 @@
       "Week 4: Time a safe dusk viewing from shore to watch a lighthouse's actual beam rotation with a stopwatch and confirm its published flash period."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Lighthouse",
       "search": "lighthouse",
@@ -61776,13 +62264,20 @@
       "Week 4: Watch water clarity — bright chartreuse/silver in murky flow, natural translucent patterns in clear water."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Fishing spot or tackle shop",
-      "search": "tackle shop",
+      "venue": "Fishing spot",
+      "search": "fishing spot",
       "osmTags": [
-        "leisure=fishing",
-        "shop=fishing"
-      ]
+        "leisure=fishing"
+      ],
+      "supplies": {
+        "label": "Tackle shop",
+        "search": "tackle shop",
+        "osmTags": [
+          "shop=fishing"
+        ]
+      }
     }
   },
   {
@@ -61878,13 +62373,20 @@
       "Week 4: Stagger-sow every 4 days so one crisp tray is always ready to cut."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -61990,6 +62492,7 @@
       "Week 4: Verify tricky worn specimens via iNaturalist or a local county moth recorder, noting exact flight dates and shielding lights politely from neighbors' windows."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -62296,6 +62799,7 @@
       "Week 4: Join a guided local mycological society walk to cross-check tricky lookalikes in person."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -62403,6 +62907,7 @@
       "Week 4: Add a quick reflective entry in your logbook recording weather, trail distance, wildlife spotted, and one quiet overlook worth returning to in another season."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "National park",
       "search": "national park",
@@ -62508,6 +63013,7 @@
       "Week 4: Revisit the exact same tree once a season to see buds, blossoms, fruit, and winter bark side by side."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -62618,6 +63124,7 @@
       "Week 4: Try one easy fragrant cousin like Oncidium 'Twinkle' or a cool-growing Miltoniopsis."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Garden centre or specialist plant shop",
       "search": "garden centre",
@@ -62734,6 +63241,7 @@
       "Week 4: Always leave camp cleaner than found and pack out every trace including grey water."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Campsite or caravan site",
       "search": "campsite",
@@ -63237,6 +63745,7 @@
       "Week 4: Always rinse and fully air-dry net mesh in sunlight before visiting a new pond."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -63348,6 +63857,7 @@
       "Week 4: Always top up with collected rainwater rather than chlorinated tap water."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -63537,6 +64047,7 @@
       "Week 4: Sit quietly on the floor reading — letting rabbits approach you builds rapid trust."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -63653,6 +64164,7 @@
       "Week 4: Always wash hands with warm soap immediately before and after handling or cleaning."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -63765,6 +64277,7 @@
       "Week 4: Turn one favorite loop into a reusable route card noting exact mileage, best golden-hour viewpoint, reliable petrol stops, and dead-zone offline turn cues."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Campsite or caravan site",
       "search": "campsite",
@@ -63984,13 +64497,20 @@
       "Week 4: Always respect minimum landing sizes and dispatch any kept fish swiftly and humanely."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Fishing spot or tackle shop",
-      "search": "tackle shop",
+      "venue": "Sea fishing spot or pier",
+      "search": "sea fishing",
       "osmTags": [
-        "leisure=fishing",
-        "shop=fishing"
-      ]
+        "leisure=fishing"
+      ],
+      "supplies": {
+        "label": "Tackle shop",
+        "search": "tackle shop",
+        "osmTags": [
+          "shop=fishing"
+        ]
+      }
     }
   },
   {
@@ -64183,13 +64703,20 @@
       "Week 4: Log sea critters you spot afterward in iNaturalist or a coastal fish chart."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Dive shop or dive centre",
-      "search": "dive shop",
+      "venue": "Dive centre or cove",
+      "search": "dive centre",
       "osmTags": [
-        "shop=scuba_diving",
         "sport=scuba_diving"
-      ]
+      ],
+      "supplies": {
+        "label": "Dive shop",
+        "search": "dive shop",
+        "osmTags": [
+          "shop=scuba_diving"
+        ]
+      }
     }
   },
   {
@@ -64285,13 +64812,20 @@
       "Week 4: Turn one surplus summer glut into 20-minute freezer berry jam or coulis."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -64400,13 +64934,20 @@
       "Week 4: Always confirm exact species ID and legal minimum size *before* taking any shot."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Dive shop or dive centre",
-      "search": "dive shop",
+      "venue": "Dive centre",
+      "search": "dive centre",
       "osmTags": [
-        "shop=scuba_diving",
         "sport=scuba_diving"
-      ]
+      ],
+      "supplies": {
+        "label": "Dive shop",
+        "search": "dive shop",
+        "osmTags": [
+          "shop=scuba_diving"
+        ]
+      }
     }
   },
   {
@@ -64603,6 +65144,7 @@
       "Week 4: Try planting a trio of matching-water-need species in one shallow terracotta dish."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Garden centre or specialist plant shop",
       "search": "garden centre",
@@ -64719,6 +65261,7 @@
       "Week 4: Always keep a clear catch cup and postcard handy beside the tank for stress-free moves."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Pet shop",
       "search": "pet shop",
@@ -64826,13 +65369,20 @@
       "Week 4: Always clip on cool overcast mornings so freshly snipped leaf rims don't sun-scorch."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -64930,6 +65480,7 @@
       "Week 4: Walk your repaired stretch after heavy rain to watch where sheet water actually runs off, noting one spot that needs a quick nick cleared next session."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -65143,6 +65694,7 @@
       "Week 4: Always leave overnight pull-outs cleaner than found and respect local quiet hours."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Campsite or caravan site",
       "search": "campsite",
@@ -65241,13 +65793,20 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -65358,6 +65917,7 @@
       "Week 4: Practice reading an official volcanic gas/ash wind-dispersion forecast and build a quick personal safety card listing eyewear, footwear, and closure-rule checks."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Volcano or viewpoint",
       "search": "volcano",
@@ -65552,6 +66112,7 @@
       "Week 4: Always mark GPS trail junctions before descending into narrow steep-walled ravines."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Waterfall",
       "search": "waterfall",
@@ -65765,13 +66326,20 @@
       "Week 4: Track seasonal arrivals (first bumblebee queen, frogspawn, goldfinch) in a small notebook."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Garden centre or allotment",
-      "search": "garden centre",
+      "venue": "Allotment or community plot",
+      "search": "allotment",
       "osmTags": [
-        "shop=garden_centre",
         "landuse=allotments"
-      ]
+      ],
+      "supplies": {
+        "label": "Garden centre",
+        "search": "garden centre",
+        "osmTags": [
+          "shop=garden_centre"
+        ]
+      }
     }
   },
   {
@@ -65876,6 +66444,7 @@
       "Week 4: Keep respectful distance rules (if an animal locks eyes and stops eating, back off slowly)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Nature reserve or national park",
       "search": "nature reserve",
@@ -66179,14 +66748,21 @@
       "Week 4: Layer opaque highlights with a palette knife over a thinly washed underpainting."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -66297,14 +66873,21 @@
       "Week 4: Practice full nozzle disassembly and deep cleaning so clogs never stall a session."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -66507,14 +67090,21 @@
       "Week 4: Annotate your finished sheet with specimen name, date, and collection notes like a classic field plate."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -66918,6 +67508,7 @@
       "Week 4: Experiment with natural toning (cooled black tea or coffee wash) to shift blue prints toward moody sepia/indigo."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Camera or photo shop",
       "search": "camera shop",
@@ -67035,6 +67626,7 @@
       "Week 4: Practice simple dodging (holding back shadows with a wire wand) and burning (deepening bright skies)."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Camera or photo shop",
       "search": "camera shop",
@@ -67350,14 +67942,21 @@
       "Week 4: Try toned tan or grey paper with black pencil and white chalk highlights for instant dimensional pop."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -67463,14 +68062,21 @@
       "Week 4: Buff finished cooled panels gently with a soft lint-free cloth to bring out encaustic's glass-like lustre."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -67576,6 +68182,7 @@
       "Week 4: Learn step-biting (stopping out sections with varnish between dips) to create delicate faint lines and bold deep blacks."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Print studio or arts centre",
       "search": "print studio",
@@ -67881,6 +68488,7 @@
       "Week 4: Print your draft out, read it aloud with a red pen, and cut every paragraph that explains what action already shows."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Library or arts centre",
       "search": "library",
@@ -68090,6 +68698,7 @@
       "Week 4: Record clean room tone and subtle foley footsteps to layer under your edit—audio sells half the illusion."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Film studio or cinema",
       "search": "film studio",
@@ -68398,6 +69007,7 @@
       "Week 4: Turn your favorite misprints into greeting cards, bookmarks, or rich collage fodder."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Print studio or arts centre",
       "search": "print studio",
@@ -68510,13 +69120,20 @@
       "Week 4: Always cure water-based enamels per label instructions—and keep painted designs below drinking rims."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Glass studio or craft shop",
+      "venue": "Glass studio",
       "search": "stained glass studio",
       "osmTags": [
-        "craft=glaziery",
-        "shop=craft"
-      ]
+        "craft=glaziery"
+      ],
+      "supplies": {
+        "label": "Craft supply shop",
+        "search": "craft shop",
+        "osmTags": [
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -69017,14 +69634,21 @@
       "Week 4: Practice leaving 50%+ of the page completely blank so mist, water, and sky breathe effortlessly."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -69124,6 +69748,7 @@
       "Week 4: Date the back border in fine marker and start a shoebox archive or wall grid."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Camera or photo shop",
       "search": "camera shop",
@@ -69523,6 +70148,7 @@
       "Week 4: Keep type clean, dry, and sorted carefully back into its exact California Job Case compartments."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Print studio or arts centre",
       "search": "print studio",
@@ -69625,14 +70251,21 @@
       "Week 4: Attend one respectful local untutored life-drawing night—working large and standing back builds huge confidence."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -70206,6 +70839,7 @@
       "Week 4: Print your best 5 scenes with dates and photos, staple or bind cleanly, and gift a copy."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Library or arts centre",
       "search": "library",
@@ -70593,14 +71227,21 @@
       "Week 4: Always hang or lay oil-soaked paper towels/rags completely flat outdoors until crisp-dry before throwing in trash."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -70890,14 +71531,21 @@
       "Week 4: Tuck completed drawings beneath clean glassine/baking paper inside a flat folder so sticks never transfer."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -71201,6 +71849,7 @@
     ],
     "dailyLife": true,
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Camera or photo shop",
       "search": "camera shop",
@@ -71312,6 +71961,7 @@
       "Week 4: Read your finished draft out loud to a real kid (or record yourself) and mark every line where energy dips."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Library or arts centre",
       "search": "library",
@@ -71417,6 +72067,7 @@
       "Week 4: Print scripts with big margins, pass them to two friends over tea, and note every line that gets a real laugh or hush."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Library or arts centre",
       "search": "library",
@@ -71630,6 +72281,7 @@
       "Week 4: Study interview/pacing tips from Pat Flynn and Think Media Podcast, then ship Episode 2 on a simple biweekly cadence."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Recording studio",
       "search": "recording studio",
@@ -71740,6 +72392,7 @@
       "Week 4: Attend one low-pressure local open mic (just to listen first!) to hear how rhythm lands in a live room."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Library or arts centre",
       "search": "library",
@@ -71852,6 +72505,7 @@
       "Week 4: Always roll ink thin in multiple passes—too-thick ink fills delicate carved lines into blobs."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Print studio or arts centre",
       "search": "print studio",
@@ -72071,6 +72725,7 @@
       "Week 4: Always leave 5–10 mm white border margins (uncoated paper feeds cleanly and Riso rollers grip margins tightly)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Print studio or arts centre",
       "search": "print studio",
@@ -72481,6 +73136,7 @@
       "Week 4: Always rinse mesh screens immediately after your last pull—dried water-based ink permanently plugs fine mesh."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Print studio or arts centre",
       "search": "print studio",
@@ -72686,6 +73342,7 @@
       "Week 4: Study real directional overhead lamp shadows across your planes instead of flattening everything glassy smooth."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Sculpture studio or arts centre",
       "search": "sculpture studio",
@@ -73310,6 +73967,7 @@
       "Week 4: Always record 10 seconds of quiet 'room tone' so patched cuts blend smoothly without dead digital silence."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Recording studio",
       "search": "recording studio",
@@ -73916,6 +74574,7 @@
       "Week 4: Always draft bullet notes the same evening before quirky details flatten into generic tourist memories."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Library or arts centre",
       "search": "library",
@@ -74241,14 +74900,21 @@
       "Week 4: Upgrade paper to 100% cotton once hooked—it stops warping and lets pigments blend twice as effortlessly."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Art supply shop or arts centre",
-      "search": "art shop",
+      "venue": "Arts centre or studio",
+      "search": "arts centre",
       "osmTags": [
-        "shop=art",
-        "shop=craft",
         "amenity=arts_centre"
-      ]
+      ],
+      "supplies": {
+        "label": "Art or craft supply shop",
+        "search": "art supply shop",
+        "osmTags": [
+          "shop=art",
+          "shop=craft"
+        ]
+      }
     }
   },
   {
@@ -74753,6 +75419,7 @@
       "Week 4: Brush thinned watercolour + a tiny dab of rice starch paste onto dampened mulberry paper for authentic velvety mokuhanga gradients."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Print studio or arts centre",
       "search": "print studio",
@@ -74862,6 +75529,7 @@
       "Week 4: Replace the cabin or engine air filter."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Car parts shop or garage",
       "search": "car parts shop",
@@ -75069,13 +75737,20 @@
       "Week 4: Record a 60-second waltz to check pulse evenness between bass and melody."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -75167,7 +75842,8 @@
       "Week 4: Try one foundational partner L-base bird pose with a spotter."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Gymnastics or sports centre",
       "search": "gymnastics club",
       "osmTags": [
@@ -75265,7 +75941,8 @@
       "Week 4: Focus on port de bras (arm carriage) and spotting your gaze during gentle turns."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -75376,7 +76053,8 @@
       "Week 4: Learn your cue lines (the 3 words before yours) so pickups stay crisp and natural."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Theatre, arts centre or community hall",
       "search": "amateur theatre",
       "osmTags": [
@@ -75479,6 +76157,7 @@
       "Week 4: Try both lead and follow roles in practice to feel how clear framing works."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Tango studio or milonga",
       "search": "tango dance class milonga",
@@ -75780,6 +76459,7 @@
       "Week 4: Practice listening for the bongó/güira transitions that announce chorus drops."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dance studio or Latin social",
       "search": "bachata dance class",
@@ -75890,13 +76570,20 @@
       "Week 4: Visit a local pipe band rehearsal to listen, ask advice, and inspect real setups."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -76086,6 +76773,7 @@
       "Week 4: Attend one relaxed social evening and rotate partners across 4–5 songs."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Ballroom dance studio",
       "search": "ballroom dance studio",
@@ -76196,13 +76884,20 @@
       "Week 4: Play along with slow bluegrass backing tracks on YouTube to develop pocket timing."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -76307,7 +77002,8 @@
       "Week 4: Attend a local show night or regional chorus festival for pure harmonic goosebumps."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Music school, arts centre or community hall",
       "search": "singing lessons",
       "osmTags": [
@@ -76419,13 +77115,20 @@
       "Week 4: Jam live with a drummer or guitarist even if you only play root notes on the kick beat."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -76517,6 +77220,7 @@
       "Week 4: Try improvising for one full drum solo track using only 4 core moves."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -76633,13 +77337,20 @@
       "Week 4: Sit quietly at the edge of a local trad session (ask first!) to learn pub etiquette and common sets."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -76736,6 +77447,7 @@
       "Week 4: Learn a contrasting slow lyrical routine to build graceful wrist and eye storytelling."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -76847,13 +77559,20 @@
       "Week 4: Sit in on a friendly community brass or wind band rehearsal."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -76950,6 +77669,7 @@
       "Week 4: Search local open breaking sessions ('cyphers')—the community is famously welcoming to beginners."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -77250,13 +77970,20 @@
       "Week 4: Sit in with an acoustic guitarist or ukulele friend and play half as loud as you think you need."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -77366,13 +78093,20 @@
       "Week 4: Book even two private posture check lessons early to prevent neck or shoulder tension."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -77477,13 +78211,20 @@
       "Week 4: Add simple klezmer or swing tunes to keep finger transitions expressive and fun."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -77588,13 +78329,20 @@
       "Week 4: Learn classical free-stroke (tirando) vs. rest-stroke (apoyando) to make melodies sing above arpeggios."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -77800,10 +78548,15 @@
       "Week 4: Stay 10 minutes after rehearsal to chat; choir tea breaks build great friendships."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Community choir or rehearsal hall",
       "search": "community choir",
-      "osmTags": []
+      "osmTags": [
+        "amenity=music_school",
+        "amenity=arts_centre",
+        "amenity=community_centre"
+      ]
     }
   },
   {
@@ -77996,6 +78749,7 @@
       "Week 4: Attend one Contact Improvisation jam to explore shared weight and spontaneous listening."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dance studio",
       "search": "contemporary dance class",
@@ -78103,7 +78857,8 @@
       "Week 4: Volunteer 15 minutes setting up chairs or snacks to meet the regulars and musicians."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -78427,13 +79182,20 @@
       "Week 4: Share your mix with friends or ask a local café/house party to let you play an hour live."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music shop or club",
-      "search": "dj shop",
+      "venue": "Club or DJ venue",
+      "search": "nightclub",
       "osmTags": [
-        "shop=musical_instrument",
         "amenity=nightclub"
-      ]
+      ],
+      "supplies": {
+        "label": "Music or DJ gear shop",
+        "search": "dj shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -78538,13 +79300,20 @@
       "Week 4: Book one in-person setup/posture check to prevent tendon fatigue early."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -78751,13 +79520,20 @@
       "Week 4: Book one hour at a local band practice room to feel real snare snap and kick thump (with earplugs!)."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -78857,13 +79633,20 @@
       "Week 4: Learn the 1st box of the minor pentatonic scale and improvise over a slow blues backing track."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -78964,6 +79747,7 @@
       "Week 4: Listen to classic Paco de Lucía and Camarón tracks simply to absorb dramatic 'duende' phrasing."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Flamenco studio",
       "search": "flamenco dance class",
@@ -79167,13 +79951,20 @@
       "Week 4: Sit back slightly if dizzy at first; controlled gentle air beats blowing hard."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -79278,7 +80069,8 @@
       "Week 4: Join an outdoor 'dance-out' at a local market or pub garden—tradition feels electric in sunlight."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -79383,13 +80175,20 @@
       "Week 4: Practice playing quietly during solos so every drummer in the circle has breathing space."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -79494,13 +80293,20 @@
       "Week 4: Try gentle 'ghost notes' tapped directly on the shoulder seam for hypnotic rhythmic shimmer."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -79600,13 +80406,20 @@
       "Week 4: Flip a single sharp lever up to explore medieval Dorian or bright G-major Celtic folk scales."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -79702,6 +80515,7 @@
       "Week 4: Attend one beginner drop-in studio session—energy multiplies tenfold dancing alongside a room."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dance studio",
       "search": "hip hop dance class",
@@ -79899,6 +80713,7 @@
       "Week 4: Always A/B your final mix on cheap earbuds and a car/phone speaker before calling it finished."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Recording studio",
       "search": "recording studio",
@@ -80106,6 +80921,7 @@
       "Week 4: Form a casual 4-person practice group in a park or living room with a friendly coach."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Improv theatre or class venue",
       "search": "improv comedy class",
@@ -80213,6 +81029,7 @@
       "Week 4: Watch a clip of relaxed traditional sean-nós dancing to feel how rhythms breathe with live music."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Irish dance school",
       "search": "irish dance school",
@@ -80324,6 +81141,7 @@
       "Week 4: Don't stare down at the mirror floor—chin up sells every sharp theatrical pose."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -80431,7 +81249,8 @@
       "Week 4: Stay for the relaxed freestyle half of the night and dance with 4–5 new partners."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -80538,6 +81357,7 @@
       "Week 4: Search '[your city] K-pop Random Play Dance (RPD)' to jump into a joyful free public meetup."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -80644,13 +81464,20 @@
       "Week 4: Experiment with simple harmony pairs: pluck melody + third/sixth chord tine together."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -80754,6 +81581,7 @@
       "Week 4: Always cheer loudest for nervous first-timers—great karaoke rooms feed on mutual hype."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Karaoke bar or private box",
       "search": "karaoke",
@@ -80860,7 +81688,8 @@
       "Week 4: Learn the crisp difference between traditional Angolan kizomba, semba, and modern Urban Kiz."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -80971,13 +81800,20 @@
       "Week 4: Plug in heavy spring reverb or delay to unlock instant desert-noir soundtrack atmosphere."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -81082,6 +81918,7 @@
       "Week 4: Check CopperKnob online to look up step sheets for any song you love at your local venue."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -81378,13 +82215,20 @@
       "Week 4: Play gently near the end of the fretboard for sweet warm tone instead of harsh bridge screech."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -81489,13 +82333,20 @@
       "Week 4: Try layering dreamy melodica chords inside a home recording or live loop."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -81696,6 +82547,7 @@
       "Week 4: Always warm up your voice gently with hums/lip trills before belting through full run-throughs."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Community theatre group",
       "search": "community theatre",
@@ -81801,13 +82653,20 @@
       "Week 4: Always loop a padded wrist/neck lanyard when holding ceramic ocarinas outdoors."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -81912,13 +82771,20 @@
       "Week 4: Experiment with just two contrasting stops (8' flute vs. 4' principal) to feel sonic architecture."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -82023,13 +82889,20 @@
       "Week 4: Record messy phone memos of every rehearsal to review grooves cleanly afterwards."
     ],
     "location": {
-      "required": false,
-      "venue": "Rehearsal studio or music shop",
+      "kind": "venue",
+      "required": true,
+      "venue": "Rehearsal studio",
       "search": "rehearsal studio",
       "osmTags": [
-        "amenity=studio",
-        "shop=musical_instrument"
-      ]
+        "amenity=studio"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -82130,10 +83003,14 @@
       "Week 4: Always warm up both left and right sides evenly so strength stays balanced."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Pole fitness studio",
       "search": "pole dance studio",
-      "osmTags": []
+      "osmTags": [
+        "leisure=dance",
+        "leisure=fitness_centre"
+      ]
     }
   },
   {
@@ -82531,13 +83408,20 @@
       "Week 4: Try a mellow Alto recorder in F—its warm woody register feels completely adult and soothing."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -82632,6 +83516,7 @@
       "Week 4: Train your ear to spot the repeating 'clave' rhythm driving every salsa band."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dance studio or salsa night",
       "search": "salsa dance class",
@@ -82737,13 +83622,20 @@
       "Week 4: Always respect neighbors: play inside normal hours and avoid blasting directly at shared thin walls."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -82940,6 +83832,7 @@
       "Week 4: Blend in one stylish twist (Charleston or Polly Pocket) once your core bounce feels automatic."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -83045,6 +83938,7 @@
       "Week 4: Record dry phone demos weekly so you hear real honest growth over time."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Music school, arts centre or community hall",
       "search": "singing lessons",
@@ -83263,6 +84157,7 @@
       "Week 4: Go cheer at a local mic as an audience member first to absorb the supportive vibe."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Arts centre, theatre or pub",
       "search": "open mic night",
@@ -83366,7 +84261,8 @@
       "Week 4: Always laugh cleanly through 'broken squares'—regrouping in formation is half the charm."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -83471,10 +84367,15 @@
       "Week 4: Always respect 'the light' (1-minute wrap warning)—never run over your allotted stage time."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Open-mic or comedy club",
       "search": "open mic stand up comedy",
-      "osmTags": []
+      "osmTags": [
+        "amenity=arts_centre",
+        "amenity=theatre",
+        "amenity=pub"
+      ]
     }
   },
   {
@@ -83568,13 +84469,20 @@
       "Week 4: Try rotating sections (tenor melody vs. cello/guitar chordal pans) to feel the full orchestral groove."
     ],
     "location": {
-      "required": false,
-      "venue": "Music school or music shop",
+      "kind": "venue",
+      "required": true,
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -83678,6 +84586,7 @@
       "Week 4: Let emotional silences sit for 2 full beats—never nervously rush straight past the heart of the tale."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Arts centre, theatre or pub",
       "search": "open mic night",
@@ -83786,6 +84695,7 @@
       "Week 4: Stay fearless and ask anyone politely for a dance; rotating partners builds skill twice as fast."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dance hall or swing social",
       "search": "swing dance lindy hop",
@@ -83892,13 +84802,20 @@
       "Week 4: Always wear earplugs in concrete halls to protect hearing long-term while feeling chest bass."
     ],
     "location": {
-      "required": false,
-      "venue": "Music school or music shop",
+      "kind": "venue",
+      "required": true,
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -83999,6 +84916,7 @@
       "Week 4: Always carry tap shoes separately in a bag and change inside the studio to avoid scratching floors or ruining plates."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dance studio",
       "search": "tap dance class",
@@ -84109,13 +85027,20 @@
       "Week 4: Always set your horn securely on a stand or inside its case—sliding brass loves denting on chairs."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -84424,13 +85349,20 @@
       "Week 4: Grab even 2–3 starter lessons with a teacher early to prevent left-thumb or neck gripping."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -84530,13 +85462,20 @@
       "Week 4: Always loosen bow hair screw two full turns before closing your case so wood camber stays healthy."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Music school or music shop",
+      "venue": "Music school",
       "search": "music school",
       "osmTags": [
-        "amenity=music_school",
-        "shop=musical_instrument"
-      ]
+        "amenity=music_school"
+      ],
+      "supplies": {
+        "label": "Music shop",
+        "search": "music shop",
+        "osmTags": [
+          "shop=musical_instrument"
+        ]
+      }
     }
   },
   {
@@ -84826,7 +85765,8 @@
       "Week 4: Play with hitting fun musical song breaks right together with your partner."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -84928,7 +85868,8 @@
       "Week 4: Enjoy slow practice songs where you exaggerate clean weight transfer over flashy spins."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Dance studio or hall",
       "search": "dance class",
       "osmTags": [
@@ -85040,10 +85981,14 @@
       "Week 4: Practice bent-arm hangs and slow controlled descents to build tendon resilience."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Aerial arts or circus studio",
       "search": "aerial silks studio",
-      "osmTags": []
+      "osmTags": [
+        "leisure=sports_centre",
+        "sport=gymnastics"
+      ]
     }
   },
   {
@@ -85144,6 +86089,7 @@
       "Week 4: Focus on being a responsive, safe training partner (uke) during throws."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Aikido dojo",
       "search": "aikido dojo",
@@ -85250,6 +86196,7 @@
       "Week 4: Track how your joints and sleep feel after a consistent month of twice-weekly sessions."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Swimming pool",
       "search": "swimming pool",
@@ -85348,6 +86295,7 @@
       "Week 4: Visit a local social league night to learn head-to-head match etiquette."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Axe throwing venue",
       "search": "axe throwing",
@@ -85450,10 +86398,14 @@
       "Week 4: Try one in-person studio class for live alignment cues on pelvis and turnout."
     ],
     "location": {
-      "required": true,
+      "kind": "venue",
+      "required": false,
       "venue": "Barre or dance fitness studio",
       "search": "barre fitness studio",
-      "osmTags": []
+      "osmTags": [
+        "leisure=fitness_centre",
+        "leisure=dance"
+      ]
     }
   },
   {
@@ -85545,6 +86497,7 @@
       "Week 4: Drop in on a local adult rec practice or sandlot game."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Baseball diamond or batting cage",
       "search": "baseball field",
@@ -85642,6 +86595,7 @@
       "Week 4: Learn to inspect your spokes, chain tension, and headset bolts before every ride."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "BMX track or skatepark",
       "search": "BMX track skatepark",
@@ -85745,6 +86699,7 @@
       "Week 4: Angle diagonally across small unbroken shoulders using your inside elbow to trim."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Surf beach",
       "search": "bodyboarding beach",
@@ -85842,6 +86797,7 @@
       "Week 4: Review sleep, daily protein, and recovery so volume matches what you can sustain."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Gym",
       "search": "gym",
@@ -85941,6 +86897,7 @@
       "Week 4: Practice calm footwork circles around the bag without crossing your feet."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Boxing gym",
       "search": "boxing gym",
@@ -86044,6 +87001,7 @@
       "Week 4: Keep a quick 3-line notebook after class recording the one detail you want to remember."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "BJJ academy or grappling gym",
       "search": "brazilian jiu jitsu gym",
@@ -86238,6 +87196,7 @@
       "Week 4: Join a local mountaineering club for accredited canyon-progression training."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Guided canyon or gorge",
       "search": "canyoning guide",
@@ -86340,7 +87299,8 @@
       "Week 4: Spend 5 minutes daily on wrist warm-ups and hip-opener mobility."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Martial arts school",
       "search": "martial arts",
       "osmTags": [
@@ -86455,6 +87415,7 @@
       "Week 4: Read a local cave survey map and learn how underground weather and sump flooding work."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Cave system or caving club",
       "search": "caving club show cave",
@@ -86553,6 +87514,7 @@
       "Week 4: Review local firearm licensing, club safety exams, and safe-storage laws if continuing."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Clay pigeon shooting ground",
       "search": "clay shooting range",
@@ -86753,6 +87715,7 @@
       "Week 4: Practice calm floating and swimming in open water with a bright tow float and buddy."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Guided coastal route",
       "search": "coasteering guide",
@@ -86935,6 +87898,7 @@
       "Week 4: Play a friendly T20 or softball festival match to feel field placements in action."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Cricket club or nets",
       "search": "cricket club",
@@ -87037,6 +88001,7 @@
       "Week 4: Play a doubles match focusing on blocking your opponent's easy lines."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Croquet lawn or club",
       "search": "croquet club",
@@ -87138,6 +88103,7 @@
       "Week 4: Experiment with double-poling smoothly across flat stretches."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Nordic ski trail or center",
       "search": "cross country ski trail",
@@ -87236,6 +88202,7 @@
       "Week 4: Mix in one easy walk or mobility day between high-intensity sessions."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "CrossFit gym (box)",
       "search": "crossfit gym",
@@ -87333,6 +88300,7 @@
       "Week 4: Play a full 6-end friendly match rotating through lead, second, and vice."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Curling rink or club",
       "search": "curling club rink",
@@ -87438,13 +88406,20 @@
       "Week 4: Map a quiet 2-day rail-trail or EuroVelo connector using low-traffic backroads."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Bike shop or bike hire",
-      "search": "bike shop",
+      "venue": "Bike hire",
+      "search": "bike hire",
       "osmTags": [
-        "shop=bicycle",
         "amenity=bicycle_rental"
-      ]
+      ],
+      "supplies": {
+        "label": "Bike shop",
+        "search": "bike shop",
+        "osmTags": [
+          "shop=bicycle"
+        ]
+      }
     }
   },
   {
@@ -87536,6 +88511,7 @@
       "Week 4: Attend one live community class to feel the energy boost of moving in a room together."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Dance studio or hall",
       "search": "dance class",
@@ -87722,6 +88698,7 @@
       "Week 4: Sign up for a friendly local charity regatta with your crew."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dragon boat club or waterfront",
       "search": "dragon boat club",
@@ -87825,6 +88802,7 @@
       "Week 4: Sample foil, épée, and sabre rules briefly to decide which style grabs you most."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Fencing club",
       "search": "fencing club",
@@ -87922,6 +88900,7 @@
       "Week 4: Play a friendly small-sided turf match focusing on moving into open triangles after passing."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Field hockey club or turf pitch",
       "search": "field hockey club",
@@ -88019,6 +88998,7 @@
       "Week 4: Experiment with using the rebound wall boards to beat tight markers."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "5-a-side pitch or sports hall",
       "search": "five a side football pitch",
@@ -88111,10 +89091,14 @@
       "Week 4: Build straight-arm dead-hang and core compression strength between sessions."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Circus school or trapeze rig",
       "search": "flying trapeze school",
-      "osmTags": []
+      "osmTags": [
+        "leisure=sports_centre",
+        "sport=gymnastics"
+      ]
     }
   },
   {
@@ -88219,6 +89203,7 @@
       "Week 4: Always review dive plan, buddy signal checks, and surface recovery breaths before every drop."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Dive center, pool, or calm coast",
       "search": "freediving school center",
@@ -88325,6 +89310,7 @@
       "Week 4: Study local airspace charts and club ground-crew winch safety routines."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Gliding club or airfield",
       "search": "gliding club airfield",
@@ -88422,6 +89408,7 @@
       "Week 4: Book one 45-minute pro lesson to check grip and posture before bad habits set in."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Golf course or driving range",
       "search": "golf course driving range",
@@ -88528,9 +89515,10 @@
       "Week 4: Link your gravel loops into a neighborhood café ride or local social group spin."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
-      "venue": "Gravel paths, fire roads, or bike shop",
-      "search": "gravel bike trails",
+      "venue": "Bike shop",
+      "search": "bike shop",
       "osmTags": [
         "shop=bicycle"
       ]
@@ -88718,6 +89706,7 @@
       "Week 4: Play a friendly scrimmage switching between wing, backcourt, and pivot roles."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Indoor sports hall or handball court",
       "search": "handball court club",
@@ -88829,6 +89818,7 @@
       "Week 4: Practice calm, controlled point-sparring prioritizing clean hits over speed."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "HEMA club or fencing hall",
       "search": "HEMA historical fencing club",
@@ -89032,6 +90022,7 @@
       "Week 4: Enjoy a calm guided countryside trail hack once steering and halt feel solid."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Riding stable or equestrian center",
       "search": "horse riding stable",
@@ -89139,10 +90130,13 @@
       "Week 4: Volunteer at a regional balloon festival to meet pilots and see varied envelopes."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Balloon operator or launch field",
       "search": "hot air balloon rides",
-      "osmTags": []
+      "osmTags": [
+        "aeroway=aerodrome"
+      ]
     }
   },
   {
@@ -89247,6 +90241,7 @@
       "Week 4: Practice fast knot-tying and layering adjustments while wearing thick insulated gloves."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Frozen waterfall or ice-climbing guide area",
       "search": "ice climbing guide area",
@@ -89353,6 +90348,7 @@
       "Week 4: Join a low-tier non-checking adult draft league—great built-in social locker room."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Ice rink",
       "search": "ice hockey rink",
@@ -89455,6 +90451,7 @@
       "Week 4: Consider a beginner group class to unlock crossovers and backward skating."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Ice skating rink",
       "search": "ice skating rink",
@@ -89562,6 +90559,7 @@
       "Week 4: Try standing climbs smoothly for 30 seconds by bumping resistance slightly first."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Gym or cycling studio",
       "search": "spin class",
@@ -89668,6 +90666,7 @@
       "Week 4: Join a local evening group street skate once stopping and curbs feel automatic."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Skate park or rink",
       "search": "skate park",
@@ -89782,6 +90781,7 @@
       "Week 4: Stay relaxed and upright in light sparring (randori)—stiff arms tire fast and invite throws."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Judo dojo or club",
       "search": "judo club dojo",
@@ -89888,6 +90888,7 @@
       "Week 4: Ask a senior student for one tiny stance cue to focus on all week."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Karate dojo",
       "search": "karate dojo",
@@ -89989,6 +90990,7 @@
       "Week 4: Enter a friendly rental endurance or sprint league night for consistent track time."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Go-kart track",
       "search": "go kart track karting",
@@ -90109,6 +91111,7 @@
       "Week 4: Learn how offshore winds and tide times reshape coastal kayak routes."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Kayak rental, river, or lake launch",
       "search": "kayak canoe rental",
@@ -90221,6 +91224,7 @@
       "Week 4: Learn dojo bowing etiquette and respectful partner drills (kirikaeshi prep)."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Kendo dojo or club",
       "search": "kendo dojo club",
@@ -90317,6 +91321,7 @@
       "Week 4: Try light, technical partner touch-sparring only when both comfortable and coach-supervised."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Kickboxing gym",
       "search": "kickboxing gym",
@@ -90427,6 +91432,7 @@
       "Week 4: Always read wind direction, gusts, tide, and beach launch hazards before rigging."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Kitesurfing school or kite beach",
       "search": "kitesurfing school beach",
@@ -90529,7 +91535,8 @@
     ],
     "dailyLife": true,
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Martial arts school",
       "search": "martial arts",
       "osmTags": [
@@ -90630,7 +91637,8 @@
       "Week 4: Try simple cooperative partner drills (like sticky hands or controlled blocks)."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Martial arts school",
       "search": "martial arts",
       "osmTags": [
@@ -90731,6 +91739,7 @@
       "Week 4: Practice switching hands smoothly so defenders can't trap you on one side."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Lacrosse club or field",
       "search": "lacrosse field club",
@@ -90832,6 +91841,7 @@
       "Week 4: Play a friendly fours match learning skip hand signals and positional blocking."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Bowling green or club",
       "search": "lawn bowls club",
@@ -90943,6 +91953,7 @@
       "Week 4: Try learning basic push-switch or mellow cross-step board balance on wide flats."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Skate park or smooth road",
       "search": "skate park",
@@ -91049,6 +92060,7 @@
       "Week 4: Always treat sparring rounds as cooperative technical play to protect brain and joints."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "MMA gym",
       "search": "MMA gym",
@@ -91159,6 +92171,7 @@
       "Week 4: Learn trail etiquette and basic chain-cleaning/lube care after muddy rides."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "MTB trail center or forest trails",
       "search": "mountain bike trails",
@@ -91265,13 +92278,20 @@
       "Week 4: Always set a firm weather/turnaround time before leaving the trailhead."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Climbing gym or outdoor shop",
+      "venue": "Climbing gym",
       "search": "climbing gym",
       "osmTags": [
-        "sport=climbing",
-        "shop=outdoor"
-      ]
+        "sport=climbing"
+      ],
+      "supplies": {
+        "label": "Outdoor gear shop",
+        "search": "outdoor gear shop",
+        "osmTags": [
+          "shop=outdoor"
+        ]
+      }
     }
   },
   {
@@ -91367,6 +92387,7 @@
       "Week 4: Focus on staying loose, smiling, and breathing through every combination."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Muay Thai gym",
       "search": "muay thai gym",
@@ -91474,6 +92495,7 @@
       "Week 4: Spend 10 minutes practicing relaxed one-handed high-arc shots off a wall or hoop."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Netball court or club",
       "search": "netball court club",
@@ -91681,6 +92703,7 @@
       "Week 4: Always pack a warm drink, hat, and easy-to-pull-on layers for gradual afterdrop rewarming."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Designated lake, bay, or swim beach",
       "search": "open water swimming beach",
@@ -91790,6 +92813,7 @@
       "Week 4: Always launch into the wind first so the trip back home feels effortless."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Calm lake, coast, or SUP rental",
       "search": "paddleboard SUP rental",
@@ -91898,6 +92922,7 @@
       "Week 4: Practice calm flat volleys near the net aiming low toward opponents' feet."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Padel court",
       "search": "padel court",
@@ -92008,6 +93033,7 @@
       "Week 4: Always run your pre-flight buddy check (helmet, buckles, lines, wind, airspace)."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Paragliding school or launch hill",
       "search": "paragliding school",
@@ -92118,10 +93144,14 @@
       "Week 4: Review local airspace maps, noise etiquette over homes, and propeller-safety protocols."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Paramotor school or airfield",
       "search": "paramotoring school",
-      "osmTags": []
+      "osmTags": [
+        "sport=paragliding",
+        "aeroway=aerodrome"
+      ]
     }
   },
   {
@@ -92222,6 +93252,7 @@
       "Week 4: Attend a beginner-friendly community parkour jam—experienced traceurs prioritize safety."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Parkour park, plaza, or gym",
       "search": "parkour gym park",
@@ -92319,6 +93350,7 @@
       "Week 4: Arrive at a new park open-play night—rotate paddles in the rack and meet neighbors."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Pickleball court",
       "search": "pickleball court",
@@ -92425,6 +93457,7 @@
       "Week 4: Learn your court's friendly check-ball, self-call foul, and win-by-2 unwritten rules."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Basketball court",
       "search": "basketball court",
@@ -92544,6 +93577,7 @@
       "Week 4: Try a relaxed frame of snooker on a bigger table to feel how crisp alignment pays off."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Pool hall or snooker club",
       "search": "pool hall snooker club",
@@ -92651,6 +93685,7 @@
       "Week 4: Consider visiting a local non-competitive mock meet or powerlifting club—famously welcoming crowds."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Strength or powerlifting gym",
       "search": "powerlifting gym",
@@ -92758,6 +93793,7 @@
       "Week 4: Drop in at a neighborhood park club—games are welcoming, chatty, and completely unhurried."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Boules court or club",
       "search": "petanque",
@@ -92859,9 +93895,10 @@
       "Week 4: Learn to wipe your chain clean and lube it every ~200 km for silent smooth shifting."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
-      "venue": "Local cycling club or road routes",
-      "search": "cycling club bike shop",
+      "venue": "Bike shop",
+      "search": "bike shop",
       "osmTags": [
         "shop=bicycle"
       ]
@@ -92955,6 +93992,7 @@
       "Week 4: Consider joining a supervised gym-to-crag outdoor taster day with certified guides."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Climbing gym or outdoor crag",
       "search": "rock climbing wall crag",
@@ -93057,6 +94095,7 @@
       "Week 4: Work on low hip stability and clean communication calls inside a tripod wall."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Roller derby league or rink",
       "search": "roller derby league",
@@ -93154,6 +94193,7 @@
       "Week 4: Add a favorite playlist and learn your first smooth 180-degree transition turn."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Roller rink or smooth park path",
       "search": "roller skating rink",
@@ -93347,6 +94387,7 @@
       "Week 4: Log a relaxed 2,000 m benchmark row on a gym erg to watch efficiency improve over months."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Rowing club or boathouse",
       "search": "rowing club boathouse",
@@ -93453,6 +94494,7 @@
       "Week 4: Always follow club concussion protocols—sit out and get checked after any head knock."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Rugby club or pitch",
       "search": "rugby club",
@@ -93568,6 +94610,7 @@
       "Week 4: Always read tide tables and shipping-channel right-of-way rules before leaving the dock."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Sailing club or marina",
       "search": "sailing club marina",
@@ -93674,13 +94717,20 @@
       "Week 4: Always leave your exact route plan and turnaround time with someone in the valley."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
-      "venue": "Climbing gym or outdoor shop",
+      "venue": "Climbing gym",
       "search": "climbing gym",
       "osmTags": [
-        "sport=climbing",
-        "shop=outdoor"
-      ]
+        "sport=climbing"
+      ],
+      "supplies": {
+        "label": "Outdoor gear shop",
+        "search": "outdoor gear shop",
+        "osmTags": [
+          "shop=outdoor"
+        ]
+      }
     }
   },
   {
@@ -93780,13 +94830,20 @@
       "Week 4: Always respect the minimum 18–24 hour no-fly buffer after diving."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
-      "venue": "Dive center or open-water site",
+      "venue": "Dive centre or open-water site",
       "search": "scuba diving center",
       "osmTags": [
-        "sport=scuba_diving",
-        "shop=scuba_diving"
-      ]
+        "sport=scuba_diving"
+      ],
+      "supplies": {
+        "label": "Dive shop",
+        "search": "dive shop",
+        "osmTags": [
+          "shop=scuba_diving"
+        ]
+      }
     }
   },
   {
@@ -93896,6 +94953,7 @@
       "Week 4: Try classic floor deck shuffleboard at a coastal club or park court for extra stretch."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Shuffleboard court",
       "search": "shuffleboard",
@@ -93992,6 +95050,7 @@
       "Week 4: Visit a quiet local skatepark early morning to practice safe pumping up gentle transitions."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Skatepark or smooth flat lot",
       "search": "skatepark",
@@ -94092,6 +95151,7 @@
       "Week 4: Always pack an emergency bivy, headlamp, extra warm gloves, and clear turnaround time."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Backcountry alpine zone or guided slope",
       "search": "ski touring area",
@@ -94202,6 +95262,7 @@
       "Week 4: Always review slope maps, fatigue signs (last run of the day!), and cold-weather layering."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Ski resort or dry slope",
       "search": "ski resort slope",
@@ -94313,6 +95374,7 @@
       "Week 4: Always respect wind holds and cloud-ceiling delays—weather discipline keeps skydivers safe."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Drop zone or skydiving center",
       "search": "skydiving drop zone",
@@ -94419,6 +95481,7 @@
       "Week 4: Always respect slope right-of-way rules and stop off to the side where riders uphill can see you."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Ski resort or snow park",
       "search": "snowboarding ski resort",
@@ -94624,6 +95687,7 @@
       "Week 4: Always stay hydrated and stretch hamstrings lightly before sprinting out of the batter's box."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Softball field",
       "search": "softball field",
@@ -94721,6 +95785,7 @@
       "Week 4: Join a local club ladder/box league to meet matched partners all winter long."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Squash court or club",
       "search": "squash court",
@@ -94818,6 +95883,7 @@
       "Week 4: Review energy, sleep, and mood—adjust volume gently so workouts recharge rather than drain you."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Gym",
       "search": "gym",
@@ -94929,6 +95995,7 @@
       "Week 4: Learn core lineup etiquette—never drop in on someone already riding, and never ditch your board."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Surf beach or break",
       "search": "surf beach surf school",
@@ -95031,6 +96098,7 @@
       "Week 4: Mix in one 4-length backstroke cool-down to open up tight desk shoulders."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Swimming pool or aquatic center",
       "search": "swimming pool",
@@ -95147,6 +96215,7 @@
       "Week 4: Search for a local weekly kicker/foosball meetup—surprisingly friendly and skill-diverse."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Pub or games venue",
       "search": "table football",
@@ -95249,6 +96318,7 @@
       "Week 4: Spend 5 minutes gently stretching hip flexors and hamstrings while warm after class."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Taekwondo dojang",
       "search": "taekwondo school",
@@ -95360,6 +96430,7 @@
       "Week 4: Review local licensing, club probation timelines, and safe-storage laws if continuing."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Shooting range or club",
       "search": "target shooting range",
@@ -95466,6 +96537,7 @@
       "Week 4: Try a casual no-pressure mixed social league—cheap lanes and great regular crew."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Bowling alley",
       "search": "bowling alley",
@@ -95568,6 +96640,7 @@
       "Week 4: Join a local free ladder or park doubles meetup matched by beginner rating."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Tennis court or club",
       "search": "tennis court",
@@ -95664,6 +96737,7 @@
       "Week 4: Call 'mine / yours' loudly on defense so gaps never open right down the middle."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Park pitch or touch rugby club",
       "search": "touch rugby park",
@@ -95765,7 +96839,8 @@
       "Week 4: Always drive a calm cool-down lap without resting your foot on the brakes once parked."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Circuit or karting track",
       "search": "race track",
       "osmTags": [
@@ -95866,6 +96941,7 @@
       "Week 4: Learn roadside tube changing and chain care before heading far from cell reception."
     ],
     "location": {
+      "kind": "shop",
       "required": false,
       "venue": "Motorcycle shop or workshop",
       "search": "motorcycle shop",
@@ -96070,7 +97146,8 @@
       "Week 4: Always respect single-bouncer rules—double bouncing causes most trampoline injuries."
     ],
     "location": {
-      "required": false,
+      "kind": "venue",
+      "required": true,
       "venue": "Trampoline park or gymnastics club",
       "search": "trampoline park",
       "osmTags": [
@@ -96274,6 +97351,7 @@
       "Week 4: Always train open-water sighting with a buddy and bright tow float before sea races."
     ],
     "location": {
+      "kind": "venue",
       "required": false,
       "venue": "Swimming pool or running track",
       "search": "swimming pool",
@@ -96576,6 +97654,7 @@
       "Week 4: Always rotate clockwise one spot per side-out so you practice defense, setting, and hitting."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Volleyball court or beach court",
       "search": "volleyball court",
@@ -96681,6 +97760,7 @@
       "Week 4: Always let go of the handle promptly on a hard edge catch—protecting shoulders beats saving a fall."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Cable park or boat marina",
       "search": "wakeboard cable park",
@@ -96782,6 +97862,7 @@
       "Week 4: Stay for the post-match coffee chat—the social bond is half the game's magic."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Sports hall or turf pitch",
       "search": "walking football club",
@@ -96891,6 +97972,7 @@
       "Week 4: Always respect cold-water river temps and seasonal dam-release water levels."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Rafting outfitter or white-water river",
       "search": "white water rafting",
@@ -97002,6 +98084,7 @@
       "Week 4: Always learn local wind-shadow hazards and carry a small whistle clipped to your vest."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Windsurfing school or windy bay",
       "search": "windsurfing school",
@@ -97108,6 +98191,7 @@
       "Week 4: Always shower promptly after mat sessions and wash training gear immediately."
     ],
     "location": {
+      "kind": "venue",
       "required": true,
       "venue": "Wrestling club or mat room",
       "search": "wrestling club",

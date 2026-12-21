@@ -212,15 +212,52 @@ def main():
             if not isinstance(loc, dict):
                 errors.append(f"{hid}: location must be an object")
             else:
+                kind = loc.get("kind")
+                if kind not in ("venue", "shop"):
+                    errors.append(f"{hid}: location.kind must be 'venue' or 'shop' (got {kind!r})")
                 if not isinstance(loc.get("required"), bool):
                     errors.append(f"{hid}: location.required must be a boolean")
+                elif kind == "shop" and loc["required"] is True:
+                    errors.append(f"{hid}: location.kind 'shop' cannot have required=true")
                 if not isinstance(loc.get("venue"), str) or not loc.get("venue").strip():
                     errors.append(f"{hid}: location.venue must be a non-empty string")
                 if not isinstance(loc.get("search"), str) or not loc.get("search").strip():
                     errors.append(f"{hid}: location.search must be a non-empty string")
                 osm_tags = loc.get("osmTags", [])
-                if not isinstance(osm_tags, list) or not all(isinstance(t, str) and re.match(r"^[a-z0-9_:]+=[a-z0-9_:*-]+$", t, re.I) for t in osm_tags):
+                tag_re = re.compile(r"^[a-z0-9_:]+=[a-z0-9_:*-]+$", re.I)
+                if not isinstance(osm_tags, list) or not all(isinstance(t, str) and tag_re.match(t) for t in osm_tags):
                     errors.append(f"{hid}: location.osmTags must be a list of key=value OSM tags")
+                else:
+                    if loc.get("required") is True and not osm_tags:
+                        errors.append(f"{hid}: location.required=true needs at least one osmTags value")
+                    if kind == "shop":
+                        if not osm_tags:
+                            errors.append(f"{hid}: location.kind 'shop' needs at least one shop=* osmTags value")
+                        bad_shop = [t for t in osm_tags if not t.startswith("shop=")]
+                        if bad_shop:
+                            errors.append(f"{hid}: location.kind 'shop' cannot include non-shop osmTags: {bad_shop}")
+                    elif kind == "venue":
+                        bad_venue = [t for t in osm_tags if t.startswith("shop=")]
+                        if bad_venue:
+                            errors.append(f"{hid}: location.kind 'venue' cannot include shop=* osmTags (move to location.supplies): {bad_venue}")
+                if "supplies" in loc:
+                    if kind != "venue":
+                        errors.append(f"{hid}: location.supplies is only valid when location.kind is 'venue'")
+                    sup = loc["supplies"]
+                    if not isinstance(sup, dict):
+                        errors.append(f"{hid}: location.supplies must be an object")
+                    else:
+                        if not isinstance(sup.get("label"), str) or not sup.get("label").strip():
+                            errors.append(f"{hid}: location.supplies.label must be a non-empty string")
+                        if not isinstance(sup.get("search"), str) or not sup.get("search").strip():
+                            errors.append(f"{hid}: location.supplies.search must be a non-empty string")
+                        sup_tags = sup.get("osmTags")
+                        if not isinstance(sup_tags, list) or not sup_tags or not all(isinstance(t, str) and tag_re.match(t) for t in sup_tags):
+                            errors.append(f"{hid}: location.supplies.osmTags must be a non-empty list of key=value OSM tags")
+                        else:
+                            bad_sup = [t for t in sup_tags if not t.startswith("shop=")]
+                            if bad_sup:
+                                errors.append(f"{hid}: location.supplies.osmTags must contain only shop=* tags: {bad_sup}")
 
     interests_count = 0
     if INTERESTS_DATA.exists():

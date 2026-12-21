@@ -5,7 +5,7 @@ import {
   escapeHtml, safeUrl, domainColor, formatShortDate,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
-import { isValidLocation, buildMapLinks, formatDistance, formatRadius, NEARBY_RADII_KM } from "../location.js";
+import { isValidLocation, isShopLocation, buildMapLinks, formatDistance, formatRadius, NEARBY_RADII_KM } from "../location.js";
 import { getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum } from "../engine.js";
 
 export const EXPLORE_PAGE_SIZE = 48;
@@ -228,17 +228,18 @@ export function renderCatalog(gridEl, emptyEl, items, state, _allHobbies = [], l
 export function renderNearbyResultsHtml(nearbyState, prefs = {}) {
   const unit = prefs.distanceUnit === "mi" ? "mi" : "km";
   const radiusKm = Number(prefs.nearbyRadiusKm) || 25;
+  const placeWord = nearbyState?.kind === "shop" ? "shops" : "venues";
   if (!nearbyState) return "";
   if (nearbyState.status === "loading") {
     return `<p class="nearby-msg">Searching OpenStreetMap nearby…</p>`;
   }
   if (nearbyState.status === "error") {
-    return `<p class="nearby-msg is-err">${escapeHtml(nearbyState.message || "Could not load nearby venues right now. Use the map links above instead.")}</p>`;
+    return `<p class="nearby-msg is-err">${escapeHtml(nearbyState.message || `Could not load nearby ${placeWord} right now. Use the map links above instead.`)}</p>`;
   }
   if (nearbyState.status === "done") {
     const venues = nearbyState.venues || [];
     if (!venues.length) {
-      return `<p class="nearby-msg">No matching venues found within ${escapeHtml(formatRadius(radiusKm, unit))} on OpenStreetMap. Try Google Maps or OpenStreetMap links above.</p>`;
+      return `<p class="nearby-msg">No matching ${placeWord} found within ${escapeHtml(formatRadius(radiusKm, unit))} on OpenStreetMap. Try Google Maps or OpenStreetMap links above.</p>`;
     }
     return `<div class="nearby-list">${venues.map((v) => {
       const siteUrl = safeUrl(v.website);
@@ -296,18 +297,25 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
   let nearbyHtml = "";
   if (hobby.location) {
     const userLoc = isValidLocation(state.location) ? state.location : null;
+    const isShop = isShopLocation(hobby.location);
     const links = buildMapLinks(hobby.location, userLoc);
     const osmHref = safeUrl(links.openStreetMap);
     const gmapHref = safeUrl(links.googleMaps);
     const canQueryOsm = Boolean(userLoc && Array.isArray(hobby.location.osmTags) && hobby.location.osmTags.length);
-    const reqBadge = hobby.location.required
-      ? `<span class="badge badge-venue">Venue needed</span>`
-      : `<span class="badge">Optional venue</span>`;
+    const heading = isShop ? "Where to buy supplies" : "Find Nearby";
+    const reqBadge = isShop
+      ? `<span class="badge">Supplies shop</span>`
+      : hobby.location.required
+        ? `<span class="badge badge-venue">Venue needed</span>`
+        : `<span class="badge">Optional venue</span>`;
+    const btnLabel = isShop ? "Find shops near me" : "Find near me";
+    const primaryState = nearbyState && ("primary" in nearbyState || "supplies" in nearbyState) ? nearbyState.primary : nearbyState;
+    const suppliesState = nearbyState?.supplies ?? null;
     nearbyHtml = `
-      <div class="drawer-section nearby-card">
+      <div class="drawer-section nearby-card${isShop ? " nearby-supplies-card" : ""}">
         <div class="nearby-head">
           <div class="nearby-title-wrap">
-            <h3>Find Nearby</h3>
+            <h3>${heading}</h3>
             ${reqBadge}
           </div>
           <button type="button" class="btn btn-sm btn-ghost" data-open-location-modal="1">${userLoc ? escapeHtml(userLoc.label) : "Set location"}</button>
@@ -328,12 +336,37 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
           </label>
         </div>` : ""}
         <div class="pill-group">
-          ${canQueryOsm ? `<button type="button" class="btn btn-sm btn-primary" data-find-nearby="${escapeHtml(hobby.id)}">Find near me</button>` : ""}
+          ${canQueryOsm ? `<button type="button" class="btn btn-sm btn-primary" data-find-nearby="${escapeHtml(hobby.id)}" data-nearby-target="primary">${btnLabel}</button>` : ""}
           ${gmapHref ? `<a class="btn btn-sm" href="${escapeHtml(gmapHref)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
           ${osmHref ? `<a class="btn btn-sm" href="${escapeHtml(osmHref)}" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>` : ""}
         </div>
-        <div id="nearby-results" class="nearby-results">${renderNearbyResultsHtml(nearbyState, state)}</div>
+        <div id="nearby-results" class="nearby-results">${renderNearbyResultsHtml(primaryState ? { ...primaryState, kind: isShop ? "shop" : "venue" } : null, state)}</div>
       </div>`;
+
+    if (!isShop && hobby.location.supplies) {
+      const sup = hobby.location.supplies;
+      const supLinks = buildMapLinks(sup, userLoc);
+      const supOsmHref = safeUrl(supLinks.openStreetMap);
+      const supGmapHref = safeUrl(supLinks.googleMaps);
+      const canQuerySup = Boolean(userLoc && Array.isArray(sup.osmTags) && sup.osmTags.length);
+      nearbyHtml += `
+      <div class="drawer-section nearby-card nearby-supplies-card">
+        <div class="nearby-head">
+          <div class="nearby-title-wrap">
+            <h3>Where to buy supplies</h3>
+            <span class="badge">Supplies shop</span>
+          </div>
+          ${!canQueryOsm ? `<button type="button" class="btn btn-sm btn-ghost" data-open-location-modal="1">${userLoc ? escapeHtml(userLoc.label) : "Set location"}</button>` : ""}
+        </div>
+        <p class="nearby-venue-desc">${escapeHtml(sup.label)}</p>
+        <div class="pill-group">
+          ${canQuerySup ? `<button type="button" class="btn btn-sm btn-primary" data-find-nearby="${escapeHtml(hobby.id)}" data-nearby-target="supplies">Find shops near me</button>` : ""}
+          ${supGmapHref ? `<a class="btn btn-sm" href="${escapeHtml(supGmapHref)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
+          ${supOsmHref ? `<a class="btn btn-sm" href="${escapeHtml(supOsmHref)}" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>` : ""}
+        </div>
+        <div id="nearby-supplies-results" class="nearby-results">${renderNearbyResultsHtml(suppliesState ? { ...suppliesState, kind: "shop" } : null, state)}</div>
+      </div>`;
+    }
   }
 
   const linkPills = (list) => {
@@ -492,7 +525,7 @@ export function renderCompareModalBody(container, hobbies, state) {
             return `<td class="${best ? "compare-best" : ""}">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>`;
           })}
           ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
-          ${row("Venue", (h) => `<td>${h.location ? (h.location.required ? `Required (${escapeHtml(h.location.venue)})` : `Optional (${escapeHtml(h.location.venue)})`) : "Anywhere"}</td>`)}
+          ${row("Venue", (h) => `<td>${h.location ? (h.location.kind === "shop" ? `Supplies (${escapeHtml(h.location.venue)})` : h.location.required ? `Required (${escapeHtml(h.location.venue)})` : `Optional (${escapeHtml(h.location.venue)})`) : "Anywhere"}</td>`)}
           ${row("Setup", (h) => {
             const best = (SETUP_ORDER[h.setup] ?? 9) === minSetup && hobbies.length > 1;
             return `<td class="${best ? "compare-best" : ""}">${escapeHtml(SETUP_LABELS[h.setup] || h.setup || "Quick (<10m)")}</td>`;
