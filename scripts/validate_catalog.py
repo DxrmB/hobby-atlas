@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "hobbies.json"
@@ -71,6 +72,7 @@ AGE_LEGAL_REQUIRED_IDS = {
 }
 VALID_INTEREST_CADENCES = {"timeless", "news-driven"}
 VALID_INTEREST_FORMATS = {"podcast", "documentary", "video-essay", "book", "essay", "article", "film", "newsletter", "live-feed", "community", "oral-history"}
+INTEREST_MULTI_HOST_EXEMPT = {"youtube.com", "openlibrary.org", "gutenberg.org"}
 
 def load_valid_icons() -> set[str]:
     if not ICONS_JS.exists():
@@ -361,6 +363,22 @@ def main():
                 errors.append(f"interest {iid}: needs at least 8 starterPicks outside Wikipedia/Reddit")
             if not any(p.get("hub") is True for p in solid):
                 errors.append(f"interest {iid}: needs a starterPick with \"hub\": true (leads to more sources)")
+            seen_hosts: dict[str, str] = {}
+            for pick in solid:
+                url = str(pick.get("url", ""))
+                host = (urlparse(url).hostname or "").lower()
+                if host.startswith("www."):
+                    host = host[4:]
+                if not host:
+                    continue
+                if host in INTEREST_MULTI_HOST_EXEMPT or any(host.endswith("." + e) for e in INTEREST_MULTI_HOST_EXEMPT):
+                    continue
+                if host in seen_hosts:
+                    errors.append(
+                        f"interest {iid}: duplicate starterPick hostname '{host}' ({seen_hosts[host]} and {url})"
+                    )
+                else:
+                    seen_hosts[host] = url
             for pick in it.get("starterPicks", []):
                 if pick.get("format") not in VALID_INTEREST_FORMATS:
                     errors.append(f"interest {iid}: invalid starterPick format '{pick.get('format')}'")

@@ -1633,3 +1633,48 @@ test("B5 weather and needsCar: outdoor/hybrid coverage, filtering, pills, drawer
   const cacheMatch = swSrc.match(/CACHE_NAME\s*=\s*"hobby-atlas-v(\d+)"/);
   assert.ok(cacheMatch && Number(cacheMatch[1]) >= 44, `expected sw.js cache >= v44, got ${cacheMatch?.[0]}`);
 });
+
+test("E interests fixes: unique hostnames, hub replacements, swaps, and casing", () => {
+  const byId = new Map(interests.interests.map((it) => [it.id, it]));
+  const exempt = new Set(["youtube.com", "openlibrary.org", "gutenberg.org"]);
+  const isExempt = (host) => exempt.has(host) || [...exempt].some((e) => host.endsWith("." + e));
+
+  for (const it of interests.interests) {
+    const seen = new Set();
+    for (const p of it.starterPicks) {
+      if (/wikipedia\.org|reddit\.com/i.test(p.url)) continue;
+      let host = new URL(p.url).hostname.toLowerCase();
+      if (host.startsWith("www.")) host = host.slice(4);
+      if (isExempt(host)) continue;
+      assert.ok(!seen.has(host), `duplicate hostname '${host}' in interest '${it.id}'`);
+      seen.add(host);
+    }
+    assert.ok(it.starterPicks.some((p) => !/wikipedia\.org|reddit\.com/i.test(p.url) && p.hub === true), `${it.id} missing solid hub`);
+  }
+
+  // Weak hubs and swapped picks removed
+  const allUrls = interests.interests.flatMap((it) => it.starterPicks.map((p) => p.url));
+  assert.ok(!allUrls.some((u) => u.includes("aesthetics.fandom.com")), "Fandom hub should be replaced");
+  assert.ok(!allUrls.some((u) => u.includes("donegalrailway.com")), "Donegal county museum hub should be replaced");
+  assert.ok(!allUrls.some((u) => u.includes("metmuseum.org/toah/")), "Met general timeline should be replaced");
+  assert.ok(!allUrls.some((u) => u.includes("hubermanlab.com")), "Huberman Lab should be replaced");
+  assert.ok(!allUrls.some((u) => u.includes("OL20366709W")), "Predictably Irrational should be replaced");
+
+  // The Silk Roads kept only in silk-road-medieval-world
+  const silkOwners = interests.interests
+    .filter((it) => it.starterPicks.some((p) => p.url.includes("OL19666939W")))
+    .map((it) => it.id);
+  assert.deepEqual(silkOwners, ["silk-road-medieval-world"]);
+
+  // Game theory source present in behavioral-economics
+  assert.ok(byId.get("behavioral-economics").starterPicks.some((p) => p.url.includes("plato.stanford.edu/entries/game-theory/")));
+
+  // Small fixes: Folk Horror Reddit title and Kane Pixels URL casing
+  const folkReddit = byId.get("folk-horror").starterPicks.find((p) => p.url.includes("reddit.com/r/FolkHorror/"));
+  assert.equal(folkReddit?.title, "r/FolkHorror");
+  const kaneUrls = interests.interests
+    .flatMap((it) => it.starterPicks)
+    .filter((p) => p.url.toLowerCase().includes("kanepixels"))
+    .map((p) => p.url);
+  assert.ok(kaneUrls.length >= 2 && kaneUrls.every((u) => u === "https://www.youtube.com/@KanePixels"));
+});
