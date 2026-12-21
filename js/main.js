@@ -261,40 +261,56 @@ function setUserLocation(loc) {
   }
 }
 
-function nearbyCacheKey(hobbyId, loc) {
-  return `${hobbyId}|${Number(loc.lat).toFixed(3)},${Number(loc.lon).toFixed(3)}|${state.nearbyRadiusKm || 25}`;
+function nearbyCacheKey(hobbyId, loc, target = "primary") {
+  return `${hobbyId}|${target}|${Number(loc.lat).toFixed(3)},${Number(loc.lon).toFixed(3)}|${state.nearbyRadiusKm || 25}`;
 }
 
-async function runNearbyLookup(hobbyId) {
+function setNearbySlot(hobbyId, target, slotState) {
+  const prev = nearbyState && nearbyState.hobbyId === hobbyId
+    ? nearbyState
+    : { hobbyId, primary: null, supplies: null };
+  nearbyState = { ...prev, hobbyId, [target]: slotState };
+}
+
+async function runNearbyLookup(hobbyId, target = "primary") {
   const h = getHobbyById(hobbyId);
   if (!h?.location || !isValidLocation(state.location)) return;
-  const key = nearbyCacheKey(hobbyId, state.location);
+  const spec = target === "supplies" ? h.location.supplies : h.location;
+  if (!spec?.osmTags?.length) return;
+  const kind = target === "supplies" || h.location.kind === "shop" ? "shop" : "venue";
+  const boxId = target === "supplies" ? "nearby-supplies-results" : "nearby-results";
+  const key = nearbyCacheKey(hobbyId, state.location, target);
   if (nearbyCache.has(key)) {
-    nearbyState = { hobbyId, status: "done", venues: nearbyCache.get(key) };
-    const box = document.getElementById("nearby-results");
-    if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(nearbyState, state);
+    const slot = { status: "done", kind, venues: nearbyCache.get(key) };
+    setNearbySlot(hobbyId, target, slot);
+    const box = document.getElementById(boxId);
+    if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(slot, state);
     return;
   }
-  nearbyState = { hobbyId, status: "loading", venues: [] };
-  const box = document.getElementById("nearby-results");
-  if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(nearbyState, state);
+  const loadingSlot = { status: "loading", kind, venues: [] };
+  setNearbySlot(hobbyId, target, loadingSlot);
+  const box = document.getElementById(boxId);
+  if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(loadingSlot, state);
   try {
-    const venues = await findNearbyVenues(h.location, state.location, state.nearbyRadiusKm || 25);
+    const venues = await findNearbyVenues(spec, state.location, state.nearbyRadiusKm || 25);
     nearbyCache.set(key, venues);
     if (openHobbyId === hobbyId) {
-      nearbyState = { hobbyId, status: "done", venues };
-      const target = document.getElementById("nearby-results");
-      if (target) target.innerHTML = renderNearbyResultsHtml(nearbyState, state);
+      const doneSlot = { status: "done", kind, venues };
+      setNearbySlot(hobbyId, target, doneSlot);
+      const targetEl = document.getElementById(boxId);
+      if (targetEl) targetEl.innerHTML = renderNearbyResultsHtml(doneSlot, state);
     }
   } catch (err) {
     if (openHobbyId === hobbyId) {
-      nearbyState = {
-        hobbyId,
+      const word = kind === "shop" ? "shops" : "venues";
+      const errSlot = {
         status: "error",
-        message: err?.message || "Could not load nearby venues right now. Try the map links above.",
+        kind,
+        message: err?.message || `Could not load nearby ${word} right now. Try the map links above.`,
       };
-      const target = document.getElementById("nearby-results");
-      if (target) target.innerHTML = renderNearbyResultsHtml(nearbyState, state);
+      setNearbySlot(hobbyId, target, errSlot);
+      const targetEl = document.getElementById(boxId);
+      if (targetEl) targetEl.innerHTML = renderNearbyResultsHtml(errSlot, state);
     }
   }
 }
@@ -375,8 +391,16 @@ function currentNearbyFor(hobbyId) {
   if (!hobbyId) return null;
   if (nearbyState && nearbyState.hobbyId === hobbyId) return nearbyState;
   if (isValidLocation(state.location)) {
-    const key = nearbyCacheKey(hobbyId, state.location);
-    if (nearbyCache.has(key)) return { hobbyId, status: "done", venues: nearbyCache.get(key) };
+    const h = getHobbyById(hobbyId);
+    const pKey = nearbyCacheKey(hobbyId, state.location, "primary");
+    const sKey = nearbyCacheKey(hobbyId, state.location, "supplies");
+    const primary = nearbyCache.has(pKey)
+      ? { status: "done", kind: h?.location?.kind === "shop" ? "shop" : "venue", venues: nearbyCache.get(pKey) }
+      : null;
+    const supplies = nearbyCache.has(sKey)
+      ? { status: "done", kind: "shop", venues: nearbyCache.get(sKey) }
+      : null;
+    if (primary || supplies) return { hobbyId, primary, supplies };
   }
   return null;
 }
@@ -1153,7 +1177,7 @@ function wireEvents() {
     if (!openHobbyId) return;
     if (e.target.closest("[data-open-location-modal]")) { openLocationModal(); return; }
     const nearbyBtn = e.target.closest("[data-find-nearby]");
-    if (nearbyBtn) { runNearbyLookup(nearbyBtn.dataset.findNearby); return; }
+    if (nearbyBtn) { runNearbyLookup(nearbyBtn.dataset.findNearby, nearbyBtn.dataset.nearbyTarget || "primary"); return; }
     const relInterest = e.target.closest("[data-open-interest]");
     if (relInterest) { openInterestDrawer(relInterest.dataset.openInterest); return; }
     const rateBtn = e.target.closest("[data-rate]");
@@ -1282,13 +1306,15 @@ function wireEvents() {
     const unit = e.target.closest("#nearby-unit");
     if (!radius && !unit) return;
     const hobbyId = openHobbyId;
-    const searched = nearbyState?.hobbyId === hobbyId && nearbyState.status === "done";
+    const searchedPrimary = nearbyState?.hobbyId === hobbyId && nearbyState.primary?.status === "done";
+    const searchedSupplies = nearbyState?.hobbyId === hobbyId && nearbyState.supplies?.status === "done";
     if (radius) {
       const km = Number(radius.value);
       if (![10, 25, 50].includes(km)) return;
       nearbyState = null;
       mutateState("Set search radius", (s) => { s.nearbyRadiusKm = km; }, { allowUndo: false });
-      if (searched && hobbyId) runNearbyLookup(hobbyId);
+      if (searchedPrimary && hobbyId) runNearbyLookup(hobbyId, "primary");
+      if (searchedSupplies && hobbyId) runNearbyLookup(hobbyId, "supplies");
     } else {
       mutateState("Set distance units", (s) => { s.distanceUnit = unit.value === "mi" ? "mi" : "km"; }, { allowUndo: false });
     }

@@ -69,8 +69,12 @@ export function buildOverpassQuery(osmTags, lat, lon, radiusMeters = 25000) {
   return `[out:json][timeout:12];\n(\n${lines.join("\n")}\n);\nout center tags 2000;`;
 }
 
+export function isShopLocation(loc) {
+  return loc?.kind === "shop";
+}
+
 export function buildMapLinks(hobbyLocation, userLoc = null) {
-  const baseQuery = (hobbyLocation?.search || hobbyLocation?.venue || "activity").trim();
+  const baseQuery = (hobbyLocation?.search || hobbyLocation?.venue || hobbyLocation?.label || "activity").trim();
   const hasLoc = isValidLocation(userLoc);
   const label = typeof userLoc?.label === "string" && userLoc.label.trim() ? userLoc.label.trim() : "";
 
@@ -215,7 +219,7 @@ export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25) {
     const tags = el.tags || {};
     if (tags.access === "private" || tags.access === "no") continue;
     // Courts and pitches are rarely named; other unnamed features are mostly noise.
-    const name = (tags.name || "").trim() || (tags.leisure === "pitch" ? `Unnamed: ${hobbyLocation.venue}` : "");
+    const name = (tags.name || "").trim() || (tags.leisure === "pitch" ? `Unnamed: ${hobbyLocation.venue || hobbyLocation.label || "venue"}` : "");
     if (!name) continue;
     const dedupKey = `${name.toLowerCase()}|${lat.toFixed(3)}|${lon.toFixed(3)}`;
     if (seen.has(dedupKey)) continue;

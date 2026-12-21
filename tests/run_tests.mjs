@@ -30,7 +30,7 @@ import {
   renderInterestCardHtml, renderInterestsView, countKnown,
 } from "../js/views/interests.js";
 import {
-  isValidLocation, haversineKm, formatDistance, formatRadius, buildOverpassQuery,
+  isValidLocation, isShopLocation, haversineKm, formatDistance, formatRadius, buildOverpassQuery,
   buildMapLinks, matchesLocationFilter,
 } from "../js/location.js";
 
@@ -340,7 +340,7 @@ test("every hobby maps to a valid inline SVG icon", () => {
 
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const dynamicIds = new Set(["drawer-note-input", "bench-session-filter", "int-search", "int-note-input", "nearby-results"]);
+  const dynamicIds = new Set(["drawer-note-input", "bench-session-filter", "int-search", "int-note-input", "nearby-results", "nearby-supplies-results"]);
   for (const rel of ["js/main.js", "js/views/catalog.js", "js/utils.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     for (const m of src.matchAll(/getElementById\("([^"]+)"\)/g)) {
@@ -604,6 +604,64 @@ test("location-based venue finder helpers, filtering, metadata, and sanitization
   assert.ok(nearbyHtml.includes("Wall &lt;Test&gt;"));
   assert.ok(!nearbyHtml.includes("javascript:alert(1)"));
   assert.ok(nearbyHtml.includes("2.3 km"));
+
+  // B2: venue vs shop schema, supplies split, required audit, and drawer rendering
+  for (const h of withLoc) {
+    assert.ok(h.location.kind === "venue" || h.location.kind === "shop", `${h.id} missing valid location.kind`);
+    if (h.location.kind === "shop") {
+      assert.equal(h.location.required, false, `${h.id} shop cannot have required=true`);
+      assert.ok(h.location.osmTags.length > 0 && h.location.osmTags.every((t) => t.startsWith("shop=")), `${h.id} shop must have shop=* tags only`);
+      assert.equal(h.location.supplies, undefined, `${h.id} shop cannot have supplies`);
+    } else {
+      assert.ok(h.location.osmTags.every((t) => !t.startsWith("shop=")), `${h.id} venue cannot mix shop=* tags into osmTags`);
+      if (h.location.required) {
+        assert.ok(h.location.osmTags.length > 0, `${h.id} required venue needs osmTags`);
+      }
+      if (h.location.supplies) {
+        assert.ok(h.location.supplies.osmTags.length > 0 && h.location.supplies.osmTags.every((t) => t.startsWith("shop=")), `${h.id} supplies must have shop=* tags only`);
+      }
+    }
+  }
+  assert.equal(isShopLocation(byId.get("pc-building").location), true);
+  assert.equal(isShopLocation(byId.get("bouldering").location), false);
+  assert.equal(byId.get("track-days").location.required, true);
+  assert.equal(byId.get("capoeira").location.required, true);
+  assert.equal(byId.get("sound-baths").location.required, false);
+  assert.equal(byId.get("barre").location.required, false);
+  assert.equal(byId.get("boardgame-club-meetup").location.kind, "venue");
+  assert.ok(byId.get("boardgame-club-meetup").location.supplies?.osmTags.includes("shop=games"));
+  assert.ok(byId.get("drums-and-percussion").location.supplies?.osmTags.includes("shop=musical_instrument"));
+
+  const shopEmptyHtml = renderNearbyResultsHtml({ status: "done", kind: "shop", venues: [] }, { nearbyRadiusKm: 25 });
+  assert.ok(shopEmptyHtml.includes("No matching shops found"));
+
+  const shopLinks = buildMapLinks(byId.get("drums-and-percussion").location.supplies, { label: "Dublin", lat: 53.35, lon: -6.26 });
+  assert.ok(shopLinks.googleMaps.includes("music"));
+
+  const origDoc = globalThis.document;
+  const fakeHeader = { innerHTML: "" };
+  const fakeBody = { innerHTML: "" };
+  const fakeFooter = { innerHTML: "" };
+  globalThis.document = {
+    getElementById: (id) => (id === "drawer-header-content" ? fakeHeader : id === "drawer-body" ? fakeBody : id === "drawer-footer" ? fakeFooter : null),
+  };
+  try {
+    renderDetailDrawer(byId.get("pc-building"), hobbies, createDefaultState());
+    assert.ok(fakeBody.innerHTML.includes("Where to buy supplies"));
+    assert.ok(!fakeBody.innerHTML.includes("<h3>Find Nearby</h3>"));
+    assert.ok(!fakeBody.innerHTML.includes("Optional venue"));
+
+    renderDetailDrawer(byId.get("drums-and-percussion"), hobbies, createDefaultState());
+    assert.ok(fakeBody.innerHTML.includes("<h3>Find Nearby</h3>"));
+    assert.ok(fakeBody.innerHTML.includes("<h3>Where to buy supplies</h3>"));
+    assert.ok(fakeBody.innerHTML.includes('id="nearby-supplies-results"'));
+
+    renderDetailDrawer(byId.get("bouldering"), hobbies, createDefaultState());
+    assert.ok(fakeBody.innerHTML.includes("<h3>Find Nearby</h3>"));
+    assert.ok(!fakeBody.innerHTML.includes("Where to buy supplies"));
+  } finally {
+    globalThis.document = origDoc;
+  }
 });
 
 test("all CSS custom properties and service worker assets are valid", () => {
