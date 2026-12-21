@@ -230,7 +230,7 @@
           "hub": true
         },
         {
-          "title": "The Folk Horror Revival",
+          "title": "r/FolkHorror",
           "format": "community",
           "note": "Explore how modern indie cinema, zines, and podcasts brought the genre back.",
           "url": "https://www.reddit.com/r/FolkHorror/"
@@ -731,7 +731,7 @@
           "title": "Kane Pixels",
           "format": "film",
           "note": "The Backrooms found-footage series.",
-          "url": "https://www.youtube.com/@kanepixels"
+          "url": "https://www.youtube.com/@KanePixels"
         },
         {
           "title": "Jacob Geller",
@@ -740,10 +740,10 @@
           "url": "https://www.youtube.com/@JacobGeller"
         },
         {
-          "title": "Aesthetics Wiki: Liminal Space",
+          "title": "Failed Architecture",
           "format": "article",
-          "note": "Related aesthetics and media to follow up.",
-          "url": "https://aesthetics.fandom.com/wiki/Liminal_Space",
+          "note": "Critical architecture publication and archive examining urban decay, modern ruins, and eerie transitional spaces.",
+          "url": "https://failedarchitecture.com/",
           "hub": true
         },
         {
@@ -1663,10 +1663,10 @@
           "url": "https://openlibrary.org/works/OL18729835W"
         },
         {
-          "title": "The Schools' Collection",
+          "title": "The Folklore Society",
           "format": "article",
-          "note": "1930s stories gathered by Irish schoolchildren; search your own parish.",
-          "url": "https://www.duchas.ie/en/cbes"
+          "note": "Britain's oldest academic society for folklore studies (founded 1878), publishing research, talks, and archive guides.",
+          "url": "https://www.folklore-society.com/"
         },
         {
           "title": "Candlelit Tales",
@@ -2309,10 +2309,10 @@
       ],
       "starterPicks": [
         {
-          "title": "NASA Science: Universe",
+          "title": "ESA Science & Technology",
           "format": "article",
-          "note": "Current missions, telescope imagery, and accessible explainers.",
-          "url": "https://science.nasa.gov/universe/"
+          "note": "European Space Agency's portal for space science missions, telescopes, and discoveries from Gaia to Euclid.",
+          "url": "https://sci.esa.int/"
         },
         {
           "title": "Astronomy Picture of the Day",
@@ -2706,10 +2706,10 @@
           "url": "https://www.brainfacts.org/"
         },
         {
-          "title": "Huberman Lab",
+          "title": "Brain Inspired",
           "format": "podcast",
-          "note": "Long neuroscience talks; check claims against papers.",
-          "url": "https://www.hubermanlab.com/"
+          "note": "Neuroscientist Paul Middlebrooks interviews cognitive, computational, and AI researchers on how brains actually work.",
+          "url": "https://braininspired.co/"
         },
         {
           "title": "Neuroscience Online",
@@ -3419,10 +3419,10 @@
           "url": "https://openlibrary.org/works/OL17323768W"
         },
         {
-          "title": "The Silk Roads",
-          "format": "book",
-          "note": "World history centred on Asia.",
-          "url": "https://openlibrary.org/works/OL19666939W"
+          "title": "ISAC (Institute for the Study of Ancient Cultures)",
+          "format": "article",
+          "note": "University of Chicago institute covering ancient Mesopotamia, Egypt, Persia, and the Near East, with open digital publications.",
+          "url": "https://isac.uchicago.edu/"
         },
         {
           "title": "The Dawn of Everything",
@@ -3531,10 +3531,10 @@
           "url": "https://openlibrary.org/works/OL20010115W"
         },
         {
-          "title": "The Silk Roads",
-          "format": "book",
-          "note": "The long view of the world's centre of gravity.",
-          "url": "https://openlibrary.org/works/OL19666939W"
+          "title": "SIPRI",
+          "format": "article",
+          "note": "Stockholm International Peace Research Institute — independent open data and analysis on conflict, arms, and global security.",
+          "url": "https://www.sipri.org/"
         },
         {
           "title": "Chip War",
@@ -3969,10 +3969,10 @@
           "url": "https://www.youtube.com/@MedlifeCrisis"
         },
         {
-          "title": "Wellcome Collection Stories",
+          "title": "Medical Heritage Library",
           "format": "article",
-          "note": "Illustrated essays on health and history.",
-          "url": "https://wellcomecollection.org/stories"
+          "note": "Collaborative digital collection of historical medical books, pamphlets, and journals on the Internet Archive.",
+          "url": "https://archive.org/details/medicalheritagelibrary"
         },
         {
           "title": "NLM History of Medicine",
@@ -4664,10 +4664,10 @@
           "url": "https://openlibrary.org/works/OL15992072W"
         },
         {
-          "title": "Predictably Irrational",
-          "format": "book",
-          "note": "Popular but some of the author's research is disputed.",
-          "url": "https://openlibrary.org/works/OL20366709W"
+          "title": "Game Theory (Stanford Encyclopedia of Philosophy)",
+          "format": "essay",
+          "note": "Peer-reviewed reference covering utility, Nash equilibrium, strategic and evolutionary games, and behavioural evidence.",
+          "url": "https://plato.stanford.edu/entries/game-theory/"
         },
         {
           "title": "The Undercover Economist",
@@ -5867,10 +5867,10 @@
           "hub": true
         },
         {
-          "title": "Donegal Railway Heritage Centre",
+          "title": "The Railways Archive",
           "format": "article",
-          "note": "The county's lost narrow gauge lines.",
-          "url": "https://www.donegalrailway.com/",
+          "note": "Searchable archive of thousands of historical British railway documents, official inquiries, and infrastructure records.",
+          "url": "https://www.railwaysarchive.co.uk/",
           "hub": true
         },
         {
@@ -5932,10 +5932,10 @@
           "url": "https://www.youtube.com/@EveryFrameaPainting"
         },
         {
-          "title": "British Film Institute (BFI)",
-          "format": "article",
-          "note": "Curated canons, movement guides, and deep archival essays on world cinema.",
-          "url": "https://www.bfi.org.uk/"
+          "title": "Cinephilia & Beyond",
+          "format": "essay",
+          "note": "Deep-dive essays on film craft, directing, editing, and visual storytelling, paired with archival interviews and scripts.",
+          "url": "https://cinephiliabeyond.org/"
         },
         {
           "title": "Blank Check",
@@ -6551,10 +6551,10 @@
           "url": "https://www.museum.ie/en-IE/Museums/Decorative-Arts-History"
         },
         {
-          "title": "The Met Costume Institute timeline",
+          "title": "V&A Fashion Collection",
           "format": "article",
-          "note": "Heilbrunn essays with further reading.",
-          "url": "https://www.metmuseum.org/toah/",
+          "note": "Victoria and Albert Museum's searchable directory spanning five centuries of global fashion, dress history, and textiles.",
+          "url": "https://www.vam.ac.uk/collections/fashion",
           "hub": true
         },
         {
