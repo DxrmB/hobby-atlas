@@ -161,6 +161,7 @@ const MERGED_HOBBY_IDS = {
   "video-editing-micro": "short-form-video-making",
   "rain-walking-gear-testing": "daily-walking",
   "clay-sculpting": "sculpture",
+  "philosophy-reading": "philosophy-thought-experiments",
 };
 
 function remapMergedIds(raw) {

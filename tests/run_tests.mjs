@@ -1346,7 +1346,7 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
   assert.equal(new Set(top8.map((h) => h.domain)).size, 8, "fresh top 8 should include all 8 domains");
   assert.ok(top8.every((h) => h.popularity === 3), "fresh top 8 should be the tier-3 flagship hobbies");
   const top8Ids = new Set(top8.map((h) => h.id));
-  for (const expected of ["home-cooking", "running-c25k", "lichess", "photography", "hiking", "daily-reading", "woodworking", "coding-side-projects"]) {
+  for (const expected of ["home-cooking", "running-c25k", "lichess", "photography", "hiking", "language-learning", "woodworking", "coding-side-projects"]) {
     assert.ok(top8Ids.has(expected), `expected ${expected} in fresh top 8, got ${[...top8Ids].join(", ")}`);
   }
 
