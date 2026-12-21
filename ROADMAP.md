@@ -53,7 +53,7 @@ Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.j
 ### A. Code only (no data migration)
 Effort: S small, M medium, L large.
 
-**A1. Match Quiz** (M, very high, do first)
+**A1. Match Quiz** (M, very high) — **done** (21 Dec 2026, tests only, not yet looked at in a browser)
 - Start every answer unanswered and score only answered steps. `DEFAULT_QUIZ` (`js/views/quiz.js:8`) is merged into every draft by `getQuizDraft`, so step 1 already ranks by Solo, Logic & Puzzles, Quick setup and Zero commitment, even if you pick "No Limit" budget.
 - Dealbreakers get a heavy multiplicative penalty (nothing hidden): budget, Solo/group and setting. Today `social` is worth 8 points (`js/engine.js:64`) and a hybrid hobby keeps 14 of 20 setting points even when Hybrid was not picked (`js/engine.js:40`).
 - Add a "time per session" question (`session`) and a "stay home or go to a venue" choice (uses `location.required`). Add them, do not drop the setup and commitment questions; keep the quiz short (design detail, decide when building).
