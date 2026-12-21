@@ -18,7 +18,7 @@ Living plan for **Hobby Atlas**.
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata (363 venues, 157 required, 96 with separate `supplies` shop searches; 113 shop-only). None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata (363 venues, 157 required, 96 with separate `supplies` shop searches; 113 shop-only). None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 59 carry a curated `popularity` tier (1–3) for the fresh Explore first screen. 950 have all three guide levels (8 domains finished).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -73,15 +73,13 @@ Effort: S small, M medium, L large.
 **A4. Explore search and filters** (S, high) — **done** (21 Dec 2026)
 - Word-start search (`searchRelevance`) ranking name > tags > tagline > summary/domain/setting/`gearTiers.starter`; active-filter pills for `dailyLife`, `status`, and `skillCeiling`; new `skillCeiling` filter; `matchesSettingFilter` includes `hybrid` for Indoors and Outdoors (clarified UI wording as mix of indoor, outdoor, or screen); deterministic fresh Explore tie-break (related in-degree + daily-life + non-Reddit/Wikipedia guide count + average tag frequency, then name) across all 8 domains.
 
-**A5. UI polish from the screenshots** (S each, mostly phone)
-Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: link pills clip and the footer wraps to three rows on the phone hobby page.
-- Phone hobby page: let link pills wrap instead of clipping off the right edge; compact the sticky footer (Set Active, Shortlist, Mark Tried, Compare, Dismiss) into one row plus a menu (it takes about a quarter of the screen).
-- Phone Explore: 2-column cards truncate domain names and clip summaries, and a row of tiny unlabeled icons (compare, tried, dismiss) invites accidental Dismiss taps. Use 1 column or drop the icon row on phone.
-- Quiz step 1: no pre-selected answer, and hide the "98% match / Compare Top 3" box until a few steps are answered (pairs with A1).
-- Interests on phone: seven stacked rows of controls before the first item; collapse into one Filters button like Explore. Drop the `/` shortcut hint on touch screens.
-- Explore: card line "Moderate → Deep" has no label (learning curve to skill ceiling); "Flexible" and "Do anywhere" pills do not say what they filter; show the total (950) near the header, not only "Showing 48 of 950".
-- Naming and discovery: Explore says "Pick for Me", Interests says "Surprise me" (one name, one style); give Explore a one-line subtitle like Interests has; Match Quiz is promoted twice at once (nav plus banner); Find Similar is not visible outside the hobby page, so add a button on the drawer header or footer.
-- First screen: the top cards are NandGame, Simon Tatham's Puzzles, Calisthenics and StreetComplete, which reads like a niche tech list. Ties with A4's tie-break item; pick a recognisable, varied top 8.
+**A5. UI polish from the screenshots** (S each, mostly phone) — **done** (21 Dec 2026, tests only, not yet looked at in a browser)
+- Phone hobby page: wrapped link pills (`overflow-wrap: anywhere`, `white-space: normal`), reduced mobile drawer padding, and compacted sticky footer into one row (`Set Active`, `Shortlist`, plus `⋯` popover menu for `Mark Tried`, `Compare`, `Dismiss`).
+- Phone Explore: single-column cards (`<= 560px`) and dropped the tiny card icon row (plus list Dismiss icon) to avoid accidental Dismiss taps.
+- Quiz step 1: verified no pre-selected answers and `.quiz-teaser-bar` hidden until 3 answers (`TEASER_MIN_ANSWERS = 3`).
+- Interests on phone: collapsed status/tone/format/sort/layout controls behind a `Filters` toggle button with active count badge, and hid the `/` search shortcut hint on narrow/touch screens (`hover: none`, `pointer: coarse`).
+- Explore labels & discovery: labelled learning curve → skill ceiling (`Curve: … → Ceiling: …` with tooltip), clarified quick toggles (`Flexible session`, `No venue needed` with tooltips), showed the subtitle and dynamic total in `#hero-eyebrow`, unified `Pick for Me` naming/style across Explore, Bench, and Interests, hid the un-taken Match Quiz promo banner (kept in primary nav), and moved `Find Similar` into the hobby drawer header.
+- First screen: added optional integer `popularity` (`1–3`, validated in `scripts/validate_catalog.py`) to 59 widely known hobbies across all 8 domains (8 tier-3 flagship hobbies for a varied top 8: Coding Side Projects, Chess, Running, Hiking, Reading, Woodworking, Photography, Home Cooking); fresh Explore ranks by `popularity` when no quiz/affinity/search is active.
 
 ### B. Data passes (each one ends with a `validate_catalog.py` rule so it stays fixed)
 

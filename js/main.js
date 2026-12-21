@@ -27,6 +27,7 @@ let baseHobbies = [];
 let interestsData = null;
 let interestsLoading = false;
 let interestFilters = createInterestFilters();
+let interestsFiltersOpen = false;
 let openInterestId = null;
 let state = loadState();
 let filters = applyUrlToFilters(createDefaultFilters());
@@ -342,25 +343,23 @@ function setMoreMenuOpen(open) {
   btn.setAttribute("aria-expanded", String(open));
 }
 
+function setDrawerFooterMenuOpen(open) {
+  const menu = document.querySelector("#drawer-footer-menu");
+  const btn = document.querySelector("[data-drawer-more-toggle]");
+  if (!menu || !btn) return;
+  menu.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", String(open));
+}
+
 function renderQuizBanner() {
   const banner = document.getElementById("quiz-banner");
   if (!banner) return;
   if (!state.quiz) {
-    banner.innerHTML = `
-      <div class="quiz-banner-card">
-        <div class="quiz-banner-left">
-          <div class="quiz-banner-icon" aria-hidden="true">${renderIcon("sparkles")}</div>
-          <div class="quiz-banner-copy">
-            <strong>Not sure where to start?</strong>
-            <span>Answer ${QUIZ_STEPS.length} quick questions to get ranked hobbies tailored to your budget, time, and mood.</span>
-          </div>
-        </div>
-        <div class="quiz-banner-actions">
-          <button type="button" class="btn btn-solid btn-sm" data-start-quiz="1">Take Match Quiz →</button>
-        </div>
-      </div>`;
+    banner.innerHTML = "";
+    banner.classList.add("hidden");
     return;
   }
+  banner.classList.remove("hidden");
   const byMatch = filters.sort === "match";
   banner.innerHTML = `
     <div class="quiz-banner-compact">
@@ -623,6 +622,13 @@ function renderAll() {
   if (activeView === "explore") {
     renderQuizBanner();
     const filterCount = countActiveDrawerFilters(filters);
+    const eyebrowEl = document.getElementById("hero-eyebrow");
+    if (eyebrowEl) {
+      const isFiltered = filterCount > 0 || Boolean(filters.query.trim()) || filters.dailyLife;
+      eyebrowEl.textContent = isFiltered
+        ? `Hands-on hobbies to try · ${filtered.length} of ${catalog.length}`
+        : `Hands-on hobbies to try · ${catalog.length} total`;
+    }
     const badgeEl = document.getElementById("filter-count-badge");
     const badgeRailEl = document.getElementById("filter-count-badge-rail");
     const resetFootBtn = document.getElementById("filter-reset-foot-btn");
@@ -669,7 +675,7 @@ function renderAll() {
   } else if (activeView === "interests") {
     const intRoot = document.getElementById("interests-root");
     if (!interestsData) ensureInterestsLoaded();
-    renderInterestsView(intRoot, intDoc, interestFilters, state);
+    renderInterestsView(intRoot, intDoc, interestFilters, state, { filtersOpen: interestsFiltersOpen });
   }
   refreshDrawerIfOpen();
   restoreFocusSelector(focusSel);
@@ -1144,6 +1150,19 @@ function wireEvents() {
 
   document.getElementById("drawer-close").addEventListener("click", closeDrawer);
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  document.getElementById("detail-drawer").addEventListener("click", (e) => {
+    const simBtn = e.target.closest("[data-find-similar]");
+    if (simBtn) {
+      const targetId = simBtn.dataset.findSimilar;
+      closeDrawer();
+      filters = createDefaultFilters();
+      filters.similarTo = targetId;
+      exploreLimit = EXPLORE_PAGE_SIZE;
+      switchView("explore");
+      return;
+    }
+    if (!e.target.closest(".drawer-footer-more-wrap")) setDrawerFooterMenuOpen(false);
+  });
 
   document.getElementById("drawer-body").addEventListener("click", (e) => {
     if (openInterestId) {
@@ -1204,16 +1223,6 @@ function wireEvents() {
       switchView("explore");
       return;
     }
-    const simBtn = e.target.closest("[data-find-similar]");
-    if (simBtn) {
-      const targetId = simBtn.dataset.findSimilar;
-      closeDrawer();
-      filters = createDefaultFilters();
-      filters.similarTo = targetId;
-      exploreLimit = EXPLORE_PAGE_SIZE;
-      switchView("explore");
-      return;
-    }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { openLogSessionModal(logBtn.dataset.openLog, 15); }
   });
@@ -1236,8 +1245,15 @@ function wireEvents() {
       if (intBtn) setInterestStatus(intBtn.dataset.intId, intBtn.dataset.intStatus);
       return;
     }
+    const moreBtn = e.target.closest("[data-drawer-more-toggle]");
+    if (moreBtn) {
+      const menu = document.querySelector("#drawer-footer-menu");
+      setDrawerFooterMenuOpen(!menu?.classList.contains("open"));
+      return;
+    }
     const btn = e.target.closest("[data-drawer-action]");
     if (!btn || !openHobbyId) return;
+    setDrawerFooterMenuOpen(false);
     const act = btn.dataset.drawerAction;
     if (act === "active") toggleActive(openHobbyId);
     if (act === "star") toggleListMember("shortlisted", openHobbyId, "Shortlisted", "Removed from shortlist");
@@ -1369,10 +1385,15 @@ function wireEvents() {
       else if (e.target.id === "int-format") interestFilters.format = e.target.value;
       else if (e.target.id === "int-sort") interestFilters.sort = e.target.value;
       else return;
-      renderInterestsView(intRoot, interestsData, interestFilters, state);
+      renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen });
     });
     intRoot.addEventListener("click", (e) => {
       if (!interestsData) return;
+      if (e.target.closest("[data-int-filters-toggle]")) {
+        interestsFiltersOpen = !interestsFiltersOpen;
+        renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen });
+        return;
+      }
       if (e.target.closest("[data-int-queue-mark-all]")) {
         mutateState("Mark all queued links done", (s) => { for (const l of s.interests?.savedLinks || []) l.done = true; }, { toast: "Marked all queued links done" });
         return;
@@ -1395,9 +1416,9 @@ function wireEvents() {
         return;
       }
       const statusTab = e.target.closest("[data-int-status-tab]");
-      if (statusTab) { interestFilters.status = statusTab.dataset.intStatusTab; renderInterestsView(intRoot, interestsData, interestFilters, state); return; }
+      if (statusTab) { interestFilters.status = statusTab.dataset.intStatusTab; renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen }); return; }
       const layoutBtn = e.target.closest("[data-int-layout]");
-      if (layoutBtn) { interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list"; renderInterestsView(intRoot, interestsData, interestFilters, state); return; }
+      if (layoutBtn) { interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list"; renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen }); return; }
       const statusBtn = e.target.closest("[data-int-status]");
       if (statusBtn) { e.stopPropagation(); setInterestStatus(statusBtn.dataset.intId, statusBtn.dataset.intStatus); return; }
       const themeBtn = e.target.closest("[data-int-theme]");
@@ -1543,6 +1564,7 @@ function wireEvents() {
     const anyModalOpen = Boolean(document.querySelector("dialog[open]"));
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("cmd-btn").click(); return; }
     if (e.key === "Escape" && !anyModalOpen) {
+      if (document.querySelector("#drawer-footer-menu")?.classList.contains("open")) { setDrawerFooterMenuOpen(false); return; }
       if (openHobbyId || openInterestId) { closeDrawer(); return; }
       if (document.getElementById("filter-rail")?.classList.contains("mobile-open")) { setFilterDrawerOpen(false); return; }
       if (!document.getElementById("more-menu")?.classList.contains("hidden")) { setMoreMenuOpen(false); return; }

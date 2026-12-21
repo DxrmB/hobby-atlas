@@ -673,6 +673,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 2,
     "dailyLife": true,
     "tags": [
       "computing",
@@ -1850,6 +1851,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "popularity": 1,
     "tags": [
       "data",
       "design",
@@ -2465,6 +2467,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "popularity": 3,
     "tags": [
       "strategy",
       "puzzles",
@@ -5724,6 +5727,7 @@
     "energy": "high",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 3,
     "tags": [
       "cardio",
       "measurable"
@@ -6076,6 +6080,7 @@
     "energy": "high",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "puzzles",
       "strength",
@@ -6333,6 +6338,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "precision",
       "focus",
@@ -10031,6 +10037,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "science",
       "space",
@@ -13623,6 +13630,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "music",
       "relaxing"
@@ -13734,6 +13742,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "music",
       "systems"
@@ -14824,6 +14833,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "sensory",
       "optimization",
@@ -16462,6 +16472,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "casual",
+    "popularity": 2,
     "tags": [
       "relaxing",
       "visual",
@@ -16840,6 +16851,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "reflexes",
       "social",
@@ -16937,6 +16949,7 @@
     "energy": "high",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 1,
     "tags": [
       "cardio",
       "social",
@@ -18342,6 +18355,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 1,
     "tags": [
       "craft",
       "hands-on",
@@ -19351,6 +19365,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "tabletop",
       "strategy",
@@ -19749,6 +19764,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "language",
       "puzzles",
@@ -21324,6 +21340,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "puzzles",
       "social",
@@ -21899,6 +21916,7 @@
     "energy": "medium",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "storytelling",
       "teamwork",
@@ -22213,6 +22231,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "collecting",
       "storytelling",
@@ -23673,6 +23692,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "history",
       "research",
@@ -24261,6 +24281,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "language",
       "social",
@@ -26668,6 +26689,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "reading",
       "logic",
@@ -26760,6 +26782,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "strength",
       "flexibility"
@@ -26944,6 +26967,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 3,
     "tags": [
       "books",
       "reading"
@@ -27528,6 +27552,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "casual",
+    "popularity": 1,
     "tags": [
       "walking",
       "fitness",
@@ -27633,6 +27658,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "flexibility",
       "mindful",
@@ -28644,6 +28670,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 1,
     "tags": [
       "drinks",
       "hosting",
@@ -30124,6 +30151,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "baking",
       "practical",
@@ -30212,6 +30240,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 3,
     "dailyLife": true,
     "tags": [
       "cooking",
@@ -31985,6 +32014,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "baking",
       "fermentation",
@@ -33728,6 +33758,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "reading",
       "communication",
@@ -40476,6 +40507,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "sewing",
       "textiles",
@@ -41783,6 +41815,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "textiles",
       "relaxing",
@@ -43512,6 +43545,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "ceramics",
       "craft"
@@ -44212,6 +44246,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "dailyLife": true,
     "tags": [
       "sewing",
@@ -45903,6 +45938,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "3d",
       "electronics",
@@ -47484,6 +47520,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "popularity": 3,
     "tags": [
       "coding",
       "computing",
@@ -49455,6 +49492,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "miniatures",
       "design",
@@ -49656,6 +49694,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "gamedev",
       "zines",
@@ -50678,6 +50717,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "popularity": 2,
     "dailyLife": true,
     "tags": [
       "electronics",
@@ -50987,6 +51027,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "electronics",
       "open-source"
@@ -51651,6 +51692,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "electronics",
       "engineering"
@@ -53411,6 +53453,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 3,
     "dailyLife": true,
     "tags": [
       "wood",
@@ -54549,6 +54592,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "birds",
       "nature",
@@ -55224,6 +55268,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 2,
     "dailyLife": true,
     "tags": [
       "nature",
@@ -56744,6 +56789,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "fishing",
       "water",
@@ -57705,6 +57751,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "dailyLife": true,
     "tags": [
       "gardening",
@@ -58323,6 +58370,7 @@
     "energy": "high",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 3,
     "tags": [
       "hiking",
       "fitness",
@@ -58518,6 +58566,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 2,
     "tags": [
       "plants",
       "decor",
@@ -62760,6 +62809,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "cooking",
       "gardening",
@@ -63655,6 +63705,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "painting",
       "colour",
@@ -64781,6 +64832,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "drawing",
       "observation"
@@ -65301,6 +65353,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "writing",
       "reading",
@@ -66676,6 +66729,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 1,
     "tags": [
       "journaling",
       "mindful",
@@ -68455,6 +68509,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "infinite",
+    "popularity": 3,
     "tags": [
       "photography",
       "design",
@@ -71327,6 +71382,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 2,
     "tags": [
       "painting",
       "drawing",
@@ -86701,6 +86757,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 1,
     "tags": [
       "water",
       "nature",
@@ -89052,6 +89109,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "popularity": 1,
     "tags": [
       "precision",
       "geometry",
@@ -91467,6 +91525,7 @@
     "energy": "high",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "popularity": 2,
     "dailyLife": true,
     "tags": [
       "water",
