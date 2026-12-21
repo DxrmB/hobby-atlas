@@ -738,3 +738,47 @@ test("logging never pre-picks a rating, and the Daily-life chip has no built-in 
   assert.equal((indexHtml.match(/data-log-rate=/g) || []).length, 5);
   assert.ok(!indexHtml.includes("✓ Daily-life"));
 });
+
+test("cost tiers match numeric costBreakdown bounds and agree across filters, badges, and quiz", () => {
+  const deriveCost = (cb) => {
+    if (cb.startupEurMin === 0 && cb.startupEurMax === 0 && cb.monthlyEurMin === 0 && cb.monthlyEurMax === 0) return "free";
+    const base = Math.max(cb.startupEurMin, cb.monthlyEurMin);
+    if (base < 30) return "low";
+    if (base < 150) return "moderate";
+    return "high";
+  };
+
+  for (const h of hobbies) {
+    const cb = h.costBreakdown;
+    assert.ok(cb && typeof cb === "object", `missing costBreakdown on ${h.id}`);
+    for (const key of ["startupEurMin", "startupEurMax", "monthlyEurMin", "monthlyEurMax"]) {
+      assert.equal(Number.isInteger(cb[key]) && cb[key] >= 0, true, `invalid ${key} on ${h.id}`);
+    }
+    assert.ok(cb.startupEurMax >= cb.startupEurMin, `reversed startup range on ${h.id}`);
+    assert.ok(cb.monthlyEurMax >= cb.monthlyEurMin, `reversed monthly range on ${h.id}`);
+    assert.equal(h.cost, deriveCost(cb), `cost tier mismatch on ${h.id}`);
+  }
+
+  const state = createDefaultState();
+  const freeItems = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), cost: "free" });
+  const expectedFree = hobbies.filter((h) => h.costBreakdown.startupEurMax === 0 && h.costBreakdown.monthlyEurMax === 0);
+  assert.equal(freeItems.length, expectedFree.length);
+  for (const item of freeItems) {
+    assert.equal(item.hobby.cost, "free");
+    assert.ok(renderCardHtml(item, state).includes("badge-free"), `free card missing Free badge on ${item.hobby.id}`);
+  }
+
+  const paidWithZeroStart = hobbies.find((h) => h.costBreakdown.startupEurMax === 0 && h.costBreakdown.monthlyEurMax > 0);
+  assert.ok(paidWithZeroStart, "expected at least one hobby with €0 startup and non-zero monthly cost");
+  assert.notEqual(paidWithZeroStart.cost, "free");
+  assert.ok(!freeItems.some((x) => x.hobby.id === paidWithZeroStart.id));
+  const paidItem = filterAndSortHobbies(hobbies, state, createDefaultFilters()).find((x) => x.hobby.id === paidWithZeroStart.id);
+  assert.ok(!renderCardHtml(paidItem, state).includes("badge-free"), `paid hobby should not have Free badge: ${paidWithZeroStart.id}`);
+  const freeQuiz = { ...getQuizDraft(state), maxCost: "free" };
+  assert.ok(!scoreHobbyForQuiz(paidWithZeroStart, freeQuiz).reasons.includes("Free"));
+
+  const lowOrFree = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), cost: "low-or-free" });
+  assert.equal(lowOrFree.length, hobbies.filter((h) => h.cost === "free" || h.cost === "low").length);
+  const modOrLess = filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), cost: "moderate-or-less" });
+  assert.equal(modOrLess.length, hobbies.filter((h) => h.cost !== "high").length);
+});

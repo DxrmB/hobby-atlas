@@ -18,7 +18,7 @@ Living plan for **Hobby Atlas**.
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains. 476 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
+- **Explore** (`data/hobbies.json`): 950 hobbies across 8 domains (290 Free, 262 Low, 313 Moderate, 85 High). 476 have `location` metadata. None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 950 have all three guide levels (8 domains finished).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (200 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -92,10 +92,10 @@ Round two, from nine screenshots (desktop and 390px phone). Confirmed by eye: li
 
 ### B. Data passes (each one ends with a `validate_catalog.py` rule so it stays fixed)
 
-**B1. Cost tiers** (M, very high)
-- Add numeric `startupEurMin/Max` and `monthlyEurMin/Max` to `costBreakdown` (strings like "€600–1,000+" cannot be parsed). Derive `cost` from them: Free only when startup and monthly are both €0; the tier labels in `COST_LABELS` (`js/utils.js:15`) stay (under €30, €30–150, €150+). For a range that straddles a tier, use the lower bound (Hiking is High today at €120–220).
-- Baseline (20 Dec 2026): 39 Free hobbies have some spend, 38 of them a monthly fee (Sailing, CrossFit, Fencing, Aerial Silks, Lacrosse, Rowing, Pickleball and others); 15 hobbies have a tier that matches neither end of their startup range (e.g. Bouldering, Archery, Karate, Pole Dancing, Karting).
-- Done when `make validate` fails on any mismatch and the Free filter, card badges and quiz budget answers all agree.
+**B1. Cost tiers** (M, very high) — **done** (21 Dec 2026)
+- Added numeric `startupEurMin/Max` and `monthlyEurMin/Max` to `costBreakdown` for all 950 hobbies (keeping the original display strings intact, including `+` suffixes). Derived `cost` from them: Free only when startup and monthly are both €0; otherwise tiered from `max(startupEurMin, monthlyEurMin)` against `COST_LABELS` (`<€30` low, `€30–150` moderate, `€150+` high; lower bound for ranges that straddle a tier, so Hiking at €120–220 is now Moderate while monthly-fee hobbies like Bouldering stay Moderate).
+- Updated 147 hobbies: 39 `free → low`, 57 `moderate → low`, 43 `high → moderate`, 7 `low → moderate`, 1 `high → low`. New baseline (21 Dec 2026): 290 Free, 262 Low, 313 Moderate, 85 High.
+- Enforced by `scripts/validate_catalog.py` (checks integer bounds, sync with display strings, and derived `cost` tier). Free filter, card badges, filter dropdown/pills (`< €30`, `< €150`), and quiz budget answers all agree on `cost`.
 
 **B2. Find Nearby: venue vs shop** (S, medium to high)
 - Add `location.kind`: `venue` (where you do it) or `shop` (where you buy supplies). 114 hobbies have only `shop=*` tags, so Paper Marbling and PC Building show a craft or computer shop in the same box as an animal shelter. Show shops as "Where to buy supplies", or drop them.

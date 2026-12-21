@@ -19,7 +19,7 @@ export function renderDomainStrip(container, _allHobbies, _state, activeDomain) 
   container.innerHTML = allChip + domChips;
 }
 
-const COST_FILTER_LABELS = { free: "Free", "low-or-free": "≤ €30", "moderate-or-less": "≤ €150", low: "Low (<€30)", moderate: "Moderate", high: "High (€150+)" };
+const COST_FILTER_LABELS = { free: "Free", "low-or-free": "< €30", "moderate-or-less": "< €150", low: "Low (<€30)", moderate: "Moderate", high: "High (€150+)" };
 const SOCIAL_FILTER_LABELS = { solo: "Solo-friendly", group: "Social / group" };
 const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
