@@ -82,7 +82,7 @@ export function renderCardHtml(item, state) {
   const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
 
   return `
-    <article class="card ${isStarred ? "shortlisted" : ""} ${isActive ? "is-active-stack" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+    <article class="card ${isStarred ? "shortlisted" : ""} ${isActive ? "is-active-stack" : ""} ${isCompared ? "compared" : ""}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}">
       <div class="card-body">
         <div class="card-top">
           <div class="card-identity">
@@ -97,7 +97,7 @@ export function renderCardHtml(item, state) {
         </div>
         <div class="card-heading">
           ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
-          <h3 class="card-title">${escapeHtml(h.name)}</h3>
+          <h3 class="card-title"><button type="button" class="card-primary-btn">${escapeHtml(h.name)}</button></h3>
           <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
         ${reasonBanner}
@@ -162,11 +162,11 @@ export function renderListHtml(items, state) {
     if (isCompared) rowClasses.push("compared");
 
     return `
-      <article class="${rowClasses.join(" ")}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+      <article class="${rowClasses.join(" ")}" data-hobby-id="${escapeHtml(h.id)}" style="--c:${domainColor(h.domain)}">
         <div class="list-col-hobby">
           ${renderHobbyIconTile(h, "icon-tile-sm")}
           <div class="list-hobby-text">
-            <div class="list-hobby-title">${escapeHtml(h.name)}</div>
+            <div class="list-hobby-title"><button type="button" class="card-primary-btn">${escapeHtml(h.name)}</button></div>
             ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
             <div class="list-hobby-tagline">${escapeHtml(h.tagline)}</div>
           </div>

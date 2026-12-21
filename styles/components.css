@@ -230,6 +230,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 }
 .hairline-group-head + .hairline-list { border-top: none; }
 .hairline-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -286,7 +287,13 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   color: var(--muted);
   white-space: nowrap;
 }
+.hairline-right button {
+  position: relative;
+  z-index: 1;
+}
 .hairline-actions {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -470,7 +477,43 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   padding: 2px 7px;
   font-size: 0.68rem;
 }
+.card-primary-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: static;
+}
+.card-primary-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card-primary-btn:focus-visible {
+  outline: none;
+}
+.card-primary-btn:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.card .card-primary-btn:focus-visible::after { border-radius: var(--radius-xl); }
+.int-card .card-primary-btn:focus-visible::after { border-radius: var(--radius-md); }
+.hairline-title .card-primary-btn,
+.list-hobby-title .card-primary-btn {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .card-star-pin {
+  position: relative;
+  z-index: 1;
   width: 28px;
   height: 28px;
   color: var(--border-strong);
@@ -490,6 +533,8 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 }
 
 .card-actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   margin-left: auto;
   align-items: center;
@@ -621,6 +666,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 }
 
 .hobby-list-row {
+  position: relative;
   border-bottom: 1px solid var(--border);
   background: transparent;
   cursor: pointer;
@@ -1442,6 +1488,7 @@ dialog.cmd-modal {
   margin-top: 2px;
 }
 .int-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 6px;

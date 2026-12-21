@@ -19,21 +19,21 @@
   --text-secondary: #4a3c33;
   --muted: #6b5b4e;
 
-  --accent: #b05226;
+  --accent: #ab4f25;
   --accent-strong: #94411b;
   --accent-raw: #c56a3c;
   --on-accent: #fffdf9;
   --accent-soft: rgba(197, 106, 60, 0.13);
   --accent-border: rgba(176, 82, 38, 0.38);
 
-  --star: #a66300;
+  --star: #995b00;
   --star-soft: rgba(166, 99, 0, 0.12);
 
   --daily: #0f766e;
   --on-daily: #f4fffd;
   --daily-soft: rgba(15, 118, 110, 0.12);
 
-  --ok: #15803d;
+  --ok: #147a3a;
   --ok-soft: rgba(21, 128, 61, 0.1);
 
   --warn: #a16207;

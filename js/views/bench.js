@@ -78,11 +78,11 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
       else if (h.session && h.session !== "flexible") meta.push(SESSION_SHORT[h.session] || h.session);
       if (sessCount) meta.push(`${sessCount} sess`);
       return `
-        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}">
           <div class="hairline-main">
             <div class="hairline-title-line">
               ${renderHobbyIconTile(h, "icon-tile-xs")}
-              <span class="hairline-title">${escapeHtml(h.name)}</span>
+              <span class="hairline-title"><button type="button" class="card-primary-btn">${escapeHtml(h.name)}</button></span>
               ${isAct ? `<span class="badge badge-active">Active</span>` : ""}
               ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
             </div>
@@ -134,11 +134,11 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
 
   const recsHtml = recs.length
     ? `<div class="hairline-list">${recs.map(({ hobby: h, reason }) => `
-        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}" tabindex="0" role="button" aria-label="${escapeHtml(h.name)}">
+        <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}">
           <div class="hairline-main">
             <div class="hairline-title-line">
               ${renderHobbyIconTile(h, "icon-tile-xs")}
-              <span class="hairline-title">${escapeHtml(h.name)}</span>
+              <span class="hairline-title"><button type="button" class="card-primary-btn">${escapeHtml(h.name)}</button></span>
               <span class="micro-badge">${escapeHtml(reason)}</span>
             </div>
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>

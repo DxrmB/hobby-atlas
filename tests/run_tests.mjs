@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
+import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 
 import {
@@ -28,7 +29,7 @@ import { renderBenchView } from "../js/views/bench.js";
 import { QUIZ_STEPS, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
 import {
   createInterestFilters, getInterestStatus, filterInterests,
-  renderInterestCardHtml, renderInterestsView, countKnown,
+  renderInterestRowHtml, renderInterestCardHtml, renderInterestsView, countKnown,
 } from "../js/views/interests.js";
 import {
   isValidLocation, isShopLocation, haversineKm, formatDistance, formatRadius, buildOverpassQuery,
@@ -1677,4 +1678,118 @@ test("E interests fixes: unique hostnames, hub replacements, swaps, and casing",
     .filter((p) => p.url.toLowerCase().includes("kanepixels"))
     .map((p) => p.url);
   assert.ok(kaneUrls.length >= 2 && kaneUrls.every((u) => u === "https://www.youtube.com/@KanePixels"));
+});
+
+test("audit fixes: sw.js fallbacks, light-theme WCAG contrast, and no nested buttons", async () => {
+  // 1. sw.js fetch handler offline + 5xx fallbacks
+  const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const listeners = {};
+  const cacheCalls = [];
+  const store = new Map();
+  let nextFetch = () => Promise.reject(new Error("offline"));
+  const ctx = {
+    URL,
+    self: {
+      location: { origin: "https://example.test" },
+      addEventListener: (type, fn) => { listeners[type] = fn; },
+      skipWaiting: () => {},
+      clients: { claim: () => {} },
+    },
+    caches: {
+      open: async () => ({ put: async () => {} }),
+      keys: async () => [],
+      delete: async () => true,
+      match: async (req, opts) => {
+        cacheCalls.push({ req, opts });
+        if (typeof req === "string") return store.get(req);
+        if (opts?.ignoreSearch) {
+          const base = req.url.split("?")[0];
+          return store.get(base);
+        }
+        return store.get(req.url);
+      },
+    },
+    fetch: (req) => nextFetch(req),
+  };
+  vm.runInNewContext(swSrc, ctx);
+  const dispatch = async (req) => {
+    let respPromise;
+    listeners.fetch({ request: req, respondWith: (p) => { respPromise = p; } });
+    return respPromise;
+  };
+
+  store.set("./index.html", { tag: "index-html" });
+  store.set("https://example.test/data/hobbies.json", { tag: "hobbies-json" });
+
+  // Offline navigation with query params falls back to ./index.html
+  assert.equal((await dispatch({ method: "GET", mode: "navigate", url: "https://example.test/?view=bench&hobby=lichess" })).tag, "index-html");
+
+  // Offline navigation falls back to ./ when ./index.html is missing
+  store.delete("./index.html");
+  store.set("./", { tag: "root-html" });
+  assert.equal((await dispatch({ method: "GET", mode: "navigate", url: "https://example.test/?view=quiz" })).tag, "root-html");
+  store.set("./index.html", { tag: "index-html" });
+
+  // Offline non-navigate uses ignoreSearch: true
+  assert.equal((await dispatch({ method: "GET", mode: "cors", url: "https://example.test/data/hobbies.json?v=1" })).tag, "hobbies-json");
+  assert.equal(cacheCalls.at(-1).opts?.ignoreSearch, true);
+
+  // 5xx falls back to cache when cached, or returns original 5xx when uncached
+  nextFetch = async () => ({ status: 503, ok: false, type: "basic", tag: "server-503" });
+  assert.equal((await dispatch({ method: "GET", mode: "navigate", url: "https://example.test/?view=explore" })).tag, "index-html");
+  assert.equal((await dispatch({ method: "GET", mode: "cors", url: "https://example.test/uncached.json" })).status, 503);
+
+  // 404 is NOT replaced with cached fallback
+  nextFetch = async () => ({ status: 404, ok: false, type: "basic", tag: "not-found" });
+  assert.equal((await dispatch({ method: "GET", mode: "cors", url: "https://example.test/data/hobbies.json" })).status, 404);
+
+  // 2. Light-theme token WCAG contrast >= 4.5:1
+  const tokensCss = fs.readFileSync(path.join(ROOT, "styles/tokens.css"), "utf8");
+  const rootBlock = tokensCss.match(/:root\s*\{([\s\S]*?)\}/)[1];
+  const tok = (name) => rootBlock.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
+  const lum = (hex) => {
+    const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const lin = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  };
+  const ratio = (a, b) => {
+    const [la, lb] = [lum(a), lum(b)];
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  for (const fg of ["--accent", "--ok", "--star"]) {
+    for (const bg of ["--bg", "--surface", "--surface-2"]) {
+      const r = ratio(tok(fg), tok(bg));
+      assert.ok(r >= 4.5, `light ${fg} (${tok(fg)}) on ${bg} (${tok(bg)}) contrast ${r.toFixed(2)} < 4.5`);
+    }
+  }
+  const onAccentRatio = ratio(tok("--on-accent"), tok("--accent"));
+  assert.ok(onAccentRatio >= 4.5, `light --on-accent on --accent contrast ${onAccentRatio.toFixed(2)} < 4.5`);
+
+  // 3. No nested <button> inside role="button" containers across Explore, Bench, Interests
+  const state = {
+    ...createDefaultState(),
+    active: [hobbies[0].id],
+    shortlisted: [hobbies[1].id],
+    tried: [hobbies[2].id],
+    interests: { ...createDefaultState().interests, following: [interests.interests[0].id] },
+  };
+  const items = filterAndSortHobbies(hobbies, state, createDefaultFilters());
+  const themeMap = new Map(interests.themes.map((t) => [t.id, t]));
+  const benchBox = { innerHTML: "" };
+  renderBenchView(benchBox, hobbies, state, "all");
+  const fragments = {
+    card: renderCardHtml(items[0], state),
+    list: renderListHtml(items.slice(0, 2), state),
+    bench: benchBox.innerHTML,
+    interestRow: renderInterestRowHtml(interests.interests[0], themeMap, state, true),
+    interestCard: renderInterestCardHtml(interests.interests[0], themeMap, state),
+  };
+  for (const [name, html] of Object.entries(fragments)) {
+    assert.ok(html.includes('class="card-primary-btn"'), `${name} should use card-primary-btn`);
+    if (name !== "bench") {
+      assert.ok(!html.includes('role="button"'), `${name} should not use role="button" container`);
+    }
+  }
+  // Bench active-stack row keeps sibling role="button" (no nested button inside it)
+  assert.ok(!/<div class="hairline-row bench-row"[^>]*role="button"/.test(fragments.bench), "bench-row should not carry role=button");
 });

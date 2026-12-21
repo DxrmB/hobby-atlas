@@ -17,17 +17,29 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+async function matchFallback(request) {
+  if (request.mode === "navigate") {
+    return (await caches.match("./index.html")) || (await caches.match("./"));
+  }
+  return caches.match(request, { ignoreSearch: true });
+}
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
   event.respondWith(
-    fetch(event.request).then((res) => {
+    fetch(event.request).then(async (res) => {
       if (res && res.status === 200 && res.type === "basic") {
         const clone = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return res;
+      }
+      if (res && res.status >= 500) {
+        const cached = await matchFallback(event.request);
+        if (cached) return cached;
       }
       return res;
-    }).catch(() => caches.match(event.request))
+    }).catch(() => matchFallback(event.request))
   );
 });

@@ -324,15 +324,22 @@ function countActiveDrawerFilters(f) {
   return n;
 }
 
-function setFilterDrawerOpen(open) {
+function setFilterDrawerOpen(open, { returnFocus = true } = {}) {
   const rail = document.getElementById("filter-rail");
   const backdrop = document.getElementById("filter-backdrop");
   const btn = document.getElementById("mobile-filter-btn");
   if (!rail) return;
+  const wasOpen = rail.classList.contains("mobile-open");
   rail.classList.toggle("mobile-open", open);
   rail.setAttribute("aria-hidden", String(!open));
   backdrop?.classList.toggle("open", open);
   btn?.setAttribute("aria-expanded", String(open));
+  if (open && !wasOpen) {
+    const target = document.getElementById("filter-close-btn") || rail.querySelector("button, select, input, a[href]");
+    target?.focus({ preventScroll: true });
+  } else if (!open && wasOpen && returnFocus) {
+    btn?.focus({ preventScroll: true });
+  }
 }
 
 function setMoreMenuOpen(open) {
@@ -376,7 +383,7 @@ function switchView(nextView) {
   activeView = nextView;
   if (openHobbyId || openInterestId) closeDrawer();
   setMoreMenuOpen(false);
-  setFilterDrawerOpen(false);
+  setFilterDrawerOpen(false, { returnFocus: false });
   if (nextView === "quiz" && !quizUi.phase) {
     quizUi.phase = state.quiz ? "results" : "step";
   }

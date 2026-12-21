@@ -155,11 +155,11 @@ export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false)
   if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
 
   return `
-    <div class="hairline-row int-row ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(it.name)}">
+    <div class="hairline-row int-row ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}">
       <div class="hairline-main">
         <div class="hairline-title-line">
           ${showThemeDot ? `<span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>` : ""}
-          <span class="hairline-title">${escapeHtml(it.name)}</span>
+          <span class="hairline-title"><button type="button" class="card-primary-btn" aria-label="Open ${escapeHtml(it.name)}">${escapeHtml(it.name)}</button></span>
           ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
           ${hasNote ? '<span class="micro-dot" title="Has note" aria-label="Has note"></span>' : ""}
         </div>
@@ -184,7 +184,7 @@ export function renderInterestCardHtml(it, themeMap, state) {
   if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
 
   return `
-    <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(it.name)}">
+    <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}">
       <div class="int-card-top">
         <span class="int-theme-label">
           <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
@@ -194,7 +194,7 @@ export function renderInterestCardHtml(it, themeMap, state) {
         </span>
         <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
       </div>
-      <h3 class="int-card-title">${escapeHtml(it.name)}</h3>
+      <h3 class="int-card-title"><button type="button" class="card-primary-btn" aria-label="Open ${escapeHtml(it.name)}">${escapeHtml(it.name)}</button></h3>
       <p class="int-card-tagline">${escapeHtml(it.tagline)}</p>
       <div class="int-card-foot">
         <span class="hairline-meta tabular">${escapeHtml(metaParts.join(" · "))}</span>
