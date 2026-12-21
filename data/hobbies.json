@@ -6312,7 +6312,7 @@
     "icon": "bike",
     "setting": "outdoors",
     "social": "solo",
-    "cost": "low",
+    "cost": "high",
     "setup": "prep",
     "session": "block",
     "learningCurve": "easy",
@@ -6355,13 +6355,13 @@
       "geocaching"
     ],
     "costBreakdown": {
-      "startup": "€0–40",
+      "startup": "€150–400",
       "monthly": "€0–10",
-      "startupEurMin": 0,
-      "startupEurMax": 40,
+      "startupEurMin": 150,
+      "startupEurMax": 400,
       "monthlyEurMin": 0,
       "monthlyEurMax": 10,
-      "note": "Uses an existing bike plus free Wandrer/Strava accounts; budget €150–400 if buying a reliable used bicycle first."
+      "note": "Reflects buying a reliable used bicycle; free if you already own a bike. Wandrer/Strava accounts are free."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -11163,7 +11163,7 @@
     "icon": "box-3d",
     "setting": "on-screen",
     "social": "solo",
-    "cost": "free",
+    "cost": "high",
     "setup": "quick",
     "session": "short",
     "learningCurve": "steep",
@@ -11226,13 +11226,13 @@
       "3d-scanning"
     ],
     "costBreakdown": {
-      "startup": "€0",
+      "startup": "€180–300",
       "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
+      "startupEurMin": 180,
+      "startupEurMax": 300,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "FreeCAD and Onshape free tiers give full parametric modeling at zero cost; buying a 3D printer (€180–300+) is completely optional and easy to skip at first."
+      "note": "Reflects buying a 3D printer; FreeCAD and Onshape free tiers cover the CAD side at €0."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -12278,7 +12278,7 @@
     "weather": "fair-weather",
     "needsCar": true,
     "ageLegal": {
-      "note": "In Ireland, using a detection device to search for archaeological objects requires prior written Ministerial consent under the National Monuments Acts (even on private land); using or possessing one at a protected monument or archaeological site is banned, and any archaeological find must be reported to the National Museum of Ireland within 96 hours."
+      "note": "In Ireland it is illegal to use a metal detector to search for archaeological objects without written consent from the Minister (National Monuments Acts), even on private land; just possessing one at a protected monument or archaeological site is also an offence, and finds must be reported to the National Museum of Ireland within 96 hours. Treat it as off-limits unless you hold consent."
     }
   },
   {
@@ -24235,7 +24235,7 @@
     "icon": "wind",
     "setting": "hybrid",
     "social": "either",
-    "cost": "free",
+    "cost": "low",
     "setup": "prep",
     "session": "block",
     "learningCurve": "moderate",
@@ -24293,13 +24293,13 @@
       "amateur-seismology"
     ],
     "costBreakdown": {
-      "startup": "€0",
+      "startup": "€25–35",
       "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
+      "startupEurMin": 25,
+      "startupEurMax": 35,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Live radiosonde tracking and flight prediction on SondeHub are completely free; an optional RTL-SDR dongle (€25–35) lets you decode local signals directly later."
+      "note": "Reflects an RTL-SDR dongle to decode signals directly; SondeHub tracking and flight prediction are free."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -50910,7 +50910,7 @@
     "icon": "waves",
     "setting": "outdoors",
     "social": "group",
-    "cost": "free",
+    "cost": "high",
     "setup": "prep",
     "session": "block",
     "learningCurve": "moderate",
@@ -50975,13 +50975,13 @@
       "cloud-spotting"
     ],
     "costBreakdown": {
-      "startup": "€0",
+      "startup": "€150–200",
       "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
+      "startupEurMin": 150,
+      "startupEurMax": 200,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Start free by visiting local model yacht club open mornings (many lend spare class boats) or testing scrap-foam hulls; owning a DF65 race yacht later costs ~€150–200."
+      "note": "Reflects buying a DF65 race yacht; club open mornings often lend spare boats to try first."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -54535,7 +54535,7 @@
     "icon": "radio-wave",
     "setting": "outdoors",
     "social": "either",
-    "cost": "free",
+    "cost": "moderate",
     "setup": "quick",
     "session": "short",
     "learningCurve": "moderate",
@@ -54598,13 +54598,13 @@
       "inaturalist"
     ],
     "costBreakdown": {
-      "startup": "€0",
+      "startup": "€65–90",
       "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
+      "startupEurMin": 65,
+      "startupEurMax": 90,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Dusk silhouette spotting and joining local bat-group walks—where leaders lend heterodyne detectors free—cost nothing; personal detectors start around €65–90 later."
+      "note": "Reflects a personal heterodyne detector; bat-group walks often lend detectors to try first."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -55054,7 +55054,7 @@
     "icon": "binoculars",
     "setting": "outdoors",
     "social": "either",
-    "cost": "free",
+    "cost": "moderate",
     "setup": "quick",
     "session": "block",
     "learningCurve": "easy",
@@ -55125,13 +55125,13 @@
       "nature-journaling"
     ],
     "costBreakdown": {
-      "startup": "€0",
+      "startup": "€70–150",
       "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
+      "startupEurMin": 70,
+      "startupEurMax": 150,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Naked-eye observation, eBird checklists, and club loaner binoculars make starting free; reliable beginner 8×42 binoculars typically run €70–150 later."
+      "note": "Reflects reliable 8×42 beginner binoculars; naked-eye watching and club loaners cost nothing to start."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -57188,7 +57188,7 @@
     "weather": "fair-weather",
     "needsCar": true,
     "ageLegal": {
-      "note": "In Ireland, practising falconry or keeping birds of prey requires annual NPWS licences under the Wildlife Act 1976 (S.I. No. 8/1984) — both a possession licence and a falconry licence — plus a Conservation Ranger inspection of housing and husbandry."
+      "note": "Legal in Ireland only with licences from NPWS under the Wildlife Act 1976 (Birds of Prey) Regulations 1984: a possession licence and a falconry licence, renewed every year, with housing and husbandry inspected by NPWS. Keeping or flying a bird of prey without them is an offence."
     }
   },
   {
@@ -60209,7 +60209,7 @@
     "icon": "moon",
     "setting": "outdoors",
     "social": "either",
-    "cost": "free",
+    "cost": "moderate",
     "setup": "quick",
     "session": "block",
     "learningCurve": "moderate",
@@ -60272,13 +60272,13 @@
       "inaturalist"
     ],
     "costBreakdown": {
-      "startup": "€0",
+      "startup": "€40–70",
       "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 0,
+      "startupEurMin": 40,
+      "startupEurMax": 70,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Hanging a plain white sheet beside an existing porch bulb or joining free dawn moth-group openings costs nothing; DIY UV bucket traps run €40–70 later."
+      "note": "Reflects a DIY UV bucket trap; a white sheet by a porch light costs nothing to start."
     },
     "gearTiers": {
       "skipOrBorrow": [
