@@ -313,7 +313,14 @@ export function renderInterestsResults(root, data, f, state) {
   }
 }
 
-export function renderInterestsView(root, data, f, state) {
+export function countActiveInterestPanelFilters(f) {
+  const def = createInterestFilters();
+  let n = 0;
+  for (const k of ["status", "tone", "format"]) if (f[k] !== def[k]) n += 1;
+  return n;
+}
+
+export function renderInterestsView(root, data, f, state, ui = {}) {
   if (!root) return;
   if (!data || !Array.isArray(data.interests)) {
     root.innerHTML = `<div class="empty-state">Loading interests catalog...</div>`;
@@ -327,6 +334,8 @@ export function renderInterestsView(root, data, f, state) {
   const allFormats = [...new Set(data.interests.flatMap((it) => it.formats || []))].sort();
   const activeTheme = f.theme !== "all" ? data.themes.find((t) => t.id === f.theme) : null;
   const layout = f.layout === "grid" ? "grid" : "list";
+  const filtersOpen = Boolean(ui?.filtersOpen);
+  const panelFilterCount = countActiveInterestPanelFilters(f);
 
   const statusCounts = {
     active: activeCount,
@@ -355,7 +364,7 @@ export function renderInterestsView(root, data, f, state) {
       <header class="view-bar">
         <div class="view-bar-title">
           <h1>Interests</h1>
-          <span class="view-bar-meta">Passive curiosity &amp; rabbit holes</span>
+          <span class="view-bar-meta tabular">Passive curiosity &amp; rabbit holes · ${activeCount} topics</span>
         </div>
         <div class="view-bar-actions">
           <div class="search-wrap view-search">
@@ -363,14 +372,22 @@ export function renderInterestsView(root, data, f, state) {
             <input id="int-search" type="search" value="${escapeHtml(f.query)}" placeholder="Search topics or rabbit holes…" autocomplete="off" />
             <kbd class="search-hint">/</kbd>
           </div>
-          <button type="button" class="btn btn-sm" data-int-random>Surprise me</button>
+          <button type="button" class="btn btn-sm btn-primary" data-int-random title="Open a random interest from the current view">Pick for Me</button>
         </div>
       </header>
 
       <div class="int-strip-row" role="group" aria-label="Filter interests by theme">${themeChips}</div>
       ${activeTheme ? `<p class="int-theme-desc">${escapeHtml(activeTheme.description)}</p>` : ""}
 
-      <div class="int-toolbar">
+      <div class="int-mobile-filter-row">
+        <button type="button" class="btn btn-sm" data-int-filters-toggle="1" aria-expanded="${filtersOpen}" aria-controls="int-filters-panel">
+          <span>Filters</span>
+          ${panelFilterCount > 0 ? `<span class="nav-pill tabular">${panelFilterCount}</span>` : ""}
+        </button>
+        ${hasActiveInterestFilters(f) ? '<button type="button" class="btn btn-sm btn-ghost" data-int-reset>Reset</button>' : ""}
+      </div>
+
+      <div id="int-filters-panel" class="int-toolbar int-filters-panel${filtersOpen ? " is-open" : ""}">
         <div class="segmented" role="group" aria-label="Filter by status">${statusTabs}</div>
         <div class="int-toolbar-right">
           <select id="int-tone" class="select-inline select-compact" aria-label="Filter by tone">
@@ -390,7 +407,7 @@ export function renderInterestsView(root, data, f, state) {
             <button type="button" class="seg-btn ${layout === "list" ? "active" : ""}" data-int-layout="list" aria-pressed="${layout === "list"}">List</button>
             <button type="button" class="seg-btn ${layout === "grid" ? "active" : ""}" data-int-layout="grid" aria-pressed="${layout === "grid"}">Grid</button>
           </div>
-          ${hasActiveInterestFilters(f) ? '<button type="button" class="btn btn-sm btn-ghost" data-int-reset>Reset</button>' : ""}
+          ${hasActiveInterestFilters(f) ? '<button type="button" class="btn btn-sm btn-ghost int-desktop-reset" data-int-reset>Reset</button>' : ""}
         </div>
       </div>
 

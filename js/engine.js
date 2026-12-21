@@ -669,8 +669,8 @@ export function searchRelevance(hobby, q, terms) {
 }
 
 // Deterministic tie-breaker for equal-rank hobbies (especially fresh Explore):
-// favours graph hubs (related in-degree), daily-life practicality, curated non-wiki/reddit guide count,
-// and broadly shared themes (average tag frequency) over obscure catalog-order entries.
+// favours curated popularity, graph hubs (related in-degree), daily-life practicality,
+// non-wiki/reddit guide count, and broadly shared themes (average tag frequency).
 function computeFreshTieScores(allHobbies) {
   const inDegree = new Map();
   const tagDf = new Map();
@@ -689,7 +689,8 @@ function computeFreshTieScores(allHobbies) {
     const avgDf = tags.length ? tags.reduce((sum, t) => sum + (tagDf.get(t) || 0), 0) / tags.length : 0;
     const qualityRes = (h.resources || []).filter((r) => !NOT_A_GUIDE_RE.test(String(r?.url || ""))).length;
     const dailyBonus = h.dailyLife ? 2 : 0;
-    scores.set(h.id, deg + dailyBonus + 0.5 * qualityRes + 0.05 * avgDf);
+    const popBonus = Number.isInteger(h.popularity) ? h.popularity : 0;
+    scores.set(h.id, popBonus + deg + dailyBonus + 0.5 * qualityRes + 0.05 * avgDf);
   }
   return scores;
 }
@@ -786,8 +787,15 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
   }
 
   const sort = filters.sort === "match" && !state.quiz ? "recommended" : filters.sort;
+  const isFreshExplore = sort === "recommended" && !similarTarget && terms.length === 0 && !state.quiz && affinity.size === 0;
   const freshTieScores = sort === "recommended" ? computeFreshTieScores(allHobbies) : null;
-  const rank = (x) => (x.quizMatch?.score || 0) * 1.2 + (x.affinity?.sim || 0) * 4 - (SETUP_ORDER[x.hobby.setup] ?? 9) * 1.5;
+  const rank = (x) => {
+    if (isFreshExplore) {
+      const pop = Number.isInteger(x.hobby.popularity) ? x.hobby.popularity : 0;
+      return pop > 0 ? pop * 10 : -(SETUP_ORDER[x.hobby.setup] ?? 9) * 1.5;
+    }
+    return (x.quizMatch?.score || 0) * 1.2 + (x.affinity?.sim || 0) * 4 - (SETUP_ORDER[x.hobby.setup] ?? 9) * 1.5;
+  };
   filtered.sort((a, b) => {
     const ha = a.hobby, hb = b.hobby;
     const sa = SETUP_ORDER[ha.setup] ?? 9, sb = SETUP_ORDER[hb.setup] ?? 9;

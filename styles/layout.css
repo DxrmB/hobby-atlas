@@ -551,7 +551,7 @@
 .drawer-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   flex-wrap: wrap;
   padding: 12px 24px;
@@ -588,8 +588,19 @@
   .view-bar-actions { width: 100%; }
   .view-search { flex-basis: 100%; width: 100%; min-width: 0; }
   .view-bar-actions { flex-wrap: wrap; }
-  .hobby-grid { grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 16px 12px; }
+  .hobby-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px 12px; }
   .btn, .icon-btn { min-height: 40px; }
   .icon-btn { min-width: 40px; }
   .btn-sm { min-height: 36px; }
+}
+
+@media (max-width: 560px) {
+  .hobby-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  .search-hint { display: none; }
+  .view-search input[type="search"],
+  .view-search input[type="text"],
+  .view-search input { padding-right: 12px; }
 }

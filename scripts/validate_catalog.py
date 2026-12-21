@@ -159,6 +159,10 @@ def main():
             errors.append(f"{hid}: {h['domain']} hobbies need a beginner guide")
         if "dailyLife" in h and h["dailyLife"] is not True:
             errors.append(f"{hid}: dailyLife must be true or omitted")
+        if "popularity" in h:
+            pop = h["popularity"]
+            if isinstance(pop, bool) or not isinstance(pop, int) or pop not in (1, 2, 3):
+                errors.append(f"{hid}: popularity must be an integer in 1..3 (got {pop!r})")
         if "costBreakdown" not in h or not isinstance(h["costBreakdown"], dict):
             errors.append(f"{hid}: missing costBreakdown object")
         else:

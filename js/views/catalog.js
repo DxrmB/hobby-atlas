@@ -104,7 +104,7 @@ export function renderCardHtml(item, state) {
             ${venueBadge}
             ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
             ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
-            ${h.learningCurve && h.skillCeiling ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
+            ${h.learningCurve && h.skillCeiling ? `<span class="badge badge-curve" title="Learning curve → Skill ceiling">Curve: ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → Ceiling: ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
           </div>
           <div class="card-actions">
@@ -175,7 +175,7 @@ export function renderListHtml(items, state) {
           ${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}
         </div>
         <div class="list-col-effort">
-          <div class="list-effort-main">${escapeHtml(curveLabel)} → ${escapeHtml(ceilLabel)}</div>
+          <div class="list-effort-main" title="Learning curve → Skill ceiling">Curve: ${escapeHtml(curveLabel)} → Ceiling: ${escapeHtml(ceilLabel)}</div>
           ${secondaryParts.length ? `<div class="list-effort-tags">${secondaryParts.join("")}</div>` : ""}
         </div>
         <div class="list-col-actions card-actions">
@@ -302,6 +302,9 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
         ${hobby.dailyLife ? DAILY_LIFE_BADGE : ""}
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
+        <div class="drawer-head-actions">
+          <button type="button" class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar</button>
+        </div>
       </div>
     </div>`;
 
@@ -481,7 +484,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       ${sessionHistoryHtml}
     </div>
     <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Related Hobbies</h3><button class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar</button></div>
+      <h3>Related Hobbies</h3>
       <div class="related-grid">${relatedHtml}</div>
     </div>
     ${relatedInterestsHtml}
@@ -490,14 +493,17 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       : `<span class="badge">#${escapeHtml(t)}</span>`).join("")}</div></div>`;
 
   footerEl.innerHTML = `
-    <div class="pill-group">
-      <button class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack">${isActive ? "● Active" : "○ Set Active"}</button>
-      <button class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
-      <button class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
-      <button class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
+    <div class="drawer-footer-primary">
+      <button type="button" class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack">${isActive ? "● Active" : "○ Set Active"}</button>
+      <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
     </div>
-    <div class="pill-group">
-      <button class="btn btn-sm ${isDismissed ? "" : "btn-danger"}" data-drawer-action="dismiss">${isDismissed ? "Restore" : "✕ Dismiss"}</button>
+    <div class="drawer-footer-more-wrap">
+      <button type="button" class="btn btn-sm drawer-footer-more-btn" data-drawer-more-toggle="1" aria-haspopup="menu" aria-expanded="false" aria-controls="drawer-footer-menu" aria-label="More actions">⋯</button>
+      <div id="drawer-footer-menu" class="drawer-footer-secondary" role="group" aria-label="More hobby actions">
+        <button type="button" class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
+        <button type="button" class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
+        <button type="button" class="btn btn-sm ${isDismissed ? "" : "btn-danger"} drawer-footer-dismiss" data-drawer-action="dismiss">${isDismissed ? "Restore" : "✕ Dismiss"}</button>
+      </div>
     </div>`;
 }
 

@@ -1286,3 +1286,113 @@ test("B6 duplicate gear field removed: data, validator, search, and Compare use 
   const cacheMatch = swSrc.match(/CACHE_NAME\s*=\s*"hobby-atlas-v(\d+)"/);
   assert.ok(cacheMatch && Number(cacheMatch[1]) >= 41, `expected sw.js cache >= v41, got ${cacheMatch?.[0]}`);
 });
+
+test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz banner, drawer header/footer, mobile controls, and cache bump", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const layoutCss = fs.readFileSync(path.join(ROOT, "styles/layout.css"), "utf8");
+  const compCss = fs.readFileSync(path.join(ROOT, "styles/components.css"), "utf8");
+  const mainJs = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+  const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+
+  // 1. Curated popularity field: 40-60 hobbies across all 8 domains, integers 1..3
+  const popHobbies = hobbies.filter((h) => h.popularity !== undefined);
+  assert.ok(popHobbies.length >= 40 && popHobbies.length <= 60, `expected 40-60 popularity hobbies, got ${popHobbies.length}`);
+  assert.equal(new Set(popHobbies.map((h) => h.domain)).size, 8);
+  for (const h of popHobbies) {
+    assert.ok(Number.isInteger(h.popularity) && h.popularity >= 1 && h.popularity <= 3, `invalid popularity ${h.popularity} on ${h.id}`);
+  }
+  const top8 = filterAndSortHobbies(hobbies, createDefaultState(), createDefaultFilters()).slice(0, 8).map((r) => r.hobby);
+  assert.equal(new Set(top8.map((h) => h.domain)).size, 8, "fresh top 8 should include all 8 domains");
+  assert.ok(top8.every((h) => h.popularity === 3), "fresh top 8 should be the tier-3 flagship hobbies");
+  const top8Ids = new Set(top8.map((h) => h.id));
+  for (const expected of ["home-cooking", "running-c25k", "lichess", "photography", "hiking", "daily-reading", "woodworking", "coding-side-projects"]) {
+    assert.ok(top8Ids.has(expected), `expected ${expected} in fresh top 8, got ${[...top8Ids].join(", ")}`);
+  }
+
+  // Popularity does not override quiz matching or personal affinity
+  const chessHobby = hobbies.find((h) => h.id === "lichess");
+  const quizState = { ...createDefaultState(), quiz: { maxCost: "high", domains: ["Outdoors & Nature"], settings: ["outdoors"] } };
+  const quizTop = filterAndSortHobbies(hobbies, quizState, { ...createDefaultFilters(), sort: "match" })[0].hobby;
+  assert.equal(quizTop.domain, "Outdoors & Nature");
+  assert.notEqual(chessHobby.domain, "Outdoors & Nature");
+
+  // 2. Explore header shows subtitle & total dynamically (not sr-only, no hardcoded count)
+  assert.ok(indexHtml.includes('id="hero-eyebrow" class="view-bar-meta'));
+  assert.ok(!indexHtml.includes('id="hero-eyebrow" class="sr-only"'));
+  assert.ok(mainJs.includes('catalog.length'));
+
+  // 3. Quick toggles explain Flexible / Do anywhere
+  assert.ok(indexHtml.includes("Flexible session"));
+  assert.ok(indexHtml.includes("No venue needed"));
+  assert.ok(indexHtml.includes('data-quick-fast="1" title="Session length:'));
+  assert.ok(indexHtml.includes('data-quick-anywhere="1" title="Do anywhere:'));
+
+  // 4. Card and list lines label learning curve -> skill ceiling
+  const sampleItem = filterAndSortHobbies(hobbies, createDefaultState(), createDefaultFilters())[0];
+  const cardHtml = renderCardHtml(sampleItem, createDefaultState());
+  assert.ok(cardHtml.includes('title="Learning curve → Skill ceiling"'));
+  assert.ok(cardHtml.includes("Curve:"));
+  assert.ok(cardHtml.includes("Ceiling:"));
+  const listHtml = renderListHtml([sampleItem], createDefaultState());
+  assert.ok(listHtml.includes('title="Learning curve → Skill ceiling"'));
+  assert.ok(listHtml.includes("Curve:"));
+
+  // 5. Consistent "Pick for Me" button naming & style across Explore, Bench, and Interests
+  assert.ok(indexHtml.includes('id="open-picker-btn" class="btn btn-sm btn-primary"'));
+  assert.ok(indexHtml.includes(">Pick for Me</button>"));
+  const intBox = { innerHTML: "", querySelector: () => null };
+  renderInterestsView(intBox, interests, createInterestFilters(), createDefaultState());
+  assert.ok(intBox.innerHTML.includes('class="btn btn-sm btn-primary" data-int-random'));
+  assert.ok(intBox.innerHTML.includes(">Pick for Me</button>"));
+  assert.ok(!intBox.innerHTML.includes(">Surprise me</button>"));
+
+  // 6. Interests phone Filters toggle button & collapsed panel by default
+  assert.ok(intBox.innerHTML.includes('data-int-filters-toggle="1"'));
+  assert.ok(intBox.innerHTML.includes('aria-expanded="false"'));
+  assert.ok(intBox.innerHTML.includes('id="int-filters-panel" class="int-toolbar int-filters-panel"'));
+  renderInterestsView(intBox, interests, { ...createInterestFilters(), tone: "dark" }, createDefaultState(), { filtersOpen: true });
+  assert.ok(intBox.innerHTML.includes('aria-expanded="true"'));
+  assert.ok(intBox.innerHTML.includes("int-filters-panel is-open"));
+  assert.ok(intBox.innerHTML.includes("nav-pill tabular\">1</span>"));
+
+  // 7. Match Quiz not promoted twice when no quiz taken
+  assert.ok(mainJs.includes('banner.innerHTML = "";'));
+  assert.ok(mainJs.includes('banner.classList.add("hidden");'));
+  assert.ok(!mainJs.includes("Take Match Quiz →"));
+
+  // 8. Quiz step 1 starts unanswered and hides teaser until TEASER_MIN_ANSWERS (3)
+  assert.equal(TEASER_MIN_ANSWERS, 3);
+  const qBox = { innerHTML: "" };
+  renderQuizView(qBox, {}, hobbies, createDefaultState(), { phase: "step", stepIndex: 0 });
+  assert.ok(!qBox.innerHTML.includes("quiz-teaser-bar"), "teaser must be hidden with 0 answers");
+  assert.ok(!qBox.innerHTML.includes('aria-pressed="true"'), "step 1 must have no pre-selected option");
+  renderQuizView(qBox, { maxCost: "free", social: "solo" }, hobbies, createDefaultState(), { phase: "step", stepIndex: 1 });
+  assert.ok(!qBox.innerHTML.includes("quiz-teaser-bar"), "teaser must be hidden with 2 answers");
+  renderQuizView(qBox, { maxCost: "free", social: "solo", settings: ["indoors"] }, hobbies, createDefaultState(), { phase: "step", stepIndex: 2 });
+  assert.ok(qBox.innerHTML.includes("quiz-teaser-bar"), "teaser should show with 3 answers");
+
+  // 9. Detail drawer: Find Similar in header, compact footer with More menu
+  const els = {};
+  const prevDoc = globalThis.document;
+  globalThis.document = { getElementById: (id) => (els[id] ||= { innerHTML: "" }) };
+  renderDetailDrawer(hobbies.find((h) => h.id === "home-cooking"), hobbies, createDefaultState());
+  globalThis.document = prevDoc;
+  assert.ok(els["drawer-header-content"].innerHTML.includes('data-find-similar="home-cooking"'));
+  assert.ok(!els["drawer-body"].innerHTML.includes('data-find-similar='));
+  assert.ok(els["drawer-footer"].innerHTML.includes('drawer-footer-primary'));
+  assert.ok(els["drawer-footer"].innerHTML.includes('data-drawer-more-toggle="1"'));
+  assert.ok(els["drawer-footer"].innerHTML.includes('id="drawer-footer-menu"'));
+  for (const act of ["active", "star", "tried", "compare", "dismiss"]) {
+    assert.ok(els["drawer-footer"].innerHTML.includes(`data-drawer-action="${act}"`), `missing footer action ${act}`);
+  }
+
+  // 10. CSS checks: wrapping drawer link pills, 1-col phone cards, hidden touch search hint, sw cache >= v43
+  assert.ok(compCss.includes(".drawer-section .pill-group .btn"));
+  assert.ok(compCss.includes("overflow-wrap: anywhere"));
+  assert.ok(compCss.includes(".hobby-grid .card-actions { display: none; }"));
+  assert.ok(layoutCss.includes("grid-template-columns: 1fr; gap: 12px;"));
+  assert.ok(layoutCss.includes("(hover: none), (pointer: coarse)"));
+  assert.ok(layoutCss.includes(".search-hint { display: none; }"));
+  const cacheMatch = swSrc.match(/CACHE_NAME\s*=\s*"hobby-atlas-v(\d+)"/);
+  assert.ok(cacheMatch && Number(cacheMatch[1]) >= 43, `expected sw.js cache >= v43, got ${cacheMatch?.[0]}`);
+});
