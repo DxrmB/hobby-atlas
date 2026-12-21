@@ -4265,7 +4265,7 @@
       {
         "label": "PokerStrategy.com: Equilab Equity Calculator",
         "url": "https://www.pokerstrategy.com/poker-software-tools/equilab-holdem/",
-        "level": "further"
+        "level": "tool"
       },
       {
         "label": "MIT 15.S50 Poker Class: Lecture 3 Featuring Bill Chen (Game Theory)",
@@ -47711,7 +47711,7 @@
       {
         "label": "MakerCase: Parametric Box Generator for Laser Cutters",
         "url": "https://www.makercase.com/",
-        "level": "further"
+        "level": "tool"
       },
       {
         "label": "Mitchell Griest: Using MakerCase + Adobe Illustrator for Laser-Cut Box Plans",
@@ -47864,7 +47864,7 @@
     ],
     "location": {
       "kind": "venue",
-      "required": true,
+      "required": false,
       "venue": "Fab lab or makerspace",
       "search": "makerspace CNC router",
       "osmTags": [
@@ -59759,20 +59759,13 @@
     ],
     "dailyLife": true,
     "location": {
-      "kind": "venue",
+      "kind": "shop",
       "required": false,
-      "venue": "Allotment or community plot",
-      "search": "allotment",
+      "venue": "Garden centre",
+      "search": "garden centre",
       "osmTags": [
-        "landuse=allotments"
-      ],
-      "supplies": {
-        "label": "Garden centre",
-        "search": "garden centre",
-        "osmTags": [
-          "shop=garden_centre"
-        ]
-      }
+        "shop=garden_centre"
+      ]
     },
     "weather": "seasonal",
     "needsCar": false
@@ -63525,7 +63518,7 @@
     "tagline": "Track eruptions, lava domes, and volcanic geology from safe views",
     "domain": "Outdoors & Nature",
     "icon": "flame",
-    "setting": "outdoors",
+    "setting": "hybrid",
     "social": "either",
     "cost": "free",
     "setup": "heavy",
@@ -63626,7 +63619,7 @@
     ],
     "location": {
       "kind": "venue",
-      "required": true,
+      "required": false,
       "venue": "Volcano or viewpoint",
       "search": "volcano",
       "osmTags": [
@@ -79312,7 +79305,7 @@
       {
         "label": "ModularGrid: Eurorack rack planner and module database",
         "url": "https://modulargrid.net/",
-        "level": "further"
+        "level": "tool"
       },
       {
         "label": "ModWiggler: established synthesizer and modular forum",
