@@ -305,6 +305,7 @@ export function createDefaultFilters() {
   return {
     query: "",
     domain: "all",
+    subdomain: "all",
     setting: "all",
     cost: "all",
     location: "all",
@@ -794,6 +795,7 @@ export function applyUrlToFilters(filters) {
     const params = new URLSearchParams(window.location.search);
     if (params.get("q")) filters.query = params.get("q");
     if (params.get("domain")) filters.domain = params.get("domain");
+    if (params.get("sub")) filters.subdomain = params.get("sub");
     if (params.get("setting")) filters.setting = params.get("setting");
     if (params.get("cost")) filters.cost = params.get("cost");
     const locParam = params.get("loc");
@@ -845,6 +847,7 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (openHobbyId) params.set("hobby", openHobbyId);
     if (filters.query) params.set("q", filters.query);
     if (filters.domain !== "all") params.set("domain", filters.domain);
+    if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);
     if (filters.setting !== "all") params.set("setting", filters.setting);
     if (filters.cost !== "all") params.set("cost", filters.cost);
     if (filters.location && filters.location !== "all") params.set("loc", filters.location);

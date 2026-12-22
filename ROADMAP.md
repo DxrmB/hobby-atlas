@@ -36,11 +36,11 @@ In order:
 2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Not yet checked against live Overpass results.
 3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
 4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Rechecked 22 Dec 2026: the amentsoc, gardenmothscheme and REI links all load; openlibrary.org still refused connections from two networks, so its links are unverified, not removed. Reddit blocks automated checks.
-5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** Remaining: B10 (Charlie will run it through Gemini Neon on the website) and B11 (undecided).
+5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** Remaining: B10 (Charlie will run it through Gemini Neon on the website). B11 was replaced by subdomains (see below).
 6. **More interests**, with specific starter links cross-linked to hobbies.
 
 ## Audit Follow-ups
-**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; tests only, not yet looked at in a browser). Still open: B10 (Charlie runs it via Gemini Neon on the website) and B11 (undecided).** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
+**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; tests only, not yet looked at in a browser). Still open: B10 (Charlie runs it via Gemini Neon on the website). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
 
 Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.js`, the quiz code and 20 sample entries. Claude re-checked each claim against `js/` and `data/` the same day and recounted every number below from the repo. Most claims held. A second round the same day (interests, screenshots, domain placement, a 40-entry sample) is folded in below: A5, B7, B8, B10, B11, E. Round-two claims were spot-checked against the data and screenshots; the domain moves and "weak link" verdicts are Gemini's judgement and need Charlie's yes before any change.
 
@@ -151,6 +151,10 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - **Small**: renamed Folk Horror's Reddit pick to `r/FolkHorror` (disambiguated from `Folk Horror Revival`) and normalized `@kanepixels` to `@KanePixels` in Liminal Spaces. Bumped `sw.js` cache to `v47`.
 - **Still open — Open Library**: pages remain behind a human-verification check / refused connections from the test machine (milestone 4). Re-run from another network.
 - **Hobbies vs Interests boundary**: decided (21 Dec 2026). Reading and Classic & Sci-Fi Short Fiction stay as hobbies; Philosophy is an interest only (hobby dropped, see B8); Logic Fallacies & Thought Experiments stays.
+
+## Subdomains
+- **Built 22 Dec 2026** (Charlie approved the draft): every hobby outside Logic, Math & Computing has one `subdomain` (911 hobbies, 46 groups), shown as a second chip row under the selected domain. This replaces the B11 hobby families idea.
+- Sorted in one pass, so expect a few misplacements; fix them as they are spotted.
 
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.

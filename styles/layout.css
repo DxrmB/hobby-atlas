@@ -289,6 +289,10 @@
   gap: 6px;
 }
 
+.subdomain-strip { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--c, var(--accent)); }
+.subdomain-strip.hidden { display: none; }
+.chip-count { margin-left: 4px; font-weight: 400; opacity: 0.65; }
+
 .explore-shell {
   display: block;
 }

@@ -1,5 +1,5 @@
 import {
-  DOMAIN_META, COST_LABELS, COST_ORDER, SETTING_LABELS,
+  DOMAIN_META, SUBDOMAINS, COST_LABELS, COST_ORDER, SETTING_LABELS,
   SETUP_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_LABELS, SESSION_SHORT,
   LEARNING_CURVE_LABELS, CEILING_LABELS, DAILY_LIFE_LABEL, DAILY_LIFE_BADGE,
   WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
@@ -20,6 +20,18 @@ export function renderDomainStrip(container, _allHobbies, _state, activeDomain) 
   container.innerHTML = allChip + domChips;
 }
 
+export function renderSubdomainStrip(container, allHobbies, activeDomain, activeSub = "all") {
+  if (!container) return;
+  const groups = SUBDOMAINS[activeDomain];
+  container.classList.toggle("hidden", !groups);
+  if (!groups) { container.innerHTML = ""; return; }
+  const inDomain = allHobbies.filter((h) => h.domain === activeDomain);
+  const chip = (value, label, count) => `<button class="chip ${activeSub === value ? "active" : ""}" data-subdomain-chip="${escapeHtml(value)}" aria-pressed="${activeSub === value}">${escapeHtml(label)} <span class="chip-count">${count}</span></button>`;
+  container.style.setProperty("--c", domainColor(activeDomain));
+  container.innerHTML = chip("all", `All ${DOMAIN_META[activeDomain].short}`, inDomain.length)
+    + groups.map((name) => chip(name, name, inDomain.filter((h) => h.subdomain === name).length)).join("");
+}
+
 const COST_FILTER_LABELS = { free: "Free", "low-or-free": "< €30", "moderate-or-less": "< €150", low: "Low (<€30)", moderate: "Moderate", high: "High (€150+)" };
 const SOCIAL_FILTER_LABELS = { solo: "Solo-friendly", group: "Social / group" };
 const STATUS_FILTER_LABELS = {
@@ -37,6 +49,7 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.query) pills.push({ key: "query", label: `Search: "${filters.query}"` });
   if (filters.status && filters.status !== "remaining") pills.push({ key: "status", label: `Status: ${STATUS_FILTER_LABELS[filters.status] || capitalise(filters.status)}` });
   if (filters.domain !== "all") pills.push({ key: "domain", label: filters.domain });
+  if (filters.subdomain && filters.subdomain !== "all") pills.push({ key: "subdomain", label: filters.subdomain });
   if (filters.dailyLife) pills.push({ key: "dailyLife", label: DAILY_LIFE_LABEL });
   if (filters.setting !== "all") pills.push({ key: "setting", label: SETTING_LABELS[filters.setting] || filters.setting });
   if (filters.cost !== "all") pills.push({ key: "cost", label: `Budget: ${COST_FILTER_LABELS[filters.cost] || filters.cost}` });
@@ -302,7 +315,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       ${renderHobbyIconTile(hobby, "icon-tile-lg")}
       <div class="drawer-head-text">
         <div class="card-domain" style="margin-bottom:3px">
-          <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}
+          <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}${hobby.subdomain ? ` · ${escapeHtml(hobby.subdomain)}` : ""}
           ${isActive ? ` <span class="badge badge-active">Active</span>` : ""}
         </div>
         ${hobby.dailyLife ? DAILY_LIFE_BADGE : ""}

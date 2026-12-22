@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import {
   DOMAIN_META, SETUP_LABELS, SESSION_LABELS, LEARNING_CURVE_LABELS,
   WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
-  escapeHtml, safeUrl,
+  escapeHtml, safeUrl, SUBDOMAINS,
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
@@ -23,7 +23,7 @@ import {
 import {
   renderDetailDrawer,
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
-  renderCardHtml, renderListHtml, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
+  renderCardHtml, renderListHtml, renderSubdomainStrip, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
 import { QUIZ_STEPS, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
@@ -2013,4 +2013,20 @@ test("overpassEndpoints uses the Britain and Ireland server only inside its area
   for (const [lat, lon] of [[48.85, 2.35], [40.71, -74.0]]) {
     assert.ok(overpassEndpoints(lat, lon).every((u) => !u.includes("atownsend")));
   }
+});
+
+test("subdomains cover their domains and filter Explore", () => {
+  for (const h of hobbies) {
+    const groups = SUBDOMAINS[h.domain];
+    assert.ok(groups ? groups.includes(h.subdomain) : h.subdomain === undefined, h.id);
+  }
+  const domain = "Visual, Audio & Expression";
+  const filters = { ...createDefaultFilters(), domain, subdomain: "Music" };
+  const out = filterAndSortHobbies(hobbies, createDefaultState(), filters);
+  assert.equal(out.length, hobbies.filter((h) => h.domain === domain && h.subdomain === "Music").length);
+  const box = { innerHTML: "", classList: { toggle() {} }, style: { setProperty() {} } };
+  renderSubdomainStrip(box, hobbies, domain, "Music");
+  assert.match(box.innerHTML, /data-subdomain-chip="Music"/);
+  renderSubdomainStrip(box, hobbies, "all");
+  assert.equal(box.innerHTML, "");
 });

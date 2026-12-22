@@ -1,7 +1,7 @@
 import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
   QUIZ_REJECTION_REASONS, escapeHtml, safeUrl,
-  todayIso, showToast, triggerToastUndo, downloadTextFile, DAILY_LIFE_BADGE,
+  todayIso, showToast, triggerToastUndo, downloadTextFile, DAILY_LIFE_BADGE, SUBDOMAINS,
 } from "./utils.js";
 import { renderIcon, renderHobbyIconTile } from "./icons.js";
 import {
@@ -13,7 +13,7 @@ import {
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, searchRelevance } from "./engine.js";
 import {
-  EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
+  EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
 import { QUIZ_STEPS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
@@ -323,7 +323,7 @@ async function runNearbyLookup(hobbyId, target = "primary") {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "cost", "location", "weather", "access", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
+  const keys = ["status", "domain", "subdomain", "cost", "location", "weather", "access", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -592,7 +592,7 @@ function captureFocusSelector() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
   if (el.id) return `#${CSS.escape(el.id)}`;
-  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout"];
+  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-subdomain-chip", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout"];
   for (const attr of attrs) {
     if (el.hasAttribute(attr)) {
       const v = el.getAttribute(attr);
@@ -615,6 +615,8 @@ function restoreFocusSelector(selector) {
 }
 
 function renderAll() {
+  // A subdomain only means something inside its own domain.
+  if (filters.subdomain !== "all" && !SUBDOMAINS[filters.domain]?.includes(filters.subdomain)) filters.subdomain = "all";
   const focusSel = captureFocusSelector();
   const catalog = allHobbies();
   const intDoc = interestsData;
@@ -674,6 +676,7 @@ function renderAll() {
       dailyBtn.querySelector("[data-daily-count]").textContent = String(catalog.filter((h) => h.dailyLife).length);
     }
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
+    renderSubdomainStrip(document.getElementById("subdomain-strip"), catalog, filters.domain, filters.subdomain);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
     renderCatalog(
       document.getElementById("hobby-grid"),
@@ -1092,6 +1095,15 @@ function wireEvents() {
     const dom = domBtn.dataset.domainChip;
     filters.domain = filters.domain === dom && dom !== "all" ? "all" : dom;
    
+    exploreLimit = EXPLORE_PAGE_SIZE;
+    renderAll();
+  });
+
+  document.getElementById("subdomain-strip").addEventListener("click", (e) => {
+    const subBtn = e.target.closest("[data-subdomain-chip]");
+    if (!subBtn) return;
+    const name = subBtn.dataset.subdomainChip;
+    filters.subdomain = filters.subdomain === name ? "all" : name;
     exploreLimit = EXPLORE_PAGE_SIZE;
     renderAll();
   });

@@ -22,6 +22,16 @@ VALID_DOMAINS = {
     "Visual, Audio & Expression",
     "Food, Home & Practical",
 }
+# Every hobby in these domains needs one of these subdomains; keep in step with SUBDOMAINS in js/utils.js.
+SUBDOMAINS = {
+    "Puzzles & Games": ["Logic & Word Puzzles", "Board, Card & Tile", "Video Games", "Roleplay & Social"],
+    "Physical & Dexterity": ["Ball, Racket & Team Sports", "Fitness & Movement", "Dance", "Martial Arts & Combat", "Skill Toys & Circus", "Wheels, Water & Endurance", "Target Sports"],
+    "Outdoors & Nature": ["Exploring & Places", "Wildlife & Nature Watching", "Sky & Weather", "Gardening & Conservation", "Animals Outdoors", "Fishing, Foraging & Searching", "Walking & Camping", "Water, Snow & Mountain", "Flying & Remote Control"],
+    "Science, Observation & Learning": ["Science & Tech", "History & Heritage", "Language & Words", "Learning & Trivia", "Collecting & Spotting"],
+    "Making, Fixing & Craft": ["Sculpture, Print & Decor", "Textiles & Fibre", "Paper & Books", "Wood, Metal, Stone & Jewellery", "Electronics & Tech", "Repair & Restoration", "Models & Miniatures"],
+    "Visual, Audio & Expression": ["Art & Design", "Music", "Writing", "Performance", "Photo & Film", "Watching, Reading & Collecting"],
+    "Food, Home & Practical": ["Cooking & Baking", "Fermenting & Preserving", "Drinks & Tasting", "Hosting & Community", "Plants & Growing", "Animals & Pets", "Home & Life Skills", "Scent, Soap & Self-care"],
+}
 # Domains where every hobby has a beginner guide; Reddit and Wikipedia do not count.
 GUIDE_COMPLETE_DOMAINS = {
     "Food, Home & Practical",
@@ -127,6 +137,9 @@ def main():
         hid = h.get("id", f"index-{i}")
         if h.get("domain") not in VALID_DOMAINS:
             errors.append(f"{hid}: invalid domain {h.get('domain')}")
+        groups = SUBDOMAINS.get(h.get("domain"))
+        if (h.get("subdomain") not in groups) if groups else ("subdomain" in h):
+            errors.append(f"{hid}: invalid subdomain {h.get('subdomain')}")
         if "icon" in h:
             icon_val = h.get("icon")
             if not isinstance(icon_val, str) or not icon_val.strip():

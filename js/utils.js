@@ -9,6 +9,17 @@ export const DOMAIN_META = {
   "Food, Home & Practical": { color: "var(--dom-food)", short: "Food & Practical" },
 };
 
+// Second-level groups shown under a selected domain. Domains not listed have none.
+export const SUBDOMAINS = {
+  "Puzzles & Games": ["Logic & Word Puzzles", "Board, Card & Tile", "Video Games", "Roleplay & Social"],
+  "Physical & Dexterity": ["Ball, Racket & Team Sports", "Fitness & Movement", "Dance", "Martial Arts & Combat", "Skill Toys & Circus", "Wheels, Water & Endurance", "Target Sports"],
+  "Outdoors & Nature": ["Exploring & Places", "Wildlife & Nature Watching", "Sky & Weather", "Gardening & Conservation", "Animals Outdoors", "Fishing, Foraging & Searching", "Walking & Camping", "Water, Snow & Mountain", "Flying & Remote Control"],
+  "Science, Observation & Learning": ["Science & Tech", "History & Heritage", "Language & Words", "Learning & Trivia", "Collecting & Spotting"],
+  "Making, Fixing & Craft": ["Sculpture, Print & Decor", "Textiles & Fibre", "Paper & Books", "Wood, Metal, Stone & Jewellery", "Electronics & Tech", "Repair & Restoration", "Models & Miniatures"],
+  "Visual, Audio & Expression": ["Art & Design", "Music", "Writing", "Performance", "Photo & Film", "Watching, Reading & Collecting"],
+  "Food, Home & Practical": ["Cooking & Baking", "Fermenting & Preserving", "Drinks & Tasting", "Hosting & Community", "Plants & Growing", "Animals & Pets", "Home & Life Skills", "Scent, Soap & Self-care"],
+};
+
 export const DAILY_LIFE_LABEL = "Daily-life skill";
 export const DAILY_LIFE_BADGE = `<span class="badge badge-daily">${DAILY_LIFE_LABEL}</span>`;
 

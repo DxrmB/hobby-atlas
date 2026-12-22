@@ -744,6 +744,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (filters.status === "untried" && (isTried || isDismissed)) continue;
 
     if (filters.domain !== "all" && h.domain !== filters.domain) continue;
+    if (filters.subdomain && filters.subdomain !== "all" && h.subdomain !== filters.subdomain) continue;
     if (!matchesSettingFilter(h, filters.setting)) continue;
     if (filters.cost === "free" && h.cost !== "free") continue;
     if (filters.cost === "low-or-free" && !["free", "low"].includes(h.cost)) continue;
