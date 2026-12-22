@@ -178,6 +178,13 @@ Choices made by Charlie, 22 Dec 2026. Start only when asked.
 - **Who**: parallel Claude agents; continue with Claude if a Gemini quota runs out.
 - **Publishing**: merge and push each batch once verified and `make check` passes.
 
+## Planned features (not started)
+Chosen by Charlie, 22 Dec 2026.
+- **I already own this**: tick what you have (laptop, bike, sketchbook and so on) and see only hobbies with nothing to buy (strict). Gear lists are free text, so hobbies need tagging first.
+- **What you end up with**: filter by the result (something to wear, eat, display, give or sell, or a skill). Needs tagging.
+- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once.
+- **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`.
+
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
 - One-tap button on Explore, badge on cards and hobby pages, and a Match Quiz question ("Yes" ranks skills higher, hides nothing).
