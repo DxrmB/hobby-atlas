@@ -36,11 +36,11 @@ In order:
 2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Not yet checked against live Overpass results.
 3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
 4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Rechecked 22 Dec 2026: the amentsoc, gardenmothscheme and REI links all load; openlibrary.org still refused connections from two networks, so its links are unverified, not removed. Reddit blocks automated checks.
-5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** Remaining: B10 (Charlie will run it through Gemini Neon on the website). B11 was replaced by subdomains (see below).
+5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** B10 first pass done (22 Dec 2026). B11 was replaced by subdomains (see below).
 6. **More interests**, with specific starter links cross-linked to hobbies.
 
 ## Audit Follow-ups
-**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). Still open: B10 (Charlie runs it via Gemini Neon on the website). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
+**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). B10 first pass done (22 Dec 2026). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
 
 Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.js`, the quiz code and 20 sample entries. Claude re-checked each claim against `js/` and `data/` the same day and recounted every number below from the repo. Most claims held. A second round the same day (interests, screenshots, domain placement, a 40-entry sample) is folded in below: A5, B7, B8, B10, B11, E. Round-two claims were spot-checked against the data and screenshots; the domain moves and "weak link" verdicts are Gemini's judgement and need Charlie's yes before any change.
 
@@ -126,7 +126,10 @@ Effort: S small, M medium, L large.
 - Setup tiers: checked all 950 entries against the Match Quiz definitions (`quick` <10m, `prep` 10–30m, `heavy` 30m+ travel/full bench) and fixed 22 clear mismatches including `bag-making` (`heavy` → `prep`) and `fastpacking` (`prep` → `heavy`). Pre-B8 baseline (21 Dec 2026): 442 `quick`, 386 `prep`, 122 `heavy` (441 `quick` after B8 dropped `philosophy-reading`).
 - 40-entry random sample (seed 7): reviewed `summary`, `firstTenMinutes`, and `costBreakdown` vs `cost` with 0 cost-tier mismatches; fixed 2 unambiguous tagline typos (`pen-spinning`: `Discrete` → `Discreet`; `traditional-board-games`: `Century-old` → `Centuries-old`). Borderline items left unchanged for future review (e.g. `country-counting` setting/cost framing, pet-keeping initial-vs-daily `setup`, dance/sport studio `setup`).
 
-**B10. Resource quality pass** (M to L, medium to high)
+**B10. Resource quality pass** (M to L, medium to high) — **first pass done** (22 Dec 2026)
+- The 281 hobbies flagged by a label heuristic were reviewed: Gemini Neon batches 01–06 and 12 were verified by Claude, and Claude researched 07–11 (Neon had no web access). 295 links replaced across 242 hobbies (38 Start, 257 Advanced).
+- Caveat: YouTube rate-limited the checks, so some videos were confirmed by title, channel and search-result length, not watched.
+- Not reviewed: hobbies the heuristic did not flag.
 - Round two sample: 20 of 40 entries had a weak Advanced link (a rulebook, an organisation or event homepage, a gallery, a general talk or press feature) and 7 of 40 a weak Start link (a single narrow clip, a "Part 3" video, a homepage, a museum film instead of a how-to). This repeats the "weakest picks" already noted under milestone 1, so it is a measured size of a known gap, not a new surprise.
 - Plan: add a rule of thumb to the guide standard (an Advanced link shows an expert's own work or a deep technique, not a rules PDF or an event page), then replace the worst picks domain by domain. Start with entries already named as weakest in milestone 1. Scope is Charlie's call: all 950 is large, so default to the worst third first.
 
@@ -157,12 +160,12 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - Sorted in one pass, so expect a few misplacements; fix them as they are spotted.
 
 ## Browser pass (22 Dec 2026)
-- Checked in Firefox: Explore, filters, the quiz and results, compare, hobby page, My Bench, Interests; on phone width mainly Explore, Interests and a hobby page. Not checked: Find Similar, Pick for Me, the location dialog, backup/import.
+- Checked in Firefox: Explore, filters, the quiz and results, compare, hobby page, My Bench, Interests; on phone width mainly Explore, Interests and a hobby page. Find Similar, Pick for Me, the location dialog (with faked OpenStreetMap replies) and backup/import were checked later the same day, with accessibility fixes (focus, keyboard, labels, contrast). Firefox only, no real screen reader.
 - Fixed: toast covering the hobby page footer and the compare bar; compare bar too tall on phones.
 - Testing note: the automation Firefox has Dark Reader, which recolours the light theme (add `<meta name="darkreader-lock">` before screenshots), and reused localhost ports can serve an old cached copy (use a fresh port).
 
 ## Next up
-- **B10 weak links**: audit inputs are in `~/gemini-audit-4/` (281 hobbies flagged by a label heuristic, 12 batches, `neon-prompt.md`). Charlie runs them through Gemini Neon via Hermes; replies go in `~/gemini-audit-4/results/`. Open and verify every suggested link before applying.
+- **Links the B10 heuristic did not flag** have not had a quality review.
 - **Open Library** links still unverified (site refused connections on 22 Dec 2026).
 
 ## Daily-Life Skills

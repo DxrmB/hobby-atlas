@@ -20,7 +20,7 @@ Local-first catalog of **949 active hobbies** across 8 domains (seven of them sp
 
 ## Planned
 See [ROADMAP.md](ROADMAP.md).
-- **Resource quality pass**: all 949 hobbies now have all three guide levels; replacing weaker Start/Advanced links domain by domain (B10).
+- **Resource quality pass**: all 949 hobbies now have all three guide levels; a first pass over 281 flagged hobbies replaced 295 weak Start/Advanced links (B10, 22 Dec 2026).
 
 ## Run Locally
 ```bash
