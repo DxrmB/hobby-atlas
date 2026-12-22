@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import {
   DOMAIN_META, SETUP_LABELS, SESSION_LABELS, LEARNING_CURVE_LABELS,
   WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
-  escapeHtml, safeUrl, SUBDOMAINS,
+  escapeHtml, safeUrl, SUBDOMAINS, trapTarget, restoreFocusKey,
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
@@ -2029,4 +2029,39 @@ test("subdomains cover their domains and filter Explore", () => {
   assert.match(box.innerHTML, /data-subdomain-chip="Music"/);
   renderSubdomainStrip(box, hobbies, "all");
   assert.equal(box.innerHTML, "");
+});
+
+test("trapTarget wraps Tab inside an open panel", () => {
+  const items = ["a", "b", "c"];
+  assert.equal(trapTarget(items, "c", false), "a");
+  assert.equal(trapTarget(items, "a", true), "c");
+  assert.equal(trapTarget(items, "b", false), null);
+  assert.equal(trapTarget(items, "outside", false), "a");
+  assert.equal(trapTarget([], "a", false), null);
+});
+
+test("restoreFocusKey falls back to the neighbour of a removed control", () => {
+  const focused = [];
+  const el = (name) => ({ focus: () => focused.push(name) });
+  const root = { querySelector: () => null, querySelectorAll: () => [el("first"), el("last")] };
+  assert.equal(restoreFocusKey({ selector: "gone", group: "g", index: 5 }, root), true);
+  assert.equal(restoreFocusKey({ selector: "gone" }, root), false);
+  assert.deepEqual(focused, ["last"]);
+});
+
+test("accent, ok and unfilled-star colours meet contrast on light and dark surfaces", () => {
+  const css = fs.readFileSync(path.join(ROOT, "styles/tokens.css"), "utf8");
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const lum = (c) => c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const tint = (fg, alpha, bg) => fg.map((v, i) => v * alpha + bg[i] * (1 - alpha));
+  const [light, dark] = css.split('[data-theme="dark"]');
+  const token = (block, name) => rgb(block.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1]);
+  for (const name of ["bg", "surface", "surface-2"]) {
+    const bg = token(light, name);
+    assert.ok(ratio(token(light, "accent"), tint([197, 106, 60], 0.13, bg)) >= 4.5, `accent on ${name}`);
+    assert.ok(ratio(token(light, "ok"), tint([21, 128, 61], 0.1, bg)) >= 4.5, `ok on ${name}`);
+  }
+  for (const block of [light, dark]) assert.ok(ratio(token(block, "star-off"), token(block, "surface")) >= 3);
 });

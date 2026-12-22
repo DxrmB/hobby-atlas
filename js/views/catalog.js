@@ -13,9 +13,9 @@ export const EXPLORE_PAGE_SIZE = 48;
 
 export function renderDomainStrip(container, _allHobbies, _state, activeDomain) {
   if (!container) return;
-  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all">All domains</button>`;
+  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all" aria-pressed="${activeDomain === "all"}">All domains</button>`;
   const domChips = Object.entries(DOMAIN_META).map(([dom, meta]) => {
-    return `<button class="chip chip-domain ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}" style="--c:${meta.color}"><span class="domain-chip-icon" aria-hidden="true">${renderDomainIcon(dom)}</span><span>${escapeHtml(meta.short)}</span></button>`;
+    return `<button class="chip chip-domain ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}" aria-pressed="${activeDomain === dom}" style="--c:${meta.color}"><span class="domain-chip-icon" aria-hidden="true">${renderDomainIcon(dom)}</span><span>${escapeHtml(meta.short)}</span></button>`;
   }).join("");
   container.innerHTML = allChip + domChips;
 }
@@ -373,7 +373,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
           ${gmapHref ? `<a class="btn btn-sm" href="${escapeHtml(gmapHref)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
           ${osmHref ? `<a class="btn btn-sm" href="${escapeHtml(osmHref)}" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>` : ""}
         </div>
-        <div id="nearby-results" class="nearby-results">${renderNearbyResultsHtml(primaryState ? { ...primaryState, kind: isShop ? "shop" : "venue" } : null, state)}</div>
+        <div id="nearby-results" class="nearby-results" aria-live="polite">${renderNearbyResultsHtml(primaryState ? { ...primaryState, kind: isShop ? "shop" : "venue" } : null, state)}</div>
       </div>`;
 
     if (!isShop && hobby.location.supplies) {
@@ -397,7 +397,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
           ${supGmapHref ? `<a class="btn btn-sm" href="${escapeHtml(supGmapHref)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
           ${supOsmHref ? `<a class="btn btn-sm" href="${escapeHtml(supOsmHref)}" target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>` : ""}
         </div>
-        <div id="nearby-supplies-results" class="nearby-results">${renderNearbyResultsHtml(suppliesState ? { ...suppliesState, kind: "shop" } : null, state)}</div>
+        <div id="nearby-supplies-results" class="nearby-results" aria-live="polite">${renderNearbyResultsHtml(suppliesState ? { ...suppliesState, kind: "shop" } : null, state)}</div>
       </div>`;
     }
   }
@@ -472,7 +472,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       </div>`
     : "";
 
-  const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars">★</button>`).join("");
+  const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars" aria-pressed="${n === rating}">★</button>`).join("");
   const sessionHistoryHtml = sessions.length
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${s.note ? ` — ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
@@ -505,8 +505,8 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
     ${goingHtml}
     <div class="drawer-section">
       <h3>Rating &amp; Notes</h3>
-      <div class="rating-row">${starsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
-      <textarea id="drawer-note-input" rows="3" placeholder="Write a quick personal note (thoughts, local spots, links, observations)...">${escapeHtml(note)}</textarea>
+      <div class="rating-row" role="group" aria-label="Your rating">${starsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
+      <textarea id="drawer-note-input" aria-label="Personal note" rows="3" placeholder="Write a quick personal note (thoughts, local spots, links, observations)...">${escapeHtml(note)}</textarea>
     </div>
     <div class="drawer-section">
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Log (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ Log Session</button></div>
@@ -545,7 +545,7 @@ export function renderCompareModalBody(container, hobbies, state) {
   const minCost = Math.min(...hobbies.map((h) => COST_ORDER[h.cost] ?? 9));
 
   const headerCols = hobbies.map((h) => `
-    <td style="min-width:170px">
+    <td role="columnheader" style="min-width:170px">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
         <div class="table-hobby-cell">
           ${renderHobbyIconTile(h, "icon-tile-sm")}
@@ -554,7 +554,7 @@ export function renderCompareModalBody(container, hobbies, state) {
             <div style="font-size:0.74rem;color:var(--muted);margin-top:2px">${escapeHtml(DOMAIN_META[h.domain]?.short || h.domain)}</div>
           </div>
         </div>
-        <button class="icon-btn dismiss" data-compare-remove="${escapeHtml(h.id)}" title="Remove from compare" aria-label="Remove">✕</button>
+        <button class="icon-btn dismiss" data-compare-remove="${escapeHtml(h.id)}" title="Remove from compare" aria-label="Remove ${escapeHtml(h.name)} from compare">✕</button>
       </div>
     </td>`).join("");
 

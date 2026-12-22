@@ -310,7 +310,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-strong);
   white-space: nowrap;
 }
 .micro-dot {
@@ -516,7 +516,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   z-index: 1;
   width: 28px;
   height: 28px;
-  color: var(--border-strong);
+  color: var(--star-off);
   font-size: 0.92rem;
 }
 .card-star-pin:hover { color: var(--star); background: var(--star-soft); }
@@ -903,7 +903,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   color: var(--muted);
 }
 .rating-row { display: flex; align-items: center; gap: 4px; }
-.star-btn { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--border-strong); padding: 2px; line-height: 1; }
+.star-btn { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--star-off); padding: 2px; line-height: 1; min-width: 24px; min-height: 24px; }
 .star-btn.filled { color: var(--star); }
 
 .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -2002,4 +2002,10 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
   .toolbar-left .quick-toggles { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .quick-toggles::-webkit-scrollbar { display: none; }
   .quick-toggles .chip { flex-shrink: 0; }
+}
+
+/* Narrow phones: keep bench hobby names visible beside long badges and meta. */
+@media (max-width: 600px) {
+  .bench-row .hairline-title-line { flex-wrap: wrap; }
+  .bench-row .hairline-meta { max-width: 110px; white-space: normal; text-align: right; }
 }

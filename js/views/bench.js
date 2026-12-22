@@ -27,7 +27,7 @@ function renderHeatmapHtml(sessions) {
     }
     cols.push(`<div class="heat-col">${cells.join("")}</div>`);
   }
-  return `<div class="heatmap" aria-label="12-week session activity heatmap">${cols.join("")}</div>`;
+  return `<div class="heatmap" role="img" aria-label="12-week session activity heatmap">${cols.join("")}</div>`;
 }
 
 function renderActiveStackHtml(activeHobbies) {

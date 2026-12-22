@@ -127,3 +127,68 @@ export function downloadTextFile(filename, content, mime = "application/json") {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 500);
 }
+
+// Re-rendering replaces the focused control, so remember how to find it again.
+const FOCUS_ATTRS = [
+  "data-action", "data-drawer-action", "data-drawer-more-toggle", "data-int-status", "data-int-save-pick",
+  "data-compare-star", "data-compare-remove", "data-compare-open", "data-quiz-single", "data-quiz-multi",
+  "data-quiz-star", "data-quiz-dismiss", "data-quiz-reject-reason", "data-quiz-goto-step", "data-quiz-next",
+  "data-quiz-prev", "data-domain-chip", "data-subdomain-chip", "data-rate", "data-clear-filter",
+  "data-int-theme", "data-int-status-tab", "data-int-layout", "data-int-filters-toggle", "data-int-link-done",
+  "data-int-link-remove", "data-int-open", "data-open-location-modal", "data-open-log", "data-edit-session",
+  "data-delete-session", "data-open-picker", "data-open-hobby", "data-int-random", "data-int-reset",
+  "data-int-queue-mark-all", "data-int-queue-clear-done", "data-explore-more", "data-explore-all",
+  "data-quiz-show-results", "data-quiz-retake", "data-quiz-compare-top", "data-quiz-reset-feedback",
+];
+// Extra attributes that tell apart controls sharing the attribute above.
+const FOCUS_QUALIFIERS = ["data-val", "data-int-id", "data-pick-url", "data-hobby-id", "data-nearby-target"];
+// Rows and cards that own controls which don't carry their own id.
+const FOCUS_HOSTS = ["data-hobby-id", "data-int-open", "data-open-hobby"];
+
+function attrSelector(name, value) {
+  return `[${name}="${String(value).replace(/["\\]/g, "\\$&")}"]`;
+}
+
+export function focusKey(el) {
+  if (!el?.getAttribute) return null;
+  if (el.id) return { selector: attrSelector("id", el.id) };
+  const container = el.parentElement?.closest("[id]");
+  const scope = container ? `${attrSelector("id", container.id)} ` : "";
+  const host = el.parentElement?.closest(FOCUS_HOSTS.map((a) => `[${a}]`).join(","));
+  const hostAttr = host && FOCUS_HOSTS.find((a) => host.hasAttribute(a));
+  const prefix = scope + (hostAttr ? `${attrSelector(hostAttr, host.getAttribute(hostAttr))} ` : "");
+
+  let kind = FOCUS_ATTRS.find((a) => el.hasAttribute(a));
+  let own = kind ? attrSelector(kind, el.getAttribute(kind)) : "";
+  if (!own && el.classList.contains("card-primary-btn")) own = ".card-primary-btn";
+  if (!own) return null;
+  for (const q of FOCUS_QUALIFIERS) {
+    if (q !== kind && el.hasAttribute(q)) own += attrSelector(q, el.getAttribute(q));
+  }
+  // If the control is gone (dismissed, deleted), its neighbour takes the same position.
+  const group = scope + (kind ? `[${kind}]` : own);
+  const index = Array.from(el.ownerDocument.querySelectorAll(group)).indexOf(el);
+  return { selector: prefix + own, group, index };
+}
+
+export function restoreFocusKey(key, root = document) {
+  if (!key) return false;
+  let target = root.querySelector(key.selector);
+  if (!target && key.group) {
+    const siblings = root.querySelectorAll(key.group);
+    target = siblings[Math.min(key.index, siblings.length - 1)] || null;
+  }
+  if (!target?.focus) return false;
+  target.focus({ preventScroll: true });
+  return true;
+}
+
+// Tab order wraps inside an open side panel instead of escaping behind its backdrop.
+export function trapTarget(items, current, backwards) {
+  if (!items.length) return null;
+  const i = items.indexOf(current);
+  if (i === -1) return backwards ? items[items.length - 1] : items[0];
+  if (backwards && i === 0) return items[items.length - 1];
+  if (!backwards && i === items.length - 1) return items[0];
+  return null;
+}

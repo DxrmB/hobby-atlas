@@ -161,7 +161,7 @@ export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false)
           ${showThemeDot ? `<span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>` : ""}
           <span class="hairline-title"><button type="button" class="card-primary-btn" aria-label="Open ${escapeHtml(it.name)}">${escapeHtml(it.name)}</button></span>
           ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
-          ${hasNote ? '<span class="micro-dot" title="Has note" aria-label="Has note"></span>' : ""}
+          ${hasNote ? '<span class="micro-dot" title="Has note" role="img" aria-label="Has note"></span>' : ""}
         </div>
         <span class="hairline-sub">${escapeHtml(it.tagline)}</span>
       </div>
@@ -190,7 +190,7 @@ export function renderInterestCardHtml(it, themeMap, state) {
           <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
           ${escapeHtml(theme?.short || it.theme)}
           ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
-          ${hasNote ? '<span class="micro-dot" title="Has note"></span>' : ""}
+          ${hasNote ? '<span class="micro-dot" title="Has note" role="img" aria-label="Has note"></span>' : ""}
         </span>
         <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
       </div>
@@ -369,7 +369,7 @@ export function renderInterestsView(root, data, f, state, ui = {}) {
         <div class="view-bar-actions">
           <div class="search-wrap view-search">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="int-search" type="search" value="${escapeHtml(f.query)}" placeholder="Search topics or rabbit holes…" autocomplete="off" />
+            <input id="int-search" type="search" aria-label="Search interests" value="${escapeHtml(f.query)}" placeholder="Search topics or rabbit holes…" autocomplete="off" />
             <kbd class="search-hint">/</kbd>
           </div>
           <button type="button" class="btn btn-sm btn-primary" data-int-random title="Open a random interest from the current view">Pick for Me</button>
@@ -411,8 +411,8 @@ export function renderInterestsView(root, data, f, state, ui = {}) {
         </div>
       </div>
 
-      <span class="sr-only" data-int-summary></span>
-      <div data-int-grid aria-live="polite"></div>
+      <span class="sr-only" data-int-summary aria-live="polite"></span>
+      <div data-int-grid></div>
       <div class="empty-state hidden" data-int-empty>No interests match these filters. Clear a filter or switch status.</div>
     </div>`;
 
@@ -516,7 +516,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state) {
 
     <div class="drawer-section">
       <h3>Notes</h3>
-      <textarea id="int-note-input" rows="3" placeholder="Jot down a podcast, book, theory, or thread to check out later..." data-int-note-id="${escapeHtml(interest.id)}">${escapeHtml(noteVal)}</textarea>
+      <textarea id="int-note-input" aria-label="Notes" rows="3" placeholder="Jot down a podcast, book, theory, or thread to check out later..." data-int-note-id="${escapeHtml(interest.id)}">${escapeHtml(noteVal)}</textarea>
     </div>
 
     ${relIntsHtml}

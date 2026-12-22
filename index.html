@@ -54,12 +54,12 @@
         <div class="view-bar explore-view-bar">
           <div class="view-bar-title">
             <h1>Explore</h1>
-            <span id="hero-eyebrow" class="view-bar-meta tabular">Hands-on hobbies to try</span>
+            <span id="hero-eyebrow" class="view-bar-meta tabular" aria-live="polite">Hands-on hobbies to try</span>
           </div>
           <div class="view-bar-actions">
             <div class="search-wrap view-search">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" placeholder="Search hobbies…" autocomplete="off" />
+              <input id="search-input" type="search" aria-label="Search hobbies" placeholder="Search hobbies…" autocomplete="off" />
               <kbd class="search-hint">/</kbd>
             </div>
             <button id="open-picker-btn" class="btn btn-sm btn-primary" type="button" title="Pick a hobby matching your time and energy right now">Pick for Me</button>
@@ -207,7 +207,7 @@
               </div>
             </div>
           </div>
-          <div id="hobby-grid" class="hobby-grid" aria-live="polite"></div>
+          <div id="hobby-grid" class="hobby-grid"></div>
           <div id="explore-more-wrap" class="explore-more hidden"></div>
           <div id="empty-state" class="empty-state hidden">No hobbies match these filters. Clear a filter or restore dismissed items.</div>
         </div>
@@ -231,20 +231,20 @@
   </div>
 
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
-  <aside id="detail-drawer" class="detail-drawer" aria-label="Hobby Details">
+  <aside id="detail-drawer" class="detail-drawer" role="dialog" aria-modal="true" aria-label="Hobby Details">
     <div class="drawer-header"><div id="drawer-header-content"></div><button id="drawer-close" class="icon-btn" aria-label="Close details">✕</button></div>
     <div id="drawer-body" class="drawer-body"></div>
     <div id="drawer-footer" class="drawer-footer"></div>
   </aside>
 
-  <dialog id="compare-modal" class="modal compare-modal">
-    <div class="modal-head"><h2>Side-by-Side Comparison</h2><button class="icon-btn" data-close="compare-modal" aria-label="Close">✕</button></div>
+  <dialog id="compare-modal" aria-labelledby="compare-modal-heading" class="modal compare-modal">
+    <div class="modal-head"><h2 id="compare-modal-heading">Side-by-Side Comparison</h2><button class="icon-btn" data-close="compare-modal" aria-label="Close">✕</button></div>
     <div id="compare-modal-body" class="modal-body"></div>
     <div class="modal-foot"><button id="compare-modal-clear" class="btn btn-danger btn-sm">Clear All</button><button class="btn" data-close="compare-modal">Close</button></div>
   </dialog>
 
-  <dialog id="log-modal" class="modal">
-    <div class="modal-head"><h2><span id="log-modal-title">Log Session</span> — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
+  <dialog id="log-modal" aria-labelledby="log-modal-heading" class="modal">
+    <div class="modal-head"><h2 id="log-modal-heading"><span id="log-modal-title">Log Session</span> — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
     <form id="log-form">
       <input id="log-edit-id" type="hidden" />
       <input id="log-hobby-id" type="hidden" />
@@ -264,14 +264,14 @@
     </form>
   </dialog>
 
-  <dialog id="dismissed-modal" class="modal">
-    <div class="modal-head"><h2>Dismissed Hobbies</h2><button class="icon-btn" data-close="dismissed-modal" aria-label="Close">✕</button></div>
-    <div class="modal-body"><input id="dismissed-search" type="search" placeholder="Filter dismissed hobbies..." /><div id="dismissed-list" style="display:flex;flex-direction:column;gap:7px"></div></div>
+  <dialog id="dismissed-modal" aria-labelledby="dismissed-modal-heading" class="modal">
+    <div class="modal-head"><h2 id="dismissed-modal-heading">Dismissed Hobbies</h2><button class="icon-btn" data-close="dismissed-modal" aria-label="Close">✕</button></div>
+    <div class="modal-body"><input id="dismissed-search" type="search" aria-label="Filter dismissed hobbies" placeholder="Filter dismissed hobbies..." /><div id="dismissed-list" style="display:flex;flex-direction:column;gap:7px"></div></div>
     <div class="modal-foot"><button id="restore-all-btn" class="btn">Restore All</button><button class="btn" data-close="dismissed-modal">Close</button></div>
   </dialog>
 
-  <dialog id="io-modal" class="modal">
-    <div class="modal-head"><h2>Local Backup</h2><button class="icon-btn" data-close="io-modal" aria-label="Close">✕</button></div>
+  <dialog id="io-modal" aria-labelledby="io-modal-heading" class="modal">
+    <div class="modal-head"><h2 id="io-modal-heading">Local Backup</h2><button class="icon-btn" data-close="io-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div id="io-summary" class="io-summary"></div>
       <div class="pill-group">
@@ -284,8 +284,8 @@
     <div class="modal-foot" style="justify-content:space-between"><button id="reset-state-btn" class="btn btn-danger">Reset All Data</button><div class="pill-group"><button id="import-apply-btn" class="btn btn-solid">Import JSON</button><button class="btn" data-close="io-modal">Close</button></div></div>
   </dialog>
 
-  <dialog id="shortcuts-modal" class="modal">
-    <div class="modal-head"><h2>Keyboard Shortcuts</h2><button class="icon-btn" data-close="shortcuts-modal" aria-label="Close">✕</button></div>
+  <dialog id="shortcuts-modal" aria-labelledby="shortcuts-modal-heading" class="modal">
+    <div class="modal-head"><h2 id="shortcuts-modal-heading">Keyboard Shortcuts</h2><button class="icon-btn" data-close="shortcuts-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div class="shortcut-row"><span>Focus search</span><kbd>/</kbd></div>
       <div class="shortcut-row"><span>Open command palette</span><span><kbd>Ctrl</kbd> <kbd>K</kbd></span></div>
@@ -296,8 +296,8 @@
     <div class="modal-foot"><button class="btn" data-close="shortcuts-modal">Close</button></div>
   </dialog>
 
-  <dialog id="location-modal" class="modal">
-    <div class="modal-head"><h2>My Location (Find Nearby)</h2><button class="icon-btn" data-close="location-modal" aria-label="Close">✕</button></div>
+  <dialog id="location-modal" aria-labelledby="location-modal-heading" class="modal">
+    <div class="modal-head"><h2 id="location-modal-heading">My Location (Find Nearby)</h2><button class="icon-btn" data-close="location-modal" aria-label="Close">✕</button></div>
     <form id="location-form">
       <div class="modal-body">
         <p style="margin:0;color:var(--text-secondary);font-size:0.86rem">Set a city or use your device location to find nearby climbing walls, studios, courts, and venues via OpenStreetMap. Saved in your browser; searching sends it to OpenStreetMap.</p>
@@ -316,8 +316,8 @@
     </form>
   </dialog>
 
-  <dialog id="picker-modal" class="modal">
-    <div class="modal-head"><h2>Pick for Me</h2><button class="icon-btn" data-close="picker-modal" aria-label="Close">✕</button></div>
+  <dialog id="picker-modal" aria-labelledby="picker-modal-heading" class="modal">
+    <div class="modal-head"><h2 id="picker-modal-heading">Pick for Me</h2><button class="icon-btn" data-close="picker-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div class="segmented picker-mode-row" role="group" aria-label="Pick source">
         <button id="picker-mode-bench" class="seg-btn" type="button" data-picker-mode="bench" aria-pressed="false">From my bench</button>
@@ -354,7 +354,7 @@
           <label class="picker-check"><input id="picker-free-only" type="checkbox" /> Free only (€0)</label>
         </div>
       </div>
-      <div id="picker-result" class="picker-result"></div>
+      <div id="picker-result" class="picker-result" aria-live="polite"></div>
     </div>
     <div class="modal-foot" style="justify-content:space-between">
       <button id="picker-reroll-btn" class="btn btn-sm" type="button">↻ Pick Another</button>
@@ -362,9 +362,9 @@
     </div>
   </dialog>
 
-  <dialog id="cmd-modal" class="cmd-modal">
-    <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to a hobby, view, or action..." autocomplete="off" />
-    <div id="cmd-list" class="cmd-list"></div>
+  <dialog id="cmd-modal" class="cmd-modal" aria-label="Commands">
+    <input id="cmd-input" class="cmd-input" type="text" role="combobox" aria-label="Commands and hobby search" aria-expanded="true" aria-controls="cmd-list" placeholder="Jump to a hobby, view, or action..." autocomplete="off" />
+    <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Results"></div>
   </dialog>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-undo" class="btn btn-sm btn-primary hidden">Undo</button></div>

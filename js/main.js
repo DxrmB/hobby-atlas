@@ -2,6 +2,7 @@ import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
   QUIZ_REJECTION_REASONS, escapeHtml, safeUrl,
   todayIso, showToast, triggerToastUndo, downloadTextFile, DAILY_LIFE_BADGE, SUBDOMAINS,
+  focusKey, restoreFocusKey, trapTarget,
 } from "./utils.js";
 import { renderIcon, renderHobbyIconTile } from "./icons.js";
 import {
@@ -41,6 +42,8 @@ let quizDraft = getQuizDraft(state);
 let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
 let cmdSelectedIndex = 0;
 let drawerOpener = null;
+let drawerOpenerKey = null;
+let dialogReturnKey = null;
 let panelBackPending = false;
 let nearbyCache = new Map();
 let nearbyState = null;
@@ -192,6 +195,14 @@ function setInterestStatus(interestId, nextStatus) {
   );
 }
 
+// Moving between quiz steps and results removes the button that did it.
+function focusQuizHeading() {
+  const heading = document.querySelector("#quiz-root h1, #quiz-stage-heading");
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+}
+
 function rejectQuizHobby(hobbyId, reason) {
   const h = getHobbyById(hobbyId);
   const name = h ? h.name : hobbyId;
@@ -217,6 +228,8 @@ function rejectQuizHobby(hobbyId, reason) {
     },
     { toast: reason === "none" ? `Hidden "${name}"` : `Re-ranked away from "${reasonLabel}"` }
   );
+  // The reason chips are gone now; continue from the remaining matches.
+  document.querySelector("#quiz-root [data-quiz-dismiss]")?.focus({ preventScroll: true });
 }
 
 function updateLocationModalUi(statusMsg = "", isError = false) {
@@ -246,7 +259,10 @@ function openLocationModal() {
   const inp = document.getElementById("location-query");
   if (inp) inp.value = "";
   const dlg = document.getElementById("location-modal");
-  if (dlg && !dlg.open) dlg.showModal();
+  if (dlg && !dlg.open) {
+    dialogReturnKey = captureFocus();
+    dlg.showModal();
+  }
   inp?.focus();
 }
 
@@ -347,6 +363,19 @@ function setFilterDrawerOpen(open, { returnFocus = true } = {}) {
   }
 }
 
+function trapPanelFocus(e) {
+  const panel = document.querySelector("#detail-drawer.open, #filter-rail.mobile-open");
+  if (!panel) return;
+  const items = [...panel.querySelectorAll("button, a[href], input, select, textarea, summary")]
+    .filter((el) => !el.disabled && el.tabIndex >= 0 && el.checkVisibility({ visibilityProperty: true }));
+  const undo = document.querySelector("#toast:not(.hidden) #toast-undo:not(.hidden)");
+  if (undo) items.push(undo);
+  const target = trapTarget(items, document.activeElement, e.shiftKey);
+  if (!target) return;
+  e.preventDefault();
+  target.focus();
+}
+
 function setMoreMenuOpen(open) {
   const menu = document.getElementById("more-menu");
   const btn = document.getElementById("more-menu-btn");
@@ -384,6 +413,17 @@ function renderQuizBanner() {
     </div>`;
 }
 
+function syncNavCurrent() {
+  document.querySelectorAll("[data-view-tab]").forEach((btn) => {
+    if (btn.dataset.viewTab === activeView) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+  });
+}
+
+function focusActiveFilter() {
+  document.querySelector("#active-filters-bar [data-clear-filter]")?.focus({ preventScroll: true });
+}
+
 function switchView(nextView) {
   activeView = nextView;
   if (openHobbyId || openInterestId) closeDrawer();
@@ -394,6 +434,7 @@ function switchView(nextView) {
   }
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
+  syncNavCurrent();
   renderAll();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -425,6 +466,7 @@ function showDrawer(push) {
   const drawer = document.getElementById("detail-drawer");
   if (!drawer.classList.contains("open")) {
     drawerOpener = document.activeElement;
+    drawerOpenerKey = captureFocus();
     if (push && !panelBackPending && !window.history.state?.panel) pushPanelEntry();
   }
   document.getElementById("drawer-backdrop").classList.add("open");
@@ -439,6 +481,7 @@ function openDrawer(hobbyId, { push = true } = {}) {
   openHobbyId = hobbyId;
   nearbyState = currentNearbyFor(hobbyId);
   renderDetailDrawer(h, allHobbies(), state, nearbyState, interestsData);
+  document.getElementById("detail-drawer").setAttribute("aria-label", `${h.name} details`);
   showDrawer(push);
   syncFiltersToUrl(filters, activeView, openHobbyId);
 }
@@ -449,6 +492,7 @@ function openInterestDrawer(interestId) {
   openHobbyId = null;
   openInterestId = interestId;
   renderInterestDrawer(it, interestsData, allHobbies(), state);
+  document.getElementById("detail-drawer").setAttribute("aria-label", `${it.name} details`);
   showDrawer(true);
   syncFiltersToUrl(filters, activeView, null);
 }
@@ -480,8 +524,10 @@ function hideDrawer() {
   openInterestId = null;
   document.getElementById("drawer-backdrop").classList.remove("open");
   document.getElementById("detail-drawer").classList.remove("open");
-  if (drawerOpener?.isConnected) drawerOpener.focus({ preventScroll: true });
+  if (drawerOpener?.isConnected && drawerOpener !== document.body) drawerOpener.focus({ preventScroll: true });
+  else restoreFocusKey(drawerOpenerKey);
   drawerOpener = null;
+  drawerOpenerKey = null;
   syncFiltersToUrl(filters, activeView, null);
 }
 
@@ -588,44 +634,37 @@ function syncFilterInputsFromState() {
   }
 }
 
-function captureFocusSelector() {
+function captureFocus() {
   const el = document.activeElement;
-  if (!el || el === document.body) return null;
-  if (el.id) return `#${CSS.escape(el.id)}`;
-  const attrs = ["data-quiz-single", "data-quiz-multi", "data-domain-chip", "data-subdomain-chip", "data-rate", "data-clear-filter", "data-int-theme", "data-int-status-tab", "data-int-layout"];
-  for (const attr of attrs) {
-    if (el.hasAttribute(attr)) {
-      const v = el.getAttribute(attr);
-      const valAttr = el.getAttribute("data-val");
-      if (valAttr !== null) return `[${attr}="${CSS.escape(v)}"][data-val="${CSS.escape(valAttr)}"]`;
-      return `[${attr}="${CSS.escape(v)}"]`;
-    }
-  }
-  return null;
+  return !el || el === document.body ? null : focusKey(el);
 }
 
-function restoreFocusSelector(selector) {
-  if (!selector) return;
+function restoreLostFocus(key) {
   const active = document.activeElement;
   if (active && active !== document.body && document.contains(active)) return;
-  try {
-    const target = document.querySelector(selector);
-    if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
-  } catch {}
+  restoreFocusKey(key);
+}
+
+// The Interests view re-renders itself for tabs, layout and filters.
+function rerenderInterests(root) {
+  const key = captureFocus();
+  renderInterestsView(root, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen });
+  restoreLostFocus(key);
 }
 
 function renderAll() {
   // A subdomain only means something inside its own domain.
   if (filters.subdomain !== "all" && !SUBDOMAINS[filters.domain]?.includes(filters.subdomain)) filters.subdomain = "all";
-  const focusSel = captureFocusSelector();
+  const focusBefore = captureFocus();
   const catalog = allHobbies();
   const intDoc = interestsData;
   const filtered = filterAndSortHobbies(catalog, state, filters, intDoc);
 
   const elBench = document.getElementById("badge-bench");
   const elDis = document.getElementById("dismissed-count");
-  if (elBench) elBench.textContent = String(new Set([...(state.active || []), ...state.shortlisted]).size);
-  if (elDis) elDis.textContent = String(state.dismissed.length);
+  const known = new Set(catalog.map((h) => h.id));
+  if (elBench) elBench.textContent = String(new Set([...(state.active || []), ...state.shortlisted].filter((id) => known.has(id))).size);
+  if (elDis) elDis.textContent = String(state.dismissed.filter((id) => known.has(id)).length);
   const menuLabel = document.getElementById("location-menu-label");
   if (menuLabel) {
     const loc = isValidLocation(state.location) ? state.location : null;
@@ -643,9 +682,11 @@ function renderAll() {
     const eyebrowEl = document.getElementById("hero-eyebrow");
     if (eyebrowEl) {
       const isFiltered = filterCount > 0 || Boolean(filters.query.trim()) || filters.dailyLife;
-      eyebrowEl.textContent = isFiltered
+      const text = isFiltered
         ? `Hands-on hobbies to try · ${filtered.length} of ${catalog.length}`
         : `Hands-on hobbies to try · ${catalog.length} total`;
+      // Rewriting a live region with the same text would announce it again.
+      if (eyebrowEl.textContent !== text) eyebrowEl.textContent = text;
     }
     const badgeEl = document.getElementById("filter-count-badge");
     const badgeRailEl = document.getElementById("filter-count-badge-rail");
@@ -666,9 +707,10 @@ function renderAll() {
     const freeBtn = document.querySelector("[data-quick-free]");
     const fastBtn = document.querySelector("[data-quick-fast]");
     const anyBtn = document.querySelector("[data-quick-anywhere]");
-    if (freeBtn) freeBtn.classList.toggle("active", filters.cost === "free");
-    if (fastBtn) fastBtn.classList.toggle("active", filters.session === "flexible");
-    if (anyBtn) anyBtn.classList.toggle("active", filters.location === "anywhere");
+    for (const [btn, on] of [[freeBtn, filters.cost === "free"], [fastBtn, filters.session === "flexible"], [anyBtn, filters.location === "anywhere"]]) {
+      btn?.classList.toggle("active", on);
+      btn?.setAttribute("aria-pressed", String(on));
+    }
     const dailyBtn = document.querySelector("[data-quick-daily]");
     if (dailyBtn) {
       dailyBtn.classList.toggle("active", filters.dailyLife);
@@ -697,7 +739,8 @@ function renderAll() {
     renderInterestsView(intRoot, intDoc, interestFilters, state, { filtersOpen: interestsFiltersOpen });
   }
   refreshDrawerIfOpen();
-  restoreFocusSelector(focusSel);
+  restoreLostFocus(focusBefore);
+  syncPickerStar();
 }
 
 async function ensureInterestsLoaded() {
@@ -743,6 +786,7 @@ function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null
   document.getElementById("log-date").value = existingSession ? existingSession.date : todayIso();
   setLogRating(existingSession?.rating || 0);
   document.getElementById("log-note").value = existingSession ? (existingSession.note || "") : "";
+  dialogReturnKey = captureFocus();
   document.getElementById("log-modal").showModal();
 }
 
@@ -824,8 +868,17 @@ function renderPickerResult() {
     </div>
     <div class="pill-group">
       <button type="button" class="btn btn-sm btn-solid" data-picker-open="${escapeHtml(h.id)}">Open Details</button>
-      <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-picker-star="${escapeHtml(h.id)}">${isStarred ? "★ Saved" : "☆ Shortlist"}</button>
+      <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-picker-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "☆ Shortlist"}</button>
     </div>`;
+}
+
+function syncPickerStar() {
+  const btn = document.querySelector("#picker-result [data-picker-star]");
+  if (!btn) return;
+  const starred = state.shortlisted.includes(btn.dataset.pickerStar);
+  btn.classList.toggle("btn-primary", starred);
+  btn.setAttribute("aria-pressed", String(starred));
+  btn.textContent = starred ? "★ Saved" : "☆ Shortlist";
 }
 
 function openPickerModal(defaultMode = "surprise") {
@@ -892,9 +945,12 @@ function renderCommandPalette() {
   const items = getCommandItems(input.value);
   cmdSelectedIndex = Math.min(cmdSelectedIndex, Math.max(0, items.length - 1));
   list.innerHTML = items.length
-    ? items.map((it, idx) => `<button type="button" class="cmd-item ${idx === cmdSelectedIndex ? "selected" : ""}" data-cmd-idx="${idx}"><span>${escapeHtml(it.label)}</span><span class="cmd-sub">${escapeHtml(it.sub)}</span></button>`).join("")
+    ? items.map((it, idx) => `<button type="button" role="option" id="cmd-opt-${idx}" tabindex="-1" aria-selected="${idx === cmdSelectedIndex}" class="cmd-item ${idx === cmdSelectedIndex ? "selected" : ""}" data-cmd-idx="${idx}"><span>${escapeHtml(it.label)}</span><span class="cmd-sub">${escapeHtml(it.sub)}</span></button>`).join("")
     : `<div style="padding:14px;color:var(--muted);font-size:0.85rem">No matches</div>`;
   list._items = items;
+  if (items.length) input.setAttribute("aria-activedescendant", `cmd-opt-${cmdSelectedIndex}`);
+  else input.removeAttribute("aria-activedescendant");
+  list.querySelector(".selected")?.scrollIntoView({ block: "nearest" });
 }
 
 function executeCommandItem(item) {
@@ -961,9 +1017,6 @@ function wireEvents() {
     if (starBtn) {
       const hid = starBtn.dataset.pickerStar;
       toggleListMember("shortlisted", hid, "Shortlisted", "Removed from shortlist");
-      const nowStarred = state.shortlisted.includes(hid);
-      starBtn.classList.toggle("btn-primary", nowStarred);
-      starBtn.textContent = nowStarred ? "★ Saved" : "☆ Shortlist";
     }
   });
   document.getElementById("io-btn").addEventListener("click", openIoModal);
@@ -974,6 +1027,23 @@ function wireEvents() {
     e.stopPropagation();
     const menu = document.getElementById("more-menu");
     setMoreMenuOpen(menu.classList.contains("hidden"));
+  });
+  // Focus the menu button first, so a dialog opened from the menu returns focus there.
+  document.getElementById("more-menu").addEventListener("click", (e) => {
+    if (e.target.closest(".more-menu-item")) document.getElementById("more-menu-btn").focus({ preventScroll: true });
+  }, true);
+  document.querySelector(".more-menu-wrap").addEventListener("keydown", (e) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    setMoreMenuOpen(true);
+    const items = [...document.querySelectorAll("#more-menu .more-menu-item")];
+    const i = items.indexOf(document.activeElement);
+    const next = i === -1 ? (step > 0 ? 0 : items.length - 1) : (i + step + items.length) % items.length;
+    items[next].focus();
+  });
+  document.querySelector(".more-menu-wrap").addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMoreMenuOpen(false);
   });
   document.getElementById("more-menu").addEventListener("click", (e) => {
     if (e.target.closest(".more-menu-item")) setMoreMenuOpen(false);
@@ -1190,6 +1260,7 @@ function wireEvents() {
       filters.similarTo = targetId;
       exploreLimit = EXPLORE_PAGE_SIZE;
       switchView("explore");
+      focusActiveFilter();
       return;
     }
     if (!e.target.closest(".drawer-footer-more-wrap")) setDrawerFooterMenuOpen(false);
@@ -1252,6 +1323,7 @@ function wireEvents() {
       filters.tag = tagBtn.dataset.filterTag;
       exploreLimit = EXPLORE_PAGE_SIZE;
       switchView("explore");
+      focusActiveFilter();
       return;
     }
     const logBtn = e.target.closest("[data-open-log]");
@@ -1284,6 +1356,8 @@ function wireEvents() {
     }
     const btn = e.target.closest("[data-drawer-action]");
     if (!btn || !openHobbyId) return;
+    // On phones the menu closes over this button, so hand focus to its toggle first.
+    if (btn.closest("#drawer-footer-menu.open")) document.querySelector("[data-drawer-more-toggle]")?.focus({ preventScroll: true });
     setDrawerFooterMenuOpen(false);
     const act = btn.dataset.drawerAction;
     if (act === "active") toggleActive(openHobbyId);
@@ -1316,7 +1390,7 @@ function wireEvents() {
         saveQuiz();
         quizUi = { phase: "results", stepIndex: QUIZ_STEPS.length - 1 };
       } else quizUi = { phase: "step", stepIndex: next };
-      renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      renderAll(); if (quizUi.phase === "results") focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     if (e.target.closest("[data-quiz-show-results]")) {
       if (countAnsweredQuizSteps(quizDraft) === 0) {
@@ -1325,9 +1399,9 @@ function wireEvents() {
       }
       saveQuiz();
       quizUi = { phase: "results", stepIndex: quizUi.stepIndex || 0 };
-      renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
-    if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "step", stepIndex: 0 }; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "step", stepIndex: 0 }; renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const starBtn = e.target.closest("[data-quiz-star]");
     if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.quizStar, "Shortlisted", "Removed from shortlist"); return; }
     const rejReasonBtn = e.target.closest("[data-quiz-reject-reason]");
@@ -1353,7 +1427,7 @@ function wireEvents() {
     if (e.target.closest("[data-quiz-clear]")) {
       keepThroughUndo((s) => { s.quiz = null; }); quizDraft = getQuizDraft(state); quizUi = { phase: "step", stepIndex: 0 };
       if (filters.sort === "match") filters.sort = "recommended";
-      showToast("Cleared match profile"); renderAll(); return;
+      showToast("Cleared match profile"); renderAll(); focusQuizHeading(); return;
     }
     if (e.target.closest("[data-open-picker]")) { openPickerModal(); return; }
     const openH = e.target.closest("[data-open-hobby]");
@@ -1423,13 +1497,13 @@ function wireEvents() {
       else if (e.target.id === "int-format") interestFilters.format = e.target.value;
       else if (e.target.id === "int-sort") interestFilters.sort = e.target.value;
       else return;
-      renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen });
+      rerenderInterests(intRoot);
     });
     intRoot.addEventListener("click", (e) => {
       if (!interestsData) return;
       if (e.target.closest("[data-int-filters-toggle]")) {
         interestsFiltersOpen = !interestsFiltersOpen;
-        renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen });
+        rerenderInterests(intRoot);
         return;
       }
       if (e.target.closest("[data-int-queue-mark-all]")) {
@@ -1454,9 +1528,9 @@ function wireEvents() {
         return;
       }
       const statusTab = e.target.closest("[data-int-status-tab]");
-      if (statusTab) { interestFilters.status = statusTab.dataset.intStatusTab; renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen }); return; }
+      if (statusTab) { interestFilters.status = statusTab.dataset.intStatusTab; rerenderInterests(intRoot); return; }
       const layoutBtn = e.target.closest("[data-int-layout]");
-      if (layoutBtn) { interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list"; renderInterestsView(intRoot, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen }); return; }
+      if (layoutBtn) { interestFilters.layout = layoutBtn.dataset.intLayout === "grid" ? "grid" : "list"; rerenderInterests(intRoot); return; }
       const statusBtn = e.target.closest("[data-int-status]");
       if (statusBtn) { e.stopPropagation(); setInterestStatus(statusBtn.dataset.intId, statusBtn.dataset.intStatus); return; }
       const themeBtn = e.target.closest("[data-int-theme]");
@@ -1586,6 +1660,8 @@ function wireEvents() {
     dlg.addEventListener("close", () => {
       const toast = document.getElementById("toast");
       if (dlg.contains(toast)) document.body.appendChild(toast);
+      restoreLostFocus(dialogReturnKey);
+      dialogReturnKey = null;
     });
   });
 
@@ -1606,14 +1682,23 @@ function wireEvents() {
     const anyModalOpen = Boolean(document.querySelector("dialog[open]"));
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("cmd-btn").click(); return; }
     if (e.key === "Escape" && !anyModalOpen) {
-      if (document.querySelector("#drawer-footer-menu")?.classList.contains("open")) { setDrawerFooterMenuOpen(false); return; }
+      if (document.querySelector("#drawer-footer-menu")?.classList.contains("open")) {
+        setDrawerFooterMenuOpen(false);
+        document.querySelector("[data-drawer-more-toggle]")?.focus({ preventScroll: true });
+        return;
+      }
       if (openHobbyId || openInterestId) { closeDrawer(); return; }
       if (document.getElementById("filter-rail")?.classList.contains("mobile-open")) { setFilterDrawerOpen(false); return; }
-      if (!document.getElementById("more-menu")?.classList.contains("hidden")) { setMoreMenuOpen(false); return; }
+      if (!document.getElementById("more-menu")?.classList.contains("hidden")) {
+        setMoreMenuOpen(false);
+        document.getElementById("more-menu-btn").focus();
+        return;
+      }
     }
+    if (e.key === "Tab" && !anyModalOpen) { trapPanelFocus(e); return; }
     if (inInput || anyModalOpen) return;
     if (e.key === "?") { e.preventDefault(); document.getElementById("shortcuts-modal").showModal(); return; }
-    if (e.key === "/") {
+    if (e.key === "/" && !openHobbyId && !openInterestId) {
       e.preventDefault();
       if (activeView === "interests") { document.getElementById("int-search")?.focus(); return; }
       if (activeView !== "explore") switchView("explore");
@@ -1655,6 +1740,7 @@ async function init() {
   }
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
+  syncNavCurrent();
   renderAll();
   // A shared link gets no extra entry, so Back still leaves the site.
   if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });
