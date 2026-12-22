@@ -1378,6 +1378,9 @@ dialog.cmd-modal {
   box-shadow: var(--shadow-md);
   font-size: 0.85rem;
 }
+/* Keep the toast off the drawer footer and the compare tray. */
+body:has(.compare-tray:not(.hidden)) .toast { bottom: 88px; }
+body:has(#detail-drawer.open) .toast { bottom: 76px; }
 .empty-state {
   text-align: center;
   padding: 48px 20px;
@@ -1687,7 +1690,10 @@ dialog.cmd-modal {
   .int-grid { grid-template-columns: 1fr; }
   .spec-grid { grid-template-columns: repeat(2, 1fr); }
   .related-grid, .form-grid-2 { grid-template-columns: 1fr; }
-  .compare-tray { bottom: 10px; }
+  .compare-tray { bottom: 10px; flex-wrap: nowrap; }
+  .compare-tray-items { display: none; }
+  body:has(.compare-tray:not(.hidden)) .toast { bottom: 80px; }
+  body:has(#detail-drawer.open) .toast { bottom: 76px; }
   .back-to-top { right: 12px; bottom: 76px; }
   .drawer-header { padding: 14px 16px 12px; }
   .drawer-body { padding: 14px 16px 24px; overflow-x: hidden; }
