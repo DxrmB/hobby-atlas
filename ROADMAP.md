@@ -40,7 +40,7 @@ In order:
 6. **More interests**, with specific starter links cross-linked to hobbies.
 
 ## Audit Follow-ups
-**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; tests only, not yet looked at in a browser). Still open: B10 (Charlie runs it via Gemini Neon on the website). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
+**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). Still open: B10 (Charlie runs it via Gemini Neon on the website). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
 
 Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.js`, the quiz code and 20 sample entries. Claude re-checked each claim against `js/` and `data/` the same day and recounted every number below from the repo. Most claims held. A second round the same day (interests, screenshots, domain placement, a 40-entry sample) is folded in below: A5, B7, B8, B10, B11, E. Round-two claims were spot-checked against the data and screenshots; the domain moves and "weak link" verdicts are Gemini's judgement and need Charlie's yes before any change.
 
@@ -155,6 +155,15 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 ## Subdomains
 - **Built 22 Dec 2026** (Charlie approved the draft): every hobby outside Logic, Math & Computing has one `subdomain` (911 hobbies, 46 groups), shown as a second chip row under the selected domain. This replaces the B11 hobby families idea.
 - Sorted in one pass, so expect a few misplacements; fix them as they are spotted.
+
+## Browser pass (22 Dec 2026)
+- Checked in Firefox: Explore, filters, the quiz and results, compare, hobby page, My Bench, Interests; on phone width mainly Explore, Interests and a hobby page. Not checked: Find Similar, Pick for Me, the location dialog, backup/import.
+- Fixed: toast covering the hobby page footer and the compare bar; compare bar too tall on phones.
+- Testing note: the automation Firefox has Dark Reader, which recolours the light theme (add `<meta name="darkreader-lock">` before screenshots), and reused localhost ports can serve an old cached copy (use a fresh port).
+
+## Next up
+- **B10 weak links**: audit inputs are in `~/gemini-audit-4/` (281 hobbies flagged by a label heuristic, 12 batches, `neon-prompt.md`). Charlie runs them through Gemini Neon via Hermes; replies go in `~/gemini-audit-4/results/`. Open and verify every suggested link before applying.
+- **Open Library** links still unverified (site refused connections on 22 Dec 2026).
 
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
