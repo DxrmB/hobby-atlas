@@ -184,6 +184,8 @@ Chosen by Charlie, 22 Dec 2026.
 - **What you end up with**: filter by the result (something to wear, eat, display, give or sell, or a skill). Needs tagging.
 - **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once.
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`.
+- **On the go**: filter for hobbies you can do while out, such as on a bus, on a break or on a trip (reading, for example). Needs tagging.
+- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. Needs pairs written per hobby.
 
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
