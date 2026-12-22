@@ -168,6 +168,16 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - **Links the B10 heuristic did not flag** have not had a quality review.
 - **Open Library** links still unverified (site refused connections on 22 Dec 2026).
 
+## Planned overnight run (not started)
+Choices made by Charlie, 22 Dec 2026. Start only when asked.
+- **Jobs**:
+  1. **Link review**: check and replace weak guide links on the hobbies B10 did not review (about 670 of 949). First work out which those are from the B10 batch files.
+  2. **Find Nearby check**: test venue tags against live OpenStreetMap results. Empty rural results do not by themselves mean a tag is wrong.
+  3. **Safety tags**: go through the 201 `#safety` candidates from B3.
+  4. **Small cleanups**: recheck Open Library links and fix misplaced subdomains.
+- **Who**: parallel Claude agents; continue with Claude if a Gemini quota runs out.
+- **Publishing**: merge and push each batch once verified and `make check` passes.
+
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
 - One-tap button on Explore, badge on cards and hobby pages, and a Match Quiz question ("Yes" ranks skills higher, hides nothing).
