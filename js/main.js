@@ -296,7 +296,9 @@ async function runNearbyLookup(hobbyId, target = "primary") {
   const box = document.getElementById(boxId);
   if (box && openHobbyId === hobbyId) box.innerHTML = renderNearbyResultsHtml(loadingSlot, state);
   try {
-    const venues = await findNearbyVenues(spec, state.location, state.nearbyRadiusKm || 25);
+    const venues = await findNearbyVenues(spec, state.location, state.nearbyRadiusKm || 25, {
+      indoorOnly: target === "primary" && h.setting === "indoor",
+    });
     nearbyCache.set(key, venues);
     if (openHobbyId === hobbyId) {
       const doneSlot = { status: "done", kind, venues };

@@ -1,7 +1,15 @@
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
+  "https://ovp.dresel.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
 ];
+// Only holds Britain and Ireland: elsewhere it answers "no results", not an error.
+const OVERPASS_BRITAIN_IRELAND = "https://overpass.atownsend.org.uk/api/interpreter";
+
+export function overpassEndpoints(lat, lon) {
+  const inBritainIreland = lat >= 49.9 && lat <= 60.9 && lon >= -10.7 && lon <= 1.8;
+  return inBritainIreland ? [OVERPASS_BRITAIN_IRELAND, ...OVERPASS_ENDPOINTS] : [...OVERPASS_ENDPOINTS];
+}
 const NOMINATIM_BASE = "https://nominatim.openstreetmap.org";
 const OSM_TAG_RE = /^[a-z0-9_:]+=[a-z0-9_:*-]+$/i;
 
@@ -184,13 +192,13 @@ export function requestBrowserLocation() {
   });
 }
 
-export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25) {
+export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25, { indoorOnly = false } = {}) {
   if (!isValidLocation(userLoc)) return [];
   const query = buildOverpassQuery(hobbyLocation?.osmTags, userLoc.lat, userLoc.lon, radiusKm * 1000);
   if (!query) return [];
 
   let data = null;
-  for (const endpoint of OVERPASS_ENDPOINTS) {
+  for (const endpoint of overpassEndpoints(Number(userLoc.lat), Number(userLoc.lon))) {
     try {
       const res = await fetchWithTimeout(endpoint, {
         method: "POST",
@@ -218,6 +226,8 @@ export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25) {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
     const tags = el.tags || {};
     if (tags.access === "private" || tags.access === "no") continue;
+    // sport=climbing also matches sea cliffs, which are no use for an indoor hobby.
+    if (indoorOnly && tags.natural) continue;
     // Courts and pitches are rarely named; other unnamed features are mostly noise.
     const name = (tags.name || "").trim() || (tags.leisure === "pitch" ? `Unnamed: ${hobbyLocation.venue || hobbyLocation.label || "venue"}` : "");
     if (!name) continue;

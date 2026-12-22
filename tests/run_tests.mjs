@@ -32,7 +32,7 @@ import {
   renderInterestRowHtml, renderInterestCardHtml, renderInterestsView, countKnown,
 } from "../js/views/interests.js";
 import {
-  isValidLocation, isShopLocation, haversineKm, formatDistance, formatRadius, buildOverpassQuery,
+  isValidLocation, isShopLocation, haversineKm, formatDistance, formatRadius, buildOverpassQuery, overpassEndpoints,
   buildMapLinks, matchesLocationFilter,
 } from "../js/location.js";
 
@@ -2006,4 +2006,11 @@ test("saveState surfaces quota errors and main.js guards file import size, quota
   assert.match(mainJs, /function saveQuiz\(\)\s*\{\s*if \(countAnsweredQuizSteps\(quizDraft\) === 0\) return false;/);
   assert.match(mainJs, /data-quiz-show-results[\s\S]{0,200}countAnsweredQuizSteps\(quizDraft\) === 0/);
   assert.match(mainJs, /data-quiz-apply[\s\S]{0,120}if \(!saveQuiz\(\)\)/);
+});
+
+test("overpassEndpoints uses the Britain and Ireland server only inside its area", () => {
+  assert.match(overpassEndpoints(54.95, -7.73)[0], /atownsend/);
+  for (const [lat, lon] of [[48.85, 2.35], [40.71, -74.0]]) {
+    assert.ok(overpassEndpoints(lat, lon).every((u) => !u.includes("atownsend")));
+  }
 });
