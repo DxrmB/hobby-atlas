@@ -723,7 +723,7 @@ function extractHobbySearchFields(hobby) {
 // Everyday words for things the catalog names differently. Each entry is another
 // way to match (whole words only), never a replacement for what was typed.
 const SEARCH_SYNONYMS = {
-  bike: ["cycling"], biking: ["cycling"], bicycle: ["cycling"],
+  bike: ["cycling", "bicycle"], biking: ["cycling"], bicycle: ["cycling"],
   gym: ["strength"], lifting: ["strength"], weights: ["strength"], weightlifting: ["strength"],
   exercise: ["fitness", "strength"], workout: ["fitness", "strength", "calisthenics"], keepfit: ["fitness"],
   jog: ["running"], jogging: ["running"],
@@ -907,11 +907,12 @@ function fixTypo(term, vocab) {
 
 /**
  * Everything one search needs: a scorer for each hobby, and `corrected` when a
- * misspelt word was swapped for a known one.
+ * misspelt word was swapped for a known one. `core` is the words without filler
+ * like "how to"; `wish` says the whole search describes a wish, not a name.
  */
 export function prepareSearch(hobbies, query) {
   const typed = cleanSearchTerms(String(query || "").toLowerCase().replace(/\bd\s*(&|and|n)\s*d\b/g, "dnd").split(/\s+/));
-  if (!typed.length) return { terms: [], corrected: null, score: () => 0 };
+  if (!typed.length) return { terms: [], core: [], wish: false, corrected: null, score: () => 0 };
   const vocab = searchVocabulary(hobbies);
   // "star gazing" and "bird watching" are also tried as one word.
   const oneWord = typed.length === 2 && (vocab.has(typed.join("")) || Object.hasOwn(SEARCH_SYNONYMS, typed.join("")))
@@ -942,7 +943,7 @@ export function prepareSearch(hobbies, query) {
     if (wish?.(h)) best = Math.max(best, 5.25);
     return best;
   };
-  return { terms, corrected, score };
+  return { terms, core: core.length ? core : terms, wish: Boolean(wish), corrected, score };
 }
 
 /**

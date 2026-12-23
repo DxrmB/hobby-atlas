@@ -2481,3 +2481,23 @@ button.brand:hover { background: var(--surface-2); }
   /* A long "Related to …" label wraps instead of running into the price. */
   .bench-row .micro-badge { max-width: 100%; white-space: normal; }
 }
+
+/* ---- Home: one search across every section ---- */
+.home-search { flex: none; }
+.home-search input { min-height: 44px; }
+.home-main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.home-found .home-row-name, .home-found .home-row-line { white-space: normal; overflow-wrap: anywhere; }
+.home-found .home-row-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.home-none { display: flex; flex-direction: column; gap: 8px; }
+.home-none h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+.home-none p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.home-none .home-times { margin: 0; }
+
+@media (max-width: 760px) {
+  .home-search { margin-top: -6px; }
+  .home-main { gap: 18px; }
+}
+
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  .home-search input[type="search"] { padding-right: 12px; }
+}

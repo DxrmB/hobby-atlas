@@ -23,7 +23,9 @@ import {
   cleanMiniAnswers, encodeQuizShare, decodeQuizShare,
 } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
-import { renderHomeView, chooseHomeIdeas } from "./views/home.js";
+import {
+  renderHomeView, chooseHomeIdeas, searchEverything, describeHomeSearch, HOME_SEARCH_MIN,
+} from "./views/home.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
   renderInterestsView, renderInterestDrawer, getInterestState, countKnown,
@@ -82,6 +84,9 @@ let nearbyState = null;
 let homeTime = "any";
 let homeOffset = 0;
 let homeKept = null;
+// Home: what is in the search box, and the pause before its results are read out.
+let homeQuery = "";
+let homeAnnounceTimer = 0;
 let dataReady = false;
 let interestsFailed = false;
 // Hobby ids from a friend's "?list=" link while it is being looked at, else null.
@@ -565,9 +570,17 @@ function showActivePanel() {
 }
 
 // Home draws what it can at once; hobbies and topics fill in as they arrive.
+function findOnHome() {
+  if (!dataReady) return null;
+  return searchEverything({
+    query: homeQuery, hobbies: funHobbies(), usefulItems: usefulItems(), interests: interestsData, state,
+  });
+}
+
 function renderHome() {
   const items = dataReady ? usefulItems() : [];
-  const ideas = dataReady ? chooseHomeIdeas({
+  const searching = homeQuery.trim().length >= HOME_SEARCH_MIN;
+  const ideas = dataReady && !searching ? chooseHomeIdeas({
     hobbies: funHobbies(), usefulItems: items, interests: interestsData, state,
     day: todayIso(), time: homeTime, offset: homeOffset, kept: homeKept,
   }) : null;
@@ -575,7 +588,33 @@ function renderHome() {
   renderHomeView(document.getElementById("home-root"), {
     state, hobbies: dataReady ? allHobbies() : [], usefulItems: items, interests: interestsData, time: homeTime, ideas,
     loading: { data: !dataReady, interests: !interestsData && !interestsFailed },
+    query: homeQuery, found: searching ? findOnHome() : null,
   });
+}
+
+// Read out once typing pauses, not on every letter.
+function announceHomeSearch() {
+  clearTimeout(homeAnnounceTimer);
+  const said = document.getElementById("home-announce");
+  if (homeQuery.trim().length < HOME_SEARCH_MIN) { said.textContent = ""; return; }
+  homeAnnounceTimer = setTimeout(() => { said.textContent = describeHomeSearch(findOnHome()); }, 500);
+}
+
+function setHomeQuery(value) {
+  homeQuery = value;
+  renderHome();
+  announceHomeSearch();
+}
+
+// "See all": the section's own page, searching for the same thing.
+function openSearchedSection(view, query) {
+  if (view === "explore") {
+    filters = { ...createDefaultFilters(), query };
+    exploreLimit = EXPLORE_PAGE_SIZE;
+  }
+  if (view === "useful") usefulQuery = query;
+  if (view === "interests") interestFilters = { ...createInterestFilters(), layout: interestFilters.layout, sort: interestFilters.sort, query };
+  openView(view);
 }
 
 function announceHomeIdeas() {
@@ -620,6 +659,8 @@ async function shareMyList() {
 
 function switchView(nextView) {
   activeView = nextView;
+  // Coming back to Home starts afresh, with its three doors.
+  homeQuery = "";
   if (openHobbyId || openInterestId || openUsefulId) closeDrawer();
   setMoreMenuOpen(false);
   setFilterDrawerOpen(false, { returnFocus: false });
@@ -2027,9 +2068,33 @@ function wireEvents() {
     if (e.target.id === "bench-session-filter") { benchSessionFilter = e.target.value; renderAll(); }
   });
 
-  document.getElementById("home-root").addEventListener("click", (e) => {
+  const homeRoot = document.getElementById("home-root");
+  homeRoot.addEventListener("input", (e) => {
+    if (e.target.id === "home-search") setHomeQuery(e.target.value);
+  });
+  // Enter goes to the first result; Escape clears the search from anywhere in it.
+  homeRoot.addEventListener("keydown", (e) => {
+    const field = homeRoot.querySelector("#home-search");
+    if (e.key === "Enter" && e.target === field) {
+      e.preventDefault();
+      homeRoot.querySelector("#home-main .home-row, #home-main [data-home-try]")?.focus();
+    } else if (e.key === "Escape" && homeQuery && !openHobbyId && !openInterestId && !openUsefulId) {
+      e.preventDefault();
+      setHomeQuery("");
+      field.focus();
+    }
+  });
+  homeRoot.addEventListener("click", (e) => {
     const go = e.target.closest("[data-home-go]");
     if (go) { openView(go.dataset.homeGo); return; }
+    const all = e.target.closest("[data-home-all]");
+    if (all) { openSearchedSection(all.dataset.homeAll, all.dataset.homeQuery); return; }
+    const example = e.target.closest("[data-home-try]");
+    if (example) {
+      setHomeQuery(example.dataset.homeTry);
+      homeRoot.querySelector("#home-search").focus();
+      return;
+    }
     const time = e.target.closest("[data-home-time]");
     if (time) {
       homeTime = time.dataset.homeTime;
@@ -2348,6 +2413,7 @@ function wireEvents() {
     if (e.key === "?") { e.preventDefault(); document.getElementById("shortcuts-modal").showModal(); return; }
     if (e.key === "/" && !openHobbyId && !openInterestId && !openUsefulId) {
       e.preventDefault();
+      if (activeView === "home") { document.getElementById("home-root").querySelector("#home-search")?.focus(); return; }
       if (activeView === "useful") { document.getElementById("useful-root").querySelector("#useful-search")?.focus(); return; }
       if (activeView === "interests") { document.getElementById("int-search")?.focus(); return; }
       if (activeView !== "explore") switchView("explore");
@@ -2409,6 +2475,8 @@ async function init() {
   dataReady = true;
   showActivePanel();
   renderAll();
+  // Something typed while loading has its results now.
+  if (activeView === "home" && homeQuery) announceHomeSearch();
   // A shared link gets no extra entry, so Back still leaves the site.
   if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });
   else if (initialUrlCtx.usefulId) openUsefulDrawer(initialUrlCtx.usefulId, { push: false });

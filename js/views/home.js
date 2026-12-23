@@ -1,8 +1,9 @@
-// The Home screen: three doors, what you have on the go, and a few ideas for today.
+// The Home screen: one search, three doors, what you have on the go, and a few ideas for today.
 import { escapeHtml, safeUrl, splitSafety } from "../utils.js";
 import { renderIcon, renderHobbyIconTile } from "../icons.js";
-import { getStartedUseful, getNextUsefulStep, getUsefulProgress } from "./useful.js";
-import { getInterestState, INTEREST_FORMAT_LABELS } from "./interests.js";
+import { getStartedUseful, getNextUsefulStep, getUsefulProgress, searchUsefulItems } from "./useful.js";
+import { getInterestState, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
+import { prepareSearch } from "../engine.js";
 
 export const HOME_TIMES = [
   { id: "any", label: "Any time" },
@@ -167,6 +168,144 @@ export function getHomeCarryOn({ hobbies, usefulItems, state }) {
   };
 }
 
+// ---- One search across For fun, Useful and Curious ----
+
+export const HOME_SEARCH_MIN = 2;
+const HOME_SEARCH_SHOWN = { hobbies: 4, skills: 3, topics: 3 };
+const HOME_SEARCH_EXAMPLES = ["cooking", "music", "space"];
+const HOME_CURVE_RANK = { easy: 0, moderate: 1, steep: 2 };
+let homeWords = null;
+
+// True when each word typed begins a word of the text, so "art" does not find "start".
+function homeStartsWords(text, terms) {
+  const words = ` ${String(text || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")}`;
+  return terms.every((t) => words.includes(` ${t.replace(/[^\p{L}\p{N}]+/gu, " ")}`));
+}
+
+function homeSkillText(item) {
+  return [item.name, item.tagline, item.summary, ...item.checklist.map((c) => c.text)].join(" ");
+}
+
+function homeTopicText(topic) {
+  return [
+    topic.name, topic.tagline, topic.summary, topic.theme, ...(topic.tones || []), ...(topic.formats || []),
+    ...(topic.rabbitHoles || []), ...(topic.starterPicks || []).map((p) => `${p.title} ${p.note}`),
+  ].join(" ");
+}
+
+// Words found only in checklists and picks are real words too, not typos to correct.
+function homeWordList(usefulItems, interests) {
+  if (homeWords?.interests !== interests || homeWords.skills !== usefulItems.length) {
+    const summary = [...usefulItems.map(homeSkillText), ...(interests?.interests || []).map(homeTopicText)].join(" ");
+    homeWords = { interests, skills: usefulItems.length, item: { summary } };
+  }
+  return homeWords.item;
+}
+
+// Why a topic matched, when its name and tagline do not show it.
+function homeTopicLine(topic, terms) {
+  const picks = topic.starterPicks || [];
+  const titled = picks.find((p) => homeStartsWords(p.title, terms));
+  if (titled) return `Pick: ${titled.title}`;
+  const hole = (topic.rabbitHoles || []).find((r) => homeStartsWords(r, terms));
+  if (hole) return `Includes: ${hole}`;
+  const noted = picks.find((p) => homeStartsWords(`${p.title} ${p.note}`, terms));
+  return noted ? `Pick: ${noted.title}` : topic.tagline;
+}
+
+/**
+ * Results for the Home search box, best section first, or null when too little
+ * is typed. Matching is the same as in each section: the hobby search (typos,
+ * everyday words), the Useful checklist search and the Curious topic search.
+ */
+export function searchEverything({ query, hobbies = [], usefulItems = [], interests = null, state }) {
+  const typed = String(query || "").trim();
+  if (typed.length < HOME_SEARCH_MIN) return null;
+  const topics = interests?.interests || [];
+  const search = prepareSearch(
+    [...hobbies, ...usefulItems.filter((x) => !x.hobby), ...topics, homeWordList(usefulItems, interests)],
+    typed,
+  );
+  const terms = search.core;
+  if (!terms.length) return null;
+  const gone = new Set(state.dismissed || []);
+  // A wish such as "free" or "at home" describes hobbies; skills and topics then need it in their name.
+  const rate = (item, as = item) => (search.wish ? (homeStartsWords(item.name, terms) ? 5 : 0) : search.score(as));
+  const leads = (item) => item.name.toLowerCase().startsWith(terms.join(" "));
+
+  const hobbyHits = hobbies.map((h) => ({ item: h, score: search.score(h) })).filter((x) => x.score > 0)
+    .sort((a, b) => gone.has(a.item.id) - gone.has(b.item.id) || b.score - a.score
+      || (b.item.popularity || 0) - (a.item.popularity || 0)
+      || (HOME_CURVE_RANK[a.item.learningCurve] ?? 3) - (HOME_CURVE_RANK[b.item.learningCurve] ?? 3)
+      || a.item.name.localeCompare(b.item.name));
+  const hobbyRows = hobbyHits.slice(0, HOME_SEARCH_SHOWN.hobbies).map(({ item, score }) => ({
+    id: item.id, item, score, name: item.name, line: gone.has(item.id) ? "You dismissed this" : item.tagline,
+  }));
+
+  const listed = searchUsefulItems(usefulItems, terms.join(" ")).filter((x) => homeStartsWords(homeSkillText(x), terms));
+  const listedAt = new Map(listed.map((x, i) => [x.id, i]));
+  const skillHits = usefulItems
+    .map((item) => ({ item, score: rate(item, item.hobby || item) }))
+    .filter((x) => x.score > 0 || (!search.wish && listedAt.has(x.item.id)))
+    .sort((a, b) => gone.has(a.item.id) - gone.has(b.item.id) || b.score - a.score
+      || leads(b.item) - leads(a.item)
+      || (listedAt.get(a.item.id) ?? listed.length) - (listedAt.get(b.item.id) ?? listed.length));
+  // A daily-life hobby already shown above is not listed twice.
+  const above = new Set(hobbyRows.map((x) => x.id));
+  const skillRows = skillHits.filter((x) => !above.has(x.item.id)).slice(0, HOME_SEARCH_SHOWN.skills).map(({ item, score }) => {
+    const step = score < 2 && item.checklist.find((c) => homeStartsWords(c.text, terms));
+    return { id: item.id, item: item.hobby || item, score, name: item.name, line: step ? `Step: ${step.text}` : item.tagline };
+  });
+
+  const holding = new Set(filterInterests(interests, { ...createInterestFilters(), query: terms.join(" ") }, state)
+    .filter((t) => homeStartsWords(homeTopicText(t), terms)).map((t) => t.id));
+  const hiddenTopics = new Set(getInterestState(state).dismissed);
+  const topicHits = topics.filter((t) => !hiddenTopics.has(t.id))
+    .map((item) => ({ item, score: rate(item) }))
+    .filter((x) => x.score > 0 || (!search.wish && holding.has(x.item.id)))
+    .sort((a, b) => b.score - a.score || leads(b.item) - leads(a.item));
+  const topicRows = topicHits.slice(0, HOME_SEARCH_SHOWN.topics).map(({ item, score }) => ({
+    id: item.id, item, score, name: item.name, line: score < 2 ? homeTopicLine(item, terms) : item.tagline,
+  }));
+
+  // "See all" opens a section with its own search, so it counts what that will show.
+  // For fun corrects typos itself; the other two are given the words as understood.
+  const words = terms.join(" ");
+  const openHobbies = hobbyHits.filter((x) => !gone.has(x.item.id)).length;
+  const sections = [
+    { id: "hobbies", label: "Hobbies", place: "For fun", go: "explore", rows: hobbyRows, total: openHobbies,
+      all: { query: typed, count: openHobbies } },
+    { id: "skills", label: "Useful skills", place: "Useful", go: "useful", rows: skillRows, total: skillHits.length,
+      all: { query: words, count: searchUsefulItems(usefulItems, words).length } },
+    { id: "topics", label: "Curious topics", place: "Curious", go: "interests", rows: topicRows, total: topicHits.length,
+      all: { query: words, count: filterInterests(interests, { ...createInterestFilters(), query: words }, state).length } },
+  ].filter((s) => s.rows.length)
+    // The section holding the closest match comes first; equal ones keep this order.
+    .sort((a, b) => b.rows[0].score - a.rows[0].score);
+  // Offer "See all" only when there is more to see than is listed here.
+  for (const s of sections) s.more = s.total > s.rows.length && s.all.count > s.rows.length;
+  return { query: typed, corrected: search.corrected, sections };
+}
+
+const HOME_SEARCH_NOUNS = {
+  hobbies: ["hobby", "hobbies"],
+  skills: ["useful skill", "useful skills"],
+  topics: ["curious topic", "curious topics"],
+};
+
+// What a screen reader is told after typing.
+export function describeHomeSearch(found) {
+  if (!found) return "";
+  if (!found.sections.length) return `Nothing matches ${found.query}`;
+  const parts = found.sections.map((s) => {
+    // The same number as on the "See all" button, when there is one.
+    const count = s.more ? s.all.count : s.total || s.rows.length;
+    return `${count} ${HOME_SEARCH_NOUNS[s.id][count === 1 ? 0 : 1]}`;
+  });
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
+  return `${found.corrected ? `Showing results for ${found.corrected}. ` : ""}${list} found`;
+}
+
 function renderCarryRow(attrs, tile, name, line) {
   return `<li><button type="button" class="home-row" ${attrs}>
       ${tile}
@@ -260,10 +399,53 @@ function renderIdeas({ hobby, skill, pick }, state, time, waiting) {
   return `<div class="home-ideas">${cards.join("")}</div>${nothingFun}`;
 }
 
+const HOME_SEARCH_OPEN = {
+  hobbies: "data-open-hobby",
+  skills: "data-open-useful",
+  topics: "data-int-open",
+};
+
+function renderHomeResults(found, loading) {
+  if (loading.data) return `<p class="home-wait">Still loading, one moment…</p>`;
+  if (!found?.sections.length) {
+    if (loading.interests) return `<p class="home-wait">Still looking…</p>`;
+    const examples = HOME_SEARCH_EXAMPLES.map((word) => `<button type="button" class="chip" data-home-try="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join("");
+    return `
+      <div class="home-none">
+        <h2>Nothing matches that</h2>
+        <p>Try one everyday word, like:</p>
+        <div class="home-times">${examples}</div>
+      </div>
+      <button type="button" class="home-quiz" data-home-go="quiz">
+        <span>Or answer a few questions instead</span>
+        <span class="home-chevron" aria-hidden="true">→</span>
+      </button>`;
+  }
+  const corrected = found.corrected ? `<p class="home-wait">Showing results for “${escapeHtml(found.corrected)}”.</p>` : "";
+  return corrected + found.sections.map((section) => {
+    const rows = section.rows.map((row) => renderCarryRow(
+      `${HOME_SEARCH_OPEN[section.id]}="${escapeHtml(row.id)}"`,
+      section.id === "topics" ? `<span class="hobby-icon-tile icon-tile-sm">${renderIcon("compass")}</span>` : renderHobbyIconTile(row.item, "icon-tile-sm"),
+      row.name,
+      row.line,
+    )).join("");
+    const more = section.more
+      ? `<button type="button" class="btn btn-sm btn-ghost" data-home-all="${section.go}" data-home-query="${escapeHtml(section.all.query)}">See all ${section.all.count} in ${escapeHtml(section.place)}</button>`
+      : "";
+    return `
+      <section class="home-block home-found" aria-labelledby="home-found-${section.id}">
+        <div class="home-block-head"><h2 id="home-found-${section.id}">${escapeHtml(section.label)}</h2>${more}</div>
+        <ul class="home-rows">${rows}</ul>
+      </section>`;
+  }).join("");
+}
+
 export function renderHomeView(root, {
   state, hobbies = [], usefulItems = [], interests = null, time = "any", ideas = null, loading = {},
+  query = "", found = null,
 }) {
   if (!root) return;
+  const searching = query.trim().length >= HOME_SEARCH_MIN;
   const doors = HOME_DOORS.map((d) => `
     <li><button type="button" class="home-door" data-home-go="${d.go}">
       <span class="home-door-icon">${renderIcon(d.icon)}</span>
@@ -272,11 +454,7 @@ export function renderHomeView(root, {
     </button></li>`).join("");
   const carry = getHomeCarryOn({ hobbies, usefulItems, state });
   const chips = HOME_TIMES.map((t) => `<button type="button" class="chip ${t.id === time ? "active" : ""}" data-home-time="${t.id}" aria-pressed="${t.id === time}">${escapeHtml(t.label)}</button>`).join("");
-  root.innerHTML = `
-    <div class="home-wrap">
-      <header class="home-head">
-        <h1>What do you fancy doing?</h1>
-      </header>
+  const main = searching ? renderHomeResults(found, loading) : `
       <ul class="home-doors">${doors}</ul>
       <button type="button" class="home-quiz" data-home-go="quiz">
         <span>${state.quiz ? "See your quiz matches" : "Not sure? Answer a few questions"}</span>
@@ -291,6 +469,25 @@ export function renderHomeView(root, {
         <p class="home-times-label" id="home-times-label">How long have you got?</p>
         <div class="home-times" role="group" aria-labelledby="home-times-label">${chips}</div>
         ${renderIdeas(ideas || { hobby: null, skill: null, pick: null }, state, time, loading)}
-      </section>
+      </section>`;
+
+  // Once the page is there only the part under the search box is redrawn, so typing is never interrupted.
+  const field = root.querySelector?.("#home-search");
+  if (field) {
+    if (field.value !== query) field.value = query;
+    root.querySelector("#home-main").innerHTML = main;
+    return;
+  }
+  root.innerHTML = `
+    <div class="home-wrap">
+      <header class="home-head">
+        <h1>What do you fancy doing?</h1>
+      </header>
+      <div class="search-wrap home-search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="home-search" type="search" aria-label="Search hobbies, useful skills and curious topics" placeholder="Search: guitar, first aid, space…" value="${escapeHtml(query)}" autocomplete="off" enterkeyhint="search" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+      </div>
+      <div id="home-main" class="home-main">${main}</div>
     </div>`;
 }
