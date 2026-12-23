@@ -36,11 +36,11 @@ In order:
 2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Not yet checked against live Overpass results.
 3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
 4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Rechecked 22 Dec 2026: the amentsoc, gardenmothscheme and REI links all load; openlibrary.org still refused connections from two networks. Rechecked 23 Dec 2026: all 180 Open Library links load and are the right books. Reddit blocks automated checks.
-5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** B10 first pass done (22 Dec 2026). B11 was replaced by subdomains (see below).
+5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** B10 done (first pass 22 Dec, second pass 23 Dec 2026). B11 was replaced by subdomains (see below).
 6. **More interests**, with specific starter links cross-linked to hobbies.
 
 ## Audit Follow-ups
-**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). B10 first pass done (22 Dec 2026). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
+**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). B10 done (two passes, 22 and 23 Dec 2026). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
 
 Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.js`, the quiz code and 20 sample entries. Claude re-checked each claim against `js/` and `data/` the same day and recounted every number below from the repo. Most claims held. A second round the same day (interests, screenshots, domain placement, a 40-entry sample) is folded in below: A5, B7, B8, B10, B11, E. Round-two claims were spot-checked against the data and screenshots; the domain moves and "weak link" verdicts are Gemini's judgement and need Charlie's yes before any change.
 
@@ -127,7 +127,7 @@ Effort: S small, M medium, L large.
 - Setup tiers: checked all 950 entries against the Match Quiz definitions (`quick` <10m, `prep` 10–30m, `heavy` 30m+ travel/full bench) and fixed 22 clear mismatches including `bag-making` (`heavy` → `prep`) and `fastpacking` (`prep` → `heavy`). Pre-B8 baseline (21 Dec 2026): 442 `quick`, 386 `prep`, 122 `heavy` (441 `quick` after B8 dropped `philosophy-reading`).
 - 40-entry random sample (seed 7): reviewed `summary`, `firstTenMinutes`, and `costBreakdown` vs `cost` with 0 cost-tier mismatches; fixed 2 unambiguous tagline typos (`pen-spinning`: `Discrete` → `Discreet`; `traditional-board-games`: `Century-old` → `Centuries-old`). Borderline items left unchanged for future review (e.g. `country-counting` setting/cost framing, pet-keeping initial-vs-daily `setup`, dance/sport studio `setup`).
 
-**B10. Resource quality pass** (M to L, medium to high) — **first pass done** (22 Dec 2026)
+**B10. Resource quality pass** (M to L, medium to high) — **done** (two passes, 22 and 23 Dec 2026)
 - The 281 hobbies flagged by a label heuristic were reviewed: Gemini Neon batches 01–06 and 12 were verified by Claude, and Claude researched 07–11 (Neon had no web access). 295 links replaced across 242 hobbies (38 Start, 257 Advanced).
 - Caveat: YouTube rate-limited the checks, so some videos were confirmed by title, channel and search-result length, not watched.
 - **Second pass** (done, 23 Dec 2026): 668 of the 668 other hobbies reviewed (most suspect first); 748 weak or broken links replaced or removed across 498 hobbies (257 Start, 36 Further, 455 Advanced). Every new link was opened by script; videos were not watched.
@@ -166,16 +166,8 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - Testing note: the automation Firefox has Dark Reader, which recolours the light theme (add `<meta name="darkreader-lock">` before screenshots), and reused localhost ports can serve an old cached copy (use a fresh port).
 
 ## Next up
-
-## Planned overnight run (not started)
-Choices made by Charlie, 22 Dec 2026. Start only when asked.
-- **Jobs**:
-  1. **Link review**: check and replace weak guide links on the hobbies B10 did not review (about 670 of 949). First work out which those are from the B10 batch files.
-  2. **Find Nearby check**: test venue tags against live OpenStreetMap results. Empty rural results do not by themselves mean a tag is wrong.
-  3. **Safety tags**: go through the 201 `#safety` candidates from B3.
-  4. **Small cleanups**: recheck Open Library links and fix misplaced subdomains.
-- **Who**: parallel Claude agents; continue with Claude if a Gemini quota runs out.
-- **Publishing**: merge and push each batch once verified and `make check` passes.
+- **No better source found** (second link pass, 33 links on 31 hobbies; recheck now and then): `art-toys`, `balance-board`, `ballroom-dancing`, `begleri`, `breakdancing`, `bridge-card-game`, `busking`, `clothing-mending`, `coasteering`, `conservation-work`, `contra-dancing`, `gig-going`, `harmonica-tin-whistle`, `herping`, `kitesurfing`, `magnet-fishing`, `memory-palace`, `military-history`, `motorcycle-maintenance`, `national-park-bagging`, `pen-plotting`, `simon-tatham-puzzles`, `solo-card-games`, `swing-and-lindy-hop`, `tablescaping`, `treehouse-building`, `unicycling`, `ventriloquism`, `waterfall-hunting`, `world-heritage-site-visiting`, `yoga`.
+- **Videos** picked by either link pass were checked by title, channel and length, not watched.
 
 ## Safety tag
 - `#safety` marks hobbies with a real risk of serious injury, illness or death that a beginner has to guard against. Legal, ethical and trivial cautions do not count.
