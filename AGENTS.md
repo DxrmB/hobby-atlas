@@ -9,7 +9,7 @@ Local-first vanilla JS catalog (no build step, no bundler, no accounts). Runs ov
 make check     # Validate catalogs, build standalone HTML, run tests
 make validate  # python3 scripts/validate_catalog.py
 make build     # python3 scripts/build_standalone.py
-make test      # node --test tests/run_tests.mjs
+make test      # node --test tests/*.mjs
 make serve     # python3 -m http.server 8000
 ```
 

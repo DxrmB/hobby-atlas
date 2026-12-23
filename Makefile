@@ -19,7 +19,7 @@ build:
 	python3 scripts/build_standalone.py
 
 test: build
-	node --test tests/run_tests.mjs
+	node --test tests/*.mjs
 
 serve:
 	python3 -m http.server $(PORT)
