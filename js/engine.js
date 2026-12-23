@@ -851,3 +851,25 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
   }
   return filtered;
 }
+
+/**
+ * One shopping list for several hobbies. An item id shared between hobbies is the
+ * same purchase, so it counts once, at the highest price any of them gives it.
+ */
+export function buildShoppingList(hobbies, shopping) {
+  const rows = new Map();
+  const nothing = [];
+  for (const h of hobbies) {
+    const entries = shopping?.hobbies?.[h.id];
+    if (!entries) continue;
+    if (!entries.length) nothing.push(h);
+    for (const { item, eur } of entries) {
+      const row = rows.get(item) || { id: item, label: shopping.items?.[item] || item, eur: 0, hobbies: [] };
+      row.eur = Math.max(row.eur, Number(eur) || 0);
+      row.hobbies.push(h);
+      rows.set(item, row);
+    }
+  }
+  const items = [...rows.values()].sort((a, b) => b.hobbies.length - a.hobbies.length || a.label.localeCompare(b.label));
+  return { items, nothing, total: items.reduce((sum, r) => sum + r.eur, 0) };
+}

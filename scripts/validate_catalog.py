@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "hobbies.json"
 INTERESTS_DATA = ROOT / "data" / "interests.json"
 PAIRS_DATA = ROOT / "data" / "pairs.json"
+SHOPPING_DATA = ROOT / "data" / "shopping.json"
 ALLOWED_TAGS_FILE = ROOT / "scripts" / "allowed_tags.json"
 ICONS_JS = ROOT / "js" / "icons.js"
 OWN_ITEMS_FILE = ROOT / "data" / "own_items.json"
@@ -171,6 +172,65 @@ def validate_pairs(pairs, hobby_ids: set) -> list[str]:
                 errors.append(f"pairs {hid}: idea repeats another hobby's sentence")
             else:
                 seen_ideas.add(idea)
+    return errors
+
+def validate_shopping(shopping, hobbies: list) -> list[str]:
+    """data/shopping.json: {"items": {id: label}, "hobbies": {hobbyId: [{"item": id, "eur": price}]}}.
+
+    Every hobby has a list; it is empty exactly when startupEurMin is 0, and its
+    prices add up to about that figure (within 10%, or €2).
+    """
+    if not isinstance(shopping, dict) or set(shopping) != {"items", "hobbies"} \
+            or not all(isinstance(v, dict) for v in shopping.values()):
+        return ["data/shopping.json needs exactly the objects 'items' and 'hobbies'"]
+    errors = []
+    items, lists = shopping["items"], shopping["hobbies"]
+    labels = set()
+    for iid, label in items.items():
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", iid):
+            errors.append(f"shopping item {iid}: ID must be kebab-case")
+        if not isinstance(label, str) or not label.strip():
+            errors.append(f"shopping item {iid}: needs a label")
+        elif label in labels:
+            errors.append(f"shopping item {iid}: label '{label}' is used by another ID")
+        else:
+            labels.add(label)
+    starts = {h.get("id"): (h.get("costBreakdown") or {}).get("startupEurMin") for h in hobbies}
+    for hid in lists:
+        if hid not in starts:
+            errors.append(f"shopping {hid}: unknown hobby ID")
+    used = set()
+    for hid, start in starts.items():
+        entries = lists.get(hid)
+        if not isinstance(entries, list):
+            errors.append(f"shopping {hid}: needs a list (empty if nothing must be bought)")
+            continue
+        seen, total, bad = set(), 0, False
+        for entry in entries:
+            if not isinstance(entry, dict) or set(entry) != {"item", "eur"}:
+                errors.append(f"shopping {hid}: each entry needs exactly 'item' and 'eur'")
+                bad = True
+                continue
+            iid, eur = entry["item"], entry["eur"]
+            if not isinstance(iid, str) or iid not in items:
+                errors.append(f"shopping {hid}: unknown item {iid!r}")
+            elif iid in seen:
+                errors.append(f"shopping {hid}: item '{iid}' listed twice")
+            else:
+                seen.add(iid)
+            if type(eur) is not int or eur <= 0:
+                errors.append(f"shopping {hid}: eur must be a positive integer (got {eur!r})")
+                bad = True
+            else:
+                total += eur
+        used |= seen
+        if bad or type(start) is not int:
+            continue
+        if start == 0 and entries:
+            errors.append(f"shopping {hid}: startupEurMin is 0, so the list must be empty")
+        elif start and abs(total - start) > max(2, start * 0.1):
+            errors.append(f"shopping {hid}: items add up to €{total}, startupEurMin is €{start}")
+    errors.extend(f"shopping item {iid}: not used by any hobby" for iid in items if iid not in used)
     return errors
 
 def main():
@@ -481,6 +541,11 @@ def main():
         errors += validate_pairs(json.loads(PAIRS_DATA.read_text(encoding="utf-8")), id_set)
     else:
         errors.append("Missing data/pairs.json")
+
+    if SHOPPING_DATA.exists():
+        errors += validate_shopping(json.loads(SHOPPING_DATA.read_text(encoding="utf-8")), items)
+    else:
+        errors.append("Missing data/shopping.json")
 
     if errors:
         print("VALIDATION FAILED:")

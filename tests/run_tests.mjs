@@ -11,6 +11,7 @@ import {
   WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
   escapeHtml, safeUrl, SUBDOMAINS, trapTarget, restoreFocusKey,
 } from "../js/utils.js";
+import { buildShoppingList } from "../js/engine.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup, MAX_RECENT_PICKS,
@@ -2267,4 +2268,56 @@ test("Pairs well with: the validator rejects broken pairs", () => {
     "for case in bad: assert v(case, ids), case",
   ].join("\n");
   execFileSync("python3", ["-B", "-c", script], { cwd: ROOT });
+});
+
+test("starter shopping list counts shared items once, at the highest price, and escapes output", () => {
+  const h = (id, name, monthlyEurMax = 0, monthly = "€0") => ({
+    ...hobbies[0], id, name, costBreakdown: { monthly, monthlyEurMax },
+  });
+  const a = h("a", "Alpha <b>", 10, "€10 <i>");
+  const b = h("b", "Beta");
+  const c = h("c", "Gamma");
+  const shopping = {
+    items: { glasses: "Glasses <img>", saw: "Saw" },
+    hobbies: { a: [{ item: "glasses", eur: 3 }], b: [{ item: "glasses", eur: 6 }, { item: "saw", eur: 20 }], c: [] },
+  };
+  const list = buildShoppingList([a, b, c], shopping);
+  assert.equal(list.total, 26);
+  assert.deepEqual(list.items.map((r) => [r.id, r.eur, r.hobbies.map((x) => x.id)]), [["glasses", 6, ["a", "b"]], ["saw", 20, ["b"]]]);
+  assert.deepEqual(list.nothing.map((x) => x.id), ["c"]);
+
+  const box = { innerHTML: "" };
+  const state = { ...createDefaultState(), shortlisted: ["a", "b", "c"] };
+  renderBenchView(box, [a, b, c], state, "all", null, shopping);
+  assert.ok(box.innerHTML.includes("Glasses &lt;img&gt;"));
+  assert.ok(!box.innerHTML.includes("<img>") && !box.innerHTML.includes("<i>"));
+  assert.ok(box.innerHTML.includes("For Alpha &lt;b&gt;, Beta"));
+  assert.ok(box.innerHTML.includes("€26"));
+  assert.ok(box.innerHTML.includes("Nothing to buy for: Gamma"));
+  assert.ok(box.innerHTML.includes("Alpha &lt;b&gt;: €10 &lt;i&gt;"));
+
+  renderBenchView(box, [a], createDefaultState(), "all", null, shopping);
+  assert.ok(!box.innerHTML.includes("Starter shopping list"));
+});
+
+test("shopping data matches startup costs, and the validator rejects broken lists", () => {
+  const shopping = JSON.parse(fs.readFileSync(path.join(ROOT, "data/shopping.json"), "utf8"));
+  for (const h of hobbies) {
+    const start = h.costBreakdown.startupEurMin;
+    const sum = shopping.hobbies[h.id].reduce((n, e) => n + e.eur, 0);
+    assert.ok(Math.abs(sum - start) <= (start ? Math.max(2, start * 0.1) : 0), `${h.id}: €${sum} vs €${start}`);
+  }
+  const code = `
+import json, sys
+sys.path.insert(0, "scripts")
+from validate_catalog import validate_shopping
+hobbies = [{"id": "a", "costBreakdown": {"startupEurMin": 0}}, {"id": "b", "costBreakdown": {"startupEurMin": 20}}]
+bad = {"items": {"x": "X", "spare": "Spare"}, "hobbies": {"a": [{"item": "x", "eur": 1}], "b": [{"item": "y", "eur": 5}], "zz": []}}
+print(json.dumps(validate_shopping(bad, hobbies)))
+`;
+  const errors = JSON.parse(execFileSync("python3", ["-c", code], { cwd: ROOT, encoding: "utf8" })).join("\n");
+  for (const part of ["must be empty", "unknown item 'y'", "add up to €5", "zz: unknown hobby", "spare: not used"]) {
+    assert.ok(errors.includes(part), part);
+  }
+  assert.ok(fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8").includes("window.__SHOPPING_DATA__"));
 });

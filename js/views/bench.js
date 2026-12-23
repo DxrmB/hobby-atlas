@@ -3,7 +3,7 @@ import {
   LEARNING_CURVE_LABELS,
 } from "../utils.js";
 import { renderHobbyIconTile } from "../icons.js";
-import { getTopRecommendations } from "../engine.js";
+import { getTopRecommendations, buildShoppingList } from "../engine.js";
 
 function renderHeatmapHtml(sessions) {
   const minsByDate = new Map();
@@ -58,7 +58,41 @@ function renderActiveStackHtml(activeHobbies) {
     </section>`;
 }
 
-export function renderBenchView(container, allHobbies, state, sessionFilter = "all", interestsData = null) {
+function renderShoppingHtml(shortlisted, shopping) {
+  if (!shopping || !shortlisted.length) return "";
+  const { items, nothing, total } = buildShoppingList(shortlisted, shopping);
+  const names = (list) => escapeHtml(list.map((h) => h.name).join(", "));
+  const monthly = shortlisted.filter((h) => h.costBreakdown?.monthlyEurMax > 0);
+  const listHtml = items.length
+    ? `<div class="hairline-list">${items.map((r) => `
+        <div class="hairline-row shop-row">
+          <div class="hairline-main">
+            <span class="shop-label">${escapeHtml(r.label)}</span>
+            <span class="shop-for">For ${names(r.hobbies)}</span>
+          </div>
+          <span class="hairline-meta tabular">€${escapeHtml(r.eur)}</span>
+        </div>`).join("")}
+        <div class="hairline-row shop-row shop-total">
+          <span>Estimated total</span>
+          <span class="tabular">€${escapeHtml(total)}</span>
+        </div>
+      </div>`
+    : "";
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head">
+        <h2>Starter shopping list</h2>
+        <span class="bench-note">For your shortlist · prices are rough estimates</span>
+      </div>
+      ${listHtml}
+      ${nothing.length ? `<p class="shop-note">Nothing to buy for: ${names(nothing)}</p>` : ""}
+      ${monthly.length ? `
+        <p class="shop-note">Ongoing monthly costs, not in the total:</p>
+        <ul class="shop-note">${monthly.map((h) => `<li>${escapeHtml(h.name)}: ${escapeHtml(h.costBreakdown.monthly)}</li>`).join("")}</ul>` : ""}
+    </section>`;
+}
+
+export function renderBenchView(container, allHobbies, state, sessionFilter = "all", interestsData = null, shopping = null) {
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
   const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
   const shortlisted = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
@@ -175,6 +209,8 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
         <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
         ${renderRows(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore.")}
       </section>
+
+      ${renderShoppingHtml(shortlisted, shopping)}
 
       <section class="bench-section">
         <div class="hairline-group-head">

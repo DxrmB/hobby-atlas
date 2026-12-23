@@ -28,6 +28,7 @@ let baseHobbies = [];
 let ownItems = [];
 let interestsData = null;
 let pairsData = {};
+let shoppingData = null;
 let interestsLoading = false;
 let interestFilters = createInterestFilters();
 let interestsFiltersOpen = false;
@@ -751,7 +752,7 @@ function renderAll() {
   } else if (activeView === "quiz") {
     renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state, quizUi);
   } else if (activeView === "bench") {
-    renderBenchView(document.getElementById("bench-root"), catalog, state, benchSessionFilter, intDoc);
+    renderBenchView(document.getElementById("bench-root"), catalog, state, benchSessionFilter, intDoc, shoppingData);
   } else if (activeView === "interests") {
     const intRoot = document.getElementById("interests-root");
     if (!interestsData) ensureInterestsLoaded();
@@ -1783,6 +1784,14 @@ async function init() {
     interestsData = window.__INTERESTS_DATA__;
   } else {
     ensureInterestsLoaded();
+  }
+  if (window.__SHOPPING_DATA__) shoppingData = window.__SHOPPING_DATA__;
+  else {
+    // Optional extra: My Bench without it just has no shopping list.
+    try {
+      const res = await fetch("./data/shopping.json");
+      if (res.ok) shoppingData = await res.json();
+    } catch {}
   }
   if (window.__PAIRS_DATA__) pairsData = window.__PAIRS_DATA__;
   else {
