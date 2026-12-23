@@ -8912,7 +8912,7 @@
     "firstTenMinutes": [
       "Open opentopomap.org and study the contour lines around a local hill you know.",
       "Identify the steepest slope (tightest lines) and a valley stream.",
-      "Optionally grab a €10 baseplate compass to practice taking a 3-step bearing."
+      "Grab a basic baseplate compass (about €10) and practise taking a 3-step bearing."
     ],
     "resources": [
       {
@@ -8957,13 +8957,13 @@
       "knot-tying"
     ],
     "costBreakdown": {
-      "startup": "€0–12",
+      "startup": "€10–20",
       "monthly": "€0",
-      "startupEurMin": 0,
-      "startupEurMax": 12,
+      "startupEurMin": 10,
+      "startupEurMax": 20,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "OpenTopoMap is free; a baseplate compass costs ~€10."
+      "note": "OpenTopoMap is free; a basic baseplate compass costs about €10–20."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -22619,9 +22619,9 @@
       "game-night-hosting"
     ],
     "costBreakdown": {
-      "startup": "€160–240",
+      "startup": "€200–240",
       "monthly": "€0–2",
-      "startupEurMin": 160,
+      "startupEurMin": 200,
       "startupEurMax": 240,
       "monthlyEurMin": 0,
       "monthlyEurMax": 2,
@@ -26551,7 +26551,7 @@
       "startupEurMax": 0,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Tracking lunar eclipses and projecting solar shadows with cardboard is free; ISO 12312-2 eclipse glasses cost only €2–5 when a partial solar event nears."
+      "note": "Tracking lunar eclipses and projecting solar shadows with cardboard is free; ISO 12312-2 eclipse glasses cost only about €5–10 when a partial solar event nears."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -31594,7 +31594,7 @@
     "icon": "flame",
     "setting": "outdoors",
     "social": "either",
-    "cost": "high",
+    "cost": "moderate",
     "setup": "heavy",
     "session": "full-day",
     "learningCurve": "moderate",
@@ -31649,9 +31649,9 @@
       "spice-blending"
     ],
     "costBreakdown": {
-      "startup": "€220–400",
+      "startup": "€140–400",
       "monthly": "€25–60",
-      "startupEurMin": 220,
+      "startupEurMin": 140,
       "startupEurMax": 400,
       "monthlyEurMin": 25,
       "monthlyEurMax": 60,
@@ -31662,7 +31662,7 @@
         "Pellet-smoker Wi-Fi towers and branded BBQ sauce gift boxes"
       ],
       "starter": [
-        "Used 57cm kettle grill + chimney starter + instant-read thermometer"
+        "New 47cm or used 57cm kettle grill + chimney starter + instant-read thermometer"
       ],
       "upgrade": [
         "Leave-in dual probe + dedicated bullet/offset smoker + butcher paper roll"
@@ -44649,9 +44649,9 @@
       "scale-models-gunpla"
     ],
     "costBreakdown": {
-      "startup": "€80–120",
+      "startup": "€85–120",
       "monthly": "€15–40",
-      "startupEurMin": 80,
+      "startupEurMin": 85,
       "startupEurMax": 120,
       "monthlyEurMin": 15,
       "monthlyEurMax": 40,
@@ -45653,9 +45653,9 @@
       "archery"
     ],
     "costBreakdown": {
-      "startup": "€250–450+",
+      "startup": "€198–450+",
       "monthly": "€0–20",
-      "startupEurMin": 250,
+      "startupEurMin": 198,
       "startupEurMax": 450,
       "monthlyEurMin": 0,
       "monthlyEurMax": 20,
@@ -49663,13 +49663,13 @@
       "polymer-clay"
     ],
     "costBreakdown": {
-      "startup": "€65–95",
+      "startup": "€77–95",
       "monthly": "€15–30",
-      "startupEurMin": 65,
+      "startupEurMin": 77,
       "startupEurMax": 95,
       "monthlyEurMin": 15,
       "monthlyEurMax": 30,
-      "note": "Do NOT skip safety gear (~€25 for proper VOC respirator + nitrile gloves) when budgeting your starter kit."
+      "note": "Do NOT skip safety gear when budgeting your starter kit: a proper vapour respirator and nitrile gloves come to about €45."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -49952,7 +49952,7 @@
     "icon": "footprints",
     "setting": "indoors",
     "social": "solo",
-    "cost": "high",
+    "cost": "moderate",
     "setup": "heavy",
     "session": "half-day",
     "learningCurve": "steep",
@@ -50018,13 +50018,13 @@
       "clothing-mending"
     ],
     "costBreakdown": {
-      "startup": "€280–400",
+      "startup": "€95–400",
       "monthly": "€20–45",
-      "startupEurMin": 280,
+      "startupEurMin": 95,
       "startupEurMax": 400,
       "monthlyEurMin": 20,
       "monthlyEurMax": 45,
-      "note": "Good shoe lasts, leather hides, barge/contact cement, and Vibram rubber sheets set a steep entry bar—sandal kits cut costs."
+      "note": "A ready-cut moccasin kit is about €95. Shoe lasts, leather hides, contact cement and rubber soles push a fuller setup towards €400."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -51020,20 +51020,20 @@
       "typography-type-design"
     ],
     "costBreakdown": {
-      "startup": "€480–650",
+      "startup": "€180–650",
       "monthly": "€15–35",
-      "startupEurMin": 480,
+      "startupEurMin": 180,
       "startupEurMax": 650,
       "monthlyEurMin": 15,
       "monthlyEurMax": 35,
-      "note": "Budget makerspaces or print shops let you buy printed transfers for €2 before spending €500+ on dedicated printer + press."
+      "note": "Print shops sell ready-printed transfers for about €2.50, so try those before spending €400 or more on your own printer and press."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Giant wide-format commercial presses and auto-feed tumbler ovens"
       ],
       "starter": [
-        "Order printed sublimation transfers online + thrift heat press—or dedicated new EcoTank converted to sub ink, mug/flat press, heat tape, and butcher paper"
+        "Order printed sublimation transfers online + small heat press—or dedicated new EcoTank converted to sub ink, mug/flat press, heat tape, and butcher paper"
       ],
       "upgrade": [
         "Custom ICC color profile calibration, silicone wrap mats, and ceramic/slate photo blanks"
@@ -52340,9 +52340,9 @@
       "timber-framing"
     ],
     "costBreakdown": {
-      "startup": "€900–2,000+",
+      "startup": "€910–2,000+",
       "monthly": "€50–150",
-      "startupEurMin": 900,
+      "startupEurMin": 910,
       "startupEurMax": 2000,
       "monthlyEurMin": 50,
       "monthlyEurMax": 150,
@@ -55410,20 +55410,20 @@
       "synth-diy"
     ],
     "costBreakdown": {
-      "startup": "€80–150",
+      "startup": "€40–150",
       "monthly": "€10–25",
-      "startupEurMin": 80,
+      "startupEurMin": 40,
       "startupEurMax": 150,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
-      "note": "A solid starter ukulele or cigar-box guitar kit plus glue, clamps, and fret-dressing files hits the €100–140 sweet spot."
+      "note": "A first ukulele kit with glue, clamps and sandpaper comes to about €40. Better kits (€60–100) and fret-dressing files push it towards €150."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Side-bending irons and acoustic guitars from scratch — build a kit uke or cigar-box guitar first"
       ],
       "starter": [
-        "Pre-cut ukulele or CBG kit, wood glue, rubber bands/clamps, sandpaper, and dust mask (~€120)"
+        "Pre-cut ukulele or CBG kit, wood glue, rubber bands/clamps, sandpaper, and dust mask (~€40–120)"
       ],
       "upgrade": [
         "Nut slotting files, fret crowning file, notched straightedge, and scraper blades"
@@ -55617,9 +55617,9 @@
       "leathercraft"
     ],
     "costBreakdown": {
-      "startup": "€100–160",
+      "startup": "€118–160",
       "monthly": "€15–30",
-      "startupEurMin": 100,
+      "startupEurMin": 118,
       "startupEurMax": 160,
       "monthlyEurMin": 15,
       "monthlyEurMax": 30,
@@ -56386,9 +56386,9 @@
       "metal-casting"
     ],
     "costBreakdown": {
-      "startup": "€650–1,200+",
+      "startup": "€760–1,200+",
       "monthly": "€25–60",
-      "startupEurMin": 650,
+      "startupEurMin": 760,
       "startupEurMax": 1200,
       "monthlyEurMin": 25,
       "monthlyEurMax": 60,
@@ -56856,13 +56856,13 @@
       "cloud-spotting"
     ],
     "costBreakdown": {
-      "startup": "€150–200",
+      "startup": "€210–350",
       "monthly": "€0",
-      "startupEurMin": 150,
-      "startupEurMax": 200,
+      "startupEurMin": 210,
+      "startupEurMax": 350,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Reflects buying a DF65 race yacht; club open mornings often lend spare boats to try first."
+      "note": "A ready-to-sail yacht about 65 cm long is roughly €210, and the DragonForce 65 racing class about €300. Clubs often lend spare boats on open mornings, so try one first."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -57426,13 +57426,13 @@
       "3d-printing"
     ],
     "costBreakdown": {
-      "startup": "€100–200",
+      "startup": "€107–200",
       "monthly": "€0–5",
-      "startupEurMin": 100,
+      "startupEurMin": 107,
       "startupEurMax": 200,
       "monthlyEurMin": 0,
       "monthlyEurMax": 5,
-      "note": "A modern Pi 4/5 kit with PSU, microSD, case, and one specialty HAT (e-ink screen or camera module) lands around €120–190."
+      "note": "A Pi 4 with power supply, microSD card and jumper wires is about €107. A Pi 5 with a case and an add-on such as an e-ink screen or camera is nearer €150–200."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -64543,20 +64543,20 @@
       "charcuterie-curing"
     ],
     "costBreakdown": {
-      "startup": "€40–100+",
+      "startup": "€115–200+",
       "monthly": "€15–40",
-      "startupEurMin": 40,
-      "startupEurMax": 100,
+      "startupEurMin": 115,
+      "startupEurMax": 200,
       "monthlyEurMin": 15,
       "monthlyEurMax": 40,
-      "note": "Start with hunter education, licensing, blaze orange, and mentorship before purchasing costly rifles, bows, or optics."
+      "note": "Start with hunter education, licensing, blaze orange, and mentorship before purchasing costly rifles, bows, or optics. In Ireland, gun club insurance is about €60 a year and a training certificate €40 for three years, before any club fee."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "€1,000+ camo wardrobes and rangefinders — scent awareness, wind direction, and quiet sitting beat fancy patterns"
       ],
       "starter": [
-        "Safety course, tags/license, orange vest/hat, sharp field knife, and borrowed binoculars (€45–90)"
+        "Safety course, tags/license, orange vest/hat, sharp field knife, and borrowed binoculars (about €115, plus club fees)"
       ],
       "upgrade": [
         "Reliable 8×42 optics, dedicated firearm/bow with safe locking storage, vacuum sealer, and meat grinder"
@@ -68785,10 +68785,10 @@
       "terrarium-jar"
     ],
     "costBreakdown": {
-      "startup": "€200–380",
+      "startup": "€350–450",
       "monthly": "€12–30",
-      "startupEurMin": 200,
-      "startupEurMax": 380,
+      "startupEurMin": 350,
+      "startupEurMax": 450,
       "monthlyEurMin": 12,
       "monthlyEurMax": 30,
       "note": "Proper adult enclosures, dimming thermostats, and linear UVB lights cost more than the animal — get the habitat right *first*."
@@ -68798,7 +68798,7 @@
         "Electric heat rocks (serious burn hazard!) and unregulated cheap stick-on thermometers"
       ],
       "starter": [
-        "Front-opening tank, overhead heat + thermostat, linear UVB bar, 3 hides, IR temp gun, and digital probes (€230+)"
+        "Front-opening tank, overhead heat + thermostat, linear UVB bar, 3 hides, IR temp gun, and digital probes (€350+)"
       ],
       "upgrade": [
         "Bioactive planted substrate with isopod/springtail cleanup crew and automated misting controller"
@@ -71651,20 +71651,20 @@
       "graffiti-art"
     ],
     "costBreakdown": {
-      "startup": "€110–150",
+      "startup": "€125–150",
       "monthly": "€10–25",
-      "startupEurMin": 110,
+      "startupEurMin": 125,
       "startupEurMax": 150,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
-      "note": "Entry compressor + dual-action brush kit (~€95) plus a proper respirator and DIY/tabletop spray booth (~€35–50)."
+      "note": "Entry compressor + dual-action brush kit (~€65–95), a proper respirator (~€40) and a DIY or tabletop spray booth for ventilation."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Multi-airbrush manifolds or expensive siphon-feed sets before mastering a 0.3 mm gravity-feed brush"
       ],
       "starter": [
-        "Quiet tank compressor + 0.3 mm gravity-feed airbrush, VOC/P100 respirator, and cleaning pot (~€130)"
+        "Quiet tank compressor + 0.3 mm gravity-feed airbrush, VOC/P100 respirator, and cleaning pot (~€125)"
       ],
       "upgrade": [
         "Precision Japanese airbrush (Iwata/Harder & Steenbeck), vented LED spray booth, and quick-disconnect hose"
@@ -74157,9 +74157,9 @@
       "calligraphy-handlettering"
     ],
     "costBreakdown": {
-      "startup": "€70–100",
+      "startup": "€75–100",
       "monthly": "€10–25",
-      "startupEurMin": 70,
+      "startupEurMin": 75,
       "startupEurMax": 100,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
@@ -74170,7 +74170,7 @@
         "20-can artist packs before locking letter fundamentals in a blackbook"
       ],
       "starter": [
-        "A4 marker blackbook, alcohol/acrylic markers, VOC respirator, and 3–4 cans + caps for a legal board (~€70)"
+        "A4 marker blackbook, alcohol/acrylic markers, VOC respirator, and 3–4 cans + caps for a legal board (~€75)"
       ],
       "upgrade": [
         "Low-pressure artist cans (Montana/Loop), full cap assortment, reusable half-mask respirator, and plywood practice sheet"
@@ -74685,20 +74685,20 @@
       "scrapbooking"
     ],
     "costBreakdown": {
-      "startup": "€75–125",
+      "startup": "€112–150",
       "monthly": "€15–35",
-      "startupEurMin": 75,
-      "startupEurMax": 125,
+      "startupEurMin": 112,
+      "startupEurMax": 150,
       "monthlyEurMin": 15,
       "monthlyEurMax": 35,
-      "note": "Instax Mini film runs ~€0.80–1.00/shot and develops reliably; Polaroid film runs higher (~€2/shot) with dreamy vintage colours."
+      "note": "Instax Mini film runs about €1.10/shot and develops reliably; Polaroid film runs higher (~€2/shot) with dreamy vintage colours."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Vintage folding SX-70 restorations or giant wide packs before shooting 20 frames cleanly"
       ],
       "starter": [
-        "Instax Mini 12 / SQ1 or used Polaroid Now + 2 film packs (~€95)"
+        "Instax Mini 12 / SQ1 or used Polaroid Now + 2 film packs (~€115–150)"
       ],
       "upgrade": [
         "Manual-control Instax Mini 99 / Polaroid I-2, ND filters, and archival album sleeves"
@@ -82255,20 +82255,20 @@
       "lap-steel-guitar"
     ],
     "costBreakdown": {
-      "startup": "€280–550",
+      "startup": "€179–550",
       "monthly": "€0–10",
-      "startupEurMin": 280,
+      "startupEurMin": 179,
       "startupEurMax": 550,
       "monthlyEurMin": 0,
       "monthlyEurMax": 10,
-      "note": "Reliable starter banjos (Gold Tone AC-1 / Deering Goodtime) hold great resale value; strings cost ~€8 every few months."
+      "note": "A budget banjo (e.g. Harley Benton, about €150) is enough to start. A Gold Tone AC-1 or Deering Goodtime costs more but holds its resale value. Strings cost ~€8 every few months."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Heavy pro maple resonators (€1,500+) and cheap toy banjos that cannot hold tune"
       ],
       "starter": [
-        "Used/new Gold Tone AC-1 or Deering Goodtime, tuner, strap, and picks (~€300–500)"
+        "Entry banjo, tuner, strap, and picks (~€180), or a used/new Gold Tone AC-1 or Deering Goodtime (~€300–550)"
       ],
       "upgrade": [
         "Tone-ring resonator banjo, fitted hard case, railroad spikes, and mute for quiet practice"
@@ -82719,20 +82719,20 @@
       "bagpipes"
     ],
     "costBreakdown": {
-      "startup": "€140–220",
+      "startup": "€89–220",
       "monthly": "€0",
-      "startupEurMin": 140,
+      "startupEurMin": 89,
       "startupEurMax": 220,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Avoid €40 tourist souvenirs with glued-on painted skins; tunable starter drums start around €150 (Hedwitschak's CoreLine is a mid-to-high-range drum, listed around €403 incl. tax on bodhran-info.de)."
+      "note": "Avoid €40 tourist souvenirs with glued-on painted skins; a tunable 14-inch starter drum with beater is about €90. Hedwitschak's CoreLine is a mid-to-high-range step up, around €400."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Non-tunable souvenir drums painted with shamrocks—they warp in changing weather"
       ],
       "starter": [
-        "14\" tunable beginner bodhrán + medium tipper (~€150–190)"
+        "14\" tunable beginner bodhrán + medium tipper (~€90–190)"
       ],
       "upgrade": [
         "Custom maker drum (e.g., Hedwitschak / O'Kane), hot-rod tippers, and fitted bag"
@@ -83392,20 +83392,20 @@
       "bodhran"
     ],
     "costBreakdown": {
-      "startup": "€130–200",
+      "startup": "€69–200",
       "monthly": "€0",
-      "startupEurMin": 130,
+      "startupEurMin": 69,
       "startupEurMax": 200,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Well-built birch cajóns from Meinl or Schlagwerk run €130–200 and require zero consumables or tuning upkeep."
+      "note": "A basic snare cajón starts around €70; well-built birch ones from Meinl or Schlagwerk run €130–200. Neither needs consumables or tuning."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Foot pedals or add-on woodblock stacks before locking down clean two-hand grooves"
       ],
       "starter": [
-        "Solid birch snare cajón (~€140–185) + bare hands"
+        "Solid snare cajón (~€70–185) + bare hands"
       ],
       "upgrade": [
         "Dual-surface pro cajón, soft padded gig bag, shaker/foot tambourine, and nylon brushes"
@@ -84589,7 +84589,7 @@
     "icon": "disc",
     "setting": "indoors",
     "social": "either",
-    "cost": "high",
+    "cost": "moderate",
     "setup": "prep",
     "session": "block",
     "learningCurve": "moderate",
@@ -84661,20 +84661,20 @@
       "synth-sound-design"
     ],
     "costBreakdown": {
-      "startup": "€250–360",
+      "startup": "€148–360",
       "monthly": "€10–25",
-      "startupEurMin": 250,
+      "startupEurMin": 148,
       "startupEurMax": 360,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
-      "note": "Start free in Mixxx, then graduate to a DDJ-FLX4/Inpulse 500 (~€250–300) + headphones; spend modestly buying DRM-free tracks on Bandcamp."
+      "note": "Start free in Mixxx, then buy a beginner controller (Hercules Inpulse 200, about €110) and headphones; a DDJ-FLX4 or Inpulse 500 (~€250–300) is the step up. Spend modestly on DRM-free tracks from Bandcamp."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "4-deck club CDJ setups or PA subwoofers before recording clean 30-minute bedroom mixes"
       ],
       "starter": [
-        "2-channel controller (e.g., DDJ-FLX4), wired headphones, and free Rekordbox/Mixxx (~€300)"
+        "2-channel controller (e.g., Hercules Inpulse 200), wired headphones, and free Mixxx or the bundled software (~€150)"
       ],
       "upgrade": [
         "Nearfield desk monitors, swappable DJ headphones, and paid Bandcamp crate building"
@@ -85448,20 +85448,20 @@
       "saxophone"
     ],
     "costBreakdown": {
-      "startup": "€300–700",
+      "startup": "€159–700",
       "monthly": "€0–15",
-      "startupEurMin": 300,
+      "startupEurMin": 159,
       "startupEurMax": 700,
       "monthlyEurMin": 0,
       "monthlyEurMax": 15,
-      "note": "Reliable student flutes (Yamaha YFL-222/used YFL-211) cost €300–650; shops also rent them for ~€30–40/mo if unsure."
+      "note": "A shop-brand student flute such as Thomann's is about €160. A used Yamaha YFL-211 or new YFL-222 (€300–650) holds up and resells better. Shops also rent for ~€30–40/mo if you are unsure."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "€90 shiny colored Amazon flutes—bent keys and leaking pads make notes impossible to play"
       ],
       "starter": [
-        "Reputable used/new Yamaha/Trevor James closed-hole student flute + cleaning rod (~€350–650)"
+        "Closed-hole student flute (shop brand, or used/new Yamaha or Trevor James) + cleaning rod (~€160–650)"
       ],
       "upgrade": [
         "Open-hole solid-silver headjoint flute, peg stand, and annual technician COA check"
@@ -87312,7 +87312,7 @@
     "icon": "guitar",
     "setting": "indoors",
     "social": "solo",
-    "cost": "high",
+    "cost": "moderate",
     "setup": "quick",
     "session": "short",
     "learningCurve": "moderate",
@@ -87376,20 +87376,20 @@
       "live-looping"
     ],
     "costBreakdown": {
-      "startup": "€220–360",
+      "startup": "€149–360",
       "monthly": "€0–8",
-      "startupEurMin": 220,
+      "startupEurMin": 149,
       "startupEurMax": 360,
       "monthlyEurMin": 0,
       "monthlyEurMax": 8,
-      "note": "Budget lap steels (Recording King/Harley Benton ~€140–220) plus a solid stainless tone bar (€25) and mini amp (€60–100) get you gliding cleanly."
+      "note": "Budget lap steels start around €90 (Harley Benton); Recording King and better ones run €150–220. Add a stainless tone bar and a mini amp (from about €45) to get gliding cleanly."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Full multi-pedal steel rigs (€2,000+) before mastering clean bar intonation on 6 strings"
       ],
       "starter": [
-        "6-string entry lap steel, chrome bullet bar, thumb/finger picks, and mini amp (~€250)"
+        "6-string entry lap steel, chrome bullet bar, thumb/finger picks, and mini amp (~€150–250)"
       ],
       "upgrade": [
         "Gretsch Electromatic lap steel, volume pedal (for crying swells!), and lush reverb pedal"
@@ -87616,20 +87616,20 @@
       "home-recording"
     ],
     "costBreakdown": {
-      "startup": "€120–240",
+      "startup": "€84–240",
       "monthly": "€0",
-      "startupEurMin": 120,
+      "startupEurMin": 84,
       "startupEurMax": 240,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Start free with mobile apps, then buy a rock-solid single-track pedal (TC Ditto ~€90–110 or Boss RC-5 ~€160–190) plus patch cables."
+      "note": "Start free with mobile apps, then buy a rock-solid single-track pedal (TC Ditto ~€65–100 or Boss RC-5 ~€160–190) plus patch cables."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "5-track pro tabletop Boss RC-505 (€500+) until you build dynamic songs inside one simple loop track"
       ],
       "starter": [
-        "Single-switch looper pedal (Ditto/Boss RC-1/RC-5) + instrument cable + power supply (~€150)"
+        "Single-switch looper pedal (Ditto/Boss RC-1/RC-5) + instrument cable + power supply (~€85–180)"
       ],
       "upgrade": [
         "Multi-track vocal/guitar looper (Boss RC-500/RC-600), dynamic mic, and compact PA/mixer"
@@ -87814,9 +87814,9 @@
       "bodhran"
     ],
     "costBreakdown": {
-      "startup": "€280–480",
+      "startup": "€174–480",
       "monthly": "€0–8",
-      "startupEurMin": 280,
+      "startupEurMin": 174,
       "startupEurMax": 480,
       "monthlyEurMin": 0,
       "monthlyEurMax": 8,
@@ -87827,7 +87827,7 @@
         "Ornate F-style scroll bodies under €400—you pay for wood carving instead of playable tone"
       ],
       "starter": [
-        "Properly set up A-style mandolin (e.g., Loar/Kentucky/Ibanez), thick pick, tuner (~€320–450)"
+        "Properly set up A-style mandolin (e.g., Ortega/Ibanez/Kentucky), thick pick, tuner (~€175–450)"
       ],
       "upgrade": [
         "Eastman solid-carved mandolin, hardshell case, and fitted armrest"
@@ -87992,7 +87992,7 @@
     "icon": "circuit-board",
     "setting": "indoors",
     "social": "solo",
-    "cost": "high",
+    "cost": "moderate",
     "setup": "prep",
     "session": "block",
     "learningCurve": "steep",
@@ -88055,20 +88055,20 @@
       "live-looping"
     ],
     "costBreakdown": {
-      "startup": "€190–350",
+      "startup": "€148–350",
       "monthly": "€0–40",
-      "startupEurMin": 190,
+      "startupEurMin": 148,
       "startupEurMax": 350,
       "monthlyEurMin": 0,
       "monthlyEurMax": 40,
-      "note": "Start smart with a self-contained semi-modular desktop unit (€180–300) instead of jumping straight into a €1,000+ empty Eurorack skiff."
+      "note": "Start smart with a self-contained semi-modular desktop unit (€140–300) instead of jumping straight into a €1,000+ empty Eurorack skiff."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Empty 104HP Eurorack cases bought module-by-module before knowing which workflow you love"
       ],
       "starter": [
-        "Semi-modular desktop synth (e.g., Neutron/Crave/0-Coast) + 10 patch cables (~€220)"
+        "Semi-modular desktop synth (e.g., Neutron/Crave/0-Coast) + 10 patch cables (~€150–220)"
       ],
       "upgrade": [
         "Powered 6U/84HP skiff case, dedicated mixer/VCA/utilities, sequencer, and reverb FX"
@@ -91230,20 +91230,20 @@
       "contra-dancing"
     ],
     "costBreakdown": {
-      "startup": "€300–480",
+      "startup": "€200–480",
       "monthly": "€0–15",
-      "startupEurMin": 300,
+      "startupEurMin": 200,
       "startupEurMax": 480,
       "monthlyEurMin": 0,
       "monthlyEurMax": 15,
-      "note": "Reliable luthier-adjusted starter outfits (Yamaha V5 / Eastman VL80) run €320–480; strings cost ~€25–40 once a year."
+      "note": "A Stentor student violin with case and bow is about €180; luthier-adjusted outfits (Yamaha V5 / Eastman VL80) run €320–480. Strings cost ~€25–40 once a year."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "€59 factory painted Amazon violins—they literally cannot hold tune or produce clean overtones"
       ],
       "starter": [
-        "Vetted Yamaha/Eastman student violin outfit, shoulder rest, rosin, tuner (~€380–450)"
+        "Student violin outfit (e.g., Stentor, or Yamaha/Eastman if you can spend more), shoulder rest, rosin, tuner (~€200–450)"
       ],
       "upgrade": [
         "Carved solid-spruce intermediate violin, carbon/pernambuco bow, practice mute, and weekly coach"
@@ -99153,13 +99153,13 @@
       "cloud-spotting"
     ],
     "costBreakdown": {
-      "startup": "€300–500",
+      "startup": "€220–500",
       "monthly": "€50–150",
-      "startupEurMin": 300,
+      "startupEurMin": 220,
       "startupEurMax": 500,
       "monthlyEurMin": 50,
       "monthlyEurMax": 150,
-      "note": "Start with a tandem flight (~€100–160) or Day-1 training hill lesson; full certification + used kit costs much more later."
+      "note": "Start with a tandem flight (about €220) or Day-1 training hill lesson; full certification + used kit costs much more later."
     },
     "gearTiers": {
       "skipOrBorrow": [
