@@ -1406,7 +1406,7 @@ function setLogRating(value) {
 function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null) {
   const h = getHobbyById(hobbyId);
   if (!h && !existingSession) return;
-  document.getElementById("log-modal-title").textContent = existingSession ? "Edit" : "I did this";
+  document.getElementById("log-modal-title").textContent = existingSession ? "Edit" : "I did it";
   document.getElementById("log-edit-id").value = existingSession ? existingSession.id : "";
   document.getElementById("log-hobby-id").value = existingSession ? existingSession.hobbyId : h.id;
   document.getElementById("log-hobby-name").textContent = h ? h.name : (existingSession?.hobbyId || "");
@@ -2494,11 +2494,11 @@ function wireEvents() {
         if (rating > 0) s.ratings[hobbyId] = rating;
       }, { toast: "Updated" });
     } else {
-      mutateState(`Log session for ${h ? h.name : hobbyId}`, (s) => {
+      mutateState(`note that you did ${h ? h.name : hobbyId}`, (s) => {
         s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, rating, note });
         if (!s.tried.includes(hobbyId)) s.tried.push(hobbyId);
         if (rating > 0) s.ratings[hobbyId] = rating;
-      }, { toast: `Logged ${minutes}m session` });
+      }, { toast: `Noted: you did ${h ? h.name : hobbyId}` });
     }
     document.getElementById("log-edit-id").value = "";
     document.getElementById("log-modal").close();

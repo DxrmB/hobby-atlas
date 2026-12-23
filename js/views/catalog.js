@@ -167,7 +167,7 @@ export function renderCardHtml(item, state, showStartup = false) {
             ${matchBadge}
             <div class="card-actions">
               <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare ${escapeHtml(h.name)}" aria-pressed="${isCompared}">⇄</button>
-              <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
+              <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="I’ve tried this before" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
               <button class="icon-btn dismiss" data-action="dismiss" title="Not for me: hide it" aria-label="Hide ${escapeHtml(h.name)}">✕</button>
             </div>
             <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="${isStarred ? "Saved. Press to remove" : "Save"}" aria-label="Save ${escapeHtml(h.name)}" aria-pressed="${isStarred}">${isStarred ? "★" : "☆"}</button>
@@ -259,7 +259,7 @@ export function renderListHtml(items, state, showStartup = false) {
         <div class="list-col-actions card-actions">
           <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare ${escapeHtml(h.name)}" aria-pressed="${isCompared}">⇄</button>
           <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="${isStarred ? "Saved. Press to remove" : "Save"}" aria-label="Save ${escapeHtml(h.name)}" aria-pressed="${isStarred}">${isStarred ? "★" : "☆"}</button>
-          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
+          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="I’ve tried this before" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
           <button class="icon-btn dismiss" data-action="dismiss" title="Not for me: hide it" aria-label="Hide ${escapeHtml(h.name)}">✕</button>
         </div>
       </article>`;
@@ -549,7 +549,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
   const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} ${n === 1 ? "star" : "stars"}" aria-pressed="${n === rating}">★</button>`).join("");
   const sessionHistoryHtml = sessions.length
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${s.note ? ` — ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
-    : `<span style="font-size:0.8rem;color:var(--muted)">Nothing noted yet.</span>`;
+    : `<span style="font-size:0.8rem;color:var(--muted)">${isTried ? "You’ve tried it. No dates noted." : "Nothing noted yet."}</span>`;
 
   const ageLegalHtml = hobby.ageLegal
     ? `<div class="age-legal-note"><span class="badge badge-legal">${escapeHtml(formatAgeLegalBadge(hobby.ageLegal))}</span><p>${escapeHtml(hobby.ageLegal.note)}</p></div>`
@@ -592,7 +592,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <textarea id="drawer-note-input" aria-label="Personal note" rows="3" placeholder="Write a quick personal note (thoughts, local spots, links, observations)...">${escapeHtml(note)}</textarea>
     </div>
     <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Times you did it (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ I did this</button></div>
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Times you did it (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ I did it today</button></div>
       ${sessionHistoryHtml}
     </div>
     ${pairsHtml ? `<div class="drawer-section"><h3>Pairs well with</h3>${pairsHtml}</div>` : ""}
@@ -613,7 +613,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
     <div class="drawer-footer-more-wrap">
       <button type="button" class="btn btn-sm drawer-footer-more-btn" data-drawer-more-toggle="1" aria-expanded="false" aria-controls="drawer-footer-menu" aria-label="More actions">⋯</button>
       <div id="drawer-footer-menu" class="drawer-footer-secondary" role="group" aria-label="More hobby actions">
-        <button type="button" class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
+        <button type="button" class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried" aria-pressed="${isTried}">${isTried ? "✓ Tried before" : "I’ve tried it before"}</button>
         <button type="button" class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
         <button type="button" class="btn btn-sm ${isDismissed ? "" : "btn-danger"} drawer-footer-dismiss" data-drawer-action="dismiss">${isDismissed ? "Restore" : "✕ Not for me"}</button>
       </div>

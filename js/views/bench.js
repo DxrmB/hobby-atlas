@@ -281,7 +281,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
           </div>
           <div class="hairline-right">
             ${meta.length ? `<span class="hairline-meta tabular">${escapeHtml(meta.join(" · "))}</span>` : ""}
-            <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="I did this: ${escapeHtml(h.name)}">I did this</button>
+            <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="I did it today: ${escapeHtml(h.name)}">I did it today</button>
           </div>
         </div>`;
     }).join("")}</div>`;

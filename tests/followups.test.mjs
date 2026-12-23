@@ -109,3 +109,32 @@ test("Share my list stays when every saved hobby is one you are doing", () => {
   assert.ok(!out.includes("Saved hobbies"));
   assert.ok(out.includes("data-share-list"));
 });
+
+test("the undated tick and the dated note are labelled so they cannot be mixed up", async () => {
+  const { renderDetailDrawer } = await import("../js/views/catalog.js");
+  const page = (state) => {
+    const parts = {};
+    const before = globalThis.document;
+    globalThis.document = { getElementById: (id) => (parts[id] ||= { innerHTML: "" }) };
+    try {
+      renderDetailDrawer(hobbies.find((h) => h.id === "lichess"), hobbies, state);
+    } finally {
+      globalThis.document = before;
+    }
+    return parts["drawer-body"].innerHTML + parts["drawer-footer"].innerHTML;
+  };
+  const state = createDefaultState();
+  const fresh = page(state);
+  assert.ok(fresh.includes("I’ve tried it before") && fresh.includes("+ I did it today"));
+  assert.ok(!fresh.includes("Mark Tried") && !fresh.includes("I did this"));
+  assert.ok(fresh.includes("Nothing noted yet."));
+
+  // Data saved under the old names reads the same.
+  state.tried = ["lichess"];
+  assert.ok(page(state).includes("✓ Tried before") && page(state).includes("No dates noted."));
+  state.sessions = [{ id: "s1", hobbyId: "lichess", date: "2026-12-20", minutes: 20, rating: 4, note: "" }];
+  state.ratings = { lichess: 4 };
+  const saved = sanitizeState(JSON.parse(JSON.stringify(state)));
+  assert.deepEqual([saved.tried, saved.ratings, saved.sessions.length], [["lichess"], { lichess: 4 }, 1]);
+  assert.match(bench(saved), />I did it today</);
+});
