@@ -1,0 +1,2708 @@
+{
+  "only": [
+    "first-aid",
+    "personal-budgeting",
+    "laundry-care",
+    "home-haircutting",
+    "everyday-negotiation"
+  ],
+  "checklists": {
+    "bicycle-maintenance": [
+      {
+        "id": "check-bike",
+        "text": "Check tyres, brakes, chain and wheels before a ride"
+      },
+      {
+        "id": "pump-tyres",
+        "text": "Pump tyres to the pressure printed on the sidewall"
+      },
+      {
+        "id": "clean-chain",
+        "text": "Clean and oil a chain, then wipe off the extra"
+      },
+      {
+        "id": "fix-puncture",
+        "text": "Remove a wheel, patch or swap the tube and refit it"
+      },
+      {
+        "id": "brake-pads",
+        "text": "Replace worn brake pads and set them so they stop cleanly"
+      },
+      {
+        "id": "index-gears",
+        "text": "Adjust a rear derailleur so every gear shifts quietly"
+      },
+      {
+        "id": "roadside-kit",
+        "text": "Pack a saddle-bag repair kit and use every item in it"
+      }
+    ],
+    "boxing": [
+      {
+        "id": "wrap-hands",
+        "text": "Wrap your own hands snugly without cutting off circulation"
+      },
+      {
+        "id": "stance",
+        "text": "Hold a guard stance with chin tucked and move without crossing your feet"
+      },
+      {
+        "id": "jab-cross",
+        "text": "Throw a jab and straight right and bring each hand back to guard"
+      },
+      {
+        "id": "combos",
+        "text": "Hit a 1-2-3-2 combination on the bag, turning your hips"
+      },
+      {
+        "id": "defence",
+        "text": "Block, slip and roll simple punches in a partner drill"
+      },
+      {
+        "id": "pads",
+        "text": "Work a full 3-minute round on focus mitts with a coach"
+      },
+      {
+        "id": "rounds",
+        "text": "Finish three bag rounds with your guard still up"
+      }
+    ],
+    "brazilian-jiu-jitsu": [
+      {
+        "id": "tap",
+        "text": "Tap early when caught and let go at once when a partner taps"
+      },
+      {
+        "id": "breakfall",
+        "text": "Breakfall and roll without hitting your head"
+      },
+      {
+        "id": "shrimp-bridge",
+        "text": "Hip-escape and bridge smoothly the length of a mat"
+      },
+      {
+        "id": "positions",
+        "text": "Name and hold closed guard, side control, mount and back control"
+      },
+      {
+        "id": "escape-mount",
+        "text": "Escape mount with a trap-and-roll and an elbow-knee escape"
+      },
+      {
+        "id": "submission",
+        "text": "Apply one armlock and one choke slowly and safely in drilling"
+      },
+      {
+        "id": "roll",
+        "text": "Roll for five minutes calmly, protecting your neck and arms"
+      }
+    ],
+    "bullet-journaling": [
+      {
+        "id": "index",
+        "text": "Set up an index and numbered pages in a notebook"
+      },
+      {
+        "id": "key",
+        "text": "Write and use a key for tasks, done, moved and events"
+      },
+      {
+        "id": "daily-log",
+        "text": "Keep a daily log for a full week"
+      },
+      {
+        "id": "future-log",
+        "text": "Set up a monthly spread and a future log for later dates"
+      },
+      {
+        "id": "migrate",
+        "text": "Do an end-of-month review, moving or crossing off every open task"
+      },
+      {
+        "id": "collection",
+        "text": "Make a collection page for one project or list and find it from the index"
+      },
+      {
+        "id": "trim",
+        "text": "Drop a layout you do not use and simplify your week"
+      }
+    ],
+    "bushcraft": [
+      {
+        "id": "permission",
+        "text": "Get the landowner's permission before using a site or lighting anything"
+      },
+      {
+        "id": "knots",
+        "text": "Tie a bowline, taut-line hitch and trucker's hitch without looking them up"
+      },
+      {
+        "id": "tarp",
+        "text": "Pitch a tarp that stays up and sheds rain"
+      },
+      {
+        "id": "knife",
+        "text": "Use a knife with a clear space around you, and know you need good reason to carry one in public"
+      },
+      {
+        "id": "tree-id",
+        "text": "Identify five native trees and dead wood that is good for kindling"
+      },
+      {
+        "id": "fire-rules",
+        "text": "Check fire rules first, and light no fire on uncultivated land from 1 March to 31 August"
+      },
+      {
+        "id": "fire",
+        "text": "Where it is legal and permitted, light a small fire with a ferro rod and put it out cold"
+      },
+      {
+        "id": "no-trace",
+        "text": "Leave a site with no litter, cut live wood or fire scar"
+      }
+    ],
+    "calligraphy-handlettering": [
+      {
+        "id": "grip",
+        "text": "Write with a relaxed grip and steady posture for a full page"
+      },
+      {
+        "id": "legible",
+        "text": "Write a note a stranger can read first time, with even slant and spacing"
+      },
+      {
+        "id": "letter-families",
+        "text": "Practise letter families so n, m, h and r match each other"
+      },
+      {
+        "id": "pen-angle",
+        "text": "Hold a chisel-tip pen at a steady 45 degree angle"
+      },
+      {
+        "id": "italic",
+        "text": "Write the full italic alphabet between ruled guidelines"
+      },
+      {
+        "id": "capitals",
+        "text": "Write italic capitals that suit your small letters"
+      },
+      {
+        "id": "layout",
+        "text": "Letter a short quote centred neatly on a clean sheet"
+      }
+    ],
+    "camping": [
+      {
+        "id": "pitch",
+        "text": "Pitch your tent at home and pack it away again"
+      },
+      {
+        "id": "book-site",
+        "text": "Pick and book a campsite, or get the landowner's permission"
+      },
+      {
+        "id": "pack",
+        "text": "Pack sleep kit for the forecast, including insulation under you"
+      },
+      {
+        "id": "ground",
+        "text": "Choose a flat, well-drained pitch and peg the tent out tight"
+      },
+      {
+        "id": "cook",
+        "text": "Cook a hot meal on a camp stove, outside the tent"
+      },
+      {
+        "id": "co-safety",
+        "text": "Never use a stove or barbecue inside a tent or porch, even a cooling one"
+      },
+      {
+        "id": "leave-no-trace",
+        "text": "Take all rubbish home and leave the pitch as you found it"
+      },
+      {
+        "id": "dry-kit",
+        "text": "Dry the tent fully before storing it"
+      }
+    ],
+    "car-detailing": [
+      {
+        "id": "shade",
+        "text": "Wash a cool car out of direct sun"
+      },
+      {
+        "id": "two-bucket",
+        "text": "Wash with two buckets and a clean mitt, top down"
+      },
+      {
+        "id": "wheels",
+        "text": "Clean wheels and tyres with their own brushes and cloths"
+      },
+      {
+        "id": "dry",
+        "text": "Dry the car with clean microfibre towels without streaks"
+      },
+      {
+        "id": "glass",
+        "text": "Clean windows inside and out with no smears"
+      },
+      {
+        "id": "interior",
+        "text": "Vacuum and wipe the interior, including vents"
+      },
+      {
+        "id": "clay",
+        "text": "Clay the paint until it feels smooth"
+      },
+      {
+        "id": "protect",
+        "text": "Apply wax or sealant evenly and buff it off"
+      }
+    ],
+    "car-maintenance": [
+      {
+        "id": "lights-check",
+        "text": "Walk round the car and confirm every light works"
+      },
+      {
+        "id": "tyres",
+        "text": "Set tyre pressures cold and check tread is above the legal 1.6 mm, plus cuts and bulges"
+      },
+      {
+        "id": "fluids",
+        "text": "Check oil, coolant and washer fluid, never opening the coolant cap on a hot engine"
+      },
+      {
+        "id": "dash-lights",
+        "text": "Look up any dashboard warning light and know which mean stop now"
+      },
+      {
+        "id": "wipers-bulbs",
+        "text": "Replace a wiper blade and an accessible bulb"
+      },
+      {
+        "id": "spare",
+        "text": "Fit the spare wheel or use the repair kit on level ground, following the manual"
+      },
+      {
+        "id": "filter",
+        "text": "Change a cabin or engine air filter"
+      },
+      {
+        "id": "leave-it",
+        "text": "Leave brakes, airbags and high-voltage parts to a qualified mechanic"
+      }
+    ],
+    "cast-iron-cooking": [
+      {
+        "id": "preheat",
+        "text": "Preheat a cast-iron pan gently for five minutes so it heats evenly"
+      },
+      {
+        "id": "handle",
+        "text": "Handle a hot pan and lid with a dry cloth or glove every time"
+      },
+      {
+        "id": "crust",
+        "text": "Sear food undisturbed until a crust forms and it lifts cleanly"
+      },
+      {
+        "id": "eggs",
+        "text": "Fry eggs that slide out of the pan"
+      },
+      {
+        "id": "oven",
+        "text": "Move a dish from hob to oven, such as cornbread or a pan pizza"
+      },
+      {
+        "id": "braise",
+        "text": "Cook a slow braise in a heavy lidded pot"
+      },
+      {
+        "id": "thermometer",
+        "text": "Check chicken or mince reaches 75°C in the centre"
+      },
+      {
+        "id": "care",
+        "text": "Clean, dry and lightly oil the pan after use"
+      }
+    ],
+    "cast-iron-seasoning": [
+      {
+        "id": "identify",
+        "text": "Tell cast iron, carbon steel, stainless and non-stick pans apart"
+      },
+      {
+        "id": "water-test",
+        "text": "Judge a stainless pan's heat with the water-bead test"
+      },
+      {
+        "id": "release",
+        "text": "Sear an egg or chicken on stainless steel without it sticking"
+      },
+      {
+        "id": "deglaze",
+        "text": "Make a quick pan sauce from the browned bits"
+      },
+      {
+        "id": "season",
+        "text": "Oven-season a cast-iron pan with a very thin coat of oil, leaving no sticky patches"
+      },
+      {
+        "id": "rust",
+        "text": "Scrub off surface rust and re-season the pan"
+      },
+      {
+        "id": "reject",
+        "text": "Spot a cracked or badly warped pan that is not worth restoring"
+      },
+      {
+        "id": "fat-fire",
+        "text": "Smother a pan fire with a lid and turn off the heat, never using water"
+      }
+    ],
+    "clear-writing": [
+      {
+        "id": "reader",
+        "text": "Say who a message is for and what they need from it"
+      },
+      {
+        "id": "main-point",
+        "text": "Put the main point in the first sentence"
+      },
+      {
+        "id": "plain-words",
+        "text": "Cut long sentences and swap formal words for everyday ones"
+      },
+      {
+        "id": "ask",
+        "text": "State clearly what you want done and by when"
+      },
+      {
+        "id": "structure",
+        "text": "Use headings and lists so a long document can be skimmed"
+      },
+      {
+        "id": "instructions",
+        "text": "Write instructions someone else can follow without asking you anything"
+      },
+      {
+        "id": "test-reader",
+        "text": "Ask a reader to summarise your text, then fix what they missed"
+      }
+    ],
+    "clothing-mending": [
+      {
+        "id": "thread",
+        "text": "Thread a needle and tie off so the stitching holds"
+      },
+      {
+        "id": "button",
+        "text": "Sew on a button that stays on through the wash"
+      },
+      {
+        "id": "seam",
+        "text": "Close a split seam with a ladder stitch or backstitch"
+      },
+      {
+        "id": "hem",
+        "text": "Take up or repair a hem that looks neat from the outside"
+      },
+      {
+        "id": "patch",
+        "text": "Patch a torn knee or elbow with rows of running stitch"
+      },
+      {
+        "id": "darn",
+        "text": "Darn a hole in a sock or jumper"
+      },
+      {
+        "id": "reinforce",
+        "text": "Reinforce a bag strap or pocket corner so it takes weight"
+      }
+    ],
+    "composting": [
+      {
+        "id": "site",
+        "text": "Set up a bin on level soil in a convenient spot"
+      },
+      {
+        "id": "inputs",
+        "text": "Sort kitchen and garden waste, keeping meat, fish, dairy and cooked food out of an open bin"
+      },
+      {
+        "id": "balance",
+        "text": "Add about two or three parts browns to one part greens"
+      },
+      {
+        "id": "turn",
+        "text": "Turn the heap with a fork to let air in"
+      },
+      {
+        "id": "moisture",
+        "text": "Keep it as damp as a wrung-out sponge"
+      },
+      {
+        "id": "troubleshoot",
+        "text": "Fix a smelly, soggy or dry heap"
+      },
+      {
+        "id": "use",
+        "text": "Screen finished dark, crumbly compost and use it on a bed or pot"
+      }
+    ],
+    "daily-walking": [
+      {
+        "id": "first-walk",
+        "text": "Walk 15 minutes from your door and back"
+      },
+      {
+        "id": "kit",
+        "text": "Dress for Irish weather with decent shoes and a rain jacket"
+      },
+      {
+        "id": "seen",
+        "text": "Wear something reflective and carry a light after dark"
+      },
+      {
+        "id": "road",
+        "text": "On a country road with no footpath, walk facing oncoming traffic"
+      },
+      {
+        "id": "habit",
+        "text": "Walk on five days in one week"
+      },
+      {
+        "id": "brisk",
+        "text": "Walk 30 minutes at a pace where you can talk but not sing"
+      },
+      {
+        "id": "long",
+        "text": "Plan and finish a 45-minute loop on a new route"
+      }
+    ],
+    "debating": [
+      {
+        "id": "motion",
+        "text": "Give three arguments on a motion, each with a claim, reason and impact"
+      },
+      {
+        "id": "timed",
+        "text": "Speak for a full timed slot with a clear opening and close"
+      },
+      {
+        "id": "signpost",
+        "text": "Tell listeners your points in advance and follow that order"
+      },
+      {
+        "id": "both-sides",
+        "text": "Argue convincingly for a side you disagree with"
+      },
+      {
+        "id": "flow",
+        "text": "Note an opponent's points and answer the strongest one"
+      },
+      {
+        "id": "poi",
+        "text": "Take and offer a point of information calmly"
+      },
+      {
+        "id": "weigh",
+        "text": "Finish by comparing both cases and saying why yours matters more"
+      }
+    ],
+    "decluttering-organising": [
+      {
+        "id": "drawer",
+        "text": "Empty, sort and reorder one drawer in a single session"
+      },
+      {
+        "id": "sort",
+        "text": "Decide keep, donate, recycle or bin for each item without a maybe pile"
+      },
+      {
+        "id": "dispose",
+        "text": "Take a donation bag, old electricals and batteries to the right place"
+      },
+      {
+        "id": "homes",
+        "text": "Give every kept item a set place and put it back there"
+      },
+      {
+        "id": "limit",
+        "text": "Cut an overfull category down to what fits its container"
+      },
+      {
+        "id": "paperwork",
+        "text": "File important documents and shred old ones with personal details"
+      },
+      {
+        "id": "reset",
+        "text": "Do a five-minute evening tidy every day for a week"
+      }
+    ],
+    "dog-training-and-agility": [
+      {
+        "id": "marker",
+        "text": "Teach a marker word or clicker and reward within a second"
+      },
+      {
+        "id": "attention",
+        "text": "Get your dog to look at you when you say their name"
+      },
+      {
+        "id": "sit-stay",
+        "text": "Get a sit, down and short stay in three different places"
+      },
+      {
+        "id": "loose-lead",
+        "text": "Walk with a slack lead past everyday distractions"
+      },
+      {
+        "id": "recall",
+        "text": "Call your dog back reliably in a safe enclosed space"
+      },
+      {
+        "id": "leave-it",
+        "text": "Have your dog leave dropped food when asked"
+      },
+      {
+        "id": "control-outdoors",
+        "text": "Keep your dog on a lead near livestock and under control in public"
+      },
+      {
+        "id": "agility-basics",
+        "text": "Send your dog round a cone and over ground poles happily"
+      }
+    ],
+    "electronics-repair": [
+      {
+        "id": "unplug",
+        "text": "Unplug and remove batteries before opening anything, and stop at swollen batteries or mains internals"
+      },
+      {
+        "id": "clean",
+        "text": "Clean dust from fans, vents and ports without damage"
+      },
+      {
+        "id": "open",
+        "text": "Open a gadget with the right driver and pry tool, keeping screws in order"
+      },
+      {
+        "id": "guide",
+        "text": "Follow a repair guide for your exact model"
+      },
+      {
+        "id": "fuse",
+        "text": "Test a fuse for continuity and a battery for voltage with a multimeter"
+      },
+      {
+        "id": "part",
+        "text": "Replace a simple part such as a battery or controller thumbstick"
+      },
+      {
+        "id": "diagnose",
+        "text": "Find a fault and decide whether to fix it, get help or recycle it"
+      }
+    ],
+    "everyday-negotiation": [
+      {
+        "id": "goal",
+        "text": "Write your target, walk-away point and fallback before talking"
+      },
+      {
+        "id": "research",
+        "text": "Get at least two comparison prices or quotes"
+      },
+      {
+        "id": "ask",
+        "text": "State your request clearly and then wait for the answer"
+      },
+      {
+        "id": "their-side",
+        "text": "Ask what matters to the other person before making an offer"
+      },
+      {
+        "id": "trade",
+        "text": "Offer a trade-off instead of only pushing on price"
+      },
+      {
+        "id": "walk",
+        "text": "Politely turn down a deal that is worse than your fallback"
+      },
+      {
+        "id": "confirm",
+        "text": "Confirm what was agreed in writing"
+      }
+    ],
+    "fermenting-preserving": [
+      {
+        "id": "clean-jars",
+        "text": "Wash and sterilise jars and label each with contents and date"
+      },
+      {
+        "id": "weigh-salt",
+        "text": "Weigh vegetables and add 2% of that weight in salt"
+      },
+      {
+        "id": "submerge",
+        "text": "Pack a jar so everything stays under the brine"
+      },
+      {
+        "id": "sauerkraut",
+        "text": "Make a batch of sauerkraut, letting gas out and tasting with a clean spoon"
+      },
+      {
+        "id": "spoilage",
+        "text": "Bin any batch with fuzzy mould, slime or a rotten smell"
+      },
+      {
+        "id": "chutney",
+        "text": "Cook a chutney until thick and pot it while hot"
+      },
+      {
+        "id": "pickle",
+        "text": "Water-bath pickled beetroot using a tested recipe without cutting the vinegar"
+      },
+      {
+        "id": "storage",
+        "text": "Refrigerate preserves that are not safe to keep in the cupboard"
+      }
+    ],
+    "fermi-estimation": [
+      {
+        "id": "chain",
+        "text": "Break a big question into a few smaller numbers you can guess"
+      },
+      {
+        "id": "anchors",
+        "text": "Recall useful reference figures such as Ireland's population and seconds in a year"
+      },
+      {
+        "id": "units",
+        "text": "Carry units through a calculation and check they make sense"
+      },
+      {
+        "id": "round",
+        "text": "Do the sum in your head using rounded numbers and powers of ten"
+      },
+      {
+        "id": "range",
+        "text": "Give a low and high figure you are 80% sure about"
+      },
+      {
+        "id": "two-ways",
+        "text": "Check an estimate a second, independent way"
+      },
+      {
+        "id": "calibrate",
+        "text": "Score 20 of your ranges and adjust if far from 80% correct"
+      }
+    ],
+    "first-aid": [
+      {
+        "id": "call",
+        "text": "Call 112 or 999 and give the location and what happened"
+      },
+      {
+        "id": "breathing",
+        "text": "Check for danger, response and normal breathing in an unresponsive person"
+      },
+      {
+        "id": "recovery",
+        "text": "Put a breathing, unresponsive adult in the recovery position and keep watching them"
+      },
+      {
+        "id": "cpr",
+        "text": "Give CPR on a manikin: hard, fast chest compressions, 30 to 2 breaths if trained"
+      },
+      {
+        "id": "aed",
+        "text": "Switch on a defibrillator and follow its voice prompts on a trainer"
+      },
+      {
+        "id": "choking",
+        "text": "Show up to 5 back blows and 5 abdominal thrusts on a trainer, never on a well person"
+      },
+      {
+        "id": "bleeding",
+        "text": "Press firmly on heavy bleeding, leaving any embedded object in place"
+      },
+      {
+        "id": "burns",
+        "text": "Cool a burn under cool running water for 20 minutes, then cover loosely with cling film"
+      }
+    ],
+    "gardening": [
+      {
+        "id": "soil",
+        "text": "Tell whether your soil is sandy, clay or loam"
+      },
+      {
+        "id": "weed",
+        "text": "Clear a small bed of weeds, roots and all"
+      },
+      {
+        "id": "plant",
+        "text": "Plant something suited to the light and water it in"
+      },
+      {
+        "id": "mulch",
+        "text": "Mulch bare soil to hold moisture and block weeds"
+      },
+      {
+        "id": "seed",
+        "text": "Raise a plant from seed and move it outside after hardening off"
+      },
+      {
+        "id": "prune",
+        "text": "Prune a shrub at the right time with clean, sharp secateurs"
+      },
+      {
+        "id": "propagate",
+        "text": "Divide a perennial or root a cutting"
+      },
+      {
+        "id": "log",
+        "text": "Keep a season's notes on frosts, sowing and what did well"
+      }
+    ],
+    "hair-braiding": [
+      {
+        "id": "section",
+        "text": "Part hair cleanly with a tail comb and clip the rest away"
+      },
+      {
+        "id": "detangle",
+        "text": "Detangle gently from the ends upwards"
+      },
+      {
+        "id": "three-strand",
+        "text": "Plait a three-strand braid with even tension"
+      },
+      {
+        "id": "french",
+        "text": "French braid from hairline to nape"
+      },
+      {
+        "id": "dutch",
+        "text": "Dutch braid so the plait sits raised"
+      },
+      {
+        "id": "fishtail",
+        "text": "Make a neat fishtail braid"
+      },
+      {
+        "id": "cornrow",
+        "text": "Cornrow a straight row without pulling the scalp"
+      }
+    ],
+    "herb-windowsill-gardening": [
+      {
+        "id": "regrow",
+        "text": "Regrow spring onions in water on a windowsill"
+      },
+      {
+        "id": "light",
+        "text": "Pick your brightest suitable windowsill for each herb"
+      },
+      {
+        "id": "water",
+        "text": "Water by feeling the soil, with pots that drain"
+      },
+      {
+        "id": "split",
+        "text": "Split a supermarket basil pot into several pots"
+      },
+      {
+        "id": "pinch",
+        "text": "Pinch basil above a pair of leaves so it bushes out"
+      },
+      {
+        "id": "cutting",
+        "text": "Root a mint cutting and pot it up"
+      },
+      {
+        "id": "microgreens",
+        "text": "Grow and harvest a tray of cress or radish microgreens"
+      }
+    ],
+    "home-baking": [
+      {
+        "id": "weigh",
+        "text": "Weigh ingredients in grams on a zeroed scale"
+      },
+      {
+        "id": "oven-check",
+        "text": "Check your oven's true temperature with a thermometer"
+      },
+      {
+        "id": "methods",
+        "text": "Use the creaming, rubbing-in and folding methods correctly"
+      },
+      {
+        "id": "quick-bake",
+        "text": "Bake scones or muffins without overmixing"
+      },
+      {
+        "id": "cookies",
+        "text": "Bake a batch of evenly browned cookies"
+      },
+      {
+        "id": "sponge",
+        "text": "Bake a sponge that rises evenly and springs back"
+      },
+      {
+        "id": "done",
+        "text": "Test whether a bake is cooked through rather than relying on time"
+      },
+      {
+        "id": "adapt",
+        "text": "Scale a recipe or change tin size and still get a good result"
+      }
+    ],
+    "home-cooking": [
+      {
+        "id": "hygiene",
+        "text": "Wash hands and keep raw meat and its board away from ready-to-eat food"
+      },
+      {
+        "id": "knife",
+        "text": "Chop an onion safely and evenly"
+      },
+      {
+        "id": "staples",
+        "text": "Cook rice, pasta, potatoes and eggs how you like them"
+      },
+      {
+        "id": "season",
+        "text": "Taste as you go and fix flavour with salt and acid"
+      },
+      {
+        "id": "meal",
+        "text": "Cook a one-pan dinner from scratch without a mishap"
+      },
+      {
+        "id": "cooked-through",
+        "text": "Check chicken and mince reach 75°C in the centre"
+      },
+      {
+        "id": "leftovers",
+        "text": "Chill leftovers within two hours and reheat them piping hot only once"
+      },
+      {
+        "id": "improvise",
+        "text": "Make a decent dinner from what is already in the kitchen"
+      }
+    ],
+    "home-haircutting": [
+      {
+        "id": "prep",
+        "text": "Set up mirrors, towel and clean, dry, combed hair"
+      },
+      {
+        "id": "guards",
+        "text": "Choose a clipper guard, starting longer than you think"
+      },
+      {
+        "id": "all-over",
+        "text": "Cut an even all-over guard cut against the growth"
+      },
+      {
+        "id": "neckline",
+        "text": "Tidy the neckline and around the ears"
+      },
+      {
+        "id": "check",
+        "text": "Check the back and sides for missed patches"
+      },
+      {
+        "id": "blend",
+        "text": "Blend two guard lengths into a simple taper"
+      },
+      {
+        "id": "scissors",
+        "text": "Trim the top with scissors to an even length"
+      },
+      {
+        "id": "tool-care",
+        "text": "Brush, oil and store clippers, unplugged and away from water"
+      }
+    ],
+    "home-workouts": [
+      {
+        "id": "space",
+        "text": "Clear a safe space and warm up for five minutes"
+      },
+      {
+        "id": "moves",
+        "text": "Do a squat, push-up, glute bridge and plank with good form"
+      },
+      {
+        "id": "circuit",
+        "text": "Finish a 10-minute circuit"
+      },
+      {
+        "id": "pull",
+        "text": "Add a pulling exercise using a band or sturdy, tested support"
+      },
+      {
+        "id": "log",
+        "text": "Record reps for every session"
+      },
+      {
+        "id": "week",
+        "text": "Train three times a week for a month"
+      },
+      {
+        "id": "progress",
+        "text": "Move to a harder version of each exercise when reps get easy"
+      }
+    ],
+    "hosting-dinner-parties": [
+      {
+        "id": "invite",
+        "text": "Invite guests with a date and time and ask about allergies and diets"
+      },
+      {
+        "id": "menu",
+        "text": "Plan a menu that is mostly made ahead"
+      },
+      {
+        "id": "timeline",
+        "text": "Write a timeline working back from serving time"
+      },
+      {
+        "id": "food-safety",
+        "text": "Keep cold food chilled until serving and refrigerate leftovers within two hours"
+      },
+      {
+        "id": "welcome",
+        "text": "Have a drink and snack ready when people arrive"
+      },
+      {
+        "id": "serve",
+        "text": "Serve a hot main on time while still joining the conversation"
+      },
+      {
+        "id": "dietary",
+        "text": "Feed a guest with an allergy safely, checking labels and avoiding cross-contact"
+      }
+    ],
+    "household-diy-fixes": [
+      {
+        "id": "shut-off",
+        "text": "Find and turn off the water stopcock, and find the fuse board"
+      },
+      {
+        "id": "tighten",
+        "text": "Tighten a loose handle, hinge or chair joint"
+      },
+      {
+        "id": "cupboard-door",
+        "text": "Adjust a cupboard door so it hangs straight and closes"
+      },
+      {
+        "id": "trap",
+        "text": "Clear a slow sink by cleaning the trap over a bucket, with no leaks after"
+      },
+      {
+        "id": "hang",
+        "text": "Check for hidden pipes and cables, then hang a picture with the right wall anchor"
+      },
+      {
+        "id": "plug-fuse",
+        "text": "Unplug an appliance and replace its plug fuse with the correct rating"
+      },
+      {
+        "id": "fill",
+        "text": "Fill, sand and paint a small hole in a wall"
+      },
+      {
+        "id": "call-pro",
+        "text": "Leave gas work to a registered gas installer and wiring work to a registered electrician"
+      }
+    ],
+    "houseplants": [
+      {
+        "id": "light",
+        "text": "Work out which way your windows face and place plants to suit"
+      },
+      {
+        "id": "pet-check",
+        "text": "Check a plant is safe for any pets or small children before buying it"
+      },
+      {
+        "id": "water",
+        "text": "Water only when the soil test says so and let pots drain"
+      },
+      {
+        "id": "pests",
+        "text": "Spot and treat spider mites or fungus gnats"
+      },
+      {
+        "id": "problems",
+        "text": "Work out why leaves are yellow or crisp and fix it"
+      },
+      {
+        "id": "repot",
+        "text": "Repot a root-bound plant into a slightly bigger pot"
+      },
+      {
+        "id": "propagate",
+        "text": "Root a cutting and pot it up"
+      }
+    ],
+    "investing": [
+      {
+        "id": "basics",
+        "text": "Explain shares, bonds, index funds, risk and diversification in your own words"
+      },
+      {
+        "id": "safety-net",
+        "text": "Work out an emergency fund and clear costly debt before investing"
+      },
+      {
+        "id": "compound",
+        "text": "Model monthly saving over 20 years in a spreadsheet"
+      },
+      {
+        "id": "fees",
+        "text": "Find a fund's yearly fee and show what it costs over time"
+      },
+      {
+        "id": "tax",
+        "text": "Check on Revenue.ie how shares, ETFs and deposits are taxed in Ireland"
+      },
+      {
+        "id": "scams",
+        "text": "Check a firm is on the Central Bank register and walk away from guaranteed returns"
+      },
+      {
+        "id": "crash",
+        "text": "Look at a past crash and say how much loss you could sit through"
+      },
+      {
+        "id": "plan",
+        "text": "Write a one-page plan for what to buy, when to review and when not to sell"
+      }
+    ],
+    "judo": [
+      {
+        "id": "etiquette",
+        "text": "Bow, tie your belt and keep nails short before practice"
+      },
+      {
+        "id": "ukemi",
+        "text": "Breakfall backwards, sideways and forward rolling without hitting your head"
+      },
+      {
+        "id": "grip",
+        "text": "Take a sleeve-and-lapel grip and move with a partner"
+      },
+      {
+        "id": "kuzushi",
+        "text": "Pull a partner off balance using movement, not strength"
+      },
+      {
+        "id": "throw",
+        "text": "Perform two basic throws with control so your partner lands safely"
+      },
+      {
+        "id": "pin",
+        "text": "Hold a basic pin and escape from one"
+      },
+      {
+        "id": "randori",
+        "text": "Spar lightly for a few minutes, relaxed, tapping or stopping when needed"
+      }
+    ],
+    "knife-sharpening": [
+      {
+        "id": "tell-from-paper-test",
+        "text": "Tell from a paper test whether a kitchen knife is blunt"
+      },
+      {
+        "id": "set-whetstone-damp-cloth",
+        "text": "Set a whetstone on a damp cloth so it can't slide, soaked if it needs it"
+      },
+      {
+        "id": "hold-steady-15-20",
+        "text": "Hold a steady 15 to 20 degree angle for a full stroke"
+      },
+      {
+        "id": "raise-small-burr-along",
+        "text": "Raise a small burr along the whole edge on one side, then the other"
+      },
+      {
+        "id": "remove-burr-few-very",
+        "text": "Remove the burr with a few very light strokes"
+      },
+      {
+        "id": "sharpen-kitchen-knife-so",
+        "text": "Sharpen a kitchen knife so it slices paper cleanly"
+      },
+      {
+        "id": "rinse-dry-knife-stone",
+        "text": "Rinse and dry the knife and stone and store the knife safely"
+      }
+    ],
+    "knife-skills": [
+      {
+        "id": "stop-chopping-board-sliding",
+        "text": "Stop a chopping board sliding with a damp cloth under it"
+      },
+      {
+        "id": "hold-chefs-knife-pinch",
+        "text": "Hold a chef's knife with a pinch grip on the blade"
+      },
+      {
+        "id": "keep-fingertips-curled-under",
+        "text": "Keep fingertips curled under on the hand holding the food"
+      },
+      {
+        "id": "dice-onion-into-even",
+        "text": "Dice an onion into even pieces"
+      },
+      {
+        "id": "cut-carrot-into-matchsticks",
+        "text": "Cut a carrot into matchsticks and then small cubes"
+      },
+      {
+        "id": "chop-herbs-finely-rocking",
+        "text": "Chop herbs finely with a rocking cut"
+      },
+      {
+        "id": "prepare-all-veg-for",
+        "text": "Prepare all the veg for a stir-fry in even sizes so they cook together"
+      }
+    ],
+    "knot-tying": [
+      {
+        "id": "tie-reef-knot-finish",
+        "text": "Tie a reef knot to finish off a parcel or bandage"
+      },
+      {
+        "id": "tie-figure-eight-stopper",
+        "text": "Tie a figure-eight stopper so a cord can't pull through"
+      },
+      {
+        "id": "tie-bowline-make-loop",
+        "text": "Tie a bowline to make a loop that won't slip"
+      },
+      {
+        "id": "tie-clove-hitch-around",
+        "text": "Tie a clove hitch around a post"
+      },
+      {
+        "id": "join-two-cords-different",
+        "text": "Join two cords of different thickness with a sheet bend"
+      },
+      {
+        "id": "tie-taut-line-hitch",
+        "text": "Tie a taut-line hitch and slide it to tighten a guy line"
+      },
+      {
+        "id": "rig-truckers-hitch-pull",
+        "text": "Rig a trucker's hitch to pull a load line tight and release it again"
+      }
+    ],
+    "krav-maga": [
+      {
+        "id": "say-loud-clear-stop",
+        "text": "Say a loud, clear \"Stop, back off\" while keeping your hands up"
+      },
+      {
+        "id": "spot-exits-when-you",
+        "text": "Spot the exits when you walk into a room"
+      },
+      {
+        "id": "stand-balanced-hands-up",
+        "text": "Stand balanced with hands up and chin tucked"
+      },
+      {
+        "id": "strike-pad-palm-return",
+        "text": "Strike a pad with your palm and return your hand to guard"
+      },
+      {
+        "id": "break-free-from-wrist",
+        "text": "Break free from a wrist grab in a drill and move away"
+      },
+      {
+        "id": "get-up-from-ground",
+        "text": "Get up from the ground safely while watching a training partner"
+      },
+      {
+        "id": "explain-that-aim-is",
+        "text": "Explain that the aim is to get away, and that only reasonable force is allowed"
+      }
+    ],
+    "language-learning": [
+      {
+        "id": "greet-someone-introduce-yourself",
+        "text": "Greet someone, introduce yourself and say goodbye without notes"
+      },
+      {
+        "id": "ask-for-something-be",
+        "text": "Ask for something to be repeated or said more slowly"
+      },
+      {
+        "id": "order-food-ask-price",
+        "text": "Order food and ask a price in the language"
+      },
+      {
+        "id": "follow-gist-short-beginner",
+        "text": "Follow the gist of a short beginner podcast or video"
+      },
+      {
+        "id": "record-one-minute-account",
+        "text": "Record a one-minute account of your day"
+      },
+      {
+        "id": "write-short-message-using",
+        "text": "Write a short message using full sentences"
+      },
+      {
+        "id": "hold-ten-minute-conversation",
+        "text": "Hold a ten-minute conversation with a partner or tutor"
+      }
+    ],
+    "laundry-care": [
+      {
+        "id": "read-wash-dry-iron",
+        "text": "Read the wash, dry and iron symbols on a care label"
+      },
+      {
+        "id": "sort-basket-into-darks",
+        "text": "Sort a basket into darks, lights and delicates"
+      },
+      {
+        "id": "measure-detergent-pack-instructions",
+        "text": "Measure detergent to the pack instructions for the load size and water hardness"
+      },
+      {
+        "id": "wash-load-at-right",
+        "text": "Wash a load at the right temperature and cycle without overfilling the drum"
+      },
+      {
+        "id": "treat-fresh-stain-cold",
+        "text": "Treat a fresh stain with cold water before washing"
+      },
+      {
+        "id": "dry-clothes-so-they",
+        "text": "Dry clothes so they keep their shape, including flat-drying a wool jumper"
+      },
+      {
+        "id": "iron-shirt-school-uniform",
+        "text": "Iron a shirt or school uniform at the heat on the label"
+      },
+      {
+        "id": "clean-lint-filter-after",
+        "text": "Clean the lint filter after every tumble dry"
+      }
+    ],
+    "lawn-care": [
+      {
+        "id": "clear-stones-toys-off",
+        "text": "Clear stones and toys off the grass before mowing"
+      },
+      {
+        "id": "unplug-electric-mower-take",
+        "text": "Unplug an electric mower, or take off the spark plug cap, before touching the blade"
+      },
+      {
+        "id": "mow-dry-grass-taking",
+        "text": "Mow dry grass taking off no more than a third of its height"
+      },
+      {
+        "id": "edge-border-neatly-while",
+        "text": "Edge a border neatly while wearing eye protection"
+      },
+      {
+        "id": "rake-moss-dead-grass",
+        "text": "Rake moss and dead grass out of a patch"
+      },
+      {
+        "id": "aerate-compacted-patch-garden",
+        "text": "Aerate a compacted patch with a garden fork"
+      },
+      {
+        "id": "reseed-bare-patch-spring",
+        "text": "Reseed a bare patch in spring or early autumn and keep it watered"
+      }
+    ],
+    "leathercraft": [
+      {
+        "id": "cut-straight-line-sharp",
+        "text": "Cut a straight line with a sharp knife and steel rule, hands behind the blade"
+      },
+      {
+        "id": "mark-even-stitch-line",
+        "text": "Mark an even stitch line a few millimetres from the edge"
+      },
+      {
+        "id": "punch-evenly-spaced-stitch",
+        "text": "Punch evenly spaced stitch holes into a board, not your table"
+      },
+      {
+        "id": "sew-straight-seam-two",
+        "text": "Sew a straight seam with two needles and finish it securely"
+      },
+      {
+        "id": "bevel-burnish-edge-until",
+        "text": "Bevel and burnish an edge until it's smooth"
+      },
+      {
+        "id": "make-cardholder-from-pattern",
+        "text": "Make a cardholder from a pattern"
+      },
+      {
+        "id": "restitch-broken-seam-strap",
+        "text": "Restitch a broken seam on a strap or bag"
+      }
+    ],
+    "meal-optimization": [
+      {
+        "id": "weigh-ingredients-read-nutrition",
+        "text": "Weigh ingredients and read the nutrition label per 100g"
+      },
+      {
+        "id": "work-out-rough-protein",
+        "text": "Work out rough protein and calories for one portion of a meal"
+      },
+      {
+        "id": "swap-one-ingredient-for",
+        "text": "Swap one ingredient for a leaner or higher-fibre one and compare the taste"
+      },
+      {
+        "id": "cost-portion-recipe-using",
+        "text": "Cost a portion of a recipe using supermarket prices"
+      },
+      {
+        "id": "cook-meat-leftovers-until",
+        "text": "Cook meat and leftovers until steaming hot right through, at least 75°C in the middle"
+      },
+      {
+        "id": "cool-leftovers-quickly-refrigerate",
+        "text": "Cool leftovers quickly, refrigerate within two hours and use within three days"
+      },
+      {
+        "id": "write-up-three-reliable",
+        "text": "Write up three reliable weekday meals with quantities"
+      }
+    ],
+    "memory-palace": [
+      {
+        "id": "pick-ten-fixed-spots",
+        "text": "Pick ten fixed spots on a familiar route in order"
+      },
+      {
+        "id": "recall-ten-item-shopping",
+        "text": "Recall a ten-item shopping list using those spots"
+      },
+      {
+        "id": "recite-same-list-backwards",
+        "text": "Recite the same list backwards"
+      },
+      {
+        "id": "remember-five-new-peoples",
+        "text": "Remember five new people's names at one sitting"
+      },
+      {
+        "id": "memorise-phone-number-by",
+        "text": "Memorise a phone number by turning digits into pictures or words"
+      },
+      {
+        "id": "deliver-short-talk-from",
+        "text": "Deliver a short talk from memory using a route"
+      },
+      {
+        "id": "still-recall-list-day",
+        "text": "Still recall a list a day later"
+      }
+    ],
+    "mobility-stretching": [
+      {
+        "id": "warm-up-gently-before",
+        "text": "Warm up gently before stretching"
+      },
+      {
+        "id": "tell-stretching-sensation-from",
+        "text": "Tell a stretching sensation from sharp pain, and stop for pain"
+      },
+      {
+        "id": "hold-hip-flexor-hamstring",
+        "text": "Hold a hip flexor and a hamstring stretch while breathing normally"
+      },
+      {
+        "id": "sit-deep-squat-heels",
+        "text": "Sit in a deep squat with heels down, holding a support if needed"
+      },
+      {
+        "id": "raise-straight-arms-overhead",
+        "text": "Raise straight arms overhead without arching your back"
+      },
+      {
+        "id": "follow-ten-minute-routine",
+        "text": "Follow a ten-minute routine without a video"
+      },
+      {
+        "id": "measure-one-goal-such",
+        "text": "Measure one goal, such as fingers to floor, and recheck it monthly"
+      }
+    ],
+    "monkeytype": [
+      {
+        "id": "rest-fingers-home-keys",
+        "text": "Rest your fingers on the home keys without looking"
+      },
+      {
+        "id": "type-whole-alphabet-correct",
+        "text": "Type the whole alphabet with the correct fingers"
+      },
+      {
+        "id": "type-paragraph-without-looking",
+        "text": "Type a paragraph without looking at the keyboard"
+      },
+      {
+        "id": "type-capitals-numbers-punctuation",
+        "text": "Type capitals, numbers and punctuation accurately"
+      },
+      {
+        "id": "score-98-accuracy-one",
+        "text": "Score 98% accuracy in a one-minute test"
+      },
+      {
+        "id": "type-40-words-minute",
+        "text": "Type 40 words a minute with good accuracy"
+      },
+      {
+        "id": "use-shortcuts-copy-paste",
+        "text": "Use shortcuts to copy, paste, undo and jump between words"
+      }
+    ],
+    "motorcycle-maintenance": [
+      {
+        "id": "find-service-schedule-tyre",
+        "text": "Find the service schedule and tyre pressures in the owner's manual"
+      },
+      {
+        "id": "do-pre-ride-check",
+        "text": "Do a pre-ride check of tyres, brakes, lights, controls and fluid levels"
+      },
+      {
+        "id": "check-tyre-pressures-cold",
+        "text": "Check tyre pressures cold and see that tread is at least 1mm all over (the legal minimum)"
+      },
+      {
+        "id": "check-chain-slack-then",
+        "text": "Check chain slack, then clean and lube the chain with the engine off"
+      },
+      {
+        "id": "check-engine-oil-level",
+        "text": "Check the engine oil level the way the manual says"
+      },
+      {
+        "id": "put-bike-securely-suitable",
+        "text": "Put the bike securely on a suitable stand"
+      },
+      {
+        "id": "change-oil-filter-manuals",
+        "text": "Change the oil and filter to the manual's torque settings and recycle the old oil"
+      },
+      {
+        "id": "book-qualified-mechanic-for",
+        "text": "Book a qualified mechanic for brake or fork work you haven't been trained to do"
+      }
+    ],
+    "note-systems": [
+      {
+        "id": "keep-one-inbox-where",
+        "text": "Keep one inbox where every new note goes"
+      },
+      {
+        "id": "date-title-notes-so",
+        "text": "Date and title notes so you can find them later"
+      },
+      {
+        "id": "take-page-notes-own",
+        "text": "Take a page of notes in your own words with a short summary"
+      },
+      {
+        "id": "turn-page-notes-into",
+        "text": "Turn a page of notes into questions and test yourself"
+      },
+      {
+        "id": "list-deadlines-dates-check",
+        "text": "List deadlines with dates and check them weekly"
+      },
+      {
+        "id": "find-note-from-month",
+        "text": "Find a note from a month ago in under a minute"
+      },
+      {
+        "id": "clear-inbox-weekly-review",
+        "text": "Clear the inbox in a weekly review"
+      }
+    ],
+    "orient-map-compass": [
+      {
+        "id": "read-map-symbols-scale",
+        "text": "Read map symbols, the scale and grid references"
+      },
+      {
+        "id": "turn-map-so-matches",
+        "text": "Turn the map so it matches the ground around you"
+      },
+      {
+        "id": "tell-hills-valleys-steep",
+        "text": "Tell hills, valleys and steep slopes from contour lines"
+      },
+      {
+        "id": "take-compass-bearing-from",
+        "text": "Take a compass bearing from the map and follow it"
+      },
+      {
+        "id": "estimate-distance-walked-by",
+        "text": "Estimate distance walked by counting paces"
+      },
+      {
+        "id": "plan-short-walk-check",
+        "text": "Plan a short walk, check the forecast and tell someone your route and return time"
+      },
+      {
+        "id": "call-112-999-ask",
+        "text": "Call 112 or 999 and ask for Mountain Rescue, giving your location, if in trouble in the hills"
+      }
+    ],
+    "pc-building": [
+      {
+        "id": "name-main-parts-pc",
+        "text": "Name the main parts of a PC and what each does"
+      },
+      {
+        "id": "check-parts-list-for",
+        "text": "Check a parts list for compatibility and enough power"
+      },
+      {
+        "id": "shut-down-unplug-ground",
+        "text": "Shut down, unplug and ground yourself before touching parts"
+      },
+      {
+        "id": "add-replace-stick-ram",
+        "text": "Add or replace a stick of RAM or a drive"
+      },
+      {
+        "id": "assemble-pc-that-boots",
+        "text": "Assemble a PC that boots to the BIOS, never opening the power supply itself"
+      },
+      {
+        "id": "install-operating-system-drivers",
+        "text": "Install an operating system and drivers"
+      },
+      {
+        "id": "check-temperatures-work-out",
+        "text": "Check temperatures and work out why a PC won't start"
+      }
+    ],
+    "personal-budgeting": [
+      {
+        "id": "list-last-months-income",
+        "text": "List last month's income and spending"
+      },
+      {
+        "id": "sort-spending-into-needs",
+        "text": "Sort spending into needs and wants"
+      },
+      {
+        "id": "write-monthly-budget-that",
+        "text": "Write a monthly budget that doesn't spend more than comes in"
+      },
+      {
+        "id": "check-bank-statement-spot",
+        "text": "Check a bank statement and spot a charge you don't recognise"
+      },
+      {
+        "id": "cancel-swap-one-subscription",
+        "text": "Cancel or swap one subscription or want you don't value"
+      },
+      {
+        "id": "put-set-amount-into",
+        "text": "Put a set amount into savings each week or month"
+      },
+      {
+        "id": "compare-two-prices-by",
+        "text": "Compare two prices by cost per unit"
+      },
+      {
+        "id": "know-that-mabs-offers",
+        "text": "Know that MABS offers free money and debt advice"
+      }
+    ],
+    "personal-knowledge-vault": [
+      {
+        "id": "make-one-folder-plain",
+        "text": "Make one folder of plain-text notes with clear file names"
+      },
+      {
+        "id": "write-short-note-that",
+        "text": "Write a short note that records a fix you actually used"
+      },
+      {
+        "id": "link-two-related-notes",
+        "text": "Link two related notes"
+      },
+      {
+        "id": "find-any-note-by",
+        "text": "Find any note by searching in seconds"
+      },
+      {
+        "id": "make-index-note-for",
+        "text": "Make an index note for one topic"
+      },
+      {
+        "id": "back-folder-up-second",
+        "text": "Back the folder up to a second place"
+      },
+      {
+        "id": "restore-note-from-backup",
+        "text": "Restore a note from the backup"
+      }
+    ],
+    "personal-style": [
+      {
+        "id": "check-whether-garment-fits",
+        "text": "Check whether a garment fits at shoulders, waist and length"
+      },
+      {
+        "id": "put-together-three-outfits",
+        "text": "Put together three outfits from clothes you already own"
+      },
+      {
+        "id": "pick-clothes-suited-weather",
+        "text": "Pick clothes suited to the weather and the occasion"
+      },
+      {
+        "id": "choose-colours-that-work",
+        "text": "Choose colours that work well together"
+      },
+      {
+        "id": "read-fabric-label-before",
+        "text": "Read the fabric label before buying"
+      },
+      {
+        "id": "sew-button-get-trousers",
+        "text": "Sew on a button or get trousers hemmed so they fit"
+      },
+      {
+        "id": "make-short-list-real",
+        "text": "Make a short list of real gaps before shopping"
+      }
+    ],
+    "photography": [
+      {
+        "id": "wipe-lens-hold-phone",
+        "text": "Wipe the lens and hold the phone steady for a sharp shot"
+      },
+      {
+        "id": "tap-focus-adjust-brightness",
+        "text": "Tap to focus and adjust brightness before shooting"
+      },
+      {
+        "id": "place-subject-using-thirds",
+        "text": "Place a subject using the thirds grid and a tidy background"
+      },
+      {
+        "id": "take-flattering-portrait-soft",
+        "text": "Take a flattering portrait in soft window light"
+      },
+      {
+        "id": "get-clear-shot-document",
+        "text": "Get a clear shot of a document or item for sale"
+      },
+      {
+        "id": "edit-photos-crop-straightness",
+        "text": "Edit a photo's crop, straightness and brightness without overdoing it"
+      },
+      {
+        "id": "back-up-photos-delete",
+        "text": "Back up your photos and delete the duds"
+      },
+      {
+        "id": "ask-before-photographing-posting",
+        "text": "Ask before photographing or posting people, especially children"
+      }
+    ],
+    "public-speaking": [
+      {
+        "id": "introduce-yourself-group-30",
+        "text": "Introduce yourself to a group in 30 seconds"
+      },
+      {
+        "id": "pause-instead-saying-um",
+        "text": "Pause instead of saying \"um\""
+      },
+      {
+        "id": "speak-loudly-clearly-enough",
+        "text": "Speak loudly and clearly enough for the back of a room"
+      },
+      {
+        "id": "plan-talk-clear-start",
+        "text": "Plan a talk with a clear start, three points and an ending"
+      },
+      {
+        "id": "give-two-minute-talk",
+        "text": "Give a two-minute talk looking at the audience, not a script"
+      },
+      {
+        "id": "answer-unexpected-question-briefly",
+        "text": "Answer an unexpected question briefly and calmly"
+      },
+      {
+        "id": "ask-for-feedback-improve",
+        "text": "Ask for feedback and improve one thing next time"
+      }
+    ],
+    "repair-cafe-fixing": [
+      {
+        "id": "unplug-item-take-out",
+        "text": "Unplug an item and take out any battery before opening it"
+      },
+      {
+        "id": "spot-signs-stop-such",
+        "text": "Spot signs to stop, such as burning smells, swollen batteries or damaged mains parts"
+      },
+      {
+        "id": "keep-screws-parts-order",
+        "text": "Keep screws and parts in order while taking something apart"
+      },
+      {
+        "id": "glue-screw-loose-part",
+        "text": "Glue or screw a loose part on a household item"
+      },
+      {
+        "id": "mend-torn-seam-replace",
+        "text": "Mend a torn seam or replace a button"
+      },
+      {
+        "id": "test-fuse-battery-multimeter",
+        "text": "Test a fuse or battery with a multimeter, with the item unplugged"
+      },
+      {
+        "id": "have-mains-item-safety",
+        "text": "Have a mains item safety-tested by a competent person before it goes back into use"
+      },
+      {
+        "id": "know-when-hand-job",
+        "text": "Know when to hand a job on, such as microwaves or anything on the house wiring"
+      }
+    ],
+    "self-hosting-homelab": [
+      {
+        "id": "install-linux-system-spare",
+        "text": "Install a Linux system on a spare computer"
+      },
+      {
+        "id": "log-from-another-computer",
+        "text": "Log in to it from another computer over your home network"
+      },
+      {
+        "id": "run-one-service-container",
+        "text": "Run one service in a container from a compose file"
+      },
+      {
+        "id": "set-strong-unique-passwords",
+        "text": "Set strong unique passwords and keep the system updated"
+      },
+      {
+        "id": "back-up-data-automatically",
+        "text": "Back up the data automatically"
+      },
+      {
+        "id": "restore-file-from-that",
+        "text": "Restore a file from that backup"
+      },
+      {
+        "id": "reach-away-from-home",
+        "text": "Reach it away from home through a VPN, without opening router ports"
+      },
+      {
+        "id": "write-notes-that-let",
+        "text": "Write notes that let you rebuild it"
+      }
+    ],
+    "sewing": [
+      {
+        "id": "sew-button-by-hand",
+        "text": "Sew on a button by hand"
+      },
+      {
+        "id": "mend-split-seam-by",
+        "text": "Mend a split seam by hand"
+      },
+      {
+        "id": "thread-sewing-machine-wind",
+        "text": "Thread a sewing machine and wind a bobbin"
+      },
+      {
+        "id": "sew-straight-seam-lock",
+        "text": "Sew a straight seam and lock it at both ends"
+      },
+      {
+        "id": "fix-tangle-by-rethreading",
+        "text": "Fix a tangle by rethreading and checking the needle"
+      },
+      {
+        "id": "hem-pair-trousers-curtain",
+        "text": "Hem a pair of trousers or a curtain"
+      },
+      {
+        "id": "make-pillowcase-drawstring-bag",
+        "text": "Make a pillowcase or drawstring bag from start to finish"
+      }
+    ],
+    "shoe-care-polishing": [
+      {
+        "id": "brush-dirt-off-shoes",
+        "text": "Brush dirt off shoes and dry wet ones away from direct heat"
+      },
+      {
+        "id": "clean-trainers-soles-mild",
+        "text": "Clean trainers and soles with mild soapy water"
+      },
+      {
+        "id": "wash-relace-dirty-laces",
+        "text": "Wash and relace dirty laces"
+      },
+      {
+        "id": "condition-smooth-leather-sparingly",
+        "text": "Condition smooth leather sparingly"
+      },
+      {
+        "id": "polish-buff-pair-school",
+        "text": "Polish and buff a pair of school or work shoes to an even shine"
+      },
+      {
+        "id": "waterproof-pair-product-suited",
+        "text": "Waterproof a pair with a product suited to the material"
+      },
+      {
+        "id": "tell-when-sole-heel",
+        "text": "Tell when a sole or heel needs a cobbler"
+      }
+    ],
+    "shorthand": [
+      {
+        "id": "write-basic-consonant-vowel",
+        "text": "Write the basic consonant and vowel strokes clearly"
+      },
+      {
+        "id": "write-words-by-sound",
+        "text": "Write words by sound, leaving out silent letters"
+      },
+      {
+        "id": "write-most-common-short",
+        "text": "Write the most common short forms from memory"
+      },
+      {
+        "id": "take-down-slow-spoken",
+        "text": "Take down a slow spoken sentence"
+      },
+      {
+        "id": "read-own-notes-back",
+        "text": "Read your own notes back accurately a day later"
+      },
+      {
+        "id": "take-phone-message-name",
+        "text": "Take a phone message with name, number and time"
+      },
+      {
+        "id": "keep-up-slow-one",
+        "text": "Keep up with a slow one-minute dictation"
+      }
+    ],
+    "sign-language-basics": [
+      {
+        "id": "fingerspell-name-irish-sign",
+        "text": "Fingerspell your name in Irish Sign Language"
+      },
+      {
+        "id": "fingerspell-short-words-smoothly",
+        "text": "Fingerspell short words smoothly without stopping"
+      },
+      {
+        "id": "read-name-fingerspelled-you",
+        "text": "Read a name fingerspelled to you"
+      },
+      {
+        "id": "sign-hello-please-thank",
+        "text": "Sign hello, please, thank you and sorry"
+      },
+      {
+        "id": "ask-answer-what-is",
+        "text": "Ask and answer \"What is your name?\""
+      },
+      {
+        "id": "sign-help-i-dont",
+        "text": "Sign \"help\" and \"I don't understand\""
+      },
+      {
+        "id": "get-someones-attention-politely",
+        "text": "Get someone's attention politely and keep eye contact while signing"
+      }
+    ],
+    "small-engine-repair": [
+      {
+        "id": "identify-whether-engine-is",
+        "text": "Identify whether the engine is two-stroke or four-stroke and use the right fuel"
+      },
+      {
+        "id": "work-outdoors-engine-cold",
+        "text": "Work outdoors with the engine cold and the spark plug cap off before touching blades"
+      },
+      {
+        "id": "store-petrol-approved-labelled",
+        "text": "Store petrol in an approved, labelled container away from flames"
+      },
+      {
+        "id": "check-top-up-oil",
+        "text": "Check and top up the oil on a four-stroke"
+      },
+      {
+        "id": "clean-replace-air-filter",
+        "text": "Clean or replace the air filter"
+      },
+      {
+        "id": "remove-check-replace-spark",
+        "text": "Remove, check and replace a spark plug"
+      },
+      {
+        "id": "drain-stale-fuel-into",
+        "text": "Drain stale fuel into a suitable container and take it to a proper disposal point"
+      },
+      {
+        "id": "get-dead-mower-trimmer",
+        "text": "Get a dead mower or trimmer to start by checking fuel, air and spark in turn"
+      }
+    ],
+    "soldering-diy-kits": [
+      {
+        "id": "set-up-ventilated-space",
+        "text": "Set up in a ventilated space with a stand, a heatproof mat and eye protection"
+      },
+      {
+        "id": "keep-head-out-fumes",
+        "text": "Keep your head out of the fumes and wash hands afterwards, preferably using lead-free solder"
+      },
+      {
+        "id": "tin-iron-tip-keep",
+        "text": "Tin the iron tip and keep it clean"
+      },
+      {
+        "id": "make-small-shiny-joint",
+        "text": "Make a small shiny joint by heating pad and leg together"
+      },
+      {
+        "id": "spot-fix-dry-joint",
+        "text": "Spot and fix a dry joint or solder bridge"
+      },
+      {
+        "id": "remove-component-solder-wick",
+        "text": "Remove a component with solder wick"
+      },
+      {
+        "id": "build-battery-powered-kit",
+        "text": "Build a battery-powered kit that works first time or after your own fault-finding"
+      }
+    ],
+    "strength-training": [
+      {
+        "id": "warm-up-before-lifting",
+        "text": "Warm up before lifting"
+      },
+      {
+        "id": "do-squat-good-form",
+        "text": "Do a squat with good form through a comfortable range"
+      },
+      {
+        "id": "hinge-at-hips-lift",
+        "text": "Hinge at the hips to lift something from the floor"
+      },
+      {
+        "id": "do-push-up-raised",
+        "text": "Do a push-up, raised against a table if needed"
+      },
+      {
+        "id": "do-row-other-pulling",
+        "text": "Do a row or other pulling exercise"
+      },
+      {
+        "id": "carry-two-heavy-shopping",
+        "text": "Carry two heavy shopping bags or weights while standing tall"
+      },
+      {
+        "id": "follow-plan-twice-week",
+        "text": "Follow a plan twice a week and record sets and reps"
+      },
+      {
+        "id": "add-weight-reps-gradually",
+        "text": "Add weight or reps gradually while form stays good"
+      }
+    ],
+    "swimming": [
+      {
+        "id": "get-only-where-is",
+        "text": "Get in only where it is supervised or safe, and never swim alone"
+      },
+      {
+        "id": "float-back-relax-for",
+        "text": "Float on your back and relax for a minute"
+      },
+      {
+        "id": "tread-water-for-minute",
+        "text": "Tread water for a minute"
+      },
+      {
+        "id": "breathe-out-underwater-turn",
+        "text": "Breathe out underwater and turn to breathe in"
+      },
+      {
+        "id": "swim-25-metres-without",
+        "text": "Swim 25 metres without stopping"
+      },
+      {
+        "id": "swim-200-metres-using",
+        "text": "Swim 200 metres using two strokes"
+      },
+      {
+        "id": "follow-flags-lifeguards-know",
+        "text": "Follow flags and lifeguards, and know about cold water shock outdoors"
+      },
+      {
+        "id": "emergency-ring-112-999",
+        "text": "In an emergency, ring 112 or 999 and ask for the Coast Guard, and throw something that floats rather than going in"
+      }
+    ],
+    "thrift-value-hunting": [
+      {
+        "id": "set-budget-short-list",
+        "text": "Set a budget and a short list before going in"
+      },
+      {
+        "id": "read-fabric-labels-tell",
+        "text": "Read fabric labels to tell wool, cotton and linen from synthetics"
+      },
+      {
+        "id": "check-seams-zips-stains",
+        "text": "Check seams, zips, stains and soles before buying"
+      },
+      {
+        "id": "compare-price-item-new",
+        "text": "Compare the price with the item new or second-hand online"
+      },
+      {
+        "id": "try-clothes-check-measurements",
+        "text": "Try clothes on or check measurements"
+      },
+      {
+        "id": "skip-items-that-cant",
+        "text": "Skip items that can't be checked for safety, such as used helmets or car seats"
+      },
+      {
+        "id": "buy-something-damaged-only",
+        "text": "Buy something damaged only if you can fix it"
+      }
+    ],
+    "vegetable-gardening": [
+      {
+        "id": "find-sunniest-spot-note",
+        "text": "Find the sunniest spot and note how many hours of sun it gets"
+      },
+      {
+        "id": "fill-pot-bed-suitable",
+        "text": "Fill a pot or bed with suitable compost and drainage"
+      },
+      {
+        "id": "sow-seeds-at-depth",
+        "text": "Sow seeds at the depth and time on the packet"
+      },
+      {
+        "id": "water-at-base-when",
+        "text": "Water at the base when the soil is dry below the surface"
+      },
+      {
+        "id": "thin-seedlings-protect-them",
+        "text": "Thin seedlings and protect them from frost and slugs"
+      },
+      {
+        "id": "harden-off-indoor-plants",
+        "text": "Harden off indoor plants before planting them out"
+      },
+      {
+        "id": "harvest-wash-eat-crop",
+        "text": "Harvest, wash and eat a crop you grew"
+      }
+    ],
+    "woodworking": [
+      {
+        "id": "wear-eye-protection-add",
+        "text": "Wear eye protection, add hearing and dust protection for machines, and no gloves near spinning blades"
+      },
+      {
+        "id": "measure-mark-square-cut",
+        "text": "Measure and mark a square cut line"
+      },
+      {
+        "id": "clamp-work-saw-straight",
+        "text": "Clamp the work and saw straight along the line"
+      },
+      {
+        "id": "drill-pilot-hole-drive",
+        "text": "Drill a pilot hole and drive a screw flush"
+      },
+      {
+        "id": "pare-chop-sharp-chisel",
+        "text": "Pare or chop with a sharp chisel, keeping both hands behind the edge"
+      },
+      {
+        "id": "sand-oil-surface-drying",
+        "text": "Sand and oil a surface, drying oily rags flat outdoors"
+      },
+      {
+        "id": "build-square-sturdy-shelf",
+        "text": "Build a square, sturdy shelf or box"
+      }
+    ],
+    "zetamac": [
+      {
+        "id": "recall-times-tables-up",
+        "text": "Recall times tables up to 12 without hesitating"
+      },
+      {
+        "id": "add-subtract-two-digit",
+        "text": "Add and subtract two-digit numbers in your head"
+      },
+      {
+        "id": "multiply-two-digit-number",
+        "text": "Multiply a two-digit number by a one-digit number mentally"
+      },
+      {
+        "id": "work-out-10-25",
+        "text": "Work out 10%, 25% and 50% of a price"
+      },
+      {
+        "id": "estimate-shopping-total-nearest",
+        "text": "Estimate a shopping total to the nearest few euro"
+      },
+      {
+        "id": "check-change-before-leaving",
+        "text": "Check your change before leaving the till"
+      },
+      {
+        "id": "beat-first-zetamac-score",
+        "text": "Beat your first Zetamac score by a quarter"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "driving",
+      "name": "Driving a Car",
+      "icon": "compass",
+      "tagline": "Get from theory test to full licence in Ireland",
+      "summary": "Learn to drive a car in the Republic of Ireland: pass the theory test, get a learner permit, complete Essential Driver Training (EDT), practise with a qualified driver and pass the driving test.",
+      "checklist": [
+        {
+          "id": "driving-theory",
+          "text": "Pass the car (category B) driver theory test: at least 35 of 40 questions right."
+        },
+        {
+          "id": "driving-permit",
+          "text": "Apply for a learner permit with a theory test certificate and an eyesight report."
+        },
+        {
+          "id": "driving-edt",
+          "text": "Complete all 12 EDT sessions with an Approved Driving Instructor and have them recorded in your logbook."
+        },
+        {
+          "id": "driving-rules",
+          "text": "Follow learner rules: L plates, a supervising driver who has held a full licence for at least 2 years, and no motorways."
+        },
+        {
+          "id": "driving-checks",
+          "text": "Check that the car is taxed, insured for you, roadworthy and has a valid NCT if it needs one."
+        },
+        {
+          "id": "driving-control",
+          "text": "Move off, steer, change gear, stop, reverse and park smoothly and safely."
+        },
+        {
+          "id": "driving-roads",
+          "text": "Handle junctions, roundabouts and rural roads using mirrors, signals and safe speed without prompting."
+        },
+        {
+          "id": "driving-test",
+          "text": "Pass the driving test."
+        },
+        {
+          "id": "driving-novice",
+          "text": "Display N plates for 2 years after your first full licence."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Citizens Information: Steps to learning to drive",
+          "url": "https://www.citizensinformation.ie/en/travel-and-recreation/motoring/driving-tests/learning-to-drive/",
+          "level": "start"
+        },
+        {
+          "label": "Gov.ie: Official Rules of the Road",
+          "url": "https://www.gov.ie/en/department-of-transport/services/rules-of-the-road/",
+          "level": "start"
+        },
+        {
+          "label": "Citizens Information: Driving tests",
+          "url": "https://www.citizensinformation.ie/en/travel-and-recreation/motoring/driving-tests/driving-test/",
+          "level": "further"
+        },
+        {
+          "label": "Official RSA driver theory test booking and revision material",
+          "url": "https://theorytest.ie/",
+          "level": "tool"
+        },
+        {
+          "label": "IAM RoadSmart: Advanced Driver course (UK provider, paid)",
+          "url": "https://www.iamroadsmart.com/courses-services/for-individuals/advanced-driver-iam0077/",
+          "level": "advanced"
+        }
+      ],
+      "ageLegal": {
+        "note": "Republic of Ireland: you must be at least 15 to sit the theory test (since 1 November 2026) and at least 17 to get a car learner permit. A theory test pass certificate is valid for 2 years. With a first permit you generally must wait 6 months before taking the driving test."
+      }
+    },
+    {
+      "id": "home-cleaning",
+      "name": "Home Cleaning",
+      "icon": "droplet",
+      "tagline": "Clean kitchens, bathrooms and stains safely",
+      "summary": "Keep a kitchen and bathroom hygienic, deal with common stains and use cleaning products without harming yourself. Never mix bleach with other cleaners.",
+      "checklist": [
+        {
+          "id": "home-cleaning-labels",
+          "text": "Read a product label and use the right amount with gloves and fresh air where it says to."
+        },
+        {
+          "id": "home-cleaning-nomix",
+          "text": "Explain why you never mix bleach with other cleaners, and keep products in their original containers."
+        },
+        {
+          "id": "home-cleaning-kitchen",
+          "text": "Wash worktops, chopping boards and sinks with hot soapy water, especially after raw meat."
+        },
+        {
+          "id": "home-cleaning-cloths",
+          "text": "Wash or replace dish cloths and sponges regularly and let them dry between uses."
+        },
+        {
+          "id": "home-cleaning-bathroom",
+          "text": "Clean a toilet, basin and shower or bath, including limescale."
+        },
+        {
+          "id": "home-cleaning-mould",
+          "text": "Ventilate after showering and remove small patches of mould."
+        },
+        {
+          "id": "home-cleaning-stain",
+          "text": "Treat a fresh stain: blot or scrape, check the care label, test first and keep it away from heat until it is gone."
+        },
+        {
+          "id": "home-cleaning-routine",
+          "text": "Keep a simple weekly cleaning routine going for a month."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Food Standards Scotland: Kitchen cleaning",
+          "url": "https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/cleaning",
+          "level": "start"
+        },
+        {
+          "label": "Which?: How to clean your bathroom",
+          "url": "https://www.which.co.uk/reviews/bathrooms/article/how-to-clean-your-bathroom-a5Et54t3G32o",
+          "level": "start"
+        },
+        {
+          "label": "National Poisons Information Centre: Poison prevention tips",
+          "url": "https://poisons.ie/public/poison-prevention-tips/",
+          "level": "start"
+        },
+        {
+          "label": "New Mexico State University: Removing clothing stains",
+          "url": "https://pubs.nmsu.edu/_c/C502/",
+          "level": "further"
+        },
+        {
+          "label": "CDC: Cleaning and disinfecting with bleach",
+          "url": "https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html",
+          "level": "further"
+        },
+        {
+          "label": "Health and Safety Executive (UK): Safe use of cleaning substances",
+          "url": "https://www.hse.gov.uk/pubns/cais22.pdf",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "online-safety",
+      "name": "Online Safety",
+      "icon": "shield",
+      "tagline": "Protect your accounts and spot scams",
+      "summary": "Secure your accounts with strong passwords and two-factor authentication, keep devices updated and recognise scam emails, texts and calls.",
+      "checklist": [
+        {
+          "id": "online-safety-email",
+          "text": "Give your email account a unique strong password or a passkey."
+        },
+        {
+          "id": "online-safety-manager",
+          "text": "Use a password manager or long passphrases so no important password is reused."
+        },
+        {
+          "id": "online-safety-2fa",
+          "text": "Turn on two-factor authentication for email, banking and social media."
+        },
+        {
+          "id": "online-safety-recovery",
+          "text": "Check recovery details and store backup codes somewhere safe."
+        },
+        {
+          "id": "online-safety-updates",
+          "text": "Keep phone and computer updates automatic and back up important files."
+        },
+        {
+          "id": "online-safety-spot",
+          "text": "Point out the warning signs in a scam message: urgency, authority, unexpected links or requests for details."
+        },
+        {
+          "id": "online-safety-verify",
+          "text": "Check a suspicious message by contacting the organisation through its official website, not the message."
+        },
+        {
+          "id": "online-safety-respond",
+          "text": "Know to contact your bank straight away, and report it to your local Garda station, if you have given away money or bank details."
+        }
+      ],
+      "resources": [
+        {
+          "label": "NCSC Ireland: How to keep your online accounts secure",
+          "url": "https://www.ncsc.gov.ie/pdfs/NCSC-Online-Account-Security-FA.pdf",
+          "level": "start"
+        },
+        {
+          "label": "FraudSMART: Fraud and scams",
+          "url": "https://www.fraudsmart.ie/personal/fraud-scams/",
+          "level": "start"
+        },
+        {
+          "label": "NCSC Ireland: Quick guide to phishing",
+          "url": "https://www.ncsc.gov.ie/pdfs/NCSC_Quick_Guide_Phishing.pdf",
+          "level": "further"
+        },
+        {
+          "label": "NCSC (UK): Protect your accounts",
+          "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts",
+          "level": "further"
+        },
+        {
+          "label": "NCSC Ireland: Multi-factor authentication guide",
+          "url": "https://www.ncsc.gov.ie/pdfs/NCSC-MFA-Guide-0723-Final.pdf",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "study-skills",
+      "name": "Study Skills and Time Management",
+      "icon": "clock",
+      "tagline": "Plan your time and study so it sticks",
+      "summary": "Plan a realistic week, use study methods backed by research such as self-testing and spacing, take useful notes and prepare for exams without cramming.",
+      "checklist": [
+        {
+          "id": "study-skills-week",
+          "text": "Make a weekly timetable that includes fixed commitments, study blocks and time off."
+        },
+        {
+          "id": "study-skills-tasks",
+          "text": "Break a big assignment into steps with their own dates and meet them."
+        },
+        {
+          "id": "study-skills-focus",
+          "text": "Work through a study block with your phone out of reach and a clear goal."
+        },
+        {
+          "id": "study-skills-recall",
+          "text": "Test yourself from memory, then check what you missed."
+        },
+        {
+          "id": "study-skills-spacing",
+          "text": "Revisit a topic several times over weeks instead of once."
+        },
+        {
+          "id": "study-skills-mix",
+          "text": "Mix different problem types in one practice session."
+        },
+        {
+          "id": "study-skills-notes",
+          "text": "Write notes in your own words that you can revise from."
+        },
+        {
+          "id": "study-skills-exam",
+          "text": "Make a revision plan and complete at least one past paper under timed conditions."
+        }
+      ],
+      "resources": [
+        {
+          "label": "University College Cork Skills Centre: Studying resources",
+          "url": "https://www.ucc.ie/en/skillscentre/academicwritingstudyingresources/",
+          "level": "start"
+        },
+        {
+          "label": "University of Leeds: Time management",
+          "url": "https://library.leeds.ac.uk/info/1401/academic-skills/84/time-management",
+          "level": "start"
+        },
+        {
+          "label": "The Learning Scientists: Six strategies for effective learning",
+          "url": "https://www.learningscientists.org/blog/2016/8/18-1",
+          "level": "further"
+        },
+        {
+          "label": "University of Leeds: Revision and exams",
+          "url": "https://library.leeds.ac.uk/info/1401/academic-skills/107/revision-and-exams",
+          "level": "further"
+        },
+        {
+          "label": "Institute of Education Sciences: Organizing instruction and study (practice guide)",
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "job-applications",
+      "name": "CVs and Job Interviews",
+      "icon": "briefcase",
+      "tagline": "Apply for jobs and interview with confidence",
+      "summary": "Write a clear CV and cover letter matched to the job, then prepare for interviews with real examples from your own experience.",
+      "checklist": [
+        {
+          "id": "job-applications-cv",
+          "text": "Write a CV of 2 pages or fewer with your most recent experience first."
+        },
+        {
+          "id": "job-applications-tailor",
+          "text": "Adjust your CV to match what a specific job advert asks for."
+        },
+        {
+          "id": "job-applications-letter",
+          "text": "Write a short cover letter that says why you want this role and why you suit it."
+        },
+        {
+          "id": "job-applications-proof",
+          "text": "Have someone else check your application before you send it."
+        },
+        {
+          "id": "job-applications-research",
+          "text": "Explain what the employer does and what the role involves."
+        },
+        {
+          "id": "job-applications-star",
+          "text": "Answer a 'tell me about a time' question with situation, task, action and result."
+        },
+        {
+          "id": "job-applications-mock",
+          "text": "Do a practice interview out loud and act on the feedback."
+        },
+        {
+          "id": "job-applications-ask",
+          "text": "Prepare two questions to ask the interviewer."
+        }
+      ],
+      "resources": [
+        {
+          "label": "National Careers Service: How to write a CV",
+          "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+          "level": "start"
+        },
+        {
+          "label": "National Careers Service: Interview tips",
+          "url": "https://nationalcareers.service.gov.uk/careers-advice/interview-advice",
+          "level": "start"
+        },
+        {
+          "label": "Trinity Careers Service: Make great applications",
+          "url": "https://www.tcd.ie/careers/make-great-applications/",
+          "level": "further"
+        },
+        {
+          "label": "Trinity Careers Service: Get interview ready",
+          "url": "https://www.tcd.ie/careers/get-you-interview-ready/",
+          "level": "further"
+        },
+        {
+          "label": "MIT Career Advising: The STAR method (with worksheet)",
+          "url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/",
+          "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "bills-and-tax",
+      "name": "Bills, Payslips and Tax",
+      "icon": "coins",
+      "tagline": "Understand what you are paid and what you pay",
+      "summary": "Read a payslip and a household bill, understand PAYE, USC, PRSI and tax credits, and use Revenue's myAccount so you do not overpay.",
+      "checklist": [
+        {
+          "id": "bills-and-tax-payslip",
+          "text": "Find gross pay, net pay, PAYE, USC and PRSI on a payslip."
+        },
+        {
+          "id": "bills-and-tax-myaccount",
+          "text": "Get a PPS number, register for Revenue myAccount and register a first job to avoid Emergency Tax."
+        },
+        {
+          "id": "bills-and-tax-credits",
+          "text": "Explain the difference between tax credits and the standard rate cut-off point."
+        },
+        {
+          "id": "bills-and-tax-certificate",
+          "text": "Find your tax credit certificate in myAccount and check it is right."
+        },
+        {
+          "id": "bills-and-tax-bill",
+          "text": "Find the billing period, meter reading type, unit charges, standing charge, levy and VAT on an electricity bill."
+        },
+        {
+          "id": "bills-and-tax-compare",
+          "text": "Compare energy offers using a CRU-accredited comparison site."
+        },
+        {
+          "id": "bills-and-tax-budget",
+          "text": "List monthly bills and due dates against your income."
+        },
+        {
+          "id": "bills-and-tax-help",
+          "text": "Know to contact the supplier early, or MABS, if you cannot pay."
+        }
+      ],
+      "resources": [
+        {
+          "label": "Citizens Information: Payslips",
+          "url": "https://www.citizensinformation.ie/en/employment/employment-rights-and-conditions/pay-and-employment/pay-slip/",
+          "level": "start"
+        },
+        {
+          "label": "Citizens Information: How your income tax is calculated",
+          "url": "https://www.citizensinformation.ie/en/money-and-tax/tax/income-tax/how-your-tax-is-calculated/",
+          "level": "start"
+        },
+        {
+          "label": "CRU: Your electricity bill",
+          "url": "https://www.cru.ie/consumer-information/billing/your-electricity-bill",
+          "level": "start"
+        },
+        {
+          "label": "Revenue: Starting your first job",
+          "url": "https://www.revenue.ie/en/jobs-and-pensions/starting-your-first-job/index.aspx",
+          "level": "further"
+        },
+        {
+          "label": "Revenue: Universal Social Charge",
+          "url": "https://www.revenue.ie/en/jobs-and-pensions/usc/index.aspx",
+          "level": "further"
+        },
+        {
+          "label": "UCC: What is in my electricity bill? (explainer report)",
+          "url": "https://www.ucc.ie/en/epmg/publications/2026-07-07-what-is-in-my-electricity-bill.html",
+          "level": "advanced"
+        },
+        {
+          "label": "MABS: My Budget tool",
+          "url": "https://www.mabs.ie/en/money-tools/my-budget/",
+          "level": "tool"
+        }
+      ]
+    },
+    {
+      "id": "food-shopping-meal-planning",
+      "name": "Food Shopping and Meal Planning",
+      "icon": "shopping-bag",
+      "tagline": "Plan meals, shop to a budget, waste less",
+      "summary": "Plan a week of balanced meals, write a shopping list from what you already have, compare prices and store food safely so less gets thrown out.",
+      "checklist": [
+        {
+          "id": "food-shopping-meal-planning-plan",
+          "text": "Plan a week of main meals using the Food Pyramid."
+        },
+        {
+          "id": "food-shopping-meal-planning-check",
+          "text": "Check the cupboard, fridge and freezer before writing a shopping list."
+        },
+        {
+          "id": "food-shopping-meal-planning-list",
+          "text": "Do a weekly shop from a list and stay within a set budget."
+        },
+        {
+          "id": "food-shopping-meal-planning-price",
+          "text": "Compare unit prices to see whether a special offer or bigger pack is really cheaper."
+        },
+        {
+          "id": "food-shopping-meal-planning-dates",
+          "text": "Explain the difference between 'use by' and 'best before' dates."
+        },
+        {
+          "id": "food-shopping-meal-planning-fridge",
+          "text": "Keep the fridge at 0 to 5 °C with raw meat on the bottom shelf."
+        },
+        {
+          "id": "food-shopping-meal-planning-leftovers",
+          "text": "Cool, cover and use or freeze leftovers within 2 to 3 days."
+        }
+      ],
+      "resources": [
+        {
+          "label": "HSE: How to eat well",
+          "url": "https://www2.hse.ie/living-well/healthy-eating/how-to-eat-well/",
+          "level": "start"
+        },
+        {
+          "label": "British Dietetic Association: Eat well, spend less",
+          "url": "https://www.bda.uk.com/resource/food-facts-eat-well-spend-less.html",
+          "level": "start"
+        },
+        {
+          "label": "Stop Food Waste: Shopping and meal planning",
+          "url": "https://stopfoodwaste.ie/resource/shopping",
+          "level": "start"
+        },
+        {
+          "label": "Healthy Ireland: Food plans and guides",
+          "url": "https://www.gov.ie/en/publication/b01555-healthy-ireland-food-plans-and-guides/",
+          "level": "further"
+        },
+        {
+          "label": "FSAI: Storing food safely",
+          "url": "https://www.fsai.ie/Consumer-Advice/Food-Safety-and-Hygiene/Storage",
+          "level": "further"
+        },
+        {
+          "label": "FSAI: Scientific recommendations for healthy eating guidelines",
+          "url": "https://www.fsai.ie/getmedia/26b9d220-237e-4b2e-b7de-fa0dbcf2a664/healthy_eating_guidelines_report_2011.pdf?ext=.pdf",
+          "level": "advanced"
+        }
+      ]
+    }
+  ]
+}

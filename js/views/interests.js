@@ -363,7 +363,7 @@ export function renderInterestsView(root, data, f, state, ui = {}) {
     <div class="int-wrap">
       <header class="view-bar">
         <div class="view-bar-title">
-          <h1>Interests</h1>
+          <h1>Curious</h1>
           <span class="view-bar-meta tabular">Passive curiosity &amp; rabbit holes · ${activeCount} topics</span>
         </div>
         <div class="view-bar-actions">

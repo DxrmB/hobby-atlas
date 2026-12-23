@@ -28,6 +28,7 @@ def build(output_path: Path = OUT):
 
     shopping_json = minify_json(ROOT / "data" / "shopping.json")
     own_items_json = minify_json(ROOT / "data" / "own_items.json")
+    useful_json = minify_json(ROOT / "data" / "useful.json")
 
     js_order = [
         ROOT / "js" / "utils.js",
@@ -39,6 +40,7 @@ def build(output_path: Path = OUT):
         ROOT / "js" / "views" / "quiz.js",
         ROOT / "js" / "views" / "bench.js",
         ROOT / "js" / "views" / "interests.js",
+        ROOT / "js" / "views" / "useful.js",
         ROOT / "js" / "main.js",
     ]
     bundled_js = "\n\n".join(strip_esm(p.read_text(encoding="utf-8")) for p in js_order)
@@ -52,7 +54,8 @@ def build(output_path: Path = OUT):
         f"window.__INTERESTS_DATA__ = {interests_json};\n"
         f"window.__OWN_ITEMS__ = {own_items_json};\n"
         f"window.__SHOPPING_DATA__ = {shopping_json.replace('</', '<\\/')};\n"
-        f"window.__PAIRS_DATA__ = {pairs_json.replace('</', '<\\/')};\n</script>\n"
+        f"window.__PAIRS_DATA__ = {pairs_json.replace('</', '<\\/')};\n"
+        f"window.__USEFUL_DATA__ = {useful_json.replace('</', '<\\/')};\n</script>\n"
         f"<script>\n(() => {{\n{bundled_js}\n}})();\n</script>"
     )
     html = html.replace('<script type="module" src="./js/main.js"></script>', inline_script)

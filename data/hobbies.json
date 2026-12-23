@@ -4608,8 +4608,8 @@
         "level": "further"
       },
       {
-        "label": "New Tricks Bridge Club: Highlights from the 2023 Bermuda Bowl Final",
-        "url": "https://www.youtube.com/watch?v=6WAZ-0m6Jqo",
+        "label": "Larry Cohen: A Triple Squeeze! expert hand analysis",
+        "url": "https://www.larryco.com/bridge-articles/a-triple-squeeze",
         "level": "advanced"
       }
     ],
@@ -5557,7 +5557,8 @@
     "needs": [],
     "yields": [
       "skill"
-    ]
+    ],
+    "onTheGo": true
   },
   {
     "id": "card-sleights",
@@ -8065,9 +8066,6 @@
     "needsCar": false,
     "needs": [
       [
-        "trainers"
-      ],
-      [
         "smartphone"
       ]
     ],
@@ -9028,8 +9026,8 @@
         "level": "further"
       },
       {
-        "label": "Art of Memory: The Person-Action-Object (PAO) system",
-        "url": "https://artofmemory.com/blog/pao-system/",
+        "label": "Mullen Memory (world champion Alex Mullen): Memory palace step-up",
+        "url": "https://mullenmemory.com/memory-palace-step-up",
         "level": "advanced"
       },
       {
@@ -18491,7 +18489,13 @@
       "Week 3: Swap your completed puzzle locally or trade with a friend.",
       "Week 4: Time a casual 500-piece build just to see your natural pace."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "computer",
+        "smartphone",
+        "tablet"
+      ]
+    ],
     "yields": [
       "display"
     ]
@@ -19426,11 +19430,7 @@
     },
     "weather": "all-weather",
     "needsCar": true,
-    "needs": [
-      [
-        "trainers"
-      ]
-    ],
+    "needs": [],
     "yields": [
       "skill"
     ]
@@ -25851,7 +25851,11 @@
     ],
     "weather": "seasonal",
     "needsCar": true,
-    "needs": null,
+    "needs": [
+      [
+        "household"
+      ]
+    ],
     "yields": [
       "skill"
     ]
@@ -29366,10 +29370,6 @@
     "needsCar": false,
     "needs": [
       [
-        "trainers",
-        "walking-boots"
-      ],
-      [
         "rain-jacket"
       ]
     ],
@@ -30610,14 +30610,7 @@
     ],
     "weather": "all-weather",
     "needsCar": false,
-    "needs": [
-      [
-        "trainers"
-      ],
-      [
-        "rain-jacket"
-      ]
-    ],
+    "needs": [],
     "yields": []
   },
   {
@@ -30718,7 +30711,11 @@
         "sport=yoga"
       ]
     },
-    "needs": null,
+    "needs": [
+      [
+        "exercise-mat"
+      ]
+    ],
     "yields": [
       "skill"
     ]
@@ -31414,9 +31411,7 @@
       ]
     },
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "chocolate-making",
@@ -31609,9 +31604,7 @@
       ]
     },
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "cider-making",
@@ -31804,6 +31797,7 @@
     },
     "needs": null,
     "yields": [
+      "eat",
       "skill"
     ]
   },
@@ -32025,9 +32019,7 @@
       }
     },
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "cold-smoking",
@@ -32325,9 +32317,7 @@
     "weather": "all-weather",
     "needsCar": false,
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "dehydrating-and-jerky",
@@ -33515,7 +33505,11 @@
       "Week 3: Build a fast pan sauce by deglazing fond with broth, wine, or lemon + cold butter.",
       "Week 4: Rotate 5 go-to 25-minute weeknight meals into memory."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "kitchen"
+      ]
+    ],
     "yields": [
       "eat",
       "skill"
@@ -33708,8 +33702,13 @@
       "Week 3: Build a signature low-effort make-ahead main (e.g., braised ragu or roast chicken).",
       "Week 4: Always leave the kitchen sink empty before guests arrive so cleanup stays painless."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "kitchen"
+      ]
+    ],
     "yields": [
+      "eat",
       "skill"
     ]
   },
@@ -34559,9 +34558,7 @@
       "Week 4: Drizzle contrasting oils over plain warm bread, tomatoes, or vanilla ice cream."
     ],
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "party-planning",
@@ -35717,6 +35714,7 @@
     ],
     "needs": null,
     "yields": [
+      "eat",
       "skill"
     ]
   },
@@ -36154,6 +36152,7 @@
     },
     "needs": null,
     "yields": [
+      "eat",
       "skill"
     ]
   },
@@ -36346,9 +36345,7 @@
       "note": "In Ireland, you must be 18+ to buy alcohol or drink in public; distilling spirits at home without a Revenue licence is illegal."
     },
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "wine-making",
@@ -36554,9 +36551,7 @@
       "note": "In Ireland, you must be 18+ to buy alcohol or drink in public; home consumption under 18 needs parental consent."
     },
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "wok-cooking",
@@ -36870,8 +36865,7 @@
     "needsCar": true,
     "needs": null,
     "yields": [
-      "display",
-      "skill"
+      "display"
     ]
   },
   {
@@ -38658,9 +38652,7 @@
       ]
     },
     "needs": null,
-    "yields": [
-      "skill"
-    ]
+    "yields": []
   },
   {
     "id": "gallery-hopping",
@@ -38821,8 +38813,8 @@
         "url": "https://www.reddit.com/r/concerts/"
       },
       {
-        "label": "World Health Organization: Safe listening Q&A",
-        "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening",
+        "label": "The Note: Gig Going 101, etiquette and safety",
+        "url": "https://www.thenote.com.au/teen-spirit-home/gig-going-101-how-to-gig-safely",
         "level": "start"
       },
       {
@@ -42806,7 +42798,11 @@
         "shop=art"
       ]
     },
-    "needs": null,
+    "needs": [
+      [
+        "pen-paper"
+      ]
+    ],
     "yields": [
       "display",
       "skill"
@@ -60701,7 +60697,6 @@
     "needsCar": true,
     "needs": null,
     "yields": [
-      "eat",
       "skill"
     ]
   },
@@ -63630,8 +63625,8 @@
         "url": "https://www.reddit.com/r/herping/"
       },
       {
-        "label": "Amphibian and Reptile Conservation: Amphibians & Reptiles species hub",
-        "url": "https://www.arc-trust.org/amphibians-reptiles/",
+        "label": "Amphibian and Reptile Conservation: free beginner identification modules",
+        "url": "https://www.arc-trust.org/arc-bitesize-modules-beginner-level",
         "level": "start"
       },
       {
@@ -65196,7 +65191,14 @@
     },
     "weather": "seasonal",
     "needsCar": false,
-    "needs": null,
+    "needs": [
+      [
+        "household"
+      ],
+      [
+        "smartphone"
+      ]
+    ],
     "yields": []
   },
   {
@@ -68756,8 +68758,7 @@
       [
         "computer",
         "smartphone",
-        "tablet",
-        "walking-boots"
+        "tablet"
       ]
     ],
     "yields": []
@@ -70058,7 +70059,11 @@
       "Week 3: Draw that character from front, three-quarter, and profile views doing three distinct actions.",
       "Week 4: Write and ink a 3-panel gag strip focusing on setup, pause, and visual punchline."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "sketchbook"
+      ]
+    ],
     "yields": [
       "display",
       "give",
@@ -70829,7 +70834,11 @@
         ]
       }
     },
-    "needs": null,
+    "needs": [
+      [
+        "sketchbook"
+      ]
+    ],
     "yields": [
       "display",
       "skill"
@@ -71490,7 +71499,17 @@
       "Week 3: Try a seamless 30-second looping ambient game track (forest, dungeon, or menu screen) with zero audible seam.",
       "Week 4: Practice entering a short scoring cue challenge (e.g., Game Jam audio) to build deadlines and feedback."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "computer"
+      ],
+      [
+        "piano-keyboard"
+      ],
+      [
+        "headphones"
+      ]
+    ],
     "yields": [
       "skill"
     ]
@@ -72860,7 +72879,11 @@
       "Week 3: Capture tiny sensory moments (a overheard joke, the weather, a good meal) instead of just problem-solving.",
       "Week 4: Do a 5-minute end-of-month highlight skim—underline three moments worth remembering a year from now."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "pen-paper"
+      ]
+    ],
     "yields": [
       "skill"
     ],
@@ -74699,7 +74722,11 @@
       "Week 3: Get one slightly ill-fitting favourite pair of trousers hemmed—fit always beats brand labels.",
       "Week 4: Focus on tactile fabrics (linen, heavy cotton, wool, raw denim) rather than logos when thrifting."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "smartphone"
+      ]
+    ],
     "yields": [
       "skill"
     ]
@@ -77315,9 +77342,6 @@
     "needs": [
       [
         "smartphone"
-      ],
-      [
-        "trainers"
       ]
     ],
     "yields": [
@@ -79852,8 +79876,8 @@
         "level": "start"
       },
       {
-        "label": "WDSF: Official competition rules & syllabus",
-        "url": "https://www.worlddancesport.org/Rules/Competition",
+        "label": "WDSF Academy (Ferruggia & Koehler): Couple positions and body actions in Standard",
+        "url": "https://www.worlddancesport.org/News/Nine-couple-positions-and-body-actions-in-Standard-3096",
         "level": "further"
       },
       {
@@ -84114,9 +84138,6 @@
     },
     "needs": [
       [
-        "trainers"
-      ],
-      [
         "household"
       ]
     ],
@@ -85121,9 +85142,6 @@
     },
     "needs": [
       [
-        "trainers"
-      ],
-      [
         "household"
       ],
       [
@@ -85318,7 +85336,11 @@
       "Week 3: Script natural relaxed patter; never rush straight into the secret move.",
       "Week 4: Never repeat the exact same trick twice for the same crowd, and never reveal the method."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "playing-cards"
+      ]
+    ],
     "yields": [
       "skill"
     ]
@@ -86756,11 +86778,7 @@
         "leisure=dance"
       ]
     },
-    "needs": [
-      [
-        "trainers"
-      ]
-    ],
+    "needs": [],
     "yields": [
       "skill"
     ]
@@ -88366,8 +88384,8 @@
         "level": "further"
       },
       {
-        "label": "IUF: International Unicycling Federation rulebook",
-        "url": "https://unicycling.org/rulebook/",
+        "label": "Kris Holm: The Essential Guide to Mountain and Trials Unicycling (paid ebook)",
+        "url": "https://gradientpress.com/",
         "level": "further"
       },
       {
@@ -88464,8 +88482,8 @@
         "url": "https://en.wikipedia.org/wiki/Ventriloquism"
       },
       {
-        "label": "Jeff Dunham: How to Be a Ventriloquist! Lesson 1",
-        "url": "https://www.youtube.com/watch?v=2e0P8TL1PtI",
+        "label": "Maher Studios: Complete guide to learning ventriloquism",
+        "url": "https://maherstudios.com/learn-ventriloquism/",
         "level": "start"
       },
       {
@@ -90987,8 +91005,8 @@
         "level": "further"
       },
       {
-        "label": "National Coasteering Charter: Safety advice on risk, routes and sea conditions (PDF)",
-        "url": "https://www.nationalcoasteeringcharter.org.uk/wp-content/uploads/Safety-Advice-for-Coasteering-Providers-V6-Dec-2025.pdf",
+        "label": "National Coasteering Charter: Safety advice on risk, routes and sea conditions (PDF, Aug 2026)",
+        "url": "https://www.nationalcoasteeringcharter.org.uk/wp-content/uploads/Safety-Advice-for-Coasteering-Providers-V6-Aug-2026.pdf",
         "level": "advanced"
       },
       {
@@ -96788,7 +96806,11 @@
     },
     "weather": "all-weather",
     "needsCar": false,
-    "needs": null,
+    "needs": [
+      [
+        "trainers"
+      ]
+    ],
     "yields": [
       "skill"
     ]

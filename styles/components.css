@@ -2018,3 +2018,15 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
   .bench-row .hairline-title-line { flex-wrap: wrap; }
   .bench-row .hairline-meta { max-width: 110px; white-space: normal; text-align: right; }
 }
+
+/* Useful section */
+.useful-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.52rem; line-height: 1.15; }
+.useful-tagline { margin: 4px 0 0; color: var(--text-secondary); font-size: 0.88rem; }
+.useful-summary { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+.useful-checklist,
+.useful-guides { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.useful-checklist label { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; cursor: pointer; }
+.useful-checklist input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
+.useful-checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+.useful-guides a { color: var(--accent); }
+.drawer-footer:empty { display: none; }

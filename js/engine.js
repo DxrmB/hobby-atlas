@@ -621,9 +621,10 @@ export function computeSimilarityMap(target, allHobbies, opts = {}) {
   return out;
 }
 
-export function getTopRecommendations(allHobbies, state, limit = 6, interestsData = null) {
+// Excluded hobbies still count as evidence of taste; they are just never suggested.
+export function getTopRecommendations(allHobbies, state, limit = 6, interestsData = null, exclude = new Set()) {
   const map = computeAffinityMap(allHobbies, state, interestsData);
-  return allHobbies.filter((h) => map.has(h.id)).map((h) => ({ hobby: h, ...map.get(h.id) })).sort((a, b) => b.sim - a.sim).slice(0, limit);
+  return allHobbies.filter((h) => map.has(h.id) && !exclude.has(h.id)).map((h) => ({ hobby: h, ...map.get(h.id) })).sort((a, b) => b.sim - a.sim).slice(0, limit);
 }
 
 const NOT_A_GUIDE_RE = /^https?:\/\/([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)\//i;

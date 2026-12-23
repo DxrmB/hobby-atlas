@@ -11,6 +11,7 @@ DATA = ROOT / "data" / "hobbies.json"
 INTERESTS_DATA = ROOT / "data" / "interests.json"
 PAIRS_DATA = ROOT / "data" / "pairs.json"
 SHOPPING_DATA = ROOT / "data" / "shopping.json"
+USEFUL_DATA = ROOT / "data" / "useful.json"
 ALLOWED_TAGS_FILE = ROOT / "scripts" / "allowed_tags.json"
 ICONS_JS = ROOT / "js" / "icons.js"
 OWN_ITEMS_FILE = ROOT / "data" / "own_items.json"
@@ -232,6 +233,80 @@ def validate_shopping(shopping, hobbies: list) -> list[str]:
             errors.append(f"shopping {hid}: items add up to €{total}, startupEurMin is €{start}")
     errors.extend(f"shopping item {iid}: not used by any hobby" for iid in items if iid not in used)
     return errors
+
+def validate_useful(doc, hobbies: list, valid_icons: set) -> list[str]:
+    """data/useful.json: {"only": [hobbyId], "checklists": {hobbyId: [{"id", "text"}]}, "entries": [...]}.
+
+    Daily-life hobbies and the entries make up the Useful section; "only" hobbies appear nowhere else.
+    """
+    if not (isinstance(doc, dict) and isinstance(doc.get("only"), list)
+            and isinstance(doc.get("checklists"), dict) and isinstance(doc.get("entries"), list)):
+        return ["data/useful.json needs an only list, a checklists object and an entries list"]
+    errors = []
+    kebab = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+    hobby_ids = {h.get("id") for h in hobbies}
+    daily = {h.get("id") for h in hobbies if h.get("dailyLife") is True}
+
+    def text(value) -> bool:
+        return isinstance(value, str) and bool(value.strip())
+
+    def check_checklist(owner, items):
+        if not isinstance(items, list):
+            errors.append(f"useful {owner}: checklist must be a list")
+            return
+        seen = set()
+        for item in items:
+            if not isinstance(item, dict) or not text(item.get("text")) or not kebab.match(str(item.get("id"))):
+                errors.append(f"useful {owner}: checklist items need a kebab-case id and text")
+            elif item["id"] in seen:
+                errors.append(f"useful {owner}: duplicate checklist id '{item['id']}'")
+            else:
+                seen.add(item["id"])
+
+    for hid in doc["only"]:
+        if hid not in daily:
+            errors.append(f"useful only: '{hid}' is not a dailyLife hobby")
+    for hid, items in doc["checklists"].items():
+        if hid not in daily:
+            errors.append(f"useful checklists: '{hid}' is not a dailyLife hobby")
+        check_checklist(hid, items)
+    for hid in sorted(daily):
+        items = doc["checklists"].get(hid)
+        if not isinstance(items, list) or not 4 <= len(items) <= 10:
+            errors.append(f"useful {hid}: needs a checklist of 4-10 items")
+
+    seen_ids = set()
+    for i, entry in enumerate(doc["entries"]):
+        if not isinstance(entry, dict):
+            errors.append(f"useful entry {i}: must be an object")
+            continue
+        eid = entry.get("id", f"index-{i}")
+        if not kebab.match(str(eid)):
+            errors.append(f"useful {eid}: id must be kebab-case")
+        if eid in hobby_ids or eid in seen_ids:
+            errors.append(f"useful {eid}: id is already used")
+        seen_ids.add(eid)
+        for key in ("name", "tagline", "summary"):
+            if not text(entry.get(key)):
+                errors.append(f"useful {eid}: missing {key}")
+        if valid_icons and entry.get("icon") not in valid_icons:
+            errors.append(f"useful {eid}: unknown icon {entry.get('icon')!r}")
+        check_checklist(eid, entry.get("checklist", []))
+        resources = entry.get("resources")
+        resources = resources if isinstance(resources, list) else []
+        for r in resources:
+            url = str(r.get("url", "")) if isinstance(r, dict) else ""
+            parsed = urlparse(url)
+            if not isinstance(r, dict) or not text(r.get("label")) or parsed.scheme not in ("http", "https") or not parsed.netloc:
+                errors.append(f"useful {eid}: resources need a label and an http(s) URL")
+            elif r.get("level") not in RESOURCE_LEVELS:
+                errors.append(f"useful {eid}: invalid resource level {r.get('level')!r}")
+        if not any(isinstance(r, dict) and r.get("level") == "start" and not NOT_A_GUIDE.match(str(r.get("url", ""))) for r in resources):
+            errors.append(f"useful {eid}: needs at least one start guide")
+        if "ageLegal" in entry and not (isinstance(entry["ageLegal"], dict) and text(entry["ageLegal"].get("note"))):
+            errors.append(f"useful {eid}: ageLegal needs a note")
+    return errors
+
 
 def main():
     items = json.loads(DATA.read_text(encoding="utf-8"))
@@ -546,6 +621,11 @@ def main():
         errors += validate_shopping(json.loads(SHOPPING_DATA.read_text(encoding="utf-8")), items)
     else:
         errors.append("Missing data/shopping.json")
+
+    if USEFUL_DATA.exists():
+        errors += validate_useful(json.loads(USEFUL_DATA.read_text(encoding="utf-8")), items, valid_icons)
+    else:
+        errors.append("Missing data/useful.json")
 
     if errors:
         print("VALIDATION FAILED:")

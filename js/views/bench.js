@@ -92,13 +92,13 @@ function renderShoppingHtml(shortlisted, shopping) {
     </section>`;
 }
 
-export function renderBenchView(container, allHobbies, state, sessionFilter = "all", interestsData = null, shopping = null) {
+export function renderBenchView(container, allHobbies, state, sessionFilter = "all", interestsData = null, shopping = null, noSuggest = new Set()) {
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
   const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
   const shortlisted = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
   const tried = state.tried.map((id) => byId.get(id)).filter(Boolean);
   const totalMinutes = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
-  const recs = getTopRecommendations(allHobbies, state, 6, interestsData);
+  const recs = getTopRecommendations(allHobbies, state, 6, interestsData, noSuggest);
 
   const renderRows = (items, emptyMsg, { showLog = true } = {}) => {
     if (!items.length) return `<p class="bench-empty">${escapeHtml(emptyMsg)}</p>`;
@@ -207,7 +207,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
 
       <section class="bench-section">
         <div class="hairline-group-head"><h2>Shortlisted (${shortlisted.length})</h2></div>
-        ${renderRows(shortlisted, "Nothing shortlisted yet. Star hobbies in Explore.")}
+        ${renderRows(shortlisted, "Nothing shortlisted yet. Star hobbies in For fun.")}
       </section>
 
       ${renderShoppingHtml(shortlisted, shopping)}

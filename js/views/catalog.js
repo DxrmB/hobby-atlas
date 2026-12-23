@@ -325,7 +325,7 @@ export function renderNearbyResultsHtml(nearbyState, prefs = {}) {
 
 const RESOURCE_LEVELS = [["start", "Start here"], ["further", "Go further"], ["advanced", "Advanced"], ["tool", "Tools & sites"]];
 
-export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null, pairsData = null) {
+export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null, pairsData = null, { discoverable = true, checklist = null } = {}) {
   const headerEl = document.getElementById("drawer-header-content");
   const bodyEl = document.getElementById("drawer-body");
   const footerEl = document.getElementById("drawer-footer");
@@ -353,7 +353,8 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
         <div class="drawer-head-actions">
-          <button type="button" class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar</button>
+          ${discoverable ? `<button type="button" class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar</button>` : ""}
+          ${checklist ? `<button type="button" class="btn btn-sm" data-open-useful="${escapeHtml(hobby.id)}">Useful checklist <span class="tabular">${checklist.done}/${checklist.total}</span></button>` : ""}
         </div>
       </div>
     </div>`;

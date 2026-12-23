@@ -1,7 +1,7 @@
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
 export const MAX_RECENT_PICKS = 8;
-const VALID_VIEWS = new Set(["explore", "quiz", "bench", "interests"]);
+const VALID_VIEWS = new Set(["explore", "useful", "quiz", "bench", "interests"]);
 const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
 const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
@@ -287,6 +287,7 @@ export function createDefaultState() {
     notes: {},
     stepsDone: {},
     nextStepsDone: {},
+    usefulDone: {},
     quizRejections: {},
     projects: [],
     sessionUnits: {},
@@ -437,6 +438,9 @@ function remapMergedIds(raw) {
   if (isPlainObject(raw.sessionUnits)) {
     next.sessionUnits = remapIdMap(raw.sessionUnits, (a, b) => (typeof a === "string" && a.trim() ? a : b));
   }
+  if (isPlainObject(raw.usefulDone)) {
+    next.usefulDone = remapIdMap(raw.usefulDone, mergeStepArrays);
+  }
   for (const key of ["projects", "gearInventory", "sessions"]) {
     if (Array.isArray(raw[key])) next[key] = remapHobbyIdField(raw[key]);
   }
@@ -510,6 +514,22 @@ function sanitizeStepsMap(raw) {
       count += 1;
       if (count >= MAX_MAP_KEYS) break;
     }
+  }
+  return out;
+}
+
+// Ticked checklist items, as item ids per Useful entry.
+function sanitizeTicks(raw) {
+  const out = {};
+  if (!isPlainObject(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (!isSafeKey(k) || k.length > MAX_ID_LEN) continue;
+    const ids = sanitizeIdList(v, MAX_STEPS_LEN);
+    if (!ids.length) continue;
+    out[k] = ids;
+    count += 1;
+    if (count >= MAX_MAP_KEYS) break;
   }
   return out;
 }
@@ -762,6 +782,7 @@ export function sanitizeState(raw) {
     notes: sanitizeNotes(raw.notes),
     stepsDone: sanitizeStepsMap(raw.stepsDone),
     nextStepsDone: sanitizeStepsMap(raw.nextStepsDone),
+    usefulDone: sanitizeTicks(raw.usefulDone),
     quizRejections,
     projects,
     sessionUnits,
@@ -860,18 +881,20 @@ export function readUrlContext() {
     return {
       view: VALID_VIEWS.has(v) ? v : "explore",
       hobbyId: params.get("hobby") || null,
+      usefulId: params.get("useful") || null,
     };
   } catch {
-    return { view: "explore", hobbyId: null };
+    return { view: "explore", hobbyId: null, usefulId: null };
   }
 }
 
-export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null) {
+export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null) {
   try {
     if (window.location.protocol === "file:") return;
     const params = new URLSearchParams();
     if (activeView && activeView !== "explore") params.set("view", activeView);
     if (openHobbyId) params.set("hobby", openHobbyId);
+    if (openUsefulId) params.set("useful", openUsefulId);
     if (filters.query) params.set("q", filters.query);
     if (filters.domain !== "all") params.set("domain", filters.domain);
     if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);

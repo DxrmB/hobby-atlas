@@ -23,8 +23,9 @@
         <span>Otium</span>
       </div>
       <nav class="mode-nav" aria-label="Primary Views">
-        <button class="nav-tab active" data-view-tab="explore">Explore</button>
-        <button class="nav-tab" data-view-tab="interests">Interests</button>
+        <button class="nav-tab active" data-view-tab="explore">For fun</button>
+        <button class="nav-tab" data-view-tab="useful">Useful</button>
+        <button class="nav-tab" data-view-tab="interests">Curious</button>
         <button class="nav-tab nav-tab-quiz" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
       </nav>
@@ -53,7 +54,7 @@
       <section class="hero explore-hero">
         <div class="view-bar explore-view-bar">
           <div class="view-bar-title">
-            <h1>Explore</h1>
+            <h1>For fun</h1>
             <span id="hero-eyebrow" class="view-bar-meta tabular" aria-live="polite">Hands-on hobbies to try</span>
           </div>
           <div class="view-bar-actions">
@@ -234,6 +235,7 @@
       </div>
     </section>
 
+    <section class="view-panel hidden" data-view-panel="useful"><div id="useful-root"></div></section>
     <section class="view-panel hidden" data-view-panel="quiz"><div id="quiz-root"></div></section>
     <section class="view-panel hidden" data-view-panel="bench"><div id="bench-root"></div></section>
     <section class="view-panel hidden" data-view-panel="interests"><div id="interests-root"></div></section>

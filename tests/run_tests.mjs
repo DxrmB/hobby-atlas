@@ -11,7 +11,10 @@ import {
   WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
   escapeHtml, safeUrl, SUBDOMAINS, trapTarget, restoreFocusKey,
 } from "../js/utils.js";
-import { buildShoppingList } from "../js/engine.js";
+import { buildShoppingList, getTopRecommendations } from "../js/engine.js";
+import {
+  getUsefulItems, getUsefulProgress, searchUsefulItems, renderUsefulView, renderUsefulDrawer,
+} from "../js/views/useful.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup, MAX_RECENT_PICKS,
@@ -351,7 +354,7 @@ test("every hobby maps to a valid inline SVG icon", () => {
 
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const dynamicIds = new Set(["drawer-note-input", "bench-session-filter", "int-search", "int-note-input", "nearby-results", "nearby-supplies-results"]);
+  const dynamicIds = new Set(["drawer-note-input", "bench-session-filter", "int-search", "useful-search", "int-note-input", "nearby-results", "nearby-supplies-results"]);
   for (const rel of ["js/main.js", "js/views/catalog.js", "js/utils.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     for (const m of src.matchAll(/getElementById\("([^"]+)"\)/g)) {
@@ -2320,4 +2323,71 @@ print(json.dumps(validate_shopping(bad, hobbies)))
     assert.ok(errors.includes(part), part);
   }
   assert.ok(fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8").includes("window.__SHOPPING_DATA__"));
+});
+
+test("Useful section: progress, search, saved ticks and escaping", () => {
+  const useful = JSON.parse(fs.readFileSync(path.join(ROOT, "data/useful.json"), "utf8"));
+  const daily = hobbies.filter((h) => h.dailyLife);
+  for (const id of useful.only) assert.ok(daily.some((h) => h.id === id), `${id} must be a dailyLife hobby`);
+
+  const doc = {
+    only: ["first-aid"],
+    checklists: { "first-aid": [{ id: "call", text: "Call <112>" }, { id: "cpr", text: "Do CPR" }] },
+    entries: [{ id: "driving", name: "Driving", icon: "compass", tagline: "t", summary: "s" }],
+  };
+  const items = getUsefulItems(hobbies, doc);
+  assert.equal(items.length, daily.length + 1);
+  const firstAid = items.find((it) => it.id === "first-aid");
+  assert.ok(firstAid.resources.length > 0 && firstAid.resources.length <= 5);
+  // Missing checklists are allowed, on entries and hobbies alike.
+  assert.deepEqual(items.find((it) => it.id === "driving").checklist, []);
+  assert.deepEqual(searchUsefulItems(items, "cpr").map((it) => it.id), ["first-aid"]);
+
+  const state = sanitizeState({ usefulDone: { "first-aid": ["cpr", "cpr", "gone", 5], __proto__x: "no" } });
+  assert.deepEqual(state.usefulDone, { "first-aid": ["cpr", "gone"] });
+  assert.deepEqual(getUsefulProgress(firstAid, state), { done: 1, total: 2 });
+  assert.deepEqual(sanitizeState(JSON.parse(JSON.stringify(state))).usefulDone, state.usefulDone);
+  assert.deepEqual(sanitizeState({}).usefulDone, {});
+
+  const list = { innerHTML: "" };
+  const box = { innerHTML: "", querySelector: () => list };
+  renderUsefulView(box, items, state, "");
+  assert.ok(box.innerHTML.includes("<h1>Useful</h1>"));
+  assert.ok(list.innerHTML.includes('data-open-useful="driving"'));
+  assert.ok(list.innerHTML.includes(">1/2<"));
+
+  const prevDocument = globalThis.document;
+  const els = {};
+  globalThis.document = { getElementById: (id) => (els[id] ||= { innerHTML: "" }) };
+  try {
+    renderUsefulDrawer(firstAid, state);
+    assert.ok(els["drawer-body"].innerHTML.includes("Call &lt;112&gt;"));
+    assert.ok(els["drawer-body"].innerHTML.includes('data-useful-tick="cpr" checked'));
+    assert.equal(els["drawer-footer"].innerHTML, "");
+  } finally {
+    globalThis.document = prevDocument;
+  }
+
+  const recs = getTopRecommendations(hobbies, { ...createDefaultState(), shortlisted: ["home-cooking"] }, 50);
+  assert.ok(recs.length > 0);
+  const without = getTopRecommendations(hobbies, { ...createDefaultState(), shortlisted: ["home-cooking"] }, 50, null, new Set([recs[0].hobby.id]));
+  assert.ok(!without.some((r) => r.hobby.id === recs[0].hobby.id));
+
+  assert.ok(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8").includes('"./data/useful.json"'));
+  assert.ok(fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8").includes("window.__USEFUL_DATA__"));
+});
+
+test("validate_useful rejects bad ids, URLs, levels and short checklists", () => {
+  const script = [
+    "import sys, json",
+    "sys.path.insert(0, 'scripts')",
+    "from validate_catalog import validate_useful",
+    "item = {'id': 'a', 'text': 'x'}",
+    "doc = {'only': ['chess'], 'checklists': {'cook': [item, item]}, 'entries': [{'id': 'chess', 'name': 'n', 'tagline': 't', 'summary': 's', 'resources': [{'label': 'l', 'url': 'javascript:1', 'level': 'start'}, {'label': 'l', 'url': 'https://example.org', 'level': 'nope'}]}]}",
+    "print(json.dumps(validate_useful(doc, [{'id': 'cook', 'dailyLife': True}, {'id': 'chess'}], set())))",
+  ].join("\n");
+  const errors = JSON.parse(execFileSync("python3", ["-B", "-c", script], { cwd: ROOT, encoding: "utf8" })).join("\n");
+  for (const expected of [/'chess' is not a dailyLife hobby/, /duplicate checklist id 'a'/, /checklist of 4-10/, /id is already used/, /http\(s\) URL/, /invalid resource level/]) {
+    assert.match(errors, expected);
+  }
 });
