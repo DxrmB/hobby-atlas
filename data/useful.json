@@ -28,15 +28,15 @@
       },
       {
         "id": "clean-chain",
-        "text": "Clean and oil a chain, then wipe off the extra"
+        "text": "Clean and oil a chain, then wipe off the extra, keeping oil off the brakes and rims"
       },
       {
         "id": "fix-puncture",
-        "text": "Remove a wheel, patch or swap the tube and refit it"
+        "text": "Remove a wheel, patch or swap the tube and refit it, then check it is tight and the brakes work"
       },
       {
         "id": "brake-pads",
-        "text": "Replace worn brake pads and set them so they stop cleanly"
+        "text": "Replace worn brake pads and set them so they stop cleanly and never rub the tyre"
       },
       {
         "id": "index-gears",
@@ -152,7 +152,7 @@
       },
       {
         "id": "knife",
-        "text": "Use a knife with a clear space around you, and know you need good reason to carry one in public"
+        "text": "Use a knife with a clear space around you, cut away from your body and legs, and know you need good reason to carry one in public"
       },
       {
         "id": "tree-id",
@@ -164,7 +164,7 @@
       },
       {
         "id": "fire",
-        "text": "Where it is legal and permitted, light a small fire with a ferro rod and put it out cold"
+        "text": "Where it is legal and permitted, light a small fire with a ferro rod, never on peat, and put it out cold"
       },
       {
         "id": "no-trace",
@@ -292,7 +292,7 @@
       },
       {
         "id": "spare",
-        "text": "Fit the spare or use the repair kit on level ground, following the manual, and never get under a car held only by a jack"
+        "text": "Fit the spare or use the repair kit on level ground away from traffic, following the manual, and never get under a car held only by a jack"
       },
       {
         "id": "filter",
@@ -344,7 +344,7 @@
       },
       {
         "id": "water-test",
-        "text": "Check a stainless pan is hot enough: drops of water should roll around like beads"
+        "text": "Before adding oil, check a stainless pan is hot enough: drops of water should roll around like beads"
       },
       {
         "id": "release",
@@ -736,7 +736,7 @@
       },
       {
         "id": "choking",
-        "text": "On a dummy, show how to help someone choking: cough, then up to 5 back blows and 5 abdominal thrusts; never practise on a person"
+        "text": "On a dummy, never a person, practise choking help: cough, up to 5 back blows, then 5 abdominal thrusts (not for babies or in pregnancy), and ring 112 or 999 if stuck"
       },
       {
         "id": "bleeding",
@@ -878,7 +878,7 @@
     "home-cooking": [
       {
         "id": "hygiene",
-        "text": "Wash hands and keep raw meat and its board away from ready-to-eat food"
+        "text": "Wash hands, keep raw meat and its board away from ready-to-eat food, and don't wash raw chicken"
       },
       {
         "id": "knife",
@@ -902,7 +902,7 @@
       },
       {
         "id": "leftovers",
-        "text": "Chill leftovers within two hours (rice within one) and reheat them piping hot only once"
+        "text": "Chill leftovers within two hours (rice within one, and eat it within a day) and reheat them piping hot only once"
       },
       {
         "id": "improvise",
@@ -1018,7 +1018,7 @@
       },
       {
         "id": "trap",
-        "text": "Clear a slow sink by cleaning the trap over a bucket, with no leaks after"
+        "text": "Clear a slow sink by cleaning the trap over a bucket (never with drain chemicals in it), with no leaks after"
       },
       {
         "id": "hang",
@@ -1026,7 +1026,7 @@
       },
       {
         "id": "plug-fuse",
-        "text": "Unplug an appliance and replace its plug fuse with the rating its label or manual gives"
+        "text": "Unplug an appliance and replace its plug fuse with the rating its label or manual gives; if it blows again, get the appliance checked"
       },
       {
         "id": "fill",
@@ -1034,7 +1034,7 @@
       },
       {
         "id": "call-pro",
-        "text": "Leave gas work to a registered gas installer and wiring to a registered electrician; if you smell gas, ring 1800 20 50 50 from outside"
+        "text": "Leave gas and wiring to registered gas installers and electricians; if you smell gas, open windows, touch no switches or flames, and ring 1800 20 50 50 from outside"
       }
     ],
     "houseplants": [
@@ -1146,7 +1146,7 @@
       },
       {
         "id": "raise-small-burr-along",
-        "text": "Raise a burr (a tiny rough lip) along the whole edge on one side, then the other"
+        "text": "Raise a burr (a tiny rough lip) along the whole edge on one side, then the other, feeling across the edge for it, never along it"
       },
       {
         "id": "remove-burr-few-very",
@@ -1322,7 +1322,7 @@
     "lawn-care": [
       {
         "id": "clear-stones-toys-off",
-        "text": "Wear sturdy shoes, clear stones and toys, and keep children and pets well away before mowing"
+        "text": "Before mowing, wear sturdy shoes, clear stones and toys, keep children and pets well away, and only refuel outdoors with a cold engine"
       },
       {
         "id": "unplug-electric-mower-take",
@@ -1330,7 +1330,7 @@
       },
       {
         "id": "mow-dry-grass-taking",
-        "text": "Mow dry grass taking off no more than a third of its height"
+        "text": "Mow dry grass, taking off no more than a third of its height; with a mains mower, keep the cable behind you and plug in through an RCD (safety cut-out)"
       },
       {
         "id": "edge-border-neatly-while",
@@ -1402,7 +1402,7 @@
       },
       {
         "id": "cool-leftovers-quickly-refrigerate",
-        "text": "Cool leftovers quickly, refrigerate within two hours (rice within one) and use within three days"
+        "text": "Refrigerate leftovers within two hours and eat within three days (rice: chill within one hour and eat within one day)"
       },
       {
         "id": "write-up-three-reliable",
@@ -1514,7 +1514,7 @@
       },
       {
         "id": "check-chain-slack-then",
-        "text": "Check chain slack, then clean and lube the chain with the engine off"
+        "text": "Check chain slack, then clean and lube the chain with the engine off, keeping lube off the tyre and brake"
       },
       {
         "id": "check-engine-oil-level",
@@ -1526,7 +1526,7 @@
       },
       {
         "id": "change-oil-filter-manuals",
-        "text": "Change the oil and filter, tightening bolts to the manual's settings, and recycle the old oil"
+        "text": "Let the engine cool so nothing burns you, then change the oil and filter, tighten bolts to the manual's settings and recycle the old oil"
       },
       {
         "id": "book-qualified-mechanic-for",
@@ -1586,7 +1586,7 @@
       },
       {
         "id": "plan-short-walk-check",
-        "text": "Plan a short walk, check the forecast and tell someone your route and return time"
+        "text": "Plan a short walk, check the forecast, pack a rain jacket, warm layer and charged phone, and tell someone your route and return time"
       },
       {
         "id": "call-112-999-ask",
@@ -1872,7 +1872,7 @@
       },
       {
         "id": "waterproof-pair-product-suited",
-        "text": "Waterproof a pair with a product suited to the material"
+        "text": "Waterproof a pair with a product suited to the material, using sprays only outdoors and letting shoes dry there"
       },
       {
         "id": "tell-when-sole-heel",
@@ -1950,7 +1950,7 @@
       },
       {
         "id": "store-petrol-approved-labelled",
-        "text": "Keep petrol in an approved, labelled can away from flames, and refuel outdoors with the engine off and cool"
+        "text": "Keep petrol in an approved, labelled can, outside the home and away from flames, and refuel outdoors with the engine off and cool"
       },
       {
         "id": "check-top-up-oil",
@@ -1966,11 +1966,11 @@
       },
       {
         "id": "drain-stale-fuel-into",
-        "text": "Drain stale fuel into a suitable container and take it to a proper disposal point"
+        "text": "Outdoors with the engine cold, drain stale fuel into a fuel can and take it to a proper disposal point"
       },
       {
         "id": "get-dead-mower-trimmer",
-        "text": "Get a dead mower or trimmer going by checking fuel, air and spark, never running it indoors or in a garage"
+        "text": "Get a dead mower or trimmer going by checking fuel, air and spark (with a spark tester, plug screwed in), never running it indoors or in a garage"
       }
     ],
     "soldering-diy-kits": [
@@ -1980,7 +1980,7 @@
       },
       {
         "id": "keep-head-out-fumes",
-        "text": "Use lead-free solder if you can, keep your face out of the fumes and wash your hands after"
+        "text": "Use lead-free solder if you can, but its fumes can still harm your lungs, so keep your face out of them and wash your hands after"
       },
       {
         "id": "tin-iron-tip-keep",
@@ -2018,7 +2018,7 @@
       },
       {
         "id": "do-push-up-raised",
-        "text": "Do a push-up, raised against a table if needed"
+        "text": "Do a push-up, against a wall or kitchen counter if needed"
       },
       {
         "id": "do-row-other-pulling",
@@ -2134,7 +2134,7 @@
     "woodworking": [
       {
         "id": "wear-eye-protection-add",
-        "text": "Wear eye protection, ear protection with machines and a dust mask for any dusty work, and no gloves near spinning blades"
+        "text": "Wear eye protection, ear protection with machines and a snug FFP2 (or better) dust mask, and keep gloves, loose hair, sleeves and jewellery away from spinning parts"
       },
       {
         "id": "measure-mark-square-cut",
@@ -2146,11 +2146,11 @@
       },
       {
         "id": "drill-pilot-hole-drive",
-        "text": "Drill a pilot hole and drive a screw flush"
+        "text": "Drill a pilot hole and drive a screw flush, taking the battery out or unplugging before changing a bit or blade"
       },
       {
         "id": "pare-chop-sharp-chisel",
-        "text": "Trim or chop wood with a sharp chisel, keeping both hands behind the edge"
+        "text": "Clamp the wood, then trim or chop it with a sharp chisel, keeping both hands behind the edge"
       },
       {
         "id": "sand-oil-surface-drying",
@@ -2680,7 +2680,7 @@
         },
         {
           "id": "food-shopping-meal-planning-leftovers",
-          "text": "Cool and cover leftovers, refrigerate them within two hours, and eat or freeze them within 2 to 3 days."
+          "text": "Cool and cover leftovers, refrigerate them within two hours, and eat or freeze them within 2 to 3 days (rice: chill within one hour, eat within a day)."
         }
       ],
       "resources": [
