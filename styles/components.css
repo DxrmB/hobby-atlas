@@ -1558,24 +1558,6 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
 .int-group { display: flex; flex-direction: column; gap: 0; }
 .int-row.is-umbrella { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }
 .int-row.is-umbrella:hover { background: var(--accent-soft); }
-.int-follow-btn {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1;
-  display: inline-grid;
-  place-items: center;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-.int-follow-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.int-follow-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .int-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
@@ -1602,7 +1584,6 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
 }
 .int-card.is-umbrella { border-color: var(--accent-border); }
 .int-card.is-following { border-color: var(--accent); }
-.int-card.is-curious { border-color: var(--star); }
 .int-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .int-theme-label {
   display: inline-flex;
@@ -2335,9 +2316,10 @@ a.btn-solid { color: var(--on-accent); }
   .hobby-grid .card-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 12px; }
   .hobby-grid .card-top, .hobby-grid .card-identity { display: contents; }
   .hobby-grid .card-top .hobby-icon-tile { grid-column: 1; grid-row: 1 / span 4; align-self: start; width: 36px; height: 36px; }
-  .hobby-grid .card-top .card-domain { grid-column: 2; grid-row: 1; justify-self: start; max-width: 100%; padding-right: 40px; }
+  /* The first line is as tall as the match badge and star, so a long name starts below them. */
+  .hobby-grid .card-top .card-domain { grid-column: 2; grid-row: 1; justify-self: start; max-width: 100%; padding-right: 40px; line-height: 22px; }
   .hobby-grid .card-body:has(.badge-match, .badge-active) .card-domain { padding-right: 130px; }
-  .hobby-grid .card-top-right { position: absolute; top: 4px; right: 4px; z-index: 1; }
+  .hobby-grid .card-top-right { position: absolute; top: 0; right: 4px; z-index: 1; }
   .hobby-grid .card-heading, .hobby-grid .card-reason, .hobby-grid .card-bottom { grid-column: 2; }
   .hobby-grid .card-reason { justify-self: start; }
   .hobby-grid .card-bottom { padding-top: 4px; }
@@ -2573,4 +2555,19 @@ select { max-width: 100%; min-width: 0; }
   html:has(.app-main :focus) { scroll-padding-top: 8px; }
   .compare-tray-items { display: none; }
   .drawer-header { max-height: 40vh; overflow-y: auto; }
+}
+
+/* ---------- Side panel: back to the page before ---------- */
+.drawer-header { flex-wrap: wrap; }
+/* The button shares the top line with ✕, and the page's own heading starts under them. */
+.drawer-back-row { order: -1; flex: 1 1 0; min-width: 0; }
+.drawer-header:has(.drawer-back-row:not(.hidden)) #drawer-header-content { order: 1; flex-basis: 100%; }
+.drawer-back { max-width: 100%; margin-left: -8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: left; }
+#drawer-header-content { flex: 1; min-width: 0; }
+/* A message waits above the open "more actions" menu instead of covering it. */
+body:has([data-drawer-more-toggle][aria-expanded="true"]) .toast { bottom: 250px; }
+
+/* ---------- Touch screens: nothing about keyboard keys ---------- */
+@media (hover: none) and (pointer: coarse) {
+  #shortcuts-btn, .more-menu-item kbd { display: none; }
 }

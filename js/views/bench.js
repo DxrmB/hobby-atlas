@@ -5,7 +5,7 @@ import {
 import { renderHobbyIconTile } from "../icons.js";
 import { getTopRecommendations, buildShoppingList } from "../engine.js";
 import { getStartedUseful, getNextUsefulStep, getUsefulProgress } from "./useful.js";
-import { getInterestState, INTEREST_FORMAT_LABELS } from "./interests.js";
+import { getInterestState, savedTopicIds, INTEREST_FORMAT_LABELS } from "./interests.js";
 
 const BENCH_QUEUE_SHOWN = 5;
 
@@ -39,8 +39,7 @@ function renderActiveStackHtml(activeHobbies) {
   return `
     <section class="bench-section">
       <div class="hairline-group-head">
-        <h2>Active (<span class="tabular">${activeHobbies.length}</span>)</h2>
-        <span class="bench-note">What you're currently exploring</span>
+        <h2>Doing now (<span class="tabular">${activeHobbies.length}</span>)</h2>
       </div>
       <div class="hairline-list">${activeHobbies.map((h) => `
         <div class="hairline-row bench-row">
@@ -48,12 +47,11 @@ function renderActiveStackHtml(activeHobbies) {
             <div class="hairline-title-line">
               ${renderHobbyIconTile(h, "icon-tile-xs")}
               <span class="hairline-title">${escapeHtml(h.name)}</span>
-              <span class="badge badge-active">Active</span>
             </div>
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
           <div class="hairline-right">
-            <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="Log a session of ${escapeHtml(h.name)}">+ Log</button>
+            <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="I did this: ${escapeHtml(h.name)}">I did this</button>
           </div>
         </div>`).join("")}</div>
     </section>`;
@@ -93,7 +91,7 @@ function renderBenchQueueHtml(queued, interestsData) {
     <section class="bench-section">
       <div class="hairline-group-head">
         <h2>To watch, hear or read (${queued.length})</h2>
-        <button type="button" class="btn btn-sm btn-ghost bench-head-action" data-bench-go="queue">Open queue</button>
+        <button type="button" class="btn btn-sm btn-ghost bench-head-action" data-bench-go="queue">All saved links</button>
       </div>
       <div class="hairline-list">${queued.slice(0, BENCH_QUEUE_SHOWN).map((link) => {
         const url = safeUrl(link.url);
@@ -114,7 +112,23 @@ function renderBenchQueueHtml(queued, interestsData) {
           </div>
         </div>`;
       }).join("")}</div>
-      ${rest > 0 ? `<p class="shop-note">And ${rest} more in your queue.</p>` : ""}
+      ${rest > 0 ? `<p class="shop-note">And ${rest} more saved.</p>` : ""}
+    </section>`;
+}
+
+// Topics saved from Curious.
+function renderBenchTopicsHtml(topics) {
+  if (!topics.length) return "";
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head"><h2>Saved topics (${topics.length})</h2></div>
+      <div class="hairline-list">${topics.map((it) => `
+        <div class="hairline-row bench-row" data-int-open="${escapeHtml(it.id)}">
+          <div class="hairline-main">
+            <span class="hairline-title"><button type="button" class="card-primary-btn">${escapeHtml(it.name)}</button></span>
+            <span class="hairline-sub">${escapeHtml(it.tagline)}</span>
+          </div>
+        </div>`).join("")}</div>
     </section>`;
 }
 
@@ -135,7 +149,7 @@ function renderSharedListHtml(shared, state) {
   return `
     <section class="bench-shared" aria-labelledby="bench-shared-title">
       <h2 id="bench-shared-title">A friend shared ${count} ${count === 1 ? "hobby" : "hobbies"} with you</h2>
-      <p>${missing ? "Have a look. Nothing is saved unless you add it." : "All of these are on your shortlist."}</p>
+      <p>${missing ? "Have a look. Nothing is saved unless you add it." : "You have saved all of these."}</p>
       <ul class="bench-shared-list">${shared.map((h) => `
         <li>
           ${renderHobbyIconTile(h, "icon-tile-sm")}
@@ -145,11 +159,11 @@ function renderSharedListHtml(shared, state) {
           </span>
           ${saved.has(h.id)
     ? `<span class="bench-shared-saved">★ Saved</span>`
-    : `<button type="button" class="btn btn-sm" data-list-add="${escapeHtml(h.id)}" aria-label="Add ${escapeHtml(h.name)} to my shortlist">☆ Add</button>`}
+    : `<button type="button" class="btn btn-sm" data-list-add="${escapeHtml(h.id)}" aria-label="Save ${escapeHtml(h.name)}">☆ Save</button>`}
         </li>`).join("")}
       </ul>
       <div class="bench-actions">
-        ${missing > 1 ? `<button type="button" class="btn btn-sm btn-solid" data-list-add-all>Add all ${missing} to my shortlist</button>` : ""}
+        ${missing > 1 ? `<button type="button" class="btn btn-sm btn-solid" data-list-add-all>Save all ${missing}</button>` : ""}
         <button type="button" class="btn btn-sm ${missing ? "btn-ghost" : ""}" data-list-close>${missing ? "No thanks" : "Done"}</button>
       </div>
     </section>`;
@@ -160,7 +174,7 @@ function renderBenchStartHtml(state) {
   return `
     <section class="bench-start" aria-labelledby="bench-start-title">
       <h2 id="bench-start-title">Nothing saved yet</h2>
-      <p>This is where the things you want to come back to are kept. Press ☆ on any hobby to save it here.</p>
+      <p>This is where the things you want to come back to are kept. Press ☆ on any hobby or topic to save it here.</p>
       <div class="bench-actions">
         <button type="button" class="btn btn-solid" data-bench-go="quiz">${state.quiz ? "See your quiz matches" : "Answer a few questions"}</button>
         <button type="button" class="btn" data-bench-go="explore">Browse hobbies</button>
@@ -193,7 +207,7 @@ function renderShoppingHtml(shortlisted, shopping) {
     <section class="bench-section">
       <div class="hairline-group-head">
         <h2>Starter shopping list</h2>
-        <span class="bench-note">For your shortlist · prices are rough estimates</span>
+        <span class="bench-note">For what you saved · prices are rough estimates</span>
       </div>
       ${listHtml}
       ${nothing.length ? `<p class="shop-note">Nothing to buy for: ${names(nothing)}</p>` : ""}
@@ -214,9 +228,11 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const recs = getTopRecommendations(allHobbies, state, 6, interestsData, noSuggest);
   const started = getStartedUseful(usefulItems, state);
   const queued = getInterestState(state).savedLinks.filter((l) => !l.done);
+  const savedTopics = new Set(savedTopicIds(state));
+  const topics = (interestsData?.interests || []).filter((it) => savedTopics.has(it.id));
   const rated = Object.keys(state.ratings || {}).some((id) => state.ratings[id] && byId.has(id));
   const empty = !(active.length || shortlisted.length || tried.length || state.sessions.length
-    || started.length || queued.length || rated);
+    || started.length || queued.length || savedTopics.size || rated);
   const canShare = shortlisted.some((h) => !h.isCustom);
 
   const renderRows = (items, { showLog = true } = {}) => {
@@ -228,21 +244,21 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
       if (h.location?.required) meta.push("Venue");
       else if (h.setup === "prep" || h.setup === "heavy") meta.push(SETUP_SHORT[h.setup] || h.setup);
       else if (h.session && h.session !== "flexible") meta.push(SESSION_SHORT[h.session] || h.session);
-      if (sessCount) meta.push(`${sessCount} sess`);
+      if (sessCount) meta.push(`done ${sessCount}×`);
       return `
         <div class="hairline-row bench-row" data-open-hobby="${escapeHtml(h.id)}">
           <div class="hairline-main">
             <div class="hairline-title-line">
               ${renderHobbyIconTile(h, "icon-tile-xs")}
               <span class="hairline-title"><button type="button" class="card-primary-btn">${escapeHtml(h.name)}</button></span>
-              ${isAct ? `<span class="badge badge-active">Active</span>` : ""}
+              ${isAct ? `<span class="badge badge-active">Doing</span>` : ""}
               ${rating ? `<span class="bench-stars tabular">★ ${rating}</span>` : ""}
             </div>
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
           <div class="hairline-right">
             <span class="hairline-meta tabular">${escapeHtml(meta.join(" · "))}</span>
-            ${showLog ? `<button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="Log a session of ${escapeHtml(h.name)}">+ Log</button>` : ""}
+            ${showLog ? `<button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="I did this: ${escapeHtml(h.name)}">I did this</button>` : ""}
           </div>
         </div>`;
     }).join("")}</div>`;
@@ -303,10 +319,10 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
 
   // Numbers only earn their space once sessions are being logged.
   const stats = state.sessions.length ? [
-    { v: active.length, k: "Active", color: "var(--accent)" },
-    { v: shortlisted.length, k: "Shortlisted", color: "var(--star)" },
+    { v: active.length, k: "Doing", color: "var(--accent)" },
+    { v: shortlisted.length, k: "Saved", color: "var(--star)" },
     { v: tried.length, k: "Tried", color: "var(--ok)" },
-    { v: state.sessions.length, k: "Sessions" },
+    { v: state.sessions.length, k: "Times done" },
     { v: `${totalMinutes}m`, k: "Total time" },
   ].filter((stat) => stat.v) : [];
   const section = (title, body, action = "") => `
@@ -319,16 +335,17 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
     stats.length ? `<div class="stat-strip">${stats.map((stat) => `<div class="stat-strip-item"><span class="stat-strip-v"${stat.color ? ` style="color:${stat.color}"` : ""}>${stat.v}</span><span class="stat-strip-k">${stat.k}</span></div>`).join("")}</div>` : "",
     renderActiveStackHtml(active),
     shortlisted.length ? section(
-      `Shortlisted (${shortlisted.length})`,
+      `Saved hobbies (${shortlisted.length})`,
       renderRows(shortlisted),
       canShare ? `<button type="button" class="btn btn-sm bench-head-action" data-share-list>Share my list</button>` : "",
     ) : "",
     renderBenchSkillsHtml(started, state),
     renderBenchQueueHtml(queued, interestsData),
+    renderBenchTopicsHtml(topics),
     renderShoppingHtml(shortlisted, shopping),
-    recsHtml ? section("Related Suggestions", recsHtml, `<span class="bench-note">Based on what you’ve saved and rated</span>`) : "",
+    recsHtml ? section("You might also like", recsHtml, `<span class="bench-note">Based on what you’ve saved and rated</span>`) : "",
     tried.length ? section(`Tried (${tried.length})`, renderRows(tried)) : "",
-    state.sessions.length ? section("Recent Sessions", sessionsHtml, sessionsFilterHtml) : "",
+    state.sessions.length ? section("Recently done", sessionsHtml, sessionsFilterHtml) : "",
     state.sessions.length
       ? section("12-Week Activity", renderHeatmapHtml(state.sessions), `<span class="bench-note">Quiet weeks are always fine</span>`)
       : "",

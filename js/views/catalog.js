@@ -37,11 +37,11 @@ const SOCIAL_FILTER_LABELS = { solo: "Fine on your own", group: "With others" };
 const COMMITMENT_FILTER_LABELS = { zero: "Whenever", light: "Now and then", ongoing: "Regularly" };
 const PLACE_FILTER_LABELS = { anywhere: "Do anywhere", venue: "Needs a special place", "has-nearby": "Can search nearby" };
 const STATUS_FILTER_LABELS = {
-  active: "Active Stack",
-  shortlisted: "Shortlisted",
+  active: "Doing now",
+  shortlisted: "Saved",
   tried: "Tried",
   untried: "Untried",
-  dismissed: "Dismissed",
+  dismissed: "Hidden",
   "all-active": "All Active",
 };
 const YIELD_FILTER_LABELS = { wear: "to wear", eat: "to eat or drink", display: "to display", give: "to give or sell", skill: "a skill" };
@@ -105,7 +105,7 @@ export function renderEmptyState(el, { filters, allHobbies = [], drops = [], hid
   const title = onlySearch ? `Nothing found for “${query}”` : labels.size ? "Nothing matches all of that" : "Nothing to show";
   const hint = drops.length
     ? drops.length === 1 && drops[0].key === "query" ? "Try a different word, or start again." : "Remove one of these to see more:"
-    : labels.size ? "Try fewer filters, or a different word." : "You have dismissed every hobby.";
+    : labels.size ? "Try fewer filters, or a different word." : "You have hidden every hobby.";
   el.innerHTML = `
     <h2 class="empty-title">${escapeHtml(title)}</h2>
     <p>${escapeHtml(hint)}</p>
@@ -145,7 +145,7 @@ export function renderCardHtml(item, state, showStartup = false) {
   const domShort = DOMAIN_META[h.domain]?.short || h.domain;
 
   const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}%</span>` : "";
-  const activeBadge = isActive ? `<span class="badge badge-active">Active</span>` : "";
+  const activeBadge = isActive ? `<span class="badge badge-active">Doing</span>` : "";
   const startup = showStartup ? startupCostParts(h) : null;
   const costBadge = startup
     ? `<span class="badge tabular">${escapeHtml(startup.start)}</span>${startup.fee ? `<span class="badge tabular">${escapeHtml(startup.fee)}</span>` : ""}`
@@ -168,9 +168,9 @@ export function renderCardHtml(item, state, showStartup = false) {
             <div class="card-actions">
               <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare ${escapeHtml(h.name)}" aria-pressed="${isCompared}">⇄</button>
               <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
-              <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss ${escapeHtml(h.name)}">✕</button>
+              <button class="icon-btn dismiss" data-action="dismiss" title="Not for me: hide it" aria-label="Hide ${escapeHtml(h.name)}">✕</button>
             </div>
-            <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist ${escapeHtml(h.name)}" aria-pressed="${isStarred}">★</button>
+            <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="${isStarred ? "Saved. Press to remove" : "Save"}" aria-label="Save ${escapeHtml(h.name)}" aria-pressed="${isStarred}">${isStarred ? "★" : "☆"}</button>
           </div>
         </div>
         <div class="card-heading">
@@ -210,7 +210,7 @@ export function renderListHtml(items, state, showStartup = false) {
     if (h.energy && h.energy !== "low") effortNotes.push("Physical");
 
     const statusChips = [];
-    if (isActive) statusChips.push(`<span class="list-tag is-active">Active</span>`);
+    if (isActive) statusChips.push(`<span class="list-tag is-active">Doing</span>`);
     if (h.location?.required) statusChips.push(`<span class="list-tag" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>`);
     if (h.ageLegal) statusChips.push(`<span class="list-tag is-legal" title="${escapeHtml(h.ageLegal.note)}">${escapeHtml(formatAgeLegalBadge(h.ageLegal))}</span>`);
     if (rating) statusChips.push(`<span class="list-tag is-rating tabular">★ ${rating}/5</span>`);
@@ -258,9 +258,9 @@ export function renderListHtml(items, state, showStartup = false) {
         </div>
         <div class="list-col-actions card-actions">
           <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare ${escapeHtml(h.name)}" aria-pressed="${isCompared}">⇄</button>
-          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist ${escapeHtml(h.name)}" aria-pressed="${isStarred}">★</button>
+          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="${isStarred ? "Saved. Press to remove" : "Save"}" aria-label="Save ${escapeHtml(h.name)}" aria-pressed="${isStarred}">${isStarred ? "★" : "☆"}</button>
           <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
-          <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss ${escapeHtml(h.name)}">✕</button>
+          <button class="icon-btn dismiss" data-action="dismiss" title="Not for me: hide it" aria-label="Hide ${escapeHtml(h.name)}">✕</button>
         </div>
       </article>`;
   }).join("");
@@ -381,14 +381,14 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <div class="drawer-head-text">
         <div class="card-domain" style="margin-bottom:3px">
           <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}${hobby.subdomain ? ` · ${escapeHtml(hobby.subdomain)}` : ""}
-          ${isActive ? ` <span class="badge badge-active">Active</span>` : ""}
+          ${isActive ? ` <span class="badge badge-active">Doing</span>` : ""}
         </div>
-        ${hobby.dailyLife ? DAILY_LIFE_BADGE : ""}
+        ${hobby.dailyLife && !checklist ? DAILY_LIFE_BADGE : ""}
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
         <div class="drawer-head-actions">
           ${discoverable ? `<button type="button" class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">More like this</button>` : ""}
-          ${checklist ? `<button type="button" class="btn btn-sm" data-open-useful="${escapeHtml(hobby.id)}">Useful checklist <span class="tabular">${checklist.done}/${checklist.total}</span></button>` : ""}
+          ${checklist ? `<button type="button" class="btn btn-sm" data-open-useful="${escapeHtml(hobby.id)}">Checklist <span class="tabular">${checklist.done}/${checklist.total}</span></button>` : ""}
           ${renderShareButton("hobby", hobby.id)}
         </div>
       </div>
@@ -533,7 +533,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
   const relatedInterests = (interestsData?.interests || []).filter((it) => (it.relatedHobbies || []).includes(hobby.id));
   const relatedInterestsHtml = relatedInterests.length
     ? `<div class="drawer-section">
-        <h3>Related Interests</h3>
+        <h3>Curious topics</h3>
         <div class="related-grid">
           ${relatedInterests.map((ri) => {
             const rt = themeMap.get(ri.theme);
@@ -549,7 +549,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
   const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} ${n === 1 ? "star" : "stars"}" aria-pressed="${n === rating}">★</button>`).join("");
   const sessionHistoryHtml = sessions.length
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${s.note ? ` — ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
-    : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
+    : `<span style="font-size:0.8rem;color:var(--muted)">Nothing noted yet.</span>`;
 
   const ageLegalHtml = hobby.ageLegal
     ? `<div class="age-legal-note"><span class="badge badge-legal">${escapeHtml(formatAgeLegalBadge(hobby.ageLegal))}</span><p>${escapeHtml(hobby.ageLegal.note)}</p></div>`
@@ -592,12 +592,12 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <textarea id="drawer-note-input" aria-label="Personal note" rows="3" placeholder="Write a quick personal note (thoughts, local spots, links, observations)...">${escapeHtml(note)}</textarea>
     </div>
     <div class="drawer-section">
-      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Log (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ Log Session</button></div>
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3>Times you did it (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ I did this</button></div>
       ${sessionHistoryHtml}
     </div>
     ${pairsHtml ? `<div class="drawer-section"><h3>Pairs well with</h3>${pairsHtml}</div>` : ""}
     <div class="drawer-section">
-      <h3>Related Hobbies</h3>
+      <h3>Hobbies like this</h3>
       <div class="related-grid">${relatedHtml}</div>
     </div>
     ${relatedInterestsHtml}
@@ -607,15 +607,15 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
 
   footerEl.innerHTML = `
     <div class="drawer-footer-primary">
-      <button type="button" class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Add to your Active Stack">${isActive ? "● Active" : "○ Set Active"}</button>
-      <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
+      <button type="button" class="btn btn-sm ${isActive ? "btn-solid" : ""}" data-drawer-action="active" title="Puts it at the top of My Bench">${isActive ? "● Doing this" : "○ I’m doing this"}</button>
+      <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Saved" : "☆ Save"}</button>
     </div>
     <div class="drawer-footer-more-wrap">
       <button type="button" class="btn btn-sm drawer-footer-more-btn" data-drawer-more-toggle="1" aria-expanded="false" aria-controls="drawer-footer-menu" aria-label="More actions">⋯</button>
       <div id="drawer-footer-menu" class="drawer-footer-secondary" role="group" aria-label="More hobby actions">
         <button type="button" class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
         <button type="button" class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
-        <button type="button" class="btn btn-sm ${isDismissed ? "" : "btn-danger"} drawer-footer-dismiss" data-drawer-action="dismiss">${isDismissed ? "Restore" : "✕ Dismiss"}</button>
+        <button type="button" class="btn btn-sm ${isDismissed ? "" : "btn-danger"} drawer-footer-dismiss" data-drawer-action="dismiss">${isDismissed ? "Restore" : "✕ Not for me"}</button>
       </div>
     </div>`;
 }
@@ -673,7 +673,7 @@ export function renderCompareModalBody(container, hobbies, state) {
             <td>
               <div class="pill-group">
                 <button class="btn btn-sm btn-primary" data-compare-open="${escapeHtml(h.id)}" aria-label="Open ${escapeHtml(h.name)}">Open</button>
-                <button class="btn btn-sm" data-compare-star="${escapeHtml(h.id)}" aria-label="${isStarred(h.id) ? "Saved" : "Shortlist"} ${escapeHtml(h.name)}">${isStarred(h.id) ? "★ Saved" : "☆ Shortlist"}</button>
+                <button class="btn btn-sm" data-compare-star="${escapeHtml(h.id)}" aria-label="Save ${escapeHtml(h.name)}" aria-pressed="${isStarred(h.id)}">${isStarred(h.id) ? "★ Saved" : "☆ Save"}</button>
               </div>
             </td>`)}
         </tbody>

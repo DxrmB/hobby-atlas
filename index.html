@@ -44,7 +44,7 @@
         <button class="nav-tab" data-view-tab="useful">Useful</button>
         <button class="nav-tab" data-view-tab="interests">Curious</button>
         <button class="nav-tab nav-tab-quiz" data-view-tab="quiz">Match Quiz</button>
-        <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill">0</span></button>
+        <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill hidden">0</span></button>
       </nav>
     </div>
     <div class="topbar-right">
@@ -52,9 +52,9 @@
       <div class="more-menu-wrap">
         <button id="more-menu-btn" class="btn btn-ghost btn-icon-sq" type="button" title="More actions" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">⋯</button>
         <div id="more-menu" class="more-menu hidden" role="menu" aria-label="More actions">
-          <button id="cmd-btn" class="more-menu-item" role="menuitem" type="button"><span>Commands</span><kbd>⌘K</kbd></button>
+          <button id="cmd-btn" class="more-menu-item" role="menuitem" type="button"><span>Jump to…</span><kbd>Ctrl K</kbd></button>
           <button id="location-btn" class="more-menu-item" role="menuitem" type="button"><span>My Location</span><span id="location-menu-label" class="nav-pill">Off</span></button>
-          <button id="dismissed-btn" class="more-menu-item" role="menuitem" type="button"><span>Dismissed</span><span id="dismissed-count" class="nav-pill tabular">0</span></button>
+          <button id="dismissed-btn" class="more-menu-item" role="menuitem" type="button"><span>Hidden</span><span id="dismissed-count" class="nav-pill tabular">0</span></button>
           <div class="more-menu-sep" role="separator"></div>
           <button id="io-btn" class="more-menu-item" role="menuitem" type="button"><span>Backup</span></button>
           <button id="shortcuts-btn" class="more-menu-item" role="menuitem" type="button"><span>Keyboard Shortcuts</span><kbd>?</kbd></button>
@@ -112,7 +112,7 @@
               <h3 class="filter-section-title">What to show</h3>
               <div class="filter-group">
                 <label class="filter-label" for="filter-status">Show</label>
-                <select id="filter-status"><option value="remaining">All but dismissed</option><option value="active">Active (●)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Not tried yet</option></select>
+                <select id="filter-status"><option value="remaining">Everything not hidden</option><option value="active">Doing now (●)</option><option value="shortlisted">Saved (★)</option><option value="tried">Tried (✓)</option><option value="untried">Not tried yet</option></select>
               </div>
               <div class="filter-group">
                 <label class="filter-label" for="filter-domain">Kind</label>
@@ -227,7 +227,7 @@
                 <button type="button" class="chip chip-toggle" data-quick-free="1" title="Filter to hobbies with €0 startup and €0 monthly cost">Free</button>
                 <button type="button" class="chip chip-toggle" data-quick-anywhere="1" title="Do anywhere: hobbies that do not need a gym, studio, club, or special venue">No venue needed</button>
                 <button type="button" class="chip chip-toggle chip-daily" data-quick-daily="1" aria-pressed="false" title="Filter to practical skills you use in everyday life">Daily-life skills <span class="nav-pill tabular" data-daily-count></span></button>
-                <button type="button" class="chip chip-toggle" data-quick-fast="1" title="Session length: drop in for a few minutes and stop whenever you like">Stop anytime</button>
+                <button type="button" class="chip chip-toggle" data-quick-fast="1" title="Session length: drop in for a few minutes and stop whenever you like">Stop any time</button>
               </div>
               <div class="budget-box">
                 <label class="budget-label">I have €<input id="budget-input" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" /> to start</label>
@@ -279,7 +279,7 @@
 
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
   <aside id="detail-drawer" class="detail-drawer" role="dialog" aria-modal="true" aria-label="Hobby Details">
-    <div class="drawer-header"><div id="drawer-header-content"></div><button id="drawer-close" class="icon-btn" aria-label="Close details">✕</button></div>
+    <div class="drawer-header"><div id="drawer-back-row" class="drawer-back-row hidden"><button type="button" id="drawer-back" class="btn btn-sm btn-ghost drawer-back">← Back</button></div><div id="drawer-header-content"></div><button id="drawer-close" class="icon-btn" aria-label="Close details">✕</button></div>
     <div id="drawer-body" class="drawer-body"></div>
     <div id="drawer-footer" class="drawer-footer"></div>
   </aside>
@@ -291,13 +291,13 @@
   </dialog>
 
   <dialog id="log-modal" aria-labelledby="log-modal-heading" class="modal">
-    <div class="modal-head"><h2 id="log-modal-heading"><span id="log-modal-title">Log Session</span> — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
+    <div class="modal-head"><h2 id="log-modal-heading"><span id="log-modal-title">I did this</span> — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
     <form id="log-form">
       <input id="log-edit-id" type="hidden" />
       <input id="log-hobby-id" type="hidden" />
       <div class="modal-body">
         <div class="form-grid-2">
-          <label class="field">Duration (minutes)<input id="log-minutes" type="number" min="1" max="600" value="15" required /></label>
+          <label class="field">How long (minutes)<input id="log-minutes" type="number" min="1" max="600" value="15" required /></label>
           <label class="field">Date<input id="log-date" type="date" required /></label>
         </div>
         <div class="field">
@@ -305,15 +305,15 @@
           <div class="rating-row" role="group" aria-labelledby="log-rating-label"><button type="button" class="star-btn" data-log-rate="1" aria-label="Rate 1 star" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="2" aria-label="Rate 2 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="3" aria-label="Rate 3 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="4" aria-label="Rate 4 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="5" aria-label="Rate 5 stars" aria-pressed="false">★</button></div>
           <input id="log-rating" type="hidden" />
         </div>
-        <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="What you tried, score achieved, or whether to repeat..."></textarea></label>
+        <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="Anything you want to remember…"></textarea></label>
       </div>
-      <div class="modal-foot"><button type="button" class="btn" data-close="log-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Session</button></div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="log-modal">Cancel</button><button type="submit" class="btn btn-solid">Save</button></div>
     </form>
   </dialog>
 
   <dialog id="dismissed-modal" aria-labelledby="dismissed-modal-heading" class="modal">
-    <div class="modal-head"><h2 id="dismissed-modal-heading">Dismissed Hobbies</h2><button class="icon-btn" data-close="dismissed-modal" aria-label="Close">✕</button></div>
-    <div class="modal-body"><input id="dismissed-search" type="search" aria-label="Filter dismissed hobbies" placeholder="Filter dismissed hobbies..." /><div id="dismissed-list" style="display:flex;flex-direction:column;gap:7px"></div></div>
+    <div class="modal-head"><h2 id="dismissed-modal-heading">Hidden hobbies</h2><button class="icon-btn" data-close="dismissed-modal" aria-label="Close">✕</button></div>
+    <div class="modal-body"><input id="dismissed-search" type="search" aria-label="Search hidden hobbies" placeholder="Search hidden hobbies…" /><div id="dismissed-list" style="display:flex;flex-direction:column;gap:7px"></div></div>
     <div class="modal-foot"><button id="restore-all-btn" class="btn">Restore All</button><button class="btn" data-close="dismissed-modal">Close</button></div>
   </dialog>
 
@@ -369,19 +369,19 @@
     <div class="modal-head"><h2 id="picker-modal-heading">Pick for Me</h2><button class="icon-btn" data-close="picker-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div class="segmented picker-mode-row" role="group" aria-label="Pick source">
-        <button id="picker-mode-bench" class="seg-btn" type="button" data-picker-mode="bench" aria-pressed="false">From my bench</button>
-        <button id="picker-mode-surprise" class="seg-btn active" type="button" data-picker-mode="surprise" aria-pressed="true">Surprise me (untried)</button>
+        <button id="picker-mode-bench" class="seg-btn" type="button" data-picker-mode="bench" aria-pressed="false">From my saved</button>
+        <button id="picker-mode-surprise" class="seg-btn active" type="button" data-picker-mode="surprise" aria-pressed="true">Something new</button>
       </div>
       <div class="form-grid-2">
-        <label class="field">Available time
+        <label class="field">How long have you got?
           <select id="picker-time">
-            <option value="flexible">Quick drop-in (&lt;25m)</option>
-            <option value="short" selected>Short (30–60m)</option>
-            <option value="block">Block (1–3h)</option>
-            <option value="any">Any duration</option>
+            <option value="flexible">A few minutes</option>
+            <option value="short" selected>Up to an hour</option>
+            <option value="block">A few hours</option>
+            <option value="any">Any length</option>
           </select>
         </label>
-        <label class="field">Energy level
+        <label class="field">Energy
           <select id="picker-energy">
             <option value="all" selected>Any energy</option>
             <option value="low">Low (calm)</option>
@@ -389,18 +389,18 @@
             <option value="high">High (active)</option>
           </select>
         </label>
-        <label class="field">Setting
+        <label class="field">Where
           <select id="picker-setting">
             <option value="all" selected>Anywhere</option>
-            <option value="on-screen">On-screen</option>
-            <option value="indoors">Indoors (incl. hybrid)</option>
-            <option value="outdoors">Outdoors (incl. hybrid)</option>
-            <option value="hybrid">Hybrid (mixed settings)</option>
+            <option value="on-screen">On a screen</option>
+            <option value="indoors">Indoors</option>
+            <option value="outdoors">Outdoors</option>
+            <option value="hybrid">Indoors or out</option>
           </select>
         </label>
         <div class="picker-checks">
           <label class="picker-check"><input id="picker-at-home" type="checkbox" /> I'm at home</label>
-          <label class="picker-check"><input id="picker-free-only" type="checkbox" /> Free only (€0)</label>
+          <label class="picker-check"><input id="picker-free-only" type="checkbox" /> Free only</label>
         </div>
       </div>
       <div id="picker-result" class="picker-result" aria-live="polite"></div>
@@ -411,8 +411,8 @@
     </div>
   </dialog>
 
-  <dialog id="cmd-modal" class="cmd-modal" aria-label="Commands">
-    <input id="cmd-input" class="cmd-input" type="text" role="combobox" aria-label="Commands and hobby search" aria-expanded="true" aria-controls="cmd-list" placeholder="Jump to a hobby, view, or action..." autocomplete="off" />
+  <dialog id="cmd-modal" class="cmd-modal" aria-label="Jump to">
+    <input id="cmd-input" class="cmd-input" type="text" role="combobox" aria-label="Jump to a hobby, section or action" aria-expanded="true" aria-controls="cmd-list" placeholder="Jump to a hobby, section or action…" autocomplete="off" />
     <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Results"></div>
   </dialog>
 

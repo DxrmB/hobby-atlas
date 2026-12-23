@@ -67,7 +67,7 @@ test("wishes describe hobbies; dismissed things drop back or out", () => {
   assert.notEqual(ids(find("guitar", state), "hobbies")[0], top);
   assert.ok(!ids(find("space", state), "topics").includes("space-astrophysics"));
   const only = find(hobbies.find((h) => h.id === top).name, { ...createDefaultState(), dismissed: [top] });
-  assert.ok(section(only, "hobbies").rows.some((r) => r.id === top && r.line === "You dismissed this"), "asked for by name, it is still found");
+  assert.ok(section(only, "hobbies").rows.some((r) => r.id === top && r.line === "You hid this"), "asked for by name, it is still found");
 });
 
 test("counts are said in words, and See all only offers more than is listed", () => {

@@ -2,7 +2,7 @@
 import { escapeHtml, safeUrl, splitSafety } from "../utils.js";
 import { renderIcon, renderHobbyIconTile } from "../icons.js";
 import { getStartedUseful, getNextUsefulStep, getUsefulProgress, searchUsefulItems } from "./useful.js";
-import { getInterestState, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
+import { getInterestState, savedTopicIds, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
 import { prepareSearch } from "../engine.js";
 
 export const HOME_TIMES = [
@@ -11,6 +11,9 @@ export const HOME_TIMES = [
   { id: "hour", label: "An hour" },
   { id: "long", label: "An afternoon" },
 ];
+
+const HOME_BORED = /\b(bored|boredom)\b|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$/i;
+const HOME_LEISURE = /\b(something|anything|stuff|things)\s+to\s+(watch|read|listen)\b|\b(watch|read|listen)\b.*\b(tonight|today)\b/i;
 
 const HOME_DOORS = [
   { go: "explore", icon: "sparkles", title: "Something fun", line: "Hobbies to try" },
@@ -58,6 +61,7 @@ const HOME_SESSION_WORDS = {
 const HOME_CARRY_HOBBIES = 3;
 const HOME_CARRY_SKILLS = 2;
 const HOME_CARRY_PICKS = 2;
+const HOME_CARRY_TOPICS = 2;
 
 // A fixed scramble of a string: the same day gives the same order, the next day another.
 function homeHash(text) {
@@ -149,22 +153,28 @@ export function chooseHomeIdeas({ hobbies, usefulItems, interests, state, day, t
   };
 }
 
-// What the person already has on the go: their hobbies, part-done checklists and queued picks.
-export function getHomeCarryOn({ hobbies, usefulItems, state }) {
+// What the person already has on the go: their hobbies, part-done checklists,
+// saved links and saved topics.
+export function getHomeCarryOn({ hobbies, usefulItems, state, interests = null }) {
   const byId = new Map(hobbies.map((h) => [h.id, h]));
   const active = (state.active || []).filter((id) => byId.has(id));
   const saved = (state.shortlisted || []).filter((id) => byId.has(id) && !active.includes(id));
+  const skills = getStartedUseful(usefulItems, state);
+  // A hobby whose checklist row is shown is not listed a second time.
+  const ticking = new Set(skills.slice(0, HOME_CARRY_SKILLS).map((item) => item.id));
   const own = [
     ...active.map((id) => ({ hobby: byId.get(id), why: "You’re doing this" })),
-    ...saved.map((id) => ({ hobby: byId.get(id), why: "On your shortlist" })),
-  ];
-  const skills = getStartedUseful(usefulItems, state);
+    ...saved.map((id) => ({ hobby: byId.get(id), why: "Saved" })),
+  ].filter((x) => !ticking.has(x.hobby.id));
   const picks = getInterestState(state).savedLinks.filter((l) => !l.done && safeUrl(l.url));
+  const savedTopics = new Set(savedTopicIds(state));
+  const topics = (interests?.interests || []).filter((it) => savedTopics.has(it.id));
   return {
     hobbies: own.slice(0, HOME_CARRY_HOBBIES),
     skills: skills.slice(0, HOME_CARRY_SKILLS),
     picks: picks.slice(0, HOME_CARRY_PICKS),
-    total: own.length + skills.length + picks.length,
+    topics: topics.slice(0, HOME_CARRY_TOPICS),
+    total: own.length + skills.length + picks.length + topics.length,
   };
 }
 
@@ -221,6 +231,8 @@ function homeTopicLine(topic, terms) {
 export function searchEverything({ query, hobbies = [], usefulItems = [], interests = null, state }) {
   const typed = String(query || "").trim();
   if (typed.length < HOME_SEARCH_MIN) return null;
+  // "I'm bored" names nothing to look up; it gets the three ways in instead.
+  if (HOME_BORED.test(typed)) return { query: typed, corrected: null, bored: true, sections: [] };
   const topics = interests?.interests || [];
   const search = prepareSearch(
     [...hobbies, ...usefulItems.filter((x) => !x.hobby), ...topics, homeWordList(usefulItems, interests)],
@@ -239,7 +251,7 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
       || (HOME_CURVE_RANK[a.item.learningCurve] ?? 3) - (HOME_CURVE_RANK[b.item.learningCurve] ?? 3)
       || a.item.name.localeCompare(b.item.name));
   const hobbyRows = hobbyHits.slice(0, HOME_SEARCH_SHOWN.hobbies).map(({ item, score }) => ({
-    id: item.id, item, score, name: item.name, line: gone.has(item.id) ? "You dismissed this" : item.tagline,
+    id: item.id, item, score, name: item.name, line: gone.has(item.id) ? "You hid this" : item.tagline,
   }));
 
   const listed = searchUsefulItems(usefulItems, terms.join(" ")).filter((x) => homeStartsWords(homeSkillText(x), terms));
@@ -281,7 +293,9 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
       all: { query: words, count: filterInterests(interests, { ...createInterestFilters(), query: words }, state).length } },
   ].filter((s) => s.rows.length)
     // The section holding the closest match comes first; equal ones keep this order.
-    .sort((a, b) => b.rows[0].score - a.rows[0].score);
+    // Someone after "something to watch" wants Curious before hobbies with "watching" in the name.
+    .sort((a, b) => (HOME_LEISURE.test(typed) ? (b.id === "topics") - (a.id === "topics") : 0)
+      || b.rows[0].score - a.rows[0].score);
   // Offer "See all" only when there is more to see than is listed here.
   for (const s of sections) s.more = s.total > s.rows.length && s.all.count > s.rows.length;
   return { query: typed, corrected: search.corrected, sections };
@@ -296,6 +310,7 @@ const HOME_SEARCH_NOUNS = {
 // What a screen reader is told after typing.
 export function describeHomeSearch(found) {
   if (!found) return "";
+  if (found.bored) return "Three places to start";
   if (!found.sections.length) return `Nothing matches ${found.query}`;
   const parts = found.sections.map((s) => {
     // The same number as on the "See all" button, when there is one.
@@ -327,13 +342,17 @@ function renderCarryOn(carry, state, interests) {
     )),
     ...carry.picks.map((link) => {
       const url = safeUrl(link.url);
-      const line = [INTEREST_FORMAT_LABELS[link.format] || link.format, topicName(link.interestId), "in your queue"].filter(Boolean).join(" · ");
+      const line = [INTEREST_FORMAT_LABELS[link.format] || link.format, topicName(link.interestId), "saved link"].filter(Boolean).join(" · ");
       return `<li><a class="home-row" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-int-pick-link data-pick-url="${escapeHtml(url)}">
           <span class="hobby-icon-tile icon-tile-sm">${renderIcon("book")}</span>
           <span class="home-row-text"><span class="home-row-name">${escapeHtml(link.title)}</span><span class="home-row-line">${escapeHtml(line)}</span></span>
           <span class="home-chevron" aria-hidden="true">↗</span>
         </a></li>`;
     }),
+    ...carry.topics.map((topic) => renderCarryRow(
+      `data-int-open="${escapeHtml(topic.id)}"`, `<span class="hobby-icon-tile icon-tile-sm">${renderIcon("compass")}</span>`,
+      topic.name, "Saved topic",
+    )),
   ].join("");
   return `
     <section class="home-block" aria-labelledby="home-carry-title">
@@ -405,8 +424,19 @@ const HOME_SEARCH_OPEN = {
   topics: "data-int-open",
 };
 
+function renderDoors() {
+  const doors = HOME_DOORS.map((d) => `
+    <li><button type="button" class="home-door" data-home-go="${d.go}">
+      <span class="home-door-icon">${renderIcon(d.icon)}</span>
+      <span class="home-door-text"><span class="home-door-title">${escapeHtml(d.title)}</span><span class="home-door-line">${escapeHtml(d.line)}</span></span>
+      <span class="home-chevron" aria-hidden="true">›</span>
+    </button></li>`).join("");
+  return `<ul class="home-doors">${doors}</ul>`;
+}
+
 function renderHomeResults(found, loading) {
   if (loading.data) return `<p class="home-wait">Still loading, one moment…</p>`;
+  if (found?.bored) return `<div class="home-none"><h2>Bored? Start here</h2></div>${renderDoors()}`;
   if (!found?.sections.length) {
     if (loading.interests) return `<p class="home-wait">Still looking…</p>`;
     const examples = HOME_SEARCH_EXAMPLES.map((word) => `<button type="button" class="chip" data-home-try="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join("");
@@ -446,16 +476,10 @@ export function renderHomeView(root, {
 }) {
   if (!root) return;
   const searching = query.trim().length >= HOME_SEARCH_MIN;
-  const doors = HOME_DOORS.map((d) => `
-    <li><button type="button" class="home-door" data-home-go="${d.go}">
-      <span class="home-door-icon">${renderIcon(d.icon)}</span>
-      <span class="home-door-text"><span class="home-door-title">${escapeHtml(d.title)}</span><span class="home-door-line">${escapeHtml(d.line)}</span></span>
-      <span class="home-chevron" aria-hidden="true">›</span>
-    </button></li>`).join("");
-  const carry = getHomeCarryOn({ hobbies, usefulItems, state });
+  const carry = getHomeCarryOn({ hobbies, usefulItems, state, interests });
   const chips = HOME_TIMES.map((t) => `<button type="button" class="chip ${t.id === time ? "active" : ""}" data-home-time="${t.id}" aria-pressed="${t.id === time}">${escapeHtml(t.label)}</button>`).join("");
   const main = searching ? renderHomeResults(found, loading) : `
-      <ul class="home-doors">${doors}</ul>
+      ${renderDoors()}
       <button type="button" class="home-quiz" data-home-go="quiz">
         <span>${state.quiz ? "See your quiz matches" : "Not sure? Answer a few questions"}</span>
         <span class="home-chevron" aria-hidden="true">→</span>

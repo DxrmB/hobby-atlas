@@ -266,7 +266,7 @@ export function pruneQuiz(draft) {
 export const MOODS = [
   { val: "fun", label: "Something fun", sub: "Find a hobby that suits you", icon: "sparkles" },
   { val: "useful", label: "Something useful", sub: "A skill you will need", icon: "wrench" },
-  { val: "curious", label: "Something to get into", sub: "A topic to read and watch", icon: "compass" },
+  { val: "curious", label: "Something to be curious about", sub: "Things to watch, hear or read", icon: "compass" },
 ];
 
 // The shorter quizzes behind the other two moods. Answers are kept for this visit only.
@@ -776,7 +776,7 @@ function resultCard({ hobby: h, misses = [] }, { badge, isTop = false, note = ""
 
       <div class="quiz-result-actions">
         <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}" aria-label="Open ${escapeHtml(h.name)}">Open</button>
-        <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-label="${isStarred ? "Saved" : "Shortlist"} ${escapeHtml(h.name)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
+        <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-label="Save ${escapeHtml(h.name)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "☆ Save"}</button>
         <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}" aria-label="Not for me: ${escapeHtml(h.name)}" aria-expanded="${isRejecting}">✕ Not for me</button>
       </div>
     </article>`;
@@ -855,7 +855,7 @@ function renderResultsView(draft, result, state, ui = {}, data = {}) {
     ? `
       <div class="quiz-empty">
         <h2>No matches left</h2>
-        <p>You’ve dismissed everything available right now. Retake the quiz or restore dismissed hobbies from My Bench.</p>
+        <p>You’ve hidden everything available right now. Retake the quiz, or bring hobbies back under ⋯, then Hidden.</p>
         <button type="button" class="btn btn-solid" data-quiz-retake="1">Retake Quiz</button>
       </div>`
     : `
