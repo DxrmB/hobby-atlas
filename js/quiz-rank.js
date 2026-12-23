@@ -110,6 +110,13 @@ function newcomerPenalty(hobby, quiz) {
   return penalty;
 }
 
+// Someone who wants people gets real group hobbies first. "Either" ones follow,
+// and last those usually done alone at home, such as coding.
+function companyPenalty(hobby, quiz) {
+  if (quiz.social !== "group" || hobby.social !== "either") return 0;
+  return hobby.space === "big" || !matchesLocationFilter(hobby, "anywhere") ? 8 : 18;
+}
+
 // Small preferences among equals: quick to start, easy, cheap.
 function easeBonus(hobby) {
   return ({ quick: 2, prep: 1 }[hobby.setup] || 0) + ({ easy: 2, moderate: 1 }[hobby.learningCurve] || 0) + (hobby.cost === "free" ? 1 : 0);
@@ -184,7 +191,7 @@ export function rankForQuiz(hobbies, quiz = {}, { rejections = null, dismissed =
       const { score, reasons } = scoreHobbyForQuiz(hobby, quiz, rejections);
       const fit = vibeFit(hobby, quiz.vibe);
       const value = score + (fit === null ? 0 : (fit - 0.7) * 24)
-        - newcomerPenalty(hobby, quiz) + easeBonus(hobby) + wellKnown(hobby, 1)
+        - newcomerPenalty(hobby, quiz) - companyPenalty(hobby, quiz) + easeBonus(hobby) + wellKnown(hobby, 1)
         + shuffleBonus(hobby.id, keys, shuffle);
       const misses = quizMisses(hobby, quiz);
       // Costing far more than asked is further off than one step over.
@@ -302,7 +309,8 @@ export function quizWhy(hobby, quiz = {}) {
   if (quiz.domains?.length > 1 && quiz.domains.includes(hobby.domain)) add(`${DOMAIN_META[hobby.domain]?.short || hobby.domain}, which you picked`);
   if (quiz.maxCost && quiz.maxCost !== "high" && COST_ORDER[hobby.cost] <= COST_ORDER[quiz.maxCost]) add(money);
   if (quiz.social === "solo" && hobby.social !== "group") add("Fine on your own");
-  if (quiz.social === "group" && hobby.social !== "solo") add("Done with other people");
+  if (quiz.social === "group" && hobby.social === "group") add("Done with other people");
+  if (quiz.social === "group" && hobby.social === "either") add("Can be done with others");
   if (Object.hasOwn(SESSION_ORDER, quiz.session) && SESSION_ORDER[hobby.session] <= SESSION_ORDER[quiz.session]) add(SESSION_WHY[hobby.session]);
   const home = [
     quiz.noise === "quiet" && hobby.noise === "quiet" && "quiet",

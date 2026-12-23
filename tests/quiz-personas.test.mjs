@@ -30,3 +30,13 @@ test("asking for something at home does not offer pubs, halls or churches", () =
   assert.deepEqual(quizMisses(quizNight, { settings: ["indoors"], venue: "venue" }), []);
   assert.ok(!quizWhy(quizNight, { settings: ["indoors", "outdoors"] }).includes("At home, no screen needed"));
 });
+
+test("someone who wants company gets things done together first, and honest reasons", () => {
+  const conor = { vibe: "any", maxCost: "low", social: "group", session: "block" };
+  const picks = run(conor).picks.map((e) => e.hobby);
+  assert.ok(picks.filter((h) => h.social === "group").length >= 4, picks.map((h) => h.id).join());
+  assert.ok(!picks.some((h) => h.id === "coding-side-projects" || h.id === "monkeytype"));
+  const either = byId("strength-training");
+  assert.ok(!quizWhy(either, { social: "group" }).includes("Done with other people"));
+  assert.ok(quizWhy(either, { social: "group" }).includes("Can be done with others"));
+});
