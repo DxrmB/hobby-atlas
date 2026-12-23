@@ -1,0 +1,32 @@
+// Believable people and what the quizzes hand them. Each test pins one thing
+// that went wrong for someone.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+import { rankForQuiz, quizMisses, quizWhy } from "../js/quiz-rank.js";
+import { pruneQuiz } from "../js/views/quiz.js";
+
+const read = (name) => JSON.parse(fs.readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
+const all = read("hobbies");
+const useful = read("useful");
+const hobbies = all.filter((h) => !useful.only.includes(h.id));
+const byId = (id) => hobbies.find((h) => h.id === id);
+const shown = (result) => [...result.picks, ...result.near].map((e) => e.hobby);
+const run = (answers) => rankForQuiz(hobbies, pruneQuiz(answers));
+
+test("asking for something at home does not offer pubs, halls or churches", () => {
+  const eoin = { vibe: "chill-unwind", domains: ["Music & Performance"], settings: ["indoors"], maxCost: "moderate", social: "solo", session: "short", space: "small", noise: "quiet" };
+  for (const answers of [eoin, { vibe: "any", settings: ["indoors"], social: "group" }, { vibe: "sharp-logic", settings: ["indoors", "on-screen"], social: "group", maxCost: "free" }]) {
+    for (const h of run(answers).picks.map((e) => e.hobby)) {
+      assert.ok(!(h.setting === "indoors" && (h.space === "big" || h.location?.required)), `${h.id} for ${JSON.stringify(answers)}`);
+    }
+  }
+  const quizNight = byId("pub-quizzes-trivia");
+  assert.ok(quizMisses(quizNight, { settings: ["indoors"] }).length);
+  assert.ok(quizMisses(byId("organ"), { venue: "home" }).length, "an organ is in a church");
+  // Someone who also picked Outside, or wants to go somewhere, is happy to leave home.
+  assert.deepEqual(quizMisses(quizNight, { settings: ["indoors", "outdoors"] }), []);
+  assert.deepEqual(quizMisses(quizNight, { settings: ["indoors"], venue: "venue" }), []);
+  assert.ok(!quizWhy(quizNight, { settings: ["indoors", "outdoors"] }).includes("At home, no screen needed"));
+});

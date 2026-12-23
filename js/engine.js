@@ -53,6 +53,16 @@ const COMMITMENT_REASON_LABELS = {
 
 const ENERGY_ORDER = { low: 0, medium: 1, high: 2 };
 
+// Indoors, but somewhere you have to go to: a pub quiz, a dance class, a church organ.
+export const awayIndoors = (hobby) => hobby.setting === "indoors" && (hobby.space === "big" || !matchesLocationFilter(hobby, "anywhere"));
+
+// The first place on offer is "At home". Unless the person also picked "Outside",
+// or asked to go somewhere, a club or venue does not count as that.
+export function needsGoingOut(hobby, quiz) {
+  return Boolean(quiz.settings?.includes("indoors")) && !quiz.settings.includes("outdoors")
+    && quiz.venue !== "venue" && awayIndoors(hobby);
+}
+
 export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   if (!quiz || typeof quiz !== "object") return { score: 0, reasons: [] };
   let points = 0;
@@ -81,7 +91,9 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
     : [];
   if (wantedSettings.length > 0) {
     maxPoints += 20;
-    if (wantedSettings.includes(hobby.setting)) {
+    if (needsGoingOut(hobby, quiz)) {
+      dealbreakerFactor *= 0.5;
+    } else if (wantedSettings.includes(hobby.setting)) {
       points += 20;
       genericReasons.push(SETTING_LABELS[hobby.setting] || hobby.setting);
     } else {
@@ -108,7 +120,7 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   // Stay home vs venue required (uses location.required)
   if (quiz.venue === "home" || quiz.venue === "venue") {
     maxPoints += 14;
-    const needsVenue = !matchesLocationFilter(hobby, "anywhere");
+    const needsVenue = !matchesLocationFilter(hobby, "anywhere") || awayIndoors(hobby);
     if (quiz.venue === "home") {
       if (!needsVenue) { points += 14; distinctiveReasons.push("At home"); }
     } else if (needsVenue) {

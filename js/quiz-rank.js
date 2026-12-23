@@ -2,7 +2,7 @@
 // this adds what a newcomer needs on top: hard answers come first, demanding hobbies
 // wait until asked for, look-alikes are spread out, and ties are not left to the alphabet.
 import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, DOMAIN_META, domainOfSubdomain } from "./utils.js";
-import { scoreHobbyForQuiz, VIBE_TAGS } from "./engine.js";
+import { scoreHobbyForQuiz, VIBE_TAGS, awayIndoors, needsGoingOut } from "./engine.js";
 import { matchesLocationFilter } from "./location.js";
 
 export const QUIZ_PICKS = 6;
@@ -64,9 +64,10 @@ export function quizMisses(hobby, quiz = {}, { taste = true } = {}) {
     add("cost", startEur(hobby) ? `Costs about €${startEur(hobby)} to start` : "Costs more than you said");
   }
   if (quiz.settings?.length && !quiz.settings.includes(hobby.setting)) add("setting", SETTING_MISS[hobby.setting] || "Somewhere else");
+  else if (needsGoingOut(hobby, quiz)) add("setting", "Not at home: you go somewhere for it");
   if (quiz.social === "solo" && hobby.social === "group") add("social", "Needs other people");
   if (quiz.social === "group" && hobby.social === "solo") add("social", "Usually done alone");
-  if (quiz.venue === "home" && !matchesLocationFilter(hobby, "anywhere")) add("venue", "Needs a club, studio or special place");
+  if (quiz.venue === "home" && (!matchesLocationFilter(hobby, "anywhere") || awayIndoors(hobby))) add("venue", "Needs a club, studio or special place");
   if (Object.hasOwn(SETUP_ORDER, quiz.maxSetup) && SETUP_ORDER[hobby.setup] > SETUP_ORDER[quiz.maxSetup]) add("setup", "Takes longer to get ready");
   if (Object.hasOwn(SESSION_ORDER, quiz.session) && SESSION_ORDER[hobby.session] > SESSION_ORDER[quiz.session] + 1) add("session", "Takes longer than you have");
   // Done out in the world ("big"): no noise, mess or storage comes home.
@@ -309,11 +310,11 @@ export function quizWhy(hobby, quiz = {}) {
     quiz.space === "small" && hobby.space === "small" && "packs away small",
   ].filter(Boolean);
   if (hobby.space !== "big" && home.length) add(home.join(", ").replace(/^./, (c) => c.toUpperCase()));
-  if (quiz.settings?.includes(hobby.setting)) add(PLACE_WHY[hobby.setting]);
+  if (quiz.settings?.includes(hobby.setting)) add(awayIndoors(hobby) ? "Indoors, away from screens" : PLACE_WHY[hobby.setting]);
   if (quiz.challenge === "easy" && hobby.learningCurve === "easy") add("Fun from the first day");
   if (quiz.challenge === "deep" && hobby.skillCeiling !== "casual") add("Room to keep getting better for years");
   if (quiz.venue === "venue" && !matchesLocationFilter(hobby, "anywhere")) add("Somewhere to go and join in");
-  if (quiz.venue === "home" && matchesLocationFilter(hobby, "anywhere")) add("No club or studio needed");
+  if (quiz.venue === "home" && matchesLocationFilter(hobby, "anywhere") && !awayIndoors(hobby)) add("No club or studio needed");
   // With little to go on, say what makes it an easy one to try.
   if (lines.length < 2) add(hobby.learningCurve === "easy" ? "Easy to pick up" : "");
   if (lines.length < 2) add(money);
