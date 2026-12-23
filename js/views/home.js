@@ -2,7 +2,7 @@
 import { escapeHtml, safeUrl, splitSafety } from "../utils.js";
 import { renderIcon, renderHobbyIconTile } from "../icons.js";
 import { getStartedUseful, getNextUsefulStep, getUsefulProgress, searchUsefulItems } from "./useful.js";
-import { getInterestState, savedTopicIds, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
+import { getInterestState, savedTopicIds, interestPickKind, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
 import { prepareSearch } from "../engine.js";
 
 export const HOME_TIMES = [
@@ -14,6 +14,57 @@ export const HOME_TIMES = [
 
 const HOME_BORED = /\b(bored|boredom)\b|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$/i;
 const HOME_LEISURE = /\b(something|anything|stuff|things)\s+to\s+(watch|read|listen)\b|\b(watch|read|listen)\b.*\b(tonight|today)\b/i;
+
+// Sentences that say what someone is after instead of naming it.
+const HOME_ASK_LEAD = /^(please )?(i (want|need|would like)( to)?|id like( to)?|can you|find me|give me|show me|looking for) /;
+const HOME_ASK_TRAIL = /( (please|tonight|today|now|right now|this evening))+$/;
+const HOME_ASK_TRAVEL = / (on|for|during) (the |a |my )?(school )?(bus|train|commute|car journey|long journey|journey|way home|way to school|way into town)( home| to school| journey| ride| into town)?$/;
+const HOME_ASK_KIND = /^(something|anything|stuff|things?)( good| fun| new| nice)? to (listen|listen to|hear|watch|read)$/;
+// What may stand in front of "on the bus".
+const HOME_ASK_MOVING = /^$|^(bored|im bored|(something|anything|stuff|things?)( good| fun)?( to (do|listen|listen to|hear|watch|read))?|to (do|listen|listen to|watch|read)|listen|listen to|podcasts?|music|what (can|should) i do)$/;
+const HOME_ASK_DEEP = /^(what (can|could|should) i )?(get|be|become) (really |very |properly |actually )?(good|great|better) at( something| anything)?$|^(something|a skill|a hobby) (to|i can) (master|(get|become) (really |very |properly )?(good|great) at)$/;
+const HOME_ASK_AT = /^(get|become|be) (really |very |properly )?(good|better) at (?!something$|anything$)/;
+const HOME_ASK_SPARE = /^((i have|ive|ive got|got|have got|i got)( got)? )?(a spare |an? |one |1 |half an )?(hour|(5|10|15|20|30|45|five|ten|a few|few) (min|mins|minutes)|afternoon)( free| spare| to (kill|fill|spare))?$/;
+const HOME_ASK_TIMES = [
+  ["short", /\b(5|10|15|five|ten|few) (min|mins|minutes)\b/],
+  ["hour", /\bhour\b|\b(20|30|45) (min|mins|minutes)\b/],
+  ["long", /\b(afternoon|all day|weekend)\b/],
+];
+const HOME_KIND_WORDS = { listen: "listen to", watch: "watch", read: "read" };
+const HOME_READY_SHOWN = 3;
+// Things that can be worked at for years without much money, offered to someone who wants to get good.
+const HOME_DEEP_HOBBIES = new Set([
+  "lichess", "drawing", "photography", "home-cooking", "songwriting", "juggling", "coding-side-projects",
+  "urban-sketching", "making-videos", "calisthenics-skills",
+]);
+const HOME_DEEP_SHOWN = 4;
+const HOME_MOVING_SHOWN = 3;
+
+// What a sentence is asking for, or null when it should be searched as words.
+export function readHomeAsk(typed) {
+  const plain = String(typed || "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim()
+    .replace(HOME_ASK_LEAD, "").replace(HOME_ASK_TRAIL, "");
+  if (!plain) return null;
+  const moving = ` ${plain}`.match(HOME_ASK_TRAVEL);
+  if (moving) {
+    const rest = ` ${plain}`.slice(0, moving.index).trim();
+    if (HOME_ASK_MOVING.test(rest)) {
+      const kind = /\bwatch\b/.test(rest) ? "watch" : /\bread\b/.test(rest) ? "read" : "listen";
+      return { type: "kind", kind, moving: moving[4] };
+    }
+  }
+  const wanted = HOME_ASK_KIND.exec(plain);
+  if (wanted) {
+    const kind = wanted[3].startsWith("watch") ? "watch" : wanted[3] === "read" ? "read" : "listen";
+    return { type: "kind", kind, moving: "" };
+  }
+  if (HOME_ASK_DEEP.test(plain)) return { type: "deep" };
+  if (HOME_ASK_AT.test(plain)) return { type: "words", words: plain.replace(HOME_ASK_AT, "") };
+  if (HOME_ASK_SPARE.test(plain) || /\b(bored|boredom)\b/.test(plain)) {
+    return { type: "bored", time: HOME_ASK_TIMES.find(([, re]) => re.test(plain))?.[0] || "any" };
+  }
+  return null;
+}
 
 const HOME_DOORS = [
   { go: "explore", icon: "sparkles", title: "Something fun", line: "Hobbies to try" },
@@ -28,7 +79,6 @@ const HOME_FRIENDLY_HOBBIES = new Set([
   "herb-windowsill-gardening", "cloud-spotting", "naked-eye-astronomy", "merlin-bird-id", "inaturalist",
   "entomology", "stone-skipping", "forest-bathing", "geocaching", "home-workouts", "podcast-listening",
   "music-digging-albums", "micro-fiction-drabbles", "decluttering-organising", "classic-card-games",
-  "book-clubs", "hosting-dinner-parties", "thrift-value-hunting", "street-art-hunting", "volunteering",
   "butterfly-watching",
 ]);
 const HOME_FRIENDLY_SKILLS = new Set([
@@ -38,7 +88,8 @@ const HOME_FRIENDLY_SKILLS = new Set([
 
 // What fits each amount of time, going by how long a go lasts and how long it takes to set up.
 const HOME_HOBBY_FITS = {
-  any: (h) => h.setup !== "heavy",
+  // Something for an ordinary evening; whole afternoons have their own button.
+  any: (h) => h.setup !== "heavy" && (h.session === "flexible" || h.session === "short"),
   short: (h) => h.session === "flexible" && h.setup === "quick",
   hour: (h) => (h.session === "flexible" || h.session === "short") && h.setup !== "heavy",
   long: (h) => h.session === "block" || h.session === "half-day",
@@ -105,6 +156,35 @@ export function homePickPool(interests, state, time = "any") {
       return url && !p.hub && formats.includes(p.format) && !seen.has(url) && !HOME_REFERENCE_RE.test(url);
     }),
   })).filter((topic) => topic.picks.length);
+}
+
+// A few picks to open straight away, one per topic: ones you follow, then the easy ones.
+export function homeReadyPicks(interests, state, kind, day = "") {
+  const is = getInterestState(state);
+  const seen = new Set([...is.finished, ...is.opened]);
+  const rank = (it) => (is.following.includes(it.id) || is.curious.includes(it.id) ? 0 : it.theme === "casual" ? 1 : 2);
+  const topics = (interests?.interests || []).filter((it) => !is.dismissed.includes(it.id)).map((interest) => ({
+    interest,
+    pick: (interest.starterPicks || []).find((p) => {
+      const url = safeUrl(p.url);
+      // For listening, podcasts: radio streams and audio books do not travel well.
+      return url && !p.hub && p.format !== "book" && (kind === "listen" ? p.format === "podcast" : interestPickKind(p) === kind)
+        && !seen.has(url) && !HOME_REFERENCE_RE.test(url);
+    }),
+  })).filter((topic) => topic.pick);
+  return orderForDay(topics, day, (t) => t.interest.id, (t) => rank(t.interest))
+    .slice(0, HOME_READY_SHOWN).map((t) => ({ interest: t.interest, pick: t.pick, url: safeUrl(t.pick.url) }));
+}
+
+// Hobby rows for a sentence: `all` is how For fun would be filtered to show the rest.
+function homeAskSection({ hobbies, state, day, label, fits, friendly, shown, preset }) {
+  const gone = new Set(state.dismissed || []);
+  const found = hobbies.filter((h) => !gone.has(h.id) && fits(h));
+  const rows = orderForDay(found.filter((h) => friendly.has(h.id) && !h.ageLegal), day, (h) => h.id, () => 0)
+    .slice(0, shown).map((h) => ({ id: h.id, item: h, score: 0, name: h.name, line: h.tagline }));
+  if (!rows.length) return [];
+  return [{ id: "hobbies", label, place: "For fun", go: "explore", rows, total: found.length, more: found.length > rows.length,
+    all: { query: "", count: found.length, preset } }];
 }
 
 // The three ideas on screen. They stay put for the day: `kept` holds what is
@@ -230,15 +310,33 @@ function homeTopicLine(topic, terms) {
  * is typed. Matching is the same as in each section: the hobby search (typos,
  * everyday words), the Useful checklist search and the Curious topic search.
  */
-export function searchEverything({ query, hobbies = [], usefulItems = [], interests = null, state }) {
+export function searchEverything({ query, hobbies = [], usefulItems = [], interests = null, state, day = "" }) {
   const typed = String(query || "").trim();
   if (typed.length < HOME_SEARCH_MIN) return null;
-  // "I'm bored" names nothing to look up; it gets the three ways in instead.
-  if (HOME_BORED.test(typed)) return { query: typed, corrected: null, bored: true, sections: [] };
+  const ask = readHomeAsk(typed);
+  // "I'm bored" names nothing to look up; it gets a few ideas and the three ways in.
+  if (ask?.type === "bored" || (!ask && HOME_BORED.test(typed))) {
+    return { query: typed, corrected: null, bored: true, time: ask?.time || "any", sections: [] };
+  }
+  if (ask?.type === "words") return { ...searchEverything({ query: ask.words, hobbies, usefulItems, interests, state, day }), query: typed };
+  if (ask?.type === "deep") {
+    return { query: typed, corrected: null, ask, sections: homeAskSection({
+      hobbies, state, day, label: "Worth getting good at", friendly: HOME_DEEP_HOBBIES, shown: HOME_DEEP_SHOWN,
+      preset: "infinite", fits: (h) => h.skillCeiling === "infinite",
+    }) };
+  }
+  if (ask?.type === "kind" && ask.moving) {
+    return { query: typed, corrected: null, ask, ready: homeReadyPicks(interests, state, ask.kind, day), sections: homeAskSection({
+      hobbies, state, day, label: "To do on the way", friendly: HOME_FRIENDLY_HOBBIES, shown: HOME_MOVING_SHOWN,
+      preset: "onTheGo", fits: (h) => h.onTheGo,
+    }) };
+  }
   const topics = interests?.interests || [];
+  // "Find me something to read" and "something to read" look up the same topics.
+  const sought = ask?.type === "kind" ? `something to ${ask.kind}` : typed;
   const search = prepareSearch(
     [...hobbies, ...usefulItems.filter((x) => !x.hobby), ...topics, homeWordList(usefulItems, interests)],
-    typed,
+    sought,
   );
   const terms = search.core;
   if (!terms.length) return null;
@@ -288,7 +386,7 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
   const openHobbies = hobbyHits.filter((x) => !gone.has(x.item.id)).length;
   const sections = [
     { id: "hobbies", label: "Hobbies", place: "For fun", go: "explore", rows: hobbyRows, total: openHobbies,
-      all: { query: typed, count: openHobbies } },
+      all: { query: sought, count: openHobbies } },
     { id: "skills", label: "Useful skills", place: "Useful", go: "useful", rows: skillRows, total: skillHits.length,
       all: { query: words, count: searchUsefulItems(usefulItems, words).length } },
     { id: "topics", label: "Curious topics", place: "Curious", go: "interests", rows: topicRows, total: topicHits.length,
@@ -296,10 +394,14 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
   ].filter((s) => s.rows.length)
     // The section holding the closest match comes first; equal ones keep this order.
     // Someone after "something to watch" wants Curious before hobbies with "watching" in the name.
-    .sort((a, b) => (HOME_LEISURE.test(typed) ? (b.id === "topics") - (a.id === "topics") : 0)
+    .sort((a, b) => (HOME_LEISURE.test(sought) ? (b.id === "topics") - (a.id === "topics") : 0)
       || b.rows[0].score - a.rows[0].score);
   // Offer "See all" only when there is more to see than is listed here.
   for (const s of sections) s.more = s.total > s.rows.length && s.all.count > s.rows.length;
+  // Someone after something to open gets it first; hobbies with "watching" in the name can wait.
+  if (ask?.type === "kind") {
+    return { query: typed, corrected: null, ask, ready: homeReadyPicks(interests, state, ask.kind, day), sections: sections.filter((s) => s.id === "topics") };
+  }
   return { query: typed, corrected: search.corrected, sections };
 }
 
@@ -312,7 +414,9 @@ const HOME_SEARCH_NOUNS = {
 // What a screen reader is told after typing.
 export function describeHomeSearch(found) {
   if (!found) return "";
-  if (found.bored) return "Three places to start";
+  if (found.bored) return "A few ideas, then three places to start";
+  if (found.ready?.length) return `${found.ready.length} things to ${HOME_KIND_WORDS[found.ask.kind]}`;
+  if (found.ask?.type === "deep" && found.sections.length) return `${found.sections[0].rows.length} hobbies worth getting good at`;
   if (!found.sections.length) return `Nothing matches ${found.query}`;
   const parts = found.sections.map((s) => {
     // The same number as on the "See all" button, when there is one.
@@ -436,10 +540,41 @@ function renderDoors() {
   return `<ul class="home-doors">${doors}</ul>`;
 }
 
-function renderHomeResults(found, loading) {
+const HOME_BORED_TITLES = { any: "Bored? Start here", short: "Got 10 minutes?", hour: "An hour to fill", long: "An afternoon to fill" };
+
+function renderReady(found) {
+  if (!found.ready?.length) return "";
+  const rows = found.ready.map(({ interest, pick, url }) => `<li><a class="home-row" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-int-pick-link data-pick-url="${escapeHtml(url)}">
+      <span class="hobby-icon-tile icon-tile-sm">${renderIcon("compass")}</span>
+      <span class="home-row-text"><span class="home-row-name">${escapeHtml(pick.title)}</span><span class="home-row-line">${escapeHtml(`${INTEREST_FORMAT_LABELS[pick.format] || pick.format} · ${pick.note || interest.name}`)}</span></span>
+      <span class="home-chevron" aria-hidden="true">↗</span>
+    </a></li>`).join("");
+  const kind = found.ask.kind;
+  return `
+    <section class="home-block home-found" aria-labelledby="home-ready-title">
+      <div class="home-block-head">
+        <h2 id="home-ready-title">Ready to ${HOME_KIND_WORDS[kind]}</h2>
+        <button type="button" class="btn btn-sm btn-ghost" data-home-kind="${kind}">More in Curious</button>
+      </div>
+      ${found.ask.moving && kind !== "read" ? `<p class="home-wait">Download on Wi-Fi before you go, in case the signal drops.</p>` : ""}
+      <ul class="home-rows">${rows}</ul>
+    </section>`;
+}
+
+function renderHomeResults(found, loading, ideas) {
   if (loading.data) return `<p class="home-wait">Still loading, one moment…</p>`;
-  if (found?.bored) return `<div class="home-none"><h2>Bored? Start here</h2></div>${renderDoors()}`;
-  if (!found?.sections.length) {
+  if (found?.bored) {
+    return `
+      <section class="home-block" aria-labelledby="home-ideas-title">
+        <div class="home-block-head">
+          <h2 id="home-ideas-title">${escapeHtml(HOME_BORED_TITLES[found.time] || HOME_BORED_TITLES.any)}</h2>
+          <button type="button" class="btn btn-sm" data-home-shuffle>↻ Show me others</button>
+        </div>
+        ${ideas}
+      </section>
+      ${renderDoors()}`;
+  }
+  if (!found?.sections.length && !found?.ready?.length) {
     if (loading.interests) return `<p class="home-wait">Still looking…</p>`;
     const examples = HOME_SEARCH_EXAMPLES.map((word) => `<button type="button" class="chip" data-home-try="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join("");
     return `
@@ -454,15 +589,16 @@ function renderHomeResults(found, loading) {
       </button>`;
   }
   const corrected = found.corrected ? `<p class="home-wait">Showing results for “${escapeHtml(found.corrected)}”.</p>` : "";
-  return corrected + found.sections.map((section) => {
+  return corrected + renderReady(found) + found.sections.map((section) => {
     const rows = section.rows.map((row) => renderCarryRow(
       `${HOME_SEARCH_OPEN[section.id]}="${escapeHtml(row.id)}"`,
       section.id === "topics" ? `<span class="hobby-icon-tile icon-tile-sm">${renderIcon("compass")}</span>` : renderHobbyIconTile(row.item, "icon-tile-sm"),
       row.name,
       row.line,
     )).join("");
+    const preset = section.all.preset ? ` data-home-preset="${escapeHtml(section.all.preset)}"` : "";
     const more = section.more
-      ? `<button type="button" class="btn btn-sm btn-ghost" data-home-all="${section.go}" data-home-query="${escapeHtml(section.all.query)}">See all ${section.all.count} in ${escapeHtml(section.place)}</button>`
+      ? `<button type="button" class="btn btn-sm btn-ghost" data-home-all="${section.go}" data-home-query="${escapeHtml(section.all.query)}"${preset}>See all ${section.all.count} in ${escapeHtml(section.place)}</button>`
       : "";
     return `
       <section class="home-block home-found" aria-labelledby="home-found-${section.id}">
@@ -480,7 +616,8 @@ export function renderHomeView(root, {
   const searching = query.trim().length >= HOME_SEARCH_MIN;
   const carry = getHomeCarryOn({ hobbies, usefulItems, state, interests });
   const chips = HOME_TIMES.map((t) => `<button type="button" class="chip ${t.id === time ? "active" : ""}" data-home-time="${t.id}" aria-pressed="${t.id === time}">${escapeHtml(t.label)}</button>`).join("");
-  const main = searching ? renderHomeResults(found, loading) : `
+  const boredIdeas = searching && found?.bored ? renderIdeas(ideas || { hobby: null, skill: null, pick: null }, state, found.time, loading) : "";
+  const main = searching ? renderHomeResults(found, loading, boredIdeas) : `
       ${renderDoors()}
       <button type="button" class="home-quiz" data-home-go="quiz">
         <span>${state.quiz ? "See your quiz matches" : "Not sure? Answer a few questions"}</span>

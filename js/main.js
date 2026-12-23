@@ -624,22 +624,24 @@ function showActivePanel() {
 function findOnHome() {
   if (!dataReady) return null;
   return searchEverything({
-    query: homeQuery, hobbies: funHobbies(), usefulItems: usefulItems(), interests: interestsData, state,
+    query: homeQuery, hobbies: funHobbies(), usefulItems: usefulItems(), interests: interestsData, state, day: todayIso(),
   });
 }
 
 function renderHome() {
   const items = dataReady ? usefulItems() : [];
   const searching = homeQuery.trim().length >= HOME_SEARCH_MIN;
-  const ideas = dataReady && !searching ? chooseHomeIdeas({
+  const found = searching ? findOnHome() : null;
+  // Ideas show under the doors, and again for someone who types that they are bored.
+  const ideas = dataReady && (!searching || found?.bored) ? chooseHomeIdeas({
     hobbies: funHobbies(), usefulItems: items, interests: interestsData, state,
-    day: todayIso(), time: homeTime, offset: homeOffset, kept: homeKept,
+    day: todayIso(), time: found?.bored ? found.time : homeTime, offset: homeOffset, kept: homeKept,
   }) : null;
   if (ideas) homeKept = ideas.kept;
   renderHomeView(document.getElementById("home-root"), {
     state, hobbies: dataReady ? allHobbies() : [], usefulItems: items, interests: interestsData, time: homeTime, ideas,
     loading: { data: !dataReady, interests: !interestsData && !interestsFailed },
-    query: homeQuery, found: searching ? findOnHome() : null,
+    query: homeQuery, found,
   });
 }
 
@@ -658,9 +660,11 @@ function setHomeQuery(value) {
 }
 
 // "See all": the section's own page, searching for the same thing.
-function openSearchedSection(view, query) {
+// `preset` narrows For fun to what a sentence on Home asked for.
+const HOME_PRESETS = { onTheGo: { onTheGo: true }, infinite: { skillCeiling: "infinite" } };
+function openSearchedSection(view, query, preset = "") {
   if (view === "explore") {
-    filters = { ...createDefaultFilters(), query };
+    filters = { ...createDefaultFilters(), query, ...HOME_PRESETS[preset] };
     exploreLimit = EXPLORE_PAGE_SIZE;
   }
   if (view === "useful") usefulQuery = query;
@@ -2305,7 +2309,15 @@ function wireEvents() {
     const go = e.target.closest("[data-home-go]");
     if (go) { openView(go.dataset.homeGo); return; }
     const all = e.target.closest("[data-home-all]");
-    if (all) { openSearchedSection(all.dataset.homeAll, all.dataset.homeQuery); return; }
+    if (all) { openSearchedSection(all.dataset.homeAll, all.dataset.homeQuery, all.dataset.homePreset); return; }
+    const more = e.target.closest("[data-home-kind]");
+    if (more) {
+      // Curious, with one of that kind already chosen.
+      interestFilters = { ...createInterestFilters(), layout: interestFilters.layout, sort: interestFilters.sort };
+      if (interestsData) chooseForFreeTime(document.getElementById("interests-root"), more.dataset.homeKind);
+      openView("interests");
+      return;
+    }
     const example = e.target.closest("[data-home-try]");
     if (example) {
       setHomeQuery(example.dataset.homeTry);
