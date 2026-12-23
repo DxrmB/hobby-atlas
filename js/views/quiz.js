@@ -140,6 +140,34 @@ export const QUIZ_STEPS = [
   },
 ];
 
+// Asked before the quiz proper; not saved and not scored. Only For fun has more questions.
+export const MOODS = [
+  { val: "fun", label: "Something fun", sub: "Find a hobby that suits you", icon: "sparkles" },
+  { val: "useful", label: "Something useful", sub: "Skills you will need", icon: "wrench" },
+  { val: "curious", label: "Something to get into", sub: "Topics to read and watch", icon: "compass" },
+];
+
+function renderMoodView() {
+  const optionsHtml = MOODS.map((m) => `
+      <button type="button" class="quiz-option-card" data-quiz-mood="${m.val}">
+        <span class="quiz-option-icon" aria-hidden="true">${renderIcon(m.icon)}</span>
+        <span class="quiz-option-copy">
+          <strong class="quiz-option-label">${escapeHtml(m.label)}</strong>
+          <span class="quiz-option-sub">${escapeHtml(m.sub)}</span>
+        </span>
+      </button>`).join("");
+  return `
+    <div class="quiz-stage">
+      <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
+        <h2 id="quiz-stage-heading" class="quiz-stage-title">What are you in the mood for?</h2>
+        <p class="quiz-stage-sub">Something fun asks a few more questions. The others open their section.</p>
+        <div class="quiz-option-grid">
+          ${optionsHtml}
+        </div>
+      </section>
+    </div>`;
+}
+
 export function getQuizDraft(state) {
   return sanitizeQuiz(state?.quiz) || {};
 }
@@ -192,7 +220,6 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
   const pct = Math.round(((stepIndex + 1) / totalSteps) * 100);
   const strongCount = ranked.filter((p) => p.score >= 70).length;
   const topPick = ranked[0] || null;
-  const isFirst = stepIndex === 0;
   const isLast = stepIndex === totalSteps - 1;
   const showTeaser = answeredCount >= TEASER_MIN_ANSWERS && ranked.length > 0;
 
@@ -263,7 +290,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
       ${teaserHtml}
 
       <footer class="quiz-stage-nav">
-        <button type="button" class="btn btn-ghost quiz-nav-back" data-quiz-prev="1"${isFirst ? " disabled" : ""}>← Back</button>
+        <button type="button" class="btn btn-ghost quiz-nav-back" data-quiz-prev="1">← Back</button>
         ${nextBtnHtml}
       </footer>
     </div>`;
@@ -418,9 +445,13 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
 }
 
 export function renderQuizView(container, draft, allHobbies, state, ui = {}) {
-  const phase = ui?.phase === "step" || ui?.phase === "results"
+  const phase = ["mood", "step", "results"].includes(ui?.phase)
     ? ui.phase
-    : (state?.quiz ? "results" : "step");
+    : (state?.quiz ? "results" : "mood");
+  if (phase === "mood") {
+    container.innerHTML = renderMoodView();
+    return;
+  }
   const rawStep = Number.isInteger(ui?.stepIndex) ? ui.stepIndex : 0;
   const stepIndex = Math.max(0, Math.min(QUIZ_STEPS.length - 1, rawStep));
 

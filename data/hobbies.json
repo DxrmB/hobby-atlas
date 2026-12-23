@@ -12379,7 +12379,7 @@
     "icon": "box-3d",
     "setting": "on-screen",
     "social": "solo",
-    "cost": "high",
+    "cost": "free",
     "setup": "quick",
     "session": "short",
     "learningCurve": "steep",
@@ -12442,13 +12442,13 @@
       "3d-scanning"
     ],
     "costBreakdown": {
-      "startup": "€180–300",
+      "startup": "€0",
       "monthly": "€0",
-      "startupEurMin": 180,
-      "startupEurMax": 300,
+      "startupEurMin": 0,
+      "startupEurMax": 0,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
-      "note": "Reflects buying a 3D printer; FreeCAD and Onshape free tiers cover the CAD side at €0."
+      "note": "FreeCAD and Onshape free tiers cost €0 on a computer you already own; a printer is a separate hobby (3D Printing)."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -12456,10 +12456,11 @@
         "Paid CAD subscriptions when FreeCAD (open-source) and Onshape cover every hobbyist feature"
       ],
       "starter": [
-        "Existing laptop/desktop plus a three-button mouse with scroll wheel (huge help for orbiting)",
+        "Existing laptop or desktop computer",
         "Household ruler for measuring real-world objects to model accurately"
       ],
       "upgrade": [
+        "Three-button mouse with scroll wheel (huge help for orbiting)",
         "Digital stainless vernier calipers (0.01mm resolution) for reverse-engineering real parts (€15–25)",
         "Library/makerspace 3D printing pass to print your STL designs for €1–5 per piece"
       ]
@@ -12471,7 +12472,11 @@
       "Week 3: Measure a real household object (like a charging brick or bottle cap) and model a snug snap-fit sleeve using 0.2–0.4mm clearance tolerances.",
       "Week 4: Design a two-part hinged box or screw-lid canister, then export an STL and slice it in free PrusaSlicer/OrcaSlicer to inspect overhangs, infill, and printability."
     ],
-    "needs": null,
+    "needs": [
+      [
+        "computer"
+      ]
+    ],
     "yields": [
       "display",
       "give",

@@ -9,10 +9,8 @@ Everything planned so far is built. What is left:
 
 Waiting on Charlie:
 - Should someone who saved a Useful-only hobby still get its normal hobby page from My Bench (current behaviour)?
-- Should the quiz start with "What are you in the mood for?"
-- Rename the repository (would probably break the old website link)?
-- More interests (on 20 Dec: not yet).
-- Parametric CAD Modeling costs €180+ for a 3D printer, though its page says you do not need one. Make it free, or list the printer in its starter gear?
+
+Decided (23 Dec 2026): no more interests yet and no repository rename for now; the aim is making the current catalog very good.
 
 ## Current Direction
 - **Free time, not only hobbies** (set 23 Dec 2026): three sections, For fun, Useful and Curious (see Free-time app). New Useful entries need Charlie's approval, like new hobbies.
@@ -31,7 +29,7 @@ Waiting on Charlie:
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 949 hobbies across 8 domains (280 Free, 261 Low, 317 Moderate, 91 High; Food, Home & Practical 139, Physical & Dexterity 153, Logic, Math & Computing 38, Puzzles & Games 59, Science, Observation & Learning 62, Outdoors & Nature 145, Making, Fixing & Craft 170, Visual, Audio & Expression 183). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 58 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 19 tier-1) for the fresh Explore first screen. 949 have all three guide levels (8 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,587 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
+- **Explore** (`data/hobbies.json`): 949 hobbies across 8 domains (281 Free, 261 Low, 317 Moderate, 90 High; Food, Home & Practical 139, Physical & Dexterity 153, Logic, Math & Computing 38, Puzzles & Games 59, Science, Observation & Learning 62, Outdoors & Nature 145, Making, Fixing & Craft 170, Visual, Audio & Expression 183). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 58 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 19 tier-1) for the fresh Explore first screen. 949 have all three guide levels (8 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,587 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (196 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Milestones
@@ -193,13 +191,13 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 
 ## Planned features (all built 23 Dec 2026)
 Chosen by Charlie, 22 Dec 2026.
-- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged); only a few prices were spot-checked. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. Open: 3d-printing-cad (see Waiting on Charlie).
+- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (594 with items, 355 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged); only a few prices were spot-checked. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. CAD modeling became free (no printer needed).
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`. **Done** (23 Dec 2026).
 - **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 908 of 949 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
 
 ## Tag filters (23 Dec 2026)
 - **I already own this**, **What you end up with** and **On the go** are built (filter drawer, **Gear & Results**). Each hobby has `needs` (`null` if something must be bought, else lists of acceptable items from `data/own_items.json`, 27 items), `yields` and optionally `onTheGo`; `make validate` enforces them.
-- Counts: 336 hobbies can be covered by ticks (11 need nothing, 84 open with just a smartphone); results: 850 skill, 262 display, 213 give or sell, 82 eat or drink, 38 wear, 58 none; 59 on the go.
+- Counts: 337 hobbies can be covered by ticks (11 need nothing, 84 open with just a smartphone); results: 850 skill, 262 display, 213 give or sell, 82 eat or drink, 38 wear, 58 none; 59 on the go.
 - Rules used: any monthly cost means something to buy; ordinary clothes and everyday shoes count as owned, trainers, boots and household bits must be ticked; club-loaned kit needs no purchase; tasting and collecting do not count as something to eat or a skill.
 - Tagged from the starter gear and costs, then reviewed on 23 Dec 2026 (37 hobbies changed). Fix misjudgements as they are spotted.
 
@@ -215,7 +213,7 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - Decided by Charlie (23 Dec 2026): First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting and Everyday Negotiation are Useful only; other Daily-life skills show in both. A Useful page is a checklist plus guides, with no cost, commitment or quiz matching.
 - New entries approved and added: driving, cleaning, online safety, study skills, CVs and interviews, bills and tax, food shopping and meal planning. They live in `data/useful.json`. Further entries still need approval.
 - **Not fully checked**: checklists were written in one pass with only some safety points checked against sources; a few new guide links are UK or US; rsa.ie and safefood.net block automated checks.
-- **Idea, not decided**: the quiz could start with "What are you in the mood for?".
+- **Done** (23 Dec 2026): the quiz starts with "What are you in the mood for?". Useful and Curious open their sections; For fun continues.
 - **Name** (done): Otium, Latin for free time spent well. An iPhone screen-time blocker shares it; no trademark check done.
 - Saved data keeps the `hobby_atlas_state_v2` key. The repository is still `hobby-atlas`; renaming it is optional and undecided, and would probably break the old website link.
 
@@ -261,3 +259,4 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 - Startup costs: five raised (above). `sw.js` cache is `v74`.
 - Browser (Firefox): Match Quiz through to results, Find Nearby with live OpenStreetMap results around Letterkenny, offline reload and a service worker update all worked.
 - Weak links: not rechecked again (already done the same day).
+- Later the same day (Charlie): quiz mood question added; Parametric CAD Modeling made free. `sw.js` cache is `v75`.

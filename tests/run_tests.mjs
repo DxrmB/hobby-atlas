@@ -239,6 +239,8 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(!quizBox.innerHTML.includes("data-quiz-compare-top"), "unanswered step 1 hides teaser Compare Top 3 box");
   assert.ok(!quizBox.innerHTML.includes('aria-pressed="true"'), "step 1 has no pre-selected answer");
   assert.ok(quizBox.innerHTML.includes("quiz-stage"), "default quiz without saved profile should show guided step stage");
+  assert.ok(quizBox.innerHTML.includes("in the mood for"), "a new quiz opens on the mood question");
+  assert.deepEqual([...quizBox.innerHTML.matchAll(/data-quiz-mood="(\w+)"/g)].map((m) => m[1]), ["fun", "useful", "curious"]);
 
   const answeredDraft = { maxCost: "free", social: "solo", settings: ["indoors"] };
   renderQuizView(quizBox, answeredDraft, hobbies, state, { phase: "step", stepIndex: 2 });

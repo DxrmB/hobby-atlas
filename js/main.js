@@ -49,7 +49,7 @@ let exploreLimit = EXPLORE_PAGE_SIZE;
 let pickerMode = "surprise";
 let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
-let quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0, rejectingId: null };
+let quizUi = { phase: state.quiz ? "results" : "mood", stepIndex: 0, rejectingId: null };
 let cmdSelectedIndex = 0;
 let drawerOpener = null;
 let drawerOpenerKey = null;
@@ -452,7 +452,7 @@ function switchView(nextView) {
   setMoreMenuOpen(false);
   setFilterDrawerOpen(false, { returnFocus: false });
   if (nextView === "quiz" && !quizUi.phase) {
-    quizUi.phase = state.quiz ? "results" : "step";
+    quizUi.phase = state.quiz ? "results" : "mood";
   }
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
@@ -1176,7 +1176,7 @@ function wireEvents() {
   document.getElementById("quiz-banner").addEventListener("click", (e) => {
     if (e.target.closest("[data-start-quiz]") || e.target.closest("[data-retake-quiz]")) {
       quizDraft = {};
-      quizUi = { phase: "step", stepIndex: 0 };
+      quizUi = { phase: "mood", stepIndex: 0 };
       switchView("quiz");
       return;
     }
@@ -1530,7 +1530,17 @@ function wireEvents() {
       quizUi = { phase: "step", stepIndex: Math.max(0, Math.min(QUIZ_STEPS.length - 1, Number(gotoStep.dataset.quizGotoStep) || 0)) };
       renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
-    if (e.target.closest("[data-quiz-prev]")) { quizUi = { phase: "step", stepIndex: Math.max(0, (quizUi.stepIndex || 0) - 1) }; renderAll(); return; }
+    const mood = e.target.closest("[data-quiz-mood]");
+    if (mood) {
+      if (mood.dataset.quizMood === "useful") { switchView("useful"); return; }
+      if (mood.dataset.quizMood === "curious") { switchView("interests"); return; }
+      quizUi = { phase: "step", stepIndex: 0 }; renderAll(); focusQuizHeading(); return;
+    }
+    if (e.target.closest("[data-quiz-prev]")) {
+      const prev = (quizUi.stepIndex || 0) - 1;
+      quizUi = prev < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "step", stepIndex: prev };
+      renderAll(); return;
+    }
     if (e.target.closest("[data-quiz-next]")) {
       const next = (quizUi.stepIndex || 0) + 1;
       if (next >= QUIZ_STEPS.length) {
@@ -1548,7 +1558,7 @@ function wireEvents() {
       quizUi = { phase: "results", stepIndex: quizUi.stepIndex || 0 };
       renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
-    if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "step", stepIndex: 0 }; renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "mood", stepIndex: 0 }; renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const starBtn = e.target.closest("[data-quiz-star]");
     if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.quizStar, "Shortlisted", "Removed from shortlist"); return; }
     const rejReasonBtn = e.target.closest("[data-quiz-reject-reason]");
@@ -1572,7 +1582,7 @@ function wireEvents() {
       showToast("Match profile applied"); switchView("explore"); return;
     }
     if (e.target.closest("[data-quiz-clear]")) {
-      keepThroughUndo((s) => { s.quiz = null; }); quizDraft = getQuizDraft(state); quizUi = { phase: "step", stepIndex: 0 };
+      keepThroughUndo((s) => { s.quiz = null; }); quizDraft = getQuizDraft(state); quizUi = { phase: "mood", stepIndex: 0 };
       if (filters.sort === "match") filters.sort = "recommended";
       showToast("Cleared match profile"); renderAll(); focusQuizHeading(); return;
     }
@@ -1762,7 +1772,7 @@ function wireEvents() {
       if (!isBackup(parsed)) throw new Error("not a backup");
       undoStack.push("Import backup file", state);
       state = sanitizeState(parsed);
-      const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
+      const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "mood", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
       if (saved) showToast(`Imported ${file.name}`, () => performUndo());
     } catch { showToast("That file is not a Otium backup — nothing changed"); }
@@ -1773,7 +1783,7 @@ function wireEvents() {
       if (!isBackup(parsed)) throw new Error("not a backup");
       undoStack.push("Import state", state);
       state = sanitizeState(parsed);
-      const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
+      const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "mood", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
       if (saved) showToast("Backup imported", () => performUndo());
     } catch { showToast("That is not a Otium backup — nothing changed"); }
@@ -1781,7 +1791,7 @@ function wireEvents() {
   document.getElementById("reset-state-btn").addEventListener("click", () => {
     if (!window.confirm("Reset all saved hobbies, notes, ratings and sessions? Download a backup first if you want to keep them.")) return;
     undoStack.push("Reset all state", state);
-    state = createDefaultState(); filters = createDefaultFilters(); quizDraft = getQuizDraft(state); quizUi = { phase: "step", stepIndex: 0 }; benchSessionFilter = "all";
+    state = createDefaultState(); filters = createDefaultFilters(); quizDraft = getQuizDraft(state); quizUi = { phase: "mood", stepIndex: 0 }; benchSessionFilter = "all";
     nearbyCache.clear(); nearbyState = null;
     const saved = persistState(); applyTheme(); renderAll();
     document.getElementById("io-modal").close();
