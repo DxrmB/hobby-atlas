@@ -86,10 +86,10 @@ export function homeHobbyPool(hobbies, state, time = "any") {
     && !h.location?.required && !h.needsCar && !h.ageLegal && fits(h) && !splitSafety(h.summary).note);
 }
 
-// Skills with a checklist, nothing ticked yet, that can be begun at home.
+// Skills with a checklist, not saved and nothing ticked yet, that can be begun at home.
 export function homeSkillPool(items, state) {
-  const dismissed = new Set(state.dismissed || []);
-  return items.filter((item) => item.checklist.length && !dismissed.has(item.id) && !item.ageLegal
+  const skip = new Set([...(state.dismissed || []), ...(state.shortlisted || [])]);
+  return items.filter((item) => item.checklist.length && !skip.has(item.id) && !item.ageLegal
     && !item.hobby?.location?.required && !getUsefulProgress(item, state).done);
 }
 
@@ -154,17 +154,19 @@ export function chooseHomeIdeas({ hobbies, usefulItems, interests, state, day, t
 }
 
 // What the person already has on the go: their hobbies, part-done checklists,
-// saved links and saved topics.
+// saved skills, saved links and saved topics.
 export function getHomeCarryOn({ hobbies, usefulItems, state, interests = null }) {
   const byId = new Map(hobbies.map((h) => [h.id, h]));
+  // Useful-only skills are saved in the same list as hobbies.
+  const skillById = new Map(usefulItems.filter((x) => !x.hobby).map((x) => [x.id, x]));
   const active = (state.active || []).filter((id) => byId.has(id));
-  const saved = (state.shortlisted || []).filter((id) => byId.has(id) && !active.includes(id));
+  const saved = (state.shortlisted || []).filter((id) => (byId.has(id) || skillById.has(id)) && !active.includes(id));
   const skills = getStartedUseful(usefulItems, state);
   // A hobby whose checklist row is shown is not listed a second time.
   const ticking = new Set(skills.slice(0, HOME_CARRY_SKILLS).map((item) => item.id));
   const own = [
     ...active.map((id) => ({ hobby: byId.get(id), why: "You’re doing this" })),
-    ...saved.map((id) => ({ hobby: byId.get(id), why: "Saved" })),
+    ...saved.map((id) => ({ hobby: byId.get(id) || skillById.get(id), why: "Saved", skill: !byId.has(id) })),
   ].filter((x) => !ticking.has(x.hobby.id));
   const picks = getInterestState(state).savedLinks.filter((l) => !l.done && safeUrl(l.url));
   const savedTopics = new Set(savedTopicIds(state));
@@ -333,8 +335,8 @@ function renderCarryOn(carry, state, interests) {
   if (!carry.total) return "";
   const topicName = (id) => interests?.interests?.find((it) => it.id === id)?.name || "";
   const rows = [
-    ...carry.hobbies.map(({ hobby, why }) => renderCarryRow(
-      `data-open-hobby="${escapeHtml(hobby.id)}"`, renderHobbyIconTile(hobby, "icon-tile-sm"), hobby.name, why,
+    ...carry.hobbies.map(({ hobby, why, skill }) => renderCarryRow(
+      `data-open-${skill ? "useful" : "hobby"}="${escapeHtml(hobby.id)}"`, renderHobbyIconTile(hobby, "icon-tile-sm"), hobby.name, why,
     )),
     ...carry.skills.map((item) => renderCarryRow(
       `data-open-useful="${escapeHtml(item.id)}"`, renderHobbyIconTile(item.hobby || item, "icon-tile-sm"), item.name,

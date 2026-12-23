@@ -332,7 +332,10 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, saved
   renderBenchView(bBox, hobbies, benchState, "all");
   assert.ok(bBox.innerHTML.includes("Doing now ("));
   assert.ok(bBox.innerHTML.includes("12-Week Activity"));
-  assert.ok(bBox.innerHTML.includes("Saved hobbies ("));
+  // Its one saved hobby is also being done, so it is listed once, marked as saved.
+  assert.ok(!bBox.innerHTML.includes("Saved hobbies ("));
+  assert.equal(bBox.innerHTML.match(/class="hairline-row[^"]*" data-open-hobby="speedcubing"/g).length, 1);
+  assert.ok(bBox.innerHTML.includes("★ Saved") && bBox.innerHTML.includes("data-share-list"));
 
   // Compare modal shows venue & startup cost rows
   const cmpBox = { innerHTML: "" };
@@ -2408,7 +2411,9 @@ test("Useful section: progress, search, saved ticks and escaping", () => {
     renderUsefulDrawer(firstAid, state);
     assert.ok(els["drawer-body"].innerHTML.includes("Call &lt;112&gt;"));
     assert.ok(els["drawer-body"].innerHTML.includes('data-useful-tick="cpr" checked'));
-    assert.equal(els["drawer-footer"].innerHTML, "");
+    // The footer holds Save and nothing else: no hobby actions on a skill page.
+    assert.match(els["drawer-footer"].innerHTML, /data-drawer-action="star">☆ Save</);
+    assert.equal(els["drawer-footer"].innerHTML.match(/<button/g).length, 1);
   } finally {
     globalThis.document = prevDocument;
   }

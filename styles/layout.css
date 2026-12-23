@@ -245,7 +245,7 @@
   width: 100%;
   padding: 10px 56px 10px 38px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-input);
   border-radius: var(--radius-md);
 }
 
@@ -416,7 +416,7 @@
   padding: 8px 30px 8px 11px;
   font-size: 0.83rem;
   font-weight: 500;
-  border-color: var(--border);
+  border-color: var(--border-input);
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -425,7 +425,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b6aa9d' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 .filter-rail select:hover {
-  border-color: var(--border-strong);
+  border-color: var(--muted);
   background-color: var(--surface-2);
 }
 .filter-rail select:focus {
@@ -433,7 +433,7 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .filter-rail select.is-active-filter {
-  border-color: var(--accent-border);
+  border-color: var(--accent);
   background-color: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
