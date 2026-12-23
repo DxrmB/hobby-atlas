@@ -10,6 +10,7 @@ const VALID_LEVELS = new Set(["low", "medium", "high"]);
 const VALID_LOCATION_MODES = new Set(["all", "anywhere", "venue", "has-nearby"]);
 const VALID_WEATHER = new Set(["all-weather", "fair-weather", "seasonal"]);
 const VALID_ACCESS = new Set(["all", "no-car", "car"]);
+const VALID_YIELDS = new Set(["wear", "eat", "display", "give", "skill"]);
 const VALID_QUIZ_COST = new Set(["free", "low", "moderate", "high"]);
 const VALID_QUIZ_SETTINGS = new Set(["on-screen", "indoors", "outdoors", "hybrid"]);
 const VALID_QUIZ_SETUP = new Set(["quick", "prep", "heavy", "any"]);
@@ -185,6 +186,9 @@ function sanitizeCustomHobby(h) {
     learningCurve: VALID_LEARNING_CURVE.has(h.learningCurve) ? h.learningCurve : "easy",
     skillCeiling: VALID_SKILL_CEILING.has(h.skillCeiling) ? h.skillCeiling : "deep",
     dailyLife: h.dailyLife === true,
+    onTheGo: h.onTheGo === true,
+    yields: sanitizeStringArray(h.yields, 20, 5).filter((y) => VALID_YIELDS.has(y)),
+    needs: Array.isArray(h.needs) ? h.needs.slice(0, 12).map((r) => sanitizeIdList(r, 12)).filter((r) => r.length) : null,
     tags: sanitizeStringArray(h.tags, MAX_TAG_LEN, 20),
     related: sanitizeIdList(h.related, 30),
     firstTenMinutes: sanitizeStringArray(h.firstTenMinutes, 300, 12),
@@ -278,6 +282,7 @@ export function createDefaultState() {
     nearbyRadiusKm: 25,
     distanceUnit: "km",
     recentPicks: [],
+    owned: [],
     ratings: {},
     notes: {},
     stepsDone: {},
@@ -321,6 +326,9 @@ export function createDefaultFilters() {
     weather: "all",
     access: "all",
     dailyLife: false,
+    yields: "all",
+    onTheGo: false,
+    owned: false,
     social: "all",
     commitment: "all",
     energy: "all",
@@ -749,6 +757,7 @@ export function sanitizeState(raw) {
     nearbyRadiusKm: [10, 25, 50].includes(radiusNum) ? radiusNum : 25,
     distanceUnit: raw.distanceUnit === "mi" ? "mi" : "km",
     recentPicks: sanitizeIdList(raw.recentPicks, MAX_RECENT_PICKS),
+    owned: sanitizeIdList(raw.owned, 100),
     ratings: sanitizeRatings(raw.ratings),
     notes: sanitizeNotes(raw.notes),
     stepsDone: sanitizeStepsMap(raw.stepsDone),
@@ -820,6 +829,9 @@ export function applyUrlToFilters(filters) {
     const accessParam = params.get("access");
     if (accessParam && VALID_ACCESS.has(accessParam)) filters.access = accessParam;
     if (params.get("daily") === "1") filters.dailyLife = true;
+    if (VALID_YIELDS.has(params.get("result"))) filters.yields = params.get("result");
+    if (params.get("go") === "1") filters.onTheGo = true;
+    if (params.get("own") === "1") filters.owned = true;
     if (params.get("social")) filters.social = params.get("social");
     if (params.get("commitment")) filters.commitment = params.get("commitment");
     if (params.get("energy")) filters.energy = params.get("energy");
@@ -871,6 +883,9 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.weather && filters.weather !== "all") params.set("weather", filters.weather);
     if (filters.access && filters.access !== "all") params.set("access", filters.access);
     if (filters.dailyLife) params.set("daily", "1");
+    if (filters.yields && filters.yields !== "all") params.set("result", filters.yields);
+    if (filters.onTheGo) params.set("go", "1");
+    if (filters.owned) params.set("own", "1");
     if (filters.social !== "all") params.set("social", filters.social);
     if (filters.commitment !== "all") params.set("commitment", filters.commitment);
     if (filters.energy !== "all") params.set("energy", filters.energy);

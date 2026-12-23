@@ -14,7 +14,7 @@ import {
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, searchRelevance } from "./engine.js";
 import {
-  EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills,
+  EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
 import { QUIZ_STEPS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
@@ -25,6 +25,7 @@ import {
 } from "./views/interests.js";
 
 let baseHobbies = [];
+let ownItems = [];
 let interestsData = null;
 let interestsLoading = false;
 let interestFilters = createInterestFilters();
@@ -339,7 +340,7 @@ async function runNearbyLookup(hobbyId, target = "primary") {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["status", "domain", "subdomain", "cost", "location", "weather", "access", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
+  const keys = ["yields", "onTheGo", "owned", "status", "domain", "subdomain", "cost", "location", "weather", "access", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -593,6 +594,7 @@ function syncFilterInputsFromState() {
   setVal("filter-location", filters.location || "all");
   setVal("filter-weather", filters.weather || "all");
   setVal("filter-access", filters.access || "all");
+  setVal("filter-yields", filters.yields || "all");
   setVal("filter-social", filters.social);
   setVal("filter-commitment", filters.commitment);
   setVal("filter-energy", filters.energy);
@@ -621,6 +623,7 @@ function syncFilterInputsFromState() {
     "filter-location": "location",
     "filter-weather": "weather",
     "filter-access": "access",
+    "filter-yields": "yields",
     "filter-social": "social",
     "filter-commitment": "commitment",
     "filter-energy": "energy",
@@ -723,6 +726,14 @@ function renderAll() {
     const noFeesBtn = document.querySelector("[data-quick-nofees]");
     noFeesBtn?.classList.toggle("active", filters.noMonthly);
     noFeesBtn?.setAttribute("aria-pressed", String(filters.noMonthly));
+    for (const btn of document.querySelectorAll("[data-toggle-filter]")) {
+      const on = Boolean(filters[btn.dataset.toggleFilter]);
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    }
+    renderOwnItems(document.getElementById("own-items"), ownItems, state.owned);
+    const ownCount = ownItems.filter((it) => (state.owned || []).includes(it.id)).length;
+    document.getElementById("own-count").textContent = ownCount ? `(${ownCount})` : "";
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderSubdomainStrip(document.getElementById("subdomain-strip"), catalog, filters.domain, filters.subdomain);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
@@ -1140,6 +1151,24 @@ function wireEvents() {
     }
   });
 
+  document.getElementById("filter-rail").addEventListener("click", (e) => {
+    const toggle = e.target.closest("[data-toggle-filter]");
+    if (toggle) {
+      const key = toggle.dataset.toggleFilter;
+      filters[key] = !filters[key];
+    }
+    const item = e.target.closest("[data-own-item]");
+    if (item) {
+      const id = item.dataset.ownItem;
+      // Toggle from the current value so that undoing something else replays correctly.
+      const own = !(state.owned || []).includes(id);
+      keepThroughUndo((s) => { s.owned = own ? [...new Set([...(s.owned || []), id])] : (s.owned || []).filter((x) => x !== id); });
+    }
+    if (!toggle && !item) return;
+    exploreLimit = EXPLORE_PAGE_SIZE;
+    renderAll();
+  });
+
   const mobileFilterBtn = document.getElementById("mobile-filter-btn");
   mobileFilterBtn.addEventListener("click", () => {
     const rail = document.getElementById("filter-rail");
@@ -1155,7 +1184,7 @@ function wireEvents() {
     if (el) el.addEventListener("input", () => { filters[key] = transform(el.value); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   };
   bindFilter("search-input", "query"); bindFilter("filter-domain", "domain"); bindFilter("filter-setting", "setting");
-  bindFilter("filter-cost", "cost"); bindFilter("filter-location", "location"); bindFilter("filter-weather", "weather"); bindFilter("filter-access", "access"); bindFilter("filter-social", "social");
+  bindFilter("filter-cost", "cost"); bindFilter("filter-location", "location"); bindFilter("filter-weather", "weather"); bindFilter("filter-access", "access"); bindFilter("filter-yields", "yields"); bindFilter("filter-social", "social");
   bindFilter("filter-commitment", "commitment"); bindFilter("filter-energy", "energy"); bindFilter("filter-mental", "mentalLoad");
   bindFilter("filter-setup", "setup"); bindFilter("filter-session", "session");
   bindFilter("filter-learning", "learningCurve");
@@ -1742,6 +1771,13 @@ async function init() {
     err.textContent = "Could not load data/hobbies.json. Serve this folder via a local HTTP server (e.g., python3 -m http.server 8000).";
     err.classList.remove("hidden");
   }
+  try {
+    if (Array.isArray(window.__OWN_ITEMS__)) ownItems = window.__OWN_ITEMS__;
+    else {
+      const res = await fetch("./data/own_items.json");
+      if (res.ok) ownItems = await res.json();
+    }
+  } catch {}
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
   } else {
