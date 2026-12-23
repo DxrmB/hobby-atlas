@@ -20,7 +20,7 @@ Local-first catalog of **949 active hobbies** across 13 domains (twelve of them 
 - **Starter shopping list**: My Bench adds up what to buy to start your saved hobbies, counting shared items once. Prices are rough estimates (`data/shopping.json`); monthly costs are listed apart.
 - **Daily-life skills**: 69 hobbies you would use in ordinary life carry a badge, with a one-tap filter.
 - **Find Nearby**: **476 hobbies** have `location` metadata — **360 venues** (154 required, 206 optional; 93 also list a **Where to buy supplies** shop search) and **116 supply shops**. Set a city or use browser geolocation (saved in your browser; searches send it to OpenStreetMap), with Google Maps and OpenStreetMap links.
-- **Age / legal notes (Ireland)**: 25 hobbies (17 with a minimum-age badge, 8 with a `Legal note` badge) carry an `ageLegal` note checked for Ireland.
+- **Age / legal notes (Ireland)**: 34 hobbies (17 with a minimum-age badge, 17 with a `Legal note` badge) carry an `ageLegal` note checked for Ireland.
 - **Weather & getting there**: all 365 outdoor and hybrid hobbies (228 outdoors, 137 hybrid) include `weather` (201 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (235 no car needed, 130 car usually needed).
 - **Nothing to buy**: tick what you already own (27 common items) and see only hobbies you can start with that. 337 hobbies can be covered by the list; 11 need nothing at all, 95 open up with just a smartphone.
 - **What you end up with**: a skill (850 hobbies), something to display (262), give or sell (213), eat or drink (82) or wear (38). 58 have none of these.
