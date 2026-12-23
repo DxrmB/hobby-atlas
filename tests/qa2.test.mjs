@@ -80,3 +80,16 @@ test("\"More details\" on a hobby page stays open when the page is redrawn", () 
     globalThis.document = before;
   }
 });
+
+test("My Bench offers Pick for Me only when it has a saved hobby to pick from", () => {
+  const useful = read("data/useful.json");
+  const usefulOnly = new Set(useful.only);
+  const page = (saved) => {
+    const box = { innerHTML: "" };
+    const state = { ...createDefaultState(), shortlisted: saved };
+    renderBenchView(box, hobbies, state, "all", null, null, usefulOnly);
+    return box.innerHTML.includes('data-open-picker="bench"');
+  };
+  assert.equal(page([useful.only[0]]), false);
+  assert.equal(page([useful.only[0], "sewing"]), true);
+});
