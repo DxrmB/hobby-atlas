@@ -261,7 +261,12 @@ function attrSelector(name, value) {
 
 export function focusKey(el) {
   if (!el?.getAttribute) return null;
-  if (el.id) return { selector: attrSelector("id", el.id) };
+  if (el.id) {
+    // A text box redrawn mid-sentence has to keep its cursor, not jump to the start.
+    const caret = typeof el.selectionStart === "number"
+      ? [el.selectionStart, el.selectionEnd, el.selectionDirection] : null;
+    return { selector: attrSelector("id", el.id), ...(caret && { caret }) };
+  }
   const container = el.parentElement?.closest("[id]");
   const scope = container ? `${attrSelector("id", container.id)} ` : "";
   const host = el.parentElement?.closest(FOCUS_HOSTS.map((a) => `[${a}]`).join(","));
@@ -290,6 +295,7 @@ export function restoreFocusKey(key, root = document) {
   }
   if (!target?.focus) return false;
   target.focus({ preventScroll: true });
+  if (key.caret) target.setSelectionRange?.(...key.caret);
   return true;
 }
 
