@@ -1369,6 +1369,8 @@ function renderAll() {
     renderInterestsView(intRoot, intDoc, interestFilters, state, interestsUi());
   }
   refreshDrawerIfOpen();
+  // An open Hidden list must follow other tabs, or "Restore" would hide a hobby again.
+  if (document.getElementById("dismissed-modal")?.open) openDismissedModal();
   restoreLostFocus(focusBefore);
   syncPickerStar();
   if (hadFocus && focusIsLost()) rescueFocus();

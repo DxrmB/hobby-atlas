@@ -93,3 +93,50 @@ test("My Bench offers Pick for Me only when it has a saved hobby to pick from", 
   assert.equal(page([useful.only[0]]), false);
   assert.equal(page([useful.only[0], "sewing"]), true);
 });
+
+// Runs last: it loads js/main.js on a page that is just deep enough for it to start.
+test("an open Hidden list follows a restore made in another tab", async () => {
+  const element = () => {
+    const inside = new Map();
+    const names = new Set();
+    return {
+      dataset: {}, style: { setProperty() {} }, innerHTML: "", textContent: "", value: "",
+      classList: { add() {}, remove() {}, contains: (n) => names.has(n), toggle() {} },
+      addEventListener() {}, setAttribute() {}, removeAttribute() {}, appendChild() {}, append() {}, focus() {},
+      getAttribute: () => null, hasAttribute: () => false, closest: () => null, contains: () => false, querySelectorAll: () => [],
+      querySelector: (selector) => inside.get(selector) || inside.set(selector, element()).get(selector),
+    };
+  };
+  const found = new Map();
+  const get = (id) => found.get(id) || found.set(id, element()).get(id);
+  const body = element();
+  const listeners = {};
+  let saved = { dismissed: ["sewing", "lichess"] };
+  globalThis.localStorage = { getItem: () => JSON.stringify(saved), setItem() {}, removeItem() {} };
+  globalThis.document = {
+    body, activeElement: body, documentElement: element(), createElement: element, getElementById: get,
+    querySelector: (selector) => (/\[open\]|\.open\b/.test(selector) ? null : get(selector)),
+    querySelectorAll: () => [], addEventListener() {},
+  };
+  globalThis.window = {
+    location: { protocol: "http:", search: "", pathname: "/", href: "http://x/", origin: "http://x" },
+    history: { state: null, pushState() {}, replaceState() {} }, scrollY: 0, scrollTo() {},
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
+    __HOBBY_DATA__: hobbies,
+    __USEFUL_DATA__: read("data/useful.json"),
+    __INTERESTS_DATA__: read("data/interests.json"),
+    __OWN_ITEMS__: read("data/own_items.json"),
+    __SHOPPING_DATA__: read("data/shopping.json"),
+    __PAIRS_DATA__: read("data/pairs.json"),
+  };
+  await import("../js/main.js");
+  await new Promise((resolve) => setImmediate(() => setImmediate(resolve)));
+
+  get("dismissed-modal").open = true;
+  saved = { dismissed: ["lichess"] };
+  listeners.storage.forEach((fn) => fn({ key: "hobby_atlas_state_v2" }));
+  const list = get("dismissed-list").innerHTML;
+  assert.ok(list.includes('data-restore-id="lichess"'));
+  assert.ok(!list.includes('data-restore-id="sewing"'));
+});
