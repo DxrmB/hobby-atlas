@@ -751,6 +751,7 @@ const SEARCH_SYNONYMS = {
   sketch: ["drawing"], sketching: ["drawing"], doodle: ["drawing"], doodling: ["drawing"],
   robot: ["robotics"], robots: ["robotics"],
   gardening: ["garden"], plants: ["houseplants", "gardening"],
+  fix: ["repair", "mechanics", "maintenance"], exam: ["study"], exams: ["study"],
 };
 
 // Words that say nothing about which hobby is wanted: "learn to sew" means "sew".
@@ -764,6 +765,10 @@ const SEARCH_FILLER = new Set([
 // Whole searches that describe a wish rather than a name.
 const SEARCH_WISHES = {
   free: (h) => h.cost === "free",
+  "for free": (h) => h.cost === "free",
+  "no money": (h) => h.cost === "free",
+  "with no money": (h) => h.cost === "free",
+  "without money": (h) => h.cost === "free",
   cheap: (h) => h.cost === "free" || h.cost === "low",
   "at home": (h) => !h.location?.required && h.setting !== "outdoors",
   indoors: (h) => h.setting === "indoors",

@@ -191,7 +191,7 @@ test("Home search understands what people type when they have no name in mind", 
 
   for (const query of ["i'm bored", "bored", "something to do tonight", "What should I do?"]) {
     assert.equal(look(query).bored, true, query);
-    assert.equal(describeHomeSearch(look(query)), "Three places to start");
+    assert.equal(describeHomeSearch(look(query)), "A few ideas, then three places to start");
   }
   // A real subject in the sentence is still searched for.
   assert.ok(!look("something to do with friends").bored);
