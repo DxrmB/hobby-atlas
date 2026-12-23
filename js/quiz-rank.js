@@ -2,7 +2,7 @@
 // this adds what a newcomer needs on top: hard answers come first, demanding hobbies
 // wait until asked for, look-alikes are spread out, and ties are not left to the alphabet.
 import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, DOMAIN_META, domainOfSubdomain } from "./utils.js";
-import { scoreHobbyForQuiz, VIBE_TAGS } from "./engine.js";
+import { scoreHobbyForQuiz, VIBE_TAGS, awayIndoors, needsGoingOut, fitsSetting } from "./engine.js";
 import { matchesLocationFilter } from "./location.js";
 
 export const QUIZ_PICKS = 6;
@@ -11,6 +11,7 @@ const MOVEMENT_TAGS = ["walking", "cardio", "dance", "balance", "fitness"];
 const PHYSICAL_DOMAINS = ["Sport & Fitness", "Dance & Circus", "Outdoors & Nature"];
 const HANDS_SUBDOMAINS = ["Cooking & Baking", "Fermenting & Preserving", "Scent, Soap & Self-care"];
 const ENERGY_RANK = { low: 0, medium: 1, high: 2 };
+const GAME_SUBDOMAINS = ["Ball, Racket & Team Sports", "Target Sports"];
 
 // How far off a near miss is: the wrong subject matters more than a bit more money.
 const MISS_WEIGHT = { area: 4, kind: 2, vibe: 3, social: 3, setting: 3, intensity: 2 };
@@ -19,8 +20,19 @@ const missWeight = (misses) => misses.reduce((sum, m) => sum + (MISS_WEIGHT[m.ke
 const hasTag = (hobby, tags) => (hobby.tags || []).some((t) => tags.includes(t));
 const startEur = (hobby) => hobby.costBreakdown?.startupEurMin;
 
+// "Moving around, gently": walking, tai chi or bowls, not a paddleboard.
+function gentleFit(hobby) {
+  const moves = hasTag(hobby, MOVEMENT_TAGS);
+  if (hobby.energy === "high") return 0.1;
+  if (hobby.energy === "medium") return moves || PHYSICAL_DOMAINS.includes(hobby.domain) ? 0.6 : 0;
+  if (moves) return 1;
+  // Bowls and croquet are gentle sport; sound baths, table football and coin tricks are not moving about.
+  if (GAME_SUBDOMAINS.includes(hobby.subdomain) && !hasTag(hobby, ["tabletop"])) return 0.85;
+  return PHYSICAL_DOMAINS.includes(hobby.domain) ? 0.3 : 0;
+}
+
 // 0 to 1: how much the hobby is what the first question asked for.
-export function vibeFit(hobby, vibe) {
+export function vibeFit(hobby, vibe, intensity) {
   if (vibe === "chill-unwind") {
     if (hobby.energy === "high" || PHYSICAL_DOMAINS.slice(0, 2).includes(hobby.domain)) return 0;
     const table = hobby.energy === "low" ? { low: 1, medium: 0.75, high: 0.3 } : { low: 0.45, medium: 0.15, high: 0 };
@@ -28,11 +40,12 @@ export function vibeFit(hobby, vibe) {
     return fit && hasTag(hobby, ["relaxing", "mindful"]) ? Math.min(1, fit + 0.15) : fit;
   }
   if (vibe === "active-body") {
+    if (intensity === "low") return gentleFit(hobby);
     const moves = hasTag(hobby, MOVEMENT_TAGS);
     const physical = PHYSICAL_DOMAINS.includes(hobby.domain);
     // "High energy" also covers things like gigs and tasting menus, which are no workout.
     if (hobby.energy === "high") return moves || physical ? 1 : 0.3;
-    if (hobby.energy === "medium") return moves || physical ? 0.8 : 0;
+    if (hobby.energy === "medium") return moves || physical ? (intensity === "high" ? 0.45 : 0.8) : 0;
     return moves ? 0.35 : physical ? 0.15 : 0;
   }
   if (vibe === "tactile-hands") {
@@ -63,10 +76,11 @@ export function quizMisses(hobby, quiz = {}, { taste = true } = {}) {
   if (Object.hasOwn(COST_ORDER, quiz.maxCost) && COST_ORDER[hobby.cost] > COST_ORDER[quiz.maxCost]) {
     add("cost", startEur(hobby) ? `Costs about €${startEur(hobby)} to start` : "Costs more than you said");
   }
-  if (quiz.settings?.length && !quiz.settings.includes(hobby.setting)) add("setting", SETTING_MISS[hobby.setting] || "Somewhere else");
+  if (quiz.settings?.length && !fitsSetting(hobby, quiz.settings)) add("setting", SETTING_MISS[hobby.setting] || "Somewhere else");
+  else if (needsGoingOut(hobby, quiz)) add("setting", "Not at home: you go somewhere for it");
   if (quiz.social === "solo" && hobby.social === "group") add("social", "Needs other people");
   if (quiz.social === "group" && hobby.social === "solo") add("social", "Usually done alone");
-  if (quiz.venue === "home" && !matchesLocationFilter(hobby, "anywhere")) add("venue", "Needs a club, studio or special place");
+  if (quiz.venue === "home" && (!matchesLocationFilter(hobby, "anywhere") || awayIndoors(hobby))) add("venue", "Needs a club, studio or special place");
   if (Object.hasOwn(SETUP_ORDER, quiz.maxSetup) && SETUP_ORDER[hobby.setup] > SETUP_ORDER[quiz.maxSetup]) add("setup", "Takes longer to get ready");
   if (Object.hasOwn(SESSION_ORDER, quiz.session) && SESSION_ORDER[hobby.session] > SESSION_ORDER[quiz.session] + 1) add("session", "Takes longer than you have");
   // Done out in the world ("big"): no noise, mess or storage comes home.
@@ -85,7 +99,7 @@ export function quizMisses(hobby, quiz = {}, { taste = true } = {}) {
     add("kind", "Not a kind you picked");
   }
   // Picking areas yourself outranks the first gut answer.
-  if (!quiz.domains?.length && vibeFit(hobby, quiz.vibe) === 0) add("vibe", VIBE_MISS[quiz.vibe]);
+  if (!quiz.domains?.length && vibeFit(hobby, quiz.vibe, quiz.intensity) === 0) add("vibe", VIBE_MISS[quiz.vibe]);
   return misses;
 }
 
@@ -107,6 +121,13 @@ function newcomerPenalty(hobby, quiz) {
   if (!quiz.maxSetup && hobby.setup === "heavy") penalty += 5;
   if (hobby.needsCar) penalty += 3;
   return penalty;
+}
+
+// Someone who wants people gets real group hobbies first. "Either" ones follow,
+// and last those usually done alone at home, such as coding.
+function companyPenalty(hobby, quiz) {
+  if (quiz.social !== "group" || hobby.social !== "either") return 0;
+  return hobby.space === "big" || !matchesLocationFilter(hobby, "anywhere") ? 8 : 18;
 }
 
 // Small preferences among equals: quick to start, easy, cheap.
@@ -181,9 +202,9 @@ export function rankForQuiz(hobbies, quiz = {}, { rejections = null, dismissed =
     .filter((h) => !hidden.has(h.id))
     .map((hobby) => {
       const { score, reasons } = scoreHobbyForQuiz(hobby, quiz, rejections);
-      const fit = vibeFit(hobby, quiz.vibe);
+      const fit = vibeFit(hobby, quiz.vibe, quiz.intensity);
       const value = score + (fit === null ? 0 : (fit - 0.7) * 24)
-        - newcomerPenalty(hobby, quiz) + easeBonus(hobby) + wellKnown(hobby, 1)
+        - newcomerPenalty(hobby, quiz) - companyPenalty(hobby, quiz) + easeBonus(hobby) + wellKnown(hobby, 1)
         + shuffleBonus(hobby.id, keys, shuffle);
       const misses = quizMisses(hobby, quiz);
       // Costing far more than asked is further off than one step over.
@@ -282,11 +303,11 @@ export function pickQuizSkill(items, areas, picks, quiz = {}, state = {}) {
 const PLACE_WHY = { indoors: "At home, no screen needed", outdoors: "Gets you outside", "on-screen": "Works on a phone or computer", hybrid: "Indoors, outdoors or on a screen" };
 const SESSION_WHY = { flexible: "Works in a few spare minutes", short: "Fits in about an hour", block: "Fills an afternoon nicely" };
 
-function vibeWhy(hobby, vibe) {
-  if ((vibeFit(hobby, vibe) ?? 0) < 0.65) return "";
+function vibeWhy(hobby, vibe, intensity) {
+  if ((vibeFit(hobby, vibe, intensity) ?? 0) < 0.65) return "";
   if (vibe === "chill-unwind") return hobby.mentalLoad === "low" ? "Calm and easy-going" : "A quiet way to unwind";
   if (vibe === "tactile-hands") return "Keeps your hands busy";
-  if (vibe === "active-body") return hobby.energy === "high" ? "A proper workout" : "Gets you moving";
+  if (vibe === "active-body") return hobby.energy === "high" ? "A proper workout" : intensity === "low" ? "Gentle movement" : "Gets you moving";
   return "Gives your head a workout";
 }
 
@@ -297,11 +318,12 @@ export function quizWhy(hobby, quiz = {}) {
   const eur = startEur(hobby);
   const money = hobby.cost === "free" ? "Free to start" : eur ? `About €${eur} to start` : "";
   if (quiz.kinds?.includes(hobby.subdomain)) add(`${hobby.subdomain}, which you picked`);
-  add(vibeWhy(hobby, quiz.vibe));
+  add(vibeWhy(hobby, quiz.vibe, quiz.intensity));
   if (quiz.domains?.length > 1 && quiz.domains.includes(hobby.domain)) add(`${DOMAIN_META[hobby.domain]?.short || hobby.domain}, which you picked`);
   if (quiz.maxCost && quiz.maxCost !== "high" && COST_ORDER[hobby.cost] <= COST_ORDER[quiz.maxCost]) add(money);
   if (quiz.social === "solo" && hobby.social !== "group") add("Fine on your own");
-  if (quiz.social === "group" && hobby.social !== "solo") add("Done with other people");
+  if (quiz.social === "group" && hobby.social === "group") add("Done with other people");
+  if (quiz.social === "group" && hobby.social === "either") add("Can be done with others");
   if (Object.hasOwn(SESSION_ORDER, quiz.session) && SESSION_ORDER[hobby.session] <= SESSION_ORDER[quiz.session]) add(SESSION_WHY[hobby.session]);
   const home = [
     quiz.noise === "quiet" && hobby.noise === "quiet" && "quiet",
@@ -309,11 +331,11 @@ export function quizWhy(hobby, quiz = {}) {
     quiz.space === "small" && hobby.space === "small" && "packs away small",
   ].filter(Boolean);
   if (hobby.space !== "big" && home.length) add(home.join(", ").replace(/^./, (c) => c.toUpperCase()));
-  if (quiz.settings?.includes(hobby.setting)) add(PLACE_WHY[hobby.setting]);
+  if (quiz.settings?.length && fitsSetting(hobby, quiz.settings)) add(awayIndoors(hobby) ? "Indoors, away from screens" : PLACE_WHY[hobby.setting]);
   if (quiz.challenge === "easy" && hobby.learningCurve === "easy") add("Fun from the first day");
   if (quiz.challenge === "deep" && hobby.skillCeiling !== "casual") add("Room to keep getting better for years");
   if (quiz.venue === "venue" && !matchesLocationFilter(hobby, "anywhere")) add("Somewhere to go and join in");
-  if (quiz.venue === "home" && matchesLocationFilter(hobby, "anywhere")) add("No club or studio needed");
+  if (quiz.venue === "home" && matchesLocationFilter(hobby, "anywhere") && !awayIndoors(hobby)) add("No club or studio needed");
   // With little to go on, say what makes it an easy one to try.
   if (lines.length < 2) add(hobby.learningCurve === "easy" ? "Easy to pick up" : "");
   if (lines.length < 2) add(money);
