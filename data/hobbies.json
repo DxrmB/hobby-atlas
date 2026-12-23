@@ -2452,7 +2452,7 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "light",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "high",
     "noise": "quiet",
     "mess": "some",
@@ -9148,7 +9148,7 @@
     "summary": "Modern phone Pro/Night modes with 10–30 second exposures (propped steady on a wall or coat) can reveal hundreds of stars invisible to the naked eye.",
     "firstTenMinutes": [
       "Wait for a clear, moonless evening away from streetlights.",
-      "Prop your phone screen-up on a wall/rock, switch to Pro mode (ISO 800–1600, 15s shutter, manual focus infinity).",
+      "Prop your phone on a wall or rock with the rear camera facing the sky, then open Night or Pro mode (in Pro, try ISO 800–1600, a 15-second shutter and focus at infinity).",
       "Use a 3-second timer so your tap doesn't shake the shot."
     ],
     "resources": [
@@ -11839,9 +11839,9 @@
     ],
     "summary": "Zero drawing skill needed—fold repeating geometric 'Sonobe' units from square printer paper and snap them together without glue into spiky stellated icosahedra.",
     "firstTenMinutes": [
-      "Cut a piece of ordinary A4/letter printer paper into a clean square (fold diagonal, trim strip).",
-      "Fold 1 'Sonobe unit' in 90 seconds—make 6 total.",
-      "Interlock the 6 flaps into a rigid, glue-free geometric cube."
+      "Cut six squares from printer paper (fold one corner down to the opposite edge and trim off the strip).",
+      "Follow a Sonobe unit video or diagram to fold your first unit, then five more.",
+      "Slot each unit's points into the pockets of the others to make a glue-free cube."
     ],
     "resources": [
       {
@@ -12160,7 +12160,7 @@
       "tinkering",
       "hands-on"
     ],
-    "summary": "Use iFixit's free step-by-step teardown guides to clean dusty fans, fix drifting joysticks, or resurrect broken household electronics instead of binning them.",
+    "summary": "Use iFixit's free step-by-step teardown guides to clean dusty fans, fix drifting joysticks, or resurrect broken household electronics instead of binning them. SAFETY: stick to unplugged battery and USB gadgets, leave swollen batteries alone, and never open microwaves, power supplies, or old tube TVs, which can hold a deadly charge.",
     "firstTenMinutes": [
       "Browse ifixit.com for a device you already own (laptop, mouse, controller).",
       "Practice safe disassembly on an old broken remote or mouse using a precision screwdriver.",
@@ -12843,7 +12843,7 @@
     "cost": "moderate",
     "setup": "prep",
     "session": "block",
-    "learningCurve": "steep",
+    "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
@@ -12861,8 +12861,8 @@
     "summary": "Assemble €5–€15 through-hole PCB kits (LED dice, digital desk clocks, FM radios) while learning clean, shiny solder joints.",
     "firstTenMinutes": [
       "Watch a 5-minute soldering basics video (heat the pad + leg together for 2 seconds, then feed solder).",
-      "Start with a €5 practice kit like an LED flasher or digital clock.",
-      "Inspect each joint—aim for small shiny Hershey's Kiss cones, not blobs."
+      "Open a window, put on safety glasses, and keep the hot iron in its stand whenever it is not in your hand (the tip burns badly).",
+      "On a €5 practice kit like an LED flasher, solder one leg and check the joint: a small smooth cone, not a blob (lead-free joints look duller)."
     ],
     "resources": [
       {
@@ -13091,9 +13091,9 @@
     ],
     "summary": "Modern Bandai Entry-Grade and High-Grade kits snap together with astonishing engineering tolerances using just flush nippers—like high-detail adult Lego.",
     "firstTenMinutes": [
-      "Pick an Entry Grade kit (~€12) that doesn't even require tools to pop off runners.",
-      "Clip parts slightly away from the gate, then trim flush for clean edges.",
-      "Optionally add a €3 fine panel-line marker to make mechanical grooves pop."
+      "Open your kit and match the letters on the runners (the plastic frames) to the picture instructions.",
+      "Clip the first part a little away from where it joins the frame, then trim the stub flush.",
+      "Snap together the first section, usually the torso, pressing until no gap shows."
     ],
     "resources": [
       {
@@ -13182,7 +13182,7 @@
   {
     "id": "mechanical-keyboards",
     "name": "Mechanical Keyboard Tuning & Modding",
-    "tagline": "Tune switches, acoustics, and custom QMK/VIA keymaps",
+    "tagline": "Change how your keyboard feels, sounds, and types",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Electronics & Tech",
     "icon": "keyboard",
@@ -13205,11 +13205,11 @@
       "tactile",
       "computing"
     ],
-    "summary": "Experiment with tactile/linear switches, foam acoustics, and programmable QMK/ZMK layers (home-row mods, custom macros) on hot-swap boards.",
+    "summary": "Try different key switches, soften the sound with foam, and reprogram what each key does, on boards that let you swap switches without soldering.",
     "firstTenMinutes": [
-      "If you have a programmable board, map Caps Lock to Ctrl/Esc or a navigation layer.",
-      "Try typing sound tests and switch force-curve graphs online before spending anything.",
-      "Swap keycaps or tape-mod a cheap hot-swap board to hear the acoustic shift."
+      "Pull one keycap and one switch with the pullers, then push the switch back in with its two metal pins straight.",
+      "If your board supports VIA or a similar app, set Caps Lock to Ctrl or Esc.",
+      "Listen to a few online sound comparisons of switch types before buying any."
     ],
     "resources": [
       {
@@ -13314,7 +13314,7 @@
     "firstTenMinutes": [
       "Grab a soft white vinyl eraser and a craft knife or cheap linocut gouge.",
       "Draw a simple symmetrical symbol in pencil (remember it prints mirrored!).",
-      "Carve away the white background, dab on a stamp pad, and test print."
+      "Carve away the white background, always pushing the blade away from the hand holding the eraser, then dab on a stamp pad and test print."
     ],
     "resources": [
       {
@@ -13529,9 +13529,9 @@
     ],
     "summary": "Measure, cut, punch, and two-needle saddle-stitch scrap veg-tan leather into lifetime wallets, watch straps, or laptop sleeves.",
     "firstTenMinutes": [
-      "Start with a €20 veg-tan scrap pack, craft knife, pricking iron, and waxed thread.",
-      "Print a free 2-pocket minimalist cardholder PDF pattern.",
-      "Practice 10 saddle stitches on scrap leather before assembling your first wallet."
+      "On a leather scrap laid over a spare board, rule a line and punch stitch holes along it with the chisel and a mallet or hammer.",
+      "Thread a needle on each end of the waxed thread and practise 10 saddle stitches.",
+      "Print a free 2-pocket cardholder pattern to cut next, always drawing the knife away from your holding hand."
     ],
     "resources": [
       {
@@ -13629,10 +13629,10 @@
       "tinkering",
       "hands-on"
     ],
-    "summary": "Learn how escapements and balance wheels keep time—start by practicing disassembly on a cheap €15 manual-wind ST36 pocket watch movement.",
+    "summary": "Learn how escapements and balance wheels keep time—start by practicing disassembly on a cheap manual-wind ST36 pocket watch movement.",
     "firstTenMinutes": [
       "Watch Wristwatch Revival's step-by-step mechanical movement breakdown on YouTube.",
-      "Use a cheap movement holder and precision screwdrivers on a large-scale ST36 practice movement.",
+      "Leave the practice movement unwound, sit it in a movement holder, and get used to the precision screwdrivers. Never loosen screws on a wound movement.",
       "Take a photo after every single screw removed so reassembly is foolproof."
     ],
     "resources": [
@@ -13716,7 +13716,7 @@
   {
     "id": "bicycle-maintenance",
     "name": "Bicycle Mechanics & Tuning",
-    "tagline": "Index gears, true wheels, and overhaul bearings",
+    "tagline": "Adjust gears, straighten wheels, and service bearings",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Repair & Restoration",
     "icon": "bike",
@@ -13740,11 +13740,11 @@
       "hands-on",
       "tinkering"
     ],
-    "summary": "Every part of a bicycle is visible, logical, and satisfying to tune—mastering derailleur indexing, brake alignment, and puncture repair in minutes.",
+    "summary": "Every part of a bicycle is visible, logical, and satisfying to tune—mastering gear adjustment, brake alignment, and puncture repair in minutes.",
     "firstTenMinutes": [
       "Watch Park Tool's crystal-clear rear derailleur adjustment video.",
       "Hang or securely support your bike (avoid flipping it upside-down when possible, as it can scratch handlebars/grips and damage the saddle) and practice dialing crisp shifting with the barrel adjuster.",
-      "Learn to remove a tire and patch an inner tube cleanly in under 5 minutes."
+      "Take off a wheel, lever one side of the tyre off, and pull out the inner tube, so you know how before you get a flat."
     ],
     "resources": [
       {
@@ -15021,11 +15021,11 @@
       "relaxing",
       "practical"
     ],
-    "summary": "Upgrade your everyday handwriting speed and legibility—or grab a €3 chiseled marker/parallel pen to learn structured Blackletter or Italic strokes.",
+    "summary": "Upgrade your everyday handwriting speed and legibility—or grab a cheap chisel-tip marker or a parallel pen to learn structured Blackletter or Italic strokes.",
     "firstTenMinutes": [
       "Write one sentence normally to capture a 'before' snapshot.",
       "Practice keeping consistent letter slant and spacing across 3 lines of one letter shape (n, m, u, h).",
-      "Try a €4 Pilot Parallel or chisel highlighter to see instant thick-thin stroke contrast."
+      "Hold a chisel-tip highlighter or marker with its tip at a steady 45° and draw a few strokes to see thick and thin lines appear."
     ],
     "resources": [
       {
@@ -15364,7 +15364,7 @@
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "music",
@@ -15463,7 +15463,7 @@
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "music",
@@ -15698,7 +15698,7 @@
     ],
     "summary": "Follow JustinGuitar's completely free structured lessons—just 10 minutes a day of chord switching unlocks real songs within two weeks.",
     "firstTenMinutes": [
-      "Follow Lesson 1 on justinguitar.com (D and A chords).",
+      "Open justinguitar.com and start lesson 1: the guitar beginner course (D and A chords), or the separate ukulele beginner course if you have a ukulele.",
       "Run the '1-Minute Changes' drill counting how many clean switches you hit in 60 seconds.",
       "Strum a simple 4/4 rhythm along with one song you already know."
     ],
@@ -15824,7 +15824,7 @@
       "music",
       "systems"
     ],
-    "summary": "Piano makes harmony visually obvious—plug a cheap MIDI controller into free open-source FluidSynth (or a commercial synth like Pianoteq's free trial) or use any home keyboard.",
+    "summary": "Piano makes harmony visually obvious—use any home keyboard, or plug a cheap USB (MIDI) keyboard into a free piano program on your computer.",
     "firstTenMinutes": [
       "Find Middle C (just left of the central pair of two black keys).",
       "Play a C Major triad (C-E-G), then shift the exact hand shape up to F and G.",
@@ -21048,7 +21048,7 @@
   {
     "id": "crochet-amigurumi",
     "name": "Functional Crochet (Beanies & Pouches)",
-    "tagline": "Algorithmic yarn loops that work effortlessly with podcasts",
+    "tagline": "Hook simple yarn loops while you listen to podcasts",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Textiles & Fibre",
     "icon": "shirt",
@@ -21071,9 +21071,9 @@
       "hands-on",
       "relaxing"
     ],
-    "summary": "Crochet is essentially a 1D Turing machine of repeating stitch patterns—one €3 hook and a ball of yarn makes coasters, laptop sleeves, or beanies.",
+    "summary": "Crochet builds fabric one loop at a time in simple repeating stitches—one €3 hook and a ball of yarn makes coasters, laptop sleeves, or beanies.",
     "firstTenMinutes": [
-      "Grab a 5mm crochet hook and light-colored worsted yarn (easier to see stitches).",
+      "Grab your crochet hook and light-colored worsted yarn (easier to see stitches).",
       "Learn slip knot, chain stitch (15 chains), and single crochet rows.",
       "Make a quick 10cm square coaster in your first evening."
     ],
@@ -25959,7 +25959,7 @@
     ],
     "summary": "Go beyond smartphone snaps by shooting dozens of manual RAW frames on a DSLR or mirrorless camera, then stacking them in free software like Siril or DeepSkyStacker to pull faint Milky Way dust lanes and deep-sky targets out of noise.",
     "firstTenMinutes": [
-      "Install free stacking software (Siril) and download a sample dataset to practice calibration before going outside.",
+      "In daylight, put your camera on the tripod and find manual mode (M), RAW image format and manual focus in its menus.",
       "Set your camera to manual focus on a bright star, wide aperture, and use the 500 rule to pick a sharp shutter speed.",
       "Queue 20 back-to-back exposures with a timer or intervalometer and capture 10 lens-cap dark frames afterward."
     ],
@@ -29224,7 +29224,7 @@
   {
     "id": "sundial-making",
     "name": "Sundial Making",
-    "tagline": "Calculate local gnomon angles to tell solar time",
+    "tagline": "Work out the angles for where you live and tell time by shadow",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Sculpture, Print & Decor",
     "icon": "clock",
@@ -29237,9 +29237,9 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
-    "mess": "messy",
-    "space": "room",
+    "noise": "quiet",
+    "mess": "some",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "math",
@@ -30924,7 +30924,7 @@
     ],
     "location": {
       "kind": "venue",
-      "required": false,
+      "required": true,
       "venue": "Community hall or makerspace running repair events",
       "search": "repair cafe",
       "osmTags": [
@@ -37704,7 +37704,7 @@
       "film",
       "japanese"
     ],
-    "summary": "Treat anime as an active curatorial hobby by tracking directors, animation studios, and standout sakuga cuts across seasons—keeping brief rating logs and joining episode discussion clubs.",
+    "summary": "Treat anime as an active curatorial hobby by tracking directors, animation studios, and standout moments of animation across seasons—keeping brief rating logs and joining episode discussion clubs.",
     "firstTenMinutes": [
       "Create a free watchlist tracker on MyAnimeList or AniList and log three titles you have already seen.",
       "Pick one director or studio (such as Kyoto Animation or Satoshi Kon) and queue a single pilot episode or film.",
@@ -39102,7 +39102,7 @@
     "session": "block",
     "learningCurve": "easy",
     "commitment": "light",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
@@ -39338,7 +39338,7 @@
     "summary": "Build themed shelves of 1:64, 1:43, or 1:18 scale die-cast models—from thrift-bin classics to detailed collector castings—with options to photograph street dioramas or try custom wheel swaps.",
     "firstTenMinutes": [
       "Choose a tight starter focus (e.g., 1990s rally cars, city taxis, or Japanese kei cars) in 1:64 scale so space stays easy.",
-      "Check one peg hook or local toy fair price range for basic mainline vs premium rubber-tire castings.",
+      "Compare prices online or in a toy shop: basic cars cost about €2–€3, detailed ones with rubber tyres about €12–€25.",
       "Clear a single desktop strip or small wall tray for a 5-car rotating lineup."
     ],
     "resources": [
@@ -39889,7 +39889,7 @@
     "session": "block",
     "learningCurve": "easy",
     "commitment": "light",
-    "energy": "high",
+    "energy": "medium",
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
@@ -39901,9 +39901,9 @@
     ],
     "summary": "Build an active live-music habit around grassroots venues and independent openers—protecting your hearing, keeping concert journals or setlist logs, and comparing sound quality across local rooms.",
     "firstTenMinutes": [
-      "Check two small independent venues near you (100–500 capacity) on Dice, Songkick, or their own calendars.",
-      "Listen to one opening act before the show so you catch their full set from doors-open.",
-      "Log your last three concerts in Setlist.fm or a personal notebook with date, venue, and standout song."
+      "Check two small independent venues near you (100–500 capacity) on Dice, Songkick or their own calendars.",
+      "Pick one upcoming show, play a song or two by the opening act online, and note the doors-open time.",
+      "Put your filtered earplugs by your keys or coat and start a gig log with the date, venue and line-up."
     ],
     "resources": [
       {
@@ -40123,7 +40123,7 @@
     "social": "solo",
     "cost": "moderate",
     "setup": "prep",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "ongoing",
     "energy": "low",
@@ -40138,7 +40138,7 @@
     ],
     "summary": "Treat listening as an intentional craft by dialing in speaker angles, headphone amps, lossless sources, and room placement—comparing masterings and reference tracks instead of treating music as background noise.",
     "firstTenMinutes": [
-      "Measure the triangle between your ears and your current speakers (aim for an equilateral triangle with tweeters at ear height).",
+      "With speakers, set them and your seat in an equal-sided triangle with the tweeters at ear height; with headphones, check left and right are on the correct ears.",
       "Pick three well-recorded reference tracks you know intimately (acoustic vocal, upright bass, crisp drums).",
       "Sit centered, turn off screens for 5 minutes, and note stereo width, instrument separation, and bass tightness."
     ],
@@ -40342,7 +40342,7 @@
   {
     "id": "manga-collecting",
     "name": "Manga Collecting",
-    "tagline": "Build curated tankobon shelves and edition logs",
+    "tagline": "Build curated manga shelves and edition logs",
     "domain": "Watching & Reading",
     "subdomain": "Collecting Media & Art",
     "icon": "book",
@@ -40365,7 +40365,7 @@
       "collecting",
       "japanese"
     ],
-    "summary": "Collect physical tankobon volumes, omnibuses, and deluxe hardcovers—tracking mangaka backlists, print runs, and shelf ergonomics while comparing paper quality and translation styles.",
+    "summary": "Collect manga in paperback volumes, omnibuses, and deluxe hardcovers—tracking creators' back catalogues, print runs, and shelf ergonomics while comparing paper quality and translation styles.",
     "firstTenMinutes": [
       "Pick one completed short series (under 6 volumes) or a single-volume standalone manga as a tidy first goal.",
       "Check your local library or used-bookshop shelf to sample art styles and panel pacing before buying.",
@@ -41414,9 +41414,9 @@
     ],
     "summary": "Shift from algorithm auto-play to intentional audio curation—assembling themed listening playlists, keeping timestamped takeaway notes on standout episodes, and swapping recommendations like a mini book club.",
     "firstTenMinutes": [
-      "Trim half your dusty podcast feed queue down to three shows you genuinely look forward to.",
-      "Try a free client with chapter/bookmark support (AntennaPod, Pocket Casts, or Apple Podcasts) to save standout moments.",
-      "Queue one self-contained documentary miniseries instead of endless weekly news chat."
+      "Install a free podcast app such as AntennaPod (Android), Pocket Casts or Apple Podcasts.",
+      "Search a topic you already love, follow one or two shows that sound good and play a few minutes of each.",
+      "Queue one self-contained documentary miniseries and bookmark or note any moment you would tell a friend about."
     ],
     "resources": [
       {
@@ -42699,9 +42699,9 @@
     ],
     "summary": "Collect, clean, and actually write on classic manual typewriters—comparing portable vs standard mechanisms, freeing sticky typebars with proper mineral spirits, swapping nylon ribbons, and keeping offline correspondence crisp.",
     "firstTenMinutes": [
-      "Browse the Typewriter Database to explore iconic portables (Olivetti Lettera, Hermes, Olympia, Royal) and check serial-number dating.",
-      "Test-type checklist for shopping: verify every key strikes cleanly, carriage advances smoothly, and platen isn't rock-hard.",
-      "Learn the cleaning rule: use mineral spirits on metal pivot segments—never flood typebars with WD-40, which turns gummy."
+      "Roll two sheets of paper in together (the back one cushions the rubber roller) and square them up.",
+      "Type every key, in lower case and capitals, to spot any that stick or print faintly.",
+      "Type a short note to someone, pushing the carriage back with the lever when the bell rings."
     ],
     "resources": [
       {
@@ -42812,9 +42812,9 @@
     ],
     "summary": "Collect and evaluate classic mechanical film cameras—distinct from everyday 35mm shooting—learning leaf vs focal-plane shutters, rangefinder alignment, lens-mount families, fungus checks, and light-seal replacement.",
     "firstTenMinutes": [
-      "Read a short overview contrasting TLR, rangefinder, and SLR mechanical layouts from the 1950s–80s.",
-      "Practice the flashlight inspection rule: shining a bright phone LED through a lens reveals haze, fungus, and dust clearly.",
-      "Bookmark Camera-wiki.org to look up serial numbers, mercury-battery quirks, and classic repair notes."
+      "Check for film first: gently turn the rewind crank the way its arrow shows. If it pulls tight there is film inside, so leave the back shut; if not, open it and look at the foam light seals.",
+      "With no film inside, wind and fire the shutter at several speeds and listen: slow speeds should sound clearly longer.",
+      "Shine a phone torch through the lens to spot haze, fungus, or dust."
     ],
     "resources": [
       {
@@ -42934,7 +42934,7 @@
       "restoration",
       "safety"
     ],
-    "summary": "Collect and conserve classic bakelite, cathedral wood, and transistor radios—distinct from WebSDR listening—studying mid-century industrial design, tube lineups, and strict mains-voltage safety before ever powering old sets.",
+    "summary": "Collect and conserve classic bakelite, cathedral wood, and transistor radios—as objects, not just for listening—studying mid-century industrial design, the valves (tubes) inside, and strict mains-voltage safety before ever powering old sets.",
     "firstTenMinutes": [
       "Browse RadioMuseum.org to research classic manufacturers, cabinet styles, and schematic histories.",
       "Memorize the critical safety rule: never plug in an unrestored mains tube radio blindly—old electrolytic and wax capacitors can short, smoke, or pose shock hazards.",
@@ -43049,7 +43049,7 @@
       "records",
       "music"
     ],
-    "summary": "Build a tactile record library through local crate digging—learning Goldmine grading, matrix runout etchings, anti-static sleeve storage, and proper cartridge alignment to get warm, clean playback from full album sides.",
+    "summary": "Build a tactile record library through local crate digging—learning to judge a record's condition, tell pressings apart, store discs safely and set up your turntable for warm, clean playback of full album sides.",
     "firstTenMinutes": [
       "Read the Goldmine grading scale (M, NM, VG+, VG) so you can evaluate hairline scuffs versus deep scratches in shop bins.",
       "Create a free Discogs account to check pressing values and avoid overpaying on reissues.",
@@ -43142,7 +43142,7 @@
   {
     "id": "watch-collecting",
     "name": "Watch Collecting",
-    "tagline": "Curate references, calibers, and strap pairings",
+    "tagline": "Choose watches, learn how they tick, and swap straps",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Repair & Restoration",
     "icon": "watch",
@@ -43527,7 +43527,7 @@
     ],
     "summary": "Soak flexible natural fibers—rattan reed, willow rods, or coiled raffia—and interlace spokes and weavers into sculptural, useful storage baskets.",
     "firstTenMinutes": [
-      "Soak flat reed or willow in warm water for 10–15 minutes until pliable without cracking.",
+      "Soak flat reed in warm water for a few minutes until it bends without cracking (dried willow needs far longer, often days, so start with reed).",
       "Lay out an odd number of base spokes in a simple cross or radial spoke pattern.",
       "Begin an over-under randing weave, pulling gently so corners stay square or round."
     ],
@@ -44198,7 +44198,7 @@
         "Die-cutting crank machines and giant wall-mounted ink racks"
       ],
       "starter": [
-        "Heavy blank cards + envelopes, paper trimmer, bone folder, acrylic stamp block, and 2 ink pads"
+        "Heavy blank cards + envelopes, paper trimmer, bone folder, clear stamps with an acrylic block, and 2 ink pads"
       ],
       "upgrade": [
         "Stamp-positioning platform, heat-embossing gun with gold powder, and blending brushes"
@@ -44468,7 +44468,7 @@
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "deep",
@@ -44482,7 +44482,7 @@
     "summary": "Mix fine cement or craft concrete with water and pigment, vibrate out air bubbles, and unmold crisp minimalist planters, coasters, and bookends. Safety: wear a dust mask against alkaline cement dust, nitrile gloves to prevent skin burns, and eye protection when mixing.",
     "firstTenMinutes": [
       "Line a small silicone mold or taped milk carton and lightly brush with release oil.",
-      "Put on nitrile gloves and a P2/N95 dust mask before scooping dry concrete mix.",
+      "Put on safety glasses, nitrile gloves, and a P2/N95 dust mask before scooping dry concrete mix.",
       "Stir in cool water gradually to a thick pancake consistency—avoid pouring too wet."
     ],
     "resources": [
@@ -44540,7 +44540,7 @@
         "Electric cement mixers and custom CNC-cut melamine formwork"
       ],
       "starter": [
-        "Fine-aggregate craft concrete, nitrile gloves, P2/N95 mask, mixing tub, putty knife, and 1–2 silicone planter molds"
+        "Fine-aggregate craft concrete, nitrile gloves, safety glasses, P2/N95 mask, mixing tub, putty knife, and 1–2 silicone planter molds"
       ],
       "upgrade": [
         "Iron-oxide color pigments, orbital sander for terrazzo polishing, and penetrating concrete sealer"
@@ -44811,7 +44811,7 @@
       "relaxing",
       "craft"
     ],
-    "summary": "Count out rows of neat X-shaped stitches on even-grid Aida cloth—basically physical pixel art that pairs effortlessly with audiobooks. Active communities include r/CrossStitch, r/cross_stitch, r/StitchersofReddit, and r/Stitchy.",
+    "summary": "Count out rows of neat X-shaped stitches on even-grid Aida cloth—basically physical pixel art that pairs effortlessly with audiobooks.",
     "firstTenMinutes": [
       "Fold your Aida square in quarters to locate the exact center, then clamp it lightly in a hoop.",
       "Separate 2 strands from a 6-strand embroidery floss skein and thread a blunt tapestry needle.",
@@ -45043,7 +45043,7 @@
       "mindful",
       "craft"
     ],
-    "summary": "Use a wax-tipped stylus to press faceted resin drills onto a color-coded adhesive grid—zero drawing skill needed and effortless with podcasts. Community: r/diamondpainting.",
+    "summary": "Use a wax-tipped stylus to press faceted resin drills onto a color-coded adhesive grid—zero drawing skill needed and effortless with podcasts.",
     "firstTenMinutes": [
       "Peel back only a small corner of the protective clear film so dust stays off the glue.",
       "Shake a small scoop of one color into the grooved tray so drills flip shiny-side up.",
@@ -45464,7 +45464,7 @@
     ],
     "summary": "Unlike general machine sewing or refashioning thrifted pieces (clothes upcycling), dressmaking centers on body measurements, pattern fitting, darts, zippers, and drape to build tailored garments from raw yardage.",
     "firstTenMinutes": [
-      "Measure bust, waist, and hips accurately and match them to the pattern's finished garment measurements—not store size.",
+      "Measure bust, waist, and hips accurately and use the pattern's body-measurement chart to choose your size, not your shop size.",
       "Pre-wash and iron inexpensive cotton muslin or a thrifted bedsheet for a quick test mockup (toile).",
       "Trace your pattern size onto translucent Swedish tracing paper or baking parchment so the original stays intact."
     ],
@@ -45699,7 +45699,7 @@
       "relaxing",
       "craft"
     ],
-    "summary": "Draw directly on linen or cotton and fill it with backstitch, satin stitch, French knots, and chain stitch—no grid constraints. Active communities include r/Embroidery, r/Machine_Embroidery, r/MachineEmbroidery, and r/Stitchy.",
+    "summary": "Draw directly on linen or cotton and fill it with backstitch, satin stitch, French knots, and chain stitch—no grid constraints.",
     "firstTenMinutes": [
       "Tighten a scrap of plain cotton weave like a drum inside a 15cm embroidery hoop.",
       "Draw a tiny leaf or word with pencil, separating 2–3 strands of embroidery floss.",
@@ -45820,7 +45820,7 @@
     "firstTenMinutes": [
       "Book an open-studio workshop or demo session before purchasing a home kiln.",
       "Scour a thin copper disc bright with degreasing soap/abrasive pad so glass bonds cleanly.",
-      "Wearing a dust mask over paper, practice even sifting with a tiny mesh sifter before firing."
+      "Wearing a dust mask, practise sifting an even coat over a sheet of paper (to save the spare powder) before any firing."
     ],
     "resources": [
       {
@@ -45877,7 +45877,7 @@
         "Programmable floor kilns and rare antique leaded enamels"
       ],
       "starter": [
-        "Studio class first—or butane/propane torch setup, tripod, firing mesh, copper blanks, 4 lead-free enamels, and P2/N95 mask"
+        "Studio class first—or butane/propane torch setup, tripod, firing mesh, copper blanks, 4 lead-free enamels, P2/N95 mask, and safety glasses"
       ],
       "upgrade": [
         "Tabletop electric enamelling kiln with pyrometer, ceramic tiles, and fine cloisonné wire"
@@ -46240,10 +46240,10 @@
       "craft",
       "safety"
     ],
-    "summary": "Unlike leaded or copper-foil stained glass panels soldered cold, fused glass stacks COE-matched glass sheets, stringers, and frit to melt together inside a kiln—ideal for coasters, dishes, and pendants. Safety: always wear safety glasses when cutting glass, sweep shards carefully, and use a dust mask when sprinkling fine glass frit.",
+    "summary": "Unlike stained glass panels, which are soldered together cold, fused glass stacks compatible glass sheets, thin rods, and crushed glass (frit) and melts them together inside a kiln—ideal for coasters, dishes, and pendants. Safety: always wear safety glasses when cutting glass, sweep shards carefully, and use a dust mask when sprinkling fine glass frit.",
     "firstTenMinutes": [
       "Confirm every glass scrap shares the exact same coefficient of expansion (e.g., COE 90 or COE 96)—mixing cracks pieces.",
-      "Score a straight test strip with an oiled glass cutter in one smooth press and snap with running pliers.",
+      "Wearing safety glasses, score a straight test strip with an oiled glass cutter in one smooth press and snap it with running pliers.",
       "Book a studio kiln-firing slot if you don't own a kiln; many glass shops fire per shelf."
     ],
     "resources": [
@@ -46351,7 +46351,7 @@
     "mentalLoad": "high",
     "noise": "some",
     "mess": "messy",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "glass",
@@ -46489,7 +46489,7 @@
     "firstTenMinutes": [
       "Part cleanly using a rat-tail comb and clip unused sections out of the way.",
       "Practice consistent three-strand tension on yarn cords taped to a table before trying hair.",
-      "Master flipping strands *over* (French) versus *under* (Dutch) for raised 3D braids."
+      "Once that feels even, braid crossing the outer strands over the middle, then try crossing them under instead: the 'under' (Dutch) style stands out in raised 3D."
     ],
     "resources": [
       {
@@ -46580,9 +46580,9 @@
     ],
     "summary": "Shape wool felt hoods or woven straw over wooden hat blocks with steam and blocking cord, then stitch grosgrain sweatbands and trim for structured headwear.",
     "firstTenMinutes": [
-      "Measure head circumference accurately with a soft tape just above the ears.",
-      "Try sewing a simple reversible cotton bucket hat or pillbox before investing in wooden blocks.",
-      "Watch one felt-hood steaming demo to see how steam softens wool fibers for shaping."
+      "Measure your head with a soft tape just above the ears and compare it with your block.",
+      "Hold the edges of the felt cone in the steam until it feels soft and stretchy, keeping your fingers clear: steam scalds.",
+      "Pull the warm felt down over the block and tie the blocking cord tightly around the headline."
     ],
     "resources": [
       {
@@ -46791,7 +46791,7 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
-    "noise": "some",
+    "noise": "quiet",
     "mess": "some",
     "space": "small",
     "skillCeiling": "deep",
@@ -47034,9 +47034,9 @@
     ],
     "summary": "Honor cracked bowls and mugs by joining shards cleanly and highlighting the seam in gold powder—start with modern epoxy/mica kits (decorative only) before traditional urushi tree-sap lacquer (note: raw urushi causes severe poison-ivy-like rashes and requires gloves/ventilation).",
     "firstTenMinutes": [
-      "Pick a cheap thrift ceramic bowl, wrap it in a towel, and tap gently with a mallet to create 2–4 clean pieces.",
+      "Pick a cheap thrift ceramic bowl, wrap it in a towel, and tap gently with a mallet to create 2–4 clean pieces. Handle them carefully: broken edges are razor sharp.",
       "Dry-fit the shards first and use masking tape across the back to confirm exact alignment.",
-      "Mix a tiny pea of two-part epoxy with gold mica powder in a ventilated spot and brush a hairline bead along one break."
+      "Wearing nitrile gloves, mix a tiny pea of two-part epoxy with gold mica powder in a ventilated spot and brush a hairline bead along one break."
     ],
     "resources": [
       {
@@ -47470,9 +47470,9 @@
     ],
     "summary": "Saw, grind, and polish rough agates, jasper, or self-collected rocks into smooth domed cabochons or tumbled gems. Safety: ALWAYS cut and grind stones wet and wear a P2/N95 respirator + safety glasses—dry grinding creates dangerous respirable silica dust!",
     "firstTenMinutes": [
-      "Check if a local rock-and-mineral club has a shared wet cabbing shop before buying home saws.",
-      "Inspect a rough agate or pebble wet (spray with water) to preview hidden bands and colors.",
-      "Dop/hold the stone firmly, run constant water flow over abrasive wheels, and wear safety goggles + mask."
+      "Wet a few rough stones to preview hidden bands and colours, and pick ones of similar hardness.",
+      "Fill the tumbler barrel about two-thirds full of stones, add coarse grit and water to just below the top layer, and seal the lid tightly.",
+      "Start it in a garage or shed where the constant noise won't bother anyone, and never pour the gritty slurry down a drain."
     ],
     "resources": [
       {
@@ -48151,7 +48151,7 @@
       "upcycling",
       "craft"
     ],
-    "summary": "Extract rich yellows, pinks, indigos, and rusts from onion skins, avocado pits, marigolds, and black tea to color linen, wool, and cotton. Safety: dedicate a stainless/enamel dye pot and utensils strictly for dyeing—never reuse them for food—and wear gloves/mask with powdered mordants like alum.",
+    "summary": "Extract rich yellows, pinks, tans, and rusts from onion skins, avocado pits, marigolds, and black tea to color linen, wool, and cotton. Safety: dedicate a stainless/enamel dye pot and utensils strictly for dyeing—never reuse them for food—and wear gloves/mask with powdered mordants like alum.",
     "firstTenMinutes": [
       "Scour a white cotton napkin or linen scrap clean in hot soapy water so fibers accept dye evenly.",
       "Collect a jar of dry yellow onion skins or 3–4 washed avocado pits and skins.",
@@ -48487,7 +48487,7 @@
     "firstTenMinutes": [
       "Print a bold high-contrast stencil on 160–200 gsm cardstock and tape corners flat to a self-healing mat.",
       "Fit a fresh #11 blade—dull blades tear paper and force dangerous pressure.",
-      "Cut the smallest interior holes first (inside-out), keeping your wrist steady and turning the paper for curves."
+      "Cut the smallest interior holes first (inside-out), turning the paper for curves and keeping your other hand well out of the blade's path."
     ],
     "resources": [
       {
@@ -48708,7 +48708,7 @@
       "visual",
       "craft"
     ],
-    "summary": "Drop floating inks or acrylics onto a shallow tray of carrageenan-thickened water (Ebru / Suminagashi), drag combs through into feathery waves, and lay prepared paper gently across the surface for instant one-of-a-kind prints.",
+    "summary": "Drop floating inks or acrylics onto a shallow tray of water (plain for Japanese Suminagashi, thickened with carrageenan for Turkish Ebru), drag combs through into feathery waves, and lay prepared paper gently across the surface for instant one-of-a-kind prints.",
     "firstTenMinutes": [
       "Try zero-prep Suminagashi first using plain water in a shallow baking tray and cheap sumi/marbling inks.",
       "Touch the surface alternately with ink and a soapy brush tip to form delicate concentric rings.",
@@ -48820,7 +48820,7 @@
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "low",
-    "noise": "quiet",
+    "noise": "some",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "deep",
@@ -48832,7 +48832,7 @@
     ],
     "summary": "Blend torn scrap paper into watery pulp, dip a screened mould-and-deckle frame to catch an even sheet, couch it onto damp felt, and press dry for gorgeous textured stationery with feathery deckled edges.",
     "firstTenMinutes": [
-      "Tear junk mail, egg cartons, or old receipts into postage-stamp scraps and soak in warm water.",
+      "Tear junk mail, egg cartons, or used printer paper into postage-stamp scraps and soak in warm water (skip till receipts, which are chemically coated).",
       "Blitz scraps with plenty of water in a thrift-store blender (never reuse for food) until smooth pulp.",
       "Pour into a deep tub, dip a wooden picture-frame screen flat inside, lift straight up, and drain."
     ],
@@ -49047,7 +49047,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "messy",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "popularity": 2,
     "tags": [
@@ -49495,7 +49495,7 @@
     "summary": "Precision-cut cotton squares and triangles, join them with exact ¼-inch seams into rhythmic geometric blocks, sandwich with warm batting, and quilt the layers together.",
     "firstTenMinutes": [
       "Press two contrasting cotton fat quarters flat with a hot iron before making a single cut.",
-      "Slice crisp strips using a rotary cutter, acrylic quilting ruler, and self-healing mat—never eyeball scissors.",
+      "Cut crisp strips with the rotary cutter against the acrylic ruler on your mat, cutting away from you with fingers well back, and close the blade every time you put it down.",
       "Stitch a classic 4-patch mini block with consistent ¼-inch seam allowance to see corners lock."
     ],
     "resources": [
@@ -49608,7 +49608,7 @@
     ],
     "summary": "Mix two-part epoxy resin (or UV resin) with pigments, gold leaf, or dried flowers inside silicone molds to cure into glass-like coasters, trays, and keychains. Safety: uncured resin releases irritating VOCs and causes lifelong skin sensitization—ALWAYS work in a strongly ventilated space with an organic-vapor (VOC) respirator, nitrile gloves (never latex), and eye protection.",
     "firstTenMinutes": [
-      "Set up on a plastic-covered level table beside strong cross-ventilation/exhaust, and put on nitrile gloves + VOC respirator.",
+      "Set up on a plastic-covered level table beside strong cross-ventilation/exhaust, and put on safety glasses, nitrile gloves, and a VOC respirator.",
       "Measure exact resin-to-hardener ratio (volume or weight per label—never guess!) into a silicone cup.",
       "Stir slowly and deliberately for 3 full minutes, scraping walls and bottom so uncured sticky spots never form."
     ],
@@ -50178,7 +50178,7 @@
     "firstTenMinutes": [
       "Take one local beginner ring workshop if available, OR practice your first joints on cheap copper sheet before silver.",
       "Set up a fire-proof solder brick near ventilation with a small bowl of quench water and brass pickle tongs.",
-      "Saw a straight strip on a wooden bench pin, file the ends dead-flush so zero light passes through, and anneal/solder."
+      "Saw a straight strip of copper on a wooden bench pin and file the ends dead-flush so no light shows through. Leave the torch until you've had a lesson."
     ],
     "resources": [
       {
@@ -50497,7 +50497,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "textiles",
@@ -50624,8 +50624,8 @@
     "summary": "Unlike kiln-melted fused glass, classic stained glass (Tiffany copper-foil or lead came) scores, grinds, wraps edges in copper tape, and solders cold colored panes into light-catching windows and suncatchers. Safety: wear safety glasses, ventilate soldering flux fumes, and wash hands thoroughly after handling lead solder (or use lead-free solder).",
     "firstTenMinutes": [
       "Draw a 4-piece geometric suncatcher with straight cuts only (no deep inside curves yet).",
-      "Score each piece flat using a glass cutter in one even line, then snap cleanly with running pliers.",
-      "Wrap cut edges smoothly with adhesive copper foil and burnish flat so solder beads evenly."
+      "Wearing safety glasses, score each piece flat with a glass cutter in one even line, then snap cleanly with running pliers.",
+      "Handling the sharp cut edges with care, wrap them with adhesive copper foil and burnish flat so solder beads evenly."
     ],
     "resources": [
       {
@@ -50730,7 +50730,7 @@
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "infinite",
@@ -50743,9 +50743,9 @@
     ],
     "summary": "Carve smooth, palm-sized abstracts, bowls, or pendants out of forgiving soapstone, alabaster, or limestone using wood rasps and wet sandpaper. Safety: buy certified asbestos-free soapstone (natural deposits can contain tremolite asbestos), work outdoors or well ventilated, wet-sand and mist while carving, and wear a P100/FFP3 respirator + safety glasses when generating dry mineral dust.",
     "firstTenMinutes": [
-      "Pick a palm-sized chunk of soft soapstone (scratches easily with a fingernail).",
-      "Put on safety glasses and a P2/N95 mask outdoors; sketch side and top outlines in pencil on the stone.",
-      "Shave away corners slowly with a coarse steel rasp, turning the rock often to check symmetry."
+      "Pick a palm-sized chunk of soft soapstone sold as asbestos-free (it scratches easily with a fingernail).",
+      "Outdoors, put on safety glasses and an FFP3 mask; sketch side and top outlines in pencil on the stone.",
+      "Mist the stone with water to keep dust down and shave the corners slowly with a coarse rasp, turning it often to check symmetry."
     ],
     "resources": [
       {
@@ -50797,7 +50797,7 @@
         "Pneumatic hammers, angle grinders, and heavy granite slabs"
       ],
       "starter": [
-        "Soapstone carving kit or block, coarse & fine rasps, needle files, wet/dry sandpaper (120→1500), dust mask, and goggles"
+        "Soapstone carving kit or block, coarse & fine rasps, needle files, wet/dry sandpaper (120→1500), FFP3 dust mask, and goggles"
       ],
       "upgrade": [
         "Soft leather clamp pad/vise, carbide riffler files, and finishing beeswax/mineral oil polish"
@@ -50845,7 +50845,7 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
-    "noise": "quiet",
+    "noise": "some",
     "mess": "some",
     "space": "small",
     "skillCeiling": "deep",
@@ -50966,8 +50966,8 @@
     "summary": "Print mirrored artwork with special disperse-dye ink and bake it with a heat press (~190–205 °C) so ink turns to gas and fuses permanently inside polyester coatings—never peeling like vinyl. Ensure ventilation around hot presses, and never use a food convection/toaster oven or air fryer for sublimation (once heated with sublimation ink, an appliance is no longer food-safe).",
     "firstTenMinutes": [
       "Mirror your digital design horizontally before hitting Print—especially any text.",
-      "Tape the transfer sheet tight onto a clean lint-rolled blank using heat-resistant polyimide tape.",
-      "Cover both sides with plain butcher paper so stray gasified ink never stains your press plate."
+      "Tape the transfer sheet tight onto a clean lint-rolled blank with heat-resistant polyimide tape, and cover both sides with plain butcher paper.",
+      "Press at the time and temperature given for your blank, then lift it with heat-resistant gloves or tongs: press and blank burn badly."
     ],
     "resources": [
       {
@@ -51070,8 +51070,8 @@
     "summary": "Loop fine cotton thread around one tiny plastic shuttle (or tatting needle) to form crisp double-stitch knots pulled into lacy rings, earrings, and bookmark edgings.",
     "firstTenMinutes": [
       "Wind size 10 pearl cotton (easier to see than lace thread) snugly onto a starter shuttle.",
-      "Master the magical 'flip'—relaxing the shuttle thread so the loop transfers from shuttle to your hand thread.",
-      "Repeat 8 half-stitches (first half + second half) and gently pull the ring shut."
+      "Practise the 'flip': relax the hand thread and pull the shuttle thread taut, so each knot transfers onto the shuttle thread as a loop of hand thread.",
+      "Make 8 double stitches (each is a first half then a second half) and gently pull the ring shut."
     ],
     "resources": [
       {
@@ -51184,9 +51184,9 @@
     ],
     "summary": "Twist, pleat, or rubber-band natural cotton shirts and socks before applying vibrant fiber-reactive Procion dyes—giving crisp swirls, geodes, shibori pleats, and ice-dye watercolors. Wear nitrile gloves and a dust mask when measuring dry Procion MX dye powder or soda ash to avoid inhalation.",
     "firstTenMinutes": [
-      "Pre-soak a 100% cotton tee, sock pair, or tote in warm soda-ash water (~20m) and wring damp.",
+      "Wearing gloves, pre-soak a 100% cotton tee, sock pair, or tote in warm soda-ash water (~20m) and wring damp.",
       "Pinch the center, twist smoothly into a tight disc spiral, and divide cleanly with 3–4 rubber bands.",
-      "Glove up, squeeze contrasting dye bottles deep into wedges, seal in a zip bag 24h, then rinse cold→warm."
+      "Keeping your gloves on, squeeze contrasting dye bottles deep into wedges, seal in a zip bag 24h, then rinse cold→warm."
     ],
     "resources": [
       {
@@ -51274,11 +51274,11 @@
     "session": "block",
     "learningCurve": "easy",
     "commitment": "light",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "low",
-    "noise": "loud",
+    "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "textiles",
@@ -51384,7 +51384,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "textiles",
@@ -51689,7 +51689,7 @@
   {
     "id": "3d-printing",
     "name": "3D Printing",
-    "tagline": "Slice, calibrate, and print real FDM or resin parts",
+    "tagline": "Turn digital designs into real plastic objects at home",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Electronics & Tech",
     "icon": "box-3d",
@@ -51712,7 +51712,7 @@
       "electronics",
       "fabrication"
     ],
-    "summary": "Own and run a desktop FDM filament or resin printer to turn STL/STEP files into functional brackets, organizers, and miniatures. Unlike CAD-only modeling, the craft centers on slicing, bed leveling, filament tuning, and troubleshooting real prints.",
+    "summary": "Own and run a desktop 3D printer (plastic filament or liquid resin) to turn downloaded or home-made designs into brackets, organizers, and miniatures. Unlike design-only modeling, the craft is preparing files, leveling the print bed, tuning materials, and fixing failed prints. SAFETY: nozzles get burn-hot, and liquid resin needs nitrile gloves, eye protection, and ventilation.",
     "firstTenMinutes": [
       "Download PrusaSlicer or OrcaSlicer and slice a free Benchy test boat model to see layer paths and estimated time.",
       "Browse r/functionalprint and r/FixMyPrint to recognize common first-layer and stringing defects before buying filament.",
@@ -51824,7 +51824,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "noise": "quiet",
-    "mess": "some",
+    "mess": "clean",
     "space": "small",
     "skillCeiling": "deep",
     "tags": [
@@ -52150,7 +52150,7 @@
     "mentalLoad": "medium",
     "noise": "loud",
     "mess": "messy",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "metal",
@@ -52339,7 +52339,7 @@
         "Full traditional lapstrake steam-bending setups — start with stitch-and-glue plywood"
       ],
       "starter": [
-        "Proven CNC-cut kayak or dinghy kit, epoxy/fiberglass pack, clamps, and OV respirator"
+        "Proven CNC-cut kayak or dinghy kit, epoxy/fiberglass pack, clamps, OV respirator, nitrile gloves, and eye protection"
       ],
       "upgrade": [
         "Block plane, pull saw, random-orbit sander with dust extractor, and varnish setup"
@@ -52390,7 +52390,7 @@
     "summary": "Carve a functional wooden self-bow or laminated longbow from straight-grained hardwood staves, using careful tillering so both limbs bend evenly under load. Pair careful shaving with safety glasses and slow test pulls.",
     "firstTenMinutes": [
       "Read the Bowyer's overview on r/Bowyer to learn why straight board grain (no run-out) keeps a wooden bow from snapping.",
-      "Identify local suitable bow woods (ash, hickory, maple, oak boards) at a nearby lumberyard.",
+      "Sight along the edges of your board: the grain lines should run its whole length without running off the sides.",
       "Watch a short tillering-tree demonstration so you know how to watch hinges and stiff spots."
     ],
     "resources": [
@@ -52705,7 +52705,7 @@
     "firstTenMinutes": [
       "Read owner-forum buyer's guides for one classic model you love to learn its common rust traps.",
       "Download a factory service manual PDF before ordering a single wrench or replacement gasket.",
-      "Pick one small subsystem (like refurbishing a gauge cluster or brake calipers) to start safely."
+      "Pick one small job that isn't safety-critical (such as refurbishing a gauge cluster or seat trim) to start; leave brakes and steering until you have skilled help."
     ],
     "resources": [
       {
@@ -52800,7 +52800,7 @@
     "energy": "low",
     "mentalLoad": "high",
     "noise": "loud",
-    "mess": "messy",
+    "mess": "clean",
     "space": "room",
     "skillCeiling": "infinite",
     "tags": [
@@ -52920,7 +52920,7 @@
       "diy",
       "safety"
     ],
-    "summary": "Transform felled timber logs into expressive wildlife sculptures, benches, and totems using fast blocking cuts and narrow-tip carving bars. Mandatory safety gear: chainsaw chaps, helmet with mesh visor, eye/ear protection, dust mask, and strict kickback discipline.",
+    "summary": "Transform felled timber logs into expressive wildlife sculptures, benches, and totems using fast blocking cuts and narrow-tip carving bars. Mandatory safety gear: chainsaw chaps, chainsaw boots and gloves, helmet with mesh visor, eye/ear protection, dust mask, and strict kickback discipline. Take a chainsaw safety course before your first cut.",
     "firstTenMinutes": [
       "Review basic chainsaw reactive forces (kickback zone on the upper tip of the bar) before starting a saw.",
       "Draw simple front and side grid profiles on a practice log using bright chalk so cuts stay symmetrical.",
@@ -52981,7 +52981,7 @@
         "Expensive custom dime-tip bars before mastering basic blocking on a standard 14\" bar"
       ],
       "starter": [
-        "Entry gas/battery saw, chainsaw chaps, visor/helmet, ear muffs, and chalk (~€200+ if you lack PPE)"
+        "Entry gas/battery saw, chainsaw chaps, chainsaw boots and gloves, visor/helmet, ear muffs, and chalk (~€200+ if you lack PPE)"
       ],
       "upgrade": [
         "Dedicated dime-tip carving bar, electric angle/die grinder with burr bits, and blowtorch for texture"
@@ -53019,7 +53019,7 @@
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "some",
     "space": "small",
     "skillCeiling": "deep",
@@ -53143,7 +53143,7 @@
       "precision",
       "safety"
     ],
-    "summary": "Clean, bush, oil, and regulate mechanical wall, mantel, and alarm clocks so centuries-old brass gear trains tick accurately again. SAFETY: stored energy in wound mainsprings can injure hands sharply—always use a proper let-down key or clamp to unwind tension safely before disassembly.",
+    "summary": "Clean, bush, oil, and regulate mechanical wall, mantel, and alarm clocks so centuries-old brass gear trains tick accurately again. SAFETY: stored energy in wound mainsprings can injure hands sharply—always use a proper let-down key or clamp to unwind tension safely before disassembly. Don't open or scrape clocks with old glow-in-the-dark dials: the paint can be radioactive radium.",
     "firstTenMinutes": [
       "Photograph the front and back of a thrift-store wind-up alarm or wall clock before touching any screw.",
       "Learn how to spot a wound mainspring and read a let-down safety guide before opening plates.",
@@ -53231,7 +53231,7 @@
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "some",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "fabrication",
@@ -53417,7 +53417,7 @@
         "Aluminum cutting before learning feeds, speeds, and chip load in soft pine and MDF"
       ],
       "starter": [
-        "Entry desktop CNC router, basic 1/8\" end-mill set, safety glasses, ear muffs, and double-sided tape"
+        "Entry desktop CNC router, basic 1/8\" end-mill set, safety glasses, ear muffs, dust mask, and double-sided tape"
       ],
       "upgrade": [
         "Rigid belt/lead-screw gantry, dust shoe + cyclone vac, V-carve bits, and touch-off probe"
@@ -53574,7 +53574,7 @@
     "session": "block",
     "learningCurve": "steep",
     "commitment": "ongoing",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "high",
     "noise": "loud",
     "mess": "some",
@@ -53710,9 +53710,9 @@
     ],
     "summary": "Shape soft sheet copper into textured bowls, bookmarks, cuffs, and vessel trays using wooden stumps, ball-peen hammers, and periodic torch annealing. Wear eye and ear protection, handle hot metal with tongs, and ventilate around flux or pickling baths.",
     "firstTenMinutes": [
-      "Cut a small circle from thin 20–22 gauge copper sheet (soft enough to bend by hand).",
-      "Hollow a shallow bowl depression in a scrap piece of hardwood to serve as a free dapping block.",
-      "Tap concentric circles from the center outward with a ball-peen hammer to watch the metal curve."
+      "Cut a small circle from thin 20–22 gauge copper sheet, taking care with the razor-sharp cut edge.",
+      "Rest the disc on a firm sandbag (a sturdy sock filled with sand works) or a shallow hollow in your stump.",
+      "Wearing ear and eye protection, tap in circles from the centre outward with the ball-peen hammer and watch the metal curve."
     ],
     "resources": [
       {
@@ -54279,7 +54279,7 @@
       "home",
       "safety"
     ],
-    "summary": "Rescue solid-wood chairs, dressers, and coffee tables from charity shops by tightening loose joints, cleaning grimy finishes, and rubbing on warm oils or shellac. Always test pre-1978 painted pieces for lead, sand with a dust mask, and ventilate around strippers and finishes.",
+    "summary": "Rescue solid-wood chairs, dressers, and coffee tables from charity shops by tightening loose joints, cleaning grimy finishes, and rubbing on warm oils or shellac. Always test old painted pieces for lead, sand with a dust mask, and ventilate around strippers and finishes.",
     "firstTenMinutes": [
       "Inspect a thrift piece to verify if the top is solid wood or ultra-thin veneer (never sand hard through veneer!).",
       "Wipe a hidden underside corner with mineral spirits to see how the grain glows when cleaned.",
@@ -54474,7 +54474,7 @@
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "some",
     "space": "small",
     "skillCeiling": "infinite",
@@ -54486,7 +54486,7 @@
     ],
     "summary": "Build classic fuzz, overdrive, boost, and chorus guitar effects pedals from pre-drilled PCB kits or stripboard layouts, then customize enclosures with paint or stamps. Solder in a ventilated space with a small fume extractor and wash hands after handling solder.",
     "firstTenMinutes": [
-      "Pick a forgiving beginner circuit (like a 1-knob Fuzz Face or clean boost) with very few parts.",
+      "Pick a forgiving beginner circuit (like a one-knob clean boost or a two-knob Fuzz Face) with very few parts.",
       "Sort every resistor value with a cheap multimeter rather than squinting solely at tiny color bands.",
       "Tin your soldering iron tip and review the difference between shiny joints and dull 'cold' joints."
     ],
@@ -55130,7 +55130,7 @@
   {
     "id": "holiday-light-displays",
     "name": "Holiday Light Displays",
-    "tagline": "Sequence music-synced addressable LED light shows",
+    "tagline": "Programme LED light shows that dance in time to music",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Electronics & Tech",
     "icon": "lightbulb",
@@ -55152,11 +55152,11 @@
       "seasonal",
       "safety"
     ],
-    "summary": "Wire individually addressable RGB pixel strings (WS2811/WS2812) to controllers like WLED or xLights to run dazzling window matrices, roofline chases, and music-synced holiday displays. SAFETY: use GFCI outdoor outlets, weatherproof enclosures, proper wire gauges, and inline DC fuses on every power-injection run.",
+    "summary": "Wire colour LED strips where each light is controlled separately (WS2811/WS2812) to small controllers running WLED, or sequence them in xLights, to run dazzling window matrices, roofline chases, and music-synced holiday displays. SAFETY: use RCD-protected outdoor sockets, weatherproof enclosures, proper wire gauges, and inline DC fuses on every power-injection run.",
     "firstTenMinutes": [
       "Install xLights (free) and preview a virtual house layout to choreograph your first color chase with zero hardware.",
-      "Order one inexpensive 5 V WS2812 strip + ESP32 running WLED for safe indoor desk testing.",
-      "Sketch your intended power layout noting fuse ratings so wires can never overheat in a short circuit."
+      "Plug the ESP32 into a computer and load WLED with the free web installer at install.wled.me (use Chrome or Edge).",
+      "With the power off, connect the strip and fuse, double-check + and −, then power up and pick a colour effect."
     ],
     "resources": [
       {
@@ -55350,9 +55350,9 @@
     ],
     "summary": "Shape, fret, brace, and finish your own playable kalimba, cigar-box guitar, or kit ukulele. It blends precision woodworking with acoustics and leaves you with an instrument that literally vibrates in your hands. Always wear a dust mask when sanding exotic tonewoods or superglue finishes.",
     "firstTenMinutes": [
-      "Decide your first build scale: a thumb piano/kalimba, a 3-string cigar-box guitar, or a soprano ukulele kit.",
-      "Measure fret-spacing math (rule of 17.817) on scrap paper so you see why notes stay in tune.",
-      "Browse r/Luthier for clean clamping jigs that hold delicate thin tops flat."
+      "Unpack your kit and check every part against the instruction sheet before opening any glue.",
+      "Dry-fit the main parts with no glue, holding them with rubber bands to see how they go together.",
+      "Wearing your dust mask, lightly sand one flat part along the grain."
     ],
     "resources": [
       {
@@ -55445,7 +55445,7 @@
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "quiet",
+    "noise": "loud",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "deep",
@@ -55456,8 +55456,8 @@
     "summary": "Arrange individually cut, sculpted, and contoured pieces of differently colored natural woods—zero paint required—into dimensional 3D mosaics like wildlife portraits and feathers. Wear eye protection and a fine wood-dust mask while cutting and sanding contoured pieces.",
     "firstTenMinutes": [
       "Print a simple 6–8 piece intarsia pattern (like a maple leaf or sleeping fox) with clear grain-direction arrows.",
-      "Notice how contrasting woods (walnut, maple, cherry, cedar) create light and shadow without stain.",
-      "Practice dry-fitting cut puzzle pieces tightly on a flat backer board before rounding any edges."
+      "Sort your wood offcuts into light, medium, and dark shades and glue one paper piece onto a chosen offcut, grain matching the arrow.",
+      "Wearing eye protection and a dust mask, cut that first piece on the scroll saw, keeping your fingers out of line with the blade."
     ],
     "resources": [
       {
@@ -55616,7 +55616,7 @@
         "€2,000 2×72 belt grinders — file your first bevel cleanly with a wooden Aaron Gough-style jig"
       ],
       "starter": [
-        "1084 steel bar, coarse file, filing jig, wet/dry sandpaper, epoxy, hardwood scales, and respirator (~€120)"
+        "1084 steel bar, coarse file, filing jig, wet/dry sandpaper, epoxy, hardwood scales, safety glasses, and respirator (~€120)"
       ],
       "upgrade": [
         "1×30 or 2×72 belt grinder, temperature-controlled heat-treat oven, and leather sheath tools"
@@ -55641,7 +55641,7 @@
   {
     "id": "lego-building",
     "name": "LEGO Building",
-    "tagline": "Design custom MOCs, mechanisms, and micro cities",
+    "tagline": "Design your own models, moving mechanisms, and tiny cities",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Models & Miniatures",
     "icon": "box",
@@ -55988,8 +55988,8 @@
     "energy": "low",
     "mentalLoad": "high",
     "noise": "quiet",
-    "mess": "messy",
-    "space": "room",
+    "mess": "some",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "wood",
@@ -56218,7 +56218,7 @@
     "summary": "Melt scrap aluminum, bronze, or low-temp pewter and pour it into packed sand or lost-PLA molds to create solid ingots, figurines, and hardware parts. SAFETY: preheat ALL molds, ingots, and tools bone-dry (trapped moisture causes explosive steam blowouts!), wear leather apron, face shield, welding gloves, and natural fibers, and pour outdoors over dry sand/concrete—never wet pavement.",
     "firstTenMinutes": [
       "Read backyard foundry safety rules first: moisture + molten metal = explosion, galvanized zinc = toxic fumes.",
-      "Practice packing damp casting sand around a simple wooden knob or coin to understand draft angles and vents.",
+      "Practise packing the oil-bonded casting sand (never add water to it) around a simple wooden knob or coin to understand draft angles and vents.",
       "Start with low-temp pewter or take a community foundry class before building an aluminum furnace."
     ],
     "resources": [
@@ -56905,7 +56905,7 @@
     "summary": "Save hundreds in shop labor—and understand every bolt beneath you—by doing your own oil changes, chain tensioning, brake pads, air filters, and fork seals. SAFETY: stabilize the bike securely on a rated center/paddock stand and torque critical axle, brake, and pinch bolts to exact factory specs.",
     "firstTenMinutes": [
       "Download your exact bike's service manual PDF and bookmark the periodic maintenance interval chart.",
-      "Measure your drive chain slack in three spots with a ruler while checking sprocket tooth hook wear.",
+      "With the engine off, measure drive chain slack in three spots with a ruler and check sprocket teeth for hooked wear. Never turn the chain with the engine running.",
       "Run through T-CLOCS pre-ride checks (Tires, Controls, Lights, Oil, Chassis, Stands) before your next ride."
     ],
     "resources": [
@@ -57112,7 +57112,7 @@
   {
     "id": "pen-plotting",
     "name": "Pen Plotting",
-    "tagline": "Draw generative SVG art with robotic ink plotters",
+    "tagline": "Make computer-designed art that a robot draws in real ink",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Electronics & Tech",
     "icon": "pen-tool",
@@ -57135,11 +57135,11 @@
       "drawing",
       "coding"
     ],
-    "summary": "Write generative algorithms (flow fields, hatching, stippling) or transform maps into clean vector SVGs, then watch a precision XY pen plotter draw them onto archival cotton paper using fountain pens, fineliners, or gel ink. Bridges digital code and tactile ink art.",
+    "summary": "Make patterns with code or turn maps into line drawings, then watch a pen plotter (a small drawing robot) ink them onto good cotton paper using fountain pens, fineliners, or gel ink. Bridges digital code and tactile ink art.",
     "firstTenMinutes": [
-      "Browse #plottertwitter or r/PlotterArt to see flow fields, topographic contours, and multi-pen CMYK layer art.",
-      "Install vpype (free CLI vector optimizer) or generate a simple spiraling SVG in Python/p5.js.",
-      "Check pen compatibility—most plotters grip standard Micron fineliners, Pilot G2s, or fountain pens."
+      "Tape a sheet of paper flat and clamp a fineliner in the pen holder, following your plotter's manual.",
+      "Plot one of the maker's sample drawings (or a simple shape drawn in the free program Inkscape).",
+      "Try a second pen or paper and compare the line quality."
     ],
     "resources": [
       {
@@ -58079,7 +58079,7 @@
       "electronics",
       "engineering"
     ],
-    "summary": "Unite mechanical frames, motor drivers, sensors, and control code to build line-followers, obstacle-avoiding rovers, or desktop robot arms. Start with simple wheeled kits and PID control loops before attempting bipedal legs or ROS2 SLAM mapping.",
+    "summary": "Unite mechanical frames, motor drivers, sensors, and control code to build line-followers, obstacle-avoiding rovers, or desktop robot arms. Start with a simple wheeled kit before attempting walking legs or robots that map a room.",
     "firstTenMinutes": [
       "Simulate a simple wheeled robot or ultrasonic sensor free in Wokwi or Tinkercad Circuits.",
       "Sketch the classic sense → think → act loop on paper for a tiny tabletop obstacle dodger.",
@@ -58318,8 +58318,8 @@
     "summary": "Feed plywood or hardwood gently into a reciprocating hairline blade to carve lace-like fretwork, wooden puzzles, layered wall art, and holiday ornaments. Quieter and gentler than a table saw, though eye protection, ear protection, and fine wood-dust masking/extraction remain essential.",
     "firstTenMinutes": [
       "Print a simple beginner fretwork bookmark or silhouette ornament and stick it onto 6 mm Baltic birch using painter's tape.",
-      "Check blade teeth point downward toward the table so the saw pulls the wood firmly down.",
-      "Practice feeding scrap wood slowly around tight corners—let the blade cut without forcing side pressure."
+      "With the saw unplugged, fit the blade so its teeth point down toward the table and pull the wood firmly down.",
+      "Wearing safety glasses and a dust mask, feed scrap wood slowly around tight corners, fingers to the sides of the blade and never in line with it."
     ],
     "resources": [
       {
@@ -58607,7 +58607,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "noise": "some",
-    "mess": "some",
+    "mess": "clean",
     "space": "room",
     "skillCeiling": "deep",
     "tags": [
@@ -58617,9 +58617,9 @@
     ],
     "summary": "Forget holding the trigger flat out—real 1/32 or 1/24 slot car racing is all about braking cleanly into hairpins, reading tire grip, tuning braided pickups, and matching consistent lap times against friends or club tracks.",
     "firstTenMinutes": [
-      "Search for a nearby slot car club or hobby track—most rent loaner cars and host friendly weeknight races.",
-      "Compare compact analog figure-8 starter sets (Scalextric/Carrera) vs. digital lane-changing sets.",
-      "Learn the golden rule: 'slow in, fast out'—deslotting loses 5 seconds, lifting early loses 0.2."
+      "Click the track pieces into an oval or figure-8 on a flat floor and plug in the controllers.",
+      "Set each car in its slot and check the metal braids under the guide touch the rails.",
+      "Drive slow laps first: ease off before each bend ('slow in, fast out'), then squeeze the throttle on the way out."
     ],
     "resources": [
       {
@@ -58741,7 +58741,7 @@
     "firstTenMinutes": [
       "Disconnect the spark plug wire first on any mower before inspecting underneath the deck.",
       "Check for stale fuel smell—old ethanol gas varnishing carburetor jets causes ~80% of no-start yard gear.",
-      "On a 4-stroke engine, spray a tiny puff of starter fluid into the air intake (on a 2-stroke, use a small splash of properly mixed 2-stroke fuel instead—starting fluid lacks oil): if it pops briefly, spark & compression work!"
+      "Outdoors, on a 4-stroke only: spray a tiny puff of starter fluid (very flammable) into the air intake, reconnect the plug, keep hands and feet clear of the blade, and pull the cord. A brief pop means spark and compression work. (On a 2-stroke use a splash of mixed fuel instead.)"
     ],
     "resources": [
       {
@@ -58927,9 +58927,9 @@
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
-    "noise": "some",
-    "mess": "messy",
-    "space": "room",
+    "noise": "quiet",
+    "mess": "some",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "wood",
@@ -59134,7 +59134,7 @@
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "high",
-    "noise": "loud",
+    "noise": "some",
     "mess": "some",
     "space": "small",
     "skillCeiling": "infinite",
@@ -59473,7 +59473,7 @@
     "firstTenMinutes": [
       "Look up a nearby vintage tractor club or farm museum rally—members enthusiastically share manuals and mentoring.",
       "Source an exact operator/shop manual for one iconic classic (e.g., Ferguson TE20, Farmall, or Ford N-series).",
-      "Spray penetrating oil (like PB Blaster/50:50 ATF-acetone) on rusted exhaust/hood bolts days before turning a wrench."
+      "Spray shop-bought penetrating oil on rusted exhaust and hood bolts days before turning a wrench, well away from flames and sparks."
     ],
     "resources": [
       {
@@ -59677,7 +59677,7 @@
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "medium",
-    "noise": "quiet",
+    "noise": "some",
     "mess": "some",
     "space": "room",
     "skillCeiling": "deep",
@@ -59769,7 +59769,7 @@
     "domain": "Making, Fixing & Craft",
     "subdomain": "Wood, Metal, Stone & Jewellery",
     "icon": "flame-kindling",
-    "setting": "outdoors",
+    "setting": "hybrid",
     "social": "either",
     "cost": "moderate",
     "setup": "heavy",
@@ -59780,7 +59780,7 @@
     "mentalLoad": "high",
     "noise": "loud",
     "mess": "messy",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "metal",
@@ -59898,7 +59898,7 @@
     "mentalLoad": "medium",
     "noise": "loud",
     "mess": "messy",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "wood",
@@ -60029,9 +60029,9 @@
     ],
     "summary": "Unlike pocket-knife wood whittling, full woodworking builds sturdy tables, bookshelves, cutting boards, and heirloom boxes using hand planes, saws, chisels, clamps, and clean joinery (rabbets, mortise-and-tenons, dovetails). SAFETY: always wear eye and ear protection plus a fine dust mask/extraction, use push sticks and blade guards on saws, and never wear gloves near rotating blades.",
     "firstTenMinutes": [
-      "Sketch a dead-simple first build (a sturdy wooden tote box, phone stand, or garage shelf) with exact cut dimensions.",
-      "Learn why measuring twice and marking with a sharp knife line beats guessing with a thick pencil.",
-      "Check local woodshop cooperatives or weekend hand-tool intros if you live in a small apartment."
+      "Clamp a scrap board firmly to a table and mark a straight line across it with the square and a sharp pencil or knife.",
+      "Wearing eye protection and keeping your free hand well away from the blade, saw just beside the line with long, light strokes of the pull saw.",
+      "Check the cut end with the square, then sketch a simple first build (tote box, phone stand, or shelf) with exact sizes."
     ],
     "resources": [
       {
@@ -62994,7 +62994,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "pets",
@@ -71560,7 +71560,7 @@
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "deep",
@@ -71685,7 +71685,7 @@
     "social": "either",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "easy",
     "commitment": "ongoing",
     "energy": "low",
@@ -72127,7 +72127,7 @@
     "social": "solo",
     "cost": "low",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -72251,8 +72251,8 @@
     ],
     "summary": "Coat watercolour paper with iron-salt sensitizer, lay pressed leaves, lace, or digital negatives on top, expose to UV sunlight, and rinse in plain tap water to reveal vivid Prussian blue. SAFETY: wear nitrile gloves and eye protection when mixing or brushing dry powders, avoid inhaling dust or skin contact, work with good ventilation, and label solution bottles clearly away from food.",
     "firstTenMinutes": [
-      "Collect 3 flat translucent objects (fern frond, lace scrap, dried petal) and tape them onto pre-coated cyanotype paper indoors.",
-      "Carry it outside into direct sunlight under a flat sheet of clear acrylic/glass for 5–12 minutes until shadows turn bronze-grey.",
+      "Away from sunlight, lay 3 flat, thin objects (fern frond, lace scrap, dried petal) on pre-coated cyanotype paper and hold them down under clear glass or acrylic.",
+      "Carry it out into direct sunlight for 5–12 minutes until the uncovered paper turns a dull bronze-grey.",
       "Rinse under cool running tap water in a tray for 3–5 minutes and watch the crisp deep blue emerge as it dries."
     ],
     "resources": [
@@ -72599,7 +72599,7 @@
     ],
     "summary": "Paint portraits, environments, and editorial scenes with undoable layers, pressure-sensitive brushes, and effortless colour adjustments. Try free software like Krita or GIMP before buying subscriptions! Great YouTube educators include Art with Flo, Brad's Art School, and Marco Bucci.",
     "firstTenMinutes": [
-      "Install free Krita (or open Procreate if you own an iPad) and pick just two brushes: a hard round brush and one textured flat brush.",
+      "Install free Krita on your computer (on an iPad, use Procreate, a one-off paid app) and pick just two brushes: a hard round brush and one textured flat brush.",
       "Paint a simple greyscale sphere and cube with a single sharp light source—resist zooming past 100%.",
       "Watch one short Marco Bucci colour-or-light breakdown to see how big shapes beat tiny detail."
     ],
@@ -72654,7 +72654,7 @@
         "Paid Photoshop subscriptions or €1,500 pro monitors while learning values, edges, and shapes"
       ],
       "starter": [
-        "Used iPad + stylus or entry pen display (XP-Pen / Huion) + free Krita/GIMP (~€280)"
+        "Used iPad + stylus (with Procreate, a one-off paid app) or entry pen display (XP-Pen / Huion) with free Krita/GIMP (~€280)"
       ],
       "upgrade": [
         "Procreate / Clip Studio Paint, matte screen protector, and calibrated pen display"
@@ -72933,7 +72933,7 @@
   {
     "id": "etching",
     "name": "Etching",
-    "tagline": "Incise metal or acrylic plates for velvety intaglio prints",
+    "tagline": "Scratch pictures into metal or acrylic and print them in velvety ink",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Sculpture, Print & Decor",
     "icon": "pen-tool",
@@ -73267,7 +73267,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "ongoing",
     "energy": "low",
@@ -73404,7 +73404,7 @@
       "audio",
       "music"
     ],
-    "summary": "Write emotional music synced directly to moving scenes or interactive game states—building tension drones, heroic motifs, and smooth ambient loops inside a DAW using free orchestral and synth libraries.",
+    "summary": "Write emotional music synced directly to moving scenes or interactive game states—building tension drones, heroic motifs, and smooth ambient loops in free or low-cost music software using free orchestral and synth sounds.",
     "firstTenMinutes": [
       "Download a free DAW (Reaper trial, Waveform Free, or GarageBand) and free instruments such as Spitfire LABS (free in Splice INSTRUMENT) or BBC Symphony Orchestra Discover.",
       "Drop a 30-second muted movie clip or gameplay snippet onto the video track.",
@@ -73740,7 +73740,7 @@
       "mixed-media",
       "creative"
     ],
-    "summary": "Hunt interesting silhouettes in driftwood, broken appliances, vintage hardware, and thrift leftovers, then fasten them with wire, glue, or screws into witty robots, abstract forms, and narrative assemblage sculptures.",
+    "summary": "Hunt interesting silhouettes in driftwood, broken appliances, vintage hardware, and thrift leftovers, then fasten them with wire, glue, or screws into witty robots, abstract forms, and narrative assemblage sculptures. SAFETY: never pull apart microwaves, old TVs, or batteries for parts.",
     "firstTenMinutes": [
       "Empty one junk drawer or scrap box onto the table—bottle caps, dead keys, washers, bent spoons, dried twigs.",
       "Arrange pieces loose until two unrelated shapes suddenly look like a face, bird, or machine silhouette.",
@@ -74071,7 +74071,7 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "light",
-    "energy": "high",
+    "energy": "medium",
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "messy",
@@ -74394,7 +74394,7 @@
     "commitment": "zero",
     "energy": "high",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "deep",
@@ -75131,7 +75131,7 @@
     "subdomain": "Art & Design",
     "icon": "eye",
     "setting": "hybrid",
-    "social": "group",
+    "social": "either",
     "cost": "low",
     "setup": "quick",
     "session": "block",
@@ -75245,13 +75245,13 @@
     "subdomain": "Photo & Film",
     "icon": "radio",
     "setting": "on-screen",
-    "social": "group",
+    "social": "either",
     "cost": "free",
     "setup": "prep",
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "ongoing",
-    "energy": "high",
+    "energy": "low",
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
@@ -75656,7 +75656,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
@@ -75764,7 +75764,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "easy",
     "commitment": "light",
     "energy": "low",
@@ -75987,7 +75987,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
@@ -76393,7 +76393,7 @@
     "session": "block",
     "learningCurve": "easy",
     "commitment": "zero",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "messy",
@@ -76940,7 +76940,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -76957,7 +76957,7 @@
     ],
     "summary": "Write crisp, musical 300–600 word stories engineered for 32-page picture-book spreads—balancing punchy read-aloud rhythm, page-turn suspense, and intentional space for illustrations to carry half the jokes.",
     "firstTenMinutes": [
-      "Borrow 3 beloved modern picture books from your local library and read them strictly out loud, tapping the beat of each sentence.",
+      "Find a picture book or two (your own, a friend's or a library ebook) and read them out loud, tapping the beat of each sentence.",
       "Notice how much emotion happens in the pictures while the text says surprisingly little.",
       "Fold 4 blank sheets in half to build a tiny 16-page thumbnail dummy and jot one playful premise across the spreads."
     ],
@@ -77062,7 +77062,7 @@
     "social": "either",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -77766,7 +77766,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "messy",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "printmaking",
@@ -77991,7 +77991,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "messy",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "coast",
@@ -78310,7 +78310,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "ongoing",
     "energy": "low",
@@ -78415,7 +78415,7 @@
     "commitment": "ongoing",
     "energy": "medium",
     "mentalLoad": "medium",
-    "noise": "some",
+    "noise": "quiet",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "infinite",
@@ -78541,7 +78541,7 @@
       "audio",
       "open-source"
     ],
-    "summary": "Master tight pacing, 2-second visual hooks, J-cuts/L-cuts, and audio ducking in 30-to-60-second edits—vertical vignettes and micro-tutorials on your phone, or game clips and montages in Kdenlive or DaVinci Resolve.",
+    "summary": "Learn tight pacing, 2-second opening hooks, smooth sound-led cuts and dipping music under speech in 30-to-60-second edits—vertical vignettes and micro-tutorials on your phone, or game clips and montages in Kdenlive or DaVinci Resolve.",
     "firstTenMinutes": [
       "Set your phone to vertical 9:16 (1080p or 4K) and shoot 6 brisk 2-second shots of one simple task (making tea, sketching a line, lacing shoes).",
       "Open CapCut or Edits/DaVinci Resolve and trim every single clip right down to its peak motion beat.",
@@ -78751,8 +78751,8 @@
     "energy": "low",
     "mentalLoad": "low",
     "noise": "quiet",
-    "mess": "messy",
-    "space": "room",
+    "mess": "some",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "fashion",
@@ -78956,14 +78956,14 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "music",
@@ -79061,7 +79061,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -79393,7 +79393,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "medium",
@@ -79520,9 +79520,9 @@
     ],
     "summary": "Load an iconic drop-in Kodak Super 8 cartridge (~3 minutes per roll at 18 fps!) into a vintage clockwork/motorized camera, shoot dreamy sun-drenched holiday reels or music videos, and send it to a lab for true organic celluloid flicker and warm grain.",
     "firstTenMinutes": [
-      "Browse local vintage camera shops or tested sellers for a clean working Super 8 camera (Canon 310XL/514XL or Braun Nizo) with tested motor & battery contacts.",
-      "Check cartridge film + lab-scan bundles nearby so you budget the full per-reel cost (~€70–100 per 3-minute cartridge including scan!).",
-      "Watch one brief test reel of Kodak Vision3 50D (bright daylight) vs 500T (moody indoor tungsten) to see grain character."
+      "Put fresh batteries in the camera and, with no film inside, squeeze the trigger to check the motor runs smoothly.",
+      "Plan three short shots (wide, medium, close-up): one cartridge lasts only about three minutes.",
+      "Load the cartridge (it only fits one way), frame your first shot and hold it steady for five seconds."
     ],
     "resources": [
       {
@@ -79626,7 +79626,7 @@
       "nature",
       "patience"
     ],
-    "summary": "Let a locked smartphone or camera snap intervals while hours unfold—turning drifting storm clouds, city rush-hour trails, sprouting seeds, or baking sourdough loaves rising inside an oven into hypnotic 15-second cinema.",
+    "summary": "Let a locked smartphone or camera snap intervals while hours unfold—turning drifting storm clouds, city rush-hour trails, sprouting seeds, or sourdough rising in the oven (filmed through the door glass) into hypnotic 15-second cinema.",
     "firstTenMinutes": [
       "Open your smartphone's built-in 'Time-Lapse' camera mode and turn on Airplane Mode (no incoming call vibrations!).",
       "Prop the phone rock-solid on a windowsill aimed at fast-drifting afternoon clouds or a busy bakery street.",
@@ -79957,7 +79957,7 @@
     "social": "solo",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
@@ -80063,7 +80063,7 @@
     "social": "solo",
     "cost": "low",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -80204,7 +80204,7 @@
     "social": "either",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "ongoing",
     "energy": "low",
@@ -80313,7 +80313,7 @@
   {
     "id": "wet-plate-photography",
     "name": "Wet Plate Photography",
-    "tagline": "Pour ghostly silver-on-glass tintypes with 1850s chemistry",
+    "tagline": "Pour ghostly silver tintypes with 1850s chemistry",
     "domain": "Art, Photo & Writing",
     "subdomain": "Photo & Film",
     "icon": "aperture",
@@ -80503,7 +80503,7 @@
       "Week 4: Always obey ethical distance (if an animal pauses eating, tenses, or shifts away, calmly back up!)."
     ],
     "weather": "all-weather",
-    "needsCar": true,
+    "needsCar": false,
     "needs": null,
     "yields": [
       "display",
@@ -80537,7 +80537,7 @@
       "drawing",
       "minimalism"
     ],
-    "summary": "Sculpt delicate continuous-line faces, perched birds, bonsai trees, and kinetic mobiles that float effortlessly in mid-air like 3D ink sketches—requiring zero welding, zero kiln, and just one quiet tabletop with pliers and soft wire. SAFETY: wear light eye glasses when snipping springy wire tails.",
+    "summary": "Sculpt delicate continuous-line faces, perched birds, bonsai trees, and kinetic mobiles that float effortlessly in mid-air like 3D ink sketches—requiring zero welding, zero kiln, and just one quiet tabletop with pliers and soft wire. SAFETY: wear safety glasses when snipping springy wire tails.",
     "firstTenMinutes": [
       "Cut a single 60 cm length of soft annealed aluminum or floral wire (easy to bend with bare fingers!).",
       "Draw one simple continuous line on paper first—like a profile face, heart, or standing heron—without lifting your pencil.",
@@ -80755,7 +80755,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "noise": "some",
-    "mess": "messy",
+    "mess": "some",
     "space": "room",
     "skillCeiling": "deep",
     "dailyLife": true,
@@ -80986,11 +80986,11 @@
       "folk",
       "music"
     ],
-    "summary": "A self-contained portable orchestra combining right-hand treble keys or buttons, left-hand Stradella bass chords, and expressive bellows phrasing. Unlike digital keyboards, every note breathes and swells with your left arm.",
+    "summary": "A self-contained portable orchestra combining right-hand treble keys or buttons, left-hand bass and chord buttons, and expressive bellows phrasing. Unlike digital keyboards, every note breathes and swells with your left arm.",
     "firstTenMinutes": [
-      "Check local music shops, folk clubs, or classifieds for used 48- or 72-bass student piano accordions (avoid leaky, moldy attic finds).",
-      "Watch one short tutorial explaining Stradella bass rows (counter-bass, root, major, minor, seventh).",
-      "Find a simple two-chord folk tune in C or G major to try once you strap in."
+      "Sit on a firm chair with both shoulder straps on, undo the bellows straps, and hold the air button while you open and close the bellows silently.",
+      "With your right hand, play C–D–E–F–G on the keys while drawing the bellows slowly open, then closing them.",
+      "With your left hand, find the dimpled C bass button and alternate it with the C major chord button in the next row: bass, chord, bass, chord."
     ],
     "resources": [
       {
@@ -81525,7 +81525,7 @@
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "audio",
@@ -81854,11 +81854,11 @@
       "instrument",
       "folk"
     ],
-    "summary": "Virtually every piper begins on a quiet practice chanter (recorder-like reed pipe) for 6–12 months to learn crisp embellishments—grace notes, doublings, and taorluaths—before moving to full Great Highland Bagpipes. SAFETY: wear high-attenuation earplugs when transitioning to full pipes outdoors (110+ dB).",
+    "summary": "Virtually every piper begins on a quiet practice chanter (recorder-like reed pipe) for 6–12 months to learn the crisp grace notes and ornaments that give piping its sound, before moving to full Great Highland Bagpipes. SAFETY: wear high-attenuation earplugs when transitioning to full pipes outdoors (110+ dB).",
     "firstTenMinutes": [
-      "Watch one beginner lesson comparing the quiet practice chanter to full bagpipes (never buy a cheap decorative 'souvenir' pipe online).",
-      "Look up a local pipe band—many lend chanters and offer free group tuition for new members.",
-      "Try humming a steady drone note while tapping rhythmic grace-note patterns with your fingers."
+      "With your left hand on top (thumb on the back hole) and right hand below, seal all eight holes with flat, relaxed fingers.",
+      "Blow steadily until the reed gives one even low G, and hold it for a slow count of four; rest and repeat.",
+      "Lift only your bottom little finger to move between low G and low A, keeping every other hole sealed."
     ],
     "resources": [
       {
@@ -81965,7 +81965,7 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
-    "noise": "loud",
+    "noise": "some",
     "mess": "some",
     "space": "small",
     "skillCeiling": "deep",
@@ -81975,9 +81975,9 @@
     ],
     "summary": "Turn long 260Q latex tubes into dogs, swords, flowers, crowns, and multi-balloon sculptures with fast lock-twists and pinch-twists. Great crowd-pleaser skill for family events, busking, or clowning. SAFETY: keep uninflated/popped scraps away from small children (choking hazard) and use a hand pump rather than mouth-blowing.",
     "firstTenMinutes": [
-      "Watch a 5-minute beginner guide on leaving a 4-inch 'uninflated tail' so bubbles have room to stretch without popping.",
-      "Order a 100-pack of quality 260 twisting balloons (Sempertex or similar pro-grade latex) and a dual-action hand pump.",
-      "Visualize the classic 3-twist lock: head, ears, neck—then twist legs and tail."
+      "Use the hand pump to inflate a 260 balloon, leaving about 10 cm (4 in) flat at the tip, let out a small puff of air, and tie it off.",
+      "Twist a small bubble for the nose and two more for ears, then twist the two ear bubbles together to lock them.",
+      "Make a neck, two front legs, a body, and two back legs the same way to finish your first dog."
     ],
     "resources": [
       {
@@ -82177,9 +82177,9 @@
     ],
     "summary": "Pick sparkling three-finger Scruggs rolls on a resonator banjo or mellow rhythmic clawhammer grooves on an open-back banjo. Standard open-G tuning means even complete beginners sound musical strumming one-finger chords immediately.",
     "firstTenMinutes": [
-      "Listen to 1 minute of bluegrass 3-finger picking vs. open-back clawhammer to pick which style hooks you.",
-      "Search local music shops or acoustic jam circles for entry models like the Deering Goodtime or Gold Tone AC-1.",
-      "Try the classic 8-note 'forward-backward roll' motion using thumb, index, and middle fingers on a tabletop."
+      "Tune to open G (g–D–G–B–D, short 5th string first) with your clip-on tuner or a phone app.",
+      "Strum all the open strings with your thumb: that is already a G chord.",
+      "Try a slow forward roll, thumb on the 3rd string, index on the 2nd, middle on the 1st, keeping it even."
     ],
     "resources": [
       {
@@ -82288,7 +82288,7 @@
     "mentalLoad": "medium",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "voice",
@@ -82404,7 +82404,7 @@
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "clean",
     "space": "room",
     "skillCeiling": "infinite",
@@ -82416,9 +82416,9 @@
     ],
     "summary": "The indispensable bridge between rhythm and harmony: 4-string bass guitars give songs weight, bounce, and motion. Bassists are always in demand for local bands, jams, and home recordings.",
     "firstTenMinutes": [
-      "Pick one song you love and focus strictly on the low thump beneath the kick drum rather than the vocals.",
-      "Browse reliable beginner models (Squier Affinity P-Bass/Jazz, Yamaha TRBX174, or Ibanez GSR200) plus a headphone amp.",
-      "Watch a 5-minute lesson on alternating index/middle finger plucking and fretting just behind the fret wire."
+      "Turn the amp right down, plug in, and tune the four strings to E–A–D–G.",
+      "Pluck the thickest string, alternating index and middle fingers, four even notes to each bar of a slow beat.",
+      "Press just behind the 3rd fret of that string (a G) and switch between it and the open string every bar."
     ],
     "resources": [
       {
@@ -82636,9 +82636,9 @@
     ],
     "summary": "The heartbeat of Irish traditional music: played upright against your lap with a double-ended wooden tipper while your non-dominant hand bends pitches against the inside of the skin. Lightweight, melodic, and welcome at acoustic pub sessions once you listen carefully.",
     "firstTenMinutes": [
-      "Listen to one classic Irish reel (4/4) and one jig (6/8) while tapping 'DOWN-up-down-up' or 'DOWN-up-down' on your knee.",
-      "Watch a short video on 'top-end' modern playing style vs. classic Kerry style and why tunable rims matter.",
-      "Check local Irish trad societies—many lend practice drums or know trusted local makers."
+      "Sit with the drum upright on your left thigh and rest your left hand lightly against the inside of the skin (mirror this if left-handed).",
+      "Hold the tipper loosely like a pen and swing from the wrist in slow, even down-up strokes.",
+      "Put on a slow reel and play along, accenting the first of every four strokes."
     ],
     "resources": [
       {
@@ -82874,9 +82874,9 @@
     ],
     "summary": "From bright trumpets and mellow French horns to warm euphoniums and booming tubas, all brass instruments share the same physics: vibrating your lips into a mouthpiece and shaping pitch with air speed and valves. SAFETY: wear musician earplugs inside loud brass ensembles.",
     "firstTenMinutes": [
-      "Try free-buzzing your lips softly like a relaxed motorboat for 30 seconds (no instrument needed yet).",
-      "Call a local community concert band or brass band—many rent or lend beginner horns for a small monthly fee.",
-      "Compare trumpet (bright, portable, 3 valves) vs. euphonium/baritone (forgiving mouthpiece, warm tone)."
+      "Oil the valves or slide as the hire shop shows you, then buzz your lips loosely for 20–30 seconds.",
+      "Buzz into the mouthpiece on its own, sliding the pitch up and down like a siren.",
+      "Fit the mouthpiece with a gentle twist (never tap it in), hold one comfortable note for a slow count of four, rest and repeat."
     ],
     "resources": [
       {
@@ -83314,9 +83314,9 @@
     ],
     "summary": "Sit astride a hollow birch box fitted with internal guitar-wire snares to unlock booming bass kick tones in the center and crisp snare cracks along the top edge. The ultimate compact drum kit for living-room acoustic jams and campfires.",
     "firstTenMinutes": [
-      "Watch a 3-minute demonstration distinguishing the center Bass hit (flat palm) from the top-edge Snare slap (relaxed fingers).",
-      "Tap a basic pop backbeat on a sturdy table edge: Boom–(hat)–Crack–(hat), Boom-Boom–Crack–(hat).",
-      "Compare snare-wire models vs. traditional string cajóns (adjustable knob models add versatility)."
+      "Sit on top of the cajón with your feet apart and lean forward slightly.",
+      "Strike the middle of the front with a flat, relaxed hand for the bass, then the top edge with your fingers for the snare snap.",
+      "Play Boom–tap–Crack–tap slowly for a minute, then along to a song you know."
     ],
     "resources": [
       {
@@ -83412,8 +83412,8 @@
     "setting": "indoors",
     "social": "either",
     "cost": "moderate",
-    "setup": "prep",
-    "session": "block",
+    "setup": "quick",
+    "session": "short",
     "learningCurve": "steep",
     "commitment": "ongoing",
     "energy": "medium",
@@ -83429,9 +83429,9 @@
     ],
     "summary": "Beloved for its human vocal range and resonant wooden warmth, the cello sits naturally upright between your knees. Renting from a dedicated violin shop lets you start affordably on a properly set-up full-size instrument.",
     "firstTenMinutes": [
-      "Call a local luthier or violin shop to check monthly student cello rental rates (usually includes bow, rosin, case, and setup).",
-      "Listen to Bach's Cello Suite No. 1 or a modern cello cover to tune your ear to its rich C-G-D-A register.",
-      "Check your chair height at home: knees should bend roughly 90° with feet flat on the floor."
+      "Sit on the front of a firm chair, set the spike in the rockstop and rest the cello against your chest between your knees.",
+      "Tighten the bow until a pencil would just fit between hair and stick, rosin it, and check tuning with the app (use only the small fine tuners until a teacher shows you the pegs).",
+      "Draw slow, full bows on each open string, halfway between the bridge and the end of the fingerboard."
     ],
     "resources": [
       {
@@ -83545,18 +83545,18 @@
     "mentalLoad": "high",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "instrument",
       "music",
       "classic"
     ],
-    "summary": "A versatile single-reed woodwind spanning more than three octaves—from velvety smoky low notes to soaring orchestral highs and lively klezmer bends. Compact, quiet enough for flats, and easy to rent from school-band shops.",
+    "summary": "A versatile single-reed woodwind spanning more than three octaves—from velvety smoky low notes to soaring orchestral highs and lively klezmer bends. Compact and easy to rent from school-band shops.",
     "firstTenMinutes": [
-      "Compare renting a sturdy student ABS-resin Bb clarinet (like Yamaha YCL-255 or Buffet Prodige) vs. buying used.",
-      "Watch a 4-minute setup video on wetting a size 2 or 2.5 cane reed and sealing the ligature without chipping the tip.",
-      "Search for a nearby adult community wind band to give your weekly practice a fun goal."
+      "Wet a reed in your mouth for a minute, then fix it to the mouthpiece with its tip level with the mouthpiece tip.",
+      "Practise on just the mouthpiece and barrel until you can hold one steady note.",
+      "Add the rest of the clarinet (grease the corks, twist gently) and play E, D and C: thumb hole plus one, two, then three left-hand fingers."
     ],
     "resources": [
       {
@@ -83663,7 +83663,7 @@
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "high",
-    "noise": "loud",
+    "noise": "some",
     "mess": "clean",
     "space": "room",
     "skillCeiling": "infinite",
@@ -83674,9 +83674,9 @@
     ],
     "summary": "Unlike steel-string acoustic strumming, classical guitar uses gentle nylon strings, a wider fretboard, and precise four-finger right-hand plucking (p-i-m-a) to play bass, harmony, and melody simultaneously—no pick or amp required.",
     "firstTenMinutes": [
-      "Listen to Francisco Tárrega's 'Lágrima' or 'Spanish Romance' to feel how rich quiet solo nylon sound is.",
-      "Try the classic right-hand arpeggio pattern (thumb–index–middle–ring) cleanly across open strings or tabletop.",
-      "Check reputable beginner solid-cedar/spruce models (Yamaha C40/CGS, Cordoba C5, Ortega)."
+      "Sit with your left foot on the footstool and the guitar's waist on your left thigh, then tune to E–A–D–G–B–E.",
+      "Rest your thumb on the thickest string and your index, middle and ring fingers on the G, B and top E strings, and pluck them one at a time.",
+      "Hold an E minor chord (2nd fret of the A and D strings) and repeat the thumb–index–middle–ring pattern slowly and evenly."
     ],
     "resources": [
       {
@@ -83897,9 +83897,9 @@
     ],
     "summary": "No-audition choirs welcome total beginners to sing folk, pop, gospel, or indie arrangements together each week. Research consistently links group singing to lowered stress, deeper breathing, and instant community belonging.",
     "firstTenMinutes": [
-      "Search '[your town] no-audition choir' or 'community choir drop-in' and check rehearsal nights.",
-      "Attend one free taster evening—don't worry about voice type yet; directors help place you comfortably.",
-      "Grab a glass of warm water and hum softly on the ride over."
+      "Search '[your town] no-audition choir' or 'community choir drop-in' and note the rehearsal night.",
+      "Send a short message saying you'd like to try a taster evening: you don't need to know your voice type, the director will help.",
+      "Sip some water and hum softly along to one song you love."
     ],
     "resources": [
       {
@@ -84021,7 +84021,7 @@
     "firstTenMinutes": [
       "Search '[your city] community radio station volunteer' (e.g., campus, pirate-turned-legal, or neighborhood FM).",
       "Draft a 1-paragraph pitch for a fun 1-hour show (e.g., weird film soundtracks, 70s African funk, local history chats).",
-      "Listen live to one volunteer show on the station to match their vibe and FCC/Ofcom clean-air rules."
+      "Listen to one volunteer-run show on the station to get a feel for its style and on-air language rules."
     ],
     "resources": [
       {
@@ -84681,8 +84681,8 @@
     "setting": "indoors",
     "social": "either",
     "cost": "moderate",
-    "setup": "prep",
-    "session": "block",
+    "setup": "quick",
+    "session": "short",
     "learningCurve": "steep",
     "commitment": "ongoing",
     "energy": "high",
@@ -84698,9 +84698,9 @@
     ],
     "summary": "The giant woody heartbeat of jazz trios, bluegrass, rockabilly, and symphony orchestras. Play deep resonant pizzicato plucks with your fingers or velvety arco swells with a bow—and remember to rent first so transport and setup stay painless.",
     "firstTenMinutes": [
-      "Check nearby string shops or music schools for monthly laminated 3/4-size double bass rentals (much tougher than solid wood for beginners).",
-      "Try listening closely to a classic jazz walking bassline (Ray Brown / Paul Chambers) and humming the steady quarter-note pulse.",
-      "Confirm you have a cool dry corner at home—away from direct radiators or sunlit windows."
+      "Set the spike so the top of the fingerboard is about level with your forehead, and let the bass lean gently against you.",
+      "Pluck the open strings (E, A, D, G) with the side of your right index finger, using the weight of your arm.",
+      "Walk a slow, even four notes to the bar, changing string each bar; when you stop, lay the bass on its side away from radiators."
     ],
     "resources": [
       {
@@ -84808,8 +84808,8 @@
     "energy": "high",
     "mentalLoad": "medium",
     "noise": "some",
-    "mess": "clean",
-    "space": "room",
+    "mess": "some",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "performance",
@@ -85031,7 +85031,7 @@
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "clean",
     "space": "room",
     "skillCeiling": "infinite",
@@ -85042,9 +85042,9 @@
     ],
     "summary": "Slimmer necks, lighter strings, and endlessly sculptable tones—from sparkling jazz cleans to gritty blues overdrive and shimmering ambient reverb. With a modern headphone modeling amp, you can crank huge stadium tones silently at midnight.",
     "firstTenMinutes": [
-      "Browse reliable beginner bundles (Yamaha Pacifica 112V, Squier Classic Vibe/Sonic, Epiphone Les Paul) plus a headphone amp.",
-      "Listen to 3 iconic pickup tones (neck warm roundness, bridge biting crunch) to find what excites you.",
-      "Watch one quick lesson on movable two-finger power chords—they unlock hundreds of rock riffs day one."
+      "With the amp volume at zero, plug in, tune to E–A–D–G–B–E, then bring the volume up slowly.",
+      "Hold the pick between your thumb and the side of your index finger and pick the thickest string to a steady beat.",
+      "Play a power chord: first finger at the 3rd fret of the thickest string, third finger at the 5th fret of the next, strum just those two, then slide up two frets."
     ],
     "resources": [
       {
@@ -85361,7 +85361,7 @@
     "mentalLoad": "high",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "instrument",
@@ -85371,7 +85371,7 @@
     "summary": "Light, portable, and luminous across concert bands, Celtic sessions, jazz combos, and classical sonatas. Its biggest early hurdle is finding the sweet embouchure angle across the headjoint—once that first clear note rings out, fingerings come fast.",
     "firstTenMinutes": [
       "Practice blowing softly across the open mouth of a glass water bottle to find the downward-angled air stream that makes a clean whistle.",
-      "Research reputable silver-plated student flutes (Yamaha YFL-222, Trevor James 10X, Jupiter) or rent-to-buy schemes.",
+      "Take just the headjoint, rest the lip plate below your bottom lip and blow across the hole until you get a clear note.",
       "Watch one quick lesson on keeping shoulders level and resting the lip plate gently on the chin."
     ],
     "resources": [
@@ -85723,9 +85723,9 @@
     ],
     "summary": "A UFO-shaped tuned steel percussion sculpture played gently on your lap with fingertips. Every note sits inside one harmonic scale (like D Kurd), meaning you literally cannot play a wrong note—pure meditative instant gratification.",
     "firstTenMinutes": [
-      "Listen to two popular scales—D Kurd (moody, versatile) vs. Celtic Minor (bright, uplifting)—on good headphones.",
-      "Beware cheap painted online clones: research reputable nitrided-steel makers (or check local handpan rental/workshop hubs first).",
-      "Tap a gentle alternating finger pulse on a tabletop cushion—the real trick is bouncing off the steel in 10 milliseconds."
+      "Sit with the handpan level on your lap, take off rings and bracelets, and tap the centre dome (the 'ding') softly.",
+      "Tap each note field around it, letting your finger bounce straight off so the note rings.",
+      "Alternate left and right hands in a slow pattern: ding, then two notes around the circle."
     ],
     "resources": [
       {
@@ -85834,7 +85834,7 @@
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "clean",
     "space": "room",
     "skillCeiling": "infinite",
@@ -85845,9 +85845,9 @@
     ],
     "summary": "Easier than it looks: color-coded strings (red C, blue/black F) make reading chords instantly intuitive, and even simple two-finger plucks shimmer like water. Most harpists begin affordably by renting a compact 26- to 34-string Celtic lever harp.",
     "firstTenMinutes": [
-      "Call a regional harp center or folk shop to ask about 3-month starter lever-harp rental programs (often credited toward purchase).",
-      "Compare compact 22–26 string lap harps (portable, budget-friendly) vs. 34-string floor lever harps (full two-hand range).",
-      "Remember the basic color map: every RED string is C and every BLUE/BLACK string is F."
+      "Sit with the harp tipped gently back onto your right shoulder.",
+      "Find the colour landmarks: red strings are C, black or blue strings are F.",
+      "With thumbs up and fingers pointing down, pluck C, E and G one at a time, closing each finger into your palm."
     ],
     "resources": [
       {
@@ -86375,7 +86375,7 @@
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "comedy",
@@ -86493,7 +86493,7 @@
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "dance",
@@ -86941,7 +86941,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "noise": "some",
-    "mess": "some",
+    "mess": "clean",
     "space": "small",
     "skillCeiling": "deep",
     "tags": [
@@ -86952,7 +86952,7 @@
     ],
     "summary": "A pocket-sized African-derived thumb piano with 17 steel tines tuned to a lush diatonic C-major scale (zero sour notes!). Whisper-quiet for late-night flats, ridiculously portable for hikes, and deeply soothing after screen-heavy days.",
     "firstTenMinutes": [
-      "Choose between a hollow resonance-box kalimba (warmer, slightly louder) vs. a flatboard model (even clearer high notes).",
+      "Hold it in both hands and pluck the longest, middle tine with your thumbnail (your lowest C), then climb by alternating tines left and right.",
       "Watch one quick tab-reading explainer—kalimba tabs are numbered 1–7 reading bottom to top so you play songs day one.",
       "Try gliding both thumbnails softly outward across adjacent tines for instant dreamy chord glissandos."
     ],
@@ -87054,11 +87054,11 @@
     "session": "block",
     "learningCurve": "easy",
     "commitment": "zero",
-    "energy": "high",
+    "energy": "medium",
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "voice",
@@ -87293,9 +87293,9 @@
     ],
     "summary": "Laid flat across your lap and played strictly with a smooth metal tone bar instead of pressed frets, lap steel delivers liquid vocal slides, lush weeping country bends, warm Hawaiian swings, and shimmering ambient cinema textures.",
     "firstTenMinutes": [
-      "Compare the two classic tunings: Open C6 (Hawaiian, country swing, dreamy jazz chords) vs. Open G/E (blues/rock).",
-      "Watch a 5-minute demo showing how blocking unwanted strings behind the bar with your free fingers produces crystal-clear tones.",
-      "Inspect entry models like the Gretsch G5700 Electromatic or Recording King RG-31-SN."
+      "With the amp turned low, lay the guitar across your knees and tune it with a tuner to the tuning it is strung for (usually open G or C6).",
+      "Hold the bar in your left hand and rest it on the strings directly over a fret line, without pressing them to the neck.",
+      "Pick with your thumb and glide slowly from the 3rd to the 5th fret, listening for the note to land in tune."
     ],
     "resources": [
       {
@@ -87521,7 +87521,7 @@
     "social": "solo",
     "cost": "moderate",
     "setup": "prep",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "ongoing",
     "energy": "medium",
@@ -87726,7 +87726,7 @@
     "mentalLoad": "medium",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "instrument",
@@ -87736,9 +87736,9 @@
     ],
     "summary": "Eight strings tuned in four unison pairs (G-D-A-E—exact same tuning as a violin/fiddle!) giving bright sparkling tremolos, woody Irish melodies, and punchy off-beat bluegrass chops. Ultra-portable and ideal for small hands.",
     "firstTenMinutes": [
-      "Pick one iconic sound to chase first: Irish jigs/reels (melody) vs. bluegrass 'chop' chords (percussive rhythm).",
-      "Research reliable A-style beginner mandolins (Eastman MD305, Loar LM-110, Kentucky KM-150)—avoid decorative thick-painted toys.",
-      "Watch one 3-minute lesson on the ultra-simple two-finger 'open G, C, and D' chords."
+      "Tune the four string pairs to G–D–A–E.",
+      "Hold the pick loosely and strum down and up, keeping the wrist relaxed.",
+      "Play a two-finger G chord: index at the 2nd fret of the A pair, middle at the 3rd fret of the E pair."
     ],
     "resources": [
       {
@@ -87842,7 +87842,7 @@
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "instrument",
@@ -87972,9 +87972,9 @@
     ],
     "summary": "Unlike browser/software synthesizers (VCV Rack), physical modular synthesis puts real aluminum panels, glowing LEDs, and tangled patch cables in your hands—routing tactile control voltages (CV) between oscillators, filters, and sequencers to sculpt one-of-a-kind electronic instruments.",
     "firstTenMinutes": [
-      "Map one classic 'East Coast' subtractive voice on paper: Oscillator → Filter → Amplifier, shaped by an Envelope.",
-      "Test a beginner-friendly semi-modular desktop box online (Behringer Crave/Neutron, Korg Volca Modular, Moog Mother-32) before buying empty Eurorack cases.",
-      "Decide a strict space/budget box rule early—Eurorack happily eats money if you buy without a clear musical goal."
+      "Turn the volume fully down, plug in headphones, power up, then raise the volume slowly while a key, the sequencer or a drone sounds a note.",
+      "Slowly turn the filter or tone knob and listen to the sound open and close.",
+      "Patch one cable from the LFO (slow wobble) output to the filter or pitch input and change the LFO speed."
     ],
     "resources": [
       {
@@ -88186,7 +88186,7 @@
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "instrument",
@@ -88196,9 +88196,9 @@
     ],
     "summary": "A sweet-toned ancient vessel flute famous from folk music and video-game soundtracks alike. 12-hole Alto C ceramic ocarinas are genuinely musical concert instruments—compact, breathy-free, and wonderfully intuitive to read with dot tablature.",
     "firstTenMinutes": [
-      "Learn the golden beginner rule: buy a 12-hole Alto C ceramic ocarina from a trusted maker (Night by Noble, STL, Songbird), NOT a fragile painted souvenir.",
-      "Watch one quick fingering chart walkthrough showing how rising notes need slightly firmer steady air pressure.",
-      "Try humming a short video-game or folk melody to hear its gentle haunting register."
+      "Cover the ten main holes with your eight fingers and two thumbs, leaving the two tiny extra holes open.",
+      "Blow gently and steadily to sound a low C; low notes need the softest breath.",
+      "Lift your right little finger, then ring, then middle finger to climb C–D–E–F."
     ],
     "resources": [
       {
@@ -88314,7 +88314,7 @@
     "firstTenMinutes": [
       "Watch one short demo comparing classical church pipe stops vs. soulful Hammond B3 jazz drawbars.",
       "Reach out to a local church music director or regional Organists' Association—many happily invite adults to tour the console and book free quiet practice slots.",
-      "If you know basic piano hymns, focus immediately on legato finger-substitution so sustained notes connect smoothly."
+      "At any keyboard (or the organ once you have access), play five notes up and down, holding each until the next sounds so there are no gaps."
     ],
     "resources": [
       {
@@ -88655,7 +88655,7 @@
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "dailyLife": true,
     "tags": [
@@ -88752,7 +88752,7 @@
     "social": "either",
     "cost": "low",
     "setup": "prep",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -88869,7 +88869,7 @@
     "mentalLoad": "high",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "music",
@@ -88976,7 +88976,7 @@
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "instrument",
@@ -88984,9 +88984,9 @@
     ],
     "summary": "Forget squeaky grade-school plastic whistles—in capable hands the recorder (soprano, mellow alto, or deep woody tenor) is a luminous Renaissance, Baroque, and Celtic concert instrument played gently with whisper-soft breath and Baroque fingering.",
     "firstTenMinutes": [
-      "Order a reputable Baroque-fingering ABS recorder (Yamaha YRS-24B / YRS-302B, ~€8–25) — skip German-fingering models.",
-      "Whisper 'doo' softly instead of blowing hard—90% of squeaks come purely from excess air pressure and leaky thumb holes.",
-      "Listen to 1 minute of a virtuoso alto recorder playing Vivaldi or Bach to hear how hauntingly sweet it truly sounds."
+      "Hold it with your left hand on top: thumb over the back hole, first finger on the top front hole.",
+      "Whisper 'doo' into it gently: that note is B.",
+      "Add your second finger for A, then your third for G, and play 'Hot Cross Buns' (B–A–G)."
     ],
     "resources": [
       {
@@ -89212,9 +89212,9 @@
     ],
     "summary": "Arguably the most rewarding woodwind for fast early wins: logical flute-like fingerings, huge expressive vocal tone, and unmistakable cool across jazz, soul, ska, and pop. Start on Alto Eb (compact, affordable) or Tenor Bb (warmer, heavier). SAFETY: wear earplugs in loud horn sections or concrete rehearsal rooms.",
     "firstTenMinutes": [
-      "Decide Alto (lighter, easier air, classic bright voice) vs. Tenor (deep husky warmth, slightly pricier).",
-      "Research reliable student horns (Yamaha YAS-280/26, Jean Paul AS-400, Jupiter) — or rent-to-own from a trusted wind shop.",
-      "Watch one quick guide on keeping bottom teeth cushioned by your lower lip and blowing warm relaxed 'fog-a-window' air."
+      "Wet a reed, fix it level with the mouthpiece tip, and blow on just the mouthpiece and neck until the note holds steady.",
+      "Assemble the sax with the neck strap taking its weight, twisting and tightening gently.",
+      "Rest your right thumb under its hook and your left thumb on its pad, then play B (left index), A (add middle) and G (add ring)."
     ],
     "resources": [
       {
@@ -89314,7 +89314,7 @@
     "session": "block",
     "learningCurve": "easy",
     "commitment": "zero",
-    "energy": "high",
+    "energy": "medium",
     "mentalLoad": "low",
     "noise": "loud",
     "mess": "clean",
@@ -89540,7 +89540,7 @@
     "mentalLoad": "medium",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "voice",
@@ -89657,7 +89657,7 @@
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "comedy",
@@ -89764,7 +89764,7 @@
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "poetry",
@@ -89994,7 +89994,7 @@
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "comedy",
@@ -90221,7 +90221,7 @@
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "storytelling",
@@ -90572,7 +90572,7 @@
     "mentalLoad": "medium",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "dance",
@@ -90690,9 +90690,9 @@
     ],
     "summary": "No sticky valves to maintain—just a silky chrome slide mapping seven pure harmonic positions by muscle memory and ear. Indispensable warm powerhouse in big bands, funky horn lines, ska bands, and orchestral brass. SAFETY: protect your hearing inside loud brass ensembles.",
     "firstTenMinutes": [
-      "Check local wind/brass bands or music shops for reliable rented student Bb tenor trombones (Yamaha YSL-354, King 606, Conn Director).",
-      "Watch a 4-minute overview of the 7 slide positions (1st closed all the way in → 7th extended out).",
-      "Try free-buzzing relaxed low lip notes with steady warm breath before attaching the mouthpiece."
+      "Buzz your lips loosely, then buzz into the mouthpiece on its own.",
+      "Assemble the trombone with the slide locked so it cannot drop off, then unlock it while holding the slide brace.",
+      "Sound a comfortable note with the slide in, then move it slowly out and back and listen to the pitch glide."
     ],
     "resources": [
       {
@@ -90909,7 +90909,7 @@
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "comedy",
@@ -90920,7 +90920,7 @@
     "summary": "The playful vocal illusion of throwing a lively distinct character voice without moving your lips—combining clever tongue-substitutions for tricky consonants (B/P/M/F/V), sharp comedic timing, and believable puppet eye contact.",
     "firstTenMinutes": [
       "Stand in front of a bathroom mirror, relax your lips gently slightly parted (never clamped shut!), and count 1–10 aloud.",
-      "Practice the classic beginner substitution trick: swap hard B/P/M with soft tongue sounds (D/T/N) inside fast phrases ('a cup of coffee' → 'a cut o tothee').",
+      "Practise the classic swaps with your lips still: D for B, T for P, N for M and 'th' for F or V ('a cup of coffee' → 'a cut oth cothee').",
       "Notice how a tiny cheerful puppet head-turn completely sells the illusion—brains hear sound coming from whatever moves!"
     ],
     "resources": [
@@ -91014,15 +91014,15 @@
     "setting": "indoors",
     "social": "either",
     "cost": "moderate",
-    "setup": "prep",
-    "session": "block",
+    "setup": "quick",
+    "session": "short",
     "learningCurve": "steep",
     "commitment": "ongoing",
     "energy": "medium",
     "mentalLoad": "high",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "instrument",
@@ -91032,9 +91032,9 @@
     ],
     "summary": "Slightly larger and tuned a rich fifth lower than the violin (C-G-D-A), the viola is the soulful alto voice every chamber quartet and community orchestra desperately begs for—warm chocolatey lows without screechy high E strings.",
     "firstTenMinutes": [
-      "Call a local luthier/violin shop to ask about monthly properly sized student viola rentals (15\"–16.5\" depending on arm length).",
-      "Listen to 1 minute comparing violin vs. viola timbre—notice the viola's dusky woody warmth on the low C string.",
-      "Peek at Alto Clef (the middle line is Middle C!) so reading sheet music feels like unlocking a cool secret code."
+      "Fit the shoulder rest, tighten the bow until a pencil would just fit under the stick, rosin it and check tuning with the app (use only the fine tuners at first).",
+      "Rest the viola on your left collarbone with your jaw on the chin rest, head relaxed.",
+      "Draw slow bows on each open string (C, G, D, A), halfway between the bridge and the fingerboard."
     ],
     "resources": [
       {
@@ -91135,15 +91135,15 @@
     "setting": "indoors",
     "social": "either",
     "cost": "high",
-    "setup": "prep",
-    "session": "block",
+    "setup": "quick",
+    "session": "short",
     "learningCurve": "steep",
     "commitment": "ongoing",
     "energy": "medium",
     "mentalLoad": "high",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "instrument",
@@ -91152,9 +91152,9 @@
     ],
     "summary": "Unrivaled expressive breadth from soaring symphonic concertos to foot-stomping Irish, bluegrass, and klezmer fiddle jams. Fretless precision rewards steady patience—and starting with a proper shop-set-up instrument transforms squeaks into song quickly.",
     "firstTenMinutes": [
-      "Decide which sound calls you most: classical sheet music vs. ear-learned Celtic/bluegrass fiddle.",
-      "Research luthier-vetted student outfits (Yamaha V5, Eastman VL80/100, Stentor Student II) — never gamble on ultra-cheap €60 VSOs ('violin-shaped objects').",
-      "Watch one quick 4-minute bow-hold lesson focusing on a curved relaxed pinky and soft bent thumb."
+      "Fit the shoulder rest, tighten the bow until a pencil would just fit under the stick, rosin it and check tuning with the tuner (use only the fine tuners at first).",
+      "Rest the violin on your left collarbone with your jaw on the chin rest, head relaxed.",
+      "Draw slow bows on each open string (G, D, A, E), halfway between the bridge and the fingerboard."
     ],
     "resources": [
       {
@@ -91251,7 +91251,7 @@
     "social": "solo",
     "cost": "high",
     "setup": "prep",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "ongoing",
     "energy": "medium",
@@ -94020,7 +94020,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "fitness",
