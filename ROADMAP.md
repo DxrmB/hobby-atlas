@@ -35,7 +35,7 @@ In order:
    - **Decided**: a hobby page shows Start here / Go further / Advanced / Tools & sites headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`: `start`, `further`, `advanced`, or `tool`). Interests keep their source standard only.
 2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Not yet checked against live Overpass results.
 3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
-4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Rechecked 22 Dec 2026: the amentsoc, gardenmothscheme and REI links all load; openlibrary.org still refused connections from two networks, so its links are unverified, not removed. Reddit blocks automated checks.
+4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Rechecked 22 Dec 2026: the amentsoc, gardenmothscheme and REI links all load; openlibrary.org still refused connections from two networks. Rechecked 23 Dec 2026: all 180 Open Library links load and are the right books. Reddit blocks automated checks.
 5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** B10 first pass done (22 Dec 2026). B11 was replaced by subdomains (see below).
 6. **More interests**, with specific starter links cross-linked to hobbies.
 
@@ -152,12 +152,12 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - **Weak hubs**: replaced Liminal Spaces' Fandom wiki hub with **Failed Architecture** (`hub: true`), Railroads' Donegal Railway Heritage Centre hub with **The Railways Archive** (`hub: true`), and Fashion & Textile History's general Met Heilbrunn timeline link with **V&A Fashion Collection** (`hub: true`; Met URLs returned HTTP 429 to automated checks).
 - **Picks swapped**: Cognitive Neuroscience (`Huberman Lab` → **Brain Inspired**), Behavioral Economics & Game Theory (`Predictably Irrational` → **Game Theory (Stanford Encyclopedia of Philosophy)**, adding a real game-theory source), and `The Silk Roads` kept only in Medieval & Silk Road History (replaced in Ancient Civilizations with **UChicago ISAC**, and in Geopolitics with **SIPRI**). Every added URL returned HTTP 200 on check.
 - **Small**: renamed Folk Horror's Reddit pick to `r/FolkHorror` (disambiguated from `Folk Horror Revival`) and normalized `@kanepixels` to `@KanePixels` in Liminal Spaces. Bumped `sw.js` cache to `v47`.
-- **Still open — Open Library**: pages remain behind a human-verification check / refused connections from the test machine (milestone 4). Re-run from another network.
+- **Open Library**: rechecked 23 Dec 2026, all 180 links load and match their titles.
 - **Hobbies vs Interests boundary**: decided (21 Dec 2026). Reading and Classic & Sci-Fi Short Fiction stay as hobbies; Philosophy is an interest only (hobby dropped, see B8); Logic Fallacies & Thought Experiments stays.
 
 ## Subdomains
 - **Built 22 Dec 2026** (Charlie approved the draft): every hobby outside Logic, Math & Computing has one `subdomain` (911 hobbies, 46 groups), shown as a second chip row under the selected domain. This replaces the B11 hobby families idea.
-- Sorted in one pass, so expect a few misplacements; fix them as they are spotted.
+- Sorted in one pass, so expect a few misplacements; fix them as they are spotted. A review on 23 Dec 2026 moved 26.
 
 ## Browser pass (22 Dec 2026)
 - Checked in Firefox: Explore, filters, the quiz and results, compare, hobby page, My Bench, Interests; on phone width mainly Explore, Interests and a hobby page. Find Similar, Pick for Me, the location dialog (with faked OpenStreetMap replies) and backup/import were checked later the same day, with accessibility fixes (focus, keyboard, labels, contrast). Firefox only, no real screen reader.
@@ -166,7 +166,6 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 
 ## Next up
 - **Links the B10 heuristic did not flag** have not had a quality review.
-- **Open Library** links still unverified (site refused connections on 22 Dec 2026).
 
 ## Planned overnight run (not started)
 Choices made by Charlie, 22 Dec 2026. Start only when asked.
@@ -177,6 +176,10 @@ Choices made by Charlie, 22 Dec 2026. Start only when asked.
   4. **Small cleanups**: recheck Open Library links and fix misplaced subdomains.
 - **Who**: parallel Claude agents; continue with Claude if a Gemini quota runs out.
 - **Publishing**: merge and push each batch once verified and `make check` passes.
+
+## Safety tag
+- `#safety` marks hobbies with a real risk of serious injury, illness or death that a beginner has to guard against. Legal, ethical and trivial cautions do not count.
+- 23 Dec 2026: all 201 B3 candidates reviewed; 110 tagged, 91 skipped, 195 hobbies now carry it. The tag no longer counts in Find Similar, recommendations or quiz rejections.
 
 ## Planned features (not started)
 Chosen by Charlie, 22 Dec 2026.

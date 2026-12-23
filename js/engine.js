@@ -2,6 +2,9 @@ import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, SETTING_LABELS, 
 import { matchesLocationFilter } from "./location.js";
 
 const COMMITMENT_ORDER = { zero: 0, light: 1, ongoing: 2 };
+// Tags that warn about a hobby rather than describe an interest: they never make two hobbies alike.
+const WARNING_TAGS = new Set(["safety"]);
+const interestTags = (tags) => (tags || []).filter((t) => !WARNING_TAGS.has(t));
 const VALID_SETTINGS = new Set(["on-screen", "indoors", "outdoors", "hybrid"]);
 
 function normalizeQuizSetupRank(val) {
@@ -230,7 +233,7 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
           const rejSessionRank = SESSION_ORDER[rej.session] ?? 1;
           if ((SESSION_ORDER[hobby.session] ?? 0) >= Math.max(1, rejSessionRank)) sessionHits += 1;
         } else if (rej.reason === "vibe") {
-          const rejTags = new Set(Array.isArray(rej.tags) ? rej.tags : []);
+          const rejTags = new Set(interestTags(Array.isArray(rej.tags) ? rej.tags : []));
           const sharedTags = rejTags.size > 0 ? (hobby.tags || []).filter((t) => rejTags.has(t)).length : 0;
           const sameEnergy = Boolean(rej.energy && hobby.energy === rej.energy);
           const sameMental = Boolean(rej.mentalLoad && hobby.mentalLoad === rej.mentalLoad);
@@ -499,7 +502,7 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
     const rating = effectiveRatings.get(s.id);
     const ratingBoost = rating ? rating / 3 : 1;
     domainWeights.set(s.domain, (domainWeights.get(s.domain) || 0) + 1.5 * ratingBoost);
-    for (const t of s.tags || []) tagWeights.set(t, (tagWeights.get(t) || 0) + 1.2 * ratingBoost);
+    for (const t of interestTags(s.tags)) tagWeights.set(t, (tagWeights.get(t) || 0) + 1.2 * ratingBoost);
     for (const relId of s.related || []) {
       if (!directRelated.has(relId)) directRelated.set(relId, []);
       directRelated.get(relId).push(s.name);
@@ -511,7 +514,7 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
     const rating = effectiveRatings.get(n.id);
     const negBoost = (3 - rating) * 0.75; // 2 stars -> 0.75, 1 star -> 1.5
     negDomainWeights.set(n.domain, (negDomainWeights.get(n.domain) || 0) + 0.4 * negBoost);
-    for (const t of n.tags || []) negTagWeights.set(t, (negTagWeights.get(t) || 0) + 1.2 * negBoost);
+    for (const t of interestTags(n.tags)) negTagWeights.set(t, (negTagWeights.get(t) || 0) + 1.2 * negBoost);
     for (const relId of n.related || []) {
       negDirectWeights.set(relId, (negDirectWeights.get(relId) || 0) + 6 * negBoost);
     }
@@ -550,7 +553,7 @@ export function computeSimilarityMap(target, allHobbies, opts = {}) {
   if (!target) return new Map();
   const minScore = opts.minScore ?? SIMILARITY_MIN_SCORE;
   const limit = opts.limit ?? SIMILARITY_MAX_RESULTS;
-  const targetTags = new Set(target.tags || []);
+  const targetTags = new Set(interestTags(target.tags));
   const directRelated = new Set(target.related || []);
   const catalog = Array.isArray(allHobbies) ? allHobbies : [];
   const totalCount = Math.max(catalog.length, 1);

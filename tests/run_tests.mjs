@@ -1064,6 +1064,23 @@ test("A2 similarity map: min score, top-N cap, rarity-weighted tags, and cost/so
   assert.ok(dimMap.get("same-sess").sim > dimMap.get("diff-cost").sim, "matching session should raise similarity");
 });
 
+test("the safety tag never makes two hobbies similar or recommended", () => {
+  const mk = (id, domain, tags) => ({
+    id, name: id, domain, tags, related: [], setting: "indoors", energy: "low",
+    mentalLoad: "low", cost: "free", social: "solo", session: "flexible",
+  });
+  const catalog = [
+    mk("src", "Puzzles & Games", ["safety"]),
+    mk("warned", "Food, Home & Practical", ["safety"]),
+    mk("plain", "Food, Home & Practical", []),
+  ];
+  const similar = computeSimilarityMap(catalog[0], catalog, { minScore: 0, limit: Infinity });
+  assert.equal(similar.get("warned").sim, similar.get("plain").sim);
+  assert.ok(!similar.get("warned").reason.includes("#safety"));
+  const affinity = computeAffinityMap(catalog, { shortlisted: ["src"] });
+  assert.equal(affinity.has("warned"), false);
+});
+
 test("A2 affinity map: seeds only from 4+ stars or unrated active/shortlisted, treats <=2 stars as negative", () => {
   const mk = (id, domain, tags, related = []) => ({
     id, name: id, domain, tags, related,

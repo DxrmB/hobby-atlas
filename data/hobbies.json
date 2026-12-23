@@ -5983,7 +5983,7 @@
     "name": "Darts Precision & Checkout Math",
     "tagline": "Fine motor consistency plus fast mental subtraction",
     "domain": "Physical & Dexterity",
-    "subdomain": "Ball, Racket & Team Sports",
+    "subdomain": "Target Sports",
     "icon": "target",
     "setting": "indoors",
     "social": "either",
@@ -6168,7 +6168,7 @@
     "name": "Indoor Bouldering",
     "tagline": "Physical problem-solving on short climbing walls",
     "domain": "Physical & Dexterity",
-    "subdomain": "Wheels, Water & Endurance",
+    "subdomain": "Fitness & Movement",
     "icon": "mountain",
     "setting": "indoors",
     "social": "either",
@@ -6184,7 +6184,8 @@
     "tags": [
       "puzzles",
       "strength",
-      "measurable"
+      "measurable",
+      "safety"
     ],
     "summary": "No ropes or partner required—climb color-coded routes ('problems') over thick crash pads, blending strength, leverage, and route-reading puzzles. Safety reminder: climb down when you can, land on both feet with bent knees and roll back, and never walk or sit under another climber.",
     "firstTenMinutes": [
@@ -7771,7 +7772,7 @@
     "name": "Maritime & Ship Tracking (AIS)",
     "tagline": "Track live global vessels, ports, and weather",
     "domain": "Outdoors & Nature",
-    "subdomain": "Sky & Weather",
+    "subdomain": "Exploring & Places",
     "icon": "waves",
     "setting": "hybrid",
     "social": "solo",
@@ -8898,7 +8899,7 @@
     "name": "Vexillology (Flag Design & Trivia)",
     "tagline": "Master every world flag, heraldry rules, and symbolism",
     "domain": "Science, Observation & Learning",
-    "subdomain": "Collecting & Spotting",
+    "subdomain": "Learning & Trivia",
     "icon": "flag",
     "setting": "on-screen",
     "social": "solo",
@@ -9469,7 +9470,7 @@
     "name": "Classic & Sci-Fi Short Fiction",
     "tagline": "Complete high-craft stories in a single 15-minute sitting",
     "domain": "Visual, Audio & Expression",
-    "subdomain": "Writing",
+    "subdomain": "Watching, Reading & Collecting",
     "icon": "book",
     "setting": "hybrid",
     "social": "solo",
@@ -10242,7 +10243,7 @@
     "name": "Binocular & Telescope Stargazing",
     "tagline": "Resolve Jupiter's moons, Saturn's rings, and lunar craters",
     "domain": "Outdoors & Nature",
-    "subdomain": "Wildlife & Nature Watching",
+    "subdomain": "Sky & Weather",
     "icon": "telescope",
     "setting": "outdoors",
     "social": "solo",
@@ -11478,7 +11479,8 @@
     "tags": [
       "hands-on",
       "relaxing",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "With one sharp carving knife, a cut-resistant glove, and soft basswood blocks, carve clean faceted figures or small spoons anywhere.",
     "firstTenMinutes": [
@@ -13501,7 +13503,7 @@
     "name": "Ambient Field Recording",
     "tagline": "Capture rain, trains, wind, and local soundscapes",
     "domain": "Visual, Audio & Expression",
-    "subdomain": "Photo & Film",
+    "subdomain": "Music",
     "icon": "headphones",
     "setting": "outdoors",
     "social": "solo",
@@ -17541,7 +17543,8 @@
     "tags": [
       "nature",
       "biology",
-      "exploration"
+      "exploration",
+      "safety"
     ],
     "summary": "Check local spring low-tide charts and explore rocky shorelines—spotting beadlet anemones, blennies, barnacles, and sea slugs right in natural rock aquariums.",
     "firstTenMinutes": [
@@ -17758,7 +17761,7 @@
     "name": "Dual-Line Stunt Kite Flying",
     "tagline": "Carve precision loops and figure-eights in coastal wind",
     "domain": "Outdoors & Nature",
-    "subdomain": "Wildlife & Nature Watching",
+    "subdomain": "Flying & Remote Control",
     "icon": "wind",
     "setting": "outdoors",
     "social": "solo",
@@ -18157,7 +18160,7 @@
     "name": "Digital Cartography (QGIS)",
     "tagline": "Render publication-grade topographic and relief maps",
     "domain": "Science, Observation & Learning",
-    "subdomain": "Learning & Trivia",
+    "subdomain": "Science & Tech",
     "icon": "compass",
     "setting": "on-screen",
     "social": "solo",
@@ -20843,7 +20846,7 @@
     "name": "Hex-and-Counter Wargames",
     "tagline": "Historical cardboard armies on gridded strategy maps",
     "domain": "Puzzles & Games",
-    "subdomain": "Roleplay & Social",
+    "subdomain": "Board, Card & Tile",
     "icon": "flag",
     "setting": "indoors",
     "social": "either",
@@ -20941,7 +20944,7 @@
     "name": "Investing",
     "tagline": "Paper trading, index basics, and market literacy",
     "domain": "Food, Home & Practical",
-    "subdomain": "Hosting & Community",
+    "subdomain": "Home & Life Skills",
     "icon": "bar-chart",
     "setting": "on-screen",
     "social": "solo",
@@ -21560,7 +21563,8 @@
     "tags": [
       "team-sport",
       "adventure",
-      "cardio"
+      "cardio",
+      "safety"
     ],
     "summary": "Sprint from inflatable bunker to woodsball trench firing gelatin paint capsules that give unmistakable splat feedback on hits. Walk-on rental sessions cover marker, tank, mask, and starter paint so you can dive straight into frantic 10-minute games.",
     "firstTenMinutes": [
@@ -21645,7 +21649,7 @@
     "name": "Pinball",
     "tagline": "Silverball physics, flipper nudges, and combo rules",
     "domain": "Puzzles & Games",
-    "subdomain": "Roleplay & Social",
+    "subdomain": "Video Games",
     "icon": "zap",
     "setting": "indoors",
     "social": "either",
@@ -23650,7 +23654,8 @@
     "tags": [
       "space",
       "travel",
-      "observation"
+      "observation",
+      "safety"
     ],
     "summary": "Track upcoming lunar eclipses visible from your backyard and map future paths of solar totality years ahead. Always wear certified ISO 12312-2 solar eclipse glasses during every partial phase of a solar eclipse.",
     "firstTenMinutes": [
@@ -24064,7 +24069,8 @@
     "tags": [
       "nature",
       "geology",
-      "observation"
+      "observation",
+      "safety"
     ],
     "summary": "Check local geological maps for sedimentary limestone, shale, or coastal shingle beds, then scan loose scree piles along public beaches and legal exposures for ammonites, crinoids, brachiopods, or plant impressions—leaving cliff faces untouched.",
     "firstTenMinutes": [
@@ -28238,7 +28244,8 @@
     "tags": [
       "cooking",
       "survival",
-      "hosting"
+      "hosting",
+      "safety"
     ],
     "summary": "Manage steady 105–135°C indirect heat and clean blue wood smoke for hours to break tough collagen into gelatin on ribs, pork shoulder, and brisket. Patience, airflow control, and internal-temperature probes matter more than fancy rubs. Always smoke and burn charcoal outdoors in a well-ventilated area—never inside a garage, tent, or enclosed space—because burning charcoal emits lethal carbon monoxide.",
     "firstTenMinutes": [
@@ -28593,7 +28600,7 @@
     "name": "Charcuterie & Curing",
     "tagline": "Whole-muscle curing, salt equilibrium, and aging",
     "domain": "Food, Home & Practical",
-    "subdomain": "Cooking & Baking",
+    "subdomain": "Fermenting & Preserving",
     "icon": "scale",
     "setting": "indoors",
     "social": "solo",
@@ -28609,7 +28616,8 @@
       "cooking",
       "fermentation",
       "science",
-      "patience"
+      "patience",
+      "safety"
     ],
     "summary": "Salt, cure, dry, and age meats such as duck prosciutto, pancetta, lonzino, or bresaola by tracking exact weight loss. Safety comes first: always weigh Prague Powder accurately on a 0.01g scale (Cure #1 for cooked/smoked, max ~0.25% / 2.5g per kg meat, or Cure #2 for long dry-cured meats—never eyeball, as excess nitrite is toxic) and hold safe temperature and humidity (around 12–15°C and 70–75% RH).",
     "firstTenMinutes": [
@@ -28702,7 +28710,8 @@
     "tags": [
       "cooking",
       "science",
-      "fermentation"
+      "fermentation",
+      "safety"
     ],
     "summary": "Transform warm milk with acid or rennet, cut curds, drain whey, and press or age cheeses ranging from 30-minute ricotta and paneer to bloomy brie and farmhouse cheddar. Strict sanitation, pasteurized (non-ultra-pasteurized) milk—especially for fresh/soft cheeses to avoid Listeria and other raw-milk pathogens—and steady temperature control turn chemistry into dinner.",
     "firstTenMinutes": [
@@ -29264,7 +29273,8 @@
       "drinks",
       "science",
       "sensory",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Heat raw green coffee beans while listening for first crack (~196°C) and watching chaff blow off to unlock bright fruity or rich chocolatey profiles far fresher than supermarket bags. Ventilation matters—roasting produces fragrant smoke, so work outdoors or under a strong hood, and never leave a roast unattended (chaff can catch fire).",
     "firstTenMinutes": [
@@ -29473,7 +29483,8 @@
     "skillCeiling": "deep",
     "tags": [
       "cooking",
-      "fermentation"
+      "fermentation",
+      "safety"
     ],
     "summary": "Generate clean smoke below 25–30°C so cheese, salt, nuts, garlic, or cured salmon absorb deep aromatic smoke without melting or cooking. Cool smoke does not kill bacteria: cure meat and fish properly (salt, plus Cure #1 where the recipe calls for it), keep sessions short, refrigerate cold-smoked fish at 3.3°C or below, never leave it vacuum-packed at room temperature (botulism risk), and always monitor chamber temperature.",
     "firstTenMinutes": [
@@ -29743,7 +29754,7 @@
     "name": "Dehydrating & Jerky",
     "tagline": "Oven-dry crisp fruit chips, herbs, and safe savory jerky",
     "domain": "Food, Home & Practical",
-    "subdomain": "Cooking & Baking",
+    "subdomain": "Fermenting & Preserving",
     "icon": "sun",
     "setting": "indoors",
     "social": "solo",
@@ -29758,7 +29769,8 @@
     "tags": [
       "fermentation",
       "cooking",
-      "practical"
+      "practical",
+      "safety"
     ],
     "summary": "Remove moisture gently from sliced apples, citrus, tomatoes, herbs, or lean marinated beef using a cracked-open kitchen oven at low heat (or a countertop dehydrator). For meat jerky, food safety comes first: follow USDA/FSA guidelines by pre-heating meat to 71°C internal (or post-baking) so bacteria cannot survive low drying temps.",
     "firstTenMinutes": [
@@ -32411,7 +32423,8 @@
     "skillCeiling": "deep",
     "tags": [
       "cooking",
-      "hands-on"
+      "hands-on",
+      "safety"
     ],
     "summary": "Turn fatty pork shoulder, chicken thighs, or lamb into juicy Italian, breakfast, or bratwurst links with clean snap and exact salt/spice balance. Food safety and texture rely on one golden rule: keep meat, fat, and grinder parts ice-cold (<4°C) to prevent fat smearing and bacteria growth, and sanitize everything thoroughly. Cook fresh sausages to 75°C in the centre.",
     "firstTenMinutes": [
@@ -32948,7 +32961,8 @@
       "cooking",
       "japanese",
       "precision",
-      "hands-on"
+      "hands-on",
+      "safety"
     ],
     "summary": "Great sushi starts with the rice, not the fish: rinse short-grain japonica rice clear, season warm with rice vinegar, sugar, and salt, and fan lightly to gloss before rolling crisp cucumber/avocado maki or shaping nigiri. 'Sushi-grade' is an unregulated label—for raw fish, buy fish commercially deep-frozen to kill parasites (standard home freezers do not reliably reach safe temperatures), or start worry-free with cooked fillings.",
     "firstTenMinutes": [
@@ -33027,7 +33041,8 @@
     "tags": [
       "baking",
       "science",
-      "gifts"
+      "gifts",
+      "safety"
     ],
     "summary": "Explore classic confectionery—chewy salted caramels, silky fudge, nutty peanut brittle, honeycomb, and marshmallows—by watching pure boiling sugar climb through distinct temperature stages (soft ball 115°C, firm ball 120°C, hard crack 150°C). A reliable clip-on thermometer removes all guesswork. Boiling sugar burns badly: cool any splash under running water for 20 minutes.",
     "firstTenMinutes": [
@@ -37705,7 +37720,7 @@
     "name": "Retro Game Collecting",
     "tagline": "Preserve original carts, discs, and classic hardware",
     "domain": "Puzzles & Games",
-    "subdomain": "Board, Card & Tile",
+    "subdomain": "Video Games",
     "icon": "gamepad",
     "setting": "indoors",
     "social": "either",
@@ -38692,7 +38707,8 @@
       "radio",
       "vintage",
       "electronics",
-      "restoration"
+      "restoration",
+      "safety"
     ],
     "summary": "Collect and conserve classic bakelite, cathedral wood, and transistor radios—distinct from WebSDR listening—studying mid-century industrial design, tube lineups, and strict mains-voltage safety before ever powering old sets.",
     "firstTenMinutes": [
@@ -39228,7 +39244,7 @@
     "name": "Basket Weaving",
     "tagline": "Weave reed, willow, or pine needles into sturdy vessels",
     "domain": "Making, Fixing & Craft",
-    "subdomain": "Wood, Metal, Stone & Jewellery",
+    "subdomain": "Textiles & Fibre",
     "icon": "package",
     "setting": "hybrid",
     "social": "solo",
@@ -39420,7 +39436,8 @@
     "tags": [
       "textiles",
       "craft",
-      "traditional"
+      "traditional",
+      "safety"
     ],
     "summary": "Apply hot beeswax-paraffin resist with a canting spout or brush onto natural cotton or silk, dye the exposed areas, then build multi-color patterns by re-waxing. Use good ventilation and keep hot wax away from open flames.",
     "firstTenMinutes": [
@@ -39712,7 +39729,8 @@
       "craft",
       "scent",
       "home",
-      "gifts"
+      "gifts",
+      "safety"
     ],
     "summary": "Melt soy, beeswax, or coconut wax, blend measured fragrance oils, wick-center jars, and cure for clean, even burns. Tip: Start with metal candle tins or purpose-made, annealed candle-safe glass vessels—avoid recycled food jars, teacups, or unverified thrift glassware, which can crack or shatter from thermal shock. Safety: never leave melting wax unattended, and keep a lid handy (never water) for wax fires.",
     "firstTenMinutes": [
@@ -40110,7 +40128,8 @@
       "home",
       "gardening",
       "design",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Mix fine cement or craft concrete with water and pigment, vibrate out air bubbles, and unmold crisp minimalist planters, coasters, and bookends. Safety: wear a dust mask against alkaline cement dust, nitrile gloves to prevent skin burns, and eye protection when mixing.",
     "firstTenMinutes": [
@@ -40208,7 +40227,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "costume",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Blend EVA foam sculpting, sewing, painting, and basic LEDs to turn fictional characters into wearable costumes and display props. Use proper ventilation and a respirator whenever heating foam, spraying paint, or working with contact cement.",
     "firstTenMinutes": [
@@ -41123,7 +41143,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "diy",
-      "traditional"
+      "traditional",
+      "safety"
     ],
     "summary": "Lock unmortared stone together using gravity, friction, batter angle, and running joints—an ancient outdoor puzzle built to flex with frost and drain rain. Safety: wear steel-toe boots, safety glasses when splitting/dressing stone, and heavy leather gloves.",
     "firstTenMinutes": [
@@ -41340,7 +41361,8 @@
       "metal",
       "ceramics",
       "jewelry",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Sift glassy enamel powders onto cleaned copper blanks and fuse them at 750–850 °C in a kiln or by torch for jewel-like permanent color. Safety: wear a dust mask when sifting dry silica enamel powder, safety glasses, heat-resistant gloves, and work with proper kiln/torch ventilation.",
     "firstTenMinutes": [
@@ -41437,7 +41459,8 @@
     "tags": [
       "survival",
       "traditional",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Strike conchoidal-fracturing stone—flint, chert, obsidian, or thick bottle-bottom glass—with antlers or copper bopper tools to flake razor-sharp edges. Safety: always wear wrap-around eye protection, leather gloves, long sleeves/leg pad, work outdoors over a tarp (never indoors due to silica dust and flying razor shards), and sweep every flake carefully.",
     "firstTenMinutes": [
@@ -41728,7 +41751,8 @@
       "ceramics",
       "decor",
       "colour",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Unlike leaded or copper-foil stained glass panels soldered cold, fused glass stacks COE-matched glass sheets, stringers, and frit to melt together inside a kiln—ideal for coasters, dishes, and pendants. Safety: always wear safety glasses when cutting glass, sweep shards carefully, and use a dust mask when sprinkling fine glass frit.",
     "firstTenMinutes": [
@@ -41837,7 +41861,8 @@
       "glass",
       "metal",
       "craft",
-      "jewelry"
+      "jewelry",
+      "safety"
     ],
     "summary": "Shape molten glass at a 1,100 °C furnace (hot-shop glassblowing) or melt glass rods in a bench torch (lampworking), including winding custom beads onto steel mandrels. Entry costs €0 when visiting free open-house studio demos and galleries—paid hands-on classes run €60–120+ later. Safety: always wear proper eyewear (didymium glasses for sodium flare at a torch), cotton clothing (never synthetic melt-risk fabrics), closed-toe shoes, and respect ventilation/heat zones.",
     "firstTenMinutes": [
@@ -42855,7 +42880,8 @@
     "tags": [
       "geology",
       "jewelry",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Saw, grind, and polish rough agates, jasper, or self-collected rocks into smooth domed cabochons or tumbled gems. Safety: ALWAYS cut and grind stones wet and wear a P2/N95 respirator + safety glasses—dry grinding creates dangerous respirable silica dust!",
     "firstTenMinutes": [
@@ -44810,7 +44836,8 @@
     "tags": [
       "craft",
       "sculpture",
-      "decor"
+      "decor",
+      "safety"
     ],
     "summary": "Mix two-part epoxy resin (or UV resin) with pigments, gold leaf, or dried flowers inside silicone molds to cure into glass-like coasters, trays, and keychains. Safety: uncured resin releases irritating VOCs and causes lifelong skin sensitization—ALWAYS work in a strongly ventilated space with an organic-vapor (VOC) respirator, nitrile gloves (never latex), and eye protection.",
     "firstTenMinutes": [
@@ -45332,7 +45359,8 @@
     "tags": [
       "metal",
       "jewelry",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Transform flat copper and sterling sheet or wire into heirloom rings and bezel-set stone pendants using a jeweler's saw, butane torch, solder, and steel mandrel. Safety: tie back hair/loose sleeves, wear eye protection, ensure strong fume ventilation around flux/pickle pots, and always wear a dust mask when polishing/sanding metal.",
     "firstTenMinutes": [
@@ -45431,7 +45459,8 @@
       "chemistry",
       "home",
       "gifts",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Unlike balm/serum blending (DIY skincare), soapmaking transforms plant oils with sodium hydroxide (lye) into lasting cleansing bars—or starts gently with melt-and-pour bases. Safety for cold-process: lye (NaOH) causes severe chemical burns; ALWAYS wear sealed splash goggles, heavy nitrile gloves, long sleeves, ventilate fumes, and ALWAYS pour lye INTO cold water (never water into lye).",
     "firstTenMinutes": [
@@ -45742,7 +45771,8 @@
       "glass",
       "electronics",
       "decor",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Unlike kiln-melted fused glass, classic stained glass (Tiffany copper-foil or lead came) scores, grinds, wraps edges in copper tape, and solders cold colored panes into light-catching windows and suncatchers. Safety: wear safety glasses, ventilate soldering flux fumes, and wash hands thoroughly after handling lead solder (or use lead-free solder).",
     "firstTenMinutes": [
@@ -45851,7 +45881,8 @@
       "sculpture",
       "hands-on",
       "tactile",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Carve smooth, palm-sized abstracts, bowls, or pendants out of forgiving soapstone, alabaster, or limestone using wood rasps and wet sandpaper. Safety: buy certified asbestos-free soapstone (natural deposits can contain tremolite asbestos), work outdoors or well ventilated, wet-sand and mist while carving, and wear a P100/FFP3 respirator + safety glasses when generating dry mineral dust.",
     "firstTenMinutes": [
@@ -47143,7 +47174,8 @@
     "tags": [
       "metal",
       "survival",
-      "traditional"
+      "traditional",
+      "safety"
     ],
     "summary": "Heat mild steel in a forge until it glows orange-yellow and shape it on an anvil into hooks, bottle openers, leaves, and tools. Always wear safety glasses, ear protection, natural-fiber clothes, and work outdoors or with heavy ventilation around fire and scale.",
     "firstTenMinutes": [
@@ -47354,7 +47386,8 @@
       "precision",
       "wood",
       "traditional",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Carve a functional wooden self-bow or laminated longbow from straight-grained hardwood staves, using careful tillering so both limbs bend evenly under load. Pair careful shaving with safety glasses and slow test pulls.",
     "firstTenMinutes": [
@@ -47449,7 +47482,8 @@
       "photography",
       "repair",
       "science",
-      "vintage"
+      "vintage",
+      "safety"
     ],
     "summary": "Bring dusty thrift-store 35mm film cameras and vintage lenses back to life by replacing crumbled light seals, cleaning hazy optics, and adjusting sluggish shutters. Always discharge high-voltage flash capacitors before touching camera flash circuitry.",
     "firstTenMinutes": [
@@ -47643,7 +47677,8 @@
       "automotive",
       "mechanical",
       "restoration",
-      "metal"
+      "metal",
+      "safety"
     ],
     "summary": "Rescue aging vehicles through mechanical rebuilds, rust-panel welding, wiring harnesses, and fresh paint. Never work under a car supported only by a hydraulic jack—always use rated jack stands on level ground and ventilate solvents thoroughly.",
     "firstTenMinutes": [
@@ -47846,7 +47881,8 @@
     "tags": [
       "wood",
       "sculpture",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Transform felled timber logs into expressive wildlife sculptures, benches, and totems using fast blocking cuts and narrow-tip carving bars. Mandatory safety gear: chainsaw chaps, helmet with mesh visor, eye/ear protection, dust mask, and strict kickback discipline.",
     "firstTenMinutes": [
@@ -48051,7 +48087,8 @@
     "tags": [
       "mechanical",
       "restoration",
-      "precision"
+      "precision",
+      "safety"
     ],
     "summary": "Clean, bush, oil, and regulate mechanical wall, mantel, and alarm clocks so centuries-old brass gear trains tick accurately again. SAFETY: stored energy in wound mainsprings can injure hands sharply—always use a proper let-down key or clamp to unwind tension safely before disassembly.",
     "firstTenMinutes": [
@@ -48139,7 +48176,8 @@
     "tags": [
       "fabrication",
       "design",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Design 2D vector files in Inkscape or LightBurn and cut precision boxes, coasters, inlays, and engraved gifts on a local makerspace or library laser cutter. Never cut PVC/vinyl (toxic chlorine gas!), never leave a laser unattended, and always run proper exhaust ventilation and eye protection.",
     "firstTenMinutes": [
@@ -48246,7 +48284,8 @@
     "tags": [
       "metal",
       "wood",
-      "fabrication"
+      "fabrication",
+      "safety"
     ],
     "summary": "Pair CAD/CAM toolpaths with a desktop or gantry CNC router to mill crisp wooden trays, carved signs, and repeatable aluminum or plywood parts. Always wear eye, ear, and dust protection, double-check clamps clear the toolpath, and keep hands and loose sleeves clear of the spinning spindle.",
     "firstTenMinutes": [
@@ -48456,7 +48495,8 @@
       "electronics",
       "engineering",
       "competitive",
-      "rc"
+      "rc",
+      "safety"
     ],
     "summary": "Build tough 150 g (fairyweight) or 454 g (antweight) radio-controlled robots that push, flip, or spar inside a polycarbonate box. SAFETY: NEVER spin up kinetic weapons outside an enclosed rated arena, keep a physical safety lock/power link, and follow LiPo battery charging safety.",
     "firstTenMinutes": [
@@ -48568,7 +48608,8 @@
     "skillCeiling": "deep",
     "tags": [
       "metal",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Shape soft sheet copper into textured bowls, bookmarks, cuffs, and vessel trays using wooden stumps, ball-peen hammers, and periodic torch annealing. Wear eye and ear protection, handle hot metal with tongs, and ventilate around flux or pickling baths.",
     "firstTenMinutes": [
@@ -48748,7 +48789,8 @@
     "tags": [
       "acrobatics",
       "photography",
-      "aviation"
+      "aviation",
+      "safety"
     ],
     "summary": "Pilot GPS-stabilized camera quadcopters to frame sweeping coastlines, architecture, and golden-hour landscapes from above. SAFETY: check local aviation registration/airspace maps (avoid airports and crowds), maintain visual line of sight (VLOS), and store/charge LiPo batteries safely.",
     "firstTenMinutes": [
@@ -48874,7 +48916,8 @@
     "tags": [
       "cycling",
       "electronics",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Convert a sturdy donor bicycle into a custom electric commuter using a hub or mid-drive motor kit, controller, and lithium battery pack. SAFETY: always buy UL-certified packs with proper BMS protection, install torque arms, verify upgraded brake pads, and follow local power/speed limits.",
     "firstTenMinutes": [
@@ -48972,7 +49015,8 @@
     "tags": [
       "aviation",
       "motorsport",
-      "acrobatics"
+      "acrobatics",
+      "safety"
     ],
     "summary": "Fly tiny ducted 'whoops' indoors or fast freestyle quads outdoors wearing live-video goggles in full manual acro mode. SAFETY: props off during bench work, charge/store LiPo batteries carefully in fire-safe bags, use a visual spotter when wearing goggles, and follow local radio/aviation rules.",
     "firstTenMinutes": [
@@ -49094,7 +49138,8 @@
       "wood",
       "restoration",
       "upcycling",
-      "home"
+      "home",
+      "safety"
     ],
     "summary": "Rescue solid-wood chairs, dressers, and coffee tables from charity shops by tightening loose joints, cleaning grimy finishes, and rubbing on warm oils or shellac. Always test pre-1978 painted pieces for lead, sand with a dust mask, and ventilate around strippers and finishes.",
     "firstTenMinutes": [
@@ -49182,7 +49227,8 @@
       "motorsport",
       "fabrication",
       "automotive",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Build or refurbish a small gas or electric go-kart, balancing steering geometry, chain tension, braking, and chassis welds. SAFETY: always install chain guards, test brakes before high-speed runs, wear a helmet/gloves when driving, and use eye/ear protection during grinding or welding.",
     "firstTenMinutes": [
@@ -49792,7 +49838,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "metal",
-      "precision"
+      "precision",
+      "safety"
     ],
     "summary": "Cut concentric bushings, threaded knobs, and precision metal fixtures on a mini-lathe or milling machine down to hundredths of a millimeter. SAFETY: always wear impact-rated safety glasses, NEVER wear gloves or loose sleeves near rotating chucks, and never let go of the chuck key while it is in the chuck.",
     "firstTenMinutes": [
@@ -49893,7 +49940,8 @@
     "tags": [
       "electronics",
       "seasonal",
-      "audio"
+      "audio",
+      "safety"
     ],
     "summary": "Wire individually addressable RGB pixel strings (WS2811/WS2812) to controllers like WLED or xLights to run dazzling window matrices, roofline chases, and music-synced holiday displays. SAFETY: use GFCI outdoor outlets, weatherproof enclosures, proper wire gauges, and inline DC fuses on every power-injection run.",
     "firstTenMinutes": [
@@ -50268,7 +50316,8 @@
     "tags": [
       "metal",
       "wood",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Shape practical kitchen or camping blades via stock removal (hacksaw, filing jig, and sandpaper) before heat-treating, tempering, and fitting hardwood handles. SAFETY: wear a proper particulate respirator for metal and handle dust (some woods are toxic!), eye/ear protection, and keep quench oil safe from open flame.",
     "firstTenMinutes": [
@@ -50868,7 +50917,8 @@
     "tags": [
       "metal",
       "sculpture",
-      "survival"
+      "survival",
+      "safety"
     ],
     "summary": "Melt scrap aluminum, bronze, or low-temp pewter and pour it into packed sand or lost-PLA molds to create solid ingots, figurines, and hardware parts. SAFETY: preheat ALL molds, ingots, and tools bone-dry (trapped moisture causes explosive steam blowouts!), wear leather apron, face shield, welding gloves, and natural fibers, and pour outdoors over dry sand/concrete—never wet pavement.",
     "firstTenMinutes": [
@@ -50968,7 +51018,8 @@
       "metal",
       "mechanical",
       "automotive",
-      "precision"
+      "precision",
+      "safety"
     ],
     "summary": "Transform blueprints and solid brass/aluminum bar stock into miniature running wobbler steam engines, Stirling heat engines, or live-steam locomotives. Combines lathe work, silver soldering, and fit tolerances. SAFETY: follow strict rotating-machinery discipline (no gloves/loose sleeves) and hydro-test any pressurized steam boiler well above working pressure before steaming.",
     "firstTenMinutes": [
@@ -51176,7 +51227,8 @@
     "skillCeiling": "deep",
     "tags": [
       "space",
-      "science"
+      "science",
+      "safety"
     ],
     "summary": "Assemble lightweight cardboard-and-balsa rockets powered by certified commercial solid-propellant motors, calculate stability and apogee, and recover them safely on parachutes or streamers. SAFETY: strictly follow the NAR/local Model Rocketry Safety Code—wide open field clear of power lines/trees, dry grass check, water/extinguisher handy, and NEVER manufacture homemade rocket motors.",
     "firstTenMinutes": [
@@ -51505,7 +51557,8 @@
       "automotive",
       "mechanical",
       "repair",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Save hundreds in shop labor—and understand every bolt beneath you—by doing your own oil changes, chain tensioning, brake pads, air filters, and fork seals. SAFETY: stabilize the bike securely on a rated center/paddock stand and torque critical axle, brake, and pinch bolts to exact factory specs.",
     "firstTenMinutes": [
@@ -51837,7 +51890,8 @@
     "tags": [
       "gaming",
       "restoration",
-      "electronics"
+      "electronics",
+      "safety"
     ],
     "summary": "Unlike simply playing pinball, restoration brings battered electromechanical (EM) or solid-state arcade cabinets back to crisp playing condition—rebuilding flipper coils, replacing brittle rubber rings, waxing playfields, and recapping boards. SAFETY: ALWAYS unplug the machine AND safely discharge high-voltage filter capacitors/displays before touching power or score-display boards; live mains voltage exists inside the switch box even when switched off.",
     "firstTenMinutes": [
@@ -52261,7 +52315,8 @@
     "tags": [
       "rc",
       "aviation",
-      "precision"
+      "precision",
+      "safety"
     ],
     "summary": "Pilot micro or collective-pitch radio-controlled helicopters—widely considered the most demanding and rewarding RC stick skill—progressing from tail-in hovering to smooth forward circuits and inverted flight. SAFETY: spinning rotor blades can cause serious cuts; start in a simulator, use a throttle-hold switch religiously, maintain wide clearance, and follow LiPo battery safety.",
     "firstTenMinutes": [
@@ -52381,7 +52436,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "aviation",
-      "rc"
+      "rc",
+      "safety"
     ],
     "summary": "Pilot fixed-wing foam trainers, soaring thermal gliders, or DIY dollar-tree foamboard planes from open fields. Start completely free with RC flight simulators and local club 'buddy-box' trainer days. SAFETY: obey local aviation rules/height ceilings, keep wide clear of spectators and trees, and store/charge LiPo packs safely.",
     "firstTenMinutes": [
@@ -52927,7 +52983,8 @@
     "tags": [
       "wood",
       "gardening",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Learn real residential carpentry—foundation leveling, stud framing, sheathing, flashing, and roofing—at approachable backyard scale. Start plans and basic framing tools affordably (lumber/roofing materials add to the total budget). Always wear eye, ear, and dust protection and practice safe ladder stability.",
     "firstTenMinutes": [
@@ -53001,7 +53058,7 @@
     "name": "Ship in a Bottle",
     "tagline": "Raise miniature rigged sailing ships inside glass bottles",
     "domain": "Making, Fixing & Craft",
-    "subdomain": "Wood, Metal, Stone & Jewellery",
+    "subdomain": "Models & Miniatures",
     "icon": "anchor",
     "setting": "indoors",
     "social": "solo",
@@ -53223,7 +53280,8 @@
       "automotive",
       "repair",
       "practical",
-      "mechanical"
+      "mechanical",
+      "safety"
     ],
     "summary": "Rescue 'broken' free curbside lawnmowers, snowblowers, and trimmers using the four-pillar checklist: fuel, air, spark, and compression. Most dead small engines simply need stale gas drained and a clean carburetor jet. SAFETY: ALWAYS pull off the spark plug boot before tipping or touching blades, and ventilate fuel/exhaust fumes strictly outdoors.",
     "firstTenMinutes": [
@@ -53318,7 +53376,8 @@
     "tags": [
       "sustainability",
       "electronics",
-      "survival"
+      "survival",
+      "safety"
     ],
     "summary": "Build practical low-voltage off-grid setups: a portable USB/12 V solar generator box, shed LED lighting, garden sensor stations, or balcony trickle-chargers. SAFETY: always size DC wire gauge properly for current, put inline DC fuses close to the battery positive terminal, connect the battery to the MPPT/charge controller BEFORE connecting panels, and avoid risky DIY grid-tied AC wiring.",
     "firstTenMinutes": [
@@ -53407,7 +53466,8 @@
     "tags": [
       "wood",
       "sculpture",
-      "mindful"
+      "mindful",
+      "safety"
     ],
     "summary": "Carve ergonomic eating and cooking spoons straight from fresh green birch, cherry, or fruitwood logs using just a sloyd knife and a curved hook knife. Fresh green wood slices like stiff butter—calm, portable, and soothing. Wear a cut-resistant glove on your holding hand and learn safe thumb-push grips.",
     "firstTenMinutes": [
@@ -53700,7 +53760,8 @@
     "tags": [
       "wood",
       "light",
-      "traditional"
+      "traditional",
+      "safety"
     ],
     "summary": "Shape heavy structural beams using crisp hand-cut mortise-and-tenon joints pinned exclusively with oak pegs—no metal brackets—to raise pergolas, pavilions, sawhorses, and garden frames. SAFETY: heavy timbers require two-person lifts/rigging discipline, razor-sharp chisels demand careful body positioning, and steel-toe boots plus eye/ear PPE are essential.",
     "firstTenMinutes": [
@@ -53898,7 +53959,8 @@
       "vintage",
       "gardening",
       "mechanical",
-      "restoration"
+      "restoration",
+      "safety"
     ],
     "summary": "Keep classic diesel or petrol farm tractors chugging—tracing simple mechanical fuel systems, freeing stuck linkages, rewiring lights, and painting sheet-metal hoods. You can start affordably with workshop manuals, penetrating oil, and grease/cleaning on a family or club tractor (full parts/paint budgets scale much higher). SAFETY: chock wheels, use heavy-duty rated jacking/cribbing blocks, disconnect batteries before wiring work, and respect spinning PTO shafts.",
     "firstTenMinutes": [
@@ -53997,7 +54059,8 @@
     "tags": [
       "wood",
       "plants",
-      "architecture"
+      "architecture",
+      "safety"
     ],
     "summary": "Build elevated wooden decks, lofts, or backyard forts suspended safely between healthy mature trees using arborist-approved Treehouse Attachment Bolts (TABs) paired with sliding brackets so trees sway and grow without girdling. SAFETY: check local building permits, assess tree health with a certified arborist, calculate structural loads, and use proper fall-protection harnesses whenever working off the ground.",
     "firstTenMinutes": [
@@ -54193,7 +54256,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "metal",
-      "fabrication"
+      "fabrication",
+      "safety"
     ],
     "summary": "Join steel tubing and plate using flux-core, MIG, stick, or TIG welding to build workshop benches, plant stands, brackets, and sculptural gates. SAFETY: NEVER weld without a rated auto-darkening helmet (UV causes severe arc-eye burns), leather gloves/jacket, cotton clothes, fire-free concrete zone, and strong fume ventilation—and NEVER weld galvanized zinc-coated steel without professional respiratory extraction.",
     "firstTenMinutes": [
@@ -54302,7 +54366,8 @@
     "tags": [
       "metal",
       "wood",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Mount spinning wooden blanks on a lathe and peel glowing ribbons of shavings into pens, wooden mallets, candle holders, and live-edge bowls. SAFETY: wear a full impact-rated face shield (over safety glasses!), a fine wood-dust respirator, NO gloves/loose sleeves/rings/hair near the spinning chuck, and always spin the blank by hand first to check tool-rest clearance.",
     "firstTenMinutes": [
@@ -54414,7 +54479,8 @@
     "dailyLife": true,
     "tags": [
       "wood",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Unlike pocket-knife wood whittling, full woodworking builds sturdy tables, bookshelves, cutting boards, and heirloom boxes using hand planes, saws, chisels, clamps, and clean joinery (rabbets, mortise-and-tenons, dovetails). SAFETY: always wear eye and ear protection plus a fine dust mask/extraction, use push sticks and blade guards on saws, and never wear gloves near rotating blades.",
     "firstTenMinutes": [
@@ -55383,7 +55449,8 @@
       "insects",
       "gardening",
       "animals",
-      "sustainability"
+      "sustainability",
+      "safety"
     ],
     "summary": "Manage honeybee hives across the seasons — reading brood frames, monitoring varroa mites, preventing swarms, and harvesting surplus honey. Safety & legal: join a local association first, wear a ventilated suit and veil, know your sting-allergy status (carry an EpiPen if prescribed), check municipal hive placement rules, and register hives where required.",
     "firstTenMinutes": [
@@ -55829,7 +55896,8 @@
     "dailyLife": true,
     "tags": [
       "wood",
-      "survival"
+      "survival",
+      "safety"
     ],
     "summary": "Develop calm, resourceful field skills: pitching tarps with tautline knots, carving tent pegs, safe fire-lighting with a ferro rod, identifying tinder trees, and reading weather. Ethics & safety: always get landowner permission, obey fire bans, follow Leave No Trace (no cutting live trees), and respect sharp-knife/axe blood-circle safety.",
     "firstTenMinutes": [
@@ -56281,7 +56349,8 @@
     "dailyLife": true,
     "tags": [
       "nature",
-      "relaxing"
+      "relaxing",
+      "safety"
     ],
     "summary": "Unplug for a night or weekend at a campsite or woodland pitch — cooking outdoors, watching stars, and waking to birdsong. Follow Leave No Trace, check fire-ban alerts, never burn stoves inside a closed tent (carbon monoxide hazard!), and secure food from wildlife.",
     "firstTenMinutes": [
@@ -57134,7 +57203,7 @@
     "name": "Dog Agility",
     "tagline": "Guide your dog over jumps, tunnels, and weave poles at speed",
     "domain": "Physical & Dexterity",
-    "subdomain": "Skill Toys & Circus",
+    "subdomain": "Fitness & Movement",
     "icon": "zap",
     "setting": "outdoors",
     "social": "group",
@@ -57749,7 +57818,8 @@
     "tags": [
       "running",
       "hiking",
-      "mountains"
+      "mountains",
+      "safety"
     ],
     "summary": "Blend ultralight backpacking with steady trail running to link huge alpine loops or ridge traverses in half the usual time. Safety: ultralight means lighter margins — carry a real emergency layer/bivy, offline GPS tracks, share your itinerary, and check exposed mountain forecasts closely.",
     "firstTenMinutes": [
@@ -58190,7 +58260,8 @@
     "tags": [
       "fishing",
       "water",
-      "nature"
+      "nature",
+      "safety"
     ],
     "summary": "Instead of casting a heavy lure, fly fishing uses the weight of a coated line to unfurl tiny feather-and-fur flies mimicking hatching insects on moving streams and stillwaters. Wear eye protection when casting, pinch barbs flat, keep trout wet during gentle releases, and check local river permits and wading-safety flow levels.",
     "firstTenMinutes": [
@@ -58316,7 +58387,8 @@
       "nature",
       "cooking",
       "botany",
-      "seasonal"
+      "seasonal",
+      "safety"
     ],
     "summary": "Building on look-only plant ID, practical foraging gathers easy seasonal wild edibles like blackberries, elderflowers, wild garlic, and hazelnuts to turn into syrups, pestos, and teas. CRITICAL SAFETY: NEVER eat anything unless you are 100% certain of its exact ID and checked deadly lookalikes (e.g., hemlock/lords-and-ladies). Take only a tiny sustainable fraction, avoid polluted roadsides, and obey local land-access laws.",
     "firstTenMinutes": [
@@ -58525,7 +58597,8 @@
     "tags": [
       "survival",
       "sustainability",
-      "cooking"
+      "cooking",
+      "safety"
     ],
     "summary": "Learn wildlife ecology, scent/wind reading, ethical shot placement, and nose-to-tail butchery through licensed conservation-based hunting. Safety & legal: complete official hunter-education safety courses, hold valid licenses/tags and explicit landowner permission, treat every firearm/bow as loaded, verify target and safe backstop, and wear high-visibility hunter orange as required.",
     "firstTenMinutes": [
@@ -59375,7 +59448,8 @@
       "pets",
       "animals",
       "nature",
-      "observation"
+      "observation",
+      "safety"
     ],
     "summary": "Field observation of amphibians and reptiles — checking sunlit stone walls for basking lizards, listening to pond choruses on mild rainy spring nights, and gently peeking beneath cover boards. Safety & ethics: NEVER handle venomous snakes or disturb hibernacula, always leave rocks/logs exactly as found, clean boots between ponds (prevents chytrid fungus!), and follow wildlife-protection laws.",
     "firstTenMinutes": [
@@ -59594,7 +59668,8 @@
       "practical",
       "cooking",
       "diy",
-      "sustainability"
+      "sustainability",
+      "safety"
     ],
     "summary": "You don't need 5 acres to start homesteading — begin right where you live by baking bread, canning/fermenting harvests, mending clothes, composting, growing greens, or harvesting rainwater. Safety: always wear proper eye/ear/glove PPE when running saws, axes, or yard equipment, and follow tested recipes for safe water-bath/pressure canning.",
     "firstTenMinutes": [
@@ -59865,7 +59940,8 @@
     "tags": [
       "fishing",
       "winter",
-      "water"
+      "water",
+      "safety"
     ],
     "summary": "Head onto safely frozen northern lakes with a short stubby jigging rod, hand auger, and warm insulated boots to target perch, walleye, and trout. CRITICAL SAFETY: never go alone, carry neck-worn ice picks/claws, verify at least 10cm (4 in) of clear solid blue ice with local reports, avoid moving currents/springs/docks, and dress for windchill.",
     "firstTenMinutes": [
@@ -60260,7 +60336,8 @@
     "tags": [
       "gardening",
       "repair",
-      "practical"
+      "practical",
+      "safety"
     ],
     "summary": "Build a healthy, drought-tolerant turf — or clover-mixed eco-lawn — through high-cut mowing, sharp blades, deep infrequent watering, and simple spring/autumn aeration. Safety: always wear eye and ear protection when mowing or edging, and keep blades clear only with power completely disconnected.",
     "firstTenMinutes": [
@@ -60902,7 +60979,8 @@
     "tags": [
       "travel",
       "adventure",
-      "mechanical"
+      "mechanical",
+      "safety"
     ],
     "summary": "Long-distance two-wheeled travel along quiet regional twisties, alpine passes, and coastal highways — combining machine prep, minimalist luggage, and full sensory immersion in weather and terrain. Safety: hold proper motorcycle licensing, always wear full armored gear (helmet, jacket, gloves, boots — ATGATT), watch fatigue windows, and leave huge margins on blind corners and gravel.",
     "firstTenMinutes": [
@@ -61088,7 +61166,8 @@
     "tags": [
       "nature",
       "botany",
-      "science"
+      "science",
+      "safety"
     ],
     "summary": "Dedicated field mycology — far deeper than casual photo apps: documenting gill attachment, ring/volva anatomy, host tree species, bruising reactions, smell, and overnight spore prints. CRITICAL SAFETY: treat this strictly as look-and-learn science until trained by an expert — NEVER consume any wild mushroom without 100% absolute certainty across multiple verified traits (deadly Amanita/Galerina lookalikes kill).",
     "firstTenMinutes": [
@@ -61520,7 +61599,8 @@
       "travel",
       "camping",
       "automotive",
-      "adventure"
+      "adventure",
+      "safety"
     ],
     "summary": "Travel slowly along legal unpaved tracks, forest roads, and remote landscapes relying on your own vehicle for camp, water, cooking, and navigation. Ethics & safety: stay strictly on legal public tracks (Tread Lightly!), never drive solo into deep mud/water crossings without recovery training, carry offline maps, extra water, and tire repair gear.",
     "firstTenMinutes": [
@@ -61635,7 +61715,8 @@
       "hiking",
       "mountains",
       "logging",
-      "competitive"
+      "competitive",
+      "safety"
     ],
     "summary": "Add playful structure to hillwalking by ticking off regional summit lists — whether county high points, Munros, Wainwrights, or local hilltops. Mountain safety: summit ego causes accidents; check wind/visibility forecasts, carry compass + map + emergency bivy, turn around early if conditions deteriorate, and share your return time.",
     "firstTenMinutes": [
@@ -62138,7 +62219,8 @@
       "water",
       "animals",
       "gardening",
-      "nature"
+      "nature",
+      "safety"
     ],
     "summary": "Build even a tiny sunken tub mini-pond or lined garden pond stocked with oxygenators, marginals, and water lilies — drawing dragonflies, frogs, and bathing birds almost overnight. Safety: always include a gentle pebble ramp so hedgehogs and frogs can climb out, use child-safe fencing/grids near toddlers, and keep wild ponds fish-free if you want amphibians to thrive.",
     "firstTenMinutes": [
@@ -62758,7 +62840,8 @@
     "tags": [
       "fishing",
       "coast",
-      "water"
+      "water",
+      "safety"
     ],
     "summary": "Target mackerel, bass, flatfish, or pollock from breezy public piers, breakwaters, and beaches — reading incoming tides and baitfish swirls. Safety & rules: check local size/bag limits and permits, stay well clear of breaking swell on slippery rocks (wear grippy shoes & PFD on rough ledges), watch overhead behind you before casting, and rinse gear in fresh water after every trip.",
     "firstTenMinutes": [
@@ -62959,7 +63042,8 @@
       "water",
       "swimming",
       "animals",
-      "coast"
+      "coast",
+      "safety"
     ],
     "summary": "Peek straight into clear coastal coves, seagrass meadows, and coral reefs with zero scuba tank — drifting silently above wrasse, crabs, starfish, and swaying kelp. Safety & reef ethics: ALWAYS snorkel with a buddy, check swell/currents/boat traffic (use a bright surface tow-buoy!), never touch or stand on coral/wildlife, and use reef-safe sunscreen or a rash guard.",
     "firstTenMinutes": [
@@ -63825,7 +63909,8 @@
       "photography",
       "history",
       "architecture",
-      "exploration"
+      "exploration",
+      "safety"
     ],
     "summary": "Document overlooked civic infrastructure, historic tunnels, disused railway viaducts, and heritage sites through atmospheric photography and local archival research. CRITICAL LEGAL & SAFETY: ALWAYS seek official access/open-door heritage days (never break in or trespass!), never go alone, avoid disturbed asbestos altogether (a fit-tested P100/FFP3 respirator reduces mold/dust exposure but does not protect against oxygen deficiency or toxic gases in confined tunnels/bunkers), watch weak floors/sharps/missing railings, tell someone your exact location, and 'take nothing but photos, leave nothing but footprints'.",
     "firstTenMinutes": [
@@ -63925,7 +64010,8 @@
       "travel",
       "camping",
       "diy",
-      "minimalism"
+      "minimalism",
+      "safety"
     ],
     "summary": "Convert a modest panel van, estate car, or MPV into a comfortable micro-camper for weekend escapes and slow regional travel — combining smart woodworking, 12V electrics, and minimalist living. Safety & etiquette: ALWAYS install a battery-powered carbon monoxide alarm + ventilation roof vent when sleeping inside, follow local overnight parking/Leave No Trace rules, and keep vehicle gross weight safely legal.",
     "firstTenMinutes": [
@@ -64122,7 +64208,7 @@
     "name": "Volcano Watching",
     "tagline": "Track eruptions, lava domes, and volcanic geology from safe views",
     "domain": "Outdoors & Nature",
-    "subdomain": "Sky & Weather",
+    "subdomain": "Wildlife & Nature Watching",
     "icon": "flame",
     "setting": "hybrid",
     "social": "either",
@@ -64138,7 +64224,8 @@
       "geology",
       "travel",
       "science",
-      "observation"
+      "observation",
+      "safety"
     ],
     "summary": "Explore both dormant volcanic landscapes (basalt columns, craters, cinder cones) and active eruptions via official observatories, live seismic webcams, and licensed viewpoints. CRITICAL SAFETY: ALWAYS obey official exclusion zones and ranger closures, check toxic gas (SO₂/CO₂) wind forecasts, carry goggles/mask for unexpected ashfall, wear stout boots on jagged lava rock, and never approach unstable lava shelves or glowing vents.",
     "firstTenMinutes": [
@@ -64343,7 +64430,8 @@
       "hiking",
       "nature",
       "photography",
-      "exploration"
+      "exploration",
+      "safety"
     ],
     "summary": "Follow contour lines and post-rain stream maps to discover tucked-away ravines, terraced limestone falls, and roaring canyon plunges — collecting personal photos and seasonal flow notes. Safety: wet moss rocks are brutally slippery, NEVER climb behind or stand at the lip of drops, check upstream rain for flash-flood risks, and stay on safe viewpoints.",
     "firstTenMinutes": [
@@ -65071,7 +65159,8 @@
       "painting",
       "colour",
       "craft",
-      "miniatures"
+      "miniatures",
+      "safety"
     ],
     "summary": "Spray atomized paint through a tiny nozzle for seamless fades, crisp stencil work, and silky base coats on art panels, models, and helmets. SAFETY: always spray with a fitted particulate/VOC respirator (even water-based acrylics create respirable mist) and good exhaust ventilation or a filtered spray booth.",
     "firstTenMinutes": [
@@ -65793,7 +65882,8 @@
     "tags": [
       "photography",
       "analog",
-      "film"
+      "film",
+      "safety"
     ],
     "summary": "Enlarge black-and-white film negatives onto light-sensitive paper under an amber safelight, dodging and burning shadows by hand as the image blooms in developer. SAFETY: wear nitrile gloves and eye protection, always use tongs between trays, maintain steady room ventilation against chemical fumes, never mix acids carelessly, and dispose of exhausted fixer properly via local hazardous-waste drop-offs (never dump concentrated silver-heavy fixer down drains).",
     "firstTenMinutes": [
@@ -66220,7 +66310,8 @@
       "painting",
       "craft",
       "tactile",
-      "mixed-media"
+      "mixed-media",
+      "safety"
     ],
     "summary": "Paint with molten beeswax, damar resin, and pigment onto rigid wood panels, fusing each translucent layer with a heat gun for luminous depth you can carve, scrape, or embed paper into. SAFETY: always use strong cross-ventilation (never overheat wax past ~93°C/200°F or damar fumes turn hazardous), keep an electric griddle thermometer handy, never melt wax over an open flame, and keep a Class B/ABC fire extinguisher nearby.",
     "firstTenMinutes": [
@@ -66333,7 +66424,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "printmaking",
-      "metal"
+      "metal",
+      "safety"
     ],
     "summary": "Draw into a waxy ground on metal plates (or scratch directly into acrylic for acid-free drypoint), bite lines into grooves, wipe ink deep into the channels, and pull crisp embossed prints through a heavy roller press. SAFETY: traditional acid/mordant baths require nitrile gloves, splash goggles, and active ventilation—or use community printshops and safer ferric chloride / acid-free drypoint.",
     "firstTenMinutes": [
@@ -67350,7 +67442,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "street-art",
-      "typography"
+      "typography",
+      "safety"
     ],
     "summary": "Study expressive letter structure, bar weight, shadows, and clean spray-can control in blackbooks first, then paint exclusively on legal open-access walls, private boards, or commissioned spaces. SAFETY: always wear a certified organic-vapor (VOC) respirator, nitrile gloves, and eye protection—spray paint fumes and mist are hazardous even outdoors—and respect legal-wall etiquette.",
     "firstTenMinutes": [
@@ -67643,7 +67736,8 @@
     "tags": [
       "winter",
       "sculpture",
-      "nature"
+      "nature",
+      "safety"
     ],
     "summary": "Transform crystal-clear directional-frozen ice blocks into shimmering bowls, geometric lanterns, or stylized creatures using flat chisels and hand saws. SAFETY: wear non-slip insulated waterproof boots, cut-resistant insulated gloves, and safety glasses against flying ice shards—never rush with chainsaws without formal training.",
     "firstTenMinutes": [
@@ -68508,7 +68602,7 @@
     "name": "Makeup Artistry",
     "tagline": "Sculpt light, colour, and editorial looks on skin",
     "domain": "Visual, Audio & Expression",
-    "subdomain": "Performance",
+    "subdomain": "Art & Design",
     "icon": "sparkles",
     "setting": "indoors",
     "social": "solo",
@@ -69264,7 +69358,8 @@
       "painting",
       "visual",
       "drinks",
-      "colour"
+      "colour",
+      "safety"
     ],
     "summary": "Unrivalled pigment depth and slow open drying time let you push, soften, and model lifelike transitions across multiple sittings. SAFETY: ALWAYS ventilate well if using solvents (turpentine/mineral spirits)—or skip solvents entirely by using walnut/linseed oil and soap cleanup—and lay oily linseed/solvent rags flat outdoors to dry completely or seal them inside a metal safety can filled with water (bunched oily rags can SPONTANEOUSLY COMBUST!).",
     "firstTenMinutes": [
@@ -69736,7 +69831,7 @@
     "name": "Personal Style",
     "tagline": "Build a cohesive, expressive wardrobe with intention",
     "domain": "Visual, Audio & Expression",
-    "subdomain": "Performance",
+    "subdomain": "Art & Design",
     "icon": "shirt",
     "setting": "indoors",
     "social": "solo",
@@ -72087,7 +72182,8 @@
       "street-art",
       "painting",
       "sculpture",
-      "community"
+      "community",
+      "safety"
     ],
     "summary": "Transform blank interior accent walls, backyard fences, or legal community spaces with bold giant-scale graphics using exterior acrylic house paint, rollers, or spray cans. SAFETY: always obtain explicit property permission first, wear a certified VOC respirator when using spray paints or oil primers, and follow sturdy ladder safety.",
     "firstTenMinutes": [
@@ -73004,7 +73100,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "photography",
-      "analog"
+      "analog",
+      "safety"
     ],
     "summary": "Coat blackened aluminum or glass plates by hand with salted collodion, sensitize in a silver nitrate bath, expose while still wet inside a large-format bellows camera, and watch luminous silver ghosts emerge within minutes. SAFETY: HIGH CHEMICAL CAUTION — collodion ether is extremely flammable, silver nitrate is corrosive/permanently stains skin and eyes, and historical cyanide fixers are lethal! ALWAYS start in a certified mentor workshop, use heavy nitrile gloves, splash goggles, active ventilation, zero sparks/flames, and safer modern sodium thiosulfate fixer alternatives with proper hazardous-waste disposal.",
     "firstTenMinutes": [
@@ -73711,7 +73808,8 @@
       "acrobatics",
       "balance",
       "strength",
-      "movement"
+      "movement",
+      "safety"
     ],
     "summary": "Build explosive body control through floor tumbling, handstands, cartwheels, and beginner partner acro-balances. SAFETY: learn inverted skills and flips at a coached circus/gymnastics open gym with thick crash mats and spotters—never attempt uncontrolled inversions on hard home floors.",
     "firstTenMinutes": [
@@ -74089,7 +74187,7 @@
     "name": "Audio Drama",
     "tagline": "Write, voice, and sound-design scripted fiction podcasts",
     "domain": "Visual, Audio & Expression",
-    "subdomain": "Photo & Film",
+    "subdomain": "Performance",
     "icon": "mic",
     "setting": "hybrid",
     "social": "either",
@@ -75451,7 +75549,8 @@
       "dance",
       "music",
       "acrobatics",
-      "exploration"
+      "exploration",
+      "safety"
     ],
     "summary": "Born in the Bronx and now an Olympic sport, breaking weaves standing groove (toprock), fast crouched floor patterns (footwork), power moves, and dramatic balance holds (freezes). SAFETY: warm up wrists thoroughly, protect knees/elbows on concrete, and learn headspins/flips only with pads and coaching.",
     "firstTenMinutes": [
@@ -76379,7 +76478,7 @@
     "name": "Community Radio",
     "tagline": "Host music shows, interviews, and local stories on air",
     "domain": "Visual, Audio & Expression",
-    "subdomain": "Photo & Film",
+    "subdomain": "Performance",
     "icon": "radio",
     "setting": "indoors",
     "social": "either",
@@ -77545,7 +77644,8 @@
     "tags": [
       "skill-toy",
       "mindful",
-      "movement"
+      "movement",
+      "safety"
     ],
     "summary": "A hypnotic umbrella of prop spinning—poi, contact staff, rope dart, buugeng, and levitation wand—where physics, rhythm, and dance converge. SAFETY: practice with soft sock/practice props in open space first. If ever advancing to fire props later, perform strictly outdoors with cleared dry grass, the correct fire-prop fuel, fitted natural-fiber or flame-resistant clothing (avoid synthetics like polyester or nylon that melt onto skin), a dedicated sober spotter, and a fire blanket—never indoors.",
     "firstTenMinutes": [
@@ -78290,7 +78390,8 @@
       "history",
       "costume",
       "camping",
-      "community"
+      "community",
+      "safety"
     ],
     "summary": "Bring Roman, Viking, medieval, Regency, or Napoleonic eras alive through researched linen/wool clothing, open-fire cooking, crafts, and staged spectacles. SAFETY: strictly follow group marshaling rules, blunt-weapon checks, eye protection, and licensing if black-powder/archery units are involved.",
     "firstTenMinutes": [
@@ -80577,7 +80678,8 @@
       "fitness",
       "strength",
       "acrobatics",
-      "dance"
+      "dance",
+      "safety"
     ],
     "summary": "A fiercely empowering calisthenics-meets-dance discipline combining fluid floor choreography, spinning climbs, and jaw-dropping vertical strength holds. SAFETY: start at a studio with certified bolted poles, thick crash mats, and instructors—never trust unbraced DIY tension poles on hollow drywall ceilings, and never attempt inverted moves solo without a mat.",
     "firstTenMinutes": [
@@ -82636,7 +82738,8 @@
     "tags": [
       "balance",
       "cycling",
-      "acrobatics"
+      "acrobatics",
+      "safety"
     ],
     "summary": "A legendary 10-hour puzzle for your cerebellum: one wheel, zero handlebars, pure weight control. Almost everyone wobbles absurdly days 1–5—until one miraculous afternoon your brain clicks and you glide silently down the pavement smiling ear to ear. SAFETY: always wear a bike helmet and sturdy wrist guards outdoors.",
     "firstTenMinutes": [
@@ -85617,7 +85720,8 @@
       "fitness",
       "strength",
       "cardio",
-      "community"
+      "community",
+      "safety"
     ],
     "summary": "High-energy workouts of the day (WODs) combining bodyweight gymnastics, barbell lifts, kettlebells, and rowing—scaled to any starting level. Safety reminder: prioritize sound form over chasing the clock, scale loads and complex lifts honestly, and learn barbell movements under a qualified coach.",
     "firstTenMinutes": [
@@ -85711,7 +85815,8 @@
       "winter",
       "strategy",
       "team-sport",
-      "social"
+      "social",
+      "safety"
     ],
     "summary": "Slide 19 kg polished granite stones down a pebbled sheet of ice toward a concentric target while teammates sweep to control curl and distance. Equal parts chess match, balance drill, and famously welcoming social club sport. Safety reminder: never walk on an uncovered slider (always wear your gripper foot first onto the ice and cover the slider between deliveries), never step backwards or run on ice, and consider protective headgear if you are new or unsteady—backwards slips carry serious head-injury risk.",
     "firstTenMinutes": [
@@ -87798,7 +87903,8 @@
     "tags": [
       "winter",
       "balance",
-      "low-impact"
+      "low-impact",
+      "safety"
     ],
     "summary": "Gliding across indoor rinks year-round or seasonal outdoor loops on bladed boots—quietly great for ankle stability, core balance, and joyful flow. Even cheap public-skate drop-ins feel like a mini holiday. Safety reminder: on natural outdoor ice, only skate where local authorities confirm safe thickness (at least 4 inches / 10 cm of new, clear ice, doubled for white or snow ice).",
     "firstTenMinutes": [
@@ -89883,7 +89989,8 @@
       "strength",
       "endurance",
       "hiking",
-      "community"
+      "community",
+      "safety"
     ],
     "summary": "Off-road endurance events (Spartan, Tough Mudder, local OCR courses) weaving muddy trails with grip challenges, carries, low crawls, and climbing walls—built around helping strangers over the wall together. Safety reminder: train grip/landing control progressively, check deep-water and wall-landing zones, and dress for cold mud exposure.",
     "firstTenMinutes": [
@@ -90507,7 +90614,7 @@
     "name": "Parkour",
     "tagline": "Creative bodyweight movement flowing across urban obstacles",
     "domain": "Physical & Dexterity",
-    "subdomain": "Wheels, Water & Endurance",
+    "subdomain": "Fitness & Movement",
     "icon": "move",
     "setting": "outdoors",
     "social": "either",
@@ -91242,7 +91349,7 @@
     "name": "Rock Climbing",
     "tagline": "Roped vertical climbs blending trust, gear, and puzzle flow",
     "domain": "Physical & Dexterity",
-    "subdomain": "Wheels, Water & Endurance",
+    "subdomain": "Fitness & Movement",
     "icon": "mountain",
     "setting": "hybrid",
     "social": "group",
@@ -92820,7 +92927,8 @@
       "winter",
       "hiking",
       "nature",
-      "low-impact"
+      "low-impact",
+      "safety"
     ],
     "summary": "Strap lightweight traction decks under ordinary waterproof boots and hike peacefully across fresh snow—zero lessons needed. One of the easiest, cheapest ways to enjoy hushed winter forests and spot animal tracks. Safety reminder: dress in breathable layers, carry warm spares, check avalanche zones before climbing steep bowls, and tell someone your route.",
     "firstTenMinutes": [
@@ -93022,7 +93130,8 @@
       "racket-sport",
       "cardio",
       "fast",
-      "reflexes"
+      "reflexes",
+      "safety"
     ],
     "summary": "Fast, exhilarating indoor racket chess played inside a four-walled court—remarkable cardio in just 45 minutes regardless of rain or dark winters. Safety reminder: wear certified polycarbonate eye guards (especially starting out!), keep backswings compact near your partner, and call 'let' anytime a swing risks hitting your opponent.",
     "firstTenMinutes": [
@@ -94132,7 +94241,7 @@
     "name": "Trail Motorcycling",
     "tagline": "Quiet back-country dirt lanes and technical off-road balance",
     "domain": "Outdoors & Nature",
-    "subdomain": "Water, Snow & Mountain",
+    "subdomain": "Exploring & Places",
     "icon": "compass",
     "setting": "outdoors",
     "social": "group",
@@ -94547,7 +94656,8 @@
       "swimming",
       "cycling",
       "running",
-      "measurable"
+      "measurable",
+      "safety"
     ],
     "summary": "Sequentially swimming, cycling, and running—from super-approachable sprint/pool-based events (400 m / 15 km / 5 km) all the way up to Olympic and Ironman distances. Cross-training naturally lowers running injury risk while keeping every week varied.",
     "firstTenMinutes": [
