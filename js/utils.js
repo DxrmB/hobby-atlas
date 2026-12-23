@@ -228,7 +228,7 @@ const FOCUS_ATTRS = [
   "data-useful-area", "data-carry-tick", "data-useful-carry-more",
   "data-share", "data-drop-filter", "data-try-search",
   "data-quiz-mood", "data-mini-answer", "data-mini-go", "data-mini-all", "data-quiz-adopt", "data-quiz-copy-link", "data-quiz-reject-cancel", "data-open-interest",
-  "data-home-go", "data-home-time", "data-home-shuffle",
+  "data-home-go", "data-home-time", "data-home-shuffle", "data-home-all", "data-home-try",
   "data-bench-go", "data-share-list", "data-list-add", "data-list-add-all", "data-list-close",
 ];
 // Extra attributes that tell apart controls sharing the attribute above.
