@@ -176,12 +176,15 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 
 ## Planned features (not started)
 Chosen by Charlie, 22 Dec 2026.
-- **I already own this**: tick what you have (laptop, bike, sketchbook and so on) and see only hobbies with nothing to buy (strict). Gear lists are free text, so hobbies need tagging first.
-- **What you end up with**: filter by the result (something to wear, eat, display, give or sell, or a skill). Needs tagging.
 - **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once.
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`.
-- **On the go**: filter for hobbies you can do while out, such as on a bus, on a break or on a trip (reading, for example). Needs tagging.
 - **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. Needs pairs written per hobby.
+
+## Tag filters (23 Dec 2026)
+- **I already own this**, **What you end up with** and **On the go** are built (filter drawer, **Gear & Results**). Each hobby has `needs` (`null` if something must be bought, else lists of acceptable items from `data/own_items.json`, 27 items), `yields` and optionally `onTheGo`; `make validate` enforces them.
+- Counts: 323 hobbies can be covered by ticks (9 need nothing, 89 open with just a smartphone); results: 859 skill, 262 display, 213 give or sell, 79 eat or drink, 38 wear, 50 none; 58 on the go.
+- Rules used: any monthly cost means something to buy; ordinary clothes and everyday shoes count as owned, trainers, boots and household bits must be ticked; club-loaned kit needs no purchase; tasting and collecting do not count as something to eat or a skill.
+- Tagged in one pass from the starter gear and costs, so expect a few misjudgements; fix them as they are spotted.
 
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.

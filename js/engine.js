@@ -335,6 +335,11 @@ function maxSessionRankFromOpt(maxTime) {
 export const SIMILARITY_MIN_SCORE = 10;
 export const SIMILARITY_MAX_RESULTS = 24;
 
+// Strict: every requirement needs one ticked alternative. needs === null means something must be bought.
+export function canStartWithOwned(hobby, owned) {
+  return Array.isArray(hobby?.needs) && hobby.needs.every((alts) => alts.some((id) => owned.has(id)));
+}
+
 export function matchesSettingFilter(hobby, setting) {
   if (!setting || setting === "all") return true;
   if (setting === "indoors" || setting === "outdoors") {
@@ -730,6 +735,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
   const shortlistedSet = new Set(state.shortlisted || []);
   const activeSet = new Set(state.active || []);
   const triedSet = new Set(state.tried || []);
+  const ownedSet = new Set(state.owned || []);
   const filtered = [];
 
   for (const h of allHobbies) {
@@ -755,6 +761,9 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (["low", "moderate", "high"].includes(filters.cost) && h.cost !== filters.cost) continue;
 
     if (filters.dailyLife && !h.dailyLife) continue;
+    if (filters.yields && filters.yields !== "all" && !(h.yields || []).includes(filters.yields)) continue;
+    if (filters.onTheGo && !h.onTheGo) continue;
+    if (filters.owned && !canStartWithOwned(h, ownedSet)) continue;
     if (filters.location && filters.location !== "all" && !matchesLocationFilter(h, filters.location)) continue;
     if (filters.weather && filters.weather !== "all" && h.weather !== filters.weather) continue;
     if (filters.access === "no-car" && h.needsCar === true) continue;

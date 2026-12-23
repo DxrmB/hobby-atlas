@@ -376,6 +376,10 @@
   gap: 10px;
 }
 
+.own-items summary { cursor: pointer; }
+.own-items .pill-group { margin-top: 8px; }
+.own-items .chip { white-space: normal; text-align: left; max-width: 100%; }
+
 .filter-section-last {
   border-bottom: none;
   padding-bottom: 6px;

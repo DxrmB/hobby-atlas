@@ -13,12 +13,12 @@ import {
 } from "../js/utils.js";
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
-  createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup, MAX_RECENT_PICKS,
+  createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup, MAX_RECENT_PICKS, applyUrlToFilters, syncFiltersToUrl,
 } from "../js/state.js";
 import {
   scoreHobbyForQuiz, computeSimilarityMap, computeAffinityMap, filterAndSortHobbies,
   getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum, pickContextHobby,
-  SIMILARITY_MIN_SCORE, SIMILARITY_MAX_RESULTS, matchesSettingFilter, searchRelevance,
+  SIMILARITY_MIN_SCORE, SIMILARITY_MAX_RESULTS, matchesSettingFilter, searchRelevance, canStartWithOwned,
 } from "../js/engine.js";
 import {
   renderDetailDrawer,
@@ -722,7 +722,7 @@ test("local static HTTP server serves core app assets with HTTP 200", async () =
       "/index.html", "/manifest.json", "/sw.js",
       "/styles/tokens.css", "/styles/layout.css", "/styles/components.css",
       "/js/main.js", "/js/icons.js", "/js/location.js", "/js/views/catalog.js", "/js/views/bench.js", "/js/views/interests.js",
-      "/data/hobbies.json", "/data/interests.json",
+      "/data/hobbies.json", "/data/interests.json", "/data/own_items.json",
     ];
     for (const p of paths) {
       const r = await fetch(`http://127.0.0.1:${port}${p}`);
@@ -2109,4 +2109,63 @@ test("accent, ok and unfilled-star colours meet contrast on light and dark surfa
     assert.ok(ratio(token(light, "ok"), tint([21, 128, 61], 0.1, bg)) >= 4.5, `ok on ${name}`);
   }
   for (const block of [light, dark]) assert.ok(ratio(token(block, "star-off"), token(block, "surface")) >= 3);
+});
+
+test("needs, yields and on-the-go filters", () => {
+  const items = JSON.parse(fs.readFileSync(path.join(ROOT, "data/own_items.json"), "utf8"));
+  const itemIds = new Set(items.map((it) => it.id));
+  for (const h of hobbies) {
+    assert.ok(h.needs === null || h.needs.every((r) => r.length && r.every((id) => itemIds.has(id))), h.id);
+    if (h.needs) assert.equal(h.costBreakdown.monthlyEurMin, 0, h.id);
+  }
+
+  const run = (patch, owned = []) => filterAndSortHobbies(
+    hobbies, { ...createDefaultState(), owned }, { ...createDefaultFilters(), ...patch },
+  ).map((x) => x.hobby);
+
+  const nothing = run({ owned: true });
+  assert.ok(nothing.length > 0 && nothing.every((h) => h.needs.length === 0));
+  const withPhone = run({ owned: true }, ["smartphone"]);
+  assert.ok(withPhone.length > nothing.length);
+  assert.ok(withPhone.every((h) => h.needs.every((r) => r.includes("smartphone"))));
+  // Owning everything on the list still never covers a hobby that needs a purchase.
+  assert.ok(run({ owned: true }, [...itemIds]).every((h) => h.needs !== null));
+  const sketch = { id: "x", needs: [["sketchbook"], ["computer", "smartphone"]] };
+  assert.equal(canStartWithOwned(sketch, new Set(["sketchbook"])), false);
+  assert.equal(canStartWithOwned(sketch, new Set(["sketchbook", "smartphone"])), true);
+  assert.equal(canStartWithOwned({ needs: null }, itemIds), false);
+  assert.equal(canStartWithOwned({}, itemIds), false);
+
+  for (const result of ["wear", "eat", "display", "give", "skill"]) {
+    const got = run({ yields: result });
+    assert.ok(got.length > 0 && got.every((h) => h.yields.includes(result)), result);
+  }
+  const go = run({ onTheGo: true });
+  assert.ok(go.some((h) => h.id === "daily-reading") && go.every((h) => h.onTheGo === true));
+
+  assert.deepEqual(sanitizeState({ dismissed: [] }).owned, []);
+  assert.deepEqual(sanitizeState({ owned: ["bicycle", "bicycle", 4, "__proto__"] }).owned, ["bicycle"]);
+
+  const pills = { innerHTML: "" };
+  renderActiveFilterPills(pills, { ...createDefaultFilters(), yields: "eat", onTheGo: true, owned: true });
+  for (const key of ["yields", "onTheGo", "owned"]) assert.ok(pills.innerHTML.includes(`data-clear-filter="${key}"`), key);
+});
+
+test("result, on-the-go and owned filters sync with the URL", () => {
+  const original = globalThis.window;
+  let written = "";
+  globalThis.window = {
+    location: { protocol: "https:", pathname: "/", search: "?result=wear&go=1&own=1" },
+    history: { state: null, replaceState: (_s, _t, url) => { written = url; } },
+  };
+  try {
+    const filters = applyUrlToFilters(createDefaultFilters());
+    assert.deepEqual([filters.yields, filters.onTheGo, filters.owned], ["wear", true, true]);
+    syncFiltersToUrl(filters);
+    assert.equal(written, "/?result=wear&go=1&own=1");
+    window.location.search = "?result=nonsense";
+    assert.equal(applyUrlToFilters(createDefaultFilters()).yields, "all");
+  } finally {
+    globalThis.window = original;
+  }
 });

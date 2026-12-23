@@ -42,6 +42,7 @@ const STATUS_FILTER_LABELS = {
   dismissed: "Dismissed",
   "all-active": "All Active",
 };
+const YIELD_FILTER_LABELS = { wear: "to wear", eat: "to eat or drink", display: "to display", give: "to give or sell", skill: "a skill" };
 const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function renderActiveFilterPills(container, filters, allHobbies = []) {
@@ -51,6 +52,9 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.domain !== "all") pills.push({ key: "domain", label: filters.domain });
   if (filters.subdomain && filters.subdomain !== "all") pills.push({ key: "subdomain", label: filters.subdomain });
   if (filters.dailyLife) pills.push({ key: "dailyLife", label: DAILY_LIFE_LABEL });
+  if (filters.yields && filters.yields !== "all") pills.push({ key: "yields", label: `Result: ${YIELD_FILTER_LABELS[filters.yields] || filters.yields}` });
+  if (filters.onTheGo) pills.push({ key: "onTheGo", label: "On the go" });
+  if (filters.owned) pills.push({ key: "owned", label: "Nothing to buy" });
   if (filters.setting !== "all") pills.push({ key: "setting", label: SETTING_LABELS[filters.setting] || filters.setting });
   if (filters.cost !== "all") pills.push({ key: "cost", label: `Budget: ${COST_FILTER_LABELS[filters.cost] || filters.cost}` });
   if (filters.location && filters.location !== "all") {
@@ -75,6 +79,14 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
 
   container.innerHTML = pills.map(
     (p) => `<button class="chip active" data-clear-filter="${escapeHtml(p.key)}" title="Remove filter">${escapeHtml(p.label)} ✕</button>`
+  ).join("");
+}
+
+export function renderOwnItems(container, items, owned = []) {
+  if (!container) return;
+  const set = new Set(owned);
+  container.innerHTML = items.map(
+    (it) => `<button type="button" class="chip ${set.has(it.id) ? "active" : ""}" data-own-item="${escapeHtml(it.id)}" aria-pressed="${set.has(it.id)}">${escapeHtml(it.label)}</button>`
   ).join("");
 }
 

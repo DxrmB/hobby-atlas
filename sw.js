@@ -1,10 +1,10 @@
-const CACHE_NAME = "hobby-atlas-v65";
+const CACHE_NAME = "hobby-atlas-v66";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./styles/tokens.css", "./styles/layout.css", "./styles/components.css",
   "./js/main.js", "./js/utils.js", "./js/icons.js", "./js/location.js", "./js/state.js", "./js/engine.js",
   "./js/views/catalog.js", "./js/views/quiz.js", "./js/views/bench.js", "./js/views/interests.js",
-  "./data/hobbies.json", "./data/interests.json",
+  "./data/hobbies.json", "./data/own_items.json", "./data/interests.json",
 ];
 
 self.addEventListener("install", (event) => {

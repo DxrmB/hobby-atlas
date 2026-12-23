@@ -1,0 +1,110 @@
+[
+  {
+    "id": "computer",
+    "label": "Laptop or desktop computer"
+  },
+  {
+    "id": "smartphone",
+    "label": "Smartphone"
+  },
+  {
+    "id": "tablet",
+    "label": "Tablet"
+  },
+  {
+    "id": "headphones",
+    "label": "Headphones or earphones"
+  },
+  {
+    "id": "pen-paper",
+    "label": "Pen and paper or a notebook"
+  },
+  {
+    "id": "sketchbook",
+    "label": "Sketchbook and drawing pencils"
+  },
+  {
+    "id": "playing-cards",
+    "label": "Deck of playing cards"
+  },
+  {
+    "id": "dice",
+    "label": "Dice"
+  },
+  {
+    "id": "sewing-kit",
+    "label": "Needle and thread"
+  },
+  {
+    "id": "household",
+    "label": "Household bits (towel, scissors, jars, string)"
+  },
+  {
+    "id": "kitchen",
+    "label": "Basic kitchen (pots, pans, knives, oven, jars)"
+  },
+  {
+    "id": "kitchen-scale",
+    "label": "Digital kitchen scales"
+  },
+  {
+    "id": "hand-tools",
+    "label": "Screwdrivers and basic hand tools"
+  },
+  {
+    "id": "trainers",
+    "label": "Trainers or sneakers"
+  },
+  {
+    "id": "walking-boots",
+    "label": "Walking boots or trail shoes"
+  },
+  {
+    "id": "rain-jacket",
+    "label": "Rain jacket and warm layers"
+  },
+  {
+    "id": "backpack",
+    "label": "Backpack or daypack"
+  },
+  {
+    "id": "bicycle",
+    "label": "Bicycle and pump"
+  },
+  {
+    "id": "bike-helmet",
+    "label": "Cycle helmet"
+  },
+  {
+    "id": "car",
+    "label": "Car"
+  },
+  {
+    "id": "binoculars",
+    "label": "Binoculars"
+  },
+  {
+    "id": "printer",
+    "label": "Printer"
+  },
+  {
+    "id": "games-console",
+    "label": "Games console"
+  },
+  {
+    "id": "tv",
+    "label": "TV"
+  },
+  {
+    "id": "piano-keyboard",
+    "label": "Piano or MIDI keyboard"
+  },
+  {
+    "id": "guitar-ukulele",
+    "label": "Guitar or ukulele"
+  },
+  {
+    "id": "exercise-mat",
+    "label": "Exercise or yoga mat"
+  }
+]

@@ -144,6 +144,22 @@
               </div>
             </section>
 
+            <section class="filter-section">
+              <h3 class="filter-section-title">Gear &amp; Results</h3>
+              <div class="filter-group">
+                <label class="filter-label" for="filter-yields">What you end up with</label>
+                <select id="filter-yields"><option value="all">Anything</option><option value="wear">Something to wear</option><option value="eat">Something to eat or drink</option><option value="display">Something to display</option><option value="give">Something to give or sell</option><option value="skill">A skill</option></select>
+              </div>
+              <div class="pill-group">
+                <button type="button" class="chip chip-toggle" data-toggle-filter="onTheGo" aria-pressed="false" title="Doable while out: on a bus, on a break or on a trip">On the go</button>
+                <button type="button" class="chip chip-toggle" data-toggle-filter="owned" aria-pressed="false" title="Only hobbies with nothing to buy, going by what you tick below">Nothing to buy</button>
+              </div>
+              <details class="own-items">
+                <summary class="filter-label">I already own this <span id="own-count" class="tabular"></span></summary>
+                <div id="own-items" class="pill-group" role="group" aria-label="Things you already own"></div>
+              </details>
+            </section>
+
             <section class="filter-section filter-section-last">
               <h3 class="filter-section-title">Vibe &amp; Setting</h3>
               <div class="filter-grid-2">

@@ -11,6 +11,8 @@ DATA = ROOT / "data" / "hobbies.json"
 INTERESTS_DATA = ROOT / "data" / "interests.json"
 ALLOWED_TAGS_FILE = ROOT / "scripts" / "allowed_tags.json"
 ICONS_JS = ROOT / "js" / "icons.js"
+OWN_ITEMS_FILE = ROOT / "data" / "own_items.json"
+VALID_YIELDS = {"wear", "eat", "display", "give", "skill"}
 
 VALID_DOMAINS = {
     "Logic, Math & Computing",
@@ -111,6 +113,30 @@ def derive_cost_tier(s_min: int, s_max: int, m_min: int, m_max: int) -> str:
         return "moderate"
     return "high"
 
+def check_result_fields(h: dict, own_ids: set) -> list[str]:
+    """needs (nothing-to-buy filter), yields (end result) and onTheGo."""
+    errors = []
+    yields = h.get("yields")
+    if not isinstance(yields, list) or len(yields) != len(set(map(str, yields))) or not all(y in VALID_YIELDS for y in yields):
+        errors.append(f"yields must be a list of unique values from {sorted(VALID_YIELDS)} (got {yields!r})")
+    if "onTheGo" in h and h["onTheGo"] is not True:
+        errors.append("onTheGo must be true or omitted")
+    if "needs" not in h:
+        errors.append("missing needs (null if something has to be bought)")
+        return errors
+    needs = h["needs"]
+    if needs is None:
+        return errors
+    if not isinstance(needs, list) or not all(isinstance(r, list) and r and all(x in own_ids for x in r) for r in needs):
+        errors.append("needs must be null or a list of non-empty lists of ids from data/own_items.json")
+        return errors
+    cb = h.get("costBreakdown") or {}
+    if cb.get("monthlyEurMin"):
+        errors.append("needs must be null when there is an unavoidable monthly cost")
+    if not needs and cb.get("startupEurMin"):
+        errors.append("needs cannot be empty when there is a startup cost")
+    return errors
+
 def main():
     items = json.loads(DATA.read_text(encoding="utf-8"))
     allowed_tags = set()
@@ -128,6 +154,10 @@ def main():
     valid_icons = load_valid_icons()
     if ICONS_JS.exists() and not valid_icons:
         errors.append("Could not parse icon keys from js/icons.js")
+    own_items = json.loads(OWN_ITEMS_FILE.read_text(encoding="utf-8"))
+    own_ids = {it.get("id") for it in own_items}
+    if len(own_ids) != len(own_items) or not all(it.get("id") and it.get("label") for it in own_items):
+        errors.append("data/own_items.json entries need a unique id and a label")
     ids = [h.get("id") for h in items]
     if len(ids) != len(set(ids)):
         errors.append("Duplicate IDs found")
@@ -276,6 +306,7 @@ def main():
                         f"{hid}: cost '{h.get('cost')}' does not match derived tier '{expected_cost}' "
                         f"(startup {s_min}–{s_max}, monthly {m_min}–{m_max})"
                     )
+        errors.extend(f"{hid}: {msg}" for msg in check_result_fields(h, own_ids))
         if "gear" in h:
             errors.append(f"{hid}: legacy gear field found (use gearTiers.starter)")
         if "gearTiers" not in h or not isinstance(h["gearTiers"], dict):
