@@ -22,6 +22,7 @@ import { renderBenchView } from "./views/bench.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
   renderInterestsView, renderInterestDrawer, getInterestState, countKnown,
+  chooseInterestPick, interestPickStatus, markInterestOpened, setInterestFinished, rememberInterestOffer,
 } from "./views/interests.js";
 import {
   getUsefulItems, getUsefulProgress, searchUsefulItems, renderUsefulView, renderUsefulResults, renderUsefulDrawer,
@@ -40,6 +41,9 @@ let interestsLoading = false;
 let interestFilters = createInterestFilters();
 let interestsFiltersOpen = false;
 let openInterestId = null;
+// The "free time" suggestion on screen, and the "N more" lists left open in a topic.
+let interestChoice = null;
+let interestOpenGroups = new Set();
 let state = loadState();
 let filters = applyUrlToFilters(createDefaultFilters());
 const initialUrlCtx = readUrlContext();
@@ -542,7 +546,9 @@ function openInterestDrawer(interestId) {
   openHobbyId = null;
   openUsefulId = null;
   openInterestId = interestId;
+  interestOpenGroups = new Set();
   renderInterestDrawer(it, interestsData, funHobbies(), state);
+  document.getElementById("drawer-body").scrollTop = 0;
   document.getElementById("detail-drawer").setAttribute("aria-label", `${it.name} details`);
   showDrawer(true);
   syncUrl();
@@ -581,13 +587,16 @@ function hideDrawer() {
   else restoreFocusKey(drawerOpenerKey);
   drawerOpener = null;
   drawerOpenerKey = null;
+  // Dismissing the suggested topic removes what opened it; stay near the chooser.
+  const lost = document.activeElement === document.body || document.getElementById("detail-drawer").contains(document.activeElement);
+  if (lost && activeView === "interests") document.querySelector("#interests-root [data-int-kind]")?.focus({ preventScroll: true });
   syncUrl();
 }
 
 function refreshDrawerIfOpen() {
   if (openInterestId) {
     const it = getInterestById(openInterestId);
-    if (it) renderInterestDrawer(it, interestsData, funHobbies(), state);
+    if (it) renderInterestDrawer(it, interestsData, funHobbies(), state, { openGroups: interestOpenGroups });
     else closeDrawer();
     return;
   }
@@ -709,11 +718,68 @@ function restoreLostFocus(key) {
   restoreFocusKey(key);
 }
 
+function interestsUi() {
+  return { filtersOpen: interestsFiltersOpen, choice: interestChoice };
+}
+
 // The Interests view re-renders itself for tabs, layout and filters.
 function rerenderInterests(root) {
   const key = captureFocus();
-  renderInterestsView(root, interestsData, interestFilters, state, { filtersOpen: interestsFiltersOpen });
+  renderInterestsView(root, interestsData, interestFilters, state, interestsUi());
   restoreLostFocus(key);
+}
+
+// Suggests one pick from the topics in view.
+function chooseForFreeTime(root, kind) {
+  const pool = filterInterests(interestsData, interestFilters, state);
+  const choice = chooseInterestPick(pool, state, kind, { current: interestChoice });
+  if (!choice) { showToast("Nothing to pick there. Try another kind or clear a filter."); return; }
+  interestChoice = { kind: choice.kind, interestId: choice.interestId, url: choice.url };
+  keepThroughUndo((s) => rememberInterestOffer(s, choice.url, choice.reset));
+  rerenderInterests(root);
+  const said = document.getElementById("int-announce");
+  const title = root.querySelector(".int-now-title")?.textContent;
+  if (said && title) said.textContent = `${title}, from ${getInterestById(choice.interestId).name}`;
+}
+
+// Re-rendering inside the click would pull the link out of the page before it opens.
+function notePickOpened(url) {
+  if (!url || state.interests.opened.includes(url)) return;
+  keepThroughUndo((s) => markInterestOpened(s, url));
+  setTimeout(renderAll, 0);
+}
+
+function togglePickDone(url) {
+  const done = interestPickStatus(url, state) !== "finished";
+  mutateState(done ? "Mark as done" : "Mark as not done", (s) => setInterestFinished(s, url, done), { allowUndo: false });
+}
+
+function toggleQueuedPick({ intSavePick: interestId, pickUrl: url, pickTitle: title, pickFormat }) {
+  const format = pickFormat || "article";
+  const exists = state.interests.savedLinks.some((l) => l.interestId === interestId && l.url === url);
+  mutateState(exists ? "Remove from queue" : "Save to queue", (s) => {
+    if (exists) {
+      s.interests.savedLinks = s.interests.savedLinks.filter((l) => !(l.interestId === interestId && l.url === url));
+    } else {
+      s.interests.savedLinks.unshift({
+        id: `link-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        interestId,
+        title,
+        url,
+        format,
+        done: false,
+        savedAt: todayIso(),
+      });
+    }
+  }, { toast: exists ? "Removed from queue" : "Saved to queue" });
+}
+
+// Opening or closing the queue removes the button that was used.
+function showInterestStatus(root, status, focusSelector) {
+  interestFilters = { ...createInterestFilters(), layout: interestFilters.layout, sort: interestFilters.sort, status };
+  rerenderInterests(root);
+  window.scrollTo({ top: 0, behavior: "instant" });
+  root.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
 function renderAll() {
@@ -822,7 +888,7 @@ function renderAll() {
   } else if (activeView === "interests") {
     const intRoot = document.getElementById("interests-root");
     if (!interestsData) ensureInterestsLoaded();
-    renderInterestsView(intRoot, intDoc, interestFilters, state, { filtersOpen: interestsFiltersOpen });
+    renderInterestsView(intRoot, intDoc, interestFilters, state, interestsUi());
   }
   refreshDrawerIfOpen();
   restoreLostFocus(focusBefore);
@@ -1421,32 +1487,12 @@ function wireEvents() {
 
   document.getElementById("drawer-body").addEventListener("click", (e) => {
     if (openInterestId) {
+      const pickLink = e.target.closest("[data-int-pick-link]");
+      if (pickLink) { notePickOpened(pickLink.dataset.pickUrl); return; }
+      const pickDone = e.target.closest("[data-int-pick-done]");
+      if (pickDone) { togglePickDone(pickDone.dataset.pickUrl); return; }
       const savePick = e.target.closest("[data-int-save-pick]");
-      if (savePick) {
-        const interestId = savePick.dataset.intSavePick;
-        const url = savePick.dataset.pickUrl;
-        const title = savePick.dataset.pickTitle;
-        const format = savePick.dataset.pickFormat || "article";
-        const exists = (state.interests?.savedLinks || []).some((l) => l.interestId === interestId && l.url === url);
-        mutateState(exists ? "Remove from queue" : "Save to queue", (s) => {
-          if (!s.interests) s.interests = { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [] };
-          if (!Array.isArray(s.interests.savedLinks)) s.interests.savedLinks = [];
-          if (exists) {
-            s.interests.savedLinks = s.interests.savedLinks.filter((l) => !(l.interestId === interestId && l.url === url));
-          } else {
-            s.interests.savedLinks.unshift({
-              id: `link-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              interestId,
-              title,
-              url,
-              format,
-              done: false,
-              savedAt: todayIso(),
-            });
-          }
-        }, { toast: exists ? "Removed from queue" : "Saved to queue" });
-        return;
-      }
+      if (savePick) { toggleQueuedPick(savePick.dataset); return; }
       const relInt = e.target.closest("[data-int-open-rel]");
       if (relInt) { openInterestDrawer(relInt.dataset.intOpenRel); return; }
       const relHobby = e.target.closest("[data-open-hobby]");
@@ -1482,6 +1528,21 @@ function wireEvents() {
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { openLogSessionModal(logBtn.dataset.openLog, 15); }
   });
+
+  // A middle click opens a pick too.
+  for (const id of ["drawer-body", "interests-root"]) {
+    document.getElementById(id).addEventListener("auxclick", (e) => {
+      const link = e.button === 1 && e.target.closest("[data-int-pick-link]");
+      if (link) notePickOpened(link.dataset.pickUrl);
+    });
+  }
+  // "toggle" does not bubble, so listen on the way down.
+  document.getElementById("drawer-body").addEventListener("toggle", (e) => {
+    const group = e.target.dataset?.intGroup;
+    if (!group) return;
+    if (e.target.open) interestOpenGroups.add(group);
+    else interestOpenGroups.delete(group);
+  }, true);
 
   document.getElementById("drawer-body").addEventListener("input", (e) => {
     const text = e.target.value;
@@ -1702,25 +1763,54 @@ function wireEvents() {
         rerenderInterests(intRoot);
         return;
       }
+      const pickLink = e.target.closest("[data-int-pick-link]");
+      if (pickLink) { notePickOpened(pickLink.dataset.pickUrl); return; }
+      const kindBtn = e.target.closest("[data-int-kind]");
+      if (kindBtn) { chooseForFreeTime(intRoot, kindBtn.dataset.intKind); return; }
+      if (e.target.closest("[data-int-another]")) { chooseForFreeTime(intRoot, interestChoice?.kind || "any"); return; }
+      if (e.target.closest("[data-int-random]")) { chooseForFreeTime(intRoot, "any"); return; }
+      const pickDone = e.target.closest("[data-int-pick-done]");
+      if (pickDone) { togglePickDone(pickDone.dataset.pickUrl); return; }
+      const savePick = e.target.closest("[data-int-save-pick]");
+      if (savePick) { toggleQueuedPick(savePick.dataset); return; }
+      if (e.target.closest("[data-int-queue-open]")) { showInterestStatus(intRoot, "queue", "[data-int-queue-back]"); return; }
+      if (e.target.closest("[data-int-queue-back]")) { showInterestStatus(intRoot, "active", "[data-int-queue-open]"); return; }
+      const laterBtn = e.target.closest("[data-int-queue-later]");
+      if (laterBtn) {
+        const lid = laterBtn.dataset.intQueueLater;
+        mutateState("Move to later", (s) => {
+          const links = s.interests.savedLinks;
+          const i = links.findIndex((l) => l.id === lid);
+          if (i >= 0) links.push(...links.splice(i, 1));
+        }, { allowUndo: false });
+        return;
+      }
       if (e.target.closest("[data-int-queue-mark-all]")) {
-        mutateState("Mark all queued links done", (s) => { for (const l of s.interests?.savedLinks || []) l.done = true; }, { toast: "Marked all queued links done" });
+        mutateState("Mark all queued links done", (s) => { for (const l of s.interests.savedLinks) setInterestFinished(s, l.url, true); }, { toast: "Marked all queued links done" });
         return;
       }
       if (e.target.closest("[data-int-queue-clear-done]")) {
-        mutateState("Clear completed queued links", (s) => { if (s.interests?.savedLinks) s.interests.savedLinks = s.interests.savedLinks.filter((l) => !l.done); }, { toast: "Cleared completed links" });
+        mutateState("Clear completed queued links", (s) => {
+          // They stay marked as done in their topic after leaving the queue.
+          for (const l of s.interests.savedLinks) if (l.done) setInterestFinished(s, l.url, true);
+          s.interests.savedLinks = s.interests.savedLinks.filter((l) => !l.done);
+        }, { toast: "Cleared completed links" });
         return;
       }
       const doneLinkBtn = e.target.closest("[data-int-link-done]");
       if (doneLinkBtn) {
-        const lid = doneLinkBtn.dataset.intLinkDone;
-        const done = !(state.interests?.savedLinks || []).find((l) => l.id === lid)?.done;
-        mutateState("Toggle queued link done", (s) => { const item = (s.interests?.savedLinks || []).find((l) => l.id === lid); if (item) item.done = done; }, { allowUndo: false });
+        const link = state.interests.savedLinks.find((l) => l.id === doneLinkBtn.dataset.intLinkDone);
+        if (link) mutateState("Toggle queued link done", (s) => setInterestFinished(s, link.url, !link.done), { allowUndo: false });
         return;
       }
       const remLinkBtn = e.target.closest("[data-int-link-remove]");
       if (remLinkBtn) {
         const lid = remLinkBtn.dataset.intLinkRemove;
-        mutateState("Remove queued link", (s) => { if (s.interests?.savedLinks) s.interests.savedLinks = s.interests.savedLinks.filter((l) => l.id !== lid); }, { toast: "Removed from queue" });
+        mutateState("Remove queued link", (s) => {
+          const gone = s.interests.savedLinks.find((l) => l.id === lid);
+          if (gone?.done) setInterestFinished(s, gone.url, true);
+          s.interests.savedLinks = s.interests.savedLinks.filter((l) => l.id !== lid);
+        }, { toast: "Removed from queue" });
         return;
       }
       const statusTab = e.target.closest("[data-int-status-tab]");
@@ -1730,14 +1820,8 @@ function wireEvents() {
       const statusBtn = e.target.closest("[data-int-status]");
       if (statusBtn) { e.stopPropagation(); setInterestStatus(statusBtn.dataset.intId, statusBtn.dataset.intStatus); return; }
       const themeBtn = e.target.closest("[data-int-theme]");
-      if (themeBtn) { const nextTheme = themeBtn.dataset.intTheme; interestFilters.theme = interestFilters.theme === nextTheme && nextTheme !== "all" ? "all" : nextTheme; renderAll(); return; }
+      if (themeBtn) { const nextTheme = themeBtn.dataset.intTheme; interestFilters.theme = interestFilters.theme === nextTheme && nextTheme !== "all" ? "all" : nextTheme; interestChoice = null; renderAll(); return; }
       if (e.target.closest("[data-int-reset]")) { interestFilters = createInterestFilters(); renderAll(); return; }
-      if (e.target.closest("[data-int-random]")) {
-        const pool = filterInterests(interestsData, interestFilters, state);
-        if (!pool.length) { showToast("No interests match those filters"); return; }
-        openInterestDrawer(pool[Math.floor(Math.random() * pool.length)].id);
-        return;
-      }
       const card = e.target.closest("[data-int-open]");
       if (card) openInterestDrawer(card.dataset.intOpen);
     });

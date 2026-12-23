@@ -156,10 +156,12 @@ const FOCUS_ATTRS = [
   "data-compare-star", "data-compare-remove", "data-compare-open", "data-quiz-single", "data-quiz-multi",
   "data-quiz-star", "data-quiz-dismiss", "data-quiz-reject-reason", "data-quiz-goto-step", "data-quiz-next",
   "data-quiz-prev", "data-domain-chip", "data-subdomain-chip", "data-rate", "data-clear-filter",
-  "data-int-theme", "data-int-status-tab", "data-int-layout", "data-int-filters-toggle", "data-int-link-done",
+  "data-int-for-you", "data-int-theme", "data-int-status-tab", "data-int-layout", "data-int-filters-toggle", "data-int-link-done",
   "data-int-link-remove", "data-int-open", "data-open-location-modal", "data-open-log", "data-edit-session",
   "data-delete-session", "data-open-picker", "data-open-hobby", "data-int-random", "data-int-reset",
   "data-int-queue-mark-all", "data-int-queue-clear-done", "data-explore-more", "data-explore-all",
+  "data-int-kind", "data-int-another", "data-int-pick-link", "data-int-pick-done",
+  "data-int-queue-open", "data-int-queue-back", "data-int-queue-later",
   "data-open-useful", "data-open-hobby-page", "data-own-item", "data-quiz-show-results", "data-quiz-retake", "data-quiz-compare-top", "data-quiz-reset-feedback",
 ];
 // Extra attributes that tell apart controls sharing the attribute above.

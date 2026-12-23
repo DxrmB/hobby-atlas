@@ -2051,3 +2051,88 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
 .useful-checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
 .useful-guides a { color: var(--accent); }
 .drawer-footer:empty { display: none; }
+
+/* --- Curious: free-time chooser, "For you", topic picks and queue --- */
+.int-now {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.int-now-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.int-now-head h2,
+.int-queue-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.28rem; line-height: 1.2; }
+.int-now-head p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+.int-now-queue { flex-shrink: 0; }
+.int-now-kinds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.int-now-kind { min-width: 96px; }
+.int-now-kind.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.int-now-kinds .btn-sm { min-height: 36px; }
+.int-now-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.int-now-why { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 0.76rem; color: var(--muted); }
+.int-now-topic { font-weight: 600; color: var(--text-secondary); min-height: 24px; }
+.int-now-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.24rem; line-height: 1.2; overflow-wrap: anywhere; }
+.int-now-note { margin: 0 0 2px; font-size: 0.84rem; line-height: 1.45; color: var(--text-secondary); }
+.int-pick-actions { flex-wrap: wrap; }
+a.btn:hover { text-decoration: none; }
+a.btn-solid { color: var(--on-accent); }
+
+.int-foryou { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+.int-foryou h2 {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+.int-foryou-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.int-foryou-list .related-card span { display: block; margin-top: 2px; }
+
+.int-pick-top a { min-width: 0; overflow-wrap: anywhere; }
+.int-pick-row .int-pick-meta { font-size: 0.72rem; }
+.int-pick-row.is-lead { background: var(--accent-soft); border-color: var(--accent-border); padding: 12px 14px; gap: 6px; }
+.int-pick-row.is-lead strong { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; line-height: 1.2; }
+.int-pick-row.is-lead .int-pick-actions { margin-top: 2px; }
+.int-pick-row.is-finished .int-pick-top a { color: var(--muted); }
+.int-lead-label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.int-pick-row p.int-lead-label { font-size: 0.72rem; color: var(--accent); }
+.int-more summary { display: flex; align-items: center; min-height: 32px; cursor: pointer; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.int-more summary::before { content: "▸"; margin-right: 6px; }
+.int-more[open] summary::before { content: "▾"; }
+.int-more[open] summary { margin-bottom: 8px; }
+.int-rabbit-list a { white-space: nowrap; font-size: 0.78rem; margin-left: 4px; }
+
+.int-queue-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.int-queue-next { border-color: var(--accent-border); }
+.int-queue-row .hairline-title { white-space: normal; overflow-wrap: anywhere; }
+.int-queue-row .hairline-title-line { flex-shrink: 1; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .int-now { padding: 12px; }
+  .int-now-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 6px; }
+  .int-now-kind { min-width: 0; padding-inline: 6px; }
+  .int-now-kinds .btn-sm { min-height: 40px; }
+  .int-foryou-list { display: flex; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .int-foryou-list::-webkit-scrollbar { display: none; }
+  .int-foryou-list .related-card { flex: 0 0 auto; max-width: 200px; }
+}

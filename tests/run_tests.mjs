@@ -409,7 +409,7 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   }
 
   const defState = createDefaultState();
-  assert.deepEqual(defState.interests, { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [] });
+  assert.deepEqual(defState.interests, { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [], opened: [], finished: [], offered: [] });
 
   const san = sanitizeState({
     interests: {
