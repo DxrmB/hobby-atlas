@@ -4,13 +4,16 @@ Living plan for **Otium** (called Hobby Atlas until 23 Dec 2026).
 
 ## Open Now (23 Dec 2026)
 Everything planned so far is built. What is left:
-- **Weak links**: 23 hobbies still have no better source (see Next up).
-- **Untested**: a real phone (needs Charlie).
+- **Weak links**: 16 hobbies still have no better source (see Next up).
+- **Untested**: a real phone (needs Charlie), a screen reader, Safari.
 
 Waiting on Charlie:
 - Add Gaelic games (hurling, camogie, Gaelic football)? None are in the catalog.
+- Home is now the first screen. To open on For fun instead, set `DEFAULT_VIEW = "explore"` in `js/state.js`.
+- Ice fishing is listed although Irish lakes rarely freeze safely; magnet fishing and overlanding have no Irish law note.
+- Shopping prices are rough: most were not looked up.
 
-Decided (23 Dec 2026): no repository rename for now; the aim is making the app very good. Later that day Charlie asked for more casual interests and a better quiz (both done, see below).
+Decided (23 Dec 2026): no repository rename for now; the aim is making the app very good. Later that day Charlie asked for more casual interests and a better quiz (both done), then for an open-ended improvement run (see Session log).
 
 ## Current Direction
 - **Free time, not only hobbies** (set 23 Dec 2026): three sections, For fun, Useful and Curious (see Free-time app). New Useful entries need Charlie's approval, like new hobbies.
@@ -29,8 +32,8 @@ Decided (23 Dec 2026): no repository rename for now; the aim is making the app v
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 949 hobbies across 13 domains (281 Free, 261 Low, 317 Moderate, 90 High; Logic, Math & Computing 38, Puzzles & Games 59, Sport & Fitness 107, Dance & Circus 46, Outdoors & Nature 134, Science 26, History, Language & Collecting 47, Making, Fixing & Craft 170, Art, Photo & Writing 82, Music & Performance 76, Watching & Reading 25, Food & Drink 68, Home, Garden & Pets 71). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 59 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 20 tier-1) for the fresh Explore first screen. 949 have all three guide levels (all 13 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,587 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
-- **Interests** (`data/interests.json`): 76 topics across 7 themes, 709 starter picks: 673 sources (198 of them books) plus 36 Wikipedia or Reddit extras.
+- **Explore** (`data/hobbies.json`): 949 hobbies across 13 domains (281 Free, 261 Low, 316 Moderate, 91 High; Logic, Math & Computing 38, Puzzles & Games 59, Sport & Fitness 107, Dance & Circus 46, Outdoors & Nature 134, Science 26, History, Language & Collecting 47, Making, Fixing & Craft 170, Art, Photo & Writing 82, Music & Performance 76, Watching & Reading 25, Food & Drink 68, Home, Garden & Pets 71). 476 have `location` metadata (360 venues, 154 required, 206 optional, 93 with separate `supplies` shop searches; 116 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 59 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 20 tier-1) for the fresh Explore first screen. 949 have all three guide levels (all 13 domains finished); 235 non-Reddit/Wikipedia tool and site links carry `level: "tool"` (1,477 `start`, 1,589 `further`, 1,319 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 365 outdoor and hybrid hobbies (228 outdoors, 137 hybrid) have `weather` (201 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (235 false, 130 true).
+- **Interests** (`data/interests.json`): 76 topics across 7 themes, 749 starter picks: 713 sources (197 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Milestones
 In order; 1–5 are done.
@@ -184,8 +187,9 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - Fixed: budget box not changing the total or filter count; "I already own this" losing keyboard focus; My Bench tab cut off on phones.
 
 ## Next up
-- **No better source found** (rechecked 23 Dec 2026: 8 of 31 hobbies got a better link; 23 remain, recheck now and then): `art-toys`, `balance-board`, `begleri`, `breakdancing`, `busking`, `clothing-mending`, `conservation-work`, `contra-dancing`, `harmonica-tin-whistle`, `kitesurfing`, `magnet-fishing`, `military-history`, `motorcycle-maintenance`, `national-park-bagging`, `pen-plotting`, `simon-tatham-puzzles`, `solo-card-games`, `swing-and-lindy-hop`, `tablescaping`, `treehouse-building`, `waterfall-hunting`, `world-heritage-site-visiting`, `yoga`.
-- **Videos** picked by either link pass were checked by title, channel and length, not watched.
+- **No better source found** (rechecked 23 Dec 2026; 16 remain, recheck now and then): `art-toys`, `balance-board`, `busking`, `clothing-mending`, `conservation-work`, `contra-dancing`, `harmonica-tin-whistle`, `magnet-fishing`, `military-history`, `national-park-bagging`, `pen-plotting`, `simon-tatham-puzzles`, `solo-card-games`, `tablescaping`, `treehouse-building`, `world-heritage-site-visiting`.
+- **Videos** picked by any link pass were checked by title, channel and length, not watched.
+- **NRAO** (radio astronomy) points to a Wayback copy while its sites are offline; try the original again around March 2027.
 
 ## Safety tag
 - `#safety` marks hobbies with a real risk of serious injury, illness or death that a beginner has to guard against. Legal, ethical and trivial cautions do not count.
@@ -196,11 +200,11 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 Chosen by Charlie, 22 Dec 2026.
 - **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (594 with items, 355 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged); only a few prices were spot-checked. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. CAD modeling became free (no printer needed).
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`. **Done** (23 Dec 2026).
-- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 908 of 949 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
+- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 937 of 949 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
 
 ## Tag filters (23 Dec 2026)
 - **I already own this**, **What you end up with** and **On the go** are built (filter drawer, **Gear & Results**). Each hobby has `needs` (`null` if something must be bought, else lists of acceptable items from `data/own_items.json`, 27 items), `yields` and optionally `onTheGo`; `make validate` enforces them.
-- Counts: 337 hobbies can be covered by ticks (11 need nothing, 84 open with just a smartphone); results: 850 skill, 262 display, 213 give or sell, 82 eat or drink, 38 wear, 58 none; 59 on the go.
+- Counts: 337 hobbies can be covered by ticks (11 need nothing, 95 open with just a smartphone); results: 850 skill, 262 display, 213 give or sell, 82 eat or drink, 38 wear, 58 none; 59 on the go.
 - Rules used: any monthly cost means something to buy; ordinary clothes and everyday shoes count as owned, trainers, boots and household bits must be ticked; club-loaned kit needs no purchase; tasting and collecting do not count as something to eat or a skill.
 - Tagged from the starter gear and costs, then reviewed on 23 Dec 2026 (37 hobbies changed). Fix misjudgements as they are spotted.
 
@@ -272,3 +276,18 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 ### 23 Dec 2026: casual interests and a simpler quiz
 - Added the **Easy & Everyday** theme (12 topics, listed first): animals, how things are made, restoration videos, street food, travel, films and TV, new music, football, Formula 1, games, fun facts, comedy. Every link was fetched; All About Birds and HowStuffWorks answer scripts with a bot check. Videos and podcasts were not watched or listened to.
 - For fun quiz: five plain questions, the rest optional. Well-known hobbies get a small score lift and hard-to-start niche ones a small penalty. `sw.js` cache is `v79`.
+
+### 23 Dec 2026: open-ended improvement run
+Charlie asked to keep making everything better while away. Claude subagents, merged and checked by Claude.
+
+**Done**
+- **Home** screen as the first screen; calmer **My Bench** with **Share my list**; installable icons and shortcuts.
+- **For fun** and hobby pages: less chrome on phones, plainer words, **Stay safe** box, typo-tolerant search, Share.
+- **Useful**: areas, carry on, progress and notes; 77 checklist items reworded and three added (stroke and heart attack signs, carrying knives, claiming back tax).
+- **Curious**: one-pick chooser, grouped picks, queue; 43 picks added and 15 dead or hijacked addresses replaced.
+- **Quiz**: plain reasons, near-misses, wildcard, shareable results, fairer ranking (`js/quiz-rank.js`).
+- **Data**: about 525 fixes to hobby facts, safety warnings, jargon and quiz tags; shopping lists got missing safety kit and 11 starting costs rose to match; guide links repaired on 26 hobbies.
+
+**Not checked**
+- Open Library book links (the site answered with a human check or timed out).
+- Most shopping prices and much hobby technique wording against outside sources.
