@@ -902,19 +902,21 @@ export function readUrlContext() {
       view: VALID_VIEWS.has(v) ? v : "explore",
       hobbyId: params.get("hobby") || null,
       usefulId: params.get("useful") || null,
+      interestId: params.get("interest") || null,
     };
   } catch {
-    return { view: "explore", hobbyId: null, usefulId: null };
+    return { view: "explore", hobbyId: null, usefulId: null, interestId: null };
   }
 }
 
-export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null) {
+export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null, openInterestId = null) {
   try {
     if (window.location.protocol === "file:") return;
     const params = new URLSearchParams();
     if (activeView && activeView !== "explore") params.set("view", activeView);
     if (openHobbyId) params.set("hobby", openHobbyId);
     if (openUsefulId) params.set("useful", openUsefulId);
+    if (openInterestId) params.set("interest", openInterestId);
     if (filters.query) params.set("q", filters.query);
     if (filters.domain !== "all") params.set("domain", filters.domain);
     if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);

@@ -2051,3 +2051,78 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
 .useful-checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
 .useful-guides a { color: var(--accent); }
 .drawer-footer:empty { display: none; }
+
+/* ---------- For fun page and hobby panel: newcomer-friendly pass (Dec 2026) ---------- */
+.active-filters-bar:empty { display: none; }
+.search-note { margin: 0; font-size: 0.84rem; color: var(--text-secondary); }
+
+/* No results: what to drop, what else to try */
+.empty-state .empty-title { margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--text); }
+.empty-state p { margin: 0 0 12px; }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.empty-actions .btn { white-space: normal; }
+.empty-count { font-size: 0.76rem; font-weight: 500; }
+.empty-more { margin-top: 20px; }
+.empty-more p { margin-bottom: 8px; }
+
+/* Budget, sort and layout when they move into Filters on a phone */
+.rail-quick-slot:not(:has(.budget-box)) { display: none; }
+.rail-quick-slot .toolbar-controls { margin-left: 0; }
+.rail-quick-slot .toolbar-controls .select-inline { flex: 1 1 auto; }
+
+/* Hobby panel */
+.drawer-summary { margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; }
+.safety-note { border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: var(--radius-md); padding: 10px 12px; }
+.safety-note strong { display: block; margin-bottom: 2px; font-size: 0.8rem; color: var(--text); }
+.safety-note p { margin: 0; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+.drawer-facts { display: flex; flex-direction: column; gap: 8px; }
+.quick-facts, .more-facts .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.drawer-facts .spec-v { text-transform: none; }
+.spec-sub { margin-top: 2px; font-size: 0.76rem; line-height: 1.35; color: var(--muted); }
+.money-note { margin: 0; }
+.more-facts summary { cursor: pointer; padding: 4px 0; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.more-facts .spec-grid { margin-top: 6px; }
+.start-card { padding: 14px 16px; border: 1px solid var(--accent-border); border-radius: var(--radius-lg); background: var(--accent-soft); }
+.drawer-section.start-card h3 { font-size: 0.98rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+.start-steps { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 1.3em; font-size: 0.9rem; line-height: 1.5; }
+.start-steps li::marker { color: var(--accent); font-weight: 700; }
+.start-guide { font-size: 0.86rem; font-weight: 600; line-height: 1.4; color: var(--accent); overflow-wrap: anywhere; }
+
+/* "€0 to start" and the monthly fee ran together in narrow lists. */
+@media (max-width: 1080px) { .list-col-cost { column-gap: 8px; } }
+
+/* A separator dot that wraps to the start of a line falls outside the box. */
+.card-meta { overflow: hidden; column-gap: 14px; }
+.card-meta .badge { position: relative; }
+.card-meta .badge + .badge::before { position: absolute; left: -9px; margin: 0; }
+
+@media (max-width: 760px) {
+  .explore-hero { gap: 8px; margin-bottom: 8px; padding: 4px 0 8px; }
+  .explore-view-bar { row-gap: 8px; }
+  .explore-view-bar .view-bar-actions { flex-wrap: nowrap; }
+  .explore-view-bar .view-search { flex-basis: auto; }
+  .explore-content { gap: 10px; }
+  /* One swipeable row of quick filters; the padding keeps focus rings visible. */
+  .toolbar-left { flex-wrap: nowrap; overflow-x: auto; margin: -3px; padding: 3px; scrollbar-width: none; }
+  .toolbar-left::-webkit-scrollbar { display: none; }
+  .toolbar-left > *, .quick-toggles > * { flex-shrink: 0; }
+  .quick-toggles { flex-wrap: nowrap; }
+  .drawer-header { padding: 12px 14px 10px; }
+  .drawer-header .hobby-icon-tile.icon-tile-lg { width: 36px; height: 36px; border-radius: 10px; }
+  .drawer-header .drawer-head-row { gap: 10px; }
+  .drawer-body { gap: 16px; padding: 14px 16px 24px; }
+}
+
+/* Phone cards: icon beside the words, so about twice as many hobbies fit a screen. */
+@media (max-width: 560px) {
+  .hobby-grid { gap: 8px; }
+  .hobby-grid .card-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 12px; }
+  .hobby-grid .card-top, .hobby-grid .card-identity { display: contents; }
+  .hobby-grid .card-top .hobby-icon-tile { grid-column: 1; grid-row: 1 / span 4; align-self: start; width: 36px; height: 36px; }
+  .hobby-grid .card-top .card-domain { grid-column: 2; grid-row: 1; justify-self: start; max-width: 100%; padding-right: 40px; }
+  .hobby-grid .card-body:has(.badge-match, .badge-active) .card-domain { padding-right: 130px; }
+  .hobby-grid .card-top-right { position: absolute; top: 4px; right: 4px; z-index: 1; }
+  .hobby-grid .card-heading, .hobby-grid .card-reason, .hobby-grid .card-bottom { grid-column: 2; }
+  .hobby-grid .card-reason { justify-self: start; }
+  .hobby-grid .card-bottom { padding-top: 4px; }
+}

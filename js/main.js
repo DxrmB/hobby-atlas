@@ -2,7 +2,7 @@ import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
   QUIZ_REJECTION_REASONS, escapeHtml, safeUrl,
   todayIso, showToast, triggerToastUndo, downloadTextFile, DAILY_LIFE_BADGE, SUBDOMAINS,
-  focusKey, restoreFocusKey, trapTarget,
+  focusKey, restoreFocusKey, trapTarget, shareLink,
 } from "./utils.js";
 import { renderIcon, renderHobbyIconTile } from "./icons.js";
 import {
@@ -12,10 +12,10 @@ import {
   createDefaultState, createDefaultFilters, sanitizeState, sanitizeQuiz, loadState,
   saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
 } from "./state.js";
-import { filterAndSortHobbies, pickContextHobby, searchRelevance } from "./engine.js";
+import { filterAndSortHobbies, pickContextHobby, prepareSearch, suggestFilterDrops } from "./engine.js";
 import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
-  renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
+  renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody, renderEmptyState,
 } from "./views/catalog.js";
 import { QUIZ_STEPS, MINI_QUIZZES, nextQuizStep, prevQuizStep, pruneQuiz, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
@@ -36,7 +36,7 @@ let usefulData = { only: [], checklists: {}, entries: [] };
 let usefulOnly = new Set();
 let usefulQuery = "";
 let openUsefulId = null;
-let interestsLoading = false;
+let interestsPromise = null;
 let interestFilters = createInterestFilters();
 let interestsFiltersOpen = false;
 let openInterestId = null;
@@ -65,7 +65,7 @@ function funHobbies() { return allHobbies().filter((h) => !usefulOnly.has(h.id))
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
 function usefulItems() { return getUsefulItems(allHobbies(), usefulData); }
 function getUsefulItem(id) { return usefulItems().find((it) => it.id === id) || null; }
-function syncUrl() { syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId); }
+function syncUrl() { syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId, openInterestId); }
 
 // Whether the hobby page holds anything of the user's own for this hobby.
 function hasSavedData(id) {
@@ -536,7 +536,7 @@ function openUsefulDrawer(id, { push = true } = {}) {
   syncUrl();
 }
 
-function openInterestDrawer(interestId) {
+function openInterestDrawer(interestId, { push = true } = {}) {
   const it = getInterestById(interestId);
   if (!it) return;
   openHobbyId = null;
@@ -544,7 +544,7 @@ function openInterestDrawer(interestId) {
   openInterestId = interestId;
   renderInterestDrawer(it, interestsData, funHobbies(), state);
   document.getElementById("detail-drawer").setAttribute("aria-label", `${it.name} details`);
-  showDrawer(true);
+  showDrawer(push);
   syncUrl();
 }
 
@@ -564,9 +564,10 @@ function onHistoryMove(e) {
   } else if (openHobbyId || openInterestId || openUsefulId) {
     hideDrawer();
   } else if (e.state?.panel) {
-    const { hobbyId, usefulId } = readUrlContext();
+    const { hobbyId, usefulId, interestId } = readUrlContext();
     if (hobbyId) openDrawer(hobbyId, { push: false });
     else if (usefulId) openUsefulDrawer(usefulId, { push: false });
+    else if (interestId) openInterestDrawer(interestId, { push: false });
   }
   syncUrl();
 }
@@ -666,7 +667,7 @@ function syncFilterInputsFromState() {
   const matchOpt = document.querySelector('#sort-select option[value="match"]');
   if (matchOpt) {
     matchOpt.disabled = !state.quiz;
-    matchOpt.textContent = state.quiz ? "Sort: Quiz Match %" : "Sort: Quiz Match % (take quiz)";
+    matchOpt.textContent = state.quiz ? "Sort: Quiz match" : "Sort: Quiz match (take the quiz first)";
   }
   document.querySelectorAll("[data-layout]").forEach((btn) => {
     const active = btn.dataset.layout === state.viewLayout;
@@ -716,6 +717,68 @@ function rerenderInterests(root) {
   restoreLostFocus(key);
 }
 
+// Says so when a misspelt search was answered with the closest word.
+function renderSearchNote(catalog, count) {
+  const note = document.getElementById("search-note");
+  if (!note) return;
+  const corrected = filters.query.trim() && count ? prepareSearch(catalog, filters.query).corrected : null;
+  const text = corrected ? `Showing results for “${corrected}”.` : "";
+  // Rewriting a live region with the same text would announce it again.
+  if (note.textContent !== text) note.textContent = text;
+  note.classList.toggle("hidden", !text);
+}
+
+function renderNoResults(catalog) {
+  const query = filters.query.trim().toLowerCase();
+  const elsewhere = [];
+  if (query.length > 2) {
+    const usefulOnlyItems = usefulItems().filter((it) => !it.hobby || usefulOnly.has(it.id));
+    elsewhere.push(...searchUsefulItems(usefulOnlyItems, query).slice(0, 3).map((it) => ({ kind: "useful", id: it.id, name: it.name })));
+    elsewhere.push(...(interestsData?.interests || [])
+      .filter((it) => `${it.name} ${it.tagline}`.toLowerCase().includes(query))
+      .slice(0, 3)
+      .map((it) => ({ kind: "interest", id: it.id, name: it.name })));
+  }
+  const hidden = state.dismissed.length
+    ? filterAndSortHobbies(catalog, { ...state, dismissed: [] }, filters, interestsData).length
+    : 0;
+  renderEmptyState(document.getElementById("empty-state"), {
+    filters,
+    allHobbies: catalog,
+    drops: suggestFilterDrops(catalog, state, filters, createDefaultFilters(), interestsData),
+    hidden: filters.status === "remaining" ? hidden : 0,
+    elsewhere,
+  });
+}
+
+// Phones keep the first hobbies on screen: budget, sort and layout sit in Filters.
+function placeToolbarControls(narrow) {
+  const slot = document.getElementById("rail-quick-slot");
+  const left = document.querySelector(".toolbar-left");
+  const row = document.querySelector(".toolbar-row");
+  const budget = document.querySelector(".budget-box");
+  const controls = document.querySelector(".toolbar-controls");
+  if (!slot || !left || !row || !budget || !controls) return;
+  if (narrow) slot.append(budget, controls);
+  else { left.appendChild(budget); row.appendChild(controls); }
+}
+
+// Offers the link of a hobby, topic or Useful page.
+async function sharePanel(kind, id) {
+  const item = kind === "interest" ? getInterestById(id) : kind === "useful" ? getUsefulItem(id) : getHobbyById(id);
+  if (!item) return;
+  let url = "";
+  if (window.location.protocol.startsWith("http")) {
+    const link = new URL(window.location.pathname, window.location.origin);
+    if (kind !== "hobby") link.searchParams.set("view", kind === "interest" ? "interests" : "useful");
+    link.searchParams.set(kind, id);
+    url = link.href;
+  }
+  const result = await shareLink({ title: `${item.name} · Otium`, text: item.tagline, url });
+  if (result === "copied") showToast(url ? "Link copied" : "Name and description copied");
+  else if (result === "failed") showToast(url ? `Copy this link: ${url}` : "Could not copy");
+}
+
 function renderAll() {
   // A subdomain only means something inside its own domain.
   if (filters.subdomain !== "all" && !SUBDOMAINS[filters.domain]?.includes(filters.subdomain)) filters.subdomain = "all";
@@ -749,8 +812,8 @@ function renderAll() {
     if (eyebrowEl) {
       const isFiltered = filterCount > 0 || Boolean(filters.query.trim());
       const text = isFiltered
-        ? `Hands-on hobbies to try · ${filtered.length} of ${catalog.length}`
-        : `Hands-on hobbies to try · ${catalog.length} total`;
+        ? `${filtered.length} of ${catalog.length} hobbies`
+        : `${catalog.length} hobbies to try`;
       // Rewriting a live region with the same text would announce it again.
       if (eyebrowEl.textContent !== text) eyebrowEl.textContent = text;
     }
@@ -807,6 +870,8 @@ function renderAll() {
       document.getElementById("explore-more-wrap"),
       filters.budget !== ""
     );
+    renderSearchNote(catalog, filtered.length);
+    if (!filtered.length) renderNoResults(catalog);
   } else if (activeView === "quiz") {
     const mini = quizUi.phase === "mini" ? quizUi.kind : null;
     if (mini === "curious" && !interestsData) ensureInterestsLoaded();
@@ -829,13 +894,17 @@ function renderAll() {
   syncPickerStar();
 }
 
-async function ensureInterestsLoaded() {
-  if (interestsData || interestsLoading) return;
+function ensureInterestsLoaded() {
+  if (interestsData) return Promise.resolve();
   if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
     interestsData = window.__INTERESTS_DATA__;
-    return;
+    return Promise.resolve();
   }
-  interestsLoading = true;
+  interestsPromise ||= loadInterests().finally(() => { interestsPromise = null; });
+  return interestsPromise;
+}
+
+async function loadInterests() {
   try {
     const res = await fetch("./data/interests.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -846,8 +915,6 @@ async function ensureInterestsLoaded() {
     if (intRoot && activeView === "interests") {
       intRoot.innerHTML = `<div class="empty-state">Could not load data/interests.json. Serve this folder via a local HTTP server.</div>`;
     }
-  } finally {
-    interestsLoading = false;
   }
 }
 
@@ -1011,14 +1078,14 @@ function getCommandItems(query) {
     { type: "cmd", id: "toggle-theme", label: "Toggle Light / Dark Theme", sub: "Theme" },
     { type: "cmd", id: "undo", label: "Undo Last Action", sub: "Action" },
   ];
-  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  const search = prepareSearch(allHobbies(), q);
   const usefulMatches = q
     ? searchUsefulItems((usefulData.entries || []).map((e) => ({ ...e, checklist: e.checklist || [] })), q)
       .slice(0, 6)
       .map((e) => ({ type: "useful", id: e.id, label: e.name, sub: "Useful" }))
     : [];
   const hobbyMatches = (q ? allHobbies() : funHobbies())
-    .map((h) => ({ h, rel: q ? searchRelevance(h, q, terms) : 0 }))
+    .map((h) => ({ h, rel: q ? search.score(h) : 0 }))
     .filter((x) => !q || x.rel > 0)
     .sort((a, b) => b.rel - a.rel)
     .slice(0, q ? 10 : 5)
@@ -1361,6 +1428,38 @@ function wireEvents() {
   document.getElementById("compare-modal-clear").addEventListener("click", () => {
     mutateState("Clear comparison", (s) => { s.compare = []; }, { allowUndo: false });
     document.getElementById("compare-modal").close();
+  });
+
+  document.getElementById("empty-state").addEventListener("click", (e) => {
+    const drop = e.target.closest("[data-drop-filter]");
+    const example = e.target.closest("[data-try-search]");
+    const interest = e.target.closest("[data-open-interest]");
+    const useful = e.target.closest("[data-open-useful]");
+    if (interest) { openInterestDrawer(interest.dataset.openInterest); return; }
+    if (useful) { openUsefulDrawer(useful.dataset.openUseful); return; }
+    if (drop?.dataset.dropFilter === "dismissed") { openDismissedModal(); return; }
+    if (!drop && !example) return;
+    const def = createDefaultFilters();
+    if (example) filters = { ...def, query: example.dataset.trySearch };
+    else if (drop.dataset.dropFilter === "all") filters = def;
+    else {
+      const key = drop.dataset.dropFilter;
+      filters[key] = def[key];
+      if (key === "domain") filters.subdomain = def.subdomain;
+    }
+    exploreLimit = EXPLORE_PAGE_SIZE;
+    renderAll();
+    // The button is gone; carry on from the first result.
+    document.querySelector("#hobby-grid .card-primary-btn")?.focus({ preventScroll: true });
+  });
+
+  const narrow = window.matchMedia("(max-width: 760px)");
+  placeToolbarControls(narrow.matches);
+  narrow.addEventListener("change", (e) => placeToolbarControls(e.matches));
+
+  document.getElementById("detail-drawer").addEventListener("click", (e) => {
+    const share = e.target.closest("[data-share]");
+    if (share) sharePanel(share.dataset.share, share.dataset.shareId);
   });
 
   document.getElementById("drawer-close").addEventListener("click", closeDrawer);
@@ -1973,6 +2072,7 @@ async function init() {
   // A shared link gets no extra entry, so Back still leaves the site.
   if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });
   else if (initialUrlCtx.usefulId) openUsefulDrawer(initialUrlCtx.usefulId, { push: false });
+  else if (initialUrlCtx.interestId) ensureInterestsLoaded().then(() => openInterestDrawer(initialUrlCtx.interestId, { push: false }));
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
     // A tab left open checks for a new version when you come back to it, and says so.
     const hadWorker = Boolean(navigator.serviceWorker.controller);

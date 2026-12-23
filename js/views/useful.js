@@ -1,4 +1,4 @@
-import { escapeHtml, safeUrl, formatAgeLegalBadge } from "../utils.js";
+import { escapeHtml, safeUrl, formatAgeLegalBadge, renderSummaryHtml, renderShareButton } from "../utils.js";
 import { renderHobbyIconTile } from "../icons.js";
 
 const GUIDE_LEVEL_ORDER = { start: 0, further: 1, advanced: 3, tool: 4 };
@@ -117,7 +117,10 @@ export function renderUsefulDrawer(item, state, hobbyLabel = "") {
         <div class="card-domain">Useful</div>
         <h2 class="useful-title">${escapeHtml(item.name)}</h2>
         <p class="useful-tagline">${escapeHtml(item.tagline)}</p>
-        ${item.hobby && hobbyLabel ? `<div class="drawer-head-actions"><button type="button" class="btn btn-sm" data-open-hobby-page="${escapeHtml(item.id)}">${escapeHtml(hobbyLabel)}</button></div>` : ""}
+        <div class="drawer-head-actions">
+          ${item.hobby && hobbyLabel ? `<button type="button" class="btn btn-sm" data-open-hobby-page="${escapeHtml(item.id)}">${escapeHtml(hobbyLabel)}</button>` : ""}
+          ${renderShareButton("useful", item.id)}
+        </div>
       </div>
     </div>`;
 
@@ -142,7 +145,7 @@ export function renderUsefulDrawer(item, state, hobbyLabel = "") {
     : "";
 
   bodyEl.innerHTML = `
-    <p class="useful-summary">${escapeHtml(item.summary)}</p>
+    ${renderSummaryHtml(item.summary, "useful-summary")}
     ${ageLegalHtml}
     ${checklistHtml}
     ${guidesHtml ? `<div class="drawer-section"><h3>Guides</h3><ul class="useful-guides">${guidesHtml}</ul></div>` : ""}`;

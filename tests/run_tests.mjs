@@ -1259,7 +1259,7 @@ test("A4 Explore search, pills, skillCeiling filter, hybrid setting, and fresh t
   assert.ok(pillsBox.innerHTML.includes('data-clear-filter="status"'));
   assert.ok(pillsBox.innerHTML.includes("Status: Shortlisted"));
   assert.ok(pillsBox.innerHTML.includes('data-clear-filter="skillCeiling"'));
-  assert.ok(pillsBox.innerHTML.includes("Ceiling: Infinite"));
+  assert.ok(pillsBox.innerHTML.includes("Endless to learn"));
   // Default status "remaining" does not show a pill
   renderActiveFilterPills(pillsBox, createDefaultFilters(), hobbies);
   assert.ok(!pillsBox.innerHTML.includes('data-clear-filter="status"'));
@@ -1428,20 +1428,20 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
   assert.ok(mainJs.includes('catalog.length'));
 
   // 3. Quick toggles explain Flexible / Do anywhere
-  assert.ok(indexHtml.includes("Flexible session"));
+  assert.ok(indexHtml.includes("Stop anytime"));
   assert.ok(indexHtml.includes("No venue needed"));
   assert.ok(indexHtml.includes('data-quick-fast="1" title="Session length:'));
   assert.ok(indexHtml.includes('data-quick-anywhere="1" title="Do anywhere:'));
 
-  // 4. Card and list lines label learning curve -> skill ceiling
+  // 4. Card and list lines say how easy the start is, in plain words
   const sampleItem = filterAndSortHobbies(hobbies, createDefaultState(), createDefaultFilters())[0];
   const cardHtml = renderCardHtml(sampleItem, createDefaultState());
-  assert.ok(cardHtml.includes('title="Learning curve → Skill ceiling"'));
-  assert.ok(cardHtml.includes("Curve:"));
-  assert.ok(cardHtml.includes("Ceiling:"));
+  const ease = { easy: "Easy to start", moderate: "Takes some practice", steep: "Hard at first" }[sampleItem.hobby.learningCurve];
+  assert.ok(cardHtml.includes(ease));
+  assert.ok(!cardHtml.includes("Curve:") && !cardHtml.includes("Ceiling:"));
   const listHtml = renderListHtml([sampleItem], createDefaultState());
-  assert.ok(listHtml.includes('title="Learning curve → Skill ceiling"'));
-  assert.ok(listHtml.includes("Curve:"));
+  assert.ok(listHtml.includes(ease));
+  assert.ok(!listHtml.includes("Curve:") && !listHtml.includes("Ceiling:"));
 
   // 5. Consistent "Pick for Me" button naming & style across Explore, Bench, and Interests
   assert.ok(indexHtml.includes('id="open-picker-btn" class="btn btn-sm btn-primary"'));

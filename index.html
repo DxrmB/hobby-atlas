@@ -60,19 +60,19 @@
           <div class="view-bar-actions">
             <div class="search-wrap view-search">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="search-input" type="search" aria-label="Search hobbies" placeholder="Search hobbies…" autocomplete="off" />
+              <input id="search-input" type="search" aria-label="Search hobbies" placeholder="Search: guitar, baking, hiking…" autocomplete="off" />
               <kbd class="search-hint">/</kbd>
             </div>
             <button id="open-picker-btn" class="btn btn-sm btn-primary" type="button" title="Pick a hobby matching your time and energy right now">Pick for Me</button>
           </div>
         </div>
-        <div id="domain-strip" class="domain-strip" aria-label="Filter by Domain"></div>
+        <div id="domain-strip" class="domain-strip" aria-label="Filter by kind"></div>
           <div id="subdomain-strip" class="domain-strip subdomain-strip hidden" aria-label="Filter by subdomain"></div>
       </section>
 
       <div id="filter-backdrop" class="filter-backdrop" aria-hidden="true"></div>
       <div class="explore-shell">
-        <aside id="filter-rail" class="filter-rail" aria-label="Faceted Filters" aria-hidden="true">
+        <aside id="filter-rail" class="filter-rail" aria-label="Filters" aria-hidden="true">
           <div class="rail-head">
             <div class="rail-head-title">
               <h2>Filters</h2>
@@ -85,68 +85,72 @@
           </div>
 
           <div class="filter-rail-body">
+            <!-- On phones the budget box, sort and layout move here from the toolbar. -->
+            <section id="rail-quick-slot" class="filter-section rail-quick-slot">
+              <h3 class="filter-section-title">Price, order and view</h3>
+            </section>
             <section class="filter-section">
-              <h3 class="filter-section-title">Status &amp; Domain</h3>
+              <h3 class="filter-section-title">What to show</h3>
               <div class="filter-group">
-                <label class="filter-label" for="filter-status">Status</label>
-                <select id="filter-status"><option value="remaining">Remaining (Active)</option><option value="active">Active Stack (●)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Untried</option></select>
+                <label class="filter-label" for="filter-status">Show</label>
+                <select id="filter-status"><option value="remaining">All but dismissed</option><option value="active">Active (●)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Not tried yet</option></select>
               </div>
               <div class="filter-group">
-                <label class="filter-label" for="filter-domain">Domain</label>
-                <select id="filter-domain"><option value="all">All Domains</option></select>
+                <label class="filter-label" for="filter-domain">Kind</label>
+                <select id="filter-domain"><option value="all">Every kind</option></select>
               </div>
             </section>
 
             <section class="filter-section">
-              <h3 class="filter-section-title">Cost &amp; Location</h3>
+              <h3 class="filter-section-title">Money and place</h3>
               <div class="filter-grid-2">
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-cost">Budget</label>
-                  <select id="filter-cost"><option value="all">Any Cost</option><option value="free">Free (€0)</option><option value="low-or-free">&lt; €30</option><option value="moderate-or-less">&lt; €150</option><option value="low">Low (&lt;€30)</option><option value="moderate">Moderate</option><option value="high">High (€150+)</option></select>
+                  <label class="filter-label" for="filter-cost">Cost</label>
+                  <select id="filter-cost"><option value="all">Any cost</option><option value="free">Free</option><option value="low-or-free">Under €30</option><option value="moderate-or-less">Under €150</option><option value="low">€10–30</option><option value="moderate">€30–150</option><option value="high">€150+</option></select>
                 </div>
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-location">Venue</label>
-                  <select id="filter-location"><option value="all">Any Location</option><option value="anywhere">Do Anywhere</option><option value="venue">Needs a Venue</option><option value="has-nearby">Find Nearby Ready</option></select>
+                  <label class="filter-label" for="filter-location">Special place</label>
+                  <select id="filter-location"><option value="all">Either</option><option value="anywhere">None needed</option><option value="venue">Needs one</option><option value="has-nearby">Can search nearby</option></select>
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="filter-weather">Weather</label>
-                  <select id="filter-weather"><option value="all">Any Weather</option><option value="all-weather">All-weather</option><option value="fair-weather">Fair-weather</option><option value="seasonal">Seasonal</option></select>
+                  <select id="filter-weather"><option value="all">Any weather</option><option value="all-weather">All-weather</option><option value="fair-weather">Fair-weather</option><option value="seasonal">Seasonal</option></select>
                 </div>
                 <div class="filter-group">
                   <label class="filter-label" for="filter-access">Getting there</label>
-                  <select id="filter-access"><option value="all">Any Access</option><option value="no-car">No car needed</option><option value="car">Car usually needed</option></select>
+                  <select id="filter-access"><option value="all">Any way</option><option value="no-car">No car needed</option><option value="car">Car usually needed</option></select>
                 </div>
               </div>
             </section>
 
             <section class="filter-section">
-              <h3 class="filter-section-title">Time &amp; Effort</h3>
+              <h3 class="filter-section-title">Time and effort</h3>
               <div class="filter-grid-2">
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-setup">Setup</label>
-                  <select id="filter-setup"><option value="all">Any</option><option value="quick">Quick (&lt;10m)</option><option value="prep">Prep (10–30m)</option><option value="heavy">Heavy (30m+)</option></select>
+                  <label class="filter-label" for="filter-setup">Setting up</label>
+                  <select id="filter-setup"><option value="all">Any</option><option value="quick">Under 10 min</option><option value="prep">10–30 min</option><option value="heavy">30 min or more</option></select>
                 </div>
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-session">Session</label>
-                  <select id="filter-session"><option value="all">Any</option><option value="flexible">Flexible</option><option value="short">30–60m</option><option value="block">1–3h</option><option value="half-day">Half-day</option><option value="full-day">Full day</option></select>
+                  <label class="filter-label" for="filter-session">Time per go</label>
+                  <select id="filter-session"><option value="all">Any</option><option value="flexible">Stop any time</option><option value="short">30–60 min</option><option value="block">1–3 hours</option><option value="half-day">Half a day</option><option value="full-day">Whole day</option></select>
                 </div>
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-learning">Learning Curve</label>
-                  <select id="filter-learning"><option value="all">Any</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="steep">Steep</option></select>
+                  <label class="filter-label" for="filter-learning">At first</label>
+                  <select id="filter-learning"><option value="all">Any</option><option value="easy">Easy to start</option><option value="moderate">Takes some practice</option><option value="steep">Hard at first</option></select>
                 </div>
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-ceiling">Skill Ceiling</label>
-                  <select id="filter-ceiling"><option value="all">Any</option><option value="casual">Casual</option><option value="deep">Deep</option><option value="infinite">Infinite</option></select>
+                  <label class="filter-label" for="filter-ceiling">How much to learn</label>
+                  <select id="filter-ceiling"><option value="all">Any</option><option value="casual">Simple to master</option><option value="deep">Lots to learn</option><option value="infinite">Endless to learn</option></select>
                 </div>
                 <div class="filter-group filter-span-2">
-                  <label class="filter-label" for="filter-commitment">Commitment</label>
-                  <select id="filter-commitment"><option value="all">Any</option><option value="zero">Zero</option><option value="light">Light Routine</option><option value="ongoing">Ongoing</option></select>
+                  <label class="filter-label" for="filter-commitment">How often</label>
+                  <select id="filter-commitment"><option value="all">Any</option><option value="zero">Whenever you like</option><option value="light">Now and then</option><option value="ongoing">Little and often</option></select>
                 </div>
               </div>
             </section>
 
             <section class="filter-section">
-              <h3 class="filter-section-title">Gear &amp; Results</h3>
+              <h3 class="filter-section-title">Things you need and get</h3>
               <div class="filter-group">
                 <label class="filter-label" for="filter-yields">What you end up with</label>
                 <select id="filter-yields"><option value="all">Anything</option><option value="wear">Something to wear</option><option value="eat">Something to eat or drink</option><option value="display">Something to display</option><option value="give">Something to give or sell</option><option value="skill">A skill</option></select>
@@ -162,23 +166,23 @@
             </section>
 
             <section class="filter-section filter-section-last">
-              <h3 class="filter-section-title">Vibe &amp; Setting</h3>
+              <h3 class="filter-section-title">Mood and place</h3>
               <div class="filter-grid-2">
                 <div class="filter-group filter-span-2">
-                  <label class="filter-label" for="filter-setting">Setting</label>
-                  <select id="filter-setting"><option value="all">Any Setting</option><option value="on-screen">On-Screen</option><option value="indoors">Indoors (incl. hybrid)</option><option value="outdoors">Outdoors (incl. hybrid)</option><option value="hybrid">Hybrid (mixed settings)</option></select>
+                  <label class="filter-label" for="filter-setting">Where</label>
+                  <select id="filter-setting"><option value="all">Anywhere</option><option value="on-screen">On a screen</option><option value="indoors">Indoors (and mixed)</option><option value="outdoors">Outdoors (and mixed)</option><option value="hybrid">Indoors or out</option></select>
                 </div>
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-energy">Physical Energy</label>
-                  <select id="filter-energy"><option value="all">Any</option><option value="low">Low (Calm)</option><option value="medium">Medium</option><option value="high">High (Active)</option></select>
+                  <label class="filter-label" for="filter-energy">Physical effort</label>
+                  <select id="filter-energy"><option value="all">Any</option><option value="low">Low (calm)</option><option value="medium">Medium</option><option value="high">High (active)</option></select>
                 </div>
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-mental">Mental Load</label>
-                  <select id="filter-mental"><option value="all">Any</option><option value="low">Low (Chill)</option><option value="medium">Medium</option><option value="high">Deep Focus</option></select>
+                  <label class="filter-label" for="filter-mental">Brain effort</label>
+                  <select id="filter-mental"><option value="all">Any</option><option value="low">Low (chill)</option><option value="medium">Medium</option><option value="high">High (focus)</option></select>
                 </div>
                 <div class="filter-group">
-                  <label class="filter-label" for="filter-social">Social Mode</label>
-                  <select id="filter-social"><option value="all">Any</option><option value="solo">Solo-Friendly</option><option value="group">Social / Group</option></select>
+                  <label class="filter-label" for="filter-social">Company</label>
+                  <select id="filter-social"><option value="all">Any</option><option value="solo">Fine on your own</option><option value="group">With others</option></select>
                 </div>
               </div>
             </section>
@@ -201,25 +205,24 @@
                 <span id="filter-count-badge" class="nav-pill tabular hidden">0</span>
               </button>
               <div id="quick-toggles" class="quick-toggles">
-                <button type="button" class="chip chip-toggle chip-daily" data-quick-daily="1" aria-pressed="false" title="Filter to practical skills you use in everyday life">Daily-life skills <span class="nav-pill tabular" data-daily-count></span></button>
                 <button type="button" class="chip chip-toggle" data-quick-free="1" title="Filter to hobbies with €0 startup and €0 monthly cost">Free</button>
-                <button type="button" class="chip chip-toggle" data-quick-fast="1" title="Session length: flexible drop-in sessions you can stop anytime" aria-label="Filter by flexible drop-in sessions">Flexible session</button>
                 <button type="button" class="chip chip-toggle" data-quick-anywhere="1" title="Do anywhere: hobbies that do not need a gym, studio, club, or special venue" aria-label="Filter to hobbies you can do anywhere with no venue needed">No venue needed</button>
+                <button type="button" class="chip chip-toggle chip-daily" data-quick-daily="1" aria-pressed="false" title="Filter to practical skills you use in everyday life">Daily-life skills <span class="nav-pill tabular" data-daily-count></span></button>
+                <button type="button" class="chip chip-toggle" data-quick-fast="1" title="Session length: drop in for a few minutes and stop whenever you like">Stop anytime</button>
               </div>
               <div class="budget-box">
                 <label class="budget-label">I have €<input id="budget-input" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" /> to start</label>
                 <button type="button" class="chip chip-toggle" data-quick-nofees="1" aria-pressed="false" title="Hide hobbies with any monthly fee">No monthly fees</button>
               </div>
-              <div id="active-filters-bar" class="active-filters-bar"></div>
             </div>
             <div class="toolbar-controls">
               <select id="sort-select" class="select-inline select-compact" aria-label="Sort by">
-                <option value="recommended">Sort: Smart Rank</option>
-                <option value="match">Sort: Quiz Match %</option>
-                <option value="setup">Sort: Fastest Setup</option>
-                <option value="session">Sort: Shortest Session</option>
-                <option value="learning">Sort: Easiest Start</option>
-                <option value="cost">Sort: Lowest Cost</option>
+                <option value="recommended">Sort: Best first</option>
+                <option value="match">Sort: Quiz match</option>
+                <option value="setup">Sort: Quickest to set up</option>
+                <option value="session">Sort: Shortest time</option>
+                <option value="learning">Sort: Easiest to start</option>
+                <option value="cost">Sort: Cheapest</option>
                 <option value="alpha">Sort: A → Z</option>
               </select>
               <div class="segmented" role="group" aria-label="Layout view">
@@ -228,9 +231,11 @@
               </div>
             </div>
           </div>
+          <div id="active-filters-bar" class="active-filters-bar"></div>
+          <p id="search-note" class="search-note hidden" role="status"></p>
           <div id="hobby-grid" class="hobby-grid"></div>
           <div id="explore-more-wrap" class="explore-more hidden"></div>
-          <div id="empty-state" class="empty-state hidden">No hobbies match these filters. Clear a filter or restore dismissed items.</div>
+          <div id="empty-state" class="empty-state hidden"></div>
         </div>
       </div>
     </section>
