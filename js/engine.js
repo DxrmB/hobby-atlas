@@ -56,6 +56,12 @@ const ENERGY_ORDER = { low: 0, medium: 1, high: 2 };
 // Indoors, but somewhere you have to go to: a pub quiz, a dance class, a church organ.
 export const awayIndoors = (hobby) => hobby.setting === "indoors" && (hobby.space === "big" || !matchesLocationFilter(hobby, "anywhere"));
 
+// Someone who picked both At home and Outside will not mind a mix of the two.
+export function fitsSetting(hobby, settings) {
+  return settings.includes(hobby.setting)
+    || (hobby.setting === "hybrid" && settings.includes("indoors") && settings.includes("outdoors"));
+}
+
 // The first place on offer is "At home". Unless the person also picked "Outside",
 // or asked to go somewhere, a club or venue does not count as that.
 export function needsGoingOut(hobby, quiz) {
@@ -93,7 +99,7 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
     maxPoints += 20;
     if (needsGoingOut(hobby, quiz)) {
       dealbreakerFactor *= 0.5;
-    } else if (wantedSettings.includes(hobby.setting)) {
+    } else if (fitsSetting(hobby, wantedSettings)) {
       points += 20;
       genericReasons.push(SETTING_LABELS[hobby.setting] || hobby.setting);
     } else {
@@ -193,7 +199,8 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
       else if (hobby.energy === "low") points += 9;
       else points += 2;
     } else if (quiz.vibe === "active-body") {
-      if (hobby.energy === "high") { points += 14; distinctiveReasons.push("Active"); }
+      if (quiz.intensity === "low") points += { low: 14, medium: 9 }[hobby.energy] || 2;
+      else if (hobby.energy === "high") { points += 14; distinctiveReasons.push("Active"); }
       else if (hobby.energy === "medium") points += 10;
       else points += 2;
     } else if (quiz.vibe === "tactile-hands") {

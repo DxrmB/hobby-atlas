@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-import { rankForQuiz, quizMisses, quizWhy } from "../js/quiz-rank.js";
+import { rankForQuiz, quizMisses, quizWhy, vibeFit } from "../js/quiz-rank.js";
 import { pruneQuiz } from "../js/views/quiz.js";
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
@@ -39,4 +39,16 @@ test("someone who wants company gets things done together first, and honest reas
   const either = byId("strength-training");
   assert.ok(!quizWhy(either, { social: "group" }).includes("Done with other people"));
   assert.ok(quizWhy(either, { social: "group" }).includes("Can be done with others"));
+});
+
+test("Moving around, gently, is walking, tai chi or bowls", () => {
+  const nora = { vibe: "active-body", settings: ["indoors", "outdoors"], maxCost: "low", social: "group", session: "block", intensity: "low" };
+  const picks = run(nora).picks.map((e) => e.hobby);
+  assert.equal(picks[0].id, "daily-walking");
+  assert.ok(picks.filter((h) => h.energy === "low").length >= 5, picks.map((h) => h.id).join());
+  assert.ok(!picks.some((h) => h.id === "sound-baths" || h.id === "paddleboarding"));
+  assert.ok(vibeFit(byId("tai-chi"), "active-body", "low") > vibeFit(byId("paddleboarding"), "active-body", "low"));
+  assert.ok(quizWhy(byId("lawn-bowls"), nora).includes("Gentle movement"));
+  assert.deepEqual(quizMisses(byId("tai-chi"), { settings: ["indoors", "outdoors"] }), [], "a mix of the two is fine");
+  assert.ok(quizMisses(byId("tai-chi"), { settings: ["outdoors"] }).length);
 });
