@@ -435,7 +435,8 @@ function usefulWhy(item, areas, state, answers) {
 }
 
 // ---- Links that carry answers, so results can be shared and reopened ----
-const SHARE_MAX_CHARS = 2000;
+// Every area and kind ticked, plus fine-tuning, comes to about 2,100.
+const SHARE_MAX_CHARS = 4000;
 
 // Only answers a short quiz actually offers get through, whether they came from a link or storage.
 export function cleanMiniAnswers(kind, raw) {

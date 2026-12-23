@@ -847,6 +847,13 @@ export function loadState() {
   } catch { return createDefaultState(); }
 }
 
+// Another tab saved: hand this one that copy, so its next save does not wipe it.
+export function watchOtherTabs(onState, target = window) {
+  target.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY || e.key === null) onState(loadState());
+  });
+}
+
 export function saveState(state, onError = null) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -876,6 +883,7 @@ export class UndoStack {
     const entry = this.stack.pop();
     return entry ? { label: entry.label, state: sanitizeState(JSON.parse(entry.data)) } : null;
   }
+  clear() { this.stack = []; }
   get size() { return this.stack.length; }
 }
 

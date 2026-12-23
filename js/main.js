@@ -10,7 +10,7 @@ import {
 } from "./location.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, sanitizeQuiz, loadState,
-  saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
+  saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS, watchOtherTabs,
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, prepareSearch, suggestFilterDrops } from "./engine.js";
 import {
@@ -136,10 +136,20 @@ function mutateState(label, mutator, { toast = null, allowUndo = true } = {}) {
   if (toast && saved) showToast(toast, allowUndo ? () => performUndo() : null);
 }
 
+// Swaps in another saved copy (undo, another tab). Quiz answers on screen that
+// came from the old copy are read again; a quiz being answered is left alone.
+function swapState(next) {
+  const sameQuiz = JSON.stringify(sanitizeQuiz(next.quiz)) === JSON.stringify(sanitizeQuiz(state.quiz));
+  state = next;
+  if (sameQuiz || quizUi.phase === "step") return;
+  quizDraft = getQuizDraft(state);
+  if (quizUi.phase === "results" && !quizUi.shared) quizUi = { phase: state.quiz ? "results" : "mood", stepIndex: 0 };
+}
+
 function performUndo() {
   const prev = undoStack.pop();
   if (!prev) { showToast("Nothing to undo"); return; }
-  state = prev.state;
+  swapState(prev.state);
   const saved = persistState();
   applyTheme();
   renderAll();
@@ -2149,6 +2159,14 @@ function wireEvents() {
       restoreLostFocus(dialogReturnKey);
       dialogReturnKey = null;
     });
+  });
+
+  watchOtherTabs((saved) => {
+    // Older undo steps would put this tab's copy back over theirs.
+    undoStack.clear();
+    swapState(saved);
+    applyTheme();
+    renderAll();
   });
 
   const topBtn = document.getElementById("back-to-top");
