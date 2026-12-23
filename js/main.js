@@ -543,11 +543,10 @@ function renderQuizBanner() {
   const byMatch = filters.sort === "match";
   banner.innerHTML = `
     <div class="quiz-banner-compact">
-      <span class="quiz-banner-compact-info">${renderIcon("sparkles")}<span>Your Match Quiz profile is saved${byMatch ? " — Explore is ranked by fit" : ""}</span></span>
+      <span class="quiz-banner-compact-info">${renderIcon("sparkles")}<span>${byMatch ? "Sorted by your quiz answers" : "You’ve done the quiz"}</span></span>
       <div class="pill-group">
-        ${!byMatch ? `<button type="button" class="btn btn-sm btn-primary" data-sort-by-match="1">Sort by Match %</button>` : ""}
-        <button type="button" class="btn btn-sm" data-view-quiz-results="1">Top Matches</button>
-        <button type="button" class="btn btn-sm btn-ghost" data-retake-quiz="1">Retake</button>
+        ${!byMatch ? `<button type="button" class="btn btn-sm btn-primary" data-sort-by-match="1">Best match first</button>` : ""}
+        <button type="button" class="btn btn-sm" data-view-quiz-results="1">See your matches</button>
       </div>
     </div>`;
 }
@@ -1462,8 +1461,8 @@ function renderPickerResult() {
   });
   if (!h) {
     const emptyMsg = pickerMode === "bench"
-      ? "Nothing on your bench matches those constraints right now. Try broadening your filters or switch to Surprise me (untried)."
-      : "No untried hobbies match those constraints right now. Try broadening time, energy, or setting.";
+      ? "Nothing you have saved fits that. Loosen a choice, or switch to Something new."
+      : "Nothing new fits that. Try more time, any energy or anywhere.";
     out.innerHTML = `<p style="margin:0;color:var(--muted);font-size:0.86rem">${escapeHtml(emptyMsg)}</p>`;
     return;
   }
@@ -1491,10 +1490,10 @@ function renderPickerResult() {
       ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
       ${h.setup ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
       ${h.session ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
-      <span class="hairline-meta tabular">${poolSize} option${poolSize === 1 ? "" : "s"}</span>
+      <span class="hairline-meta tabular">1 of ${poolSize}</span>
     </div>
     <div class="pill-group">
-      <button type="button" class="btn btn-sm btn-solid" data-picker-open="${escapeHtml(h.id)}">Open Details</button>
+      <button type="button" class="btn btn-sm btn-solid" data-picker-open="${escapeHtml(h.id)}">Open</button>
       <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-picker-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "☆ Save"}</button>
     </div>`;
 }
@@ -1542,10 +1541,10 @@ function getCommandItems(query) {
   const commands = [
     { type: "cmd", id: "view-home", label: "Go to Home", sub: "View" },
     { type: "cmd", id: "view-explore", label: "Go to For fun", sub: "View" },
-    { type: "cmd", id: "view-useful", label: "Go to Useful (Checklists)", sub: "View" },
-    { type: "cmd", id: "view-interests", label: "Go to Curious (Interests)", sub: "View" },
+    { type: "cmd", id: "view-useful", label: "Go to Useful", sub: "View" },
+    { type: "cmd", id: "view-interests", label: "Go to Curious", sub: "View" },
     { type: "cmd", id: "view-quiz", label: "Open Match Quiz", sub: "View" },
-    { type: "cmd", id: "view-bench", label: "Go to My Bench & Notes", sub: "View" },
+    { type: "cmd", id: "view-bench", label: "Go to My Bench", sub: "View" },
     { type: "cmd", id: "location", label: isValidLocation(state.location) ? `Location: ${state.location.label}` : "Set Location (Find Nearby)", sub: "Action" },
     { type: "cmd", id: "compare", label: `Open Side-by-Side Comparison (${(state.compare || []).length})`, sub: "Compare" },
     { type: "cmd", id: "picker", label: "Pick a Hobby for Right Now", sub: "Action" },
@@ -1568,7 +1567,7 @@ function getCommandItems(query) {
   const interestMatches = (interestsData?.interests || [])
     .filter((it) => q && `${it.name} ${it.tagline} ${(it.rabbitHoles || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, 6)
-    .map((it) => ({ type: "interest", id: it.id, label: it.name, sub: `Interest · ${it.theme}` }));
+    .map((it) => ({ type: "interest", id: it.id, label: it.name, sub: `Curious · ${it.theme}` }));
   const cmdMatches = commands.filter((c) => !q || `${c.label} ${c.sub}`.toLowerCase().includes(q));
   return [...cmdMatches, ...usefulMatches, ...interestMatches, ...hobbyMatches].slice(0, 14);
 }
@@ -1676,7 +1675,7 @@ function wireEvents() {
     if (step === undefined) return;
     e.preventDefault();
     setMoreMenuOpen(true);
-    const items = [...document.querySelectorAll("#more-menu .more-menu-item")];
+    const items = [...document.querySelectorAll("#more-menu .more-menu-item")].filter((el) => el.checkVisibility?.() !== false);
     const i = items.indexOf(document.activeElement);
     let next = i === -1 ? (step > 0 ? 0 : items.length - 1) : (i + step + items.length) % items.length;
     if (e.key === "Home") next = 0;
@@ -1727,7 +1726,7 @@ function wireEvents() {
   });
 
   document.getElementById("quiz-banner").addEventListener("click", (e) => {
-    if (e.target.closest("[data-start-quiz]") || e.target.closest("[data-retake-quiz]")) {
+    if (e.target.closest("[data-start-quiz]")) {
       quizDraft = {};
       quizUi = { phase: "mood", stepIndex: 0 };
       switchView("quiz");

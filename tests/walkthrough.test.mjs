@@ -176,3 +176,31 @@ test("saved topics and links show on Home and My Bench", async () => {
   assert.deepEqual(carry.topics.map((it) => it.id), [followed.id, curious.id]);
   assert.equal(carry.total, 2);
 });
+
+test("Home search understands what people type when they have no name in mind", async () => {
+  const { searchEverything, describeHomeSearch } = await import("../js/views/home.js");
+  const { getUsefulItems } = await import("../js/views/useful.js");
+  const { createDefaultState } = await import("../js/state.js");
+  const hobbies = read("hobbies");
+  const useful = read("useful");
+  const only = new Set(useful.only);
+  const interests = read("interests");
+  const look = (query) => searchEverything({
+    query, hobbies: hobbies.filter((h) => !only.has(h.id)), usefulItems: getUsefulItems(hobbies, useful), interests, state: createDefaultState(),
+  });
+
+  for (const query of ["i'm bored", "bored", "something to do tonight", "What should I do?"]) {
+    assert.equal(look(query).bored, true, query);
+    assert.equal(describeHomeSearch(look(query)), "Three places to start");
+  }
+  // A real subject in the sentence is still searched for.
+  assert.ok(!look("something to do with friends").bored);
+  assert.ok(!look("board games").bored);
+
+  for (const query of ["something to watch tonight", "something to listen to"]) {
+    assert.equal(look(query).sections[0].id, "topics", query);
+  }
+  assert.ok(look("something to watch tonight").sections[0].rows.some((r) => r.name === "Films & TV to Watch"));
+  // Someone who names a hobby still gets hobbies first.
+  assert.equal(look("bird watching").sections[0].id, "hobbies");
+});

@@ -758,6 +758,7 @@ const SEARCH_FILLER = new Set([
   "a", "an", "the", "to", "of", "for", "my", "and", "some", "something", "stuff", "i", "want", "how",
   "learn", "learning", "start", "get", "into", "try", "do", "doing", "go", "going", "play", "playing",
   "make", "making", "lessons", "class", "classes", "club", "kit", "kits", "set", "sets", "hobby", "hobbies",
+  "anything", "things", "today", "tonight", "now",
 ]);
 
 // Whole searches that describe a wish rather than a name.

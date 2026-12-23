@@ -266,7 +266,7 @@ export function pruneQuiz(draft) {
 export const MOODS = [
   { val: "fun", label: "Something fun", sub: "Find a hobby that suits you", icon: "sparkles" },
   { val: "useful", label: "Something useful", sub: "A skill you will need", icon: "wrench" },
-  { val: "curious", label: "Something to get into", sub: "A topic to read and watch", icon: "compass" },
+  { val: "curious", label: "Something to be curious about", sub: "Things to watch, hear or read", icon: "compass" },
 ];
 
 // The shorter quizzes behind the other two moods. Answers are kept for this visit only.

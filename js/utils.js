@@ -48,7 +48,7 @@ export const DAILY_LIFE_BADGE = `<span class="badge badge-daily">${DAILY_LIFE_LA
 export const COST_LABELS = { free: "Free", low: "Under €30", moderate: "€30–150", high: "€150+" };
 export const COST_ORDER = { free: 0, low: 1, moderate: 2, high: 3 };
 export const SETUP_LABELS = { quick: "Quick (<10m)", prep: "Some prep (10–30m)", heavy: "Heavy setup (30m+)" };
-export const SETUP_SHORT = { quick: "Quick", prep: "Prep", heavy: "Heavy setup" };
+export const SETUP_SHORT = { quick: "Quick", prep: "Some setup", heavy: "Heavy setup" };
 export const SETUP_ORDER = { quick: 0, prep: 1, heavy: 2 };
 export const SESSION_LABELS = {
   flexible: "Flexible (drop-in)",
@@ -58,7 +58,7 @@ export const SESSION_LABELS = {
   "full-day": "Full day",
 };
 export const SESSION_SHORT = {
-  flexible: "Flexible",
+  flexible: "Stop any time",
   short: "30–60m",
   block: "1–3h",
   "half-day": "3–6h+",

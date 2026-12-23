@@ -219,6 +219,7 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(listWithNotable.includes("High focus"));
   assert.ok(!listWithNotable.includes("Quick (<10m)"));
   assert.ok(!listWithNotable.includes("Flexible"));
+  assert.ok(!listWithNotable.includes("Stop any time"));
   assert.ok(listWithNotable.includes("badge-match"), "list should show Quiz Match % when quiz profile exists");
 
   const cmpBox = { innerHTML: "" };
@@ -1221,10 +1222,10 @@ test("A3 Pick for Me: bench vs surprise modes, low-rating skip, at-home skip, re
 
   // UI split wording exists in index.html
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.ok(indexHtml.includes("From my bench"));
-  assert.ok(indexHtml.includes("Surprise me (untried)"));
+  assert.ok(indexHtml.includes("From my saved"));
+  assert.ok(indexHtml.includes("Something new"));
   assert.ok(indexHtml.includes('id="picker-at-home"'));
-  assert.ok(indexHtml.includes('<option value="hybrid">Hybrid (mixed settings)</option>'));
+  assert.ok(indexHtml.includes('<option value="hybrid">Indoors or out</option>'));
 });
 
 test("A4 Explore search, pills, skillCeiling filter, hybrid setting, and fresh tie-break", () => {
@@ -1431,7 +1432,7 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
   assert.ok(mainJs.includes('catalog.length'));
 
   // 3. Quick toggles explain Flexible / Do anywhere
-  assert.ok(indexHtml.includes("Stop anytime"));
+  assert.ok(indexHtml.includes("Stop any time</button>"));
   assert.ok(indexHtml.includes("No venue needed"));
   assert.ok(indexHtml.includes('data-quick-fast="1" title="Session length:'));
   assert.ok(indexHtml.includes('data-quick-anywhere="1" title="Do anywhere:'));

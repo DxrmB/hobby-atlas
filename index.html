@@ -52,7 +52,7 @@
       <div class="more-menu-wrap">
         <button id="more-menu-btn" class="btn btn-ghost btn-icon-sq" type="button" title="More actions" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu">⋯</button>
         <div id="more-menu" class="more-menu hidden" role="menu" aria-label="More actions">
-          <button id="cmd-btn" class="more-menu-item" role="menuitem" type="button"><span>Commands</span><kbd>⌘K</kbd></button>
+          <button id="cmd-btn" class="more-menu-item" role="menuitem" type="button"><span>Jump to…</span><kbd>Ctrl K</kbd></button>
           <button id="location-btn" class="more-menu-item" role="menuitem" type="button"><span>My Location</span><span id="location-menu-label" class="nav-pill">Off</span></button>
           <button id="dismissed-btn" class="more-menu-item" role="menuitem" type="button"><span>Hidden</span><span id="dismissed-count" class="nav-pill tabular">0</span></button>
           <div class="more-menu-sep" role="separator"></div>
@@ -227,7 +227,7 @@
                 <button type="button" class="chip chip-toggle" data-quick-free="1" title="Filter to hobbies with €0 startup and €0 monthly cost">Free</button>
                 <button type="button" class="chip chip-toggle" data-quick-anywhere="1" title="Do anywhere: hobbies that do not need a gym, studio, club, or special venue">No venue needed</button>
                 <button type="button" class="chip chip-toggle chip-daily" data-quick-daily="1" aria-pressed="false" title="Filter to practical skills you use in everyday life">Daily-life skills <span class="nav-pill tabular" data-daily-count></span></button>
-                <button type="button" class="chip chip-toggle" data-quick-fast="1" title="Session length: drop in for a few minutes and stop whenever you like">Stop anytime</button>
+                <button type="button" class="chip chip-toggle" data-quick-fast="1" title="Session length: drop in for a few minutes and stop whenever you like">Stop any time</button>
               </div>
               <div class="budget-box">
                 <label class="budget-label">I have €<input id="budget-input" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" /> to start</label>
@@ -369,19 +369,19 @@
     <div class="modal-head"><h2 id="picker-modal-heading">Pick for Me</h2><button class="icon-btn" data-close="picker-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
       <div class="segmented picker-mode-row" role="group" aria-label="Pick source">
-        <button id="picker-mode-bench" class="seg-btn" type="button" data-picker-mode="bench" aria-pressed="false">From my bench</button>
-        <button id="picker-mode-surprise" class="seg-btn active" type="button" data-picker-mode="surprise" aria-pressed="true">Surprise me (untried)</button>
+        <button id="picker-mode-bench" class="seg-btn" type="button" data-picker-mode="bench" aria-pressed="false">From my saved</button>
+        <button id="picker-mode-surprise" class="seg-btn active" type="button" data-picker-mode="surprise" aria-pressed="true">Something new</button>
       </div>
       <div class="form-grid-2">
-        <label class="field">Available time
+        <label class="field">How long have you got?
           <select id="picker-time">
-            <option value="flexible">Quick drop-in (&lt;25m)</option>
-            <option value="short" selected>Short (30–60m)</option>
-            <option value="block">Block (1–3h)</option>
-            <option value="any">Any duration</option>
+            <option value="flexible">A few minutes</option>
+            <option value="short" selected>Up to an hour</option>
+            <option value="block">A few hours</option>
+            <option value="any">Any length</option>
           </select>
         </label>
-        <label class="field">Energy level
+        <label class="field">Energy
           <select id="picker-energy">
             <option value="all" selected>Any energy</option>
             <option value="low">Low (calm)</option>
@@ -389,18 +389,18 @@
             <option value="high">High (active)</option>
           </select>
         </label>
-        <label class="field">Setting
+        <label class="field">Where
           <select id="picker-setting">
             <option value="all" selected>Anywhere</option>
-            <option value="on-screen">On-screen</option>
-            <option value="indoors">Indoors (incl. hybrid)</option>
-            <option value="outdoors">Outdoors (incl. hybrid)</option>
-            <option value="hybrid">Hybrid (mixed settings)</option>
+            <option value="on-screen">On a screen</option>
+            <option value="indoors">Indoors</option>
+            <option value="outdoors">Outdoors</option>
+            <option value="hybrid">Indoors or out</option>
           </select>
         </label>
         <div class="picker-checks">
           <label class="picker-check"><input id="picker-at-home" type="checkbox" /> I'm at home</label>
-          <label class="picker-check"><input id="picker-free-only" type="checkbox" /> Free only (€0)</label>
+          <label class="picker-check"><input id="picker-free-only" type="checkbox" /> Free only</label>
         </div>
       </div>
       <div id="picker-result" class="picker-result" aria-live="polite"></div>
@@ -411,8 +411,8 @@
     </div>
   </dialog>
 
-  <dialog id="cmd-modal" class="cmd-modal" aria-label="Commands">
-    <input id="cmd-input" class="cmd-input" type="text" role="combobox" aria-label="Commands and hobby search" aria-expanded="true" aria-controls="cmd-list" placeholder="Jump to a hobby, view, or action..." autocomplete="off" />
+  <dialog id="cmd-modal" class="cmd-modal" aria-label="Jump to">
+    <input id="cmd-input" class="cmd-input" type="text" role="combobox" aria-label="Jump to a hobby, section or action" aria-expanded="true" aria-controls="cmd-list" placeholder="Jump to a hobby, section or action…" autocomplete="off" />
     <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Results"></div>
   </dialog>
 
