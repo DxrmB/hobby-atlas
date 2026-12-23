@@ -42,6 +42,7 @@ def build(output_path: Path = OUT):
         ROOT / "js" / "views" / "bench.js",
         ROOT / "js" / "views" / "interests.js",
         ROOT / "js" / "views" / "useful.js",
+        ROOT / "js" / "views" / "home.js",
         ROOT / "js" / "main.js",
     ]
     bundled_js = "\n\n".join(strip_esm(p.read_text(encoding="utf-8")) for p in js_order)

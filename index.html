@@ -19,12 +19,13 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <div id="brand-home" class="brand" role="button" tabindex="0">
+      <button type="button" id="brand-home" class="brand" data-view-tab="home" aria-label="Otium home" title="Home">
         <span class="brand-mark">O</span>
         <span>Otium</span>
-      </div>
+        <svg class="brand-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10z"/><path d="M9 22V12h6v10"/></svg>
+      </button>
       <nav class="mode-nav" aria-label="Primary Views">
-        <button class="nav-tab active" data-view-tab="explore">For fun</button>
+        <button class="nav-tab" data-view-tab="explore">For fun</button>
         <button class="nav-tab" data-view-tab="useful">Useful</button>
         <button class="nav-tab" data-view-tab="interests">Curious</button>
         <button class="nav-tab nav-tab-quiz" data-view-tab="quiz">Match Quiz</button>
@@ -50,7 +51,9 @@
   <main class="app-main">
     <div id="error-banner" class="banner hidden" role="alert"></div>
 
-    <section class="view-panel" data-view-panel="explore">
+    <section class="view-panel hidden" data-view-panel="home"><div id="home-root"></div><p id="home-announce" class="sr-only" aria-live="polite"></p></section>
+
+    <section class="view-panel hidden" data-view-panel="explore">
       <div id="quiz-banner" class="quiz-banner"></div>
       <section class="hero explore-hero">
         <div class="view-bar explore-view-bar">
