@@ -201,6 +201,21 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - **Name** (done 23 Dec 2026): Otium, Latin for free time spent well. An iPhone screen-time blocker shares it; no trademark check done.
 - **Open**: which entries go in Useful only, and what a Useful page shows (suggested: a tick-off checklist with guides).
 - A rename must keep saved data (`hobby_atlas_state_v2`); renaming the repository would change the site address.
+- The repository is still `hobby-atlas`. Renaming it is optional and undecided; the old website link would probably stop working.
+
+### Why (from the 23 Dec 2026 discussion)
+- Some useful things are skills, not hobbies: Charlie would like to learn them, but they fit badly in a hobby list. A hobby is something you would do even if you did not need to.
+- Interests already made the app more than a hobby catalog. The aim is one place for free time: useful, fun or out of interest.
+
+### Candidate entries (suggestions, none approved)
+- **In Explore now, likely Useful only**: First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting, Everyday Negotiation.
+- **In the app, both fun and useful**: cooking, woodworking, gardening, swimming, photography.
+- **New, not in the app**: driving, cleaning (kitchen, bathroom, stains), online safety (passwords, spotting scams), study skills and time management, job interviews and CVs, food shopping and meal planning, understanding bills and tax.
+- **In the app, could get the Daily-life skill label**: Sourdough Baking, Jam & Preserves, Furniture Restoration, Dressmaking, Road Cycling (as transport), Structured Online Courses.
+
+### Useful page idea (not decided)
+- A short checklist of what you should be able to do, with a few guides; tick items off as you learn them.
+- No cost, commitment or quiz matching.
 
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
@@ -208,3 +223,4 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - **What counts**: you would use it in ordinary life without setting out to do the hobby (typing, cooking, first aid count; chess does not). Keep it strict.
 - **Decided** (Charlie, 21 Dec 2026): party tricks such as bottle flipping do not count. The label is for skills that are useful in daily life, and they are not.
 - New skill entries need Charlie's approval like any other new hobby.
+- **23 Dec 2026**: ten more labelled (walking, home workouts, mobility, dog training, houseplants, repair café fixing, thrift shopping, hosting dinner parties, personal style, knowledge vaults), 70 in total.
