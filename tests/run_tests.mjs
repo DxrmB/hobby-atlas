@@ -32,6 +32,7 @@ import {
   renderInterestRowHtml, renderInterestCardHtml, renderInterestsView, countKnown,
 } from "../js/views/interests.js";
 import {
+  findNearbyVenues,
   isValidLocation, isShopLocation, haversineKm, formatDistance, formatRadius, buildOverpassQuery, overpassEndpoints,
   buildMapLinks, matchesLocationFilter,
 } from "../js/location.js";
@@ -2030,6 +2031,33 @@ test("overpassEndpoints uses the Britain and Ireland server only inside its area
   for (const [lat, lon] of [[48.85, 2.35], [40.71, -74.0]]) {
     assert.ok(overpassEndpoints(lat, lon).every((u) => !u.includes("atownsend")));
   }
+});
+
+test("Find Nearby narrows a full reply, keeps repair stands and drops cliffs for indoor hobbies", async () => {
+  const here = { lat: 53.35, lon: -6.26 };
+  const node = (id, tags, lat = 53.35) => ({ type: "node", id, lat, lon: -6.26, tags });
+  const radii = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, { body }) => {
+    const radius = Number(decodeURIComponent(body).match(/around:(\d+)/)[1]);
+    radii.push(radius);
+    const far = Array.from({ length: 2000 }, (_, i) => node(i, { name: `Far ${i}` }, 53.5));
+    const near = [
+      node(9001, { name: "Close Wall" }),
+      node(9002, { name: "Sea Cliff", natural: "cliff" }),
+      node(9003, { amenity: "bicycle_repair_station" }, 53.351),
+    ];
+    return { ok: true, json: async () => ({ elements: radius > 20000 ? far : near }) };
+  };
+  try {
+    const venues = await findNearbyVenues({ osmTags: ["sport=climbing"] }, here, 25, { indoorOnly: true });
+    assert.deepEqual(radii, [25000, 8333]);
+    assert.deepEqual(venues.map((v) => v.name), ["Close Wall", "Bike repair stand"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const main = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+  assert.match(main, /h\.setting === "indoors"/);
 });
 
 test("subdomains cover their domains and filter Explore", () => {

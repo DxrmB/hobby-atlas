@@ -58,6 +58,9 @@ export function matchesLocationFilter(hobby, mode) {
   return true;
 }
 
+// Overpass lists results by id, not distance, so a full reply may leave out the closest places.
+const OVERPASS_RESULT_LIMIT = 2000;
+
 export function buildOverpassQuery(osmTags, lat, lon, radiusMeters = 25000) {
   const tags = (Array.isArray(osmTags) ? osmTags : [])
     .map((t) => String(t).trim())
@@ -74,7 +77,7 @@ export function buildOverpassQuery(osmTags, lat, lon, radiusMeters = 25000) {
     const clause = v === "*" ? `["${k}"]` : k === "sport" ? `["${k}"~"(^|;)${v}(;|$)"]` : `["${k}"="${v}"]`;
     return `  nwr${clause}(around:${r},${latNum},${lonNum});`;
   });
-  return `[out:json][timeout:12];\n(\n${lines.join("\n")}\n);\nout center tags 2000;`;
+  return `[out:json][timeout:12];\n(\n${lines.join("\n")}\n);\nout center tags ${OVERPASS_RESULT_LIMIT};`;
 }
 
 export function isShopLocation(loc) {
@@ -192,13 +195,8 @@ export function requestBrowserLocation() {
   });
 }
 
-export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25, { indoorOnly = false } = {}) {
-  if (!isValidLocation(userLoc)) return [];
-  const query = buildOverpassQuery(hobbyLocation?.osmTags, userLoc.lat, userLoc.lon, radiusKm * 1000);
-  if (!query) return [];
-
-  let data = null;
-  for (const endpoint of overpassEndpoints(Number(userLoc.lat), Number(userLoc.lon))) {
+async function fetchOverpass(query, lat, lon) {
+  for (const endpoint of overpassEndpoints(lat, lon)) {
     try {
       const res = await fetchWithTimeout(endpoint, {
         method: "POST",
@@ -209,15 +207,30 @@ export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25, { 
       const json = await res.json();
       // Overpass reports server-side timeouts as a 200 with a remark and no results.
       if (json.remark && !json.elements?.length) throw new Error(json.remark);
-      data = json;
-      break;
+      return Array.isArray(json.elements) ? json.elements : [];
     } catch {
       // try the next server
     }
   }
-  if (!data) throw new Error("The free OpenStreetMap search is busy right now. Try again shortly, or use the map links above.");
+  return null;
+}
 
-  const elements = Array.isArray(data.elements) ? data.elements : [];
+export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25, { indoorOnly = false } = {}) {
+  if (!isValidLocation(userLoc)) return [];
+  const search = (km) => {
+    const query = buildOverpassQuery(hobbyLocation?.osmTags, userLoc.lat, userLoc.lon, km * 1000);
+    return query ? fetchOverpass(query, Number(userLoc.lat), Number(userLoc.lon)) : Promise.resolve([]);
+  };
+
+  let elements = await search(radiusKm);
+  if (!elements) throw new Error("The free OpenStreetMap search is busy right now. Try again shortly, or use the map links above.");
+  // In busy areas the reply fills up: search smaller circles until it holds everything inside one.
+  for (let km = radiusKm / 3; elements.length >= OVERPASS_RESULT_LIMIT && km >= 1; km /= 3) {
+    const closer = await search(km);
+    if (!closer?.length) break;
+    elements = closer;
+  }
+
   const seen = new Set();
   const venues = [];
   for (const el of elements) {
@@ -228,8 +241,10 @@ export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25, { 
     if (tags.access === "private" || tags.access === "no") continue;
     // sport=climbing also matches sea cliffs, which are no use for an indoor hobby.
     if (indoorOnly && tags.natural) continue;
-    // Courts and pitches are rarely named; other unnamed features are mostly noise.
-    const name = (tags.name || "").trim() || (tags.leisure === "pitch" ? `Unnamed: ${hobbyLocation.venue || hobbyLocation.label || "venue"}` : "");
+    // Courts, pitches and repair stands are rarely named; other unnamed features are mostly noise.
+    const unnamed = tags.leisure === "pitch" ? `Unnamed: ${hobbyLocation.venue || hobbyLocation.label || "venue"}`
+      : tags.amenity === "bicycle_repair_station" ? "Bike repair stand" : "";
+    const name = (tags.name || "").trim() || unnamed;
     if (!name) continue;
     const dedupKey = `${name.toLowerCase()}|${lat.toFixed(3)}|${lon.toFixed(3)}`;
     if (seen.has(dedupKey)) continue;

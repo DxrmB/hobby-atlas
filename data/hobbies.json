@@ -5888,7 +5888,7 @@
       "search": "running track",
       "osmTags": [
         "sport=running",
-        "leisure=track"
+        "sport=athletics"
       ]
     },
     "weather": "all-weather",
@@ -7865,7 +7865,8 @@
       "osmTags": [
         "industrial=port",
         "landuse=harbour",
-        "leisure=marina"
+        "leisure=marina",
+        "seamark:type=harbour"
       ]
     },
     "weather": "all-weather",
@@ -26572,7 +26573,9 @@
       "search": "sauna cold plunge bathhouse",
       "osmTags": [
         "leisure=sauna",
-        "amenity=public_bath"
+        "amenity=public_bath",
+        "leisure=bathing_place",
+        "leisure=swimming_area"
       ]
     },
     "weather": "all-weather",
@@ -35318,7 +35321,8 @@
       "search": "comic shop",
       "osmTags": [
         "shop=books",
-        "shop=collector"
+        "shop=collector",
+        "shop=anime"
       ]
     }
   },
@@ -36182,7 +36186,7 @@
       "search": "hi-fi shop",
       "osmTags": [
         "shop=hifi",
-        "shop=musical_instrument"
+        "shop=music"
       ]
     }
   },
@@ -36399,7 +36403,8 @@
       "search": "comic shop",
       "osmTags": [
         "shop=books",
-        "shop=collector"
+        "shop=collector",
+        "shop=anime"
       ]
     }
   },
@@ -39011,7 +39016,8 @@
       "venue": "Watch shop or jeweller",
       "search": "watch shop",
       "osmTags": [
-        "shop=watches"
+        "shop=watches",
+        "shop=jewelry"
       ]
     }
   },
@@ -39235,7 +39241,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -40102,7 +40109,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -40518,7 +40526,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -41120,7 +41129,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -41335,7 +41345,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -41829,7 +41840,8 @@
       "venue": "Glass studio",
       "search": "stained glass studio",
       "osmTags": [
-        "craft=glaziery"
+        "craft=stained_glass",
+        "craft=glassblower"
       ],
       "supplies": {
         "label": "Craft supply shop",
@@ -43163,7 +43175,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -43784,7 +43797,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -44812,7 +44826,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -45134,7 +45149,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -45529,8 +45545,7 @@
       "venue": "Craft or ingredients shop",
       "search": "craft shop",
       "osmTags": [
-        "shop=craft",
-        "shop=beauty"
+        "shop=craft"
       ]
     }
   },
@@ -45639,7 +45654,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -45849,7 +45865,8 @@
       "venue": "Glass studio",
       "search": "stained glass studio",
       "osmTags": [
-        "craft=glaziery"
+        "craft=stained_glass",
+        "craft=glassblower"
       ],
       "supplies": {
         "label": "Craft supply shop",
@@ -46259,7 +46276,8 @@
       "osmTags": [
         "shop=fabric",
         "shop=sewing",
-        "shop=craft"
+        "shop=craft",
+        "shop=haberdashery"
       ]
     }
   },
@@ -56877,8 +56895,8 @@
       "venue": "Community garden or allotment",
       "search": "community garden allotment",
       "osmTags": [
-        "leisure=garden",
-        "landuse=allotments"
+        "landuse=allotments",
+        "garden:type=community"
       ]
     },
     "weather": "seasonal",
@@ -57291,7 +57309,8 @@
       "venue": "Dog training club or agility field",
       "search": "dog agility training",
       "osmTags": [
-        "leisure=dog_park"
+        "leisure=dog_park",
+        "amenity=animal_training"
       ]
     },
     "weather": "all-weather",
@@ -63120,7 +63139,8 @@
       "venue": "Dive centre or cove",
       "search": "dive centre",
       "osmTags": [
-        "sport=scuba_diving"
+        "sport=scuba_diving",
+        "amenity=dive_centre"
       ],
       "supplies": {
         "label": "Dive shop",
@@ -66502,8 +66522,8 @@
       "venue": "Print studio or arts centre",
       "search": "print studio",
       "osmTags": [
-        "craft=printer",
-        "amenity=arts_centre"
+        "amenity=arts_centre",
+        "craft=printmaker"
       ]
     }
   },
@@ -67299,8 +67319,8 @@
       "venue": "Print studio or arts centre",
       "search": "print studio",
       "osmTags": [
-        "craft=printer",
-        "amenity=arts_centre"
+        "amenity=arts_centre",
+        "craft=printmaker"
       ]
     }
   },
@@ -67407,7 +67427,8 @@
       "venue": "Glass studio",
       "search": "stained glass studio",
       "osmTags": [
-        "craft=glaziery"
+        "craft=stained_glass",
+        "craft=glassblower"
       ],
       "supplies": {
         "label": "Craft supply shop",
@@ -68388,8 +68409,8 @@
       "venue": "Print studio or arts centre",
       "search": "print studio",
       "osmTags": [
-        "craft=printer",
-        "amenity=arts_centre"
+        "amenity=arts_centre",
+        "craft=printmaker"
       ]
     }
   },
@@ -70442,7 +70463,7 @@
       "venue": "Recording studio",
       "search": "recording studio",
       "osmTags": [
-        "amenity=studio"
+        "studio=audio"
       ]
     }
   },
@@ -70659,8 +70680,8 @@
       "venue": "Print studio or arts centre",
       "search": "print studio",
       "osmTags": [
-        "craft=printer",
-        "amenity=arts_centre"
+        "amenity=arts_centre",
+        "craft=printmaker"
       ]
     }
   },
@@ -70869,8 +70890,8 @@
       "venue": "Print studio or arts centre",
       "search": "print studio",
       "osmTags": [
-        "craft=printer",
-        "amenity=arts_centre"
+        "amenity=arts_centre",
+        "craft=printmaker"
       ]
     }
   },
@@ -71266,8 +71287,8 @@
       "venue": "Print studio or arts centre",
       "search": "print studio",
       "osmTags": [
-        "craft=printer",
-        "amenity=arts_centre"
+        "amenity=arts_centre",
+        "craft=printmaker"
       ]
     }
   },
@@ -72058,7 +72079,7 @@
       "venue": "Recording studio",
       "search": "recording studio",
       "osmTags": [
-        "amenity=studio"
+        "studio=audio"
       ]
     },
     "weather": "all-weather",
@@ -73465,8 +73486,8 @@
       "venue": "Print studio or arts centre",
       "search": "print studio",
       "osmTags": [
-        "craft=printer",
-        "amenity=arts_centre"
+        "amenity=arts_centre",
+        "craft=printmaker"
       ]
     }
   },
@@ -78551,7 +78572,7 @@
       "venue": "Recording studio",
       "search": "recording studio",
       "osmTags": [
-        "amenity=studio"
+        "studio=audio"
       ]
     }
   },
@@ -80641,7 +80662,8 @@
       "venue": "Rehearsal studio",
       "search": "rehearsal studio",
       "osmTags": [
-        "amenity=studio"
+        "studio=audio",
+        "amenity=rehearsal_studio"
       ],
       "supplies": {
         "label": "Music shop",
@@ -83625,7 +83647,6 @@
       "venue": "Aerial arts or circus studio",
       "search": "aerial silks studio",
       "osmTags": [
-        "leisure=sports_centre",
         "sport=gymnastics"
       ]
     }
@@ -83927,7 +83948,8 @@
       "venue": "Axe throwing venue",
       "search": "axe throwing",
       "osmTags": [
-        "sport=axe_throwing"
+        "sport=axe_throwing",
+        "leisure=axe_throwing"
       ]
     },
     "weather": "all-weather",
@@ -86647,7 +86669,6 @@
       "venue": "Circus school or trapeze rig",
       "search": "flying trapeze school",
       "osmTags": [
-        "leisure=sports_centre",
         "sport=gymnastics"
       ]
     },
@@ -86758,7 +86779,8 @@
       "search": "freediving school center",
       "osmTags": [
         "sport=scuba_diving",
-        "leisure=swimming_pool"
+        "leisure=swimming_pool",
+        "amenity=dive_centre"
       ]
     },
     "weather": "fair-weather",
@@ -88182,8 +88204,7 @@
       "search": "skate park",
       "osmTags": [
         "sport=roller_skating",
-        "sport=skateboard",
-        "leisure=ice_rink"
+        "sport=skateboard"
       ]
     },
     "weather": "fair-weather",
@@ -90163,7 +90184,8 @@
       "venue": "Designated lake, bay, or swim beach",
       "search": "open water swimming beach",
       "osmTags": [
-        "leisure=swimming_area"
+        "leisure=swimming_area",
+        "leisure=bathing_place"
       ]
     },
     "weather": "all-weather",
@@ -90488,7 +90510,8 @@
       "venue": "Paragliding school or launch hill",
       "search": "paragliding school",
       "osmTags": [
-        "sport=paragliding"
+        "sport=paragliding",
+        "sport=free_flying"
       ]
     },
     "weather": "fair-weather",
@@ -90598,7 +90621,8 @@
       "search": "paramotoring school",
       "osmTags": [
         "sport=paragliding",
-        "aeroway=aerodrome"
+        "aeroway=aerodrome",
+        "sport=free_flying"
       ]
     },
     "weather": "fair-weather",
@@ -92251,7 +92275,8 @@
       "venue": "Dive centre or open-water site",
       "search": "scuba diving center",
       "osmTags": [
-        "sport=scuba_diving"
+        "sport=scuba_diving",
+        "amenity=dive_centre"
       ],
       "supplies": {
         "label": "Dive shop",
@@ -94530,7 +94555,8 @@
       "search": "trampoline park",
       "osmTags": [
         "sport=trampoline",
-        "sport=gymnastics"
+        "sport=gymnastics",
+        "leisure=trampoline_park"
       ]
     }
   },
@@ -94731,7 +94757,7 @@
       "search": "swimming pool",
       "osmTags": [
         "leisure=swimming_pool",
-        "leisure=track"
+        "sport=athletics"
       ]
     },
     "weather": "fair-weather",
