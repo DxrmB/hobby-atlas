@@ -80,3 +80,32 @@ test("a saved skill keeps its progress through backup and undo", () => {
   undo.push("Saved", state);
   assert.deepEqual(undo.pop().state.shortlisted, [ENTRY]);
 });
+
+test("My Bench lists each thing once, with checklist progress on its row", () => {
+  const state = createDefaultState();
+  const item = skill(BOTH);
+  state.active = [BOTH];
+  state.shortlisted = [BOTH, "photography"];
+  state.tried = [BOTH, "photography", "lichess"];
+  setUsefulTick(state, BOTH, item.checklist[0].id, true);
+  setUsefulTick(state, "sewing", skill("sewing").checklist[0].id, true);
+
+  const out = bench(state);
+  const rows = (id) => out.split("class=\"hairline-row").filter((row) => row.includes(`data-open-hobby="${id}"`) || row.includes(`data-open-useful="${id}"`));
+  for (const id of [BOTH, "photography", "lichess", "sewing"]) assert.equal(rows(id).length, 1, id);
+  const [both] = rows(BOTH);
+  assert.ok(both.includes(`1 of ${item.checklist.length} ticked`) && both.includes(`data-open-useful="${BOTH}"`), "progress and the way into the checklist");
+  assert.ok(both.includes("★ Saved") && both.includes("✓ Tried"), "says which other lists it is in");
+  assert.match(out, /Saved hobbies \(1\)/);
+  assert.match(out, /Tried \(1\)/);
+  assert.match(out, /Checklists you’ve started \(1\)/);
+});
+
+test("Share my list stays when every saved hobby is one you are doing", () => {
+  const state = createDefaultState();
+  state.active = ["photography"];
+  state.shortlisted = ["photography"];
+  const out = bench(state);
+  assert.ok(!out.includes("Saved hobbies"));
+  assert.ok(out.includes("data-share-list"));
+});

@@ -2571,3 +2571,10 @@ body:has([data-drawer-more-toggle][aria-expanded="true"]) .toast { bottom: 250px
 @media (hover: none) and (pointer: coarse) {
   #shortcuts-btn, .more-menu-item kbd { display: none; }
 }
+
+/* ---------- My Bench: one row per thing, its checklist on that row ---------- */
+.bench-row.has-check .hairline-main { flex-direction: column; align-items: flex-start; gap: 2px; }
+.bench-row.has-check .hairline-sub { white-space: normal; }
+/* Above the row's own click target, so it opens the checklist. */
+.bench-check { position: relative; z-index: 1; min-height: 24px; padding: 2px 0; border: none; background: none; font-size: 0.8rem; line-height: 1.4; text-align: left; color: var(--accent); cursor: pointer; }
+.bench-check:hover { text-decoration: underline; }
