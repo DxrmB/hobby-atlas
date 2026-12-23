@@ -220,6 +220,9 @@ export function renderUsefulResults(root, items, state, query, { areas = null, a
     const inArea = new Set(areas?.[area] || []);
     groups = [{ id: "", label: "", items: found.filter((item) => inArea.has(item.id)) }];
   } else if (area) groups = groups.filter((group) => group.id === area);
+  const status = root.querySelector("[data-useful-count]");
+  const matches = groups.reduce((sum, group) => sum + group.items.length, 0);
+  if (status) status.textContent = searching ? `${matches} ${matches === 1 ? "skill" : "skills"} found` : "";
   if (!groups.some((group) => group.items.length)) {
     list.innerHTML = area && found.length
       ? `<div class="bench-empty">Nothing in ${escapeHtml(usefulAreaLabel(area))} matches that. <button type="button" class="btn btn-sm" data-useful-area="">Search everything (${found.length})</button></div>`
@@ -254,6 +257,7 @@ export function renderUsefulView(root, items, state, query = "", view = {}) {
         </div>
       </header>
       ${chips ? `<div class="useful-chips" id="useful-chips" role="group" aria-label="Choose an area">${chips}</div>` : ""}
+      <p class="sr-only" role="status" data-useful-count></p>
       <div class="useful-list" id="useful-list"></div>
     </div>`;
   renderUsefulResults(root, items, state, query, view);

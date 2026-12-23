@@ -17,10 +17,11 @@
   <link rel="stylesheet" href="./styles/components.css" />
 </head>
 <body>
+  <a id="skip-link" class="skip-link" href="#app-main">Skip to content</a>
   <header class="topbar">
     <div class="topbar-left">
       <div id="brand-home" class="brand" role="button" tabindex="0">
-        <span class="brand-mark">O</span>
+        <span class="brand-mark" aria-hidden="true">O</span>
         <span>Otium</span>
       </div>
       <nav class="mode-nav" aria-label="Primary Views">
@@ -47,7 +48,7 @@
     </div>
   </header>
 
-  <main class="app-main">
+  <main id="app-main" class="app-main" tabindex="-1">
     <div id="error-banner" class="banner hidden" role="alert"></div>
 
     <section class="view-panel" data-view-panel="explore">
@@ -67,8 +68,8 @@
             <button id="open-picker-btn" class="btn btn-sm btn-primary" type="button" title="Pick a hobby matching your time and energy right now">Pick for Me</button>
           </div>
         </div>
-        <div id="domain-strip" class="domain-strip" aria-label="Filter by kind"></div>
-          <div id="subdomain-strip" class="domain-strip subdomain-strip hidden" aria-label="Filter by subdomain"></div>
+        <div id="domain-strip" class="domain-strip" role="group" aria-label="Filter by kind"></div>
+          <div id="subdomain-strip" class="domain-strip subdomain-strip hidden" role="group" aria-label="Filter by subdomain"></div>
       </section>
 
       <div id="filter-backdrop" class="filter-backdrop" aria-hidden="true"></div>
@@ -190,7 +191,7 @@
           </div>
 
           <div class="filter-rail-foot">
-            <span id="filter-result-count" class="filter-result-count tabular">Showing hobbies</span>
+            <span id="filter-result-count" class="filter-result-count tabular" aria-live="polite">Showing hobbies</span>
             <div class="pill-group">
               <button id="filter-reset-foot-btn" class="btn btn-sm btn-ghost hidden" type="button">Reset</button>
               <button id="filter-apply-btn" class="btn btn-sm btn-solid" type="button">Show Results</button>
@@ -207,7 +208,7 @@
               </button>
               <div id="quick-toggles" class="quick-toggles">
                 <button type="button" class="chip chip-toggle" data-quick-free="1" title="Filter to hobbies with €0 startup and €0 monthly cost">Free</button>
-                <button type="button" class="chip chip-toggle" data-quick-anywhere="1" title="Do anywhere: hobbies that do not need a gym, studio, club, or special venue" aria-label="Filter to hobbies you can do anywhere with no venue needed">No venue needed</button>
+                <button type="button" class="chip chip-toggle" data-quick-anywhere="1" title="Do anywhere: hobbies that do not need a gym, studio, club, or special venue">No venue needed</button>
                 <button type="button" class="chip chip-toggle chip-daily" data-quick-daily="1" aria-pressed="false" title="Filter to practical skills you use in everyday life">Daily-life skills <span class="nav-pill tabular" data-daily-count></span></button>
                 <button type="button" class="chip chip-toggle" data-quick-fast="1" title="Session length: drop in for a few minutes and stop whenever you like">Stop anytime</button>
               </div>
@@ -233,7 +234,8 @@
             </div>
           </div>
           <div id="active-filters-bar" class="active-filters-bar"></div>
-          <p id="search-note" class="search-note hidden" role="status"></p>
+          <p id="search-note" class="search-note" role="status"></p>
+          <h2 class="sr-only">Hobbies</h2>
           <div id="hobby-grid" class="hobby-grid"></div>
           <div id="explore-more-wrap" class="explore-more hidden"></div>
           <div id="empty-state" class="empty-state hidden"></div>
@@ -249,7 +251,7 @@
 
   <button id="back-to-top" class="btn btn-sm back-to-top hidden" type="button" aria-label="Scroll to top">↑ Top</button>
 
-  <div id="compare-tray" class="compare-tray hidden" aria-label="Comparison tray">
+  <div id="compare-tray" class="compare-tray hidden" role="region" aria-label="Comparison tray">
     <span class="badge badge-match tabular" id="compare-count">0 / 4</span>
     <div id="compare-tray-items" class="compare-tray-items"></div>
     <div class="pill-group" style="margin-left:auto">
@@ -283,7 +285,7 @@
         </div>
         <div class="field">
           <span id="log-rating-label">How was it? (optional)</span>
-          <div class="rating-row" role="group" aria-labelledby="log-rating-label"><button type="button" class="star-btn" data-log-rate="1" aria-label="Rate 1 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="2" aria-label="Rate 2 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="3" aria-label="Rate 3 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="4" aria-label="Rate 4 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="5" aria-label="Rate 5 stars" aria-pressed="false">★</button></div>
+          <div class="rating-row" role="group" aria-labelledby="log-rating-label"><button type="button" class="star-btn" data-log-rate="1" aria-label="Rate 1 star" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="2" aria-label="Rate 2 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="3" aria-label="Rate 3 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="4" aria-label="Rate 4 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="5" aria-label="Rate 5 stars" aria-pressed="false">★</button></div>
           <input id="log-rating" type="hidden" />
         </div>
         <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="What you tried, score achieved, or whether to repeat..."></textarea></label>
@@ -397,7 +399,8 @@
     <div id="cmd-list" class="cmd-list" role="listbox" aria-label="Results"></div>
   </dialog>
 
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-undo" class="btn btn-sm btn-primary hidden">Undo</button></div>
+  <div id="toast" class="toast hidden"><span id="toast-msg"></span><button id="toast-undo" class="btn btn-sm btn-primary hidden">Undo</button></div>
+  <p id="toast-announce" class="sr-only" role="status"></p>
 
   <script type="module" src="./js/main.js"></script>
 </body>

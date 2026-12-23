@@ -118,29 +118,48 @@ export function formatShortDate(iso) {
 
 let toastTimer = null;
 let activeUndoFn = null;
+let announceTimer = null;
+
+function hideToast() {
+  document.getElementById("toast")?.classList.add("hidden");
+  activeUndoFn = null;
+}
+
+// Stays up while the pointer or keyboard is on it, so Undo doesn't vanish mid-reach.
+function armToast(ms) {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    if (document.getElementById("toast")?.matches?.(":hover, :focus-within")) armToast(1500);
+    else hideToast();
+  }, ms);
+}
 
 export function showToast(message, onUndo = null) {
   const toast = document.getElementById("toast");
   const msg = document.getElementById("toast-msg");
   const undoBtn = document.getElementById("toast-undo");
   if (!toast || !msg || !undoBtn) return;
-  clearTimeout(toastTimer);
-  (document.querySelector?.("dialog[open]") || document.body)?.appendChild(toast);
+  const host = document.querySelector?.("dialog[open]") || document.body;
+  host?.appendChild(toast);
   msg.textContent = message;
   activeUndoFn = onUndo;
   undoBtn.classList.toggle("hidden", !onUndo);
   toast.classList.remove("hidden");
-  toastTimer = setTimeout(() => { toast.classList.add("hidden"); activeUndoFn = null; }, 4500);
+  armToast(onUndo ? 9000 : 4500);
+  // Screen readers ignore text that appears with its box, so announce it from one that is always there.
+  const announce = document.getElementById("toast-announce");
+  if (!announce) return;
+  host?.appendChild(announce);
+  announce.textContent = "";
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => { announce.textContent = onUndo ? `${message}. Press Control Z to undo.` : message; }, 60);
 }
 
 export function triggerToastUndo() {
-  if (typeof activeUndoFn === "function") {
-    const fn = activeUndoFn;
-    activeUndoFn = null;
-    fn();
-  }
-  const toast = document.getElementById("toast");
-  if (toast) toast.classList.add("hidden");
+  const fn = activeUndoFn;
+  // Hide first: the undo shows its own "Undid" message.
+  hideToast();
+  if (typeof fn === "function") fn();
 }
 
 // A summary's own safety sentence, so it can be shown as a callout. Display only.

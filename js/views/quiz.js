@@ -520,6 +520,7 @@ function renderMiniView(ui, state, data) {
     const last = ui.stepIndex === quiz.steps.length - 1;
     return `
       <div class="quiz-stage">
+        <h1 class="sr-only">Match Quiz</h1>
         <span class="quiz-step-indicator tabular">Step ${ui.stepIndex + 1} of ${quiz.steps.length}</span>
         <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
           <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(step.question)}</h2>
@@ -547,6 +548,7 @@ function renderMiniView(ui, state, data) {
   const empty = loading ? "Loading topics…" : "Nothing left to suggest for those answers.";
   return `
     <div class="quiz-stage">
+      <h1 class="sr-only">Match Quiz</h1>
       ${sharedNote(ui)}
       <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
         <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(quiz.title)}</h2>
@@ -568,6 +570,7 @@ function renderMoodView(state) {
   const optionsHtml = MOODS.map((m, i) => optionCard(`data-quiz-mood="${m.val}"`, m.icon, m.label, saved(m.val) ? "See your last picks" : m.sub, null, i + 1)).join("");
   return `
     <div class="quiz-stage">
+      <h1 class="sr-only">Match Quiz</h1>
       <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
         <h2 id="quiz-stage-heading" class="quiz-stage-title">What are you in the mood for?</h2>
         <p class="quiz-stage-sub">Each one has its own short quiz.</p>
@@ -672,6 +675,7 @@ function renderStepView(step, stepIndex, draft, result, answeredCount) {
 
   return `
     <div class="quiz-stage">
+      <h1 class="sr-only">Match Quiz</h1>
       <div class="quiz-stage-top">
         <div class="quiz-stage-top-row">
           <span class="quiz-step-indicator tabular">${fine ? "Fine-tune" : "Question"} ${position} of ${totalSteps}</span>
@@ -770,9 +774,9 @@ function resultCard({ hobby: h, misses = [] }, { badge, isTop = false, note = ""
       ${rejectPickerHtml}
 
       <div class="quiz-result-actions">
-        <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}">Open</button>
-        <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
-        <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}" aria-expanded="${isRejecting}">✕ Not for me</button>
+        <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}" aria-label="Open ${escapeHtml(h.name)}">Open</button>
+        <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-label="${isStarred ? "Saved" : "Shortlist"} ${escapeHtml(h.name)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
+        <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}" aria-label="Not for me: ${escapeHtml(h.name)}" aria-expanded="${isRejecting}">✕ Not for me</button>
       </div>
     </article>`;
 }
@@ -849,12 +853,12 @@ function renderResultsView(draft, result, state, ui = {}, data = {}) {
   const cardsHtml = !picks.length && !near.length
     ? `
       <div class="quiz-empty">
-        <h3>No matches left</h3>
+        <h2>No matches left</h2>
         <p>You’ve dismissed everything available right now. Retake the quiz or restore dismissed hobbies from My Bench.</p>
         <button type="button" class="btn btn-solid" data-quiz-retake="1">Retake Quiz</button>
       </div>`
     : `
-      ${picksHtml ? `<div class="quiz-results-grid">${picksHtml}</div>` : ""}
+      ${picksHtml ? `<h2 class="sr-only">Your matches</h2><div class="quiz-results-grid">${picksHtml}</div>` : ""}
       ${nearHtml ? `
       <section class="quiz-extra" aria-labelledby="quiz-near-heading">
         <h2 id="quiz-near-heading" class="quiz-section-title">Close, but not quite</h2>
@@ -893,7 +897,7 @@ function renderResultsView(draft, result, state, ui = {}, data = {}) {
       ${shared ? "" : `
       <section class="quiz-results-cta">
         <div class="quiz-results-cta-copy">
-          <h3>Want to see more?</h3>
+          <h2>Want to see more?</h2>
           <p>The full catalog, sorted by fit and ready to filter.</p>
         </div>
         <button type="button" class="btn btn-solid" data-quiz-apply="1">Browse all ${totalRemaining} ${totalRemaining === 1 ? "hobby" : "hobbies"} ranked by match →</button>

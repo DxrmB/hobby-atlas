@@ -200,10 +200,11 @@ test("views render cleanly and escape untrusted content", () => {
   const list = renderListHtml(items.slice(0, 3), state);
   assert.ok(list.includes("hobby-list"));
   assert.ok(list.includes("hobby-list-row"));
-  assert.ok(list.includes('aria-label="Compare"'));
-  assert.ok(list.includes('aria-label="Shortlist"'));
-  assert.ok(list.includes('aria-label="Mark tried"'));
-  assert.ok(list.includes('aria-label="Dismiss"'));
+  const listed = escapeHtml(items[0].hobby.name);
+  assert.ok(list.includes(`aria-label="Compare ${listed}"`));
+  assert.ok(list.includes(`aria-label="Shortlist ${listed}"`));
+  assert.ok(list.includes(`aria-label="Mark ${listed} tried"`));
+  assert.ok(list.includes(`aria-label="Dismiss ${listed}"`));
   assert.ok(!list.includes("badge-match"), "list should hide Quiz Match % when no quiz profile exists");
 
   const quizState = { ...state, quiz: { maxCost: "free", settings: ["on-screen", "indoors"], social: "solo" } };
