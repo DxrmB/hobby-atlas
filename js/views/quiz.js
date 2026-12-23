@@ -793,7 +793,9 @@ function renderResultExtras(draft, result, state, data, cardOptions) {
   const wildcard = pickWildcard(result.ranked.filter((e) => !shown.has(e.hobby.id)), draft, usual);
   const skill = pickQuizSkill(data.usefulItems, data.areas, picks, draft, state);
   const interests = state?.interests || {};
-  const topic = pickQuizTopic(data.interests, picks, draft, [...(interests.dismissed || []), ...(interests.following || [])], known);
+  // "curious" is how an older version saved a topic.
+  const seen = [...(interests.dismissed || []), ...(interests.following || []), ...(interests.curious || [])];
+  const topic = pickQuizTopic(data.interests, picks, draft, seen, known);
 
   const wildcardHtml = wildcard ? `
     <section class="quiz-extra" aria-labelledby="quiz-wildcard-heading">

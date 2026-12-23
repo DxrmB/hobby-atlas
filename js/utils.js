@@ -249,6 +249,7 @@ const FOCUS_ATTRS = [
   "data-quiz-mood", "data-mini-answer", "data-mini-go", "data-mini-all", "data-quiz-adopt", "data-quiz-copy-link", "data-quiz-reject-cancel", "data-open-interest",
   "data-home-go", "data-home-time", "data-home-shuffle", "data-home-all", "data-home-try",
   "data-bench-go", "data-share-list", "data-list-add", "data-list-add-all", "data-list-close",
+  "data-restore-id",
 ];
 // Extra attributes that tell apart controls sharing the attribute above.
 const FOCUS_QUALIFIERS = ["data-val", "data-int-id", "data-pick-url", "data-hobby-id", "data-nearby-target"];
@@ -261,7 +262,12 @@ function attrSelector(name, value) {
 
 export function focusKey(el) {
   if (!el?.getAttribute) return null;
-  if (el.id) return { selector: attrSelector("id", el.id) };
+  if (el.id) {
+    // A text box redrawn mid-sentence has to keep its cursor, not jump to the start.
+    const caret = typeof el.selectionStart === "number"
+      ? [el.selectionStart, el.selectionEnd, el.selectionDirection] : null;
+    return { selector: attrSelector("id", el.id), ...(caret && { caret }) };
+  }
   const container = el.parentElement?.closest("[id]");
   const scope = container ? `${attrSelector("id", container.id)} ` : "";
   const host = el.parentElement?.closest(FOCUS_HOSTS.map((a) => `[${a}]`).join(","));
@@ -290,6 +296,7 @@ export function restoreFocusKey(key, root = document) {
   }
   if (!target?.focus) return false;
   target.focus({ preventScroll: true });
+  if (key.caret) target.setSelectionRange?.(...key.caret);
   return true;
 }
 

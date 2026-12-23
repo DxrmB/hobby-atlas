@@ -244,10 +244,12 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const queued = getInterestState(state).savedLinks.filter((l) => !l.done);
   const savedTopics = new Set(savedTopicIds(state));
   const topics = (interestsData?.interests || []).filter((it) => savedTopics.has(it.id));
-  const rated = Object.keys(state.ratings || {}).some((id) => state.ratings[id] && byId.has(id));
+  // Stars alone fill the page only when they lead to a suggestion.
   const empty = !(active.length || shortlisted.length || savedSkills.length || tried.length || state.sessions.length
-    || started.length || queued.length || savedTopics.size || rated);
+    || started.length || queued.length || savedTopics.size || recs.length);
   const canShare = shortlisted.some((h) => !h.isCustom);
+  // The picker only draws on For fun hobbies that are not hidden.
+  const canPick = [...active, ...shortlisted].some((h) => !noSuggest.has(h.id) && !(state.dismissed || []).includes(h.id));
 
   const renderRows = (items, section) => {
     return `<div class="hairline-list">${items.map((h) => {
@@ -382,7 +384,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
           <h1>My Bench</h1>
           <span class="view-bar-meta">The things you’ve saved, kept in this browser</span>
         </div>
-        ${active.length || shortlisted.length ? `<div class="view-bar-actions">
+        ${canPick ? `<div class="view-bar-actions">
           <button type="button" class="btn btn-sm btn-primary" data-open-picker="bench">Pick for Me</button>
         </div>` : ""}
       </header>
