@@ -21,6 +21,7 @@ make serve     # python3 -m http.server 8000
 - `data/pairs.json` — "Pairs well with" on hobby pages: one or two `{id, idea}` per hobby ID; skip a hobby rather than force a weak pair.
 - `js/state.js` — `localStorage` persistence (`hobby_atlas_state_v2`), sanitization, undo stack, URL sync.
 - `js/engine.js` — Filtering, gear classification, quiz scoring, similarity/affinity maps.
+- `js/quiz-rank.js` — Orders quiz results: ties, variety, near-misses and the wildcard.
 - `js/location.js` — Find Nearby: venue search (OpenStreetMap Overpass + Nominatim) and map links, driven by the optional `location` field in `data/hobbies.json`.
 - `js/views/` — One ES module per view (`catalog.js`, `quiz.js`, `bench.js`, `interests.js`, `useful.js`).
 - `styles/tokens.css` — Single source of truth for CSS custom properties (Terracotta light/dark themes).
