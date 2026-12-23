@@ -227,6 +227,7 @@ const FOCUS_ATTRS = [
   "data-open-useful", "data-open-hobby-page", "data-own-item", "data-quiz-show-results", "data-quiz-retake", "data-quiz-compare-top", "data-quiz-reset-feedback",
   "data-useful-area", "data-carry-tick", "data-useful-carry-more",
   "data-share", "data-drop-filter", "data-try-search",
+  "data-quiz-mood", "data-mini-answer", "data-mini-go", "data-mini-all", "data-quiz-adopt", "data-quiz-copy-link", "data-quiz-reject-cancel", "data-open-interest",
 ];
 // Extra attributes that tell apart controls sharing the attribute above.
 const FOCUS_QUALIFIERS = ["data-val", "data-int-id", "data-pick-url", "data-hobby-id", "data-nearby-target"];

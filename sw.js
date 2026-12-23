@@ -3,7 +3,7 @@ const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png",
   "./styles/tokens.css", "./styles/layout.css", "./styles/components.css",
-  "./js/main.js", "./js/utils.js", "./js/icons.js", "./js/location.js", "./js/state.js", "./js/engine.js",
+  "./js/main.js", "./js/utils.js", "./js/icons.js", "./js/location.js", "./js/state.js", "./js/engine.js", "./js/quiz-rank.js",
   "./js/views/catalog.js", "./js/views/quiz.js", "./js/views/bench.js", "./js/views/interests.js", "./js/views/useful.js",
   "./data/hobbies.json", "./data/own_items.json", "./data/interests.json", "./data/pairs.json", "./data/shopping.json", "./data/useful.json",
 ];

@@ -17,7 +17,10 @@ import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody, renderEmptyState,
 } from "./views/catalog.js";
-import { QUIZ_STEPS, MINI_QUIZZES, nextQuizStep, prevQuizStep, pruneQuiz, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
+import {
+  QUIZ_STEPS, MINI_QUIZZES, nextQuizStep, prevQuizStep, pruneQuiz, getQuizDraft, countAnsweredQuizSteps, renderQuizView,
+  cleanMiniAnswers, encodeQuizShare, decodeQuizShare,
+} from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
@@ -58,6 +61,14 @@ let pickerMode = "surprise";
 let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
 let quizUi = { phase: state.quiz ? "results" : "mood", stepIndex: 0, rejectingId: null };
+// A shared link opens its own results without touching the saved answers.
+const sharedQuiz = decodeQuizShare(initialUrlCtx.answers);
+if (sharedQuiz) {
+  activeView = "quiz";
+  quizUi = sharedQuiz.kind === "fun"
+    ? { phase: "results", stepIndex: 0, shared: sharedQuiz, code: initialUrlCtx.answers }
+    : { phase: "mini", kind: sharedQuiz.kind, stepIndex: MINI_QUIZZES[sharedQuiz.kind].steps.length, answers: structuredClone(sharedQuiz.answers), shared: sharedQuiz, code: initialUrlCtx.answers };
+}
 let cmdSelectedIndex = 0;
 let drawerOpener = null;
 let drawerOpenerKey = null;
@@ -73,7 +84,7 @@ function funHobbies() { return allHobbies().filter((h) => !usefulOnly.has(h.id))
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
 function usefulItems() { return getUsefulItems(allHobbies(), usefulData); }
 function getUsefulItem(id) { return usefulItems().find((it) => it.id === id) || null; }
-function syncUrl() { syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId, usefulArea, openInterestId); }
+function syncUrl() { syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId, usefulArea, openInterestId, quizUi.shared ? quizUi.code : null); }
 function usefulView() { return { areas: usefulData.areas, area: usefulArea, allStarted: usefulAllStarted }; }
 
 // Whether the hobby page holds anything of the user's own for this hobby.
@@ -225,6 +236,60 @@ function setInterestStatus(interestId, nextStatus) {
     },
     { toast: labels[nextStatus] || `Updated "${name}"` }
   );
+}
+
+// Keep a finished short quiz, so its picks are there next time.
+function rememberMiniQuiz() {
+  const { kind, answers, stepIndex, shared, fromLink } = quizUi;
+  // Answers that came from a link never replace saved ones without "Keep as my answers".
+  if (shared || (fromLink && state.miniQuiz?.[kind]) || stepIndex < MINI_QUIZZES[kind].steps.length) return;
+  keepThroughUndo((s) => { s.miniQuiz = { ...s.miniQuiz, [kind]: structuredClone(answers) }; });
+}
+
+async function copyQuizLink(kind) {
+  const answers = kind === "fun" ? (quizUi.shared?.answers || sanitizeQuiz(pruneQuiz(quizDraft)) || {}) : quizUi.answers;
+  const url = `${window.location.href.split(/[?#]/)[0]}?view=quiz&answers=${encodeQuizShare(kind, answers)}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast("Link copied");
+  } catch {
+    quizUi = { ...quizUi, link: url };
+    renderAll();
+    document.querySelector("#quiz-root .quiz-link-box input")?.select();
+  }
+}
+
+// Turn the answers from a shared link into the saved ones, asking before replacing any.
+function adoptSharedQuiz() {
+  const { kind, answers } = quizUi.shared;
+  const existing = kind === "fun" ? state.quiz : state.miniQuiz?.[kind];
+  if (existing && !quizUi.confirmAdopt) { quizUi = { ...quizUi, confirmAdopt: true }; renderAll(); return; }
+  keepThroughUndo((s) => {
+    if (kind === "fun") s.quiz = structuredClone(answers);
+    else s.miniQuiz = { ...s.miniQuiz, [kind]: structuredClone(answers) };
+  });
+  quizDraft = getQuizDraft(state);
+  quizUi = { ...quizUi, shared: null, code: null, confirmAdopt: false };
+  renderAll();
+  focusQuizHeading();
+  showToast("Saved as your answers");
+}
+
+// Number keys answer the question on screen; Enter and Backspace move on and back.
+function handleQuizKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
+  const root = document.getElementById("quiz-root");
+  const options = root.querySelectorAll("[data-quiz-single], [data-quiz-multi], [data-mini-answer], [data-quiz-mood]");
+  if (!options.length) return false;
+  let target = null;
+  if (/^[1-9]$/.test(e.key)) target = options[Number(e.key) - 1];
+  else if (e.key === "Backspace") target = root.querySelector(".quiz-nav-back");
+  // Enter on a focused button or link already presses it.
+  else if (e.key === "Enter" && !e.target.closest?.("a, button")) target = root.querySelector(".quiz-nav-next");
+  if (!target) return false;
+  e.preventDefault();
+  target.click();
+  return true;
 }
 
 // Moving between quiz steps and results removes the button that did it.
@@ -951,9 +1016,9 @@ function renderAll() {
     if (!filtered.length) renderNoResults(catalog);
   } else if (activeView === "quiz") {
     const mini = quizUi.phase === "mini" ? quizUi.kind : null;
-    if (mini === "curious" && !interestsData) ensureInterestsLoaded();
+    if ((mini === "curious" || quizUi.phase === "results") && !interestsData) ensureInterestsLoaded();
     renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state, quizUi, {
-      usefulItems: mini === "useful" ? usefulItems() : [],
+      usefulItems: mini === "useful" || quizUi.phase === "results" ? usefulItems() : [],
       areas: usefulData.areas,
       interests: interestsData?.interests,
     });
@@ -1739,7 +1804,9 @@ function wireEvents() {
     const mood = e.target.closest("[data-quiz-mood]");
     if (mood) {
       const kind = mood.dataset.quizMood;
-      quizUi = kind === "fun" ? { phase: "step", stepIndex: 0 } : { phase: "mini", kind, stepIndex: 0, answers: {} };
+      const saved = state.miniQuiz?.[kind];
+      quizUi = kind === "fun" ? { phase: "step", stepIndex: 0 }
+        : { phase: "mini", kind, stepIndex: saved ? MINI_QUIZZES[kind].steps.length : 0, answers: cleanMiniAnswers(kind, saved) };
       renderAll(); focusQuizHeading(); return;
     }
     const answer = e.target.closest("[data-mini-answer]");
@@ -1754,12 +1821,16 @@ function wireEvents() {
       }
       quizUi.answers[field] = val;
       quizUi = { ...quizUi, stepIndex: quizUi.stepIndex + 1 };
+      rememberMiniQuiz();
       renderAll(); focusQuizHeading(); return;
     }
     const miniGo = e.target.closest("[data-mini-go]");
     if (miniGo) {
       const stepIndex = Number(miniGo.dataset.miniGo);
-      quizUi = stepIndex < 0 ? { phase: "mood", stepIndex: 0 } : { ...quizUi, stepIndex };
+      // Once changed, the answers no longer match the link they came from.
+      const fromLink = Boolean(quizUi.shared || quizUi.fromLink);
+      quizUi = stepIndex < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "mini", kind: quizUi.kind, answers: quizUi.answers, stepIndex, fromLink };
+      if (stepIndex >= 0) rememberMiniQuiz();
       renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     const miniAll = e.target.closest("[data-mini-all]");
@@ -1768,6 +1839,9 @@ function wireEvents() {
     if (miniSkill) { openUsefulDrawer(miniSkill.dataset.openUseful); return; }
     const miniTopic = e.target.closest("[data-open-interest]");
     if (miniTopic) { openInterestDrawer(miniTopic.dataset.openInterest); return; }
+    const copyBtn = e.target.closest("[data-quiz-copy-link]");
+    if (copyBtn) { copyQuizLink(copyBtn.dataset.quizCopyLink); return; }
+    if (e.target.closest("[data-quiz-adopt]")) { adoptSharedQuiz(); return; }
     if (e.target.closest("[data-quiz-prev]")) {
       const prev = prevQuizStep(quizUi.stepIndex || 0, quizDraft);
       quizUi = prev < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "step", stepIndex: prev };
@@ -2109,6 +2183,7 @@ function wireEvents() {
     }
     if (e.key === "Tab" && !anyModalOpen) { trapPanelFocus(e); return; }
     if (inInput || anyModalOpen) return;
+    if (activeView === "quiz" && !openHobbyId && !openInterestId && !openUsefulId && handleQuizKey(e)) return;
     if (e.key === "?") { e.preventDefault(); document.getElementById("shortcuts-modal").showModal(); return; }
     if (e.key === "/" && !openHobbyId && !openInterestId && !openUsefulId) {
       e.preventDefault();
