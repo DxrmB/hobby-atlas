@@ -131,8 +131,8 @@
         "url": "https://www.reddit.com/r/projecteuler/"
       },
       {
-        "label": "MIT OpenCourseWare: 6.042J Mathematics for Computer Science",
-        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+        "label": "Project Euler: what it is and how to start",
+        "url": "https://projecteuler.net/about",
         "level": "start"
       },
       {
@@ -234,8 +234,8 @@
         "level": "further"
       },
       {
-        "label": "Brendan Gregg: Linux Systems Performance (USENIX LISA19 talk)",
-        "url": "https://www.youtube.com/watch?v=fhBHvsi0Ql0",
+        "label": "LiveOverflow: Binary exploitation and memory corruption series",
+        "url": "https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN",
         "level": "advanced"
       }
     ],
@@ -624,8 +624,8 @@
         "level": "advanced"
       },
       {
-        "label": "World Mental Calculation: Mental Calculation World Cup",
-        "url": "https://worldmentalcalculation.com/mental-calculation-world-cup/",
+        "label": "World Mental Calculation: cross-multiplication for large numbers",
+        "url": "https://worldmentalcalculation.com/how-to-multiply-large-numbers-in-your-head-cross-multiplication/",
         "level": "advanced"
       }
     ],
@@ -1008,8 +1008,8 @@
         "level": "further"
       },
       {
-        "label": "Eric Wastl (CppNorth): Keynote — Advent of Code, Behind the Scenes",
-        "url": "https://www.youtube.com/watch?v=uZ8DcbhojOw",
+        "label": "mebeim: Advent of Code solutions and walkthroughs",
+        "url": "https://github.com/mebeim/aoc",
         "level": "advanced"
       }
     ],
@@ -1818,8 +1818,8 @@
         "level": "advanced"
       },
       {
-        "label": "Metaculus: Competitive forecasting tournaments",
-        "url": "https://www.metaculus.com/tournaments/",
+        "label": "Good Judgment: Ten Commandments for Aspiring Superforecasters",
+        "url": "https://goodjudgment.com/philip-tetlocks-10-commandments-of-superforecasting/",
         "level": "advanced"
       }
     ],
@@ -3594,8 +3594,8 @@
         "level": "further"
       },
       {
-        "label": "TED-Ed (Dan Van der Vieren): Can You Solve Einstein's Riddle?",
-        "url": "https://www.youtube.com/watch?v=1rDVz_Fb6HQ",
+        "label": "Puzzle Baron: how to solve a hard logic puzzle, advanced techniques (video)",
+        "url": "https://www.youtube.com/watch?v=zskuXqkkyDM",
         "level": "advanced"
       },
       {
@@ -4289,8 +4289,8 @@
         "level": "tool"
       },
       {
-        "label": "MIT 15.S50 Poker Class: Lecture 3 Featuring Bill Chen (Game Theory)",
-        "url": "https://www.youtube.com/watch?v=BuxCNZ0RVKA",
+        "label": "MIT OpenCourseWare (Bill Chen): game theory guest lecture, 15.S50",
+        "url": "https://www.youtube.com/watch?v=MnbQjpejZt4",
         "level": "advanced"
       }
     ],
@@ -4482,8 +4482,8 @@
         "level": "start"
       },
       {
-        "label": "SmallAnt: how to set up a speedrun timer (LiveSplit tutorial)",
-        "url": "https://www.youtube.com/watch?v=xq2MCodtH34",
+        "label": "Kotaku: how to start speedrunning video games",
+        "url": "https://kotaku.com/how-to-start-speedrunning-video-games-1796984207",
         "level": "start"
       },
       {
@@ -5252,8 +5252,8 @@
         "level": "further"
       },
       {
-        "label": "FIG: Rhythmic Gymnastics 2025-2028 Body Difficulties brochure",
-        "url": "https://www.gymnastics.sport/publicdir/rules/files/en_1.1%20-%20RG%20Code%20of%20Points%202025-2028%20-%20Brochure%20of%20all%20current%20Body%20Difficulties.pdf",
+        "label": "Emmet Louis: Front splits deep dive",
+        "url": "https://www.youtube.com/watch?v=c-NBDZpK9bA",
         "level": "advanced"
       }
     ],
@@ -5513,8 +5513,8 @@
         "level": "further"
       },
       {
-        "label": "England Boxing: Shadow boxing tactical drills",
-        "url": "https://www.englandboxing.org/news_articles/england-boxing-shadow-boxing-drills-week-10/",
+        "label": "Tony Jeffries (Olympic medallist): advanced boxing footwork drills",
+        "url": "https://www.youtube.com/watch?v=kniLvayeFnY",
         "level": "advanced"
       }
     ],
@@ -6799,8 +6799,8 @@
         "level": "further"
       },
       {
-        "label": "California Academy of Sciences: City Nature Challenge",
-        "url": "https://www.calacademy.org/community-science/city-nature-challenge",
+        "label": "iNaturalist: learning to identify plants, identifying webinar (video)",
+        "url": "https://www.youtube.com/watch?v=leDTjupNpVA",
         "level": "advanced"
       }
     ],
@@ -7806,8 +7806,8 @@
         "url": "https://www.reddit.com/r/Ships/"
       },
       {
-        "label": "International Maritime Organization: AIS transponders overview",
-        "url": "https://www.imo.org/en/ourwork/safety/pages/ais.aspx",
+        "label": "Global Investigative Journalism Network: tracking ships at sea",
+        "url": "https://gijn.org/resource/tracking-ships-at-sea/",
         "level": "start"
       },
       {
@@ -8636,8 +8636,8 @@
         "level": "further"
       },
       {
-        "label": "Wikimania 2006: Validation on Wikipedia talk",
-        "url": "https://www.youtube.com/watch?v=U_wm_WP3juc",
+        "label": "Mike Caulfield (Hapgood): SIFT, four moves for checking sources",
+        "url": "https://hapgood.us/2019/06/19/sift-the-four-moves/",
         "level": "advanced"
       },
       {
@@ -9138,8 +9138,8 @@
         "level": "advanced"
       },
       {
-        "label": "Language Creation Society: Language Creation Conference",
-        "url": "https://conlang.org/language-creation-conference/",
+        "label": "Biblaridion: How to Make a Language, phonological evolution (video)",
+        "url": "https://www.youtube.com/watch?v=mwv7iFc2s5c",
         "level": "advanced"
       },
       {
@@ -9233,8 +9233,8 @@
         "level": "further"
       },
       {
-        "label": "NativLang: Mouth Tricks — how Classical Chinese was reworded across local languages",
-        "url": "https://www.youtube.com/watch?v=2WC05twH0s4",
+        "label": "Piotr Wozniak (SuperMemo): twenty rules of formulating knowledge",
+        "url": "https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge",
         "level": "advanced"
       },
       {
@@ -9510,8 +9510,8 @@
         "level": "further"
       },
       {
-        "label": "George Saunders (Penguin Random House): A Swim in a Pond in the Rain",
-        "url": "https://www.penguinrandomhouse.com/books/609280/a-swim-in-a-pond-in-the-rain-by-george-saunders/",
+        "label": "The Believer: George Saunders on close-reading Russian short stories",
+        "url": "https://www.thebeliever.net/logger/an-interview-with-george-saunders/",
         "level": "advanced"
       },
       {
@@ -9796,8 +9796,8 @@
         "level": "further"
       },
       {
-        "label": "Christine Sun Kim (TED): The enchanting music of sign language",
-        "url": "https://www.ted.com/talks/christine_sun_kim_the_enchanting_music_of_sign_language",
+        "label": "RIT Libraries: Clayton Valli's 1987 ASL poetry performance",
+        "url": "https://www.youtube.com/watch?v=QzePG4rbTB8",
         "level": "advanced"
       },
       {
@@ -9987,8 +9987,8 @@
         "level": "further"
       },
       {
-        "label": "Stewart Hicks: The Problem With Colorful Houses architecture essay",
-        "url": "https://www.youtube.com/watch?v=RjJO-fCWR54",
+        "label": "Historic England: Understanding Historic Buildings, a recording guide",
+        "url": "https://historicengland.org.uk/images-books/publications/understanding-historic-buildings/",
         "level": "advanced"
       },
       {
@@ -10183,8 +10183,8 @@
         "level": "further"
       },
       {
-        "label": "TransitCenter: in-depth transit planning research publications",
-        "url": "https://transitcenter.org/publications/",
+        "label": "Auckland Conversations: Jarrett Walker on integrated public transport network design",
+        "url": "https://www.youtube.com/watch?v=-cS8ePs7cbs",
         "level": "advanced"
       },
       {
@@ -10492,8 +10492,8 @@
         "level": "further"
       },
       {
-        "label": "Robert J. Lang (TED Talk): The math and magic of origami",
-        "url": "https://www.ted.com/talks/robert_lang_the_math_and_magic_of_origami",
+        "label": "Robert J. Lang: Polypolyhedra, interwoven modular origami",
+        "url": "https://langorigami.com/article/polypolyhedra/",
         "level": "advanced"
       },
       {
@@ -11403,8 +11403,8 @@
         "level": "further"
       },
       {
-        "label": "PACE Worldwide: Basic Soldering Lesson 1 - Solder & Flux (YouTube)",
-        "url": "https://www.youtube.com/watch?v=vIT4ra6Mo0s",
+        "label": "PACE Worldwide: rework and repair, component removal",
+        "url": "https://www.youtube.com/watch?v=h_RiRL-flgs",
         "level": "advanced"
       },
       {
@@ -11905,8 +11905,8 @@
         "level": "start"
       },
       {
-        "label": "SerpaDesign: closed terrarium and bioactive build tutorials (YouTube)",
-        "url": "https://www.youtube.com/@SerpaDesign",
+        "label": "SerpaDesign: Making a bottle terrarium and closed terrarium basics",
+        "url": "https://www.youtube.com/watch?v=7Lg4tzkHgVo",
         "level": "start"
       },
       {
@@ -11920,8 +11920,8 @@
         "level": "further"
       },
       {
-        "label": "Terrarium Tribe: long-term sealed ecosystem case studies (incl. David Latimer)",
-        "url": "https://terrariumtribe.com/how-long-do-terrariums-last/",
+        "label": "SerpaDesign: A closed terrarium after 7 years",
+        "url": "https://www.youtube.com/watch?v=YqtNzVFj9qA",
         "level": "advanced"
       },
       {
@@ -12221,8 +12221,8 @@
         "level": "advanced"
       },
       {
-        "label": "Sheldon Brown (Jobst Brandt): working on a bicycle upside-down",
-        "url": "https://www.sheldonbrown.com/brandt/upside-down.html",
+        "label": "Park Tool: Cup-and-cone hub overhaul and adjustment",
+        "url": "https://www.parktool.com/en-int/blog/repair-help/hub-overhaul-and-adjustment",
         "level": "advanced"
       },
       {
@@ -12448,13 +12448,13 @@
         "level": "further"
       },
       {
-        "label": "Alex McLean (TEDxHull): Algorave algorithmic dance culture talk",
-        "url": "https://www.youtube.com/watch?v=nAGjTYa95HM",
+        "label": "Switch Angel: live-coding trance music from scratch (video)",
+        "url": "https://www.youtube.com/watch?v=iu5rnQkfO6M",
         "level": "advanced"
       },
       {
-        "label": "Sam Aaron (TEDxNewcastle): Programming as Performance talk",
-        "url": "https://www.youtube.com/watch?v=TK1mBqKvIyU",
+        "label": "Dan Gorelick: Piano Phase, live TidalCycles performance (video)",
+        "url": "https://www.youtube.com/watch?v=Hc-lcAajQxo",
         "level": "advanced"
       }
     ],
@@ -13356,8 +13356,8 @@
         "level": "further"
       },
       {
-        "label": "Jake Weidmann (TEDxMileHigh): Why write? Penmanship for the 21st Century",
-        "url": "https://www.youtube.com/watch?v=85bqT904VWA",
+        "label": "Paul Antonio (PAScribe): Building an italic hand",
+        "url": "https://www.youtube.com/watch?v=Wn5zE2l2_2M",
         "level": "advanced"
       }
     ],
@@ -13457,8 +13457,8 @@
         "level": "advanced"
       },
       {
-        "label": "Aaron Draplin (TEDxPortland): Making it in the little leagues talk",
-        "url": "https://www.youtube.com/watch?v=_PMK1M7ZxJc",
+        "label": "OH no Type Company (James Edmondson): Spacing type, a teaching essay",
+        "url": "https://ohnotype.co/blog/spacing",
         "level": "advanced"
       }
     ],
@@ -13538,8 +13538,8 @@
         "url": "https://www.reddit.com/r/fieldrecording/"
       },
       {
-        "label": "George Vlad: 5 Field Recording Mistakes (and how to fix them)",
-        "url": "https://www.youtube.com/watch?v=XX6NqUkQvfk",
+        "label": "Alex Vendura: field recording basics (video)",
+        "url": "https://www.youtube.com/watch?v=-QRin6d-ojg",
         "level": "start"
       },
       {
@@ -13558,8 +13558,8 @@
         "level": "further"
       },
       {
-        "label": "Bernie Krause (TED): The voice of the natural world talk",
-        "url": "https://www.youtube.com/watch?v=uTbA-mxo858",
+        "label": "George Vlad: recording with drop rigs in Sumatra (video)",
+        "url": "https://www.youtube.com/watch?v=Gci_7TYnhLE",
         "level": "advanced"
       },
       {
@@ -14060,8 +14060,8 @@
         "level": "start"
       },
       {
-        "label": "Bill Hilton: How To Play Piano for Beginners — Lesson 2",
-        "url": "https://www.youtube.com/watch?v=3BULT0-joT0",
+        "label": "Pianote: learn piano in 5 days, a beginner plan",
+        "url": "https://www.youtube.com/watch?v=ksofktliRO0",
         "level": "start"
       },
       {
@@ -14075,8 +14075,8 @@
         "level": "advanced"
       },
       {
-        "label": "Yuja Wang: Rachmaninoff Vocalise live performance",
-        "url": "https://www.youtube.com/watch?v=1yTyYpWqsZU",
+        "label": "Deutsche Grammophon (Yuja Wang): Rachmaninov Prelude in G minor, live",
+        "url": "https://www.youtube.com/watch?v=GhBXx-2PadM",
         "level": "advanced"
       }
     ],
@@ -14296,8 +14296,8 @@
         "level": "start"
       },
       {
-        "label": "16colo.rs: ANSI and ASCII tutorial archive",
-        "url": "https://16colo.rs/tags/tutorial",
+        "label": "Joan Stark: ASCII art tutorial",
+        "url": "https://ludd.ltu.se/~vk/pics/ascii/junkyard/techstuff/tutorials/Joan_Stark.html",
         "level": "start"
       },
       {
@@ -14409,8 +14409,8 @@
         "level": "advanced"
       },
       {
-        "label": "Harold McGee: On Food and Cooking (Simon & Schuster)",
-        "url": "https://www.simonandschuster.com/books/On-Food-and-Cooking/Harold-McGee/9781416556374",
+        "label": "Harvard SEAS (Harold McGee and Dave Arnold): lecture on pyrolysis in cooking",
+        "url": "https://www.youtube.com/watch?v=diX8EQLRGI8",
         "level": "advanced"
       },
       {
@@ -14669,8 +14669,8 @@
         "level": "start"
       },
       {
-        "label": "King Arthur Baking: Baker's percentage reference",
-        "url": "https://www.kingarthurbaking.com/pro/reference/bakers-percentage",
+        "label": "The Perfect Loaf (Maurizio Leo): Beginner's sourdough bread",
+        "url": "https://www.theperfectloaf.com/beginners-sourdough-bread/",
         "level": "start"
       },
       {
@@ -14781,13 +14781,13 @@
         "level": "further"
       },
       {
-        "label": "AVPN: International Neapolitan Pizza Regulations",
-        "url": "https://www.pizzanapoletana.org/en/ricetta_pizza_napoletana",
+        "label": "Vito Iacopelli: understanding biga percentages for pizza dough",
+        "url": "https://www.youtube.com/watch?v=HJhteFmrU5M",
         "level": "advanced"
       },
       {
-        "label": "Modernist Cuisine: Modernist Pizza",
-        "url": "https://modernistcuisine.com/books/modernist-pizza/",
+        "label": "Modernist Cuisine: cold-proofing pizza dough",
+        "url": "https://modernistcuisine.com/mp/cold-proofing-pizza-dough/",
         "level": "advanced"
       },
       {
@@ -14981,8 +14981,8 @@
         "level": "further"
       },
       {
-        "label": "Hachette: The Flavor Bible (Page & Dornenburg)",
-        "url": "https://www.hachettebookgroup.com/titles/karen-page/the-flavor-bible/9780316118408/",
+        "label": "America's Test Kitchen (Lan Lam): getting the most flavour from spices",
+        "url": "https://www.youtube.com/watch?v=oqbMnbUj4do",
         "level": "advanced"
       },
       {
@@ -17128,8 +17128,8 @@
         "level": "further"
       },
       {
-        "label": "IronMind: Captains of Crush official certifiers",
-        "url": "https://ironmind.com/product-info/certification/captains-of-crush/whos-new-captains-of-crush/",
+        "label": "Lattice Training: best and worst grip strength exercises (video)",
+        "url": "https://www.youtube.com/watch?v=3LxJuSZwx4U",
         "level": "advanced"
       }
     ],
@@ -17564,8 +17564,8 @@
         "url": "https://www.reddit.com/r/TidePooling/"
       },
       {
-        "label": "NOAA National Ocean Service: What is a tide pool?",
-        "url": "https://oceanservice.noaa.gov/facts/tide-pool.html",
+        "label": "Marine Conservation Society: Rock pooling guide",
+        "url": "https://www.youtube.com/watch?v=H1pd2jNcDnQ",
         "level": "start"
       },
       {
@@ -17584,8 +17584,8 @@
         "level": "further"
       },
       {
-        "label": "MarLIN: MarESA marine sensitivity assessment manual (PDF)",
-        "url": "https://www.marlin.ac.uk/assets/pdf/MarLIN-MarESA-Manual-July2025(1).pdf",
+        "label": "MARINe (UC Santa Cruz): Rocky intertidal biodiversity survey methods",
+        "url": "https://marine.ucsc.edu/survey-methods/biodiversity-surveys/",
         "level": "advanced"
       }
     ],
@@ -17810,8 +17810,8 @@
         "level": "further"
       },
       {
-        "label": "Prism Kites: Kites in Flight showcase (YouTube playlist)",
-        "url": "https://youtube.com/playlist?list=PL6F2B3B7AA9459CEA",
+        "label": "Dodd Gross: Flight School, axel trick group (video)",
+        "url": "https://www.youtube.com/watch?v=BaIO8ACgMls",
         "level": "advanced"
       }
     ],
@@ -18972,8 +18972,8 @@
         "level": "advanced"
       },
       {
-        "label": "KEXP: Twin Temple — Full Performance live session",
-        "url": "https://www.youtube.com/watch?v=-CMUH3wIzqE",
+        "label": "12tone: How to Listen to Music Like a Pro (video)",
+        "url": "https://www.youtube.com/watch?v=1JCRvUJUBQ0",
         "level": "advanced"
       }
     ],
@@ -19057,8 +19057,8 @@
         "level": "start"
       },
       {
-        "label": "WebAIM: Understanding WCAG 2 Contrast and Color Requirements",
-        "url": "https://webaim.org/articles/contrast/",
+        "label": "Blender Guru: Understanding Color (video)",
+        "url": "https://www.youtube.com/watch?v=Qj1FK8n7WgY",
         "level": "start"
       },
       {
@@ -19570,8 +19570,8 @@
         "level": "start"
       },
       {
-        "label": "Shmups Wiki: arcade shoot 'em up glossary and mechanics reference",
-        "url": "https://shmups.wiki/library/Help:Glossary",
+        "label": "Shmups Wiki: Boghog's bullet hell shmup 101",
+        "url": "https://shmups.wiki/library/Boghog%27s_bullet_hell_shmup_101",
         "level": "start"
       },
       {
@@ -20410,13 +20410,13 @@
         "level": "further"
       },
       {
-        "label": "TERPECA: 2026 Top Escape Rooms Project world rankings",
-        "url": "https://terpeca.com/results/2026",
+        "label": "Room Escape Artist: five tips for Japanese escape games",
+        "url": "https://roomescapeartist.com/2026/12/20/5-tips-for-success-in-japanese-escape-games/",
         "level": "advanced"
       },
       {
-        "label": "Top Escape Rooms Project: 2026 TERPECA Awards Show",
-        "url": "https://www.youtube.com/watch?v=0jh0AZJWxKA",
+        "label": "Scott Nicholson: Ask Why, escape room design paper (PDF)",
+        "url": "https://scottnicholson.com/pubs/askwhy.pdf",
         "level": "advanced"
       }
     ],
@@ -21294,8 +21294,8 @@
         "level": "further"
       },
       {
-        "label": "Nob Yoshigahara Puzzle Design Competition: Award-winning mechanical puzzle archive",
-        "url": "https://puzzleworld.org/DesignCompetition/",
+        "label": "Jaap Scherphuis: Jaap's Puzzle Page of solutions",
+        "url": "https://www.jaapsch.net/puzzles/",
         "level": "advanced"
       },
       {
@@ -21505,8 +21505,8 @@
         "level": "further"
       },
       {
-        "label": "Mysteries on the Net: How to write and host your own murder mystery party (Part 1)",
-        "url": "https://www.youtube.com/watch?v=MWZ4YcCA3-0",
+        "label": "Freeform Games: writing a murder, plot and clue design",
+        "url": "https://www.freeformgames.com/blog/writing-a-murder/",
         "level": "advanced"
       }
     ],
@@ -22719,8 +22719,8 @@
         "level": "advanced"
       },
       {
-        "label": "Summoning Salt: World Record Progression — Donkey Kong 64",
-        "url": "https://www.youtube.com/watch?v=3QtK0MB_PDE",
+        "label": "Game Maker's Toolkit: the world design of Hollow Knight (Boss Keys)",
+        "url": "https://www.youtube.com/watch?v=7ITtPPE-pXE",
         "level": "advanced"
       }
     ],
@@ -22793,8 +22793,8 @@
         "level": "start"
       },
       {
-        "label": "UploadVR: Beginner's guide to VR FAQ",
-        "url": "https://www.uploadvr.com/beginners-guide-vr-faq-everything-you-need-to-know/",
+        "label": "Eat Sleep Tech: Quest 3S, a complete beginner's guide",
+        "url": "https://www.youtube.com/watch?v=7icrTvGxR2M",
         "level": "start"
       },
       {
@@ -22808,13 +22808,13 @@
         "level": "further"
       },
       {
-        "label": "BeatLeader: Ranked leaderboards & 3D VR replays",
-        "url": "https://beatleader.com/leaderboards",
+        "label": "LSToast: Rap God full combo, number one score in Beat Saber",
+        "url": "https://www.youtube.com/watch?v=P9NII2xmWVk",
         "level": "advanced"
       },
       {
-        "label": "ScoreSaber: Global player rankings",
-        "url": "https://scoresaber.com/rankings",
+        "label": "Shani132: Better accuracy and higher scores in Beat Saber",
+        "url": "https://www.youtube.com/watch?v=XsA5RSzO6mQ",
         "level": "advanced"
       }
     ],
@@ -23092,8 +23092,8 @@
         "level": "tool"
       },
       {
-        "label": "Archaeological Institute of America: Archaeological Fieldwork Opportunities Bulletin",
-        "url": "https://www.archaeological.org/programs/professionals/fieldwork/afob/",
+        "label": "The Irish Times (Gemma Tipton): How to go on an archaeological dig",
+        "url": "https://www.irishtimes.com/culture/2023/10/21/how-to-go-on-an-archaeological-dig-be-patient-its-not-all-indiana-jones",
         "level": "start"
       },
       {
@@ -23307,8 +23307,8 @@
         "level": "further"
       },
       {
-        "label": "SpaceWeatherLive: Halloween 2003 vs. May 2024 G5 solar storms analysis",
-        "url": "https://www.spaceweatherlive.com/en/news/view/544/20240517-let-s-compare-halloween-2003-vs-may-2024-solar-storms.html",
+        "label": "Vincent Ledvina: What is a substorm and how can you forecast one?",
+        "url": "https://www.youtube.com/watch?v=K8Iy8biRMOE",
         "level": "advanced"
       }
     ],
@@ -23405,8 +23405,8 @@
         "level": "further"
       },
       {
-        "label": "The Battlefields Trust (UK): Battlefield investigation policy and guidance",
-        "url": "https://www.battlefieldstrust.com/page228.asp",
+        "label": "American Battlefield Trust: Antietam battlefield virtual tour",
+        "url": "https://www.youtube.com/watch?v=lkTFo_-J5Jc",
         "level": "advanced"
       }
     ],
@@ -23970,8 +23970,8 @@
     ],
     "resources": [
       {
-        "label": "Butser Ancient Farm: free learning resources on ancient crafts and buildings",
-        "url": "https://www.butserancientfarm.co.uk/learning/resources",
+        "label": "Kent Archaeological Society: the importance of experimental archaeology",
+        "url": "https://www.kentarchaeology.org.uk/magazine/122/03-the-importance-of-experimental-archaeology",
         "level": "start"
       },
       {
@@ -24005,8 +24005,8 @@
         "level": "advanced"
       },
       {
-        "label": "Sagnlandet Lejre: archaeological research and development reports",
-        "url": "https://sagnlandet.dk/en/blog/category/research-development/",
+        "label": "EXARC Journal: Experimental Archaeology, Who Does It, What Is the Use?",
+        "url": "https://exarc.net/issue-2019-1/ea/experimental-archaeology-who-does-it-what-use",
         "level": "advanced"
       },
       {
@@ -24086,8 +24086,8 @@
         "level": "start"
       },
       {
-        "label": "UK Fossils: Fossil hunting at Charmouth walkthrough",
-        "url": "https://www.youtube.com/watch?v=8gmELb_qKII",
+        "label": "Natural History Museum: how to find fossils on the Isle of Wight (video)",
+        "url": "https://www.youtube.com/watch?v=A8XIbStSVj4",
         "level": "start"
       },
       {
@@ -24581,8 +24581,8 @@
     ],
     "resources": [
       {
-        "label": "Chris Fleet (National Library of Scotland): How to use historic maps for land research",
-        "url": "https://www.youtube.com/watch?v=I_U4v4S03kA",
+        "label": "GBH Forum Network: What is Industrial Archeology, lecture by Sara Wermiel (video)",
+        "url": "https://www.youtube.com/watch?v=B_GwL1C1_H8",
         "level": "start"
       },
       {
@@ -24596,8 +24596,8 @@
         "level": "further"
       },
       {
-        "label": "Association for Industrial Archaeology: Recent award-winning projects",
-        "url": "https://industrial-archaeology.org/aia-awards/recent-winners/",
+        "label": "Historic England: Science for Historic Industries, investigation guidelines",
+        "url": "https://historicengland.org.uk/images-books/publications/science-for-historic-industries/",
         "level": "advanced"
       },
       {
@@ -25002,8 +25002,8 @@
     ],
     "resources": [
       {
-        "label": "Washington University in St. Louis (Randy Korotev): Meteorite self-test checklist",
-        "url": "https://sites.wustl.edu/meteoritesite/items/self-test-check-list/",
+        "label": "Buseck Center for Meteorite Studies (Arizona State University): How can I find a meteorite?",
+        "url": "https://meteorites.asu.edu/meteorites/how-can-i-find-a-meteorite",
         "level": "start"
       },
       {
@@ -25313,8 +25313,8 @@
         "level": "further"
       },
       {
-        "label": "MIT OpenCourseWare (Patrick Winston): How to Speak lecture",
-        "url": "https://www.youtube.com/watch?v=Unzc731iCUY",
+        "label": "Scott H. Young: the MIT Challenge, a computer science degree self-taught from free courses",
+        "url": "https://www.scotthyoung.com/blog/myprojects/mit-challenge-2/",
         "level": "advanced"
       }
     ],
@@ -26323,8 +26323,8 @@
         "level": "further"
       },
       {
-        "label": "Befriending Networks: Quality in Befriending Award",
-        "url": "https://befriending.co.uk/quality-award/",
+        "label": "Re-engage: Boundaries and managing expectations for volunteers",
+        "url": "https://reengage.org.uk/volunteer/resources/training/volunteers-handbook/volunteering-at-re-engage/boundaries-and-managing-expectations/",
         "level": "advanced"
       },
       {
@@ -26894,13 +26894,13 @@
         "level": "further"
       },
       {
-        "label": "Florence Williams (TEDxNavesink): Making spaces of awe and restoration",
-        "url": "https://www.youtube.com/watch?v=bmmnEJ4rtCI",
+        "label": "Qing Li (PMC): effect of forest bathing trips on human immune function",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2793341/",
         "level": "advanced"
       },
       {
-        "label": "Ronna Schneberger (TEDxCanmore): Those who are nature-wise",
-        "url": "https://www.youtube.com/watch?v=kYNpQu0jIyE",
+        "label": "University of Derby (Miles Richardson): pathways to a closer connection with nature",
+        "url": "https://www.derby.ac.uk/blog/pathways-closer-connection-nature",
         "level": "advanced"
       },
       {
@@ -27367,8 +27367,8 @@
         "level": "further"
       },
       {
-        "label": "BHQA / IHQF: Health Qigong Games regulations",
-        "url": "https://healthqigong.org.uk/info/?page_alias=HEALTH-QIGONG-GAMES-REGULATIONS",
+        "label": "Chinese Health Qigong Association: Ba Duan Jin technique demonstration",
+        "url": "https://www.youtube.com/watch?v=53retgqaq3o",
         "level": "advanced"
       }
     ],
@@ -27587,13 +27587,13 @@
         "level": "further"
       },
       {
-        "label": "iFixit: Gadget Teardowns",
-        "url": "https://www.ifixit.com/Teardown",
+        "label": "Learn Electronics Repair: Methodical fault-finding techniques",
+        "url": "https://www.youtube.com/watch?v=wkAp5x3Z_gc",
         "level": "advanced"
       },
       {
-        "label": "Spectruss (interview with Kyle Wiens, iFixit): How iFixit Built The World’s Biggest Repair Library",
-        "url": "https://www.youtube.com/watch?v=4XyKzpH4fRU",
+        "label": "Stuart Moores Textiles: Swiss darning to fix big holes",
+        "url": "https://www.youtube.com/watch?v=mksn3n1PrCs",
         "level": "advanced"
       }
     ],
@@ -27773,8 +27773,8 @@
         "level": "start"
       },
       {
-        "label": "Tai Chi for Health Institute: Guide to beginner practice",
-        "url": "https://taichiforhealthinstitute.org/guide-to-use-the-tai-chi-for-beginners-dvdvideo/",
+        "label": "Harvard Health: what tai chi involves and how to get started",
+        "url": "https://www.harvardhealth.org/exercise-and-fitness/the-health-benefits-of-tai-chi",
         "level": "start"
       },
       {
@@ -27788,8 +27788,8 @@
         "level": "advanced"
       },
       {
-        "label": "Yang Family Tai Chi: Ranking & grading system",
-        "url": "https://yangfamilytaichi.com/ranking-system/",
+        "label": "Yang Family Tai Chi: Grandmaster Yang Jun performs the traditional form",
+        "url": "https://www.youtube.com/watch?v=Rf0YvmuGXOw",
         "level": "advanced"
       }
     ],
@@ -27887,8 +27887,8 @@
         "level": "further"
       },
       {
-        "label": "TED (Sal Khan): Let's Teach for Mastery — Not Test Scores",
-        "url": "https://www.ted.com/talks/sal_khan_let_s_teach_for_mastery_not_test_scores",
+        "label": "Education Endowment Foundation: evidence on one-to-one tuition",
+        "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/one-to-one-tuition",
         "level": "advanced"
       }
     ],
@@ -27962,8 +27962,8 @@
         "level": "start"
       },
       {
-        "label": "Idealist / VolunteerMatch: Role directory",
-        "url": "https://www.idealist.org/volunteermatch",
+        "label": "HelpGuide: benefits of volunteering and how to choose a role",
+        "url": "https://www.helpguide.org/mental-health/wellbeing/volunteering-and-its-surprising-benefits",
         "level": "start"
       },
       {
@@ -27977,8 +27977,8 @@
         "level": "further"
       },
       {
-        "label": "VSO: Skilled volunteering abroad",
-        "url": "https://www.vsointernational.org/volunteer-with-vso",
+        "label": "OSCR (Scottish Charity Regulator): the role of the charity trustee",
+        "url": "https://www.youtube.com/watch?v=CDPADIPElec",
         "level": "advanced"
       }
     ],
@@ -28064,8 +28064,8 @@
         "level": "further"
       },
       {
-        "label": "Prof. Shane O'Mara (Trinity College Dublin): Walk the Talk lecture",
-        "url": "https://www.youtube.com/watch?v=fIs0KAwRd6s",
+        "label": "Greater Good in Action (UC Berkeley): the Awe Outing walking practice",
+        "url": "https://ggia.berkeley.edu/practice/awe_walk",
         "level": "advanced"
       },
       {
@@ -28363,8 +28363,8 @@
         "level": "further"
       },
       {
-        "label": "Cake International: Global sugar art competition",
-        "url": "https://www.cakeinternational.co.uk/competitions/",
+        "label": "Julia M. Usher: How to pipe royal icing roses",
+        "url": "https://www.youtube.com/watch?v=iyIh2DeJENo",
         "level": "advanced"
       },
       {
@@ -28441,8 +28441,8 @@
         "level": "start"
       },
       {
-        "label": "Leave No Trace: Minimizing campfire impacts",
-        "url": "https://lnt.org/why/7-principles/minimize-campfire-impacts/",
+        "label": "UCO (Dan Wowak): Four types of cooking on a campfire",
+        "url": "https://www.youtube.com/watch?v=9JD6_VqAcfA",
         "level": "start"
       },
       {
@@ -29512,8 +29512,8 @@
         "level": "further"
       },
       {
-        "label": "Meats and Sausages: Technical smoking reference",
-        "url": "https://www.meatsandsausages.com/sausage-making/smoking-meat",
+        "label": "Meats and Sausages (Marianski): cold smoking in depth",
+        "url": "https://www.meatsandsausages.com/meat-smoking/cold-smoking",
         "level": "advanced"
       },
       {
@@ -29686,8 +29686,8 @@
         "level": "further"
       },
       {
-        "label": "BJCP: Beer style guidelines",
-        "url": "https://www.bjcp.org/bjcp-style-guidelines/",
+        "label": "The Craft Beer Channel: common off-flavours in craft beer (video)",
+        "url": "https://www.youtube.com/watch?v=LhUuB3e8SBg",
         "level": "advanced"
       },
       {
@@ -29972,8 +29972,8 @@
         "level": "further"
       },
       {
-        "label": "Slow Food Foundation: Earth Markets network",
-        "url": "https://www.fondazioneslowfood.com/en/what-we-do/earth-markets/",
+        "label": "UC Davis Postharvest Center: produce facts sheets on maturity and quality",
+        "url": "https://postharvest.ucdavis.edu/produce-facts-sheets",
         "level": "advanced"
       },
       {
@@ -30279,8 +30279,8 @@
         "level": "further"
       },
       {
-        "label": "Oxford Food Symposium: Annual Symposiums & Scholarship",
-        "url": "https://www.oxfordsymposium.org.uk/symposiums/",
+        "label": "Cooking in the Archives (Marissa Nicosia and Alyssa Connell): early modern recipes remade",
+        "url": "https://rarecooking.com/",
         "level": "advanced"
       }
     ],
@@ -30459,8 +30459,8 @@
         "level": "further"
       },
       {
-        "label": "Omni Grove Park Inn: National Gingerbread House Competition",
-        "url": "https://www.omnihotels.com/hotels/asheville-grove-park/things-to-do/national-gingerbread-competition",
+        "label": "Sugar Geek Show: advanced gingerbread house techniques (video)",
+        "url": "https://www.youtube.com/watch?v=dfEOlsrALA0",
         "level": "advanced"
       },
       {
@@ -31092,8 +31092,8 @@
         "level": "further"
       },
       {
-        "label": "FDA: Acidified and low-acid canned food standards",
-        "url": "https://www.fda.gov/food/guidance-documents-regulatory-information-topic-food-and-dietary-supplements/acidified-low-acid-canned-foods-guidance-documents-regulatory-information",
+        "label": "South Dakota State Extension: how to make a safe hot sauce",
+        "url": "https://extension.sdstate.edu/how-make-safe-hot-sauce",
         "level": "advanced"
       },
       {
@@ -31166,8 +31166,8 @@
     ],
     "resources": [
       {
-        "label": "Ice Cream Science: Foundations and ingredient science",
-        "url": "https://www.icecreamscience.com/blog/category/Science",
+        "label": "America's Test Kitchen: homemade ice cream and the science behind it (video)",
+        "url": "https://www.youtube.com/watch?v=St-8kZ7vmfI",
         "level": "start"
       },
       {
@@ -31181,8 +31181,8 @@
         "level": "further"
       },
       {
-        "label": "Penn State Food Science: Ice Cream Short Course",
-        "url": "https://foodscience.psu.edu/workshops/ice-cream-short-course",
+        "label": "University of Guelph (H. Douglas Goff): Ice Cream Technology e-Book",
+        "url": "https://books.lib.uoguelph.ca/icecreamtechnologyebook/",
         "level": "advanced"
       },
       {
@@ -31363,8 +31363,8 @@
         "level": "further"
       },
       {
-        "label": "Kombucha Brewers International: Code of Practice",
-        "url": "https://kombuchabrewers.org/kombucha-code-of-practice/",
+        "label": "BC Centre for Disease Control: kombucha and jun safety guidance (PDF)",
+        "url": "https://www.bccdc.ca/resource-gallery/Documents/Educational%20Materials/EH/FPS/Food/Fermented/Fermented%20Foods%20Guideline%20-%203.11%20Kombucha%20and%20Jun.pdf",
         "level": "advanced"
       },
       {
@@ -31984,8 +31984,8 @@
         "level": "further"
       },
       {
-        "label": "La Vecchia Scuola Bolognese: Fresh pasta courses in Bologna",
-        "url": "https://www.vsb-bologna.it/en/",
+        "label": "Munchies (Evan Funke): hand-rolled pasta masterclass",
+        "url": "https://www.youtube.com/watch?v=oQtzr1cCsUQ",
         "level": "advanced"
       },
       {
@@ -32057,8 +32057,8 @@
     ],
     "resources": [
       {
-        "label": "King Arthur Baking: Pastry techniques and recipes",
-        "url": "https://www.kingarthurbaking.com/recipes/pastry",
+        "label": "Auguste Escoffier School of Culinary Arts: Six pastries every baker should know",
+        "url": "https://www.escoffier.edu/blog/baking-pastry/pastries-every-baker-should-know/",
         "level": "start"
       },
       {
@@ -32072,8 +32072,8 @@
         "level": "further"
       },
       {
-        "label": "FERRANDI Paris: Advanced French pastry training",
-        "url": "https://www.ferrandi-paris.com/en",
+        "label": "The Artisan Crust: Croissant masterclass with Scott Megee",
+        "url": "https://www.youtube.com/watch?v=NLJZLrEM-bk",
         "level": "advanced"
       },
       {
@@ -32165,8 +32165,8 @@
         "level": "further"
       },
       {
-        "label": "Rose Levy Beranbaum: The Pie and Pastry Bible (Simon & Schuster)",
-        "url": "https://www.simonandschuster.com/books/The-Pie-and-Pastry-Bible/Rose-Levy-Beranbaum/9780684813486",
+        "label": "America's Test Kitchen (Lan Lam): the food science of pie crust",
+        "url": "https://www.youtube.com/watch?v=tJ1YdMtYDGU",
         "level": "advanced"
       },
       {
@@ -32259,8 +32259,8 @@
         "level": "advanced"
       },
       {
-        "label": "FDA: Acidified and low-acid canned food standards",
-        "url": "https://www.fda.gov/food/guidance-documents-regulatory-information-topic-food-and-dietary-supplements/acidified-low-acid-canned-foods-guidance-documents-regulatory-information",
+        "label": "NCHFP: ensuring safe canned foods and the botulism risk",
+        "url": "https://nchfp.uga.edu/how/can/general-information/ensuring-safe-canned-foods/",
         "level": "advanced"
       },
       {
@@ -32809,8 +32809,8 @@
         "level": "further"
       },
       {
-        "label": "UNESCO: Hawker culture in Singapore (intangible heritage)",
-        "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+        "label": "This American Life (Jonathan Gold): eating along every block of one street",
+        "url": "https://www.thisamericanlife.org/110/mapping/act-five-1",
         "level": "advanced"
       },
       {
@@ -33302,8 +33302,8 @@
         "level": "further"
       },
       {
-        "label": "Omotesenke: Official English site",
-        "url": "https://www.omotesenke.jp/english/",
+        "label": "Japan House London: Lecture by Urasenke tea master Kimura Sōkei",
+        "url": "https://www.youtube.com/watch?v=MRa-rtLhjcQ",
         "level": "advanced"
       }
     ],
@@ -33573,8 +33573,8 @@
         "level": "further"
       },
       {
-        "label": "UC Davis CPE: Winemaking programs",
-        "url": "https://cpe.ucdavis.edu/winemaking",
+        "label": "Vinventions (Dr Andrew Waterhouse, UC Davis): the oxidation cascade in wine",
+        "url": "https://www.youtube.com/watch?v=u20uOR0yLFg",
         "level": "advanced"
       }
     ],
@@ -34189,8 +34189,8 @@
         "url": "https://www.reddit.com/r/vinyltoys/"
       },
       {
-        "label": "The Crafsman Steady Craftin: How Japanese soft vinyl (sofubi) toys are made (video)",
-        "url": "https://www.youtube.com/watch?v=z0zUGyUxouo",
+        "label": "Artsy: 5 essential tips for buying collectible toys",
+        "url": "https://www.artsy.net/article/artsy-editorial-5-essential-tips-buying-collectible-toys",
         "level": "start"
       },
       {
@@ -34429,8 +34429,8 @@
         "level": "advanced"
       },
       {
-        "label": "BBC Radio 4: A Good Read Book Discussion Programme",
-        "url": "https://www.bbc.co.uk/programmes/b006v8jn",
+        "label": "BookBrowse: How to lead a successful book club discussion",
+        "url": "https://www.bookbrowse.com/bookclubs/advice/index.cfm/fuseaction/moderating_meetings",
         "level": "advanced"
       }
     ],
@@ -34628,8 +34628,8 @@
         "url": "https://www.reddit.com/r/spotted/"
       },
       {
-        "label": "PetaPixel: The Automotive Photography Survival Guide",
-        "url": "https://petapixel.com/2024/10/16/the-automotive-photography-survival-guide/",
+        "label": "Autocar: A rookie's guide to car spotting",
+        "url": "https://www.autocar.co.uk/car-news/features/rookies-guide-car-spotting",
         "level": "start"
       },
       {
@@ -34638,8 +34638,8 @@
         "level": "further"
       },
       {
-        "label": "Pebble Beach Concours d'Elegance: History & Traditions Showcase",
-        "url": "https://www.pebblebeachconcours.net/history-traditions/",
+        "label": "CoachBuilt.com: LeBaron coachbuilder history",
+        "url": "http://www.coachbuilt.com/bui/l/lebaron/lebaron.htm",
         "level": "advanced"
       }
     ],
@@ -34721,8 +34721,8 @@
         "url": "https://www.reddit.com/r/cassetteculture/"
       },
       {
-        "label": "Sound On Sound: Tape machine care and cleaning guide",
-        "url": "https://www.soundonsound.com/techniques/tape-machine-care",
+        "label": "DigiVintage: The ultimate beginner's guide to cassettes",
+        "url": "https://www.youtube.com/watch?v=iYOIchicJoY",
         "level": "start"
       },
       {
@@ -34731,8 +34731,8 @@
         "level": "further"
       },
       {
-        "label": "Techmoan: Cassettes — better than you don't remember (video)",
-        "url": "https://www.youtube.com/watch?v=jVoSQP2yUYA",
+        "label": "video99.co.uk: Using audio alignment cassettes",
+        "url": "https://www.youtube.com/watch?v=PwauQC7I0Wk",
         "level": "advanced"
       }
     ],
@@ -35261,8 +35261,8 @@
         "url": "https://www.reddit.com/r/comicbookcollecting/"
       },
       {
-        "label": "Overstreet Access: Comic book grading definitions guide",
-        "url": "https://www.overstreetaccess.com/grading-definitions/",
+        "label": "speedsultan: everything to know before getting into comics (video)",
+        "url": "https://www.youtube.com/watch?v=csq99dqYlRw",
         "level": "start"
       },
       {
@@ -35271,8 +35271,8 @@
         "level": "further"
       },
       {
-        "label": "CGC: Official 10-point comic grading scales",
-        "url": "https://www.cgccomics.com/grading/grading-scale/",
+        "label": "The Henry Ford: comic book preservation tips from its conservators",
+        "url": "https://www.thehenryford.org/collections/explore/articles/comic-book-preservation-tips-from-our-conservators",
         "level": "advanced"
       }
     ],
@@ -35364,13 +35364,13 @@
         "url": "https://www.reddit.com/r/Diecast/"
       },
       {
-        "label": "The Model Car Vault: 5 Tips for Diecast Collecting",
-        "url": "https://www.youtube.com/watch?v=CvIW61FV1gg",
+        "label": "Raging Diecast: Hot Wheels for beginners, complete guide (video)",
+        "url": "https://www.youtube.com/watch?v=Ww6IuZcbFfU",
         "level": "start"
       },
       {
-        "label": "Furiously Collecting: Hot Wheels Custom Wheel Swaps Tutorial",
-        "url": "https://www.youtube.com/watch?v=ateM8U_0lVI",
+        "label": "The Model Car Vault: every major diecast scale compared (video)",
+        "url": "https://www.youtube.com/watch?v=R0_YKqd_iD0",
         "level": "start"
       },
       {
@@ -35389,8 +35389,8 @@
         "level": "advanced"
       },
       {
-        "label": "Honest Diecast: The Levels of 1/64 Diecast Car Collecting",
-        "url": "https://www.youtube.com/watch?v=KlHB5PILqeg",
+        "label": "baremetalHW: Corgi Aston Martin DB5 diecast restoration (video)",
+        "url": "https://www.youtube.com/watch?v=XZXpcWsXnfE",
         "level": "advanced"
       }
     ],
@@ -36126,8 +36126,8 @@
         "level": "start"
       },
       {
-        "label": "High End Society: A simple two-step approach to loudspeaker placement (video)",
-        "url": "https://www.youtube.com/watch?v=d7kUfxMWvQQ",
+        "label": "Richer Sounds: getting started with hi-fi systems (video)",
+        "url": "https://www.youtube.com/watch?v=gQpic8E-94A",
         "level": "start"
       },
       {
@@ -36240,8 +36240,8 @@
         "level": "further"
       },
       {
-        "label": "Smithsonian Magazine: 1,000-year-old Viking sword recovered by magnet fishers",
-        "url": "https://www.smithsonianmag.com/smart-news/1000-year-old-viking-sword-emerges-from-english-river-180983936/",
+        "label": "Portable Antiquities Scheme: conservation advice notes for metal finds (PDF)",
+        "url": "https://www.lincolnmuseum.com/assets/downloads/PAS_conservation_advice_notes.pdf",
         "level": "advanced"
       },
       {
@@ -37110,8 +37110,8 @@
         "level": "further"
       },
       {
-        "label": "Vox: How an opera gets made — inside the Met (video)",
-        "url": "https://www.youtube.com/watch?v=6fbBjRnZ0j0",
+        "label": "Carnegie Hall: Joyce DiDonato master class on an aria from La bohème",
+        "url": "https://www.youtube.com/watch?v=kIZZ_rw1SYs",
         "level": "advanced"
       }
     ],
@@ -37331,8 +37331,8 @@
         "level": "further"
       },
       {
-        "label": "Nieman Storyboard: Narrative podcasts and audio storytelling craft",
-        "url": "https://niemanstoryboard.org/2023/04/19/narrative-podcasts-audio-storytelling/",
+        "label": "Transom (Rob Rosenthal): Sound School, how great audio stories are made",
+        "url": "https://transom.org/topics/soundschool/",
         "level": "advanced"
       },
       {
@@ -38531,8 +38531,8 @@
         "level": "further"
       },
       {
-        "label": "Joe Van Cleave: Typewriter Repair Bible Overview (Ep. 67)",
-        "url": "https://www.youtube.com/watch?v=kH5pZ7zjFf8",
+        "label": "Phoenix Typewriter: Escapement removal, repair and adjustment",
+        "url": "https://www.youtube.com/watch?v=iW_KWF7wcfs",
         "level": "advanced"
       }
     ],
@@ -38844,8 +38844,8 @@
         "level": "start"
       },
       {
-        "label": "Audio-Technica: Setting up the tonearm on a turntable",
-        "url": "https://www.audio-technica.com/en-eu/support/setting-up-the-tonearm-on-a-turntable",
+        "label": "Rough Trade: a rough guide to starting your vinyl collection",
+        "url": "https://blog.roughtrade.com/a-rough-guide-to-starting-your-vinyl-collection",
         "level": "start"
       },
       {
@@ -38854,8 +38854,8 @@
         "level": "further"
       },
       {
-        "label": "Audio-Technica USA: AT-LP120XUSB direct-drive setup walkthrough (video)",
-        "url": "https://www.youtube.com/watch?v=eXcgF2SY35Q",
+        "label": "Gramophone (Michael Fremer): step-by-step turntable set-up",
+        "url": "https://www.youtube.com/watch?v=YCAnSF3kMVM",
         "level": "advanced"
       }
     ],
@@ -38962,8 +38962,8 @@
         "level": "further"
       },
       {
-        "label": "Grand Prix d'Horlogerie de Genève (GPHG)",
-        "url": "https://www.gphg.org/en",
+        "label": "The Naked Watchmaker: Breitling Navitimer (Valjoux 7750) deconstruction",
+        "url": "https://www.thenakedwatchmaker.com/decon-breitling-navitimer",
         "level": "advanced"
       },
       {
@@ -39065,8 +39065,8 @@
         "level": "start"
       },
       {
-        "label": "UNESCO World Heritage Centre: The Criteria for Selection (i–x)",
-        "url": "https://whc.unesco.org/en/criteria/",
+        "label": "UNESCO World Heritage Centre: questions and answers",
+        "url": "https://whc.unesco.org/en/faq/",
         "level": "start"
       },
       {
@@ -39075,8 +39075,8 @@
         "level": "further"
       },
       {
-        "label": "UNESCO World Heritage Centre: Operational Guidelines for implementing the Convention",
-        "url": "https://whc.unesco.org/en/guidelines/",
+        "label": "ICOMOS (Jukka Jokilehto): What is Outstanding Universal Value?",
+        "url": "https://www.icomos.de/data/pdf/xvi-0421-1307-23.pdf",
         "level": "advanced"
       },
       {
@@ -39477,8 +39477,8 @@
         "level": "start"
       },
       {
-        "label": "UNESCO Intangible Cultural Heritage: Indonesian Batik",
-        "url": "https://ich.unesco.org/en/RL/indonesian-batik-00170",
+        "label": "GALLI Creative: Reflections in Batik with Rosi Robinson",
+        "url": "https://www.youtube.com/watch?v=6FZSfOt4xSI",
         "level": "advanced"
       },
       {
@@ -40048,8 +40048,8 @@
         "level": "start"
       },
       {
-        "label": "The Green Wrapper: Sashiko Visible Mending on Denim Jeans",
-        "url": "https://www.youtube.com/watch?v=bj2eZcMWsNo",
+        "label": "PAOLA: how to start upcycling your own clothes (video)",
+        "url": "https://www.youtube.com/watch?v=dA-pZbsX12w",
         "level": "start"
       },
       {
@@ -40063,8 +40063,8 @@
         "level": "further"
       },
       {
-        "label": "BlueprintDIY: 33 Ways to Upcycle Men's Thrift Clothes",
-        "url": "https://www.youtube.com/watch?v=Fs5ACzguDxc",
+        "label": "wynunlimited: how to copy any garment into a pattern (video)",
+        "url": "https://www.youtube.com/watch?v=wV2zQ07kCbo",
         "level": "advanced"
       }
     ],
@@ -40372,8 +40372,8 @@
         "level": "further"
       },
       {
-        "label": "Logos By Nick: Inkscape Complete Starter Guide for New Users",
-        "url": "https://www.youtube.com/watch?v=fzk-suGcqrc",
+        "label": "Jennifer Maker: 3D layered Cricut designs and alignment (video)",
+        "url": "https://www.youtube.com/watch?v=tRrbvsyHklc",
         "level": "advanced"
       }
     ],
@@ -40694,8 +40694,8 @@
         "level": "further"
       },
       {
-        "label": "Diamonds and Washi: Large-Format Canvas Walkthrough ('Dragon Seasons')",
-        "url": "https://www.youtube.com/watch?v=ysQpyF5hghM",
+        "label": "Diamonds and Washi: multiplacing for perfectionists (video)",
+        "url": "https://www.youtube.com/watch?v=a2HiwzfqFVw",
         "level": "advanced"
       }
     ],
@@ -40882,8 +40882,8 @@
         "level": "further"
       },
       {
-        "label": "Formula Botanica: Legal & safety compliance",
-        "url": "https://formulabotanica.com/start-your-natural-organic-skincare-business-step-4/",
+        "label": "Formula Botanica: checklist for choosing a natural preservative",
+        "url": "https://formulabotanica.com/checklist-natural-preservative-skincare/",
         "level": "advanced"
       }
     ],
@@ -41164,13 +41164,13 @@
     ],
     "resources": [
       {
-        "label": "DRY STONE TV: How to build a dry stone wall, Part 1 — Laying the foundation",
-        "url": "https://www.youtube.com/watch?v=2EP_49vNFYY",
+        "label": "DRY STONE TV: how to build a dry stone wall, the basics (video)",
+        "url": "https://www.youtube.com/watch?v=umwWXySpI2c",
         "level": "start"
       },
       {
-        "label": "DRY STONE TV: How to build a dry stone wall — Batter frames",
-        "url": "https://www.youtube.com/watch?v=0ljfK0gZmbo",
+        "label": "The Conservation Volunteers: Dry Stone Walling practical handbook",
+        "url": "https://conservationhandbooks.com/dry-stone-walling-introduction",
         "level": "start"
       },
       {
@@ -41189,8 +41189,8 @@
         "level": "further"
       },
       {
-        "label": "Dry Stone Walling Association: Pinnacle Awards showcase",
-        "url": "https://www.dswa.org.uk/pinnacle-awards/",
+        "label": "DRY STONE TV: walling with round stone (video)",
+        "url": "https://www.youtube.com/watch?v=zfvxX0fzP4w",
         "level": "advanced"
       },
       {
@@ -41284,8 +41284,8 @@
         "url": "https://en.wikipedia.org/wiki/Embroidery"
       },
       {
-        "label": "Mary Corbet (Needle 'n Thread): Tips & Techniques for Hand Embroidery",
-        "url": "https://www.needlenthread.com/tips-techniques",
+        "label": "Mary Corbet (Needle 'n Thread): hand embroidery, where to start",
+        "url": "https://www.needlenthread.com/2006/06/hand-embroidery-where-to-start.html",
         "level": "start"
       },
       {
@@ -41299,8 +41299,8 @@
         "level": "further"
       },
       {
-        "label": "Real Royalty: Inside the Royal School of Needlework (Full Documentary)",
-        "url": "https://www.youtube.com/watch?v=ARDPSLMtC1Y",
+        "label": "Royal School of Needlework: RSN Stitch Bank",
+        "url": "https://rsnstitchbank.org/",
         "level": "advanced"
       }
     ],
@@ -41587,8 +41587,8 @@
         "level": "further"
       },
       {
-        "label": "AIFD: Online floral design courses",
-        "url": "https://aifd.org/online-education/course-descriptions/",
+        "label": "HGTV: floral designer Mikey Putnam arranges with Rajiv Surendra (video)",
+        "url": "https://www.youtube.com/watch?v=KbM-xOVcVDU",
         "level": "advanced"
       }
     ],
@@ -42006,8 +42006,8 @@
         "level": "start"
       },
       {
-        "label": "L'Oréal Paris: Classic French braid guide",
-        "url": "https://www.lorealparisusa.com/beauty-magazine/hair-style/braid-hairstyles/how-to-french-braid",
+        "label": "EverydayHairInspiration: 10 easy braids for beginners (video)",
+        "url": "https://www.youtube.com/watch?v=3xfqp8lLFfQ",
         "level": "start"
       },
       {
@@ -42016,8 +42016,8 @@
         "level": "further"
       },
       {
-        "label": "Marie Claire: Competition braiding and hair artistry",
-        "url": "https://www.marieclaire.com/beauty/a35615449/black-hair-braiding-style-competitions/",
+        "label": "Nas_Thestylist: six stitch braids with design (video)",
+        "url": "https://www.youtube.com/watch?v=Z1MRYi4Xb8I",
         "level": "advanced"
       }
     ],
@@ -42534,8 +42534,8 @@
         "level": "advanced"
       },
       {
-        "label": "Kyoto Journal: profile of kintsugi artist and urushi master Mio Heki",
-        "url": "https://kyotojournal.org/our-kyoto/mio-heki-kintsugi-artist-and-urushi-master/",
+        "label": "chimahaga: repairing a large missing piece with kintsugi (video)",
+        "url": "https://www.youtube.com/watch?v=8Jgan4_wcP4",
         "level": "advanced"
       }
     ],
@@ -43348,8 +43348,8 @@
         "level": "further"
       },
       {
-        "label": "Shay Aaron (via Laughing Squid): realistic 1:12 miniature food showcase",
-        "url": "https://laughingsquid.com/new-astonishingly-realistic-miniature-food-by-shay-aaron/",
+        "label": "Stephanie Kilgast: miniature cake tutorial and clay icing tips (video)",
+        "url": "https://www.youtube.com/watch?v=N_qWW_uHtq8",
         "level": "advanced"
       }
     ],
@@ -43642,8 +43642,8 @@
         "level": "advanced"
       },
       {
-        "label": "Colossal: gargantuan needle-felted masks by Paolo Del Toro",
-        "url": "https://www.thisiscolossal.com/2018/02/gargantuan-felt-masks-paolo-del-toro/",
+        "label": "Sarafina Fiber Art: needle felting a pony, building the armature (video)",
+        "url": "https://www.youtube.com/watch?v=VvN4r3IFi2Q",
         "level": "advanced"
       }
     ],
@@ -44054,8 +44054,8 @@
         "level": "start"
       },
       {
-        "label": "James Mouland Ebru Studio: Beginners acrylic Suminagashi marbling (video)",
-        "url": "https://www.youtube.com/watch?v=PxeEGySJgd4",
+        "label": "HGTV Home (Rajiv Surendra): a beginner's guide to paper marbling",
+        "url": "https://www.youtube.com/watch?v=3x36f713jZA",
         "level": "start"
       },
       {
@@ -44069,13 +44069,13 @@
         "level": "further"
       },
       {
-        "label": "UNESCO: Ebru, Turkish art of marbling (Intangible Cultural Heritage)",
-        "url": "https://ich.unesco.org/en/RL/ebru-turkish-art-of-marbling-00644",
+        "label": "Alparslan Babaoğlu (ebru master): carnation marbling demonstration",
+        "url": "https://www.youtube.com/watch?v=RMpvNaykzlE",
         "level": "advanced"
       },
       {
-        "label": "UNESCO: Ebru, Turkish art of marbling short documentary (video)",
-        "url": "https://www.youtube.com/watch?v=6fPSwshIkv4",
+        "label": "Garip Ay: Van Gogh on Dark Water, a marbling performance",
+        "url": "https://www.youtube.com/watch?v=4dKy7HNU4vk",
         "level": "advanced"
       }
     ],
@@ -44162,8 +44162,8 @@
         "url": "https://www.reddit.com/r/papermaking/"
       },
       {
-        "label": "Janie — The Craft Princess: how to make paper step-by-step beginners guide",
-        "url": "https://www.youtube.com/watch?v=Re3hHNTSgpQ",
+        "label": "HGTV Home (Stephanie Hare): how to make handmade paper, step by step",
+        "url": "https://www.youtube.com/watch?v=RIstEAvtGRQ",
         "level": "start"
       },
       {
@@ -44172,18 +44172,18 @@
         "level": "further"
       },
       {
-        "label": "Suzanne Redmond: interview with paper artist and author Helen Hiebert",
-        "url": "https://suzanneredmond.com/249-helen-hiebert-paper-artist-author-instructor-and-podcaster/",
+        "label": "Hand Papermaking: magazine and resources for papermakers",
+        "url": "https://www.handpapermaking.org/",
         "level": "further"
       },
       {
-        "label": "Dieu Donné: contemporary hand papermaking exhibitions",
-        "url": "https://www.dieudonne.org/exhibitions",
+        "label": "University of Iowa Center for the Book: chancery papermaking, 2,000 sheets in a day",
+        "url": "https://www.youtube.com/watch?v=bggttPftmVs",
         "level": "advanced"
       },
       {
-        "label": "North American Hand Papermakers: Helen Hiebert Hall of Champions profile",
-        "url": "https://www.northamericanhandpapermakers.org/hall-of-champions/helenhiebert",
+        "label": "SUIGENKYO: how Japanese Mino washi paper is made",
+        "url": "https://www.youtube.com/watch?v=lJ0f6qbvwuY",
         "level": "advanced"
       }
     ],
@@ -46025,8 +46025,8 @@
         "level": "further"
       },
       {
-        "label": "Hackaday: Computer-Designed Portraits, Knit By Hand (Petros Vrellis showcase)",
-        "url": "https://hackaday.com/2016/07/28/computer-designed-portraits-knit-by-hand/",
+        "label": "Petros Vrellis: A New Way to Knit, computational string art",
+        "url": "https://www.artof01.com/vrellis/works/knit.html",
         "level": "advanced"
       },
       {
@@ -46128,8 +46128,8 @@
         "level": "further"
       },
       {
-        "label": "Unisub: How to Sublimate a ChromaLuxe Metal Photo Panel",
-        "url": "https://www.youtube.com/watch?v=4Dd4TWdauQg",
+        "label": "Angie Holden: sublimation printer settings and manual colour correction",
+        "url": "https://www.youtube.com/watch?v=hu0b4NQor6U",
         "level": "advanced"
       },
       {
@@ -46613,8 +46613,8 @@
         "level": "further"
       },
       {
-        "label": "TakeTwo Art: Marjolein Dallinga interview and sculptural wet-felting showcase",
-        "url": "https://taketwoart.com/featured_stories/marjolein-dallinga",
+        "label": "LivingFelt (Dawn Edwards): cracked mud vessel, felting over a resist",
+        "url": "https://www.youtube.com/watch?v=TwU71OgNJ40",
         "level": "advanced"
       },
       {
@@ -47105,8 +47105,8 @@
     ],
     "resources": [
       {
-        "label": "Cabaret Mechanical Theatre: Dug North's automata-making tips archive",
-        "url": "https://cabaret.co.uk/tag/dugs-tips/",
+        "label": "Exploratorium: Cardboard Automata starter project",
+        "url": "https://www.exploratorium.edu/tinkering/projects/cardboard-automata",
         "level": "start"
       },
       {
@@ -47224,8 +47224,8 @@
         "url": "https://www.reddit.com/r/knifemaking/"
       },
       {
-        "label": "ABANA: National Curriculum Level I",
-        "url": "https://abana.org/education/national-curriculum/level-i/",
+        "label": "Black Bear Forge: The 7 basic skills of a blacksmith",
+        "url": "https://www.youtube.com/watch?v=6KDfia6izrk",
         "level": "start"
       },
       {
@@ -47239,8 +47239,8 @@
         "level": "further"
       },
       {
-        "label": "Alec Steele: Making My First Sword, Part 1 — Forging the Damascus Steel",
-        "url": "https://www.youtube.com/watch?v=_vBmthtlhdg",
+        "label": "Mark Aspery: Forging flat-jaw tongs with forge-welded reins",
+        "url": "https://www.youtube.com/watch?v=jp6lQ8fkrUU",
         "level": "advanced"
       }
     ],
@@ -47342,8 +47342,8 @@
         "level": "further"
       },
       {
-        "label": "Sampson Boat Co: Starting the Engine & Hoisting Sail — Tally Ho Moves!",
-        "url": "https://www.youtube.com/watch?v=lkZT7jtVVmM",
+        "label": "Sampson Boat Co: Planking Tally Ho (EP86)",
+        "url": "https://www.youtube.com/watch?v=9HEmOAxjBFI",
         "level": "advanced"
       }
     ],
@@ -47438,8 +47438,8 @@
         "level": "further"
       },
       {
-        "label": "Tod's Workshop: Meet the Archer — Joe Gibbs (Heavy English Warbows)",
-        "url": "https://www.youtube.com/watch?v=GWxmsoci9G4",
+        "label": "Richard Head Longbows: How to tiller an English longbow",
+        "url": "https://www.youtube.com/watch?v=nTZBV0N6K7k",
         "level": "advanced"
       }
     ],
@@ -48448,8 +48448,8 @@
         "level": "further"
       },
       {
-        "label": "Fabien Sanglard: Game Engine Black Book DOOM architectural breakdown",
-        "url": "https://fabiensanglard.net/gebbdoom/index.html",
+        "label": "Robert Nystrom: Crafting Interpreters, free online book",
+        "url": "https://craftinginterpreters.com/contents.html",
         "level": "advanced"
       },
       {
@@ -48963,8 +48963,8 @@
         "level": "further"
       },
       {
-        "label": "Grin Technologies: 2018 Sun Trip Solar Trike Build — Video #3",
-        "url": "https://www.youtube.com/watch?v=5Ne21GhaTMs",
+        "label": "Grin Technologies: motor simulator advanced features (video)",
+        "url": "https://www.youtube.com/watch?v=_PdrQb0giV4",
         "level": "advanced"
       }
     ],
@@ -49185,8 +49185,8 @@
         "level": "further"
       },
       {
-        "label": "Adam Savage's Tested / The Met: How the Met Mounts, Restores and Conserves Its Objects",
-        "url": "https://www.youtube.com/watch?v=KC0piTzTvaE",
+        "label": "David Clair: how to French polish like a pro (video)",
+        "url": "https://www.youtube.com/watch?v=VvQeaDnpxU4",
         "level": "advanced"
       }
     ],
@@ -49384,8 +49384,8 @@
         "level": "further"
       },
       {
-        "label": "Reverb / JHS Pedals: Josh Scott Investigates the Legacy of the Tube Screamer",
-        "url": "https://www.youtube.com/watch?v=GKqkJ5uBdIY",
+        "label": "ElectroSmash Archive: Tube Screamer circuit analysis",
+        "url": "https://electrosmash.mas-effects.com/tube-screamer-analysis",
         "level": "advanced"
       }
     ],
@@ -49593,13 +49593,13 @@
         "level": "further"
       },
       {
-        "label": "ARRL: DXCC (DX Century Club) worldwide operating award program",
-        "url": "https://www.arrl.org/dxcc",
+        "label": "W8JI (Tom Rauch): antenna ground systems",
+        "url": "http://www.w8ji.com/ground_systems.htm",
         "level": "advanced"
       },
       {
-        "label": "ARRL: Contest Calendar for competitive operating",
-        "url": "https://www.arrl.org/contest-calendar",
+        "label": "Jim Brown K9YC: A Ham's Guide to RFI, Ferrites, Baluns (PDF)",
+        "url": "https://k9yc.com/RFI-Ham.pdf",
         "level": "advanced"
       }
     ],
@@ -50353,8 +50353,8 @@
         "url": "https://en.wikipedia.org/wiki/Bladesmith"
       },
       {
-        "label": "Gough Custom: How to Make and Use a Filing Jig for Knife Blades",
-        "url": "https://www.youtube.com/watch?v=r9iNDRwwBQQ",
+        "label": "Walter Sorrells: Knife Making, how to get started (video)",
+        "url": "https://www.youtube.com/watch?v=wN-joXxVEXQ",
         "level": "start"
       },
       {
@@ -50368,8 +50368,8 @@
         "level": "further"
       },
       {
-        "label": "Raw Craft / Anthony Bourdain: Bob Kramer, ABS Master Bladesmith",
-        "url": "https://www.youtube.com/watch?v=4x0f2b_0kn0",
+        "label": "Knife Steel Nerds: do knifemakers know how to heat treat? (video)",
+        "url": "https://www.youtube.com/watch?v=qMPi7LQHcKQ",
         "level": "advanced"
       }
     ],
@@ -51727,8 +51727,8 @@
         "level": "further"
       },
       {
-        "label": "PCPartPicker: completed custom and enthusiast PC build showcase",
-        "url": "https://pcpartpicker.com/builds/",
+        "label": "Actually Hardcore Overclocking (Buildzoid): every AM5 DDR5 memory timing explained",
+        "url": "https://www.youtube.com/watch?v=sDxkous2Ua4",
         "level": "advanced"
       }
     ],
@@ -51934,13 +51934,13 @@
         "level": "further"
       },
       {
-        "label": "Masters Of Craft: how old pinball machines are professionally restored",
-        "url": "https://www.youtube.com/watch?v=VHZCBgQ7Xws",
+        "label": "Clay Harrell (PinRepair): Restoring arcade and pinball games guide",
+        "url": "https://www.pinrepair.com/restore/",
         "level": "advanced"
       },
       {
-        "label": "Technology Connections: how old pinball machines work",
-        "url": "https://www.youtube.com/watch?v=ue-1JoJQaEg",
+        "label": "Joe's Classic Video Games: Repainting a destroyed pinball playfield",
+        "url": "https://www.youtube.com/watch?v=tOv8C8GxE5Q",
         "level": "advanced"
       },
       {
@@ -52026,8 +52026,8 @@
         "level": "start"
       },
       {
-        "label": "Raspberry Pi Foundation: structured beginner learning hub",
-        "url": "https://www.raspberrypi.org/learn/",
+        "label": "Raspberry Pi Documentation: getting started",
+        "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
         "level": "start"
       },
       {
@@ -52590,13 +52590,13 @@
         "url": "https://www.reddit.com/r/rccars/"
       },
       {
-        "label": "Harley Designs: Axial SCX10 III complete beginner overview",
-        "url": "https://www.youtube.com/watch?v=3Vgw4jpUqk4",
+        "label": "HolmesHobbies: RC crawling for beginners, rigs and fun",
+        "url": "https://www.youtube.com/watch?v=DLiUB5-aJL0",
         "level": "start"
       },
       {
-        "label": "AMain Hobbies: Basic RC mistakes and how to avoid them",
-        "url": "https://www.youtube.com/watch?v=MaScAM9LGkw",
+        "label": "Roadside RC: 7 tips for getting started in RC crawling",
+        "url": "https://www.youtube.com/watch?v=gMIk4QirjEc",
         "level": "start"
       },
       {
@@ -53304,8 +53304,8 @@
     ],
     "resources": [
       {
-        "label": "Steve's Small Engine Saloon: diagnosing a lawn mower that won't start",
-        "url": "https://www.youtube.com/watch?v=6YLi7lFxi-M",
+        "label": "Taryl Fixes All: how 2- and 4-cycle small engines work",
+        "url": "https://www.youtube.com/watch?v=lEIEgWuo7MY",
         "level": "start"
       },
       {
@@ -53690,13 +53690,13 @@
         "level": "start"
       },
       {
-        "label": "LOOK MUM NO COMPUTER: Simplest DIY audio oscillator (reverse avalanche) (video)",
-        "url": "https://www.youtube.com/watch?v=zCTLeNxge54",
+        "label": "LOOK MUM NO COMPUTER: building a whole analog synth voice on breadboard",
+        "url": "https://www.youtube.com/watch?v=GsTGu2V7tcU",
         "level": "start"
       },
       {
-        "label": "Moritz Klein: VCO to VCA to EG — three circuits, one analog synth (video)",
-        "url": "https://www.youtube.com/watch?v=Ev_1F35GWgs",
+        "label": "Moritz Klein: designing a transistor VCA from scratch",
+        "url": "https://www.youtube.com/watch?v=yMrCCx6uqcE",
         "level": "further"
       },
       {
@@ -53705,8 +53705,8 @@
         "level": "further"
       },
       {
-        "label": "LOOK MUM NO COMPUTER: 1000 Oscillator Megadrone (KiloDrone) completion showcase (video)",
-        "url": "https://www.youtube.com/watch?v=c3wk9WWTfNs",
+        "label": "Lantertronics (Georgia Tech): Moog ladder filters analysed",
+        "url": "https://www.youtube.com/watch?v=IRxeIEeAAnU",
         "level": "advanced"
       }
     ],
@@ -53983,8 +53983,8 @@
     ],
     "resources": [
       {
-        "label": "Yesterday's Tractors: vintage tractor tune-up guide",
-        "url": "https://www.yesterdaystractors.com/tguide.htm",
+        "label": "Farm Collector: 11 questions before you begin a tractor restoration",
+        "url": "https://www.farmcollector.com/restoration/questions-before-tractor-restoration/",
         "level": "start"
       },
       {
@@ -54003,8 +54003,8 @@
         "level": "advanced"
       },
       {
-        "label": "Yesterday's Tractors: Virtual Tractor Show showcase",
-        "url": "https://www.yesterdaystractors.com/tracshow.htm",
+        "label": "Squatch253: honing bores and fitting new sleeves in a Farmall Super M",
+        "url": "https://www.youtube.com/watch?v=9IXTK0R9eFc",
         "level": "advanced"
       },
       {
@@ -54188,8 +54188,8 @@
     ],
     "resources": [
       {
-        "label": "Sailrite: recovering a chair seat cushion step by step",
-        "url": "https://www.youtube.com/watch?v=qBp--nEPzdo",
+        "label": "J A Milton: Traditional drop-in seat, part 1",
+        "url": "https://www.youtube.com/watch?v=cvdocV1UwCk",
         "level": "start"
       },
       {
@@ -54885,8 +54885,8 @@
         "level": "further"
       },
       {
-        "label": "Formiculture: long-term Ant Keeping Journals",
-        "url": "https://www.formiculture.com/forum/13-ant-keeping-journals/",
+        "label": "TrapJaw Labs: Keeping ants in test tubes, advanced techniques",
+        "url": "https://www.youtube.com/watch?v=7ZYa7A5Jtvc",
         "level": "advanced"
       },
       {
@@ -55712,8 +55712,8 @@
         "level": "further"
       },
       {
-        "label": "Noah Strycker (TEDxSalem): Birding Without Borders – record global Big Year",
-        "url": "https://www.youtube.com/watch?v=AGgq5FdaaA8",
+        "label": "Los Angeles Birders: Gull identification guide",
+        "url": "https://www.youtube.com/watch?v=UYaMxhwkahA",
         "level": "advanced"
       }
     ],
@@ -58080,8 +58080,8 @@
         "level": "further"
       },
       {
-        "label": "IAPLC: Aquatic Plants Layout Contest",
-        "url": "https://iaplc.com/e/about/",
+        "label": "Green Aqua: world champion Josh Sim contest aquascaping masterclass (video)",
+        "url": "https://www.youtube.com/watch?v=uJBhmZUwDBI",
         "level": "advanced"
       },
       {
@@ -59187,8 +59187,8 @@
         "level": "advanced"
       },
       {
-        "label": "Smithsonian Magazine: A Tree Grows 40 Different Types of Fruit",
-        "url": "https://www.smithsonianmag.com/innovation/a-tree-grows-40-different-types-of-fruit-180953868/",
+        "label": "University of Connecticut: bridge-grafting and inarching damaged trees",
+        "url": "https://ipm.cahnr.uconn.edu/bridge-grafting-and-inarching-damaged-trees",
         "level": "advanced"
       }
     ],
@@ -59289,8 +59289,8 @@
         "level": "advanced"
       },
       {
-        "label": "UC Davis: Viticulture grape growing",
-        "url": "https://wineserver.ucdavis.edu/viticulture-grape-growing-information",
+        "label": "Oregon State Extension: canopy management and vine balance (PDF)",
+        "url": "https://extension.oregonstate.edu/sites/extd8/files/documents/lommena/em9071.pdf",
         "level": "advanced"
       },
       {
@@ -59491,8 +59491,8 @@
         "level": "further"
       },
       {
-        "label": "Amphibian and Reptile Conservation: Herpetofauna Workers Meeting 2027",
-        "url": "https://www.arc-trust.org/news-events/events/herpetofauna-workers-meeting-2027/",
+        "label": "Amphibian and Reptile Conservation: habitat management handbooks (free PDFs)",
+        "url": "https://www.arc-trust.org/habitat-management-handbooks",
         "level": "advanced"
       },
       {
@@ -59799,8 +59799,8 @@
         "level": "further"
       },
       {
-        "label": "Abrams: The New Plant Collector (Darryl Cheng)",
-        "url": "https://www.abramsbooks.com/product/new-plant-collector_9781647006532/",
+        "label": "University of Minnesota Extension: lighting for indoor plants",
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants",
         "level": "advanced"
       },
       {
@@ -59891,8 +59891,8 @@
         "level": "further"
       },
       {
-        "label": "Cornell CEA: Hydroponic crop guides",
-        "url": "https://cea.cals.cornell.edu/crops/",
+        "label": "Cornell CEA: Hydroponic Lettuce Handbook (PDF)",
+        "url": "https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf",
         "level": "advanced"
       },
       {
@@ -60082,8 +60082,8 @@
         "level": "further"
       },
       {
-        "label": "British Myriapod and Isopod Group: Woodlouse and Waterlouse Recording Scheme",
-        "url": "https://bmig.org.uk/page/woodlice-waterlice-recording-scheme",
+        "label": "Aquarimax Pets: breeding isopod morphs (video)",
+        "url": "https://www.youtube.com/watch?v=mTGJzcOCKnI",
         "level": "advanced"
       }
     ],
@@ -60166,8 +60166,8 @@
         "level": "further"
       },
       {
-        "label": "Poultry Club: British Poultry Standards",
-        "url": "https://www.poultryclub.org/resources/conservation/british-poultry-standards/",
+        "label": "Mississippi State Extension: Hatching Quality Chicks",
+        "url": "https://extension.msstate.edu/publications/hatching-quality-chicks",
         "level": "advanced"
       },
       {
@@ -60371,8 +60371,8 @@
         "level": "further"
       },
       {
-        "label": "GMA: Grounds management training",
-        "url": "https://thegma.org.uk/learning/",
+        "label": "Penn State Extension: renovation of lawns",
+        "url": "https://extension.psu.edu/renovation-of-lawns",
         "level": "advanced"
       },
       {
@@ -60595,8 +60595,8 @@
         "level": "further"
       },
       {
-        "label": "Ocean Conservancy: International Coastal Cleanup annual data reports",
-        "url": "https://oceanconservancy.org/work/plastics/cleanups-icc/annual-data-release/",
+        "label": "NOAA Marine Debris Program: Monitoring and Assessment Project shoreline surveys",
+        "url": "https://marinedebris.noaa.gov/our-work/monitoring/marine-debris-monitoring-and-assessment-project",
         "level": "advanced"
       }
     ],
@@ -60914,8 +60914,8 @@
         "level": "advanced"
       },
       {
-        "label": "Butterfly Conservation: UK Moth Recorders' Meeting",
-        "url": "https://butterfly-conservation.org/moths/uk-moth-recorders-meeting",
+        "label": "Moth Dissection UK: guides to identifying moths by dissection",
+        "url": "https://mothdissection.co.uk/guides.php",
         "level": "advanced"
       }
     ],
@@ -61012,8 +61012,8 @@
         "level": "start"
       },
       {
-        "label": "FortNine: Before You Ride — Quick motorcycle safety check",
-        "url": "https://www.youtube.com/watch?v=AjfrZqkDXnA",
+        "label": "Aerostich: Getting started, notes on your first bike trip",
+        "url": "https://www.aerostich.com/blogs/predictably-a-blog/your-first-bike-trip",
         "level": "start"
       },
       {
@@ -62041,8 +62041,8 @@
         "url": "https://www.reddit.com/r/CaminoDeSantiago/"
       },
       {
-        "label": "Oficina del Peregrino: Official Pilgrim's Office in Santiago de Compostela",
-        "url": "https://oficinadelperegrino.com/en/",
+        "label": "British Pilgrimage Trust: what pilgrimage is and how to begin",
+        "url": "https://www.britishpilgrimage.org/resources/what-is-pilgrimage-how-this-ancient-practice-finds-modern-meaning-in-britain",
         "level": "start"
       },
       {
@@ -62061,8 +62061,8 @@
         "level": "further"
       },
       {
-        "label": "Tanabe City Kumano Tourism Bureau: Dual Pilgrim Program (Camino + Kumano Kodo)",
-        "url": "https://www.tb-kumano.jp/en/kumano-kodo/dual-pilgrim/",
+        "label": "British Pilgrimage Trust: a conversation with long-distance pilgrim Satish Kumar",
+        "url": "https://www.youtube.com/watch?v=Aawr3iLX4bA",
         "level": "advanced"
       }
     ],
@@ -62136,8 +62136,8 @@
     ],
     "resources": [
       {
-        "label": "RSPB: Pond dipping beginner guide",
-        "url": "https://www.rspb.org.uk/helping-nature/what-you-can-do/activities/pond-dipping",
+        "label": "Natural History Museum: How to pond dip",
+        "url": "https://www.nhm.ac.uk/discover/how-to-pond-dip.html",
         "level": "start"
       },
       {
@@ -62156,8 +62156,8 @@
         "level": "further"
       },
       {
-        "label": "Freshwater Habitats Trust: Advice and Resources technical hub",
-        "url": "https://freshwaterhabitats.org.uk/advice-resources/",
+        "label": "Freshwater Habitats Trust: PSYM pond quality survey method",
+        "url": "https://freshwaterhabitats.org.uk/advice-resources/survey-methods-hub/psym/",
         "level": "advanced"
       }
     ],
@@ -62358,8 +62358,8 @@
         "level": "further"
       },
       {
-        "label": "Penn State Extension: Bobwhite quail production",
-        "url": "https://extension.psu.edu/bobwhite-quail-production",
+        "label": "Veterinary Medicine and Science (Oke et al.): Quail welfare, nutrition and genetics review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160613/",
         "level": "advanced"
       },
       {
@@ -62780,13 +62780,13 @@
         "level": "further"
       },
       {
-        "label": "WOSM: World Scout Jamboree global gathering",
-        "url": "https://www.scout.org/what-we-do/world-scout-events/world-scout-jamboree",
+        "label": "Robert Baden-Powell (Leanpub): Aids to Scoutmastership, read online",
+        "url": "https://leanpub.com/read/aidstoscoutmastership",
         "level": "advanced"
       },
       {
-        "label": "World Scouting: Opening Ceremony — 25th World Scout Jamboree",
-        "url": "https://www.youtube.com/watch?v=MRF0IAgdUww",
+        "label": "Roger Greenaway: Active Reviewing Guide for facilitators",
+        "url": "https://reviewing.co.uk/",
         "level": "advanced"
       }
     ],
@@ -63075,8 +63075,8 @@
         "level": "start"
       },
       {
-        "label": "Kraken Aquatics: How to Snorkel for Beginners",
-        "url": "https://www.youtube.com/watch?v=NwKFL65D8V0",
+        "label": "Scuba Schools International: snorkelling for beginners",
+        "url": "https://www.divessi.com/en/blog/how-to-snorkel-beginners-guide-2626",
         "level": "start"
       },
       {
@@ -63090,8 +63090,8 @@
         "level": "further"
       },
       {
-        "label": "National Geographic: Biscayne — Coral Reefs and the Florida Keys (full episode)",
-        "url": "https://www.youtube.com/watch?v=5KsV53mwhI0",
+        "label": "Divers Alert Network: shallow-water blackout",
+        "url": "https://dan.org/alert-diver/article/shallow-water-blackout/",
         "level": "advanced"
       }
     ],
@@ -63177,8 +63177,8 @@
     ],
     "resources": [
       {
-        "label": "RHS: Growing fruit",
-        "url": "https://www.rhs.org.uk/fruit",
+        "label": "Illinois Extension: Small fruits for home gardens",
+        "url": "https://extension.illinois.edu/small-fruits",
         "level": "start"
       },
       {
@@ -63613,8 +63613,8 @@
         "level": "start"
       },
       {
-        "label": "The Tarantula Collective: Tarantula & Invertebrate Care Guides",
-        "url": "https://www.thetarantulacollective.com/caresheets",
+        "label": "Tarantula Collective: Your first tarantula, what to expect",
+        "url": "https://www.youtube.com/watch?v=uIbTTYu8FQc",
         "level": "start"
       },
       {
@@ -63628,8 +63628,8 @@
         "level": "further"
       },
       {
-        "label": "British Tarantula Society: annual Lectures",
-        "url": "https://www.thebts.co.uk/bts-lectures/",
+        "label": "Tarantula Haven: Breeding Tarantulas 101",
+        "url": "https://www.youtube.com/watch?v=LoXR73LmqKs",
         "level": "advanced"
       },
       {
@@ -64151,8 +64151,8 @@
         "level": "further"
       },
       {
-        "label": "Chelsea Green: The New Organic Grower",
-        "url": "https://www.chelseagreen.com/product/the-new-organic-grower-3rd-edition/",
+        "label": "Chelsea Green (Eliot Coleman): the winter harvest",
+        "url": "https://www.youtube.com/watch?v=yjBoFgCkv4s",
         "level": "advanced"
       },
       {
@@ -64279,8 +64279,8 @@
         "level": "advanced"
       },
       {
-        "label": "U.S. Geological Survey HVO: Photo & Video Chronology — Kīlauea summit eruption episode 58",
-        "url": "https://www.usgs.gov/observatories/hvo/news/photo-video-chronology-kilauea-summit-eruption-episode-58",
+        "label": "USGS: deciphering Kīlauea's 2018 eruption through lava chemistry",
+        "url": "https://www.youtube.com/watch?v=3a3x2XT2-7w",
         "level": "advanced"
       }
     ],
@@ -64363,8 +64363,8 @@
     ],
     "resources": [
       {
-        "label": "Cornell Learning Strategies Center: The Cornell note-taking system",
-        "url": "https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/",
+        "label": "Memorial University of Newfoundland: note-taking essentials and methods",
+        "url": "https://mun.ca/munup/academic-success-centre/learning-skills-resources/note-taking-essentials/",
         "level": "start"
       },
       {
@@ -64677,8 +64677,8 @@
         "level": "further"
       },
       {
-        "label": "Knepp Estate: Landscape-scale rewilding project showcase",
-        "url": "https://knepp.co.uk/rewilding/",
+        "label": "Biodynamic Association (Prof Dave Goulson): gardening for bumblebees",
+        "url": "https://www.youtube.com/watch?v=fpbnLIPyRpo",
         "level": "advanced"
       },
       {
@@ -65532,8 +65532,8 @@
         "level": "further"
       },
       {
-        "label": "TED: Scott McCloud on understanding comics (talk)",
-        "url": "https://www.youtube.com/watch?v=fXYckRgsdjI",
+        "label": "The Kubert School: Joe Kubert's World of Cartooning, inking",
+        "url": "https://www.youtube.com/watch?v=sDc1b5qNSNI",
         "level": "advanced"
       }
     ],
@@ -66027,8 +66027,8 @@
         "level": "tool"
       },
       {
-        "label": "Skills Factory: Complete Photopea tutorial for beginners (video)",
-        "url": "https://www.youtube.com/watch?v=a3aPaTNV5g4",
+        "label": "Dreadlabs: beginner's guide to Photoshop collages (video)",
+        "url": "https://www.youtube.com/watch?v=5j9_ywshuDw",
         "level": "start"
       },
       {
@@ -66042,13 +66042,13 @@
         "level": "further"
       },
       {
-        "label": "SFMOMA: Romare Bearden collage showcase",
-        "url": "https://www.sfmoma.org/artist/Romare_Bearden/",
+        "label": "Louisiana Channel: Wangechi Mutu, Cultural Cutouts (video)",
+        "url": "https://www.youtube.com/watch?v=KWd64sQK_yU",
         "level": "advanced"
       },
       {
-        "label": "Tate: Kurt Schwitters collage showcase",
-        "url": "https://www.tate.org.uk/art/artists/kurt-schwitters-1912",
+        "label": "Art21: Njideka Akunyili Crosby in Realms of the Real (video)",
+        "url": "https://www.youtube.com/watch?v=dz0BV7TOkkA",
         "level": "advanced"
       }
     ],
@@ -66770,8 +66770,8 @@
         "level": "further"
       },
       {
-        "label": "Kurt Vonnegut: On the Shapes of Stories lecture (video)",
-        "url": "https://www.youtube.com/watch?v=oP3c1h8v2ZQ",
+        "label": "Emma Darwin: psychic distance, what it is and how to use it",
+        "url": "https://emmadarwin.substack.com/p/psychic-distance-what-it-is-and-how",
         "level": "advanced"
       }
     ],
@@ -67063,8 +67063,8 @@
         "url": "https://en.wikipedia.org/wiki/Action_painting"
       },
       {
-        "label": "Olga Soby: Fluid art for beginners — acrylic pouring recipe and cell guide (video)",
-        "url": "https://www.youtube.com/watch?v=SzeW9clLFYI",
+        "label": "Anna Blount Art: all the acrylic pouring techniques, back to basics (video)",
+        "url": "https://www.youtube.com/watch?v=UT66fJu5TTc",
         "level": "start"
       },
       {
@@ -68258,8 +68258,8 @@
         "level": "further"
       },
       {
-        "label": "Shaun Usher (Talks at Google): Letters of Note presentation",
-        "url": "https://www.youtube.com/watch?v=Xg7LRg2NAfM",
+        "label": "Letterlocking: spiral lock, England 1600s (video)",
+        "url": "https://www.youtube.com/watch?v=1QnyNO8Llig",
         "level": "advanced"
       }
     ],
@@ -69211,8 +69211,8 @@
         "url": "https://www.reddit.com/r/vjing/"
       },
       {
-        "label": "The Interactive & Immersive HQ: Audio reactivity and instancing in TouchDesigner",
-        "url": "https://www.youtube.com/watch?v=FohwxBzbNwY",
+        "label": "pwnisher: audio-reactive art, TouchDesigner crash course (video)",
+        "url": "https://www.youtube.com/watch?v=12J2XH2UxDc",
         "level": "start"
       },
       {
@@ -70414,8 +70414,8 @@
         "level": "further"
       },
       {
-        "label": "Ira Glass (This American Life): On Storytelling, part 1 of 4 (video talk)",
-        "url": "https://www.youtube.com/watch?v=f6ezU57J8YI",
+        "label": "Transom (Ira Glass): manifesto on finding and telling radio stories",
+        "url": "https://transom.org/2004/ira-glass/",
         "level": "advanced"
       }
     ],
@@ -70507,8 +70507,8 @@
         "level": "start"
       },
       {
-        "label": "Academy of American Poets (Poets.org): Glossary of Poetic Terms",
-        "url": "https://poets.org/glossary",
+        "label": "Poetry Foundation: How to Make a Poem",
+        "url": "https://www.poetryfoundation.org/articles/147699/how-to-make-a-poem",
         "level": "start"
       },
       {
@@ -70522,8 +70522,8 @@
         "level": "advanced"
       },
       {
-        "label": "Poetry Foundation: Poetry Magazine",
-        "url": "https://www.poetryfoundation.org/poetrymagazine",
+        "label": "Poetry Foundation (Ezra Pound): A Few Don'ts by an Imagiste",
+        "url": "https://www.poetryfoundation.org/poetrymagazine/articles/58900/a-few-donts-by-an-imagiste",
         "level": "advanced"
       }
     ],
@@ -70734,13 +70734,13 @@
         "level": "further"
       },
       {
-        "label": "Refik Anadol Studio: Architectural data projection works showcase",
-        "url": "https://refikanadol.com/works/",
+        "label": "TouchDesigner (Richard Burns): 3D projection mapping workflow workshop",
+        "url": "https://www.youtube.com/watch?v=RmnhU6BHTXY",
         "level": "advanced"
       },
       {
-        "label": "Fête des Lumières (Lyon): International festival of lights showcase",
-        "url": "https://www.fetedeslumieres.lyon.fr/en",
+        "label": "reflekkt: 3D projection mapping with photogrammetry and TouchDesigner",
+        "url": "https://www.youtube.com/watch?v=_yhea1RO6kU",
         "level": "advanced"
       }
     ],
@@ -71531,8 +71531,8 @@
         "level": "start"
       },
       {
-        "label": "Kdenlive: Official User Manual",
-        "url": "https://docs.kdenlive.org/en/",
+        "label": "Descript: how to make a short vertical video, idea to posted clip",
+        "url": "https://www.descript.com/blog/article/how-to-make-tiktok-video",
         "level": "start"
       },
       {
@@ -71745,8 +71745,8 @@
         "level": "advanced"
       },
       {
-        "label": "The Surgeon: Handmade custom reconstructed footwear",
-        "url": "https://www.thesurgeon.com/pages/custom-shoes",
+        "label": "RESHOEVN8R (Vick Almighty): building a 1985 Air Jordan 1 from scratch",
+        "url": "https://www.youtube.com/watch?v=R7yZFBWn-ec",
         "level": "advanced"
       }
     ],
@@ -72010,8 +72010,8 @@
         "level": "start"
       },
       {
-        "label": "Randy Thom (FilmSound.org): Designing for Sound",
-        "url": "https://filmsound.org/articles/designing_for_sound.htm",
+        "label": "Filmmaker IQ: introduction to foley and sound effects",
+        "url": "https://www.youtube.com/watch?v=_Jznye0iqYE",
         "level": "start"
       },
       {
@@ -72227,8 +72227,8 @@
         "level": "further"
       },
       {
-        "label": "Mural Arts Philadelphia: Public artworks showcase",
-        "url": "https://muralarts.org/artworks/",
+        "label": "Ten Hundred: starting a mural with a doodle grid",
+        "url": "https://www.youtube.com/watch?v=bONnh94YoLU",
         "level": "advanced"
       }
     ],
@@ -72327,8 +72327,8 @@
         "level": "advanced"
       },
       {
-        "label": "Magnum Photos: Alex Webb portfolio and profile",
-        "url": "https://www.magnumphotos.com/photographer/alex-webb/",
+        "label": "Phaidon: Joel Meyerowitz on how the frame determines the photograph",
+        "url": "https://www.youtube.com/watch?v=Xumo7_JUeMo",
         "level": "advanced"
       }
     ],
@@ -72425,8 +72425,8 @@
         "level": "further"
       },
       {
-        "label": "straight 8: One-roll Super 8 short film competition showcase",
-        "url": "https://www.straight8.net/films",
+        "label": "ponysmasher (David F. Sandberg): Shooting a short on Super 8",
+        "url": "https://www.youtube.com/watch?v=qRuvbh9opq0",
         "level": "advanced"
       }
     ],
@@ -72505,8 +72505,8 @@
         "url": "https://www.reddit.com/r/timelapse/"
       },
       {
-        "label": "Matthew Vandeputte (Matjoez): How to Timelapse Without Adobe",
-        "url": "https://www.matjoez.com/2024/10/09/how-to-timelapse-without-adobe/",
+        "label": "pal2tech: Time-lapse photography, a complete guide",
+        "url": "https://www.youtube.com/watch?v=nVOtFyQs7pQ",
         "level": "start"
       },
       {
@@ -72520,8 +72520,8 @@
         "level": "further"
       },
       {
-        "label": "Google Earth Engine: Global Timelapse showcase",
-        "url": "https://earthengine.google.com/timelapse/",
+        "label": "LRTimelapse: Re-editing a sequence, Expert Tips #1",
+        "url": "https://www.youtube.com/watch?v=esRXs3bWEMk",
         "level": "advanced"
       },
       {
@@ -72620,8 +72620,8 @@
         "level": "further"
       },
       {
-        "label": "Granta: Issue 10 — Classic Travel Writing anthology",
-        "url": "https://granta.com/products/granta-10-travel-writing/",
+        "label": "Pico Iyer: Why We Travel (essay)",
+        "url": "https://picoiyerjourneys.com/why-we-travel/",
         "level": "advanced"
       }
     ],
@@ -72720,8 +72720,8 @@
         "level": "further"
       },
       {
-        "label": "Kurt Vonnegut: On the Shapes of Stories (classic lecture video)",
-        "url": "https://www.youtube.com/watch?v=oP3c1h8v2ZQ",
+        "label": "Tony Zhou (Every Frame a Painting): how the video essays were made",
+        "url": "https://medium.com/@tonyszhou/postmortem-1b338537fabc",
         "level": "further"
       },
       {
@@ -73335,8 +73335,8 @@
         "level": "advanced"
       },
       {
-        "label": "Tate: Alexander Calder overview and works",
-        "url": "https://www.tate.org.uk/art/artists/alexander-calder-848",
+        "label": "Whitney Museum: Alexander Calder performs his Circus",
+        "url": "https://www.youtube.com/watch?v=t6jwnu8Izy0",
         "level": "advanced"
       }
     ],
@@ -73939,8 +73939,8 @@
         "level": "further"
       },
       {
-        "label": "Royal Ballet & Opera: Swan Lake production guide",
-        "url": "https://www.rbo.org.uk/production/swan-lake-marius-petipa",
+        "label": "Royal Ballet and Opera: The Royal Ballet morning class in full (2018)",
+        "url": "https://www.youtube.com/watch?v=FySuVhmb-OY",
         "level": "advanced"
       }
     ],
@@ -74130,8 +74130,8 @@
         "level": "start"
       },
       {
-        "label": "Tango Space: Enjoying tango from day one (connection guide)",
-        "url": "https://tango-space.com/tango-journey-how-to-enjoy-your-tango-from-day-1-connection-tip/",
+        "label": "Tejas Tango (Susan August Brown): The beginner's guide to Argentine tango",
+        "url": "https://www.tejastango.com/beginning_tango.html",
         "level": "start"
       },
       {
@@ -75978,8 +75978,8 @@
         "level": "start"
       },
       {
-        "label": "Jamie Fiste (CelloProfessor): Balanced sitting position for cello",
-        "url": "https://www.celloprofessor.com/Proper-sitting-position.html",
+        "label": "Thomann Music: Beginner's guide to learning the cello",
+        "url": "https://www.youtube.com/watch?v=MDYGUZTu2x0",
         "level": "start"
       },
       {
@@ -76225,8 +76225,8 @@
         "level": "further"
       },
       {
-        "label": "This is Classical Guitar: Canarios by Gaspar Sanz — performance and lesson",
-        "url": "https://www.youtube.com/watch?v=nQOJ2OFsOrQ",
+        "label": "Bolton Guitar Studies: David Russell workshop on tremolo technique",
+        "url": "https://www.youtube.com/watch?v=PdoByVjSXKY",
         "level": "advanced"
       }
     ],
@@ -76542,8 +76542,8 @@
         "level": "further"
       },
       {
-        "label": "TED: Jad Abumrad (Radiolab) — How Dolly Parton led me to an epiphany",
-        "url": "https://www.ted.com/talks/jad_abumrad_how_dolly_parton_led_me_to_an_epiphany",
+        "label": "Transom (Mike Ladd): The Art of the Radio Feature",
+        "url": "https://transom.org/2022/the-art-of-the-radio-feature/",
         "level": "advanced"
       }
     ],
@@ -76823,8 +76823,8 @@
         "level": "start"
       },
       {
-        "label": "Debate Central (University of Vermont): Global debating resources",
-        "url": "https://www.uvm.edu/~debate/",
+        "label": "Durham Union: Debating Guide",
+        "url": "https://dus.org.uk/debating-guide/",
         "level": "start"
       },
       {
@@ -76838,8 +76838,8 @@
         "level": "further"
       },
       {
-        "label": "TED: Chris Anderson — TED's secret to great public speaking",
-        "url": "https://www.ted.com/talks/chris_anderson_ted_s_secret_to_great_public_speaking",
+        "label": "Monash Association of Debaters: advanced rebuttal skills (video)",
+        "url": "https://www.youtube.com/watch?v=h6pLVh9dfpk",
         "level": "advanced"
       }
     ],
@@ -77253,18 +77253,18 @@
         "url": "https://en.wikipedia.org/wiki/Drag_(entertainment)"
       },
       {
-        "label": "Ben Nye: Drag makeup essentials and kit tips",
-        "url": "https://www.bennye.com/essential/drag/",
+        "label": "Trixie Mattel: how to start your drag career (video)",
+        "url": "https://www.youtube.com/watch?v=62RsFhbLeVg",
         "level": "start"
       },
       {
-        "label": "Ben Nye: Stage and theatrical makeup tutorials blog",
-        "url": "https://www.bennye.com/blog/",
+        "label": "Trixie Mattel: essentials for your first drag makeup kit (video)",
+        "url": "https://www.youtube.com/watch?v=v7gI56uTFxY",
         "level": "start"
       },
       {
-        "label": "Sasha Velour: Artist bio and performance work",
-        "url": "https://www.sashavelour.com/about",
+        "label": "Jaymes Mansfield: roller, set and style a drag wig (video)",
+        "url": "https://www.youtube.com/watch?v=6cOaDIc1bdw",
         "level": "further"
       },
       {
@@ -77273,8 +77273,8 @@
         "level": "further"
       },
       {
-        "label": "TED: Channing Gerard Joseph — How Black queer culture shaped history",
-        "url": "https://www.ted.com/talks/channing_gerard_joseph_how_black_queer_culture_shaped_history",
+        "label": "Sasha Velour: I'm Alive, full performance from Smoke & Mirrors (video)",
+        "url": "https://www.youtube.com/watch?v=T6sTfx2hEcY",
         "level": "advanced"
       }
     ],
@@ -77354,8 +77354,8 @@
         "level": "start"
       },
       {
-        "label": "Drumeo: How to set up your drum kit ergonomically",
-        "url": "https://www.youtube.com/watch?v=lWOAhOPHRdE",
+        "label": "Drumeo: learn to play the drums, beginner lesson with Domino Santantonio (video)",
+        "url": "https://www.youtube.com/watch?v=XeVLe4dX9V8",
         "level": "start"
       },
       {
@@ -77369,8 +77369,8 @@
         "level": "further"
       },
       {
-        "label": "TED: Evelyn Glennie — How to truly listen (solo percussionist)",
-        "url": "https://www.ted.com/talks/evelyn_glennie_how_to_truly_listen",
+        "label": "Drumeo: the Moeller method for speed and power (video)",
+        "url": "https://www.youtube.com/watch?v=x9Gf41aDnZs",
         "level": "advanced"
       }
     ],
@@ -77568,8 +77568,8 @@
         "level": "start"
       },
       {
-        "label": "Rina Orellana Flamenco: First lesson (palmas)",
-        "url": "https://www.youtube.com/watch?v=ZpRefLl0iS8",
+        "label": "Rina Orellana Flamenco: complete intro to flamenco dance class (video)",
+        "url": "https://www.youtube.com/watch?v=iF60SihuJqk",
         "level": "start"
       },
       {
@@ -79853,8 +79853,8 @@
     ],
     "resources": [
       {
-        "label": "52Kards: Intro to card magic (grips & cuts)",
-        "url": "https://www.youtube.com/watch?v=AGDn-c95-o4",
+        "label": "Vanishing Inc: getting started in close-up magic",
+        "url": "https://www.vanishingincmagic.com/close-up-magic/articles/getting-started-in-close-up-magic/",
         "level": "start"
       },
       {
@@ -80270,8 +80270,8 @@
         "url": "https://en.wikipedia.org/wiki/Musical_theatre"
       },
       {
-        "label": "Backstage: expert advice for musical theater auditions",
-        "url": "https://www.backstage.com/magazine/article/ways-nail-next-musical-theater-audition-4547/",
+        "label": "StageAgent: top tips on beginning your musical theatre journey",
+        "url": "https://stageagent.com/blog/top-tips-on-beginning-your-musical-theatre-journey",
         "level": "start"
       },
       {
@@ -80501,8 +80501,8 @@
         "level": "further"
       },
       {
-        "label": "Anna Lapwood & London Concert Orchestra: Interstellar Live at Royal Albert Hall",
-        "url": "https://www.youtube.com/watch?v=RIXhfiOlxFU",
+        "label": "Netherlands Bach Society: Reitze Smits plays Bach's Passacaglia in C minor",
+        "url": "https://www.youtube.com/watch?v=zzBXZ__LN_M",
         "level": "advanced"
       }
     ],
@@ -80598,8 +80598,8 @@
         "level": "start"
       },
       {
-        "label": "TenThumbs Productions: how to jam guitar in a band in 5 steps",
-        "url": "https://www.youtube.com/watch?v=O_KjY05XdP8",
+        "label": "Terence Fisher: Want to start a band? Here's how",
+        "url": "https://www.youtube.com/watch?v=LA8B-oASHY4",
         "level": "start"
       },
       {
@@ -80701,8 +80701,8 @@
     ],
     "resources": [
       {
-        "label": "Poletato Jem: 5 beginner pole dance moves",
-        "url": "https://www.youtube.com/watch?v=jveFnx7To5Q",
+        "label": "PolePedia: New pole dancer tips, starting your poling journey",
+        "url": "https://polepedia.com/pole-dancing-for-beginners-tips/",
         "level": "start"
       },
       {
@@ -81001,8 +81001,8 @@
         "url": "https://en.wikipedia.org/wiki/Rapping"
       },
       {
-        "label": "How To Rap: learn how to rap in 4 simple steps",
-        "url": "https://www.youtube.com/watch?v=e7CJwyrRvgY",
+        "label": "ColeMizeStudios: The ultimate guide to learning how to rap",
+        "url": "https://www.youtube.com/watch?v=1ltyaFgMIT4",
         "level": "start"
       },
       {
@@ -82968,8 +82968,8 @@
         "url": "https://en.wikipedia.org/wiki/Viola"
       },
       {
-        "label": "Viola Online: Viola Basics beginner guide (posture, bow hold, tuning, reading)",
-        "url": "https://www.violaonline.com/violabasics.html",
+        "label": "Sweetwater: Violin and viola quickstart guide",
+        "url": "https://www.sweetwater.com/sweetcare/articles/violin-and-viola-quickstart-guide/",
         "level": "start"
       },
       {
@@ -85947,8 +85947,8 @@
         "level": "further"
       },
       {
-        "label": "Lost Dot: Transcontinental Race (#TCRNo10) unsupported ultra-distance race",
-        "url": "https://www.lostdot.cc/race/tcrno10",
+        "label": "Tom Allen (Tom's Bike Trip): how to wild camp on tour",
+        "url": "https://tomsbiketrip.com/how-to-camp-anywhere-and-not-get-busted/",
         "level": "advanced"
       },
       {
@@ -86610,8 +86610,8 @@
     ],
     "resources": [
       {
-        "label": "Trapeze School New York: Ground school 101",
-        "url": "https://www.youtube.com/watch?v=PdACrLzekyI",
+        "label": "Capitol City Circus School: flying trapeze ground school 101 (video)",
+        "url": "https://www.youtube.com/watch?v=VnJ4EJaxryo",
         "level": "start"
       },
       {
@@ -87028,8 +87028,8 @@
         "level": "further"
       },
       {
-        "label": "UNBOUND Gravel: The world's premier 200-mile gravel race",
-        "url": "https://www.unboundgravel.com/events-200/",
+        "label": "SILCA: tyre pressure testing for Unbound Gravel",
+        "url": "https://silca.cc/blogs/silca/tire-pressure-testing-for-unbound-gravel",
         "level": "advanced"
       },
       {
@@ -88786,8 +88786,8 @@
         "level": "further"
       },
       {
-        "label": "GLORY Kickboxing: Top 10 2025 knockouts",
-        "url": "https://www.youtube.com/watch?v=NDBeTp3tUbU",
+        "label": "GLORY Kickboxing: Khbabez vs Rajabzadeh, full title fight at GLORY 104 (video)",
+        "url": "https://www.youtube.com/watch?v=zu0lqUWdzLA",
         "level": "advanced"
       },
       {
@@ -89589,8 +89589,8 @@
         "level": "start"
       },
       {
-        "label": "Pinkbike (Ben Cathro): Decoding The Best Mountain Biking Body Position (How To Bike Ep 3)",
-        "url": "https://www.youtube.com/watch?v=iVLJIuYwW_g",
+        "label": "GMBN: getting started in mountain biking, beginners guide (video)",
+        "url": "https://www.youtube.com/watch?v=Jw048A6EJWk",
         "level": "start"
       },
       {
@@ -90115,8 +90115,8 @@
         "url": "https://www.reddit.com/r/OpenWaterSwimming/"
       },
       {
-        "label": "Outdoor Swimming Society: Getting started guide for outdoor swimming",
-        "url": "https://www.outdoorswimmingsociety.com/category/survive/getting-started/",
+        "label": "U.S. Masters Swimming: Open water swimming guide",
+        "url": "https://www.usms.org/fitness-and-training/guides/open-water-swimming-101",
         "level": "start"
       },
       {
@@ -90675,8 +90675,8 @@
         "level": "further"
       },
       {
-        "label": "Red Bull Art of Motion: Best parkour submissions",
-        "url": "https://www.youtube.com/watch?v=tqEOB_MdLDY",
+        "label": "Red Bull: Art of Motion freerunning finals replay, Matera",
+        "url": "https://www.youtube.com/watch?v=5iOJS-uJz48",
         "level": "advanced"
       },
       {
@@ -91594,8 +91594,8 @@
         "level": "further"
       },
       {
-        "label": "Yerayfaus_: 2025 Artistic World Cup Semifinal",
-        "url": "https://www.youtube.com/watch?v=gCyxqyNSpco",
+        "label": "World Skate: Sira Bella Gallardo senior free skating, 2025 Artistic Worlds",
+        "url": "https://www.youtube.com/watch?v=4mNTuudXKCI",
         "level": "advanced"
       },
       {
@@ -91990,13 +91990,13 @@
         "url": "https://www.reddit.com/r/sailing/"
       },
       {
-        "label": "American Sailing: Get started learning to sail",
-        "url": "https://americansailing.com/learn-to-sail/get-started/",
+        "label": "Cruising World (John Rousmaniere): how to sail, the basics",
+        "url": "https://www.cruisingworld.com/learn-to-sail-101",
         "level": "start"
       },
       {
-        "label": "US Sailing: Sailing education and course pathways",
-        "url": "https://www.ussailing.org/education/",
+        "label": "Sam Holmes Sailing: how to sail for complete beginners",
+        "url": "https://www.youtube.com/watch?v=_tgzDsg9C_Q",
         "level": "start"
       },
       {
@@ -92005,13 +92005,13 @@
         "level": "further"
       },
       {
-        "label": "Vendée Globe: 2024 solo around-the-world race official documentary",
-        "url": "https://www.youtube.com/watch?v=TtVXw3-_lDw",
+        "label": "Practical Boat Owner (Ian Brown, OneSails): sail trim masterclass",
+        "url": "https://www.youtube.com/watch?v=lWRI8MJ67WY",
         "level": "advanced"
       },
       {
-        "label": "America's Cup: Intense AC75 foiling moments",
-        "url": "https://www.youtube.com/watch?v=7jBvbAvIEYQ",
+        "label": "North Sails: J/70 upwind sail trim masterclass",
+        "url": "https://www.youtube.com/watch?v=kM5wC5MjV7s",
         "level": "advanced"
       }
     ],
@@ -92543,8 +92543,8 @@
         "level": "further"
       },
       {
-        "label": "Salomon TV: Taking on the Pierra Menta with François D'Haene and Rémi Bonnet",
-        "url": "https://www.youtube.com/watch?v=PLfwFjmQAYI",
+        "label": "Gallatin National Forest Avalanche Center: decision making and the human factor",
+        "url": "https://www.youtube.com/watch?v=85IVD9AFblg",
         "level": "advanced"
       }
     ],
@@ -93354,8 +93354,8 @@
         "level": "start"
       },
       {
-        "label": "Barefoot Surf: How to pop up on a surfboard",
-        "url": "https://www.youtube.com/watch?v=KCLWvAcPcPk",
+        "label": "RNLI: How to surf safely, tips and advice",
+        "url": "https://rnli.org/water-safety/choose-your-activity/surfing",
         "level": "start"
       },
       {
@@ -93364,13 +93364,13 @@
         "level": "further"
       },
       {
-        "label": "Barefoot Surf: Better turns — holding your line longer",
-        "url": "https://www.youtube.com/watch?v=NQlr3f2TB3U",
+        "label": "Surf Simply: Tree of Knowledge coaching roadmap",
+        "url": "https://surfsimply.com/tree-of-knowledge",
         "level": "further"
       },
       {
-        "label": "World Surf League: TUDOR Nazaré Big Wave Challenge 2025/2026 top moments",
-        "url": "https://www.youtube.com/watch?v=DmNNKVwt3JE",
+        "label": "World Surf League: Slater vs Moniz Pipeline final, full heat replay",
+        "url": "https://www.youtube.com/watch?v=EDViMzH84_o",
         "level": "advanced"
       }
     ],
@@ -94414,8 +94414,8 @@
         "level": "further"
       },
       {
-        "label": "HOKA UTMB Mont-Blanc: Conquering Mont-Blanc official documentary",
-        "url": "https://www.youtube.com/watch?v=herA1iwUW8k",
+        "label": "Kilian Jornet: downhill running technique",
+        "url": "https://www.youtube.com/watch?v=liSob0QnfG4",
         "level": "advanced"
       }
     ],
@@ -94893,8 +94893,8 @@
         "level": "start"
       },
       {
-        "label": "Deutscher Alpenverein (DAV): Via ferrata technique basics (German)",
-        "url": "https://www.youtube.com/watch?v=yL7WvkaCJoU",
+        "label": "British Mountaineering Council: how to climb via ferratas",
+        "url": "https://www.thebmc.co.uk/en/via-ferrata",
         "level": "start"
       },
       {
@@ -94908,8 +94908,8 @@
         "level": "further"
       },
       {
-        "label": "Train to Summit: Gianni Costantini via ferrata in the Dolomites",
-        "url": "https://www.youtube.com/watch?v=_cxydKq3mUo",
+        "label": "EDELRID Knowledge Base: what happens when you fall onto a via ferrata set",
+        "url": "https://www.youtube.com/watch?v=8btAeSeG_4w",
         "level": "advanced"
       }
     ],
@@ -95716,13 +95716,13 @@
         "level": "further"
       },
       {
-        "label": "SEC Investor.gov: Asset allocation guide",
-        "url": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset",
+        "label": "Mr. Money Mustache: how savings rate sets your years to retirement",
+        "url": "https://www.mrmoneymustache.com/2012/01/13/the-shockingly-simple-math-behind-early-retirement/",
         "level": "advanced"
       },
       {
-        "label": "CFP Board: Financial planning process",
-        "url": "https://www.cfp.net/ethics/compliance-resources/2022/01/guide-to-the-financial-planning-process",
+        "label": "Ramit Sethi: building a Conscious Spending Plan",
+        "url": "https://www.iwillteachyoutoberich.com/conscious-spending-basics/",
         "level": "advanced"
       }
     ],

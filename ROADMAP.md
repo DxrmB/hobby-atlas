@@ -130,7 +130,7 @@ Effort: S small, M medium, L large.
 **B10. Resource quality pass** (M to L, medium to high) — **first pass done** (22 Dec 2026)
 - The 281 hobbies flagged by a label heuristic were reviewed: Gemini Neon batches 01–06 and 12 were verified by Claude, and Claude researched 07–11 (Neon had no web access). 295 links replaced across 242 hobbies (38 Start, 257 Advanced).
 - Caveat: YouTube rate-limited the checks, so some videos were confirmed by title, channel and search-result length, not watched.
-- **Second pass** (in progress, 23 Dec 2026): 368 of the 668 other hobbies reviewed (most suspect first); 484 weak or broken links replaced or removed across 298 hobbies (175 Start, 31 Further, 278 Advanced). Every new link was opened by script; videos were not watched.
+- **Second pass** (done, 23 Dec 2026): 668 of the 668 other hobbies reviewed (most suspect first); 748 weak or broken links replaced or removed across 498 hobbies (257 Start, 36 Further, 455 Advanced). Every new link was opened by script; videos were not watched.
 - Round two sample: 20 of 40 entries had a weak Advanced link (a rulebook, an organisation or event homepage, a gallery, a general talk or press feature) and 7 of 40 a weak Start link (a single narrow clip, a "Part 3" video, a homepage, a museum film instead of a how-to). This repeats the "weakest picks" already noted under milestone 1, so it is a measured size of a known gap, not a new surprise.
 - Plan: add a rule of thumb to the guide standard (an Advanced link shows an expert's own work or a deep technique, not a rules PDF or an event page), then replace the worst picks domain by domain. Start with entries already named as weakest in milestone 1. Scope is Charlie's call: all 950 is large, so default to the worst third first.
 
@@ -166,7 +166,6 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - Testing note: the automation Firefox has Dark Reader, which recolours the light theme (add `<meta name="darkreader-lock">` before screenshots), and reused localhost ports can serve an old cached copy (use a fresh port).
 
 ## Next up
-- **Second link pass**: 300 hobbies still to review.
 
 ## Planned overnight run (not started)
 Choices made by Charlie, 22 Dec 2026. Start only when asked.
