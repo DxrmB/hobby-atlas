@@ -9,8 +9,8 @@ import {
   isValidLocation, geocodeLocation, requestBrowserLocation, findNearbyVenues,
 } from "./location.js";
 import {
-  createDefaultState, createDefaultFilters, sanitizeState, sanitizeQuiz, loadState,
-  saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS, watchOtherTabs,
+  createDefaultState, createDefaultFilters, sanitizeState, sanitizeQuiz, loadState, watchOtherTabs,
+  saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, prepareSearch, suggestFilterDrops } from "./engine.js";
 import {
