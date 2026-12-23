@@ -248,8 +248,8 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const empty = !(active.length || shortlisted.length || savedSkills.length || tried.length || state.sessions.length
     || started.length || queued.length || savedTopics.size || recs.length);
   const canShare = shortlisted.some((h) => !h.isCustom);
-  // The picker only draws on For fun hobbies, so saved skills alone give it nothing.
-  const canPick = [...active, ...shortlisted].some((h) => !noSuggest.has(h.id));
+  // The picker only draws on For fun hobbies that are not hidden.
+  const canPick = [...active, ...shortlisted].some((h) => !noSuggest.has(h.id) && !(state.dismissed || []).includes(h.id));
 
   const renderRows = (items, section) => {
     return `<div class="hairline-list">${items.map((h) => {

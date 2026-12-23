@@ -85,14 +85,15 @@ test("\"More details\" on a hobby page stays open when the page is redrawn", () 
 test("My Bench offers Pick for Me only when it has a saved hobby to pick from", () => {
   const useful = read("data/useful.json");
   const usefulOnly = new Set(useful.only);
-  const page = (saved) => {
+  const page = (saved, dismissed = []) => {
     const box = { innerHTML: "" };
-    const state = { ...createDefaultState(), shortlisted: saved };
+    const state = { ...createDefaultState(), shortlisted: saved, dismissed };
     renderBenchView(box, hobbies, state, "all", null, null, usefulOnly);
     return box.innerHTML.includes('data-open-picker="bench"');
   };
   assert.equal(page([useful.only[0]]), false);
   assert.equal(page([useful.only[0], "sewing"]), true);
+  assert.equal(page(["sewing"], ["sewing"]), false, "a hidden hobby is never picked");
 });
 
 test("quiz results do not suggest a topic that was saved in an older version", () => {
