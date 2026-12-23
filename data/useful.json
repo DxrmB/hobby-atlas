@@ -24,7 +24,7 @@
       },
       {
         "id": "pump-tyres",
-        "text": "Pump tyres to the pressure printed on the sidewall"
+        "text": "Pump tyres to a pressure within the range printed on the side of the tyre"
       },
       {
         "id": "clean-chain",
@@ -40,11 +40,11 @@
       },
       {
         "id": "index-gears",
-        "text": "Adjust a rear derailleur so every gear shifts quietly"
+        "text": "Adjust the rear gears (derailleur) so each gear changes cleanly and quietly"
       },
       {
         "id": "roadside-kit",
-        "text": "Pack a saddle-bag repair kit and use every item in it"
+        "text": "Pack a small repair kit for rides and know how to use everything in it"
       }
     ],
     "boxing": [
@@ -58,11 +58,11 @@
       },
       {
         "id": "jab-cross",
-        "text": "Throw a jab and straight right and bring each hand back to guard"
+        "text": "Throw a jab and a straight back-hand punch (the cross), bringing each hand back to guard"
       },
       {
         "id": "combos",
-        "text": "Hit a 1-2-3-2 combination on the bag, turning your hips"
+        "text": "Hit a jab, cross, hook, cross combination on the bag, turning your hips"
       },
       {
         "id": "defence",
@@ -160,7 +160,7 @@
       },
       {
         "id": "fire-rules",
-        "text": "Check fire rules first, and light no fire on uncultivated land from 1 March to 31 August"
+        "text": "Check fire rules first: most forests and parks ban open fires, never light one in a dry spell, and burning wild growth is illegal from 1 March to 31 August"
       },
       {
         "id": "fire",
@@ -216,7 +216,7 @@
       },
       {
         "id": "ground",
-        "text": "Choose a flat, well-drained pitch and peg the tent out tight"
+        "text": "Choose flat, well-drained ground away from rivers and dead branches, and peg the tent out tight"
       },
       {
         "id": "cook",
@@ -262,7 +262,7 @@
       },
       {
         "id": "clay",
-        "text": "Clay the paint until it feels smooth"
+        "text": "Rub the paint with a clay bar and lubricant until it feels smooth"
       },
       {
         "id": "protect",
@@ -276,7 +276,7 @@
       },
       {
         "id": "tyres",
-        "text": "Set tyre pressures cold and check tread is above the legal 1.6 mm, plus cuts and bulges"
+        "text": "Set tyre pressures cold and check tread is at least 1.6 mm (the legal minimum), with no cuts or bulges"
       },
       {
         "id": "fluids",
@@ -292,7 +292,7 @@
       },
       {
         "id": "spare",
-        "text": "Fit the spare wheel or use the repair kit on level ground, following the manual"
+        "text": "Fit the spare or use the repair kit on level ground, following the manual, and never get under a car held only by a jack"
       },
       {
         "id": "filter",
@@ -344,11 +344,11 @@
       },
       {
         "id": "water-test",
-        "text": "Judge a stainless pan's heat with the water-bead test"
+        "text": "Check a stainless pan is hot enough: drops of water should roll around like beads"
       },
       {
         "id": "release",
-        "text": "Sear an egg or chicken on stainless steel without it sticking"
+        "text": "Fry an egg or sear chicken on stainless steel without it sticking"
       },
       {
         "id": "deglaze",
@@ -368,7 +368,7 @@
       },
       {
         "id": "fat-fire",
-        "text": "Smother a pan fire with a lid and turn off the heat, never using water"
+        "text": "Smother a pan fire with a lid or fire blanket and turn off the heat if safe; never use water or move the pan, and if in doubt get out and ring 112 or 999"
       }
     ],
     "clear-writing": [
@@ -442,11 +442,11 @@
       },
       {
         "id": "balance",
-        "text": "Add about two or three parts browns to one part greens"
+        "text": "Mix about half greens (peelings, grass) with half browns (cardboard, dead leaves), adding more browns if it smells"
       },
       {
         "id": "turn",
-        "text": "Turn the heap with a fork to let air in"
+        "text": "Turn the heap with a fork to let air in, wearing gloves, and wash your hands after"
       },
       {
         "id": "moisture",
@@ -494,7 +494,7 @@
     "debating": [
       {
         "id": "motion",
-        "text": "Give three arguments on a motion, each with a claim, reason and impact"
+        "text": "Give three arguments on a motion (the topic), each with a claim, a reason and why it matters"
       },
       {
         "id": "timed",
@@ -514,7 +514,7 @@
       },
       {
         "id": "poi",
-        "text": "Take and offer a point of information calmly"
+        "text": "Offer and answer a point of information (a quick interruption) calmly"
       },
       {
         "id": "weigh",
@@ -588,7 +588,7 @@
     "electronics-repair": [
       {
         "id": "unplug",
-        "text": "Unplug and remove batteries before opening anything, and stop at swollen batteries or mains internals"
+        "text": "Unplug and take out batteries before opening anything, and stop if a battery is swollen or you reach mains-voltage parts"
       },
       {
         "id": "clean",
@@ -604,7 +604,7 @@
       },
       {
         "id": "fuse",
-        "text": "Test a fuse for continuity and a battery for voltage with a multimeter"
+        "text": "Use a multimeter to check whether a fuse has blown or a battery is flat"
       },
       {
         "id": "part",
@@ -672,11 +672,11 @@
       },
       {
         "id": "pickle",
-        "text": "Water-bath pickled beetroot using a tested recipe without cutting the vinegar"
+        "text": "Pickle beetroot from a tested recipe, heating the filled jars in boiling water and never using less vinegar than it says"
       },
       {
         "id": "storage",
-        "text": "Refrigerate preserves that are not safe to keep in the cupboard"
+        "text": "Keep ferments and opened jars in the fridge, and use the cupboard only when a tested recipe says it is safe"
       }
     ],
     "fermi-estimation": [
@@ -712,31 +712,35 @@
     "first-aid": [
       {
         "id": "call",
-        "text": "Call 112 or 999 and give the location and what happened"
+        "text": "Call 112 or 999 and say where you are (an Eircode helps) and what happened"
+      },
+      {
+        "id": "stroke-heart",
+        "text": "Spot a stroke (face, arm or speech changes) or a heart attack (chest pain or pressure) and ring 112 or 999 at once"
       },
       {
         "id": "breathing",
-        "text": "Check for danger, response and normal breathing in an unresponsive person"
+        "text": "Check it is safe, then whether someone responds and is breathing normally"
       },
       {
         "id": "recovery",
-        "text": "Put a breathing, unresponsive adult in the recovery position and keep watching them"
+        "text": "If someone won't respond but breathes normally and isn't badly injured, roll them onto their side (recovery position) and keep checking"
       },
       {
         "id": "cpr",
-        "text": "Give CPR on a manikin: hard, fast chest compressions, 30 to 2 breaths if trained"
+        "text": "Give CPR on a manikin: hard, fast chest compressions, with 2 breaths after every 30 if trained"
       },
       {
         "id": "aed",
-        "text": "Switch on a defibrillator and follow its voice prompts on a trainer"
+        "text": "Switch on a training defibrillator and follow its voice prompts"
       },
       {
         "id": "choking",
-        "text": "Show up to 5 back blows and 5 abdominal thrusts on a trainer, never on a well person"
+        "text": "On a dummy, show how to help someone choking: cough, then up to 5 back blows and 5 abdominal thrusts; never practise on a person"
       },
       {
         "id": "bleeding",
-        "text": "Press firmly on heavy bleeding, leaving any embedded object in place"
+        "text": "Press firmly on heavy bleeding and ring 112 or 999; leave anything stuck in the wound and press either side of it"
       },
       {
         "id": "burns",
@@ -758,11 +762,11 @@
       },
       {
         "id": "mulch",
-        "text": "Mulch bare soil to hold moisture and block weeds"
+        "text": "Cover bare soil with mulch (such as bark or compost) to hold water and block weeds"
       },
       {
         "id": "seed",
-        "text": "Raise a plant from seed and move it outside after hardening off"
+        "text": "Raise a plant from seed and get it used to outdoor weather before planting it out"
       },
       {
         "id": "prune",
@@ -770,7 +774,7 @@
       },
       {
         "id": "propagate",
-        "text": "Divide a perennial or root a cutting"
+        "text": "Make a new plant by splitting a clump or rooting a cutting"
       },
       {
         "id": "log",
@@ -886,7 +890,7 @@
       },
       {
         "id": "season",
-        "text": "Taste as you go and fix flavour with salt and acid"
+        "text": "Taste as you go and fix flavour with salt and something sharp like lemon or vinegar"
       },
       {
         "id": "meal",
@@ -898,7 +902,7 @@
       },
       {
         "id": "leftovers",
-        "text": "Chill leftovers within two hours and reheat them piping hot only once"
+        "text": "Chill leftovers within two hours (rice within one) and reheat them piping hot only once"
       },
       {
         "id": "improvise",
@@ -916,7 +920,7 @@
       },
       {
         "id": "all-over",
-        "text": "Cut an even all-over guard cut against the growth"
+        "text": "Cut the whole head evenly with one guard, moving against the way the hair grows"
       },
       {
         "id": "neckline",
@@ -1022,7 +1026,7 @@
       },
       {
         "id": "plug-fuse",
-        "text": "Unplug an appliance and replace its plug fuse with the correct rating"
+        "text": "Unplug an appliance and replace its plug fuse with the rating its label or manual gives"
       },
       {
         "id": "fill",
@@ -1030,7 +1034,7 @@
       },
       {
         "id": "call-pro",
-        "text": "Leave gas work to a registered gas installer and wiring work to a registered electrician"
+        "text": "Leave gas work to a registered gas installer and wiring to a registered electrician; if you smell gas, ring 1800 20 50 50 from outside"
       }
     ],
     "houseplants": [
@@ -1044,7 +1048,7 @@
       },
       {
         "id": "water",
-        "text": "Water only when the soil test says so and let pots drain"
+        "text": "Check the soil with a finger before watering, and let pots drain"
       },
       {
         "id": "pests",
@@ -1074,7 +1078,7 @@
       },
       {
         "id": "compound",
-        "text": "Model monthly saving over 20 years in a spreadsheet"
+        "text": "Use a spreadsheet to see how saving every month grows over 20 years"
       },
       {
         "id": "fees",
@@ -1104,7 +1108,7 @@
       },
       {
         "id": "ukemi",
-        "text": "Breakfall backwards, sideways and forward rolling without hitting your head"
+        "text": "Breakfall backwards and sideways, and roll forwards, without hitting your head"
       },
       {
         "id": "grip",
@@ -1130,11 +1134,11 @@
     "knife-sharpening": [
       {
         "id": "tell-from-paper-test",
-        "text": "Tell from a paper test whether a kitchen knife is blunt"
+        "text": "Slice a sheet of paper to tell whether a kitchen knife is blunt"
       },
       {
         "id": "set-whetstone-damp-cloth",
-        "text": "Set a whetstone on a damp cloth so it can't slide, soaked if it needs it"
+        "text": "Soak the whetstone if it needs it, then set it on a damp cloth so it can't slide"
       },
       {
         "id": "hold-steady-15-20",
@@ -1142,7 +1146,7 @@
       },
       {
         "id": "raise-small-burr-along",
-        "text": "Raise a small burr along the whole edge on one side, then the other"
+        "text": "Raise a burr (a tiny rough lip) along the whole edge on one side, then the other"
       },
       {
         "id": "remove-burr-few-very",
@@ -1169,6 +1173,10 @@
       {
         "id": "keep-fingertips-curled-under",
         "text": "Keep fingertips curled under on the hand holding the food"
+      },
+      {
+        "id": "carry-wash-store-knife-safely",
+        "text": "Carry a knife point down, never leave it in a full sink and never try to catch a falling one"
       },
       {
         "id": "dice-onion-into-even",
@@ -1219,6 +1227,10 @@
     ],
     "krav-maga": [
       {
+        "id": "explain-that-aim-is",
+        "text": "Explain that the aim is to get away, that force must be reasonable, and that pepper spray and carrying anything as a weapon are illegal in Ireland"
+      },
+      {
         "id": "say-loud-clear-stop",
         "text": "Say a loud, clear \"Stop, back off\" while keeping your hands up"
       },
@@ -1241,10 +1253,6 @@
       {
         "id": "get-up-from-ground",
         "text": "Get up from the ground safely while watching a training partner"
-      },
-      {
-        "id": "explain-that-aim-is",
-        "text": "Explain that the aim is to get away, and that only reasonable force is allowed"
       }
     ],
     "language-learning": [
@@ -1308,17 +1316,17 @@
       },
       {
         "id": "clean-lint-filter-after",
-        "text": "Clean the lint filter after every tumble dry"
+        "text": "Clean the lint filter after every tumble dry, and don't run the dryer overnight or while out"
       }
     ],
     "lawn-care": [
       {
         "id": "clear-stones-toys-off",
-        "text": "Clear stones and toys off the grass before mowing"
+        "text": "Wear sturdy shoes, clear stones and toys, and keep children and pets well away before mowing"
       },
       {
         "id": "unplug-electric-mower-take",
-        "text": "Unplug an electric mower, or take off the spark plug cap, before touching the blade"
+        "text": "Unplug the mower, take out its battery or pull off the spark plug cap before touching the blade"
       },
       {
         "id": "mow-dry-grass-taking",
@@ -1360,7 +1368,7 @@
       },
       {
         "id": "bevel-burnish-edge-until",
-        "text": "Bevel and burnish an edge until it's smooth"
+        "text": "Trim the sharp corners off an edge (bevel) and rub it smooth (burnish)"
       },
       {
         "id": "make-cardholder-from-pattern",
@@ -1390,11 +1398,11 @@
       },
       {
         "id": "cook-meat-leftovers-until",
-        "text": "Cook meat and leftovers until steaming hot right through, at least 75°C in the middle"
+        "text": "Cook chicken, pork, mince and leftovers until steaming hot right through, at least 75°C in the middle"
       },
       {
         "id": "cool-leftovers-quickly-refrigerate",
-        "text": "Cool leftovers quickly, refrigerate within two hours and use within three days"
+        "text": "Cool leftovers quickly, refrigerate within two hours (rice within one) and use within three days"
       },
       {
         "id": "write-up-three-reliable",
@@ -1438,11 +1446,11 @@
       },
       {
         "id": "tell-stretching-sensation-from",
-        "text": "Tell a stretching sensation from sharp pain, and stop for pain"
+        "text": "Tell the pull of a stretch from sharp pain, and stop if it hurts"
       },
       {
         "id": "hold-hip-flexor-hamstring",
-        "text": "Hold a hip flexor and a hamstring stretch while breathing normally"
+        "text": "Hold a front-of-hip and a back-of-thigh stretch while breathing normally"
       },
       {
         "id": "sit-deep-squat-heels",
@@ -1518,7 +1526,7 @@
       },
       {
         "id": "change-oil-filter-manuals",
-        "text": "Change the oil and filter to the manual's torque settings and recycle the old oil"
+        "text": "Change the oil and filter, tightening bolts to the manual's settings, and recycle the old oil"
       },
       {
         "id": "book-qualified-mechanic-for",
@@ -1616,7 +1624,7 @@
       },
       {
         "id": "know-that-mabs-offers",
-        "text": "Know that MABS offers free money and debt advice"
+        "text": "Save the number for MABS, the free money and debt advice service: 0818 07 2000"
       }
     ],
     "personal-knowledge-vault": [
@@ -1690,7 +1698,7 @@
       },
       {
         "id": "place-subject-using-thirds",
-        "text": "Place a subject using the thirds grid and a tidy background"
+        "text": "Use the grid lines to place your subject off-centre, with a tidy background"
       },
       {
         "id": "take-flattering-portrait-soft",
@@ -1774,7 +1782,7 @@
       },
       {
         "id": "know-when-hand-job",
-        "text": "Know when to hand a job on, such as microwaves or anything on the house wiring"
+        "text": "Pass on risky jobs, such as microwaves or anything on the house wiring, to a professional"
       }
     ],
     "self-hosting-homelab": [
@@ -1788,7 +1796,7 @@
       },
       {
         "id": "run-one-service-container",
-        "text": "Run one service in a container from a compose file"
+        "text": "Run one app in a container (for example with Docker Compose)"
       },
       {
         "id": "set-strong-unique-passwords",
@@ -1826,7 +1834,7 @@
       },
       {
         "id": "sew-straight-seam-lock",
-        "text": "Sew a straight seam and lock it at both ends"
+        "text": "Sew a straight seam and backstitch at both ends so it can't unravel"
       },
       {
         "id": "fix-tangle-by-rethreading",
@@ -1942,7 +1950,7 @@
       },
       {
         "id": "store-petrol-approved-labelled",
-        "text": "Store petrol in an approved, labelled container away from flames"
+        "text": "Keep petrol in an approved, labelled can away from flames, and refuel outdoors with the engine off and cool"
       },
       {
         "id": "check-top-up-oil",
@@ -1962,7 +1970,7 @@
       },
       {
         "id": "get-dead-mower-trimmer",
-        "text": "Get a dead mower or trimmer to start by checking fuel, air and spark in turn"
+        "text": "Get a dead mower or trimmer going by checking fuel, air and spark, never running it indoors or in a garage"
       }
     ],
     "soldering-diy-kits": [
@@ -1972,23 +1980,23 @@
       },
       {
         "id": "keep-head-out-fumes",
-        "text": "Keep your head out of the fumes and wash hands afterwards, preferably using lead-free solder"
+        "text": "Use lead-free solder if you can, keep your face out of the fumes and wash your hands after"
       },
       {
         "id": "tin-iron-tip-keep",
-        "text": "Tin the iron tip and keep it clean"
+        "text": "Tin the iron tip (coat it in a little solder) and keep it clean"
       },
       {
         "id": "make-small-shiny-joint",
-        "text": "Make a small shiny joint by heating pad and leg together"
+        "text": "Make a small, neat joint by heating pad and leg together (lead-free joints look duller)"
       },
       {
         "id": "spot-fix-dry-joint",
-        "text": "Spot and fix a dry joint or solder bridge"
+        "text": "Spot and fix a bad (dry) joint or a blob of solder bridging two points"
       },
       {
         "id": "remove-component-solder-wick",
-        "text": "Remove a component with solder wick"
+        "text": "Remove a component with solder wick, a copper braid that soaks up solder"
       },
       {
         "id": "build-battery-powered-kit",
@@ -1998,15 +2006,15 @@
     "strength-training": [
       {
         "id": "warm-up-before-lifting",
-        "text": "Warm up before lifting"
+        "text": "Warm up with five minutes of easy movement before lifting"
       },
       {
         "id": "do-squat-good-form",
-        "text": "Do a squat with good form through a comfortable range"
+        "text": "Squat with feet flat, knees following your toes and back straight, only as low as is comfortable"
       },
       {
         "id": "hinge-at-hips-lift",
-        "text": "Hinge at the hips to lift something from the floor"
+        "text": "Lift from the floor by bending your hips and knees, keeping your back straight and the load close"
       },
       {
         "id": "do-push-up-raised",
@@ -2014,7 +2022,7 @@
       },
       {
         "id": "do-row-other-pulling",
-        "text": "Do a row or other pulling exercise"
+        "text": "Do a pulling exercise, such as rowing a weight or band towards you"
       },
       {
         "id": "carry-two-heavy-shopping",
@@ -2026,7 +2034,7 @@
       },
       {
         "id": "add-weight-reps-gradually",
-        "text": "Add weight or reps gradually while form stays good"
+        "text": "Add weight or reps slowly while form stays good, using safety bars or a spotter for heavy lifts"
       }
     ],
     "swimming": [
@@ -2056,7 +2064,7 @@
       },
       {
         "id": "follow-flags-lifeguards-know",
-        "text": "Follow flags and lifeguards, and know about cold water shock outdoors"
+        "text": "Follow lifeguards: swim between the red and yellow flags, never on a red flag, and know about cold water shock"
       },
       {
         "id": "emergency-ring-112-999",
@@ -2116,7 +2124,7 @@
       },
       {
         "id": "harden-off-indoor-plants",
-        "text": "Harden off indoor plants before planting them out"
+        "text": "Get indoor-raised plants used to outdoor weather over a week or two before planting them out"
       },
       {
         "id": "harvest-wash-eat-crop",
@@ -2126,7 +2134,7 @@
     "woodworking": [
       {
         "id": "wear-eye-protection-add",
-        "text": "Wear eye protection, add hearing and dust protection for machines, and no gloves near spinning blades"
+        "text": "Wear eye protection, ear protection with machines and a dust mask for any dusty work, and no gloves near spinning blades"
       },
       {
         "id": "measure-mark-square-cut",
@@ -2142,7 +2150,7 @@
       },
       {
         "id": "pare-chop-sharp-chisel",
-        "text": "Pare or chop with a sharp chisel, keeping both hands behind the edge"
+        "text": "Trim or chop wood with a sharp chisel, keeping both hands behind the edge"
       },
       {
         "id": "sand-oil-surface-drying",
@@ -2201,7 +2209,7 @@
         },
         {
           "id": "driving-permit",
-          "text": "Apply for a learner permit with a theory test certificate and an eyesight report."
+          "text": "Apply for a learner permit within 2 years of your theory test, with the certificate and an eyesight report."
         },
         {
           "id": "driving-edt",
@@ -2246,6 +2254,11 @@
         {
           "label": "Citizens Information: Driving tests",
           "url": "https://www.citizensinformation.ie/en/travel-and-recreation/motoring/driving-tests/driving-test/",
+          "level": "further"
+        },
+        {
+          "label": "RSA: Preparing for your driving test (booklet)",
+          "url": "https://www.rsa.ie/docs/default-source/services/s1.5-driving-test/preparing-for-your-driving-test.pdf",
           "level": "further"
         },
         {
@@ -2307,8 +2320,8 @@
       ],
       "resources": [
         {
-          "label": "Food Standards Scotland: Kitchen cleaning",
-          "url": "https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/cleaning",
+          "label": "safefood: How to stop germs spreading",
+          "url": "https://www.safefood.net/food-safety/preparing-food/food-poisoning-bacteria",
           "level": "start"
         },
         {
@@ -2377,7 +2390,7 @@
         },
         {
           "id": "online-safety-respond",
-          "text": "Know to contact your bank straight away, and report it to your local Garda station, if you have given away money or bank details."
+          "text": "If you have given away money or bank details, contact your bank straight away and report it to the Gardaí."
         }
       ],
       "resources": [
@@ -2397,8 +2410,8 @@
           "level": "further"
         },
         {
-          "label": "NCSC (UK): Protect your accounts",
-          "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts",
+          "label": "CCPC: What to do if you've been scammed",
+          "url": "https://www.ccpc.ie/manage-your-money/scams-and-frauds/what-to-do-if-you've-been-scammed",
           "level": "further"
         },
         {
@@ -2457,8 +2470,8 @@
           "level": "start"
         },
         {
-          "label": "University of Leeds: Time management",
-          "url": "https://library.leeds.ac.uk/info/1401/academic-skills/84/time-management",
+          "label": "spunout: How to create a study timetable",
+          "url": "https://spunout.ie/education/how-to-create-a-study-timetable/",
           "level": "start"
         },
         {
@@ -2467,8 +2480,8 @@
           "level": "further"
         },
         {
-          "label": "University of Leeds: Revision and exams",
-          "url": "https://library.leeds.ac.uk/info/1401/academic-skills/107/revision-and-exams",
+          "label": "UCC Skills Centre: Exam preparation skills",
+          "url": "https://www.ucc.ie/en/skillscentre/exampreparationskills/",
           "level": "further"
         },
         {
@@ -2522,13 +2535,13 @@
       ],
       "resources": [
         {
-          "label": "National Careers Service: How to write a CV",
-          "url": "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+          "label": "spunout: How to write a CV",
+          "url": "https://spunout.ie/employment/apply-job/how-to-write-a-cv/",
           "level": "start"
         },
         {
-          "label": "National Careers Service: Interview tips",
-          "url": "https://nationalcareers.service.gov.uk/careers-advice/interview-advice",
+          "label": "spunout: What to prepare before a job interview",
+          "url": "https://spunout.ie/employment/interviews/what-prepare-before-job-interview",
           "level": "start"
         },
         {
@@ -2574,6 +2587,10 @@
           "text": "Find your tax credit certificate in myAccount and check it is right."
         },
         {
+          "id": "bills-and-tax-refund",
+          "text": "Check the past 4 years in myAccount and claim back any tax you are owed, such as for rent or medical costs."
+        },
+        {
           "id": "bills-and-tax-bill",
           "text": "Find the billing period, meter reading type, unit charges, standing charge, levy and VAT on an electricity bill."
         },
@@ -2587,7 +2604,7 @@
         },
         {
           "id": "bills-and-tax-help",
-          "text": "Know to contact the supplier early, or MABS, if you cannot pay."
+          "text": "If you can't pay a bill, contact the supplier early, or MABS (0818 07 2000)."
         }
       ],
       "resources": [
@@ -2663,7 +2680,7 @@
         },
         {
           "id": "food-shopping-meal-planning-leftovers",
-          "text": "Cool, cover and use or freeze leftovers within 2 to 3 days."
+          "text": "Cool and cover leftovers, refrigerate them within two hours, and eat or freeze them within 2 to 3 days."
         }
       ],
       "resources": [
@@ -2673,8 +2690,8 @@
           "level": "start"
         },
         {
-          "label": "British Dietetic Association: Eat well, spend less",
-          "url": "https://www.bda.uk.com/resource/food-facts-eat-well-spend-less.html",
+          "label": "safefood: How to eat well on a budget",
+          "url": "https://www.safefood.net/healthy-eating/healthy-food-and-you/budgeting",
           "level": "start"
         },
         {
@@ -2693,8 +2710,8 @@
           "level": "further"
         },
         {
-          "label": "FSAI: Scientific recommendations for healthy eating guidelines",
-          "url": "https://www.fsai.ie/getmedia/26b9d220-237e-4b2e-b7de-fa0dbcf2a664/healthy_eating_guidelines_report_2011.pdf?ext=.pdf",
+          "label": "FSAI: Healthy eating, food safety and food legislation (guide to the Food Pyramid)",
+          "url": "https://www.fsai.ie/getmedia/be0e5ec0-c1ce-40b9-8f66-51bb834bac44/10507_fsai_healthy-eating-guidelines-accessible-fa1.pdf",
           "level": "advanced"
         }
       ]
