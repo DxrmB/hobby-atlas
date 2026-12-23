@@ -1,4 +1,4 @@
-const CACHE_NAME = "hobby-atlas-v77";
+const CACHE_NAME = "hobby-atlas-v78";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./styles/tokens.css", "./styles/layout.css", "./styles/components.css",
@@ -8,7 +8,7 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
@@ -29,7 +29,8 @@ self.addEventListener("fetch", (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
   event.respondWith(
-    fetch(event.request).then(async (res) => {
+    // Ask the server each time, so a reload never shows a copy the browser is still holding.
+    fetch(event.request, { cache: "no-cache" }).then(async (res) => {
       if (res && res.status === 200 && res.type === "basic") {
         const clone = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));

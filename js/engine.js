@@ -655,8 +655,23 @@ function extractHobbySearchFields(hobby) {
   return { nameRaw, nameWords, nameTokens, tagWords, taglineWords, otherWords, otherTokens };
 }
 
-// Word-start matching: name hits outrank tag hits, which outrank tagline and summary/domain/gear hits.
+// Everyday words for things the catalog names differently.
+const SEARCH_SYNONYMS = {
+  bike: "cycling", biking: "cycling", gym: "strength", lifting: "strength", weights: "strength",
+  weightlifting: "strength", jog: "running", jogging: "running",
+};
+
+// The better of the typed words and their synonyms; a synonym hit ranks just below a direct one.
 export function searchRelevance(hobby, q, terms) {
+  const direct = matchRelevance(hobby, q, terms);
+  const words = (Array.isArray(terms) ? terms : []).map((t) => String(t || "").toLowerCase());
+  if (!words.some((t) => Object.hasOwn(SEARCH_SYNONYMS, t))) return direct;
+  const swapped = words.map((t) => (Object.hasOwn(SEARCH_SYNONYMS, t) ? SEARCH_SYNONYMS[t] : t));
+  return Math.max(direct, matchRelevance(hobby, swapped.join(" "), swapped) - 0.5);
+}
+
+// Word-start matching: name hits outrank tag hits, which outrank tagline and summary/domain/gear hits.
+function matchRelevance(hobby, q, terms) {
   const norm = typeof q === "string" ? q.trim().toLowerCase() : "";
   const cleanTerms = (Array.isArray(terms) ? terms : [])
     .map((t) => String(t || "").toLowerCase().replace(/^#+/, ""))

@@ -2419,3 +2419,11 @@ test("Useful and Curious have their own quizzes", () => {
   renderQuizView(box, {}, [], {}, { phase: "mini", kind: "useful", stepIndex: 2, answers: {} }, { usefulItems: items, areas });
   assert.ok(box.innerHTML.includes('data-open-useful="b-free"') && !box.innerHTML.includes("<i>"));
 });
+
+test("everyday search words find what the catalog names differently", () => {
+  const find = (query) => filterAndSortHobbies(hobbies, createDefaultState(), { ...createDefaultFilters(), query }).map((r) => r.hobby.id);
+  assert.ok(find("lifting").includes("strength-training"));
+  assert.ok(find("gym").slice(0, 5).includes("strength-training"));
+  assert.ok(find("jogging").length > 0);
+  assert.ok(find("bike").some((id) => id.includes("cycling")));
+});

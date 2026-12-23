@@ -1971,7 +1971,16 @@ async function init() {
   if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });
   else if (initialUrlCtx.usefulId) openUsefulDrawer(initialUrlCtx.usefulId, { push: false });
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    // A tab left open checks for a new version when you come back to it, and says so.
+    const hadWorker = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadWorker) showToast("Otium was updated. Reload to see the new version.");
+    });
+    navigator.serviceWorker.register("./sw.js").then((reg) => {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") reg.update().catch(() => {});
+      });
+    }).catch(() => {});
   }
 }
 
