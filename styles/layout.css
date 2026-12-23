@@ -84,7 +84,7 @@
 }
 
 .nav-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.69rem;
   padding: 0 6px;
   min-width: 18px;
@@ -210,7 +210,7 @@
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -235,16 +235,6 @@
   min-height: 36px;
   padding: 6px 38px 6px 34px;
   font-size: 0.86rem;
-}
-
-.hero h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  letter-spacing: -0.02em;
-  line-height: 1.08;
-  color: var(--text);
 }
 
 .search-wrap { position: relative; flex: 1; min-width: 220px; }
@@ -387,7 +377,7 @@
 
 .filter-section-title {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -465,7 +455,7 @@
 }
 
 .filter-result-count {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--text-secondary);
   font-weight: 500;

@@ -178,14 +178,12 @@ export function renderInterestCardHtml(it, themeMap, state) {
   const status = getInterestStatus(it.id, state);
   const is = getInterestState(state);
   const hasNote = Boolean(is.notes[it.id]?.trim());
-  const hobbyCount = (it.relatedHobbies || []).length;
-  const fmtCount = (it.formats || []).length;
-  const metaParts = [];
-  if (fmtCount) metaParts.push(`${fmtCount} format${fmtCount === 1 ? "" : "s"}`);
-  if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
+  const formats = (it.formats || []).map((f) => INTEREST_FORMAT_LABELS[f] || f);
+  const metaParts = formats.slice(0, 3);
+  if (formats.length > 3) metaParts.push(`+${formats.length - 3}`);
 
   return `
-    <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}">
+    <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" style="--c:${theme?.color || "var(--accent)"}">
       <div class="int-card-top">
         <span class="int-theme-label">
           <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
@@ -197,9 +195,7 @@ export function renderInterestCardHtml(it, themeMap, state) {
       </div>
       <h3 class="int-card-title"><button type="button" class="card-primary-btn" aria-label="Open ${escapeHtml(it.name)}">${escapeHtml(it.name)}</button></h3>
       <p class="int-card-tagline">${escapeHtml(it.tagline)}</p>
-      <div class="int-card-foot">
-        <span class="hairline-meta tabular">${escapeHtml(metaParts.join(" · "))}</span>
-      </div>
+      <div class="int-card-foot">${escapeHtml(metaParts.join(" · "))}</div>
     </article>`;
 }
 

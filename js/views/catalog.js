@@ -131,17 +131,22 @@ export function renderCardHtml(item, state, showStartup = false) {
           <div class="card-top-right">
             ${activeBadge}
             ${matchBadge}
+            <div class="card-actions">
+              <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
+              <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
+              <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+            </div>
             <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
           </div>
         </div>
         <div class="card-heading">
-          ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
           <h3 class="card-title"><button type="button" class="card-primary-btn">${escapeHtml(h.name)}</button></h3>
           <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
         ${reasonBanner}
         <div class="card-bottom">
           <div class="card-meta">
+            ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
             ${venueBadge}
@@ -150,11 +155,6 @@ export function renderCardHtml(item, state, showStartup = false) {
             ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
             ${h.learningCurve && h.skillCeiling ? `<span class="badge badge-curve" title="Learning curve → Skill ceiling">Curve: ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → Ceiling: ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
-          </div>
-          <div class="card-actions">
-            <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
-            <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
-            <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
           </div>
         </div>
       </div>
