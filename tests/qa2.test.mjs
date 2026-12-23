@@ -6,6 +6,7 @@ import { focusKey, restoreFocusKey } from "../js/utils.js";
 import { createDefaultState, createDefaultFilters, applyUrlToFilters } from "../js/state.js";
 import { renderBenchView } from "../js/views/bench.js";
 import { renderDetailDrawer } from "../js/views/catalog.js";
+import { renderQuizView } from "../js/views/quiz.js";
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
 const hobbies = read("data/hobbies.json");
@@ -92,6 +93,19 @@ test("My Bench offers Pick for Me only when it has a saved hobby to pick from", 
   };
   assert.equal(page([useful.only[0]]), false);
   assert.equal(page([useful.only[0], "sewing"]), true);
+});
+
+test("quiz results do not suggest a topic that was saved in an older version", () => {
+  const data = { interests: read("data/interests.json").interests };
+  const suggested = (interests) => {
+    const box = { innerHTML: "" };
+    const state = { ...createDefaultState(), interests };
+    renderQuizView(box, { vibe: "chill-unwind" }, hobbies, state, { phase: "results" }, data);
+    return /data-open-interest="([^"]+)"/.exec(box.innerHTML)?.[1];
+  };
+  const first = suggested({});
+  assert.ok(first);
+  assert.notEqual(suggested({ curious: [first] }), first);
 });
 
 // Runs last: it loads js/main.js on a page that is just deep enough for it to start.
