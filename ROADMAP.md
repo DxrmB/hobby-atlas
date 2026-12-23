@@ -172,6 +172,7 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 ## Safety tag
 - `#safety` marks hobbies with a real risk of serious injury, illness or death that a beginner has to guard against. Legal, ethical and trivial cautions do not count.
 - 23 Dec 2026: all 201 B3 candidates reviewed; 110 tagged, 91 skipped, 195 hobbies now carry it. The tag no longer counts in Find Similar, recommendations or quiz rejections.
+- 23 Dec 2026: 20 more risky hobbies tagged (215 carry it). Also fixed 161 wrong tags on 147 hobbies left by the B3 tag merge (e.g. `fermentation` on retro game collecting, `drinks` on oil painting, `chemistry` on investing).
 
 ## Planned features (not started)
 Chosen by Charlie, 22 Dec 2026.

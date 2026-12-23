@@ -1262,7 +1262,6 @@
     "skillCeiling": "deep",
     "tags": [
       "math",
-      "gaming",
       "computing",
       "visual"
     ],
@@ -1466,7 +1465,6 @@
     "skillCeiling": "deep",
     "tags": [
       "deduction",
-      "science",
       "research",
       "puzzles"
     ],
@@ -2303,7 +2301,6 @@
     "dailyLife": true,
     "tags": [
       "open-source",
-      "community",
       "security",
       "systems"
     ],
@@ -2895,7 +2892,7 @@
     "mentalLoad": "low",
     "skillCeiling": "casual",
     "tags": [
-      "science",
+      "mapping",
       "puzzles"
     ],
     "summary": "Find the shortest chain of bordering countries connecting a start and destination—alongside sibling dailies like Worldle, Globle, and Flagle.",
@@ -2986,7 +2983,7 @@
     "mentalLoad": "medium",
     "skillCeiling": "deep",
     "tags": [
-      "science",
+      "mapping",
       "deduction",
       "observation"
     ],
@@ -6368,7 +6365,8 @@
     "tags": [
       "cardio",
       "mapping",
-      "exploration"
+      "exploration",
+      "safety"
     ],
     "summary": "Pair any bicycle with Wandrer or Squadrats to turn ordinary rides into a fog-of-war map completion game. Every forgotten side street, canal path, and rural lane adds percentage points to your local map—giving cardio rides a built-in sense of discovery.",
     "firstTenMinutes": [
@@ -6450,7 +6448,8 @@
     "tags": [
       "precision",
       "focus",
-      "measurable"
+      "measurable",
+      "safety"
     ],
     "summary": "A calm, meditative, quantifiable target sport that blends postural consistency, breath control, and repeatable release mechanics. Almost every local club runs affordable beginner taster courses with recurve bows, arrows, and arm guards provided.",
     "firstTenMinutes": [
@@ -8913,7 +8912,7 @@
     "mentalLoad": "low",
     "skillCeiling": "casual",
     "tags": [
-      "science",
+      "mapping",
       "design",
       "puzzles"
     ],
@@ -13030,9 +13029,7 @@
       "design",
       "open-source",
       "sculpture",
-      "digital-art",
-      "storytelling",
-      "costume"
+      "digital-art"
     ],
     "summary": "Build low-poly dioramas and isometric rooms, or sculpt characters, creatures, and props, using Blender's free, industry-grade suite.",
     "firstTenMinutes": [
@@ -19443,7 +19440,8 @@
     "tags": [
       "strategy",
       "team-sport",
-      "cardio"
+      "cardio",
+      "safety"
     ],
     "summary": "Objective-based team skirmishes using low-powered electric or spring-powered replica rifles firing biodegradable 6mm BBs, run on an honor system for calling hits. Most fields offer half-day walk-on sessions with rental gear so you can try communication, cover, and flanking before owning a kit.",
     "firstTenMinutes": [
@@ -20483,7 +20481,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "reflexes",
-      "puzzles",
       "competitive"
     ],
     "summary": "Two players trade spacing, blocks, throws, and punished mistakes on a 2D or 3D plane—often described as chess at 60 frames per second. Matches end in minutes, and modern games offer simple control options so you can focus on reading your opponent right away.",
@@ -20576,8 +20573,7 @@
     "skillCeiling": "infinite",
     "tags": [
       "gaming",
-      "aviation",
-      "science"
+      "aviation"
     ],
     "summary": "Pilot light propeller planes or airliners across satellite-mapped terrain using real checklists, radio navigation, and live weather. A quiet 45-minute visual flight between two coastal airports rewards patience, spatial awareness, and tidy cockpit habits.",
     "firstTenMinutes": [
@@ -20763,7 +20759,6 @@
     "tags": [
       "hosting",
       "social",
-      "collecting",
       "tabletop"
     ],
     "summary": "Design the pacing, player count, rules teaches, snacks, and playlist so mixed groups relax and have a great time from the first card dealt to the final wrap-up. A great host matches game weight to the room rather than forcing the heaviest box on the shelf.",
@@ -20959,8 +20954,7 @@
     "skillCeiling": "deep",
     "tags": [
       "finance",
-      "language",
-      "chemistry"
+      "patience"
     ],
     "summary": "Study how markets, compound growth, fees, diversification, and risk work using free simulators, reading company reports, and sketching a sample index portfolio—zero real money required to learn. Treating it as calm research rather than day-trading builds lifelong decision clarity.",
     "firstTenMinutes": [
@@ -21050,7 +21044,6 @@
     "mentalLoad": "medium",
     "skillCeiling": "deep",
     "tags": [
-      "tabletop",
       "theatre",
       "costume",
       "social"
@@ -21151,7 +21144,6 @@
     "skillCeiling": "deep",
     "tags": [
       "deduction",
-      "drawing",
       "classic"
     ],
     "summary": "Explore the wider world of pure deductive puzzles—Slitherlink loops, Star Battle, Nurikabe islands, Knights & Knaves riddles, and classic matchstick or balance-scale problems. Every clue obeys airtight rules so you solve strictly by proof, never guessing.",
@@ -21358,7 +21350,7 @@
     "tags": [
       "strategy",
       "tabletop",
-      "mountains"
+      "miniatures"
     ],
     "summary": "Command small squads or full armies across sculpted terrain using tape measures, line-of-sight rules, cover modifiers, and dice rolls. Focusing on skirmish-scale games (5–15 models per side) keeps setup light, costs manageable, and decisions sharp every activation.",
     "firstTenMinutes": [
@@ -21664,7 +21656,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "gaming",
-      "science",
       "reflexes"
     ],
     "summary": "Real-world steel balls, rubber bumpers, solenoids, and illuminated playfields turn every shot into live physics and risk management. Learning basic flipper catches, live traps, and rule modes instantly stretches a single coin from 90 seconds to ten thrilling minutes.",
@@ -21768,8 +21759,7 @@
     "popularity": 2,
     "tags": [
       "puzzles",
-      "social",
-      "team-sport"
+      "social"
     ],
     "summary": "Form a table team of 3–6 friends for live weekly trivia rounds spanning music intros, picture handouts, geography, history, and pop culture. Complementary teammates—a sports fan, a movie buff, a map nerd—turn weak solo knowledge into hilarious group wins.",
     "firstTenMinutes": [
@@ -21871,7 +21861,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "puzzles",
-      "team-sport",
       "ciphers"
     ],
     "summary": "Tackle sprawling, MIT-Mystery-Hunt-style events where every puzzle hides an undocumented mechanic, yields a short phrase answer, and feeds into an overarching 'metapuzzle' that unlocks the finale. Free online archives give teams thousands of unforgettable aha moments.",
@@ -22160,8 +22149,7 @@
     "skillCeiling": "deep",
     "tags": [
       "vintage",
-      "gaming",
-      "collecting"
+      "gaming"
     ],
     "summary": "Revisit or discover 1980s–2000s classics with crisp CRT shaders, save-state discipline, and organized libraries of homebrew or legally backed-up ROMs you own via handheld emulators or original hardware. Keeping your active library to five curated titles stops endless scrolling and lets classics shine.",
     "firstTenMinutes": [
@@ -22673,7 +22661,6 @@
     "skillCeiling": "deep",
     "popularity": 2,
     "tags": [
-      "collecting",
       "storytelling",
       "relaxing"
     ],
@@ -22871,7 +22858,6 @@
     "skillCeiling": "deep",
     "tags": [
       "language",
-      "hosting",
       "puzzles"
     ],
     "summary": "From classic tile battles (Scrabble, Boggle, Bananagrams) to crisp team association games (Codenames, Just One, Taboo) and daily phone puzzles, word games pack quick bursts of lateral thinking and hilarious near-misses into 5 to 30 minutes with zero prep.",
@@ -23370,8 +23356,7 @@
     "skillCeiling": "deep",
     "tags": [
       "history",
-      "walking",
-      "science"
+      "walking"
     ],
     "summary": "Pair historical battle maps with on-the-ground walking to see how ridgelines, rivers, hedgerows, and sightlines shaped real decisions. Start with a local skirmish site or monument park before planning bigger trips.",
     "firstTenMinutes": [
@@ -24178,7 +24163,6 @@
     "tags": [
       "history",
       "research",
-      "social",
       "records"
     ],
     "summary": "Work backwards one generation at a time using civil birth/marriage certificates, census schedules, and parish registers to build a source-cited family tree rather than copying unverified online hints.",
@@ -25889,8 +25873,7 @@
     "tags": [
       "space",
       "science",
-      "observation",
-      "performance"
+      "observation"
     ],
     "summary": "Follow active orbital launches, planetary probes, and crewed missions using official agency mission feeds—learning orbital mechanics basics like apogee, perigee, and launch windows while watching liftoffs and booster landings live.",
     "firstTenMinutes": [
@@ -26203,7 +26186,6 @@
     "tags": [
       "scent",
       "botany",
-      "drinks",
       "relaxing",
       "safety"
     ],
@@ -26297,8 +26279,7 @@
     "skillCeiling": "deep",
     "tags": [
       "community",
-      "audio",
-      "pets"
+      "social"
     ],
     "summary": "Partner with a local charity or senior center to make scheduled weekly visits or phone calls to an older or isolated neighbor. Sessions are unhurried—tea, stories, a crossword, or a short walk—focused on consistent listening rather than fixing.",
     "firstTenMinutes": [
@@ -26980,7 +26961,6 @@
     "tags": [
       "hosting",
       "travel",
-      "history",
       "community"
     ],
     "summary": "Join hospitality-exchange networks like BeWelcome or Warmshowers (for cyclists) to host visiting travelers for a night or two—sharing local food tips, a spare room or sofa, and cross-cultural conversation.",
@@ -27548,7 +27528,8 @@
       "repair",
       "community",
       "sustainability",
-      "diy"
+      "diy",
+      "safety"
     ],
     "summary": "Show up monthly at a neighborhood Repair Café to volunteer alongside neighbors mending toasters, zippers, lamps, bikes, and wooden chairs. Tools are shared, mistakes are learned collaboratively, and keeping things out of landfills feels genuinely great.",
     "firstTenMinutes": [
@@ -28246,7 +28227,6 @@
     "skillCeiling": "deep",
     "tags": [
       "cooking",
-      "survival",
       "hosting",
       "safety"
     ],
@@ -28426,7 +28406,8 @@
     "tags": [
       "survival",
       "cooking",
-      "camping"
+      "camping",
+      "safety"
     ],
     "summary": "Cook real meals over glowing hardwood embers instead of roaring flames—using foil packets, skewers, grates, and heavy lidded pots. Mastering heat zones (hot coals vs. warm ashes) turns any firepit or campsite into an outdoor kitchen.",
     "firstTenMinutes": [
@@ -29089,7 +29070,6 @@
     "skillCeiling": "deep",
     "tags": [
       "fermentation",
-      "gardening",
       "seasonal"
     ],
     "summary": "Press apples or start with preservative-free fresh juice, pitch yeast, and ferment cleanly under an airlock into dry, tart, or lightly sparkling cider. Use proper no-rinse sanitizer and never seal active fermentation in a rigid glass bottle—wait until gravity stabilizes before priming.",
@@ -29486,7 +29466,6 @@
     "skillCeiling": "deep",
     "tags": [
       "cooking",
-      "fermentation",
       "safety"
     ],
     "summary": "Generate clean smoke below 25–30°C so cheese, salt, nuts, garlic, or cured salmon absorb deep aromatic smoke without melting or cooking. Cool smoke does not kill bacteria: cure meat and fish properly (salt, plus Cure #1 where the recipe calls for it), keep sessions short, refrigerate cold-smoked fish at 3.3°C or below, never leave it vacuum-packed at room temperature (botulism risk), and always monitor chamber temperature.",
@@ -29770,7 +29749,6 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "tags": [
-      "fermentation",
       "cooking",
       "practical",
       "safety"
@@ -29865,7 +29843,8 @@
     "skillCeiling": "deep",
     "tags": [
       "baking",
-      "cooking"
+      "cooking",
+      "safety"
     ],
     "summary": "Mix enriched brioche-style dough, proof until puffy, and fry briefly at 175–180°C for light, airy doughnuts with that classic pale white ring around the middle. Controlling oil temperature with a thermometer prevents greasy soggy centers or burnt outsides.",
     "firstTenMinutes": [
@@ -30058,7 +30037,8 @@
       "seasonal",
       "cooking",
       "practical",
-      "chemistry"
+      "chemistry",
+      "safety"
     ],
     "summary": "Start with lacto-fermentation (vegetables, 2% salt by weight, and a jar) for tangy quick pickles, sauerkraut and kimchi, then build out the home larder with salted preserved lemons, spiced chutneys, vinegar shrubs, and water-bath pickled beets, turning seasonal gluts into bright jars that last months.",
     "firstTenMinutes": [
@@ -30337,7 +30317,6 @@
     "skillCeiling": "casual",
     "tags": [
       "exploration",
-      "history",
       "social"
     ],
     "summary": "Explore your own city—or any trip—through small-bite walking routes connecting family bakeries, regional delis, historic markets, and coffee roasters. Join a guided tour once for local stories, or build your own 4-stop tasting crawl with friends.",
@@ -30615,8 +30594,8 @@
     "skillCeiling": "deep",
     "tags": [
       "cooking",
-      "survival",
-      "hosting"
+      "hosting",
+      "safety"
     ],
     "summary": "Beyond flipping burgers over blazing flames, great grilling runs on two-zone heat: a blistering sear side for Maillard crust and a cooler indirect side to finish thick steaks, chicken, and vegetables evenly without scorching.",
     "firstTenMinutes": [
@@ -31153,7 +31132,6 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "tags": [
-      "baking",
       "science",
       "cooking",
       "seasonal"
@@ -31247,10 +31225,9 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "tags": [
-      "fermentation",
-      "gardening",
       "cooking",
-      "gifts"
+      "gifts",
+      "safety"
     ],
     "summary": "Cook peak-season berries, stone fruit, or bitter citrus with sugar and acid right up to the 105°C gel point so fruit shines brightly instead of tasting like heavy syrup. Start with small 2-jar fridge batches before bothering with full water-bath sealing.",
     "firstTenMinutes": [
@@ -31425,8 +31402,7 @@
     "skillCeiling": "deep",
     "tags": [
       "baking",
-      "precision",
-      "competitive"
+      "precision"
     ],
     "summary": "A beloved technical baking puzzle combining whipped meringue, sifted almond flour, and the delicate folding motion ('macaronage') needed to produce glossy, dome-free shells with crisp ruffled 'feet'. Humidity, oven hotspots, and resting skin times make every batch a sharp calibration game.",
     "firstTenMinutes": [
@@ -31513,7 +31489,6 @@
     "skillCeiling": "deep",
     "tags": [
       "fermentation",
-      "animals",
       "patience"
     ],
     "summary": "Mix raw honey with water, yeast nutrient, and wine yeast under an airlock to craft dry, crisp, or spiced honey wines (melomels with fruit, metheglins with spices). Sanitation is vital—sanitize every tool touching must, feed yeast nutrients so ferments don't stall, and never cork active fermentation.",
@@ -32226,7 +32201,6 @@
     "mentalLoad": "high",
     "skillCeiling": "deep",
     "tags": [
-      "fermentation",
       "pantry",
       "safety",
       "practical"
@@ -32702,7 +32676,8 @@
     "tags": [
       "cooking",
       "science",
-      "precision"
+      "precision",
+      "safety"
     ],
     "summary": "Clip an immersion circulator into any tall stockpot to hold water within 0.1°C, cooking sealed chicken breasts, steaks, carrots, or custards perfectly edge-to-edge with zero risk of overcooking. Pat proteins bone-dry before a fast blistering skillet sear.",
     "firstTenMinutes": [
@@ -33042,7 +33017,6 @@
     "mentalLoad": "medium",
     "skillCeiling": "deep",
     "tags": [
-      "baking",
       "science",
       "gifts",
       "safety"
@@ -33829,9 +33803,7 @@
     "tags": [
       "animation",
       "film",
-      "communication",
-      "japanese",
-      "collecting"
+      "japanese"
     ],
     "summary": "Treat anime as an active curatorial hobby by tracking directors, animation studios, and standout sakuga cuts across seasons—keeping brief rating logs and joining episode discussion clubs.",
     "firstTenMinutes": [
@@ -34276,7 +34248,6 @@
     "tags": [
       "collecting",
       "history",
-      "printmaking",
       "archival"
     ],
     "summary": "Explore world history and intaglio printing through paper currency (notaphily)—examining watermarks, security threads, hyperinflation issues, and serial numbers stored safely in archival sleeves.",
@@ -34921,9 +34892,7 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "tags": [
-      "decor",
       "engineering",
-      "nature",
       "travel",
       "logging"
     ],
@@ -35463,8 +35432,7 @@
     "skillCeiling": "deep",
     "tags": [
       "collecting",
-      "illustration",
-      "zines"
+      "illustration"
     ],
     "summary": "Collect miniature metallic illustrations from independent artists, museums, and travel stops—learning to distinguish hard vs soft enamel, locking backs, and color-balanced cork or banner displays.",
     "firstTenMinutes": [
@@ -35560,7 +35528,6 @@
     "skillCeiling": "deep",
     "tags": [
       "miniatures",
-      "sculpture",
       "collecting"
     ],
     "summary": "Collect and stage sculpted scale figures, Nendoroids, or articulated action figures—focusing on lighting, posing composition, counterfeit spotting, and dust- and UV-safe preservation.",
@@ -35762,8 +35729,7 @@
     "skillCeiling": "deep",
     "tags": [
       "visual",
-      "walking",
-      "communication"
+      "walking"
     ],
     "summary": "Map free contemporary galleries, artist-run spaces, and museum rotations into themed walking loops—spending slow minutes with single pieces, logging reactions, and visiting public opening nights.",
     "firstTenMinutes": [
@@ -36750,7 +36716,6 @@
     "tags": [
       "film",
       "paper",
-      "design",
       "archival"
     ],
     "summary": "Collect tangible slices of cinema history—vintage lobby cards, studio pressbooks, film stills, ticket stubs, and authentic scripts—learning paper-era clues, provenance checks, and flat archival storage.",
@@ -37296,7 +37261,6 @@
     "tags": [
       "broadcast",
       "audio",
-      "collecting",
       "learning",
       "notes"
     ],
@@ -37739,8 +37703,6 @@
     "skillCeiling": "deep",
     "tags": [
       "gaming",
-      "precision",
-      "fermentation",
       "electronics",
       "collecting"
     ],
@@ -38273,8 +38235,7 @@
     "skillCeiling": "deep",
     "tags": [
       "theatre",
-      "performance",
-      "communication"
+      "performance"
     ],
     "summary": "Build an active theatre habit around fringe venues, matinees, and day-of rush tickets—watching how lighting, blocking, and sound design transform scripts, and keeping brief post-show journals comparing productions.",
     "firstTenMinutes": [
@@ -38928,7 +38889,6 @@
     "tags": [
       "mechanical",
       "precision",
-      "textiles",
       "collecting"
     ],
     "summary": "Explore horology through collecting and wear curation—distinct from mechanical servicing—tracking movement calibers, lug-to-lug sizing, historical references, and refreshing the character of a small watch box with smart strap swaps.",
@@ -40134,7 +40094,6 @@
     "tags": [
       "sculpture",
       "home",
-      "gardening",
       "design",
       "craft",
       "safety"
@@ -40440,7 +40399,6 @@
     "skillCeiling": "deep",
     "tags": [
       "sewing",
-      "digital-art",
       "relaxing",
       "craft"
     ],
@@ -40654,7 +40612,6 @@
     "skillCeiling": "casual",
     "tags": [
       "relaxing",
-      "sculpture",
       "mindful",
       "craft"
     ],
@@ -40762,7 +40719,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "miniatures",
-      "nature",
       "painting",
       "craft"
     ],
@@ -41370,7 +41326,6 @@
     "tags": [
       "glass",
       "metal",
-      "ceramics",
       "jewelry",
       "craft",
       "safety"
@@ -41654,7 +41609,6 @@
     "mentalLoad": "low",
     "skillCeiling": "casual",
     "tags": [
-      "digital-art",
       "vintage",
       "relaxing",
       "decor",
@@ -41759,7 +41713,6 @@
     "skillCeiling": "deep",
     "tags": [
       "glass",
-      "ceramics",
       "decor",
       "colour",
       "craft",
@@ -41871,7 +41824,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "glass",
-      "metal",
       "craft",
       "jewelry",
       "safety"
@@ -43415,7 +43367,6 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "tags": [
-      "sculpture",
       "glass",
       "decor",
       "upcycling",
@@ -44028,7 +43979,6 @@
     "skillCeiling": "deep",
     "tags": [
       "paper",
-      "drawing",
       "painting",
       "visual",
       "craft"
@@ -45785,7 +45735,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "glass",
-      "electronics",
       "decor",
       "craft",
       "safety"
@@ -46894,7 +46843,6 @@
     "skillCeiling": "deep",
     "tags": [
       "3d",
-      "archival",
       "digital"
     ],
     "summary": "Capture statues, shoes, terrain, or broken household parts as textured 3D meshes using photogrammetry apps on your phone or open-source desktop software. Great for archiving objects, game assets, or reverse-engineering replacement parts.",
@@ -47191,7 +47139,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "metal",
-      "survival",
       "traditional",
       "safety"
     ],
@@ -47309,7 +47256,8 @@
     "tags": [
       "wood",
       "water",
-      "craft"
+      "craft",
+      "safety"
     ],
     "summary": "Build a seaworthy stitch-and-glue kayak, wooden dinghy, or rowing skiff in a garage or community boathouse. Combines woodworking, lofting curves, fiberglassing, and the thrill of launching something you made yourself.",
     "firstTenMinutes": [
@@ -47998,8 +47946,7 @@
     "skillCeiling": "deep",
     "tags": [
       "audio",
-      "electronics",
-      "digital-art"
+      "electronics"
     ],
     "summary": "Open battery-powered thrift-store keyboards and talking toys, probe random PCB points with jumper wires to uncover bizarre pitches and glitches, and solder switches onto the case. SAFETY: only bend low-voltage BATTERY-powered devices—never plug bent circuits into wall mains AC.",
     "firstTenMinutes": [
@@ -48408,8 +48355,7 @@
     "popularity": 3,
     "tags": [
       "coding",
-      "computing",
-      "diy"
+      "computing"
     ],
     "summary": "Scratch your own itch by turning weekend ideas into tiny working websites, CLI utilities, browser extensions, or scripts—with zero clients and full creative control. Keeping scope tiny turns half-finished folders into things you actually ship.",
     "firstTenMinutes": [
@@ -48805,7 +48751,6 @@
     "mentalLoad": "medium",
     "skillCeiling": "deep",
     "tags": [
-      "acrobatics",
       "photography",
       "aviation",
       "safety"
@@ -49033,7 +48978,6 @@
     "tags": [
       "aviation",
       "motorsport",
-      "acrobatics",
       "safety"
     ],
     "summary": "Fly tiny ducted 'whoops' indoors or fast freestyle quads outdoors wearing live-video goggles in full manual acro mode. SAFETY: props off during bench work, charge/store LiPo batteries carefully in fire-safe bags, use a visual spotter when wearing goggles, and follow local radio/aviation rules.",
@@ -49450,8 +49394,7 @@
     "skillCeiling": "infinite",
     "tags": [
       "security",
-      "open-source",
-      "community"
+      "open-source"
     ],
     "summary": "Practice ethical penetration testing, privilege escalation, and web-app defense inside legal browser/VPN lab networks like TryHackMe and Hack The Box, or downloadable local VMs from VulnHub. Unlike single beginner CTFs, these full lab tracks simulate real networks—always test only explicitly authorized targets.",
     "firstTenMinutes": [
@@ -49958,7 +49901,6 @@
     "tags": [
       "electronics",
       "seasonal",
-      "audio",
       "safety"
     ],
     "summary": "Wire individually addressable RGB pixel strings (WS2811/WS2812) to controllers like WLED or xLights to run dazzling window matrices, roofline chases, and music-synced holiday displays. SAFETY: use GFCI outdoor outlets, weatherproof enclosures, proper wire gauges, and inline DC fuses on every power-injection run.",
@@ -50236,7 +50178,6 @@
     "skillCeiling": "deep",
     "tags": [
       "wood",
-      "sculpture",
       "visual"
     ],
     "summary": "Arrange individually cut, sculpted, and contoured pieces of differently colored natural woods—zero paint required—into dimensional 3D mosaics like wildlife portraits and feathers. Wear eye protection and a fine wood-dust mask while cutting and sanding contoured pieces.",
@@ -50430,8 +50371,7 @@
     "tags": [
       "miniatures",
       "design",
-      "diy",
-      "electronics"
+      "diy"
     ],
     "summary": "Go beyond instruction booklets into 'MOCs' (My Own Creations): architectural micro-scales, Technic gearboxes, or clever 'SNOT' (studs-not-on-top) brick geometry. Build completely free digitally in BrickLink Studio before ever buying loose parts.",
     "firstTenMinutes": [
@@ -50632,7 +50572,6 @@
     "popularity": 1,
     "tags": [
       "gamedev",
-      "zines",
       "creative"
     ],
     "summary": "Unlike playing video games, game development blends coding, pixel/3D art, level design, and sound effects into tiny playable prototypes. Free open-source engines like Godot let you build and export browser games from scratch in a single weekend.",
@@ -50935,7 +50874,6 @@
     "tags": [
       "metal",
       "sculpture",
-      "survival",
       "safety"
     ],
     "summary": "Melt scrap aluminum, bronze, or low-temp pewter and pour it into packed sand or lost-PLA molds to create solid ingots, figurines, and hardware parts. SAFETY: preheat ALL molds, ingots, and tools bone-dry (trapped moisture causes explosive steam blowouts!), wear leather apron, face shield, welding gloves, and natural fibers, and pour outdoors over dry sand/concrete—never wet pavement.",
@@ -51035,7 +50973,6 @@
     "tags": [
       "metal",
       "mechanical",
-      "automotive",
       "precision",
       "safety"
     ],
@@ -52571,8 +52508,7 @@
     "skillCeiling": "deep",
     "tags": [
       "rc",
-      "automotive",
-      "hiking"
+      "automotive"
     ],
     "summary": "Instead of blazing speed, RC rock crawlers tackle steep roots, creek rocks, and miniature mountain courses at a meditative walking pace—demanding precise throttle modulation, wheel placement, and weight-distribution tuning. Store and charge LiPo batteries in a fire-safe bag.",
     "firstTenMinutes": [
@@ -52792,7 +52728,6 @@
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
     "tags": [
-      "3d",
       "aviation",
       "painting",
       "miniatures"
@@ -53772,7 +53707,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "wood",
-      "light",
       "traditional",
       "safety"
     ],
@@ -53970,7 +53904,6 @@
     "skillCeiling": "deep",
     "tags": [
       "vintage",
-      "gardening",
       "mechanical",
       "restoration",
       "safety"
@@ -54071,7 +54004,6 @@
     "skillCeiling": "deep",
     "tags": [
       "wood",
-      "plants",
       "architecture",
       "safety"
     ],
@@ -54377,7 +54309,6 @@
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
     "tags": [
-      "metal",
       "wood",
       "craft",
       "safety"
@@ -55031,7 +54962,8 @@
     "tags": [
       "hiking",
       "camping",
-      "mapping"
+      "mapping",
+      "safety"
     ],
     "summary": "Combine distance hiking with overnight backcountry camping, balancing shelter, water filtration, calories, and pack weight. Follow Leave No Trace, check local fire bans and permits, carry offline maps plus a backup battery, and always share your route and return time.",
     "firstTenMinutes": [
@@ -55139,7 +55071,6 @@
     "tags": [
       "animals",
       "audio",
-      "space",
       "citizen-science"
     ],
     "summary": "Head out near rivers, hedgerows, or park ponds just after sunset to spot hunting bats and join free local bat-group walks using heterodyne detectors that make ultrasonic calls audible. Ethics: never shine bright lights directly at roost entrances or disturb sleeping colonies.",
@@ -56250,7 +56181,6 @@
     "tags": [
       "animals",
       "photography",
-      "space",
       "logging"
     ],
     "summary": "Mount weatherproof infrared trail cameras along wildlife runs, garden gaps, or woodland streams to reveal foxes, badgers, owls, and deer when no humans are around. Ethics: always get landowner permission, avoid filming people or public paths without consent, and use no-glow IR near sensitive dens.",
@@ -56711,7 +56641,7 @@
     "skillCeiling": "deep",
     "tags": [
       "pets",
-      "fitness"
+      "animals"
     ],
     "summary": "Use short 3-minute positive-reinforcement clicker sessions to teach cats high-fives, sits, carrier comfort, recall, or safe leash/harness walks. Always keep sessions strictly voluntary and reward-based — never force or punish a cat.",
     "firstTenMinutes": [
@@ -57120,7 +57050,7 @@
     "skillCeiling": "deep",
     "tags": [
       "travel",
-      "science",
+      "mapping",
       "logging",
       "exploration"
     ],
@@ -57422,7 +57352,6 @@
     "tags": [
       "pets",
       "competitive",
-      "fitness",
       "community"
     ],
     "summary": "Explore conformation dog shows where dogs are assessed calmly against their breed standard for structure, sound movement, and ring composure. Prioritizes joyful partnership, ethical breeding knowledge, and stress-free socialization with fellow enthusiasts.",
@@ -59459,7 +59388,6 @@
     "mentalLoad": "medium",
     "skillCeiling": "deep",
     "tags": [
-      "pets",
       "animals",
       "nature",
       "observation",
@@ -60344,7 +60272,6 @@
     "skillCeiling": "deep",
     "tags": [
       "gardening",
-      "repair",
       "practical",
       "safety"
     ],
@@ -60873,7 +60800,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "insects",
-      "space",
       "citizen-science",
       "nature"
     ],
@@ -61724,7 +61650,6 @@
       "hiking",
       "mountains",
       "logging",
-      "competitive",
       "safety"
     ],
     "summary": "Add playful structure to hillwalking by ticking off regional summit lists — whether county high points, Munros, Wainwrights, or local hilltops. Mountain safety: summit ego causes accidents; check wind/visibility forecasts, carry compass + map + emergency bivy, turn around early if conditions deteriorate, and share your return time.",
@@ -61925,7 +61850,6 @@
     "skillCeiling": "deep",
     "tags": [
       "birds",
-      "mapping",
       "community"
     ],
     "summary": "Explore one of the world's oldest endurance sports by connecting with a local racing-pigeon club — watching release basketing, learning how birds navigate across hundreds of kilometers using magnetoreception and sun angles, and discovering loft husbandry before ever building your own loft.",
@@ -65591,8 +65515,7 @@
     "tags": [
       "mixed-media",
       "paper",
-      "analog",
-      "audio"
+      "analog"
     ],
     "summary": "Unlike surface-decorating decoupage on furniture or boxes, mixed-media paper collage treats magazines, ephemera, maps, and painted scraps as visual paint—building bold compositions, surreal juxtapositions, and zine art without needing to draw.",
     "firstTenMinutes": [
@@ -66005,9 +65928,7 @@
     "tags": [
       "mixed-media",
       "digital-art",
-      "video",
-      "design",
-      "archival"
+      "design"
     ],
     "summary": "Combine public-domain paintings, vintage scans, astronomy imagery, and your own snapshots with clean masks and blend modes to create surreal posters, album art, and visual essays—all non-destructively with free software.",
     "firstTenMinutes": [
@@ -66731,7 +66652,6 @@
     "popularity": 1,
     "tags": [
       "writing",
-      "reading",
       "storytelling"
     ],
     "summary": "Invent original characters, tensions, and arcs from scratch across short stories, novellas, or full novels—distinct from 100-word flash drabbles. Start with ugly honest first drafts, then discover the real story in revision.",
@@ -66839,10 +66759,8 @@
     "mentalLoad": "high",
     "skillCeiling": "infinite",
     "tags": [
-      "measurable",
       "film",
       "audio",
-      "design",
       "music"
     ],
     "summary": "Write emotional music synced directly to moving scenes or interactive game states—building tension drones, heroic motifs, and smooth ambient loops inside a DAW using free orchestral and synth libraries.",
@@ -67339,7 +67257,6 @@
     "tags": [
       "glass",
       "painting",
-      "pantry",
       "decor"
     ],
     "summary": "Transform thrifted jars, picture-frame glass, and mugs with translucent stained-glass paints or enamels—achieving glowing window colour without cutting glass or soldering lead. Note: keep painted areas off food-contact rims and ventilate when using solvent-based glass enamels.",
@@ -67747,7 +67664,6 @@
     "tags": [
       "winter",
       "sculpture",
-      "nature",
       "safety"
     ],
     "summary": "Transform crystal-clear directional-frozen ice blocks into shimmering bowls, geometric lanterns, or stylized creatures using flat chisels and hand saws. SAFETY: wear non-slip insulated waterproof boots, cut-resistant insulated gloves, and safety glasses against flying ice shards—never rush with chainsaws without formal training.",
@@ -67944,8 +67860,7 @@
     "skillCeiling": "casual",
     "tags": [
       "photography",
-      "analog",
-      "printmaking"
+      "analog"
     ],
     "summary": "Slow down and shoot physical, irreproducible mini-prints with a Polaroid or Fujifilm Instax camera. Every €1 frame teaches intentional lighting and framing, leaving you with real tactile keepsakes to pin up, gift, or stick in a journal.",
     "firstTenMinutes": [
@@ -68048,7 +67963,6 @@
     "skillCeiling": "deep",
     "tags": [
       "home",
-      "fashion",
       "light",
       "design"
     ],
@@ -68629,8 +68543,7 @@
       "makeup",
       "grooming",
       "design",
-      "colour",
-      "drinks"
+      "colour"
     ],
     "summary": "Approach makeup like portrait painting on a moving canvas—practicing skin prep, colour-theory neutralization, crisp graphic liner, smoky gradients, and bold editorial looks right in front of a well-lit mirror. Always wash brushes regularly and respect eye-safety labels.",
     "firstTenMinutes": [
@@ -68995,8 +68908,7 @@
     "skillCeiling": "deep",
     "tags": [
       "writing",
-      "reading",
-      "learning"
+      "history"
     ],
     "summary": "Shape specific true memories, family anecdotes, and turning points into vivid personal essays or short family keepsakes—focusing on one honest scene at a time rather than daunting cradle-to-grave autobiographies.",
     "firstTenMinutes": [
@@ -69279,7 +69191,6 @@
     "skillCeiling": "deep",
     "tags": [
       "grooming",
-      "miniatures",
       "design",
       "creative"
     ],
@@ -69368,7 +69279,6 @@
     "tags": [
       "painting",
       "visual",
-      "drinks",
       "colour",
       "safety"
     ],
@@ -69762,8 +69672,7 @@
     "skillCeiling": "deep",
     "tags": [
       "painting",
-      "street-art",
-      "nature"
+      "street-art"
     ],
     "summary": "Go way past kiddie doodles—blend saturated chalk pastels across textured concrete for vibrant community murals, mandalas, and optical 3D anamorphic illusions that vanish gently in the next rain. Confirm permission on public plazas before drawing large pieces.",
     "firstTenMinutes": [
@@ -69952,8 +69861,7 @@
       "design",
       "light",
       "portable",
-      "visual",
-      "video"
+      "visual"
     ],
     "summary": "Core composition, light reading, and visual storytelling. Start on the smartphone you already carry; if you want more depth-of-field and low-light flexibility later, move to a used DSLR or mirrorless body with manual aperture/shutter/ISO and RAW editing in Darktable. Watch classic visual breakdowns from creators like Peter McKinnon and Mango Street.",
     "firstTenMinutes": [
@@ -70063,7 +69971,6 @@
     "tags": [
       "books",
       "writing",
-      "social",
       "storytelling",
       "reading"
     ],
@@ -70592,7 +70499,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "printmaking",
-      "drawing",
       "design"
     ],
     "summary": "Umbrella studio craft of designing repeatable inked images across relief carving, collagraph cardboard plates, monoprints, and stencils—turning one bold black-and-white master into crisp small editions of cards, posters, and framed art. SAFETY: always carve strictly away from your non-dominant holding hand.",
@@ -70700,7 +70606,6 @@
     "tags": [
       "light",
       "video",
-      "sculpture",
       "digital"
     ],
     "summary": "Align a digital projector precisely onto real 3D geometry—stacked cardboard sculptures, bookshelves, building facades, or stage sets—warping video quads so flat surfaces appear to glow, breathe, crack, and morph magically in live light.",
@@ -70908,7 +70813,6 @@
     "mentalLoad": "low",
     "skillCeiling": "casual",
     "tags": [
-      "geology",
       "painting",
       "drawing",
       "relaxing"
@@ -71093,9 +70997,6 @@
     "skillCeiling": "deep",
     "tags": [
       "drawing",
-      "printmaking",
-      "photography",
-      "pets",
       "illustration"
     ],
     "summary": "Flip drawing upside down: start with a rigid kaolin clay panel coated in velvety India ink and gently scratch away pure white highlights with fine nibs and craft blades—creating hyper-crisp animal fur, feathers, and dramatic film-noir lighting. SAFETY: hold craft blades away from resting fingers; avoid dry-sweeping or blowing fine kaolin clay dust (wipe with a damp cloth instead, wear safety glasses, and use a particulate dust mask such as N95/FFP2 if generating dust).",
@@ -71197,10 +71098,8 @@
     "skillCeiling": "deep",
     "tags": [
       "printmaking",
-      "collecting",
       "textiles",
-      "design",
-      "street-art"
+      "design"
     ],
     "summary": "Push thick vibrant water-based ink across a stretched fine mesh frame with a crisp rubber squeegee—printing your own original designs onto cotton tote bags, T-shirts, and heavyweight posters in seconds. Cut paper or vinyl stencils first to skip messy photo-emulsion chemicals completely!",
     "firstTenMinutes": [
@@ -71603,7 +71502,6 @@
     "tags": [
       "painting",
       "typography",
-      "jewelry",
       "craft"
     ],
     "summary": "Revive the tactile vintage craft of hand-painted cafe chalkboards, wooden house plaques, and glossy shop signs using long-hair lettering quills and smooth flowing enamels—steady breath, mahl-stick balance, and crisp serif strokes. SAFETY: ventilate thoroughly if using traditional oil/solvent enamels (or start cleanly with water-based acrylic sign paint).",
@@ -71700,7 +71598,6 @@
     "skillCeiling": "deep",
     "tags": [
       "fashion",
-      "history",
       "painting",
       "leather"
     ],
@@ -71803,8 +71700,6 @@
     "skillCeiling": "casual",
     "tags": [
       "sculpture",
-      "grooming",
-      "wood",
       "miniatures",
       "relaxing"
     ],
@@ -72192,7 +72087,6 @@
     "tags": [
       "street-art",
       "painting",
-      "sculpture",
       "community",
       "safety"
     ],
@@ -72691,8 +72585,7 @@
     "tags": [
       "video",
       "research",
-      "voice",
-      "data"
+      "voice"
     ],
     "summary": "Blend thoughtful film/game/history/design analysis with calm narration, annotated clips, music beds, and crisp visual arguments—turning an obsession you can't stop thinking about into a compelling 5–15 minute YouTube essay.",
     "firstTenMinutes": [
@@ -73293,7 +73186,6 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "tags": [
-      "jewelry",
       "sculpture",
       "metal",
       "drawing",
@@ -73393,7 +73285,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "printmaking",
-      "sculpture",
       "wood"
     ],
     "summary": "Carve luminous landscapes, waves, or botanical prints directly into fine-grained plywood or cherry blocks—embracing organic woodgrain texture and classic Japanese water-based mokuhanga (zero oily solvents!) or bold black relief inks. SAFETY: always brace blocks against a bench hook and push gouges away from your holding hand.",
@@ -74114,8 +74005,7 @@
     "skillCeiling": "infinite",
     "tags": [
       "dance",
-      "social",
-      "theatre"
+      "social"
     ],
     "summary": "Unlike memorized ballroom routines, Argentine tango is an improvised social conversation built on grounded walking, subtle torso leads, musical pauses, and tight connection at evening milongas.",
     "firstTenMinutes": [
@@ -74212,7 +74102,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "audio",
-      "reading",
       "radio",
       "writing"
     ],
@@ -74614,7 +74503,6 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "tags": [
-      "hosting",
       "dexterity",
       "craft"
     ],
@@ -75560,7 +75448,6 @@
       "dance",
       "music",
       "acrobatics",
-      "exploration",
       "safety"
     ],
     "summary": "Born in the Bronx and now an Olympic sport, breaking weaves standing groove (toprock), fast crouched floor patterns (footwork), power moves, and dramatic balance holds (freezes). SAFETY: warm up wrists thoroughly, protect knees/elbows on concrete, and learn headspins/flips only with pads and coaching.",
@@ -75752,8 +75639,8 @@
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
     "tags": [
-      "exploration",
-      "performance"
+      "performance",
+      "music"
     ],
     "summary": "Turn public squares, markets, or boardwalks into your rehearsal room—learning real-time crowd reading, repertoire stamina, and fearless stage presence using skills you already practice. Always verify local city permit rules, quiet hours, and volume limits first.",
     "firstTenMinutes": [
@@ -76186,7 +76073,6 @@
     "tags": [
       "instrument",
       "strings",
-      "textiles",
       "classic"
     ],
     "summary": "Unlike steel-string acoustic strumming, classical guitar uses gentle nylon strings, a wider fretboard, and precise four-finger right-hand plucking (p-i-m-a) to play bass, harmony, and melody simultaneously—no pick or amp required.",
@@ -76898,8 +76784,7 @@
     "skillCeiling": "infinite",
     "tags": [
       "acrobatics",
-      "skill-toy",
-      "mindful"
+      "skill-toy"
     ],
     "summary": "Spin a large hourglass prop on a string held between two handsticks—building hypnotic speed to launch it sky-high, loop it around limbs, or juggle two at once. Super satisfying tactile flow toy for parks and quiet squares.",
     "firstTenMinutes": [
@@ -76998,8 +76883,7 @@
     "skillCeiling": "infinite",
     "tags": [
       "music",
-      "audio",
-      "electronics"
+      "audio"
     ],
     "summary": "Read crowds, match BPMs, carve basslines cleanly with EQs, and weave unrelated tracks into seamless continuous journeys. You can preview the fundamentals using free software like Mixxx before spending on a tactile 2-channel controller.",
     "firstTenMinutes": [
@@ -78302,8 +78186,7 @@
     "tags": [
       "dance",
       "rhythm",
-      "cardio",
-      "exploration"
+      "cardio"
     ],
     "summary": "High-energy cultural umbrella spanning old-school grooves (Two-Step, Prep, Cabbage Patch, Running Man), popping/locking isolations, and modern studio choreography—built on a relaxed grounded bounce rather than stiff perfection.",
     "firstTenMinutes": [
@@ -79319,8 +79202,7 @@
     "skillCeiling": "deep",
     "tags": [
       "voice",
-      "social",
-      "hosting"
+      "social"
     ],
     "summary": "The world's lowest-barrier live stage—part vocal workout, part confidence lab, part hilarious night out. Unlike audition choirs, the crowd actively cheers for commitment and fun over conservatory perfection.",
     "firstTenMinutes": [
@@ -79843,7 +79725,7 @@
     "skillCeiling": "infinite",
     "tags": [
       "magic",
-      "tabletop"
+      "dexterity"
     ],
     "summary": "Separate from pure visual cardistry flourishes, close-up magic combines covert sleight-of-hand tricks (cards, coins, everyday objects), psychological misdirection, scripting, and storytelling to create moments of genuine wonder at a table.",
     "firstTenMinutes": [
@@ -83171,8 +83053,7 @@
     "tags": [
       "theatre",
       "audio",
-      "animation",
-      "tabletop"
+      "animation"
     ],
     "summary": "Acting first, quirky voices second: step into indie video games, animated shorts, audio dramas, and commercials from a treated home desk—training crisp script cold-reads, emotional truth, and distinct character pacing.",
     "firstTenMinutes": [
@@ -83361,7 +83242,6 @@
     "tags": [
       "dance",
       "social",
-      "theatre",
       "music"
     ],
     "summary": "The sleek, super-musical modern cousin of Lindy Hop danced inside an elongated slot to practically anything—pop hits, R&B, blues, acoustic indie, and funk. Celebrated for silky stretchy elasticity and equal playful conversation between lead and follow.",
@@ -83459,8 +83339,7 @@
     "skillCeiling": "infinite",
     "tags": [
       "dance",
-      "social",
-      "mindful"
+      "social"
     ],
     "summary": "Evolved from Brazilian lambada into a breathtakingly fluid, lyrical social dance set to R&B, pop, chillstep, and acoustic ballads—characterized by sweeping body waves, breath connection, and graceful head movement taught carefully step-by-step.",
     "firstTenMinutes": [
@@ -84070,7 +83949,8 @@
     "tags": [
       "team-sport",
       "strategy",
-      "classic"
+      "classic",
+      "safety"
     ],
     "summary": "A classic bat-and-ball sport rewarding hand-eye timing, throwing mechanics, and situational awareness across nine innings. Adult recreational leagues and casual park games of catch make it easy to start with just a glove and ball.",
     "firstTenMinutes": [
@@ -84164,7 +84044,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "cycling",
-      "skating",
       "balance",
       "safety"
     ],
@@ -84361,7 +84240,8 @@
     "skillCeiling": "infinite",
     "tags": [
       "strength",
-      "measurable"
+      "measurable",
+      "safety"
     ],
     "summary": "Systematic resistance training aimed at building balanced muscle size, joint stability, and mind-muscle control through progressive overload, sleep, and nutrition. Unlike powerlifting's one-rep max focus, bodybuilding rewards controlled tempo, full range of motion, and consistent volume across target muscle groups.",
     "firstTenMinutes": [
@@ -84456,7 +84336,6 @@
     "tags": [
       "martial-arts",
       "cardio",
-      "dance",
       "strength",
       "safety"
     ],
@@ -84651,7 +84530,6 @@
     "tags": [
       "running",
       "pets",
-      "hiking",
       "safety"
     ],
     "summary": "Cross-country running tethered to a willing dog via a wide waist belt, bungee line, and dedicated pulling harness. Safety reminder: wait until your dog is fully grown (check with a vet), use a proper non-restrictive Y-front pulling harness—never a collar—and run only in cool weather to prevent canine overheating.",
@@ -85353,8 +85231,7 @@
     "skillCeiling": "deep",
     "tags": [
       "social",
-      "precision",
-      "gardening"
+      "precision"
     ],
     "summary": "Toss weighted cloth bags toward a slanted wooden board 8 meters away—1 point on the board, 3 in the hole—using cancellation scoring up to 21. Accessible to every age and surprisingly tactical once you learn flat spin, blockers, and airmails.",
     "firstTenMinutes": [
@@ -85436,7 +85313,8 @@
       "team-sport",
       "strategy",
       "classic",
-      "social"
+      "social",
+      "safety"
     ],
     "summary": "A rich bat-and-ball team sport spanning quick backyard tape-ball games, casual T20 evenings, and classic weekend village matches. Combines crisp batting timing, spin or seam bowling craft, sharp fielding, and deep tactical patience.",
     "firstTenMinutes": [
@@ -85631,7 +85509,8 @@
     "tags": [
       "winter",
       "cardio",
-      "endurance"
+      "endurance",
+      "safety"
     ],
     "summary": "Full-body rhythmic gliding across flat and rolling winter trails using lightweight skis with free heels—much cheaper and quieter than downhill resorts. Classic style in parallel tracks feels as natural as brisk walking with a joyful slide.",
     "firstTenMinutes": [
@@ -86310,7 +86189,6 @@
       "martial-arts",
       "reflexes",
       "strategy",
-      "dance",
       "safety"
     ],
     "summary": "Physical chess at high speed using flexible blunted blades (foil, épée, or sabre) and electronic scoring pistes. Safety reminder: never spar without a certified fencing mask, jacket, underarm plastron, and glove—and always practice under club supervision.",
@@ -87106,7 +86984,6 @@
     "tags": [
       "skill-toy",
       "portable",
-      "dance",
       "social",
       "balance"
     ],
@@ -87195,7 +87072,8 @@
       "team-sport",
       "cardio",
       "social",
-      "fast"
+      "fast",
+      "safety"
     ],
     "summary": "Fast, athletic team handball (7-a-side) blends basketball-like ball movement, three-step drives, and dramatic jump shots aimed past a goalkeeper guarding a 6-meter arc. Friendly adult club divisions make it welcoming even if you've never played before.",
     "firstTenMinutes": [
@@ -88657,7 +88535,6 @@
     "tags": [
       "martial-arts",
       "discipline",
-      "dance",
       "safety"
     ],
     "summary": "Traditional Japanese fencing practiced with split-bamboo swords (shinai), armored protectors (bogu), spirited voice calls (kiai), and crisp sliding footwork. Safety reminder: train only inside a supervised dojo and never strike a partner without full properly fitted bogu armor.",
@@ -89572,7 +89449,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "cycling",
-      "hiking",
       "nature",
       "safety"
     ],
@@ -89999,7 +89875,6 @@
       "running",
       "strength",
       "endurance",
-      "hiking",
       "community",
       "safety"
     ],
@@ -90749,8 +90624,7 @@
     "tags": [
       "racket-sport",
       "social",
-      "accessible",
-      "nature"
+      "accessible"
     ],
     "summary": "A joyful cross between tennis, badminton, and ping pong played on compact courts with light paddles and perforated plastic balls. Many parks provide free courts! Look for drop-in sessions to borrow equipment before buying—and explore Selkirk TV and Primetime Pickleball for crisp beginner tips.",
     "firstTenMinutes": [
@@ -90846,7 +90720,6 @@
       "team-sport",
       "cardio",
       "social",
-      "nature",
       "fast"
     ],
     "summary": "Show up with sneakers, call 'next', and jump straight into informal 3v3, 4v4, or 5v5 basketball games at neighborhood parks or community rec gyms. Great blend of joyful cardio, teamwork, and spontaneous community.",
@@ -91172,7 +91045,6 @@
     "skillCeiling": "deep",
     "tags": [
       "social",
-      "nature",
       "precision"
     ],
     "summary": "Standing inside a small circle on gravel or packed earth, lob steel boules gently toward a wooden target ball (cochonnet)—either placing softly ('pointing') or knocking opponents away ('shooting'). Pure unhurried park joy across France and worldwide.",
@@ -92512,7 +92384,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "winter",
-      "camping",
       "mountains",
       "endurance",
       "safety"
@@ -93044,7 +92915,8 @@
       "team-sport",
       "social",
       "classic",
-      "accessible"
+      "accessible",
+      "safety"
     ],
     "summary": "A friendlier, larger-ball cousin of baseball—especially slow-pitch co-ed beer/rec leagues where almost everyone puts the ball in play, dives for laughs, and shares post-game drinks. Easy first entry into diamond sports.",
     "firstTenMinutes": [
@@ -93238,7 +93110,8 @@
     "dailyLife": true,
     "tags": [
       "fitness",
-      "strength"
+      "strength",
+      "safety"
     ],
     "summary": "Practical, all-around resistance training covering push, pull, squat, hinge, and carry patterns—whether with free bodyweight progressions, kettlebells, dumbbells, or gym barbells. Unlike competitive powerlifting or bodybuilding, the goal is simply feeling resilient, capable, and pain-free in daily life.",
     "firstTenMinutes": [
@@ -93443,7 +93316,8 @@
       "cardio",
       "low-impact",
       "mindful",
-      "endurance"
+      "endurance",
+      "safety"
     ],
     "summary": "Zero-impact full-body aerobic flow gliding quietly up and down heated pool lanes—equal parts breathing meditation and smooth hydrodynamic craft. Fantastic cross-training for knees, backs, and calm evenings.",
     "firstTenMinutes": [
@@ -94071,7 +93945,6 @@
       "team-sport",
       "cardio",
       "social",
-      "nature",
       "fitness"
     ],
     "summary": "All the electric passing angles, sidesteps, and teamwork of rugby with zero tackling—a clean two-hand touch stops the play, giving teams six chances to score. Hugely popular mixed-gender park and summer social league sport.",
@@ -94270,7 +94143,6 @@
     "skillCeiling": "infinite",
     "tags": [
       "motorsport",
-      "hiking",
       "balance",
       "safety"
     ],
@@ -94374,7 +94246,6 @@
     "skillCeiling": "deep",
     "tags": [
       "running",
-      "hiking",
       "nature",
       "cardio"
     ],
@@ -94778,8 +94649,7 @@
     "tags": [
       "team-sport",
       "cardio",
-      "social",
-      "nature"
+      "social"
     ],
     "summary": "Fast mixed-gender field sport played with a 175 g flying disc—no running while holding the disc, zero intentional contact, and famously self-refereed under 'Spirit of the Game'. Welcoming free park pickup games run in almost every city.",
     "firstTenMinutes": [
