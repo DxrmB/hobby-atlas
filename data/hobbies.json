@@ -6937,10 +6937,10 @@
       "archery"
     ],
     "costBreakdown": {
-      "startup": "€12–25",
+      "startup": "€25–35",
       "monthly": "€0",
-      "startupEurMin": 12,
-      "startupEurMax": 25,
+      "startupEurMin": 25,
+      "startupEurMax": 35,
       "monthlyEurMin": 0,
       "monthlyEurMax": 0,
       "note": "Most public park courses are completely free to play."
@@ -6950,7 +6950,7 @@
         "Distance drivers, backpacks, and 15-disc starter bundles"
       ],
       "starter": [
-        "1 neutral putter + 1 straight midrange (~€15–20 total)"
+        "1 neutral putter + 1 straight midrange (~€25 total)"
       ],
       "upgrade": [
         "One understable fairway driver + small sling bag for water and towels"
@@ -7042,10 +7042,10 @@
       "knot-tying"
     ],
     "costBreakdown": {
-      "startup": "€12–20",
+      "startup": "€17–25",
       "monthly": "€45–80",
-      "startupEurMin": 12,
-      "startupEurMax": 20,
+      "startupEurMin": 17,
+      "startupEurMax": 25,
       "monthlyEurMin": 45,
       "monthlyEurMax": 80,
       "note": "Try 2–3 day passes with rentals before buying shoes or a membership."
@@ -13682,10 +13682,10 @@
       "soldering-diy-kits"
     ],
     "costBreakdown": {
-      "startup": "€40–70",
+      "startup": "€65–90",
       "monthly": "€0–20",
-      "startupEurMin": 40,
-      "startupEurMax": 70,
+      "startupEurMin": 65,
+      "startupEurMax": 90,
       "monthlyEurMin": 0,
       "monthlyEurMax": 20,
       "note": "Always start on cheap practice movements, never heirloom watches."
@@ -13695,7 +13695,7 @@
         "Timegraphers, ultrasonic cleaners, and Bergeon master benches"
       ],
       "starter": [
-        "Basic tool kit + cheap ST36 manual-wind practice movement (~€45)"
+        "Basic tool kit + cheap ST36 manual-wind practice movement (~€65)"
       ],
       "upgrade": [
         "Quality non-magnetic tweezers, loupe, and silicone parts mat"
@@ -25566,10 +25566,10 @@
       "video-games"
     ],
     "costBreakdown": {
-      "startup": "€300–450",
+      "startup": "€360–500",
       "monthly": "€10–25",
-      "startupEurMin": 300,
-      "startupEurMax": 450,
+      "startupEurMin": 360,
+      "startupEurMax": 500,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
       "note": "Standalone headsets need no gaming PC; try a VR arcade session first if you've never worn one."
@@ -43044,7 +43044,7 @@
     "icon": "disc",
     "setting": "indoors",
     "social": "either",
-    "cost": "moderate",
+    "cost": "high",
     "setup": "prep",
     "session": "block",
     "learningCurve": "moderate",
@@ -43103,13 +43103,13 @@
       "music-digging-albums"
     ],
     "costBreakdown": {
-      "startup": "€140–250",
+      "startup": "€180–300",
       "monthly": "€20–60",
-      "startupEurMin": 140,
-      "startupEurMax": 250,
+      "startupEurMin": 180,
+      "startupEurMax": 300,
       "monthlyEurMin": 20,
       "monthlyEurMax": 60,
-      "note": "A solid entry turntable (avoiding heavy ceramic suitcase players), anti-static brush, sleeves, and 2 starter LPs sit near €150–€200."
+      "note": "A solid entry turntable (avoiding heavy ceramic suitcase players), powered speakers, an anti-static brush and a few LPs come to about €180–€300."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -43118,7 +43118,7 @@
       ],
       "starter": [
         "Entry belt-drive turntable (factory-preset models like the Audio-Technica AT-LP60X, or a used turntable with an adjustable counterweight)",
-        "Carbon-fiber brush and stylus cleaner",
+        "Powered speakers (used is fine)", "Carbon-fiber brush and stylus cleaner",
         "3–5 favorite albums stored vertically"
       ],
       "upgrade": [
@@ -52978,10 +52978,10 @@
       "spoon-carving"
     ],
     "costBreakdown": {
-      "startup": "€180–450",
+      "startup": "€450–700",
       "monthly": "€15–30",
-      "startupEurMin": 180,
-      "startupEurMax": 450,
+      "startupEurMin": 450,
+      "startupEurMax": 700,
       "monthlyEurMin": 15,
       "monthlyEurMax": 30,
       "note": "Budget heavily for PPE (chaps, visor, boots, hearing protection) alongside a reliable light saw and bar oil; green logs are often free from arborists."
@@ -52991,7 +52991,7 @@
         "Expensive custom dime-tip bars before mastering basic blocking on a standard 14\" bar"
       ],
       "starter": [
-        "Entry gas/battery saw, chainsaw chaps, chainsaw boots and gloves, visor/helmet, ear muffs, and chalk (~€200+ if you lack PPE)"
+        "Entry gas/battery saw, chainsaw chaps, chainsaw boots and gloves, visor/helmet, ear muffs, and chalk (~€450+ with the protective gear)"
       ],
       "upgrade": [
         "Dedicated dime-tip carving bar, electric angle/die grinder with burr bits, and blowtorch for texture"
@@ -53977,10 +53977,10 @@
       "sunrise-sunset-chasing"
     ],
     "costBreakdown": {
-      "startup": "€250–450",
+      "startup": "€290–490",
       "monthly": "€0–20",
-      "startupEurMin": 250,
-      "startupEurMax": 450,
+      "startupEurMin": 290,
+      "startupEurMax": 490,
       "monthlyEurMin": 0,
       "monthlyEurMax": 20,
       "note": "Sub-250 g starter camera drones cover airframe, controller, and safety features in one box; spare batteries and registration fees may apply."
@@ -54780,10 +54780,10 @@
       "radio-astronomy"
     ],
     "costBreakdown": {
-      "startup": "€50–90",
+      "startup": "€80–120",
       "monthly": "€0–5",
-      "startupEurMin": 50,
-      "startupEurMax": 90,
+      "startupEurMin": 80,
+      "startupEurMax": 120,
       "monthlyEurMin": 0,
       "monthlyEurMax": 5,
       "note": "Budget for a study app/exam fee plus a €30–60 dual-band handheld transceiver once licensed."
@@ -54793,7 +54793,7 @@
         "€1,000 HF base rigs before trying local repeaters and satellite passes on a handheld"
       ],
       "starter": [
-        "Entry license exam fee + budget dual-band VHF/UHF handheld radio (~€65 total)"
+        "Entry license exam fee + budget dual-band VHF/UHF handheld radio (~€80 total)"
       ],
       "upgrade": [
         "Portable HF/QRP transceiver, DIY dipole wire antenna, SWR meter, and digital-mode interface"
@@ -61151,20 +61151,20 @@
       "mead-making"
     ],
     "costBreakdown": {
-      "startup": "€50–450",
+      "startup": "€130–450",
       "monthly": "€10–25",
-      "startupEurMin": 50,
+      "startupEurMin": 130,
       "startupEurMax": 450,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
-      "note": "Start with a €50–60 local association course + borrowed suit before buying hives and bees (€250–450)."
+      "note": "Start with a €100–150 local association course + borrowed suit before buying hives and bees (€250–450)."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Honey extractors and fancy observation hives — clubs almost always lend extractors in year one"
       ],
       "starter": [
-        "Association intro course, protective veil/gloves, hive tool, and smoker (€55–120)"
+        "Association intro course, protective veil/gloves, hive tool, and smoker (€130+)"
       ],
       "upgrade": [
         "Two full Langstroth/National hives (easier to compare & rescue), varroa treatment kit, and uncapping gear"
@@ -100156,10 +100156,10 @@
       "knot-tying"
     ],
     "costBreakdown": {
-      "startup": "€15–30",
+      "startup": "€30–45",
       "monthly": "€45–80",
-      "startupEurMin": 15,
-      "startupEurMax": 30,
+      "startupEurMin": 30,
+      "startupEurMax": 45,
       "monthlyEurMin": 45,
       "monthlyEurMax": 80,
       "note": "Rent shoes and harness at your first few sessions; buy comfortable flat shoes and a basic harness once hooked."
@@ -101616,9 +101616,9 @@
       "flying-trapeze"
     ],
     "costBreakdown": {
-      "startup": "€220–350",
+      "startup": "€255–350",
       "monthly": "€0–250",
-      "startupEurMin": 220,
+      "startupEurMin": 255,
       "startupEurMax": 350,
       "monthlyEurMin": 0,
       "monthlyEurMax": 250,
