@@ -314,8 +314,8 @@
         "url": "https://www.reddit.com/r/picoCTF/"
       },
       {
-        "label": "PortSwigger: Web Security Academy (free interactive security training)",
-        "url": "https://portswigger.net/web-security",
+        "label": "Trail of Bits: CTF Field Guide to the main disciplines",
+        "url": "https://trailofbits.github.io/ctf/",
         "level": "start"
       },
       {
@@ -334,8 +334,8 @@
         "level": "advanced"
       },
       {
-        "label": "Order of the Overflow: DEF CON CTF archive",
-        "url": "https://oooverflow.io/",
+        "label": "Shellphish: how2heap, heap exploitation techniques",
+        "url": "https://github.com/shellphish/how2heap",
         "level": "advanced"
       }
     ],
@@ -2009,8 +2009,8 @@
         "level": "start"
       },
       {
-        "label": "Open Steno Project: Beginner's guide to getting started with Plover",
-        "url": "https://github.com/opensteno/plover/wiki/Beginner%27s-Guide:-Get-Started-with-Plover",
+        "label": "Aerick: Hobbyist's guide to stenography and how to learn it (video)",
+        "url": "https://www.youtube.com/watch?v=rYUmsUx0oSo",
         "level": "start"
       },
       {
@@ -4894,8 +4894,8 @@
         "level": "further"
       },
       {
-        "label": "PSWT: Pen Spinning World Tournament 2025",
-        "url": "https://wt25.penspinning.world/",
+        "label": "tilt_ps: best combos of the Pen Spinning Olympics 2026 final round",
+        "url": "https://www.youtube.com/watch?v=OZc2VqVpmeI",
         "level": "advanced"
       },
       {
@@ -7293,8 +7293,8 @@
         "level": "tool"
       },
       {
-        "label": "CityStrides: Getting-started overview and platform guide",
-        "url": "https://citystrides.com/about",
+        "label": "Canadian Running Magazine: How to run every street in your town",
+        "url": "https://runningmagazine.ca/the-scene/how-to-run-every-street-in-your-town/",
         "level": "start"
       },
       {
@@ -7303,13 +7303,13 @@
         "level": "further"
       },
       {
-        "label": "Rickey Gates: Every Single Street project",
-        "url": "https://www.everysinglestreet.com/",
+        "label": "Salomon TV: Every Single Street with Rickey Gates (film)",
+        "url": "https://www.youtube.com/watch?v=jy_W5qsjB5U",
         "level": "advanced"
       },
       {
-        "label": "CityStrides: 2026 completed cities showcase",
-        "url": "https://citystrides.com/accomplished/2026",
+        "label": "Wandrer: 100% routing, covering every street with 'Chinese postman' routes",
+        "url": "https://news.wandrer.earth/2026/04/02/chinese-postman-routing.html",
         "level": "advanced"
       }
     ],
@@ -8939,8 +8939,8 @@
         "level": "further"
       },
       {
-        "label": "Roman Mars (TED): Why city flags may be the worst-designed thing you've never noticed",
-        "url": "https://www.youtube.com/watch?v=pnv5iKB2hl4",
+        "label": "Anne M. Platoff (vexillologist): the politics and engineering of putting a flag on the Moon (NASA report, PDF)",
+        "url": "https://ntrs.nasa.gov/api/citations/19940008327/downloads/19940008327.pdf",
         "level": "advanced"
       },
       {
@@ -11101,8 +11101,8 @@
         "level": "further"
       },
       {
-        "label": "Guild of Book Workers: fine bookbinding exhibition gallery",
-        "url": "https://guildofbookworkers.org/gallery",
+        "label": "Jeff Peachey: book conservator's blog on tools and binding techniques",
+        "url": "https://jeffpeachey.com/blog/",
         "level": "advanced"
       },
       {
@@ -11299,8 +11299,8 @@
         "level": "further"
       },
       {
-        "label": "FreeCAD: advanced CAD workbenches and feature showcase",
-        "url": "https://www.freecad.org/features/",
+        "label": "Rahix: In-depth guide to mechanical design for 3D printing",
+        "url": "https://blog.rahix.de/design-for-3d-printing/",
         "level": "advanced"
       },
       {
@@ -13157,13 +13157,13 @@
         "level": "start"
       },
       {
-        "label": "Proko: figure and fundamental drawing channel (YouTube)",
-        "url": "https://www.youtube.com/@ProkoTV",
+        "label": "Marshall Vandruff: introduction to perspective drawing (1994 chalkboard lectures)",
+        "url": "https://www.youtube.com/watch?v=R60e9_ofV68",
         "level": "further"
       },
       {
-        "label": "FZD School (Feng Zhu): Design Cinema EP 1 — Line to Color",
-        "url": "https://www.youtube.com/watch?v=1X0Npd5REQw",
+        "label": "FZD School (Feng Zhu): Design Cinema EP 91, camera perspective",
+        "url": "https://www.youtube.com/watch?v=agM5gJeilkE",
         "level": "advanced"
       }
     ],
@@ -15541,8 +15541,8 @@
         "level": "further"
       },
       {
-        "label": "V&A Museum: Textiles collection",
-        "url": "https://www.vam.ac.uk/collections/textiles",
+        "label": "Bernadette Banner: How to identify quality in clothing",
+        "url": "https://www.youtube.com/watch?v=fuVU64m1sbw",
         "level": "advanced"
       },
       {
@@ -17029,8 +17029,8 @@
         "url": "https://www.reddit.com/r/chessvariants/"
       },
       {
-        "label": "Lichess: Chess960 (Fischer Random) rules and playable variant",
-        "url": "https://lichess.org/variant/chess960",
+        "label": "Chess.com: Guide to popular chess variants",
+        "url": "https://www.chess.com/terms/chess-variants",
         "level": "start"
       },
       {
@@ -18286,8 +18286,8 @@
         "level": "tool"
       },
       {
-        "label": "National Academic Quiz Tournaments (NAQT): How to Play Quiz Bowl video guide",
-        "url": "https://www.youtube.com/watch?v=Z1_AfFYGORQ",
+        "label": "PACE: What Is Quizbowl? A primer and FAQ for newcomers",
+        "url": "https://www.pace-nsc.org/resources/what-is-quizbowl-a-primer-and-faq-for-newcomers/",
         "level": "start"
       },
       {
@@ -20186,13 +20186,13 @@
         "url": "https://www.reddit.com/r/crossword/"
       },
       {
-        "label": "The New York Times (Will Shortz): crossword tips for beginners",
-        "url": "https://www.youtube.com/watch?v=gW08ErQo-Qg",
+        "label": "Puzzazz (Parker Lewis and Roy Leban): How to Solve Crossword Puzzles",
+        "url": "https://www.puzzazz.com/how-to/crosswords",
         "level": "start"
       },
       {
-        "label": "Business Insider (Will Shortz): how to master The New York Times crossword puzzle",
-        "url": "https://www.youtube.com/watch?v=I971rxfpS6Y",
+        "label": "Mental Floss: 8 helpful tips for solving crossword puzzles",
+        "url": "https://www.mentalfloss.com/fun/games/how-to-solve-crossword-puzzle-tips-tricks",
         "level": "start"
       },
       {
@@ -20211,8 +20211,8 @@
         "level": "advanced"
       },
       {
-        "label": "American Crossword Puzzle Tournament: official championship site",
-        "url": "https://www.crosswordtournament.com/",
+        "label": "Dan Feyer: speed-solving a week of New York Times crosswords, with commentary",
+        "url": "https://www.youtube.com/watch?v=AdFUD0Y5dEk",
         "level": "advanced"
       }
     ],
@@ -20293,13 +20293,13 @@
         "level": "further"
       },
       {
-        "label": "Pagat.com (John McLeod): All Fives (Muggins) domino rules",
-        "url": "https://www.pagat.com/domino/cross/all_fives.html",
+        "label": "Jaques of London: How to play dominoes, rules, scoring and strategy",
+        "url": "https://www.jaqueslondon.co.uk/blogs/posts/how-to-play-dominoes-rules-scoring-strategy",
         "level": "start"
       },
       {
-        "label": "Play-In Games: Dominoes All Fives — how to play",
-        "url": "https://www.youtube.com/watch?v=W5QN8Tavq7w",
+        "label": "Play-In Games: Dominoes made simple, rules and strategies",
+        "url": "https://www.youtube.com/watch?v=NqV3xioFR4w",
         "level": "start"
       },
       {
@@ -21910,8 +21910,8 @@
         "level": "advanced"
       },
       {
-        "label": "TED / Alex Rosenthal: The joyful, perplexing world of puzzle hunts",
-        "url": "https://www.youtube.com/watch?v=v4ly_-IIFCQ",
+        "label": "Alex Irpan (MIT Mystery Hunt winning team member): Puzzlehunting 201",
+        "url": "https://www.alexirpan.com/2024/04/30/puzzlehunting-201.html",
         "level": "advanced"
       }
     ],
@@ -22889,8 +22889,8 @@
         "url": "https://www.reddit.com/r/wordgames/"
       },
       {
-        "label": "Triple S Games: How to play Scrabble (2024 rules)",
-        "url": "https://www.youtube.com/watch?v=A9fJT13NT6g",
+        "label": "Breaking the Game: Scrabble strategy guide for new players",
+        "url": "https://www.breakingthegame.net/",
         "level": "start"
       },
       {
@@ -22914,8 +22914,8 @@
         "level": "advanced"
       },
       {
-        "label": "WESPA: World Scrabble Championship (WESPAC) hub",
-        "url": "https://wespa.org/tournaments/wespa-championship",
+        "label": "Mack Meller: analysis of a Nigel Richards championship endgame",
+        "url": "https://www.youtube.com/watch?v=ShtULtYXLmM",
         "level": "advanced"
       }
     ],
@@ -24294,8 +24294,8 @@
         "level": "further"
       },
       {
-        "label": "National Park Service (NCPTT): Cemetery conservation technical video series",
-        "url": "https://www.nps.gov/subjects/ncptt/cemetery-conservation-videos.htm",
+        "label": "American Ancestors (John G. S. Hanson): Reading the gravestones of early New England",
+        "url": "https://www.youtube.com/watch?v=LbqcWlB9fYQ",
         "level": "advanced"
       },
       {
@@ -24919,13 +24919,13 @@
         "level": "further"
       },
       {
-        "label": "Natasha Sondakh (TEDxJIS): The art of literary translation talk",
-        "url": "https://www.youtube.com/watch?v=P0mySDFojZY",
+        "label": "AALITRA Australia: translator Daniel Hahn in conversation with Lilit Thwaites",
+        "url": "https://www.youtube.com/watch?v=mBxBLRLHpcQ",
         "level": "further"
       },
       {
-        "label": "Encyclopaedia Britannica: Translating Homer's Odyssey with Emily Wilson",
-        "url": "https://www.youtube.com/watch?v=zxu3Gz52nzI",
+        "label": "Columbia College: Emily Wilson lecture on translating the classics",
+        "url": "https://www.youtube.com/watch?v=TKTUIesfMh0",
         "level": "advanced"
       },
       {
@@ -27266,8 +27266,8 @@
         "level": "start"
       },
       {
-        "label": "Balanced Body: Guide to the Pilates reformer",
-        "url": "https://balancedbodypilates.co.uk/ultimate-guide-to-the-pilates-reformer/",
+        "label": "Pilates Anytime: mat sequences for every level",
+        "url": "https://www.pilatesanytime.com/blog/mat/mat-sequences-for-every-level",
         "level": "further"
       },
       {
@@ -34067,8 +34067,8 @@
         "level": "start"
       },
       {
-        "label": "DavidsonArtOnline: Intro to printmaking (video)",
-        "url": "https://www.youtube.com/watch?v=lNoRrp17SJ4",
+        "label": "Sotheby's: Print Collecting 101, editions, proofs and condition",
+        "url": "https://www.sothebys.com/en/articles/print-collecting-101",
         "level": "start"
       },
       {
@@ -34087,8 +34087,8 @@
         "level": "advanced"
       },
       {
-        "label": "Tamarind Institute: Fine art lithography workshop and archive",
-        "url": "https://tamarind.unm.edu/",
+        "label": "Folger Shakespeare Library: Telling woodcuts, engravings and other prints apart",
+        "url": "https://www.folger.edu/blogs/collation/woodcut-engraving-or-what/",
         "level": "advanced"
       }
     ],
@@ -40462,8 +40462,8 @@
         "level": "further"
       },
       {
-        "label": "Search Press: The Royal School of Needlework Book of Embroidery",
-        "url": "https://www.searchpress.com/book/9781782216063/the-royal-school-of-needlework-book-of-embroidery",
+        "label": "Lord Libidan: 5 cross-stitch tips it took a decade to learn",
+        "url": "https://lordlibidan.com/5-cross-stitch-tips-it-took-us-a-decade-to-learn/",
         "level": "further"
       },
       {
@@ -40472,8 +40472,8 @@
         "level": "advanced"
       },
       {
-        "label": "Royal School of Needlework: 'Handstitched Heritage' Exhibition",
-        "url": "https://www.youtube.com/watch?v=5HT9n4R71PQ",
+        "label": "World of Cross Stitching magazine: how to make your own cross stitch pattern",
+        "url": "https://worldofcrossstitching.com/how-to-cross-stitch/make-your-own-cross-stitch-patterns",
         "level": "advanced"
       }
     ],
@@ -48830,8 +48830,8 @@
         "level": "advanced"
       },
       {
-        "label": "AirVuz: 2025 Drone Video of the Year winners",
-        "url": "https://www.youtube.com/watch?v=NuFpbicXEZk",
+        "label": "Stewart and Alina: 20 essential cinematic drone shots (video)",
+        "url": "https://www.youtube.com/watch?v=tGTE5eMSE3Q",
         "level": "advanced"
       },
       {
@@ -52693,8 +52693,8 @@
         "level": "start"
       },
       {
-        "label": "TopTechBoy (Paul McWhorter): written companion for Arduino Tutorial 1",
-        "url": "https://toptechboy.com/arduino-tutorial-1-getting-started-with-the-arduino-for-beginners/",
+        "label": "CrunchLabs: Arduino crash course with Mark Rober (video)",
+        "url": "https://www.youtube.com/watch?v=yi29dbPnu28",
         "level": "start"
       },
       {
@@ -52703,8 +52703,8 @@
         "level": "further"
       },
       {
-        "label": "RoboCup Federation: autonomous robotics competition leagues overview",
-        "url": "https://www.robocup.org/domains",
+        "label": "RoboCup Federation: Official site of the autonomous robot competitions",
+        "url": "https://www.robocup.org/",
         "level": "further"
       },
       {
@@ -52713,8 +52713,8 @@
         "level": "advanced"
       },
       {
-        "label": "ETH Zürich: ANYmal parkour and rubble navigation demonstration",
-        "url": "https://www.youtube.com/watch?v=REvNnUzVDAA",
+        "label": "MIT (Russ Tedrake): Underactuated Robotics course notes",
+        "url": "https://underactuated.csail.mit.edu/",
         "level": "advanced"
       }
     ],
@@ -52792,8 +52792,8 @@
     ],
     "resources": [
       {
-        "label": "FineScale Modeler: 12 essential tools for plastic model beginners",
-        "url": "https://www.youtube.com/watch?v=LO4CaTE_kRs",
+        "label": "MegaHobby: plastic modelling basics, how to get into model building",
+        "url": "https://www.youtube.com/watch?v=I9pwO6oCJUs",
         "level": "start"
       },
       {
@@ -52812,8 +52812,8 @@
         "level": "further"
       },
       {
-        "label": "IPMS/USA: national model gallery showcase",
-        "url": "https://gallery.ipmsusa.org/",
+        "label": "PLASMO: Ju-87 G-2 Stuka winter build",
+        "url": "https://www.youtube.com/watch?v=lVHnDse_qfM",
         "level": "advanced"
       },
       {
@@ -56609,8 +56609,8 @@
         "level": "start"
       },
       {
-        "label": "Korda TV: How to tie a BASIX carp hair rig",
-        "url": "https://www.youtube.com/watch?v=Gf03uQiewl0",
+        "label": "Korda: Getting started in carp fishing, complete beginner's guide",
+        "url": "https://kordatackle.com/knowledge/getting-started-in-carp-fishing-a-complete-guide-to-tackle-and-techniques",
         "level": "start"
       },
       {
@@ -56629,8 +56629,8 @@
         "level": "advanced"
       },
       {
-        "label": "World Carp Classic 2026: Inside the international carp championship",
-        "url": "https://www.youtube.com/watch?v=1tFLtYIy3AU",
+        "label": "CARPology TV: Adam Penning's spring carp fishing masterclass",
+        "url": "https://www.youtube.com/watch?v=NJwN5aY4xd0",
         "level": "advanced"
       }
     ],
@@ -57029,13 +57029,13 @@
         "level": "further"
       },
       {
-        "label": "The Conservation Volunteers: Sir David Attenborough on conservation volunteering",
-        "url": "https://www.youtube.com/watch?v=Wn2BcqTgv48",
+        "label": "River Restoration Centre: Manual of River Restoration Techniques",
+        "url": "https://www.therrc.co.uk/manual-river-restoration-techniques",
         "level": "advanced"
       },
       {
-        "label": "The Wildlife Trusts: 2026 conservation impact overview",
-        "url": "https://www.youtube.com/watch?v=lJh4d2zTP7Q",
+        "label": "Conservation Evidence: What Works in Conservation, expert assessments",
+        "url": "https://www.conservationevidence.com/content/page/79",
         "level": "advanced"
       }
     ],
@@ -60256,13 +60256,8 @@
         "level": "further"
       },
       {
-        "label": "Japan Talker: Japanese art and gardening — kokedama",
-        "url": "https://www.youtube.com/watch?v=5udoTxTXL9Q",
-        "level": "advanced"
-      },
-      {
-        "label": "Makoto Azuma (AMKK): Experimental botanical sculpture portfolio",
-        "url": "https://azumamakoto.com/",
+        "label": "The Urban Nemophilist: Artistic self-hydrating kokedama technique (video)",
+        "url": "https://www.youtube.com/watch?v=sQCwJefKijM",
         "level": "advanced"
       }
     ],
@@ -64886,8 +64881,8 @@
         "level": "further"
       },
       {
-        "label": "NC State Extension: Commercial vermiculture",
-        "url": "https://content.ces.ncsu.edu/raising-earthworms-successfully",
+        "label": "Rhonda Sherman (NC State Extension): Raising Earthworms Successfully (PDF)",
+        "url": "https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/09/Raising-Earthworms-Successfully.pdf",
         "level": "advanced"
       },
       {
@@ -65183,8 +65178,8 @@
         "url": "https://en.wikipedia.org/wiki/Airbrush"
       },
       {
-        "label": "Airbrush Asylum: Want to learn how to airbrush? Start here",
-        "url": "https://www.youtube.com/watch?v=ofYUn7DcICw",
+        "label": "Squidmar Miniatures: Ultimate guide to airbrushes for beginners",
+        "url": "https://www.youtube.com/watch?v=BLOT1Jkq9wk",
         "level": "start"
       },
       {
@@ -65198,13 +65193,13 @@
         "level": "further"
       },
       {
-        "label": "Dru Blair / School of Realism: Photorealistic airbrush gallery",
-        "url": "https://www.schoolofrealism.com/pages/gallery",
+        "label": "Melina Wuggonig: Photorealistic tiger, freehand airbrush technique",
+        "url": "https://www.youtube.com/watch?v=XLvucPbF1WA",
         "level": "advanced"
       },
       {
-        "label": "Blair School of Realism: Dru Blair demonstrates freehand technique",
-        "url": "https://www.youtube.com/watch?v=hKHF2_dFlEw",
+        "label": "The Art Workshop: How to paint advanced skin textures",
+        "url": "https://www.youtube.com/watch?v=e3R6gthnXUY",
         "level": "advanced"
       }
     ],
@@ -66561,18 +66556,18 @@
         "level": "further"
       },
       {
-        "label": "The Face Paint Shop: Face painting with split cakes tutorial (video)",
-        "url": "https://www.youtube.com/watch?v=ufIJUjI4SsE",
+        "label": "FacePaint.com: Line work practice webinar with Marcela Bustamante (video)",
+        "url": "https://www.youtube.com/watch?v=DEtRVNuNV14",
         "level": "further"
       },
       {
-        "label": "World Bodypainting Festival: Official international galleries",
-        "url": "https://bodypainting.world/",
+        "label": "FacePaint.com: Eye design webinar with Zuri FX Johnson (video)",
+        "url": "https://www.youtube.com/watch?v=fHMHx-_xXv8",
         "level": "advanced"
       },
       {
-        "label": "World of Bodypainting: World Facepainting Award 2016 showcase (video)",
-        "url": "https://www.youtube.com/watch?v=3aSzl73muDo",
+        "label": "FacePaint.com: High-volume event painting strategies by Beth Mackinney (video)",
+        "url": "https://www.youtube.com/watch?v=bf1XOEf80Lg",
         "level": "advanced"
       }
     ],
@@ -67466,8 +67461,8 @@
         "level": "start"
       },
       {
-        "label": "Montana Cans: How to use GOLD line spray paint tutorial (video)",
-        "url": "https://www.youtube.com/watch?v=zT4EDcVHI8w",
+        "label": "S1VE: How to draw a basic straight-letter graffiti piece (video)",
+        "url": "https://www.youtube.com/watch?v=UYr4CmV7r2w",
         "level": "start"
       },
       {
@@ -67476,13 +67471,13 @@
         "level": "further"
       },
       {
-        "label": "Art Crimes: International graffiti art archive (since 1994)",
-        "url": "https://www.graffiti.org/",
+        "label": "Sofles: One Can Outlines, outline technique with a single can (video)",
+        "url": "https://www.youtube.com/watch?v=NjCaCrgXr98",
         "level": "advanced"
       },
       {
-        "label": "Chronicle Books: Subway Art 25th Anniversary Edition showcase (video)",
-        "url": "https://www.youtube.com/watch?v=_YQ_J1JYHWg",
+        "label": "S1VE: Advanced wildstyle alphabet tutorial (video)",
+        "url": "https://www.youtube.com/watch?v=e7t79-uAFxA",
         "level": "advanced"
       }
     ],
@@ -67755,8 +67750,8 @@
         "url": "https://www.reddit.com/r/IceCarving/"
       },
       {
-        "label": "Tidewater Community College: Culinary arts ice carving demonstration",
-        "url": "https://www.youtube.com/watch?v=GrXyiKUymNM",
+        "label": "Cottage Life: Learn how to carve ice like a pro (advice from Ice Boy carvers)",
+        "url": "https://cottagelife.com/design-diy/learn-how-to-carve-ice-like-a-pro/",
         "level": "start"
       },
       {
@@ -67765,13 +67760,13 @@
         "level": "further"
       },
       {
-        "label": "National Geographic: China's incredible world of snow and ice (Harbin)",
-        "url": "https://www.youtube.com/watch?v=tQD7iCGRmg4",
+        "label": "Ice Sculpting Secrets: aluminium plate ice welding method",
+        "url": "https://www.youtube.com/watch?v=Kq3EnqI01WM",
         "level": "advanced"
       },
       {
-        "label": "Ice Alaska: World Ice Art Championships photo gallery",
-        "url": "https://www.icealaskaphotos.com/",
+        "label": "Ice Alaska: World Ice Art Championships multi-block, final day",
+        "url": "https://www.youtube.com/watch?v=UHS3hsl0MuE",
         "level": "advanced"
       }
     ],
@@ -67952,8 +67947,8 @@
         "url": "https://en.wikipedia.org/wiki/Instant_camera"
       },
       {
-        "label": "Polaroid: Polaroid 101 beginner guide to using the Now and Now+ Gen 3",
-        "url": "https://www.youtube.com/watch?v=YbRr_uyVhRQ",
+        "label": "Digital Camera World: How to take a Polaroid picture or Instax photo",
+        "url": "https://www.digitalcameraworld.com/tutorials/how-to-take-a-polaroid-picture-or-instax-photo",
         "level": "start"
       },
       {
@@ -67962,13 +67957,13 @@
         "level": "further"
       },
       {
-        "label": "The 20x24 Project: Large-format Polaroid 20x24 portrait session",
-        "url": "https://www.youtube.com/watch?v=0Gavh6Czq6s",
+        "label": "Matt Day: How to do a Polaroid emulsion lift",
+        "url": "https://www.youtube.com/watch?v=PrOICmTZDS0",
         "level": "advanced"
       },
       {
-        "label": "20x24 Studio: Large-format instant photography archive and portfolio",
-        "url": "https://20x24studio.com/",
+        "label": "Analog Things: Double exposure with Polaroid cameras",
+        "url": "https://www.youtube.com/watch?v=bXNv40ojOS0",
         "level": "advanced"
       }
     ],
@@ -69970,8 +69965,8 @@
         "level": "start"
       },
       {
-        "label": "Magnum Photos: Get started in photography — composition basics",
-        "url": "https://www.youtube.com/watch?v=8IWxqvX6Ln4",
+        "label": "Chris Bray Photography: Full beginner photography course (video)",
+        "url": "https://www.youtube.com/watch?v=LxO-6rlihSg",
         "level": "start"
       },
       {
@@ -69980,8 +69975,8 @@
         "level": "further"
       },
       {
-        "label": "Alec Soth (International Center of Photography): Talk for emerging photographers",
-        "url": "https://www.youtube.com/watch?v=UCPPGSaqROE",
+        "label": "Alec Soth: Sequencing in photography and filmmaking (video)",
+        "url": "https://www.youtube.com/watch?v=b6gGF0nAORc",
         "level": "advanced"
       }
     ],
@@ -70072,13 +70067,13 @@
         "url": "https://en.wikipedia.org/wiki/Picture_book"
       },
       {
-        "label": "Harold Underdown (The Purple Crayon): Guide to writing children's books",
-        "url": "https://www.underdown.org/",
+        "label": "Harold Underdown (The Purple Crayon): Getting started, basics for children's writers and illustrators",
+        "url": "https://www.underdown.org/basics.htm",
         "level": "start"
       },
       {
-        "label": "Julia Donaldson (BBC Maestro): Practical advice for getting started with picture books",
-        "url": "https://www.youtube.com/watch?v=6taW6P43z2Y",
+        "label": "Penguin: How to write a children's picture book",
+        "url": "https://www.penguin.co.uk/about/company-articles/how-to-write-a-children-s-picture-book",
         "level": "start"
       },
       {
@@ -70092,8 +70087,8 @@
         "level": "further"
       },
       {
-        "label": "Oliver Jeffers (Penguin Kids): Picture book maker craft feature",
-        "url": "https://www.youtube.com/watch?v=w-8ydwV45no",
+        "label": "Debbie Ridpath Ohi: The 32-page picture book standard and pagination",
+        "url": "https://www.youtube.com/watch?v=0_kwXzoaq6o",
         "level": "advanced"
       }
     ],
@@ -70179,8 +70174,8 @@
         "url": "https://en.wikipedia.org/wiki/Playwriting"
       },
       {
-        "label": "National Theatre: Playwrights Series — Top Tips",
-        "url": "https://www.youtube.com/watch?v=uS60yAqump0",
+        "label": "Iowa Reading Research Center: Beginner's Guide to Playwriting (PDF)",
+        "url": "https://irrc.education.uiowa.edu/sites/irrc.education.uiowa.edu/files/2023-07/Beginner%27s%20Guide%20to%20Playwriting_2023.pdf",
         "level": "start"
       },
       {
@@ -70194,8 +70189,8 @@
         "level": "further"
       },
       {
-        "label": "Simon Stephens (Paines Plough): Talk on playwriting and storytelling",
-        "url": "https://www.youtube.com/watch?v=XsS2KEFXsEU",
+        "label": "Bruntwood Prize: Simon Stephens workshop on dramatic action",
+        "url": "https://www.youtube.com/watch?v=OuLUCRXP2gw",
         "level": "advanced"
       }
     ],
@@ -71813,8 +71808,8 @@
         "url": "https://www.reddit.com/r/Woodcarving/"
       },
       {
-        "label": "The Met: #MetKids — How to make a soap carving",
-        "url": "https://www.youtube.com/watch?v=Y17RweezGi8",
+        "label": "That Art Teacher: how to carve a soap sculpture, step by step",
+        "url": "https://www.youtube.com/watch?v=io6rwLJrJ1s",
         "level": "start"
       },
       {
@@ -71828,8 +71823,8 @@
         "level": "further"
       },
       {
-        "label": "Andrew Smiley: The ancient Thai art of Kae-Sa-Luk carving",
-        "url": "https://www.youtube.com/watch?v=Z_lfr7LIr_4",
+        "label": "J. Pereira Art Carving: how to carve a detailed soap flower",
+        "url": "https://www.youtube.com/watch?v=msHLpZQ4Zlk",
         "level": "advanced"
       }
     ],
@@ -72803,13 +72798,13 @@
         "level": "start"
       },
       {
-        "label": "Saint11 (Pedro Medeiros): Pixel art, colour, and lighting fundamentals",
-        "url": "https://saint11.art/",
+        "label": "MadMaraca: MagicaVoxel, the complete guide (tips and tricks)",
+        "url": "https://www.youtube.com/watch?v=G7TzsxY-7xE",
         "level": "further"
       },
       {
-        "label": "80 Level: Voxel art interviews and production breakdowns",
-        "url": "https://80.lv/articles/tag/voxel",
+        "label": "80 Level: Voxel art articles and production breakdowns",
+        "url": "https://80.lv/articles/voxel",
         "level": "further"
       },
       {
@@ -72899,13 +72894,13 @@
         "url": "https://en.wikipedia.org/wiki/Gouache"
       },
       {
-        "label": "James Gurney: How I Paint in Gouache — Sunlit Woodshed (video)",
-        "url": "https://www.youtube.com/watch?v=MuiHLx7gHKM",
+        "label": "Paul Clark: watercolour and gouache in the same painting, step by step",
+        "url": "https://www.youtube.com/watch?v=oTRT4Y6cBMA",
         "level": "start"
       },
       {
-        "label": "Sarah Burns: Gouache dry brush technique deep dive (video)",
-        "url": "https://www.youtube.com/watch?v=Tuy7f8dZBYw",
+        "label": "kelogsloops: how to use watercolour, introduction tutorial",
+        "url": "https://www.youtube.com/watch?v=1Fgkwcym4j4",
         "level": "start"
       },
       {
@@ -72919,13 +72914,13 @@
         "level": "further"
       },
       {
-        "label": "National Gallery, London: J. M. W. Turner artist overview and works",
-        "url": "https://www.nationalgallery.org.uk/artists/joseph-mallord-william-turner",
+        "label": "Colour in Your Life: Joseph Zbukvic paints a street scene in watercolour",
+        "url": "https://www.youtube.com/watch?v=81w9PBZOmZ8",
         "level": "advanced"
       },
       {
-        "label": "Tate: Watercolour art term and masterworks context",
-        "url": "https://www.tate.org.uk/art/art-terms/w/watercolour",
+        "label": "James Gurney: five problems with gouache and how to solve them",
+        "url": "https://www.youtube.com/watch?v=_VMfsBbJ4_Q",
         "level": "advanced"
       }
     ],
@@ -74510,8 +74505,8 @@
         "url": "https://en.wikipedia.org/wiki/Great_Highland_bagpipe"
       },
       {
-        "label": "The College of Piping: Lesson 1a — placing fingers on the practice chanter",
-        "url": "https://www.youtube.com/watch?v=iZJLjW32YgI",
+        "label": "Matt Willis Bagpiper: starting with the practice chanter (Bagpipe Basics 1)",
+        "url": "https://www.youtube.com/watch?v=jfpeB7Qda4E",
         "level": "start"
       },
       {
@@ -74530,8 +74525,8 @@
         "level": "further"
       },
       {
-        "label": "RSPBA: Champion of Champions pipe band rankings and major results",
-        "url": "https://rspba.org/band-champion-of-champions/",
+        "label": "BBC Scotland: Simon Fraser University's winning medley, 2026 World Pipe Band Championships",
+        "url": "https://www.youtube.com/watch?v=po6ryIIx_xg",
         "level": "advanced"
       }
     ],
@@ -74620,8 +74615,8 @@
         "level": "start"
       },
       {
-        "label": "Isopresso Balloon: Balloon dog basics",
-        "url": "https://www.youtube.com/watch?v=nmVEjx1DCqk",
+        "label": "Joey Balloons: Balloon twisting basics for beginners (video)",
+        "url": "https://www.youtube.com/watch?v=wiXGUY-Ba1I",
         "level": "start"
       },
       {
@@ -74635,13 +74630,13 @@
         "level": "further"
       },
       {
-        "label": "CBC Short Docs: Competitive balloon twisting championship",
-        "url": "https://www.cbc.ca/shortdocs/features/this-is-one-of-the-biggest-competitive-balloon-twisting-events-in-the-world",
+        "label": "Balloon Market: Distortion masterclass with Gergő Csatai (video)",
+        "url": "https://www.youtube.com/watch?v=RuKq8OMudXQ",
         "level": "advanced"
       },
       {
-        "label": "Sempertex Europe: Master Balloon Professional (MBP) program",
-        "url": "https://www.sempertexeurope.com/en_GB/mbp",
+        "label": "Isopresso Balloon: How to twist a balloon dragon (video)",
+        "url": "https://www.youtube.com/watch?v=VH_m4o2EHYM",
         "level": "advanced"
       }
     ],
@@ -75570,8 +75565,8 @@
         "level": "start"
       },
       {
-        "label": "WDSF: Breaking Rules & Regulations Manual (BRRM v16)",
-        "url": "https://www.worlddancesport.org/News/wdsf-presidium-approves-brrm-version-16-breaking-rules-3892",
+        "label": "Red Bull BC One: Channel with breaking tutorials and world final battles",
+        "url": "https://www.youtube.com/@redbullbcone",
         "level": "further"
       },
       {
@@ -76408,8 +76403,8 @@
         "level": "start"
       },
       {
-        "label": "Natural Voice Network: Resources for singers and choir leaders",
-        "url": "https://www.naturalvoice.net/resources/",
+        "label": "Interkultur: Choir singing for beginners, 12 tips for first-time singers",
+        "url": "https://www.interkultur.com/newsroom/world-of-voices/details/news/12-essential-tips-for-first-time-choir-singers",
         "level": "start"
       },
       {
@@ -76423,8 +76418,8 @@
         "level": "further"
       },
       {
-        "label": "TED: Eric Whitacre — A virtual choir 2,000 voices strong",
-        "url": "https://www.ted.com/talks/eric_whitacre_a_virtual_choir_2_000_voices_strong",
+        "label": "Calvin Institute of Christian Worship: Helping a choir sing better, with Jason Max Ferdinand (video)",
+        "url": "https://www.youtube.com/watch?v=9Wrricub3Ak",
         "level": "advanced"
       }
     ],
@@ -78793,18 +78788,18 @@
     ],
     "resources": [
       {
-        "label": "Tyler Schwartz Dance: Basics of Irish dance",
-        "url": "https://www.youtube.com/watch?v=LTPe78OtOGI",
+        "label": "Tyler Schwartz Dance: Irish dance basics for beginners, part 1 (video)",
+        "url": "https://www.youtube.com/watch?v=jPepekmtZss",
         "level": "start"
       },
       {
-        "label": "Teach Siamsa Finuge: Intro to sean-nós steps",
-        "url": "https://www.youtube.com/watch?v=I7nxxJRVjRg",
+        "label": "The Linenhall, Castlebar: Beginner sean-nós workshop with Liam Scanlon (video)",
+        "url": "https://www.youtube.com/watch?v=4n6fJwx3QI0",
         "level": "start"
       },
       {
-        "label": "CLRG: About An Coimisiún le Rincí Gaelacha",
-        "url": "https://www.clrg.ie/about-us/",
+        "label": "Irish Dancing Magazine: News, school finder and event calendar hub",
+        "url": "https://irishdancing.com/",
         "level": "further"
       },
       {
@@ -79009,8 +79004,8 @@
         "level": "start"
       },
       {
-        "label": "Ceroc UK: What is Ceroc (Modern Jive) guide",
-        "url": "https://www.ceroc.com/37/89/what-is-ceroc",
+        "label": "Jive-of-Herts: Beginners' rock 'n' roll jive lesson",
+        "url": "https://www.youtube.com/watch?v=oV2V-H5OVDQ",
         "level": "start"
       },
       {
@@ -79024,8 +79019,8 @@
         "level": "advanced"
       },
       {
-        "label": "Ceroc Official: 2026 Champions heats",
-        "url": "https://www.youtube.com/watch?v=rzY62JsufgA",
+        "label": "Jeremy Axford: Ceroc Chill Out Champs 2026 champions final",
+        "url": "https://www.youtube.com/watch?v=JoxLpGxExgY",
         "level": "advanced"
       },
       {
@@ -80052,13 +80047,13 @@
         "level": "start"
       },
       {
-        "label": "MelodicaWorld: Melodica Lessons for Beginners [01] Fingers",
-        "url": "https://www.youtube.com/watch?v=6paZh36pffw",
+        "label": "MelodicaWorld: your first melodica lesson (holding, notes, chords)",
+        "url": "https://www.youtube.com/watch?v=UdqyK5tJL88",
         "level": "start"
       },
       {
-        "label": "Melodica Men: Lesson 2 — Articulation",
-        "url": "https://www.youtube.com/watch?v=Nlw8JVZmMoI",
+        "label": "MelodicaWorld: melodica players' community forum",
+        "url": "https://melodicaworld.com/",
         "level": "further"
       },
       {
@@ -80891,8 +80886,8 @@
         "url": "https://en.wikipedia.org/wiki/Puppetry"
       },
       {
-        "label": "Puppet Nerd (Adam Kreutinger): Puppet Building 101 — how to make a Snoof puppet",
-        "url": "https://www.youtube.com/watch?v=K9NfVw9AgqE",
+        "label": "Puppet Nerd: Puppetry 101, a guide to performing with puppets",
+        "url": "https://www.youtube.com/watch?v=hxQY3Vi_COg",
         "level": "start"
       },
       {
@@ -80911,8 +80906,8 @@
         "level": "further"
       },
       {
-        "label": "Britclip / National Theatre: War Horse life-sized horse puppetry",
-        "url": "https://www.youtube.com/watch?v=qtWRsrqJIOs",
+        "label": "TED: Handspring Puppet Company on the puppetry of War Horse",
+        "url": "https://www.youtube.com/watch?v=h7u6N-cSWtY",
         "level": "advanced"
       }
     ],
@@ -82754,8 +82749,8 @@
         "level": "start"
       },
       {
-        "label": "Unicycle.how: Learn to unicycle guide",
-        "url": "https://unicycle.how/",
+        "label": "UNIQUEST (PrettyGoodChannel): Beginner unicycling, level 1",
+        "url": "https://www.youtube.com/watch?v=rWUoIv1ftXc",
         "level": "start"
       },
       {
@@ -82769,8 +82764,8 @@
         "level": "further"
       },
       {
-        "label": "Unicon 21: Expert flatland world championship battle",
-        "url": "https://www.youtube.com/watch?v=1ix0ng25foQ",
+        "label": "Jeremiah Lewis: Unicon 21 expert flatland world championship (full)",
+        "url": "https://www.youtube.com/watch?v=h3sJpudfUoI",
         "level": "advanced"
       },
       {
@@ -83557,8 +83552,8 @@
     ],
     "resources": [
       {
-        "label": "Above Ground Aerial: Safe technique beginner silks class",
-        "url": "https://www.youtube.com/watch?v=kMxpwwHMXg8",
+        "label": "Frequent Flyers Aerial Dance: Five common questions beginners ask when starting aerial training",
+        "url": "https://frequentflyers.org/five-common-questions-beginners-ask-when-starting-aerial-training/",
         "level": "start"
       },
       {
@@ -83577,13 +83572,13 @@
         "level": "further"
       },
       {
-        "label": "IPSF: Artistic aerial silks silver medal routine",
-        "url": "https://www.youtube.com/watch?v=4R8FqkOOc04",
+        "label": "Mizuki Shinagawa (Cirque du Soleil artist): 'Black Queen' aerial silks full act",
+        "url": "https://www.youtube.com/watch?v=-lnlH9jdCCo",
         "level": "advanced"
       },
       {
-        "label": "Aerial Silks Championship: 1st place overall (Arianna Córdova)",
-        "url": "https://www.youtube.com/watch?v=Jvh4Iii6wqQ",
+        "label": "Diego Brigido: IPSF 2025 World Championship winning artistic aerial silks routine (senior men)",
+        "url": "https://www.youtube.com/watch?v=f3Rr40NT9Nc",
         "level": "advanced"
       },
       {
@@ -83770,13 +83765,13 @@
     ],
     "resources": [
       {
-        "label": "YMCA: Water exercise class",
-        "url": "https://www.youtube.com/watch?v=9k9nhbqA6Ao",
+        "label": "MyHealth.Alberta.ca: Water exercise, overview and safety",
+        "url": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=abk7571",
         "level": "start"
       },
       {
-        "label": "Justin Agustin: Water aerobic exercises for beginners",
-        "url": "https://www.youtube.com/watch?v=2twsMg68UiM",
+        "label": "Harvard Health: Exercises to try in the pool right now",
+        "url": "https://www.harvardhealth.org/exercise-and-fitness/exercises-to-try-in-the-pool-right-now",
         "level": "start"
       },
       {
@@ -83790,8 +83785,8 @@
         "level": "further"
       },
       {
-        "label": "DrLaLa AquaPT: Deep water running for athletes & rehab",
-        "url": "https://www.youtube.com/watch?v=gkTdyd6TwMQ",
+        "label": "TrainingPeaks (Jennifer Conroyd): The runner's guide to aqua jogging",
+        "url": "https://www.trainingpeaks.com/blog/the-runners-guide-to-aqua-jogging/",
         "level": "advanced"
       },
       {
@@ -84174,8 +84169,8 @@
         "level": "further"
       },
       {
-        "label": "USA BMX (Falcon): Equipment requirements",
-        "url": "https://www.usabmx.com/tracks/ct-falcon-bmx/pages/2378",
+        "label": "Ride UK BMX: basics how-tos (tricks, bike setup, maintenance, etiquette)",
+        "url": "https://rideukbmx.com/basics",
         "level": "further"
       },
       {
@@ -84551,8 +84546,8 @@
     ],
     "resources": [
       {
-        "label": "Stephan Kesting: Roadmap for BJJ guide",
-        "url": "https://www.grapplearts.com/stephan-kestings-roadmap-for-bjj-package/",
+        "label": "Stephan Kesting: A Roadmap for Brazilian Jiu-Jitsu (free PDF book)",
+        "url": "https://www.grapplearts.com/wp-content/uploads/2018/03/Roadmap-for-BJJ-1.5-1.pdf",
         "level": "start"
       },
       {
@@ -84566,8 +84561,8 @@
         "level": "further"
       },
       {
-        "label": "IBJJF: 2025 World Championship black belt finals",
-        "url": "https://www.youtube.com/watch?v=ySPtoQU7gLw",
+        "label": "Lachlan Giles (Absolute MMA): Guard passing concepts and heuristics (video)",
+        "url": "https://www.youtube.com/watch?v=GCWfLiI51ds",
         "level": "advanced"
       },
       {
@@ -85352,8 +85347,8 @@
     ],
     "resources": [
       {
-        "label": "American Cornhole League: Grip and release guide",
-        "url": "https://www.youtube.com/watch?v=m5_dAGUmZ5A",
+        "label": "American Cornhole League: How to Play Cornhole, a beginner's guide",
+        "url": "https://iplaycornhole.com/about/acl-information/acl-news/how-to-play-cornhole-a-beginners-guide",
         "level": "start"
       },
       {
@@ -85529,8 +85524,8 @@
     ],
     "resources": [
       {
-        "label": "National Trust Chastleton: How to play croquet",
-        "url": "https://www.youtube.com/watch?v=H-kDhhPxHA8",
+        "label": "Oxford Croquet (Dr Ian Plummer): How to play, from first strokes to tactics",
+        "url": "https://oxfordcroquet.org/coach/",
         "level": "start"
       },
       {
@@ -85826,8 +85821,8 @@
     ],
     "resources": [
       {
-        "label": "Curling Canada: Delivery and sweeping basics",
-        "url": "https://www.youtube.com/watch?v=d6KIhYhS1cw",
+        "label": "USA Curling: Intro to Curling (play, FAQ and glossary)",
+        "url": "https://www.usacurling.org/intro-to-curling",
         "level": "start"
       },
       {
@@ -86127,8 +86122,8 @@
     ],
     "resources": [
       {
-        "label": "British Dodgeball: Official adult rules (PDF)",
-        "url": "https://britishdodgeball.org/wp-content/uploads/2020/01/British-Dodgeball-Adult-Rules.pdf",
+        "label": "Dodgeball Australia: How to Play Dodgeball, a beginner's guide",
+        "url": "https://www.dodgeballaustralia.org.au/learn",
         "level": "start"
       },
       {
@@ -86212,8 +86207,8 @@
     ],
     "resources": [
       {
-        "label": "22Dragons: Dragon boat paddling technique",
-        "url": "https://www.youtube.com/watch?v=Wv_4PDz_KWM",
+        "label": "Brighton Dragon Boat Club: Beginner Paddling Guide (PDF)",
+        "url": "https://brightondragonboatclub.wildapricot.org/resources/Documents/BDBC%20Beginner%20Paddling%20Guide%20Mar%202024.pdf",
         "level": "start"
       },
       {
@@ -86227,7 +86222,7 @@
         "level": "further"
       },
       {
-        "label": "IDBF race footage: Senior A Mixed 500m Grand Final",
+        "label": "Random Texas Paddler: Senior A Mixed 500m Grand Final, IDBF World Championships",
         "url": "https://www.youtube.com/watch?v=tgLUm7WJPOY",
         "level": "advanced"
       }
@@ -86329,8 +86324,8 @@
         "level": "advanced"
       },
       {
-        "label": "2026 Worlds: Men Team Foil Final full match",
-        "url": "https://www.youtube.com/watch?v=BwWtECNidTE",
+        "label": "Olympic Games: Rio 2016 women's individual sabre, full replay (video)",
+        "url": "https://www.youtube.com/watch?v=vy8Z-1BU0ig",
         "level": "advanced"
       }
     ],
@@ -87611,13 +87606,13 @@
         "level": "further"
       },
       {
-        "label": "Smithsonian National Air and Space Museum: Breitling Orbiter around-the-world record flight",
-        "url": "https://www.youtube.com/watch?v=B8TOrDGNKDI",
+        "label": "Dominic Bareford (2018 world champion): Competition ballooning tasks seminar",
+        "url": "https://www.youtube.com/watch?v=HrJYKz11Y34",
         "level": "advanced"
       },
       {
-        "label": "AIRBOYD: 67th Coupe Aéronautique Gordon Bennett (world's oldest balloon race)",
-        "url": "https://www.youtube.com/watch?v=7PXVffTYSck",
+        "label": "Dominic Bareford: Competition ballooning explained, task data sheets",
+        "url": "https://www.youtube.com/watch?v=8CqSC8c5Pbc",
         "level": "advanced"
       },
       {
@@ -89898,8 +89893,8 @@
         "level": "start"
       },
       {
-        "label": "England Netball: The footwork rule",
-        "url": "https://www.youtube.com/watch?v=OCmxo9TtaBs",
+        "label": "World Netball: Foundation Coaching Manual (PDF, hosted by Netball Victoria)",
+        "url": "https://vic.netball.com.au/sites/vic/files/2023-01/World-Netball-Foundation-Coaching-Manual.pdf",
         "level": "start"
       },
       {
@@ -89913,8 +89908,8 @@
         "level": "further"
       },
       {
-        "label": "Netball Australia: 2023 World Cup final highlights",
-        "url": "https://www.youtube.com/watch?v=yZFDr9bkzMM",
+        "label": "Netball World Cup: 2019 final, Australia v New Zealand (full replay)",
+        "url": "https://www.youtube.com/watch?v=YDtUzT5lfS4",
         "level": "advanced"
       },
       {
@@ -90315,8 +90310,8 @@
     ],
     "resources": [
       {
-        "label": "The Padel School: Beginner padel tips",
-        "url": "https://www.youtube.com/watch?v=GLR6NfkrY-w",
+        "label": "EverythingPadel: Ultimate beginner's guide to padel (video)",
+        "url": "https://www.youtube.com/watch?v=V_Gqgbk7Yxw",
         "level": "start"
       },
       {
@@ -90330,13 +90325,13 @@
         "level": "further"
       },
       {
-        "label": "Premier Padel: Gonzalez out-of-court save at the Finals",
-        "url": "https://www.youtube.com/watch?v=DTUTrk6QzK8",
+        "label": "Pro Padel League: Tapia/Chingotto vs Jofre/Arroyo, full match (video)",
+        "url": "https://www.youtube.com/watch?v=cHTLbOKffc4",
         "level": "advanced"
       },
       {
-        "label": "Premier Padel: Tapia highlight at the Finals",
-        "url": "https://www.youtube.com/watch?v=fxNWgEr7jfA",
+        "label": "The Padel School: Improving your bandeja and vibora (video)",
+        "url": "https://www.youtube.com/watch?v=8zqgWH9J99M",
         "level": "advanced"
       },
       {
@@ -93551,8 +93546,8 @@
         "level": "start"
       },
       {
-        "label": "Bluckyone: Rookie & the Master Ep 1 — The Pin (foosball lesson for beginners)",
-        "url": "https://www.youtube.com/watch?v=fKFddxDG47s",
+        "label": "Carromco: 10 foosball tips for beginners (German champion Semin Mensah)",
+        "url": "https://www.youtube.com/watch?v=yeiCeW0yXQ8",
         "level": "start"
       },
       {
@@ -93561,18 +93556,18 @@
         "level": "further"
       },
       {
-        "label": "Master Mike Daniel: Snake Shot tutorial (Leonhart)",
-        "url": "https://www.youtube.com/watch?v=M_LS90SgLo0",
+        "label": "Home Leisure Direct (Team GB player Ben Mason): How to play the snake shot",
+        "url": "https://www.youtube.com/watch?v=B26bouW_h3c",
         "level": "further"
       },
       {
-        "label": "ITSF TableSoccer: 2014 World Cup Men's Singles Final",
-        "url": "https://www.youtube.com/watch?v=0j9TxzwRr6E",
+        "label": "World Foosball Tour: Robert Mares v Billy Pappas, 2025 World Championships open singles",
+        "url": "https://www.youtube.com/watch?v=d29nMHYHroc",
         "level": "advanced"
       },
       {
-        "label": "ITSF (International Table Soccer Federation): World Cup hub",
-        "url": "https://www.tablesoccer.org/world-cup/",
+        "label": "ITSF TableSoccer: France v Denmark, men's Nations Cup final 2025 (full match)",
+        "url": "https://www.youtube.com/watch?v=OB52z6zV1Ao",
         "level": "advanced"
       }
     ],
@@ -93750,13 +93745,13 @@
     ],
     "resources": [
       {
-        "label": "Olympic Games: Basics of pistol shooting",
-        "url": "https://www.youtube.com/watch?v=nJUg4K9j_NY",
+        "label": "Asian Shooting Confederation: Basics and improvement in 10m air pistol (PDF)",
+        "url": "https://www.asia-shooting.org/wp-content/uploads/2023/03/1.-sport-pistol-shooting-basics-AP-4.pdf",
         "level": "start"
       },
       {
-        "label": "Just Shooter Things: 10m air rifle beginner guide",
-        "url": "https://www.youtube.com/watch?v=iAfVMQ3_k60",
+        "label": "Civilian Marksmanship Program (Gary Anderson): The fundamentals of rifle marksmanship (PDF)",
+        "url": "https://thecmp.org/wp-content/uploads/2023/12/TheFundamentalsOfRifleMarksmanship.pdf",
         "level": "start"
       },
       {
@@ -94471,8 +94466,8 @@
     ],
     "resources": [
       {
-        "label": "British Gymnastics: Your guide to trampolining",
-        "url": "https://www.youtube.com/watch?v=8fMPZU9cM0A",
+        "label": "BBC Bitesize: Trampolining essential skills and techniques (GCSE PE guide)",
+        "url": "https://www.bbc.co.uk/bitesize/guides/z39ck7h/revision/1",
         "level": "start"
       },
       {
@@ -94481,8 +94476,8 @@
         "level": "further"
       },
       {
-        "label": "British Gymnastics: Championships video vault",
-        "url": "https://video-vault.british-gymnastics.org/channel/Trampoline+Tumbling+%26+DMT+British+Championships/347675582",
+        "label": "British Gymnastics: 2026 Trampoline, Tumbling & DMT British Championships senior finals",
+        "url": "https://www.youtube.com/watch?v=oa5I_t8pfDg",
         "level": "advanced"
       },
       {
@@ -94773,8 +94768,8 @@
     ],
     "resources": [
       {
-        "label": "Triple S Games: How to play ultimate",
-        "url": "https://www.youtube.com/watch?v=QQCY6qrBey0",
+        "label": "USA Ultimate: How to Play (throws, catches and basic rules)",
+        "url": "https://usaultimate.org/youth/how-to-play/",
         "level": "start"
       },
       {
@@ -95406,8 +95401,8 @@
         "level": "further"
       },
       {
-        "label": "Lüderitz Speed Challenge: World record speed windsurfing showcase",
-        "url": "https://www.youtube.com/watch?v=B8PuRpbBbFU",
+        "label": "Windsurfing.TV: Ben Proffitt on the secret of forward loops",
+        "url": "https://www.youtube.com/watch?v=hNQcJe0lB84",
         "level": "advanced"
       },
       {

@@ -18,7 +18,7 @@ Living plan for **Hobby Atlas**.
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 949 hobbies across 8 domains (280 Free, 261 Low, 317 Moderate, 91 High; Food, Home & Practical 139, Physical & Dexterity 153, Logic, Math & Computing 38, Puzzles & Games 59, Science, Observation & Learning 62, Outdoors & Nature 145, Making, Fixing & Craft 170, Visual, Audio & Expression 183). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 58 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 19 tier-1) for the fresh Explore first screen. 949 have all three guide levels (8 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,588 `further`, 1,318 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
+- **Explore** (`data/hobbies.json`): 949 hobbies across 8 domains (280 Free, 261 Low, 317 Moderate, 91 High; Food, Home & Practical 139, Physical & Dexterity 153, Logic, Math & Computing 38, Puzzles & Games 59, Science, Observation & Learning 62, Outdoors & Nature 145, Making, Fixing & Craft 170, Visual, Audio & Expression 183). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 60 are labelled Daily-life skill. 58 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 19 tier-1) for the fresh Explore first screen. 949 have all three guide levels (8 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,588 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (196 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Next Milestones
@@ -129,7 +129,7 @@ Effort: S small, M medium, L large.
 **B10. Resource quality pass** (M to L, medium to high) — **first pass done** (22 Dec 2026)
 - The 281 hobbies flagged by a label heuristic were reviewed: Gemini Neon batches 01–06 and 12 were verified by Claude, and Claude researched 07–11 (Neon had no web access). 295 links replaced across 242 hobbies (38 Start, 257 Advanced).
 - Caveat: YouTube rate-limited the checks, so some videos were confirmed by title, channel and search-result length, not watched.
-- Not reviewed: hobbies the heuristic did not flag.
+- **Second pass** (in progress, 23 Dec 2026): 80 of the 668 other hobbies reviewed (most suspect first); 125 weak or broken links replaced or removed across 65 hobbies (50 Start, 13 Further, 62 Advanced). Every new link was opened by script; videos were not watched.
 - Round two sample: 20 of 40 entries had a weak Advanced link (a rulebook, an organisation or event homepage, a gallery, a general talk or press feature) and 7 of 40 a weak Start link (a single narrow clip, a "Part 3" video, a homepage, a museum film instead of a how-to). This repeats the "weakest picks" already noted under milestone 1, so it is a measured size of a known gap, not a new surprise.
 - Plan: add a rule of thumb to the guide standard (an Advanced link shows an expert's own work or a deep technique, not a rules PDF or an event page), then replace the worst picks domain by domain. Start with entries already named as weakest in milestone 1. Scope is Charlie's call: all 950 is large, so default to the worst third first.
 
@@ -165,7 +165,7 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - Testing note: the automation Firefox has Dark Reader, which recolours the light theme (add `<meta name="darkreader-lock">` before screenshots), and reused localhost ports can serve an old cached copy (use a fresh port).
 
 ## Next up
-- **Links the B10 heuristic did not flag** have not had a quality review.
+- **Second link pass**: 588 hobbies still to review.
 
 ## Planned overnight run (not started)
 Choices made by Charlie, 22 Dec 2026. Start only when asked.
