@@ -575,7 +575,10 @@ export function renderInterestsResults(root, data, f, state) {
   const layout = f.layout === "grid" ? "grid" : "list";
 
   if (summaryEl) {
-    summaryEl.textContent = `${countKnown(data, is.following)} following · ${countKnown(data, is.curious)} curious · ${is.savedLinks.length} saved`;
+    // Read out as someone types or filters, so the result count comes first.
+    const narrowed = f.query.trim() || ["theme", "tone", "format"].some((k) => f[k] !== "all") || f.status !== "active";
+    const shown = narrowed ? `${items.length} ${items.length === 1 ? "topic" : "topics"} shown · ` : "";
+    summaryEl.textContent = `${shown}${countKnown(data, is.following)} following · ${countKnown(data, is.curious)} curious · ${is.savedLinks.length} saved`;
   }
   if (gridEl) {
     if (layout === "grid") {
@@ -657,7 +660,7 @@ export function renderInterestsView(root, data, f, state, ui = {}) {
   const statusTabs = INTEREST_STATUS_OPTIONS.map((o) => {
     const active = f.status === o.id;
     const cnt = statusCounts[o.id] ?? 0;
-    return `<button type="button" class="seg-btn ${active ? "active" : ""}" data-int-status-tab="${o.id}" aria-pressed="${active}">${o.label}${o.id !== "active" && cnt ? ` <span class="tabular" style="opacity:.65">${cnt}</span>` : ""}</button>`;
+    return `<button type="button" class="seg-btn ${active ? "active" : ""}" data-int-status-tab="${o.id}" aria-pressed="${active}">${o.label}${o.id !== "active" && cnt ? ` <span class="tabular">${cnt}</span>` : ""}</button>`;
   }).join("");
 
   root.innerHTML = `
@@ -715,6 +718,7 @@ export function renderInterestsView(root, data, f, state, ui = {}) {
 
       <span class="sr-only" data-int-summary aria-live="polite"></span>
       <div data-int-foryou></div>
+      ${inQueue ? "" : '<h2 class="sr-only">All topics</h2>'}
       <div data-int-grid></div>
       <div class="empty-state hidden" data-int-empty>No interests match these filters. Clear a filter or switch status.</div>
     </div>`;

@@ -323,7 +323,7 @@ function handleQuizKey(e) {
 
 // Moving between quiz steps and results removes the button that did it.
 function focusQuizHeading() {
-  const heading = document.querySelector("#quiz-root h1, #quiz-stage-heading");
+  const heading = document.querySelector("#quiz-stage-heading") || document.querySelector("#quiz-root h1");
   if (!heading) return;
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
@@ -479,6 +479,8 @@ function setFilterDrawerOpen(open, { returnFocus = true } = {}) {
   const wasOpen = rail.classList.contains("mobile-open");
   rail.classList.toggle("mobile-open", open);
   rail.setAttribute("aria-hidden", String(!open));
+  if (open) { rail.setAttribute("role", "dialog"); rail.setAttribute("aria-modal", "true"); }
+  else { rail.removeAttribute("role"); rail.removeAttribute("aria-modal"); }
   backdrop?.classList.toggle("open", open);
   btn?.setAttribute("aria-expanded", String(open));
   if (open && !wasOpen) {
@@ -547,7 +549,33 @@ function syncNavCurrent() {
 }
 
 function focusActiveFilter() {
-  document.querySelector("#active-filters-bar [data-clear-filter]")?.focus({ preventScroll: true });
+  const next = document.querySelector("#active-filters-bar [data-clear-filter]") || document.getElementById("mobile-filter-btn");
+  next?.focus({ preventScroll: true });
+}
+
+// True when the keyboard has nowhere to be: the focused control was removed or hidden.
+function focusIsLost() {
+  const el = document.activeElement;
+  return !el || el === document.body || el.checkVisibility?.({ visibilityProperty: true }) === false;
+}
+
+// Puts focus on the open panel or the page heading; a pop-up looks after its own.
+function rescueFocus() {
+  if (document.querySelector("dialog[open]")) return;
+  if (openHobbyId || openInterestId || openUsefulId) {
+    document.getElementById("drawer-close")?.focus({ preventScroll: true });
+    return;
+  }
+  const heading = document.querySelector(`[data-view-panel="${activeView}"] h1`);
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+}
+
+// Smooth scrolling is motion too.
+function scrollToTop() {
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
 }
 
 // The button that was pressed is hidden now, so start the new view at its heading.
@@ -670,6 +698,7 @@ async function shareMyList() {
 }
 
 function switchView(nextView) {
+  const hadFocus = !focusIsLost();
   activeView = nextView;
   // Coming back to Home starts afresh, with its three doors.
   homeQuery = "";
@@ -684,6 +713,7 @@ function switchView(nextView) {
   syncNavCurrent();
   renderAll();
   window.scrollTo({ top: 0, behavior: "instant" });
+  if (hadFocus && focusIsLost()) rescueFocus();
 }
 
 function currentNearbyFor(hobbyId) {
@@ -711,14 +741,17 @@ function pushPanelEntry() {
 
 function showDrawer(push) {
   const drawer = document.getElementById("detail-drawer");
-  if (!drawer.classList.contains("open")) {
+  const wasOpen = drawer.classList.contains("open");
+  if (!wasOpen) {
     drawerOpener = document.activeElement;
     drawerOpenerKey = captureFocus();
     if (push && !panelBackPending && !window.history.state?.panel) pushPanelEntry();
   }
   document.getElementById("drawer-backdrop").classList.add("open");
   drawer.classList.add("open");
-  document.getElementById("drawer-close").focus({ preventScroll: true });
+  const heading = wasOpen && drawer.querySelector(".drawer-header h2");
+  if (heading) heading.tabIndex = -1;
+  (heading || document.getElementById("drawer-close")).focus({ preventScroll: true });
 }
 
 function renderHobbyDrawer(h, nearby) {
@@ -736,9 +769,12 @@ function openDrawer(hobbyId, { push = true, hobbyPage = false } = {}) {
   if (usefulOnly.has(hobbyId) && !hobbyPage) { openUsefulDrawer(hobbyId, { push }); return; }
   openInterestId = null;
   openUsefulId = null;
+  const moved = openHobbyId !== hobbyId;
   openHobbyId = hobbyId;
   nearbyState = currentNearbyFor(hobbyId);
   renderHobbyDrawer(h, nearbyState);
+  // Moving on to a related hobby starts at its top.
+  if (moved) document.getElementById("drawer-body").scrollTop = 0;
   document.getElementById("detail-drawer").setAttribute("aria-label", `${h.name} details`);
   showDrawer(push);
   syncUrl();
@@ -814,9 +850,10 @@ function hideDrawer() {
   }
   drawerOpener = null;
   drawerOpenerKey = null;
-  // Dismissing the suggested topic removes what opened it; stay near the chooser.
-  const lost = document.activeElement === document.body || document.getElementById("detail-drawer").contains(document.activeElement);
+  // A linked panel has no opener, and dismissing the suggested topic removes it.
+  const lost = focusIsLost() || document.getElementById("detail-drawer").contains(document.activeElement);
   if (lost && activeView === "interests") document.querySelector("#interests-root [data-int-kind]")?.focus({ preventScroll: true });
+  else if (lost) rescueFocus();
   syncUrl();
 }
 
@@ -1006,7 +1043,8 @@ function showInterestStatus(root, status, focusSelector) {
   interestFilters = { ...createInterestFilters(), layout: interestFilters.layout, sort: interestFilters.sort, status };
   rerenderInterests(root);
   window.scrollTo({ top: 0, behavior: "instant" });
-  root.querySelector(focusSelector)?.focus({ preventScroll: true });
+  // The way into an empty queue is not there, so fall back to the chooser.
+  (root.querySelector(focusSelector) || root.querySelector("[data-int-kind]"))?.focus({ preventScroll: true });
 }
 
 // Says so when a misspelt search was answered with the closest word.
@@ -1017,7 +1055,6 @@ function renderSearchNote(catalog, count) {
   const text = corrected ? `Showing results for “${corrected}”.` : "";
   // Rewriting a live region with the same text would announce it again.
   if (note.textContent !== text) note.textContent = text;
-  note.classList.toggle("hidden", !text);
 }
 
 function renderNoResults(catalog) {
@@ -1079,6 +1116,7 @@ function renderAll() {
   // A subdomain only means something inside its own domain.
   if (filters.subdomain !== "all" && !SUBDOMAINS[filters.domain]?.includes(filters.subdomain)) filters.subdomain = "all";
   const focusBefore = captureFocus();
+  const hadFocus = !focusIsLost();
   const everything = allHobbies();
   const catalog = funHobbies();
   if (usefulOnly.has(filters.similarTo)) filters.similarTo = null;
@@ -1130,7 +1168,8 @@ function renderAll() {
     }
     if (resetFootBtn) resetFootBtn.classList.toggle("hidden", filterCount === 0);
     if (resultCountEl) {
-      resultCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "hobby" : "hobbies"}`;
+      const shown = `Showing ${filtered.length} ${filtered.length === 1 ? "hobby" : "hobbies"}`;
+      if (resultCountEl.textContent !== shown) resultCountEl.textContent = shown;
     }
     const freeBtn = document.querySelector("[data-quick-free]");
     const fastBtn = document.querySelector("[data-quick-fast]");
@@ -1193,6 +1232,7 @@ function renderAll() {
   refreshDrawerIfOpen();
   restoreLostFocus(focusBefore);
   syncPickerStar();
+  if (hadFocus && focusIsLost()) rescueFocus();
 }
 
 function ensureInterestsLoaded() {
@@ -1251,7 +1291,7 @@ function openDismissedModal() {
   const search = (document.getElementById("dismissed-search")?.value || "").trim().toLowerCase();
   const items = allHobbies().filter((h) => state.dismissed.includes(h.id) && (!search || h.name.toLowerCase().includes(search)));
   list.innerHTML = items.length
-    ? items.map((h) => `<div class="session-row"><div><strong>${escapeHtml(h.name)}</strong><span style="color:var(--muted);margin-left:6px;font-size:0.78rem">${escapeHtml(h.domain)}</span></div><button class="btn btn-sm" data-restore-id="${escapeHtml(h.id)}">Restore</button></div>`).join("")
+    ? items.map((h) => `<div class="session-row"><div><strong>${escapeHtml(h.name)}</strong><span style="color:var(--muted);margin-left:6px;font-size:0.78rem">${escapeHtml(h.domain)}</span></div><button class="btn btn-sm" data-restore-id="${escapeHtml(h.id)}" aria-label="Restore ${escapeHtml(h.name)}">Restore</button></div>`).join("")
     : `<p style="color:var(--muted);margin:8px 0">No dismissed hobbies${search ? " matching search" : ""}.</p>`;
   const dlg = document.getElementById("dismissed-modal");
   if (!dlg.open) dlg.showModal();
@@ -1454,10 +1494,11 @@ function saveQuiz() {
 
 function wireEvents() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.viewTab)));
-  document.getElementById("cmd-btn").addEventListener("click", () => {
+  const openCommandPalette = () => {
     const dlg = document.getElementById("cmd-modal"), inp = document.getElementById("cmd-input");
     inp.value = ""; cmdSelectedIndex = 0; renderCommandPalette(); dlg.showModal(); inp.focus();
-  });
+  };
+  document.getElementById("cmd-btn").addEventListener("click", openCommandPalette);
   document.getElementById("location-btn")?.addEventListener("click", openLocationModal);
   document.getElementById("dismissed-btn").addEventListener("click", openDismissedModal);
   document.getElementById("open-picker-btn")?.addEventListener("click", () => openPickerModal("surprise"));
@@ -1490,20 +1531,25 @@ function wireEvents() {
   document.getElementById("more-menu-btn").addEventListener("click", (e) => {
     e.stopPropagation();
     const menu = document.getElementById("more-menu");
-    setMoreMenuOpen(menu.classList.contains("hidden"));
+    const open = menu.classList.contains("hidden");
+    setMoreMenuOpen(open);
+    // A click from Enter or Space has no pointer detail.
+    if (open && e.detail === 0) menu.querySelector(".more-menu-item")?.focus();
   });
   // Focus the menu button first, so a dialog opened from the menu returns focus there.
   document.getElementById("more-menu").addEventListener("click", (e) => {
     if (e.target.closest(".more-menu-item")) document.getElementById("more-menu-btn").focus({ preventScroll: true });
   }, true);
   document.querySelector(".more-menu-wrap").addEventListener("keydown", (e) => {
-    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-    if (!step) return;
+    const step = { ArrowDown: 1, ArrowUp: -1, Home: 0, End: 0 }[e.key];
+    if (step === undefined) return;
     e.preventDefault();
     setMoreMenuOpen(true);
     const items = [...document.querySelectorAll("#more-menu .more-menu-item")];
     const i = items.indexOf(document.activeElement);
-    const next = i === -1 ? (step > 0 ? 0 : items.length - 1) : (i + step + items.length) % items.length;
+    let next = i === -1 ? (step > 0 ? 0 : items.length - 1) : (i + step + items.length) % items.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = items.length - 1;
     items[next].focus();
   });
   document.querySelector(".more-menu-wrap").addEventListener("focusout", (e) => {
@@ -1715,7 +1761,9 @@ function wireEvents() {
     if (rem) { toggleCompare(rem.dataset.compareRemove); return; }
     if (e.target.closest("#compare-open-btn")) { openCompareModal(); return; }
     if (e.target.closest("#compare-clear-btn")) {
+      const first = state.compare[0];
       mutateState("Clear comparison", (s) => { s.compare = []; }, { allowUndo: false });
+      document.querySelector(`[data-view-panel="${activeView}"] [data-hobby-id="${first}"] [data-action="compare"]`)?.focus({ preventScroll: true });
     }
   });
 
@@ -1947,7 +1995,7 @@ function wireEvents() {
       const next = nextQuizStep(step, quizDraft);
       if (next === null) { saveQuiz(); quizUi = { phase: "results", stepIndex: step }; }
       else quizUi = { phase: "step", stepIndex: next };
-      renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      renderAll(); focusQuizHeading(); scrollToTop(); return;
     }
     const multi = e.target.closest("[data-quiz-multi]");
     if (multi) {
@@ -1960,7 +2008,7 @@ function wireEvents() {
     const gotoStep = e.target.closest("[data-quiz-goto-step]");
     if (gotoStep) {
       quizUi = { phase: "step", stepIndex: Math.max(0, Math.min(QUIZ_STEPS.length - 1, Number(gotoStep.dataset.quizGotoStep) || 0)) };
-      renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      renderAll(); focusQuizHeading(); scrollToTop(); return;
     }
     const mood = e.target.closest("[data-quiz-mood]");
     if (mood) {
@@ -1993,7 +2041,7 @@ function wireEvents() {
       const linkAnswers = quizUi.shared ? JSON.stringify(quizUi.answers) : quizUi.linkAnswers;
       quizUi = stepIndex < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "mini", kind: quizUi.kind, answers: quizUi.answers, stepIndex, fromLink, linkAnswers };
       if (stepIndex >= 0) rememberMiniQuiz();
-      renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      renderAll(); focusQuizHeading(); scrollToTop(); return;
     }
     const miniAll = e.target.closest("[data-mini-all]");
     if (miniAll) { usefulArea = ""; switchView(miniAll.dataset.miniAll === "useful" ? "useful" : "interests"); return; }
@@ -2007,7 +2055,7 @@ function wireEvents() {
     if (e.target.closest("[data-quiz-prev]")) {
       const prev = prevQuizStep(quizUi.stepIndex || 0, quizDraft);
       quizUi = prev < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "step", stepIndex: prev };
-      renderAll(); return;
+      renderAll(); focusQuizHeading(); return;
     }
     if (e.target.closest("[data-quiz-next]")) {
       const next = nextQuizStep(quizUi.stepIndex || 0, quizDraft);
@@ -2015,7 +2063,7 @@ function wireEvents() {
         saveQuiz();
         quizUi = { phase: "results", stepIndex: next - 1 };
       } else quizUi = { phase: "step", stepIndex: next };
-      renderAll(); if (quizUi.phase === "results") focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      renderAll(); focusQuizHeading(); scrollToTop(); return;
     }
     if (e.target.closest("[data-quiz-show-results]")) {
       if (countAnsweredQuizSteps(quizDraft) === 0) {
@@ -2024,14 +2072,20 @@ function wireEvents() {
       }
       saveQuiz();
       quizUi = { phase: "results", stepIndex: quizUi.stepIndex || 0 };
-      renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+      renderAll(); focusQuizHeading(); scrollToTop(); return;
     }
-    if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "mood", stepIndex: 0 }; renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "mood", stepIndex: 0 }; renderAll(); focusQuizHeading(); scrollToTop(); return; }
     const starBtn = e.target.closest("[data-quiz-star]");
     if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.quizStar, "Shortlisted", "Removed from shortlist"); return; }
     const rejReasonBtn = e.target.closest("[data-quiz-reject-reason]");
     if (rejReasonBtn) { rejectQuizHobby(rejReasonBtn.dataset.hobbyId, rejReasonBtn.dataset.quizRejectReason); return; }
-    if (e.target.closest("[data-quiz-reject-cancel]")) { quizUi = { ...quizUi, rejectingId: null }; renderAll(); return; }
+    if (e.target.closest("[data-quiz-reject-cancel]")) {
+      const id = quizUi.rejectingId;
+      quizUi = { ...quizUi, rejectingId: null };
+      renderAll();
+      document.querySelector(`#quiz-root [data-quiz-dismiss="${id}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     if (e.target.closest("[data-quiz-reset-feedback]")) { mutateState("Reset quiz feedback", (s) => { s.quizRejections = {}; }, { toast: "Cleared quiz feedback" }); return; }
     const disBtn = e.target.closest("[data-quiz-dismiss]");
     if (disBtn) { const targetId = disBtn.dataset.quizDismiss; quizUi = { ...quizUi, rejectingId: quizUi.rejectingId === targetId ? null : targetId }; renderAll(); return; }
@@ -2240,6 +2294,7 @@ function wireEvents() {
           for (const l of s.interests.savedLinks) if (l.done) setInterestFinished(s, l.url, true);
           s.interests.savedLinks = s.interests.savedLinks.filter((l) => !l.done);
         }, { toast: "Cleared completed links" });
+        intRoot.querySelector("[data-int-queue-back]")?.focus({ preventScroll: true });
         return;
       }
       const doneLinkBtn = e.target.closest("[data-int-link-done]");
@@ -2317,8 +2372,12 @@ function wireEvents() {
   document.getElementById("dismissed-list").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-restore-id]");
     if (!btn) return;
+    const list = e.currentTarget;
+    const at = [...list.querySelectorAll("[data-restore-id]")].indexOf(btn);
     dismissHobby(btn.dataset.restoreId);
     openDismissedModal();
+    const left = list.querySelectorAll("[data-restore-id]");
+    (left[Math.min(at, left.length - 1)] || document.getElementById("dismissed-search"))?.focus({ preventScroll: true });
   });
   document.getElementById("restore-all-btn").addEventListener("click", () => {
     mutateState("Restore all dismissed", (s) => { s.dismissed = []; }, { toast: "Restored all dismissed hobbies" });
@@ -2383,10 +2442,13 @@ function wireEvents() {
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     // A toast shown inside a pop-up moves back out so it survives the close.
     dlg.addEventListener("close", () => {
-      const toast = document.getElementById("toast");
-      if (dlg.contains(toast)) document.body.appendChild(toast);
+      for (const id of ["toast", "toast-announce"]) {
+        const el = document.getElementById(id);
+        if (dlg.contains(el)) document.body.appendChild(el);
+      }
       restoreLostFocus(dialogReturnKey);
       dialogReturnKey = null;
+      if (focusIsLost()) rescueFocus();
     });
   });
 
@@ -2400,20 +2462,39 @@ function wireEvents() {
 
   const topBtn = document.getElementById("back-to-top");
   window.addEventListener("scroll", () => { if (topBtn) topBtn.classList.toggle("hidden", window.scrollY < 500); }, { passive: true });
-  if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  if (topBtn) topBtn.addEventListener("click", () => scrollToTop());
 
   document.addEventListener("click", (e) => {
     const closeId = e.target.closest("[data-close]")?.dataset.close;
     if (closeId) document.getElementById(closeId)?.close();
     if (!e.target.closest(".more-menu-wrap")) setMoreMenuOpen(false);
   });
-  document.getElementById("toast-undo").addEventListener("click", triggerToastUndo);
+  // Undo removes its own button, so put focus back where it was before the toast.
+  let beforeToast = null;
+  document.getElementById("toast").addEventListener("focusin", (e) => {
+    if (e.relatedTarget) beforeToast = focusKey(e.relatedTarget);
+  });
+  document.getElementById("toast-undo").addEventListener("click", () => {
+    const hadFocus = document.activeElement?.id === "toast-undo";
+    triggerToastUndo();
+    if (hadFocus && !restoreFocusKey(beforeToast)) rescueFocus();
+  });
+  document.getElementById("skip-link").addEventListener("click", (e) => {
+    // Move focus without adding "#app-main" to the address or the history.
+    e.preventDefault();
+    document.getElementById("app-main").focus();
+  });
+  // The drawer's "more" menu closes once the keyboard moves past it.
+  document.getElementById("detail-drawer").addEventListener("focusout", (e) => {
+    const wrap = e.target.closest(".drawer-footer-more-wrap");
+    if (wrap && e.relatedTarget && !wrap.contains(e.relatedTarget)) setDrawerFooterMenuOpen(false);
+  });
 
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
     const anyModalOpen = Boolean(document.querySelector("dialog[open]"));
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("cmd-btn").click(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCommandPalette(); return; }
     if (e.key === "Escape" && !anyModalOpen) {
       if (document.querySelector("#drawer-footer-menu")?.classList.contains("open")) {
         setDrawerFooterMenuOpen(false);

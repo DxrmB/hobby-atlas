@@ -37,25 +37,25 @@
   --ok: #116a32;
   --ok-soft: rgba(21, 128, 61, 0.1);
 
-  --warn: #a16207;
+  --warn: #854d0e;
   --warn-soft: rgba(161, 98, 7, 0.11);
 
-  --danger: #c62828;
+  --danger: #ad1f1f;
   --danger-soft: rgba(198, 40, 40, 0.1);
 
   --dom-logic: #2558b8;
   --dom-puzzles: #6d3cc7;
-  --dom-physical: #0d7a5f;
-  --dom-outdoors: #2f7d32;
-  --dom-science: #0c7498;
-  --dom-making: #c05621;
+  --dom-physical: #0b6e56;
+  --dom-outdoors: #2a702d;
+  --dom-science: #0b6a8b;
+  --dom-making: #a3471a;
   --dom-visual: #b5346c;
-  --dom-food: #9c6a00;
+  --dom-food: #825800;
   --dom-dance: #9d2f8f;
   --dom-history: #8a5a3b;
   --dom-music: #4a4fc4;
-  --dom-watching: #56707f;
-  --dom-home: #5f7a1f;
+  --dom-watching: #4e6674;
+  --dom-home: #526a1a;
 
   --cover-base: color-mix(in srgb, var(--c, var(--accent-raw)) 12%, #f3e9d8);
   --cover-glow: 48%;
@@ -175,13 +175,16 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+/* 15px at the browser's usual 16px, and larger when the reader picks a larger text size. */
+html { font-size: 93.75%; }
+
 body {
+  font-size: 1rem;
   min-height: 100vh;
   background: var(--page-glow) no-repeat top center / 100% 520px, var(--bg);
 }
@@ -189,6 +192,7 @@ body {
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+::placeholder { color: var(--muted); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tabular { font-variant-numeric: tabular-nums; }
 .hidden { display: none !important; }

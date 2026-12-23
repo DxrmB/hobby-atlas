@@ -166,11 +166,11 @@ export function renderCardHtml(item, state, showStartup = false) {
             ${activeBadge}
             ${matchBadge}
             <div class="card-actions">
-              <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
-              <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
-              <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+              <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare ${escapeHtml(h.name)}" aria-pressed="${isCompared}">⇄</button>
+              <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
+              <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss ${escapeHtml(h.name)}">✕</button>
             </div>
-            <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
+            <button class="icon-btn card-star-pin ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist ${escapeHtml(h.name)}" aria-pressed="${isStarred}">★</button>
           </div>
         </div>
         <div class="card-heading">
@@ -257,10 +257,10 @@ export function renderListHtml(items, state, showStartup = false) {
           ${secondaryParts.length ? `<div class="list-effort-tags">${secondaryParts.join("")}</div>` : ""}
         </div>
         <div class="list-col-actions card-actions">
-          <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare" aria-pressed="${isCompared}">⇄</button>
-          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist" aria-pressed="${isStarred}">★</button>
-          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark tried" aria-pressed="${isTried}">✓</button>
-          <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss">✕</button>
+          <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare ${escapeHtml(h.name)}" aria-pressed="${isCompared}">⇄</button>
+          <button class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" title="Shortlist (★)" aria-label="Shortlist ${escapeHtml(h.name)}" aria-pressed="${isStarred}">★</button>
+          <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="Mark Tried (✓)" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
+          <button class="icon-btn dismiss" data-action="dismiss" title="Dismiss (✕)" aria-label="Dismiss ${escapeHtml(h.name)}">✕</button>
         </div>
       </article>`;
   }).join("");
@@ -546,7 +546,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       </div>`
     : "";
 
-  const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} stars" aria-pressed="${n === rating}">★</button>`).join("");
+  const starsHtml = [1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${n <= rating ? "filled" : ""}" data-rate="${n}" title="Rate ${n}/5" aria-label="Rate ${n} ${n === 1 ? "star" : "stars"}" aria-pressed="${n === rating}">★</button>`).join("");
   const sessionHistoryHtml = sessions.length
     ? sessions.slice(0, 5).map((s) => `<div class="session-row"><span><strong>${formatShortDate(s.date)}</strong> · ${s.minutes}m${s.note ? ` — ${escapeHtml(s.note)}` : ""}</span>${s.rating ? `<span style="color:var(--star)">★ ${s.rating}</span>` : ""}</div>`).join("")
     : `<span style="font-size:0.8rem;color:var(--muted)">No sessions logged yet.</span>`;
@@ -611,7 +611,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-drawer-action="star">${isStarred ? "★ Shortlisted" : "☆ Shortlist"}</button>
     </div>
     <div class="drawer-footer-more-wrap">
-      <button type="button" class="btn btn-sm drawer-footer-more-btn" data-drawer-more-toggle="1" aria-haspopup="menu" aria-expanded="false" aria-controls="drawer-footer-menu" aria-label="More actions">⋯</button>
+      <button type="button" class="btn btn-sm drawer-footer-more-btn" data-drawer-more-toggle="1" aria-expanded="false" aria-controls="drawer-footer-menu" aria-label="More actions">⋯</button>
       <div id="drawer-footer-menu" class="drawer-footer-secondary" role="group" aria-label="More hobby actions">
         <button type="button" class="btn btn-sm ${isTried ? "btn-ok" : ""}" data-drawer-action="tried">${isTried ? "✓ Tried" : "Mark Tried"}</button>
         <button type="button" class="btn btn-sm ${isCompared ? "btn-primary" : ""}" data-drawer-action="compare">${isCompared ? "⇄ In Compare" : "⇄ Compare"}</button>
@@ -642,13 +642,13 @@ export function renderCompareModalBody(container, hobbies, state) {
       </div>
     </td>`).join("");
 
-  const row = (label, fn) => `<tr><th>${escapeHtml(label)}</th>${hobbies.map(fn).join("")}</tr>`;
+  const row = (label, fn) => `<tr><th scope="row">${escapeHtml(label)}</th>${hobbies.map(fn).join("")}</tr>`;
   const isStarred = (id) => state.shortlisted.includes(id);
 
   container.innerHTML = `
     <div style="overflow-x:auto">
       <table class="compare-table">
-        <thead><tr><th>Hobby</th>${headerCols}</tr></thead>
+        <thead><tr><th scope="col">Hobby</th>${headerCols}</tr></thead>
         <tbody>
           ${row("Cost", (h) => {
             const best = (COST_ORDER[h.cost] ?? 9) === minCost && hobbies.length > 1;
@@ -672,8 +672,8 @@ export function renderCompareModalBody(container, hobbies, state) {
           ${row("Actions", (h) => `
             <td>
               <div class="pill-group">
-                <button class="btn btn-sm btn-primary" data-compare-open="${escapeHtml(h.id)}">Open</button>
-                <button class="btn btn-sm" data-compare-star="${escapeHtml(h.id)}">${isStarred(h.id) ? "★ Saved" : "☆ Shortlist"}</button>
+                <button class="btn btn-sm btn-primary" data-compare-open="${escapeHtml(h.id)}" aria-label="Open ${escapeHtml(h.name)}">Open</button>
+                <button class="btn btn-sm" data-compare-star="${escapeHtml(h.id)}" aria-label="${isStarred(h.id) ? "Saved" : "Shortlist"} ${escapeHtml(h.name)}">${isStarred(h.id) ? "★ Saved" : "☆ Shortlist"}</button>
               </div>
             </td>`)}
         </tbody>

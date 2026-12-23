@@ -53,7 +53,7 @@ function renderActiveStackHtml(activeHobbies) {
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
           <div class="hairline-right">
-            <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>
+            <button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="Log a session of ${escapeHtml(h.name)}">+ Log</button>
           </div>
         </div>`).join("")}</div>
     </section>`;
@@ -242,7 +242,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
           </div>
           <div class="hairline-right">
             <span class="hairline-meta tabular">${escapeHtml(meta.join(" · "))}</span>
-            ${showLog ? `<button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}">+ Log</button>` : ""}
+            ${showLog ? `<button type="button" class="btn btn-sm btn-primary" data-open-log="${escapeHtml(h.id)}" aria-label="Log a session of ${escapeHtml(h.name)}">+ Log</button>` : ""}
           </div>
         </div>`;
     }).join("")}</div>`;
@@ -278,8 +278,8 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
             ${s.note ? `<span class="hairline-sub">${escapeHtml(s.note)}</span>` : ""}
           </div>
           <div class="hairline-actions">
-            <button type="button" class="icon-btn" data-edit-session="${escapeHtml(s.id)}" title="Edit session" aria-label="Edit session">✎</button>
-            <button type="button" class="icon-btn dismiss" data-delete-session="${escapeHtml(s.id)}" title="Delete session" aria-label="Delete session">✕</button>
+            <button type="button" class="icon-btn" data-edit-session="${escapeHtml(s.id)}" title="Edit session" aria-label="Edit ${escapeHtml(h ? h.name : s.hobbyId)} session, ${escapeHtml(formatShortDate(s.date))}">✎</button>
+            <button type="button" class="icon-btn dismiss" data-delete-session="${escapeHtml(s.id)}" title="Delete session" aria-label="Delete ${escapeHtml(h ? h.name : s.hobbyId)} session, ${escapeHtml(formatShortDate(s.date))}">✕</button>
           </div>
         </div>`;
       }).join("")}</div>`;
