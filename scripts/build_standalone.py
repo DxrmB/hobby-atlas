@@ -48,6 +48,8 @@ def build(output_path: Path = OUT):
     bundled_js = "\n\n".join(strip_esm(p.read_text(encoding="utf-8")) for p in js_order)
 
     html = re.sub(r'\s*<link rel="stylesheet" href="\./styles/[^"]+" />\s*', "\n", html)
+    # The scripts are inlined below, so there is nothing to fetch ahead of time.
+    html = re.sub(r'\s*(<!--[^>]*-->\s*)?(<link rel="modulepreload" href="[^"]+" />\s*)+', "\n", html)
     html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
     html = html.replace('<link rel="manifest" href="./manifest.json" />\n', "")
     html = html.replace('<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />\n', "")

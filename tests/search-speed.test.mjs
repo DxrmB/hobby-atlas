@@ -96,3 +96,18 @@ test("Home has one search box, and results take the place of the doors", () => {
   assert.ok(nothing.includes("Nothing matches") && nothing.includes("data-home-try=") && nothing.includes('data-home-go="quiz"'));
   assert.ok(html({ query: "guitar", loading: { data: true } }).includes("Still loading"));
 });
+
+test("every module is fetched alongside main.js, and the single file asks for none", () => {
+  const page = text("index.html");
+  const modules = fs.readdirSync(path.join(ROOT, "js"), { recursive: true })
+    .map((f) => String(f).replaceAll(path.sep, "/")).filter((f) => f.endsWith(".js") && f !== "main.js");
+  const hinted = [...page.matchAll(/<link rel="modulepreload" href="\.\/js\/([^"]+)" \/>/g)].map((m) => m[1]);
+  assert.deepEqual(hinted.sort(), modules.sort());
+  const standalone = text("hobby-atlas-standalone.html");
+  assert.ok(!standalone.includes('rel="modulepreload"'));
+  assert.ok(standalone.includes("</head>") && standalone.includes("window.__PAIRS_DATA__"));
+});
+
+test("saving a copy for offline use only downloads what changed", () => {
+  assert.ok(text("sw.js").includes('new Request(url, { cache: "no-cache" })'));
+});

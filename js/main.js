@@ -2448,13 +2448,11 @@ async function init() {
   showActivePanel();
   if (activeView === "home") renderHome();
   ensureInterestsLoaded();
-  // Everything else is asked for together. All but the hobbies are optional extras.
+  // What the first screen needs is asked for together. All but the hobbies are optional extras.
   const optional = (inlined, url) => loadData(inlined, url).catch(() => null);
-  const [hobbies, own, shopping, pairs, useful] = await Promise.all([
+  const [hobbies, own, useful] = await Promise.all([
     loadData(window.__HOBBY_DATA__, "./data/hobbies.json").catch(() => null),
     optional(window.__OWN_ITEMS__, "./data/own_items.json"),
-    optional(window.__SHOPPING_DATA__, "./data/shopping.json"),
-    optional(window.__PAIRS_DATA__, "./data/pairs.json"),
     optional(window.__USEFUL_DATA__, "./data/useful.json"),
   ]);
   if (hobbies) {
@@ -2467,8 +2465,6 @@ async function init() {
     err.classList.remove("hidden");
   }
   if (own) ownItems = own;
-  if (shopping) shoppingData = shopping;
-  if (pairs) pairsData = pairs;
   if (useful) usefulData = useful;
   usefulOnly = new Set(usefulData.only || []);
   if (!Object.hasOwn(usefulData.areas || {}, usefulArea)) usefulArea = "";
@@ -2477,6 +2473,15 @@ async function init() {
   renderAll();
   // Something typed while loading has its results now.
   if (activeView === "home" && homeQuery) announceHomeSearch();
+  // The shopping list and pairing ideas are only on inner pages, so they wait for the first screen.
+  Promise.all([
+    optional(window.__SHOPPING_DATA__, "./data/shopping.json"),
+    optional(window.__PAIRS_DATA__, "./data/pairs.json"),
+  ]).then(([shopping, pairs]) => {
+    if (shopping) shoppingData = shopping;
+    if (pairs) pairsData = pairs;
+    if (activeView === "bench" || openHobbyId) renderAll();
+  });
   // A shared link gets no extra entry, so Back still leaves the site.
   if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });
   else if (initialUrlCtx.usefulId) openUsefulDrawer(initialUrlCtx.usefulId, { push: false });
