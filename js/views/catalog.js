@@ -383,12 +383,12 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
           <span class="domain-dot" style="background:${domainColor(hobby.domain)}"></span>${escapeHtml(hobby.domain)}${hobby.subdomain ? ` · ${escapeHtml(hobby.subdomain)}` : ""}
           ${isActive ? ` <span class="badge badge-active">Active</span>` : ""}
         </div>
-        ${hobby.dailyLife ? DAILY_LIFE_BADGE : ""}
+        ${hobby.dailyLife && !checklist ? DAILY_LIFE_BADGE : ""}
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
         <div class="drawer-head-actions">
           ${discoverable ? `<button type="button" class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">More like this</button>` : ""}
-          ${checklist ? `<button type="button" class="btn btn-sm" data-open-useful="${escapeHtml(hobby.id)}">Useful checklist <span class="tabular">${checklist.done}/${checklist.total}</span></button>` : ""}
+          ${checklist ? `<button type="button" class="btn btn-sm" data-open-useful="${escapeHtml(hobby.id)}">Checklist <span class="tabular">${checklist.done}/${checklist.total}</span></button>` : ""}
           ${renderShareButton("hobby", hobby.id)}
         </div>
       </div>

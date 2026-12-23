@@ -1,0 +1,144 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const read = (name) => JSON.parse(fs.readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
+
+// Just enough of a page for js/main.js to start on, with a browser history that works.
+function fakePage() {
+  const element = () => {
+    const handlers = {};
+    const classes = new Set();
+    const inside = new Map();
+    return {
+      handlers, dataset: {}, style: { setProperty() {} }, innerHTML: "", textContent: "", value: "", scrollTop: 0,
+      classList: {
+        add: (...names) => names.forEach((n) => classes.add(n)),
+        remove: (...names) => names.forEach((n) => classes.delete(n)),
+        toggle: (n, on = !classes.has(n)) => (on ? classes.add(n) : classes.delete(n)),
+        contains: (n) => classes.has(n),
+      },
+      addEventListener(type, fn) { (handlers[type] ||= []).push(fn); },
+      querySelector: (selector) => inside.get(selector) || inside.set(selector, element()).get(selector),
+      querySelectorAll: () => [], closest: () => null, contains: () => false,
+      setAttribute() {}, removeAttribute() {}, getAttribute: () => null, hasAttribute: () => false,
+      appendChild() {}, append() {}, focus() {}, select() {}, showModal() {}, close() {}, click() {},
+    };
+  };
+  const found = new Map();
+  const get = (name) => found.get(name) || found.set(name, element()).get(name);
+  const body = element();
+  const windowHandlers = {};
+  const location = { protocol: "http:", search: "", pathname: "/", href: "http://x/", origin: "http://x" };
+  const stack = [{ state: null, search: "" }];
+  let at = 0;
+  const searchOf = (url) => (url === undefined ? location.search : url.includes("?") ? url.slice(url.indexOf("?")) : "");
+  const history = {
+    get state() { return stack[at].state; },
+    pushState(state, _title, url) {
+      stack.splice(at + 1);
+      location.search = searchOf(url);
+      stack.push({ state: structuredClone(state), search: location.search });
+      at += 1;
+    },
+    replaceState(state, _title, url) {
+      location.search = searchOf(url);
+      stack[at] = { state: structuredClone(state), search: location.search };
+    },
+    // Like a browser, the move happens a moment later.
+    go(n) {
+      setImmediate(() => {
+        if (at + n < 0 || at + n >= stack.length) return;
+        at += n;
+        location.search = stack[at].search;
+        windowHandlers.popstate?.forEach((fn) => fn({ state: stack[at].state }));
+      });
+    },
+    back() { history.go(-1); },
+  };
+  return {
+    get,
+    stack,
+    position: () => at,
+    document: {
+      body, activeElement: body, documentElement: element(), createElement: element,
+      getElementById: get,
+      querySelector: (selector) => (/\[open\]|\.open\b/.test(selector) ? null : get(selector)),
+      querySelectorAll: () => [],
+      addEventListener() {},
+    },
+    window: {
+      location, history, scrollY: 0,
+      matchMedia: () => ({ matches: false, addEventListener() {} }),
+      addEventListener(type, fn) { (windowHandlers[type] ||= []).push(fn); },
+      scrollTo() {},
+      __HOBBY_DATA__: read("hobbies"),
+      __USEFUL_DATA__: read("useful"),
+      __INTERESTS_DATA__: read("interests"),
+      __OWN_ITEMS__: read("own_items"),
+      __SHOPPING_DATA__: read("shopping"),
+      __PAIRS_DATA__: read("pairs"),
+    },
+  };
+}
+
+const settle = () => new Promise((resolve) => setImmediate(() => setImmediate(resolve)));
+
+test("Back returns to the page before, in sections and in the side panel", async () => {
+  const page = fakePage();
+  globalThis.window = page.window;
+  globalThis.document = page.document;
+  globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  await import("../js/main.js");
+  await settle();
+
+  // A click whose target answers `closest()` for one data attribute.
+  const click = (id, attr = null, dataset = {}) => {
+    const hit = { dataset };
+    const target = { closest: (selector) => (attr && selector.split(",").some((s) => s.trim() === `[${attr}]`) ? hit : null), dataset };
+    page.get(id).handlers.click.forEach((fn) => fn({ target, stopPropagation() {}, preventDefault() {} }));
+  };
+  const back = async () => { page.window.history.back(); await settle(); };
+  const search = () => page.window.location.search;
+  const panel = () => page.get("detail-drawer").classList.contains("open");
+  const heading = () => /<h2[^>]*>([^<]*)<\/h2>/.exec(page.get("drawer-header-content").innerHTML)?.[1];
+  const backButton = () => (page.get("drawer-back-row").classList.contains("hidden") ? null : page.get("drawer-back").textContent);
+
+  assert.equal(search(), "", "starts on Home");
+  click("home-root", "data-home-go", { homeGo: "useful" });
+  assert.match(search(), /view=useful/);
+  await back();
+  assert.equal(search(), "", "Back from a section returns to Home instead of leaving");
+
+  click("home-root", "data-open-hobby", { openHobby: "woodworking" });
+  assert.ok(panel());
+  assert.equal(backButton(), null, "nothing to go back to on the first page");
+
+  click("detail-drawer", "data-open-useful", { openUseful: "woodworking" });
+  assert.match(search(), /useful=woodworking/);
+  assert.equal(backButton(), "← Back to Woodworking");
+  await back();
+  assert.match(search(), /hobby=woodworking/, "Back steps through the panel");
+  assert.ok(panel());
+  assert.equal(backButton(), null);
+
+  click("detail-drawer", "data-open-useful", { openUseful: "woodworking" });
+  click("drawer-close");
+  await settle();
+  assert.ok(!panel(), "closing leaves the whole panel");
+  assert.equal(page.position(), 0, "and returns to the entry it was opened from");
+  assert.equal(search(), "");
+
+  // Leaving the panel for another section keeps the page to come back to.
+  click("home-root", "data-open-hobby", { openHobby: "home-cooking" });
+  click("detail-drawer", "data-find-similar", { findSimilar: "home-cooking" });
+  assert.ok(!panel());
+  assert.match(search(), /similar=home-cooking/);
+  await back();
+  assert.ok(panel(), "Back returns to the hobby page");
+  assert.equal(heading(), "Home Cooking");
+  assert.doesNotMatch(search(), /similar=/);
+  await back();
+  assert.ok(!panel());
+  assert.equal(search(), "");
+});

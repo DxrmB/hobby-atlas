@@ -78,6 +78,8 @@ let drawerOpener = null;
 let drawerOpenerKey = null;
 let dialogReturnKey = null;
 let panelBackPending = false;
+// A section opened while that step back was still on its way.
+let pendingView = null;
 let nearbyCache = new Map();
 let nearbyState = null;
 // Home: how much time was picked, how often "others" was asked for, and what is showing.
@@ -697,12 +699,15 @@ async function shareMyList() {
   else if (result === "failed") showToast(url ? `Copy this link: ${url}` : "Could not copy");
 }
 
-function switchView(nextView) {
+// `newStep` gives Back something to undo even when the section stays the same.
+// `fromHistory` means Back or forward brought us here, with what Home was searching for.
+function switchView(nextView, { newStep = false, fromHistory = false, query = "" } = {}) {
   const hadFocus = !focusIsLost();
+  if (!fromHistory && (newStep || nextView !== activeView)) startViewStep(nextView);
+  else if (panelIsOpen()) closeDrawer();
   activeView = nextView;
   // Coming back to Home starts afresh, with its three doors.
-  homeQuery = "";
-  if (openHobbyId || openInterestId || openUsefulId) closeDrawer();
+  homeQuery = query;
   setMoreMenuOpen(false);
   setFilterDrawerOpen(false, { returnFocus: false });
   if (nextView === "quiz" && !quizUi.phase) {
@@ -734,19 +739,111 @@ function currentNearbyFor(hobbyId) {
   return null;
 }
 
-// The side panel gets its own history entry so the Back button closes it.
-function pushPanelEntry() {
-  window.history.pushState({ panel: true }, "");
+// Back and forward. Each section, and each page opened in the side panel, has its
+// own history entry. For a panel page, `depth` is how many entries ago the panel
+// was opened (closing it goes there in one step) and `hops` how many pages were
+// seen inside it before this one (the panel's own Back button steps through them).
+function panelIsOpen() { return Boolean(openHobbyId || openInterestId || openUsefulId); }
+
+function panelName(kind, id) {
+  const item = kind === "interest" ? getInterestById(id) : kind === "useful" ? getUsefulItem(id) : getHobbyById(id);
+  return item?.name || "";
 }
 
-function showDrawer(push) {
+function openPage() {
+  if (openInterestId) return { kind: "interest", id: openInterestId };
+  if (openUsefulId) return { kind: "useful", id: openUsefulId };
+  return { kind: "hobby", id: openHobbyId, hobbyPage: true };
+}
+
+// Notes how far down the panel was, so coming back to this page starts there.
+function rememberPanelScroll() {
+  const entry = window.history.state;
+  if (panelBackPending || !entry?.panel || !panelIsOpen()) return;
+  window.history.replaceState({ ...entry, top: document.getElementById("drawer-body").scrollTop }, "");
+}
+
+// Gives a newly opened page its history entry, or says what is on the one it has.
+function notePanelStep(push, wasOpen, page) {
+  if (panelBackPending) return;
+  const entry = window.history.state;
+  const inside = Boolean(wasOpen && entry?.panel);
+  const moved = entry?.kind !== page.kind || entry?.id !== page.id;
+  if (push && (inside ? moved : !entry?.panel)) {
+    window.history.pushState({
+      panel: true, view: activeView, ...page,
+      depth: (entry?.panel ? entry.depth : 0) + 1,
+      hops: inside ? entry.hops + 1 : 0,
+      from: inside ? panelName(entry.kind, entry.id) : "",
+    }, "");
+    return;
+  }
+  // A shared link or a reload has no step to add.
+  window.history.replaceState(entry?.panel
+    ? { ...entry, ...page }
+    : { panel: true, view: activeView, ...page, depth: 0, hops: 0, from: "" }, "");
+}
+
+function updatePanelBack() {
+  const entry = window.history.state;
+  const back = Boolean(entry?.panel && entry.hops > 0);
+  document.getElementById("drawer-back-row").classList.toggle("hidden", !back);
+  if (back) document.getElementById("drawer-back").textContent = entry.from ? `← Back to ${entry.from}` : "← Back";
+}
+
+// Notes where the page was, then starts a new step for the section being opened.
+function startViewStep(view) {
+  if (panelBackPending) {
+    pendingView = view;
+  } else {
+    const entry = window.history.state;
+    if (panelIsOpen()) rememberPanelScroll();
+    else window.history.replaceState({ ...entry, view: activeView, y: window.scrollY, q: homeQuery }, "");
+    window.history.pushState({ view }, "");
+  }
+  if (panelIsOpen()) hideDrawer();
+}
+
+// The address of a For fun step holds its filters.
+function restoreFiltersFromUrl(view) {
+  if (view !== "explore" || window.location.protocol === "file:") return false;
+  const next = applyUrlToFilters(createDefaultFilters());
+  if (JSON.stringify(next) === JSON.stringify(filters)) return false;
+  filters = next;
+  exploreLimit = EXPLORE_PAGE_SIZE;
+  return true;
+}
+
+// Back or forward landed on a section or on a page in the side panel.
+function showHistoryStep(entry) {
+  const view = entry?.view || readUrlContext().view;
+  // Read the address before closing the panel writes over it.
+  const refiltered = restoreFiltersFromUrl(view);
+  if (!entry?.panel && panelIsOpen()) hideDrawer();
+  document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
+  if (view !== activeView) {
+    if (panelIsOpen()) hideDrawer();
+    switchView(view, { fromHistory: true, query: (view === "home" && entry?.q) || "" });
+    if (!entry?.panel) window.scrollTo({ top: entry?.y || 0, behavior: "instant" });
+  } else if (refiltered) {
+    renderAll();
+  }
+  if (!entry?.panel) return;
+  if (entry.kind === "interest") openInterestDrawer(entry.id, { push: false });
+  else if (entry.kind === "useful") openUsefulDrawer(entry.id, { push: false });
+  else openDrawer(entry.id, { push: false, hobbyPage: entry.hobbyPage });
+  document.getElementById("drawer-body").scrollTop = entry.top || 0;
+}
+
+function showDrawer(push, page) {
   const drawer = document.getElementById("detail-drawer");
   const wasOpen = drawer.classList.contains("open");
   if (!wasOpen) {
     drawerOpener = document.activeElement;
     drawerOpenerKey = captureFocus();
-    if (push && !panelBackPending && !window.history.state?.panel) pushPanelEntry();
   }
+  notePanelStep(push, wasOpen, page);
+  updatePanelBack();
   document.getElementById("drawer-backdrop").classList.add("open");
   drawer.classList.add("open");
   const heading = wasOpen && drawer.querySelector(".drawer-header h2");
@@ -767,6 +864,7 @@ function openDrawer(hobbyId, { push = true, hobbyPage = false } = {}) {
   if (!h) return;
   // A Useful-only hobby opens its checklist; its saved notes are a button away from there.
   if (usefulOnly.has(hobbyId) && !hobbyPage) { openUsefulDrawer(hobbyId, { push }); return; }
+  if (push) rememberPanelScroll();
   openInterestId = null;
   openUsefulId = null;
   const moved = openHobbyId !== hobbyId;
@@ -776,7 +874,7 @@ function openDrawer(hobbyId, { push = true, hobbyPage = false } = {}) {
   // Moving on to a related hobby starts at its top.
   if (moved) document.getElementById("drawer-body").scrollTop = 0;
   document.getElementById("detail-drawer").setAttribute("aria-label", `${h.name} details`);
-  showDrawer(push);
+  showDrawer(push, { kind: "hobby", id: hobbyId, hobbyPage });
   syncUrl();
 }
 
@@ -788,6 +886,7 @@ function renderUsefulPage(item) {
 function openUsefulDrawer(id, { push = true } = {}) {
   const item = getUsefulItem(id);
   if (!item) return;
+  if (push) rememberPanelScroll();
   openHobbyId = null;
   openInterestId = null;
   openUsefulId = id;
@@ -795,13 +894,14 @@ function openUsefulDrawer(id, { push = true } = {}) {
   // Moving on to a related skill starts at its top.
   document.getElementById("drawer-body").scrollTop = 0;
   document.getElementById("detail-drawer").setAttribute("aria-label", `${item.name} details`);
-  showDrawer(push);
+  showDrawer(push, { kind: "useful", id });
   syncUrl();
 }
 
 function openInterestDrawer(interestId, { push = true } = {}) {
   const it = getInterestById(interestId);
   if (!it) return;
+  if (push) rememberPanelScroll();
   openHobbyId = null;
   openUsefulId = null;
   openInterestId = interestId;
@@ -809,30 +909,32 @@ function openInterestDrawer(interestId, { push = true } = {}) {
   renderInterestDrawer(it, interestsData, funHobbies(), state);
   document.getElementById("drawer-body").scrollTop = 0;
   document.getElementById("detail-drawer").setAttribute("aria-label", `${it.name} details`);
-  showDrawer(push);
+  showDrawer(push, { kind: "interest", id: interestId });
   syncUrl();
 }
 
 function closeDrawer() {
   hideDrawer();
-  if (window.history.state?.panel && !panelBackPending) {
+  const entry = window.history.state;
+  if (!entry?.panel || panelBackPending) return;
+  if (entry.depth > 0) {
     panelBackPending = true;
-    window.history.back();
+    window.history.go(-entry.depth);
+  } else {
+    window.history.replaceState({ view: activeView }, "");
   }
 }
 
 function onHistoryMove(e) {
   if (panelBackPending) {
-    // Our own back() from closeDrawer; give a panel opened meanwhile its entry again.
+    // Our own go() from closeDrawer; give anything opened meanwhile its entry.
     panelBackPending = false;
-    if (openHobbyId || openInterestId || openUsefulId) pushPanelEntry();
-  } else if (openHobbyId || openInterestId || openUsefulId) {
-    hideDrawer();
-  } else if (e.state?.panel) {
-    const { hobbyId, usefulId, interestId } = readUrlContext();
-    if (hobbyId) openDrawer(hobbyId, { push: false });
-    else if (usefulId) openUsefulDrawer(usefulId, { push: false });
-    else if (interestId) openInterestDrawer(interestId, { push: false });
+    if (pendingView) window.history.pushState({ view: pendingView }, "");
+    else if (panelIsOpen()) { notePanelStep(true, false, openPage()); updatePanelBack(); }
+    else if (e.state?.panel) window.history.replaceState({ view: activeView }, "");
+    pendingView = null;
+  } else {
+    showHistoryStep(e.state);
   }
   syncUrl();
 }
@@ -1814,16 +1916,16 @@ function wireEvents() {
   });
 
   document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-back").addEventListener("click", () => window.history.back());
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
   document.getElementById("detail-drawer").addEventListener("click", (e) => {
     const simBtn = e.target.closest("[data-find-similar]");
     if (simBtn) {
       const targetId = simBtn.dataset.findSimilar;
-      closeDrawer();
       filters = createDefaultFilters();
       filters.similarTo = targetId;
       exploreLimit = EXPLORE_PAGE_SIZE;
-      switchView("explore");
+      switchView("explore", { newStep: true });
       focusActiveFilter();
       return;
     }
@@ -1919,11 +2021,10 @@ function wireEvents() {
     if (relBtn) { openDrawer(relBtn.dataset.openRelated); return; }
     const tagBtn = e.target.closest("[data-filter-tag]");
     if (tagBtn) {
-      closeDrawer();
       filters = createDefaultFilters();
       filters.tag = tagBtn.dataset.filterTag;
       exploreLimit = EXPLORE_PAGE_SIZE;
-      switchView("explore");
+      switchView("explore", { newStep: true });
       focusActiveFilter();
       return;
     }
@@ -2538,6 +2639,7 @@ async function init() {
   applyTheme();
   window.history.scrollRestoration = "manual";
   window.addEventListener("popstate", onHistoryMove);
+  if (!window.history.state) window.history.replaceState({ view: activeView }, "");
   const domainSelect = document.getElementById("filter-domain");
   if (domainSelect) {
     for (const dom of Object.keys(DOMAIN_META)) {

@@ -2574,3 +2574,11 @@ select { max-width: 100%; min-width: 0; }
   .compare-tray-items { display: none; }
   .drawer-header { max-height: 40vh; overflow-y: auto; }
 }
+
+/* ---------- Side panel: back to the page before ---------- */
+.drawer-header { flex-wrap: wrap; }
+/* The button shares the top line with ✕, and the page's own heading starts under them. */
+.drawer-back-row { order: -1; flex: 1 1 0; min-width: 0; }
+.drawer-header:has(.drawer-back-row:not(.hidden)) #drawer-header-content { order: 1; flex-basis: 100%; }
+.drawer-back { max-width: 100%; margin-left: -8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: left; }
+#drawer-header-content { flex: 1; min-width: 0; }
