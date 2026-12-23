@@ -134,7 +134,7 @@ function renderUsefulTile(item, state, line = item.tagline) {
     <button type="button" class="useful-tile ${done && done === total ? "is-done" : ""}" data-open-useful="${escapeHtml(item.id)}">
       ${renderHobbyIconTile(item.hobby || item, "icon-tile-sm")}
       <span class="useful-tile-text">
-        <span class="useful-tile-head"><span class="useful-tile-name">${escapeHtml(item.name)}</span>${renderUsefulCount(done, total)}</span>
+        <span class="useful-tile-head"><span class="useful-tile-name">${escapeHtml(item.name)}${(state.shortlisted || []).includes(item.id) ? `<span class="useful-tile-saved" aria-hidden="true">★</span><span class="sr-only">, saved</span>` : ""}</span>${renderUsefulCount(done, total)}</span>
         <span class="useful-tile-line">${escapeHtml(line)}</span>
         ${done ? renderUsefulBar(done, total) : ""}
       </span>

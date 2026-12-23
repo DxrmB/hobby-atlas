@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 import { createDefaultState, sanitizeState, isBackup, UndoStack } from "../js/state.js";
-import { getUsefulItems, setUsefulTick, renderUsefulDrawer } from "../js/views/useful.js";
+import { getUsefulItems, setUsefulTick, renderUsefulDrawer, renderUsefulView } from "../js/views/useful.js";
 import { renderBenchView } from "../js/views/bench.js";
 import { getHomeCarryOn, homeSkillPool, renderHomeView } from "../js/views/home.js";
 
@@ -182,4 +182,16 @@ test("single-key shortcuts can be switched off, and the choice survives a backup
   assert.equal(createDefaultState().singleKeys, true);
   assert.equal(sanitizeState({}).singleKeys, true);
   assert.equal(sanitizeState({ singleKeys: false }).singleKeys, false);
+});
+
+test("saved skills carry a star in the Useful list", () => {
+  const state = createDefaultState();
+  const draw = () => {
+    const list = { innerHTML: "" };
+    renderUsefulView({ innerHTML: "", querySelector: () => list }, usefulItems, state, skill(ENTRY).name);
+    return list.innerHTML;
+  };
+  assert.ok(!draw().includes("useful-tile-saved"));
+  state.shortlisted = [ENTRY];
+  assert.ok(draw().includes("useful-tile-saved") && draw().includes(", saved</span>"));
 });

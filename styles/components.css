@@ -2116,6 +2116,7 @@ label.shortcut-row { cursor: pointer; }
 .useful-tile:hover { border-color: var(--accent-border); background: var(--surface-2); }
 .useful-tile-text { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
 .useful-tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.useful-tile-saved { margin-left: 6px; color: var(--star); }
 .useful-tile-name { font-size: 0.9rem; font-weight: 600; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
 .useful-tile-line {
   display: -webkit-box;
