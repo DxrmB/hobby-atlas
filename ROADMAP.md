@@ -289,7 +289,8 @@ Charlie asked to keep making everything better while away. Claude subagents, mer
 - **First-visit walkthrough**: Back and Forward move through the app, one **Save** replaces Shortlist, Follow, Curious and Queue, plainer button names, saved topics show on My Bench and Home. Then: **Save** on skill pages, one row per thing on My Bench, clearer “tried it before” and “did it today” buttons, visible input borders, dark-mode checkboxes, and a switch for the single-key shortcuts.
 - **Checks**: a bug hunt (two tabs overwriting each other, undo after import, long quiz links) and an accessibility pass (keyboard, screen-reader names, contrast, targets, large text).
 - **Data**: about 525 fixes to hobby facts, safety warnings, jargon and quiz tags; shopping lists got missing safety kit and 11 starting costs rose to match; guide links repaired on 26 hobbies.
+- **Safety**: the practical steps in Useful checked against official or recognised sources; 30 lines and two hobby notes corrected (rice times, starting fluid, stoves in tents, gas smell, mower refuelling and more). Some rest only on search summaries.
 - **Prices**: starter prices for 30 hobbies updated from Irish and EU shops (instruments, respirators, heat press and more).
 
 **Not checked**
-- Most shopping prices (only 30 hobbies’ were looked up) and much hobby technique wording against outside sources.
+- Most shopping prices (only 30 hobbies’ were looked up) and much For fun technique wording against outside sources.
