@@ -167,6 +167,7 @@ test("views render cleanly and escape untrusted content", () => {
   const state = {
     ...createDefaultState(),
     shortlisted: [hobbies[0].id, hobbies[1].id],
+    active: [hobbies[3].id],
     tried: [hobbies[2].id],
     compare: [hobbies[0].id, hobbies[1].id],
     savedPresets: [{ id: "sp-1", label: "My <Preset>", patch: { cost: "free" } }],
@@ -1727,7 +1728,7 @@ test("exact budget: filtering, fee option, URL sync, pills, cost labels, and sto
     syncFiltersToUrl(filters);
     assert.equal(url, "/?budget=40&nofees=1");
     syncFiltersToUrl(createDefaultFilters());
-    assert.equal(url, "/");
+    assert.equal(url, "/?view=explore");
     window.location.search = "?budget=junk";
     assert.equal(applyUrlToFilters(createDefaultFilters()).budget, "");
   } finally {

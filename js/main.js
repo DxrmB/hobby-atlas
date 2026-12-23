@@ -11,6 +11,7 @@ import {
 import {
   createDefaultState, createDefaultFilters, sanitizeState, sanitizeQuiz, loadState,
   saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
+  MAX_SHARED_HOBBIES,
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, prepareSearch, suggestFilterDrops } from "./engine.js";
 import {
@@ -22,6 +23,7 @@ import {
   cleanMiniAnswers, encodeQuizShare, decodeQuizShare,
 } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
+import { renderHomeView, chooseHomeIdeas } from "./views/home.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
   renderInterestsView, renderInterestDrawer, getInterestState, countKnown,
@@ -76,6 +78,14 @@ let dialogReturnKey = null;
 let panelBackPending = false;
 let nearbyCache = new Map();
 let nearbyState = null;
+// Home: how much time was picked, how often "others" was asked for, and what is showing.
+let homeTime = "any";
+let homeOffset = 0;
+let homeKept = null;
+let dataReady = false;
+let interestsFailed = false;
+// Hobby ids from a friend's "?list=" link while it is being looked at, else null.
+let sharedIds = initialUrlCtx.sharedIds.length ? initialUrlCtx.sharedIds : null;
 const undoStack = new UndoStack();
 
 function allHobbies() { return [...state.custom, ...baseHobbies]; }
@@ -84,7 +94,9 @@ function funHobbies() { return allHobbies().filter((h) => !usefulOnly.has(h.id))
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
 function usefulItems() { return getUsefulItems(allHobbies(), usefulData); }
 function getUsefulItem(id) { return usefulItems().find((it) => it.id === id) || null; }
-function syncUrl() { syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId, usefulArea, openInterestId, quizUi.shared ? quizUi.code : null); }
+function syncUrl() {
+  syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId, usefulArea, openInterestId, quizUi.shared ? quizUi.code : null, sharedIds || []);
+}
 function usefulView() { return { areas: usefulData.areas, area: usefulArea, allStarted: usefulAllStarted }; }
 
 // Whether the hobby page holds anything of the user's own for this hobby.
@@ -521,6 +533,91 @@ function focusActiveFilter() {
   document.querySelector("#active-filters-bar [data-clear-filter]")?.focus({ preventScroll: true });
 }
 
+// The button that was pressed is hidden now, so start the new view at its heading.
+function focusViewHeading() {
+  const heading = document.querySelector(`[data-view-panel="${activeView}"] h1`);
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+}
+
+// A button inside a page that leads to another view.
+function openView(view) {
+  if (view === "useful") usefulArea = "";
+  if (view === "quiz" && state.quiz) {
+    quizDraft = getQuizDraft(state);
+    quizUi = { phase: "results", stepIndex: 0 };
+  }
+  switchView(view);
+  if (view === "quiz") focusQuizHeading();
+  else focusViewHeading();
+}
+
+function openQueue() {
+  interestFilters = { ...createInterestFilters(), layout: interestFilters.layout, sort: interestFilters.sort, status: "queue" };
+  openView("interests");
+}
+
+function showActivePanel() {
+  document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
+  document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
+  syncNavCurrent();
+}
+
+// Home draws what it can at once; hobbies and topics fill in as they arrive.
+function renderHome() {
+  const items = dataReady ? usefulItems() : [];
+  const ideas = dataReady ? chooseHomeIdeas({
+    hobbies: funHobbies(), usefulItems: items, interests: interestsData, state,
+    day: todayIso(), time: homeTime, offset: homeOffset, kept: homeKept,
+  }) : null;
+  if (ideas) homeKept = ideas.kept;
+  renderHomeView(document.getElementById("home-root"), {
+    state, hobbies: dataReady ? allHobbies() : [], usefulItems: items, interests: interestsData, time: homeTime, ideas,
+    loading: { data: !dataReady, interests: !interestsData && !interestsFailed },
+  });
+}
+
+function announceHomeIdeas() {
+  const names = [...document.querySelectorAll("#home-root .home-idea h3")].map((el) => el.textContent);
+  document.getElementById("home-announce").textContent = names.length ? `Now showing ${names.join(", ")}` : "Nothing fits that just now";
+}
+
+// The hobbies a friend's link names that this version of the app has.
+function sharedHobbies() {
+  const byId = new Map(baseHobbies.map((h) => [h.id, h]));
+  return (sharedIds || []).map((id) => byId.get(id)).filter(Boolean);
+}
+
+function addFromSharedList(ids) {
+  const wanted = sharedHobbies().filter((h) => ids.includes(h.id) && !state.shortlisted.includes(h.id));
+  if (!wanted.length) return;
+  const what = wanted.length === 1 ? `"${wanted[0].name}"` : `${wanted.length} hobbies`;
+  const adding = new Set(wanted.map((h) => h.id));
+  mutateState(`Add ${what} from a shared list`, (s) => {
+    for (const id of adding) if (!s.shortlisted.includes(id)) s.shortlisted.push(id);
+    s.dismissed = s.dismissed.filter((id) => !adding.has(id));
+  }, { toast: `Added ${what} to your shortlist` });
+  // The last Add button is gone once everything is saved.
+  if (document.activeElement === document.body) document.querySelector("#bench-root [data-list-close]")?.focus({ preventScroll: true });
+}
+
+async function shareMyList() {
+  // Your own custom entries stay here: the other person would not have them.
+  const byId = new Map(baseHobbies.map((h) => [h.id, h]));
+  const all = state.shortlisted.filter((id) => byId.has(id));
+  const ids = all.slice(0, MAX_SHARED_HOBBIES);
+  if (!ids.length) return;
+  const names = ids.map((id) => byId.get(id).name).join(", ");
+  const url = window.location.protocol.startsWith("http")
+    ? `${window.location.origin}${window.location.pathname}?list=${ids.join(",")}`
+    : "";
+  const result = await shareLink({ title: "My hobby shortlist · Otium", text: url ? `Hobbies I might try: ${names}` : names, url });
+  const short = all.length > ids.length ? ` (the first ${ids.length})` : "";
+  if (result === "copied") showToast(url ? `Link to your list copied${short}` : `List copied${short}`);
+  else if (result === "failed") showToast(url ? `Copy this link: ${url}` : "Could not copy");
+}
+
 function switchView(nextView) {
   activeView = nextView;
   if (openHobbyId || openInterestId || openUsefulId) closeDrawer();
@@ -922,6 +1019,10 @@ async function sharePanel(kind, id) {
 }
 
 function renderAll() {
+  if (!dataReady) {
+    if (activeView === "home") renderHome();
+    return;
+  }
   // A subdomain only means something inside its own domain.
   if (filters.subdomain !== "all" && !SUBDOMAINS[filters.domain]?.includes(filters.subdomain)) filters.subdomain = "all";
   const focusBefore = captureFocus();
@@ -929,7 +1030,6 @@ function renderAll() {
   const catalog = funHobbies();
   if (usefulOnly.has(filters.similarTo)) filters.similarTo = null;
   const intDoc = interestsData;
-  const filtered = filterAndSortHobbies(catalog, state, filters, intDoc);
 
   const elBench = document.getElementById("badge-bench");
   const elDis = document.getElementById("dismissed-count");
@@ -947,7 +1047,11 @@ function renderAll() {
   renderCompareTray();
   refreshCompareModalIfOpen();
 
-  if (activeView === "explore") {
+  if (activeView === "home") {
+    if (!interestsData) ensureInterestsLoaded();
+    renderHome();
+  } else if (activeView === "explore") {
+    const filtered = filterAndSortHobbies(catalog, state, filters, intDoc);
     renderQuizBanner();
     const filterCount = countActiveDrawerFilters(filters);
     const eyebrowEl = document.getElementById("hero-eyebrow");
@@ -1023,7 +1127,9 @@ function renderAll() {
       interests: interestsData?.interests,
     });
   } else if (activeView === "bench") {
-    renderBenchView(document.getElementById("bench-root"), everything, state, benchSessionFilter, intDoc, shoppingData, usefulOnly);
+    renderBenchView(document.getElementById("bench-root"), everything, state, benchSessionFilter, intDoc, shoppingData, usefulOnly, {
+      usefulItems: usefulItems(), shared: sharedIds ? sharedHobbies() : null,
+    });
   } else if (activeView === "useful") {
     renderUsefulView(document.getElementById("useful-root"), usefulItems(), state, usefulQuery, usefulView());
   } else if (activeView === "interests") {
@@ -1053,6 +1159,8 @@ async function loadInterests() {
     interestsData = await res.json();
     renderAll();
   } catch {
+    interestsFailed = true;
+    if (activeView === "home") renderHome();
     const intRoot = document.getElementById("interests-root");
     if (intRoot && activeView === "interests") {
       intRoot.innerHTML = `<div class="empty-state">Could not load data/interests.json. Serve this folder via a local HTTP server.</div>`;
@@ -1208,6 +1316,7 @@ function openIoModal() {
 function getCommandItems(query) {
   const q = query.trim().toLowerCase();
   const commands = [
+    { type: "cmd", id: "view-home", label: "Go to Home", sub: "View" },
     { type: "cmd", id: "view-explore", label: "Go to For fun", sub: "View" },
     { type: "cmd", id: "view-useful", label: "Go to Useful (Checklists)", sub: "View" },
     { type: "cmd", id: "view-interests", label: "Go to Curious (Interests)", sub: "View" },
@@ -1261,6 +1370,7 @@ function executeCommandItem(item) {
   if (item.type === "interest") { openInterestDrawer(item.id); return; }
   if (item.type === "useful") { openUsefulDrawer(item.id); return; }
   switch (item.id) {
+    case "view-home": switchView("home"); break;
     case "view-explore": switchView("explore"); break;
     case "view-quiz": switchView("quiz"); break;
     case "view-bench": switchView("bench"); break;
@@ -1291,8 +1401,6 @@ function saveQuiz() {
 
 function wireEvents() {
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.viewTab)));
-  document.getElementById("brand-home").addEventListener("click", () => switchView("explore"));
-  document.getElementById("brand-home").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchView("explore"); } });
   document.getElementById("cmd-btn").addEventListener("click", () => {
     const dlg = document.getElementById("cmd-modal"), inp = document.getElementById("cmd-input");
     inp.value = ""; cmdSelectedIndex = 0; renderCommandPalette(); dlg.showModal(); inp.focus();
@@ -1723,7 +1831,7 @@ function wireEvents() {
   });
 
   // A middle click opens a pick too.
-  for (const id of ["drawer-body", "interests-root"]) {
+  for (const id of ["drawer-body", "interests-root", "home-root", "bench-root"]) {
     document.getElementById(id).addEventListener("auxclick", (e) => {
       const link = e.button === 1 && e.target.closest("[data-int-pick-link]");
       if (link) notePickOpened(link.dataset.pickUrl);
@@ -1919,7 +2027,60 @@ function wireEvents() {
     if (e.target.id === "bench-session-filter") { benchSessionFilter = e.target.value; renderAll(); }
   });
 
+  document.getElementById("home-root").addEventListener("click", (e) => {
+    const go = e.target.closest("[data-home-go]");
+    if (go) { openView(go.dataset.homeGo); return; }
+    const time = e.target.closest("[data-home-time]");
+    if (time) {
+      homeTime = time.dataset.homeTime;
+      homeOffset = 0;
+      renderAll();
+      announceHomeIdeas();
+      return;
+    }
+    if (e.target.closest("[data-home-shuffle]")) {
+      homeOffset += 1;
+      renderAll();
+      announceHomeIdeas();
+      return;
+    }
+    const pickLink = e.target.closest("[data-int-pick-link]");
+    if (pickLink) { notePickOpened(pickLink.dataset.pickUrl); return; }
+    const hobby = e.target.closest("[data-open-hobby]");
+    if (hobby) { openDrawer(hobby.dataset.openHobby); return; }
+    const skill = e.target.closest("[data-open-useful]");
+    if (skill) { openUsefulDrawer(skill.dataset.openUseful); return; }
+    const topic = e.target.closest("[data-int-open]");
+    if (topic) openInterestDrawer(topic.dataset.intOpen);
+  });
+
   document.getElementById("bench-root").addEventListener("click", (e) => {
+    const go = e.target.closest("[data-bench-go]");
+    if (go) {
+      const to = go.dataset.benchGo;
+      if (to === "picker") openPickerModal("surprise");
+      else if (to === "queue") openQueue();
+      else openView(to);
+      return;
+    }
+    if (e.target.closest("[data-share-list]")) { shareMyList(); return; }
+    const listAdd = e.target.closest("[data-list-add]");
+    if (listAdd) { addFromSharedList([listAdd.dataset.listAdd]); return; }
+    if (e.target.closest("[data-list-add-all]")) { addFromSharedList(sharedIds || []); return; }
+    if (e.target.closest("[data-list-close]")) { sharedIds = null; renderAll(); focusViewHeading(); return; }
+    const pickLink = e.target.closest("[data-int-pick-link]");
+    if (pickLink) { notePickOpened(pickLink.dataset.pickUrl); return; }
+    const pickDone = e.target.closest("[data-int-pick-done]");
+    if (pickDone) {
+      togglePickDone(pickDone.dataset.pickUrl);
+      // With the last one gone, its whole section goes too.
+      if (document.activeElement === document.body) focusViewHeading();
+      return;
+    }
+    const topic = e.target.closest("[data-int-open]");
+    if (topic) { openInterestDrawer(topic.dataset.intOpen); return; }
+    const skill = e.target.closest("[data-open-useful]");
+    if (skill) { openUsefulDrawer(skill.dataset.openUseful); return; }
     const logBtn = e.target.closest("[data-open-log]");
     if (logBtn) { e.stopPropagation(); openLogSessionModal(logBtn.dataset.openLog, 15); return; }
     const editSess = e.target.closest("[data-edit-session]");
@@ -2197,6 +2358,14 @@ function wireEvents() {
   });
 }
 
+// The standalone file carries its data inside it; otherwise it is fetched.
+async function loadData(inlined, url) {
+  if (inlined) return inlined;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
 async function init() {
   applyTheme();
   window.history.scrollRestoration = "manual";
@@ -2209,58 +2378,36 @@ async function init() {
     }
   }
   wireEvents();
-  try {
-    if (Array.isArray(window.__HOBBY_DATA__)) baseHobbies = window.__HOBBY_DATA__;
-    else {
-      const res = await fetch("./data/hobbies.json");
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      baseHobbies = await res.json();
-    }
-  } catch {
+  // Home's doors need no data, so it is on screen before anything has loaded.
+  showActivePanel();
+  if (activeView === "home") renderHome();
+  ensureInterestsLoaded();
+  // Everything else is asked for together. All but the hobbies are optional extras.
+  const optional = (inlined, url) => loadData(inlined, url).catch(() => null);
+  const [hobbies, own, shopping, pairs, useful] = await Promise.all([
+    loadData(window.__HOBBY_DATA__, "./data/hobbies.json").catch(() => null),
+    optional(window.__OWN_ITEMS__, "./data/own_items.json"),
+    optional(window.__SHOPPING_DATA__, "./data/shopping.json"),
+    optional(window.__PAIRS_DATA__, "./data/pairs.json"),
+    optional(window.__USEFUL_DATA__, "./data/useful.json"),
+  ]);
+  if (hobbies) {
+    baseHobbies = hobbies;
+    // Ids this version does not have are dropped from the address too.
+    if (sharedIds) sharedIds = sharedIds.filter((id) => hobbies.some((h) => h.id === id));
+  } else {
     const err = document.getElementById("error-banner");
     err.textContent = "Could not load data/hobbies.json. Serve this folder via a local HTTP server (e.g., python3 -m http.server 8000).";
     err.classList.remove("hidden");
   }
-  try {
-    if (Array.isArray(window.__OWN_ITEMS__)) ownItems = window.__OWN_ITEMS__;
-    else {
-      const res = await fetch("./data/own_items.json");
-      if (res.ok) ownItems = await res.json();
-    }
-  } catch {}
-  if (window.__INTERESTS_DATA__ && Array.isArray(window.__INTERESTS_DATA__.interests)) {
-    interestsData = window.__INTERESTS_DATA__;
-  } else {
-    ensureInterestsLoaded();
-  }
-  if (window.__SHOPPING_DATA__) shoppingData = window.__SHOPPING_DATA__;
-  else {
-    // Optional extra: My Bench without it just has no shopping list.
-    try {
-      const res = await fetch("./data/shopping.json");
-      if (res.ok) shoppingData = await res.json();
-    } catch {}
-  }
-  if (window.__PAIRS_DATA__) pairsData = window.__PAIRS_DATA__;
-  else {
-    // Optional extra: a hobby page without it just has no "Pairs well with" section.
-    try {
-      const res = await fetch("./data/pairs.json");
-      if (res.ok) pairsData = await res.json();
-    } catch {}
-  }
-  try {
-    if (window.__USEFUL_DATA__) usefulData = window.__USEFUL_DATA__;
-    else {
-      const res = await fetch("./data/useful.json");
-      if (res.ok) usefulData = await res.json();
-    }
-  } catch {}
+  if (own) ownItems = own;
+  if (shopping) shoppingData = shopping;
+  if (pairs) pairsData = pairs;
+  if (useful) usefulData = useful;
   usefulOnly = new Set(usefulData.only || []);
   if (!Object.hasOwn(usefulData.areas || {}, usefulArea)) usefulArea = "";
-  document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
-  document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
-  syncNavCurrent();
+  dataReady = true;
+  showActivePanel();
   renderAll();
   // A shared link gets no extra entry, so Back still leaves the site.
   if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });

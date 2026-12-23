@@ -2,7 +2,20 @@ import { LEGACY_DOMAINS, domainOfSubdomain } from "./utils.js";
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
 export const MAX_RECENT_PICKS = 8;
-const VALID_VIEWS = new Set(["explore", "useful", "quiz", "bench", "interests"]);
+const VALID_VIEWS = new Set(["home", "explore", "useful", "quiz", "bench", "interests"]);
+// What a bare address opens: "home" (the Home screen) or "explore" (For fun).
+export const DEFAULT_VIEW = "home";
+// Any of these in an address means it points at something, so it opens what it
+// always did. Other parameters (tracking tags and the like) are ignored.
+const DEEP_LINK_PARAMS = [
+  "view", "hobby", "useful", "interest", "area", "q", "domain", "sub", "setting", "cost", "budget", "nofees", "loc",
+  "weather", "access", "daily", "result", "go", "own", "social", "commitment", "energy", "mentalLoad", "setup",
+  "session", "learningCurve", "skillCeiling", "status", "tag", "similar", "sort", "answers",
+];
+// "Share my list" links: how many hobbies one can carry, and the longest value read.
+export const MAX_SHARED_HOBBIES = 24;
+const MAX_SHARED_PARAM_LEN = 3000;
+const SHARED_ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const VALID_SETUP = new Set(["quick", "prep", "heavy"]);
 const VALID_SESSION = new Set(["flexible", "short", "block", "half-day", "full-day"]);
 const VALID_LEARNING_CURVE = new Set(["easy", "moderate", "steep"]);
@@ -403,6 +416,16 @@ const MERGED_HOBBY_IDS = {
 
 function mapHobbyId(id) {
   return typeof id === "string" && Object.hasOwn(MERGED_HOBBY_IDS, id) ? MERGED_HOBBY_IDS[id] : id;
+}
+
+// The hobby ids in a "?list=" value. It comes from a link anyone can write, so only
+// plain slugs get through; the caller still has to check each one is a real hobby.
+export function parseSharedList(value) {
+  const ids = String(value ?? "").slice(0, MAX_SHARED_PARAM_LEN).split(",")
+    .map((part) => part.trim())
+    .filter((id) => SHARED_ID_RE.test(id) && isSafeKey(id))
+    .map(mapHobbyId);
+  return [...new Set(ids)].slice(0, MAX_SHARED_HOBBIES);
 }
 
 function remapIdArray(arr) {
@@ -925,60 +948,80 @@ export function applyUrlToFilters(filters) {
   return filters;
 }
 
+function viewForUrl(params, sharedIds) {
+  const v = params.get("view");
+  if (VALID_VIEWS.has(v)) return v;
+  if (DEEP_LINK_PARAMS.some((key) => params.has(key))) return "explore";
+  // A friend's shared list is shown on My Bench.
+  return sharedIds.length ? "bench" : DEFAULT_VIEW;
+}
+
 export function readUrlContext() {
   try {
     const params = new URLSearchParams(window.location.search);
-    const v = params.get("view");
+    const sharedIds = parseSharedList(params.get("list"));
     return {
-      view: VALID_VIEWS.has(v) ? v : "explore",
+      view: viewForUrl(params, sharedIds),
       hobbyId: params.get("hobby") || null,
       usefulId: params.get("useful") || null,
       usefulArea: params.get("area") || "",
       interestId: params.get("interest") || null,
       answers: params.get("answers") || null,
+      sharedIds,
     };
   } catch {
-    return { view: "explore", hobbyId: null, usefulId: null, usefulArea: "", interestId: null, answers: null };
+    return { view: DEFAULT_VIEW, hobbyId: null, usefulId: null, usefulArea: "", interestId: null, answers: null, sharedIds: [] };
   }
 }
 
-export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null, usefulArea = "", openInterestId = null, sharedAnswers = null) {
+function setFilterParams(params, filters) {
+  if (filters.query) params.set("q", filters.query);
+  if (filters.domain !== "all") params.set("domain", filters.domain);
+  if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);
+  if (filters.setting !== "all") params.set("setting", filters.setting);
+  if (filters.cost !== "all") params.set("cost", filters.cost);
+  if (filters.budget) params.set("budget", filters.budget);
+  if (filters.noMonthly) params.set("nofees", "1");
+  if (filters.location && filters.location !== "all") params.set("loc", filters.location);
+  if (filters.weather && filters.weather !== "all") params.set("weather", filters.weather);
+  if (filters.access && filters.access !== "all") params.set("access", filters.access);
+  if (filters.dailyLife) params.set("daily", "1");
+  if (filters.yields && filters.yields !== "all") params.set("result", filters.yields);
+  if (filters.onTheGo) params.set("go", "1");
+  if (filters.owned) params.set("own", "1");
+  if (filters.social !== "all") params.set("social", filters.social);
+  if (filters.commitment !== "all") params.set("commitment", filters.commitment);
+  if (filters.energy !== "all") params.set("energy", filters.energy);
+  if (filters.mentalLoad && filters.mentalLoad !== "all") params.set("mentalLoad", filters.mentalLoad);
+  if (filters.setup && filters.setup !== "all") params.set("setup", filters.setup);
+  if (filters.session && filters.session !== "all") params.set("session", filters.session);
+  if (filters.learningCurve && filters.learningCurve !== "all") params.set("learningCurve", filters.learningCurve);
+  if (filters.skillCeiling && filters.skillCeiling !== "all") params.set("skillCeiling", filters.skillCeiling);
+  if (filters.status !== "remaining") params.set("status", filters.status);
+  if (filters.tag) params.set("tag", filters.tag);
+  if (filters.similarTo) params.set("similar", filters.similarTo);
+  if (filters.sort !== "recommended") params.set("sort", filters.sort);
+}
+
+export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null, usefulArea = "", openInterestId = null, sharedAnswers = null, sharedIds = []) {
   try {
     if (window.location.protocol === "file:") return;
     const params = new URLSearchParams();
-    if (activeView && activeView !== "explore") params.set("view", activeView);
+    const home = activeView === "home";
+    const panelOpen = Boolean(openHobbyId || openUsefulId || openInterestId);
+    // Home keeps a clean address: filters belong to For fun and are not written there.
+    if (home ? panelOpen || DEFAULT_VIEW !== "home" : activeView && activeView !== "explore") params.set("view", activeView);
     if (openHobbyId) params.set("hobby", openHobbyId);
     if (openUsefulId) params.set("useful", openUsefulId);
     if (usefulArea && activeView === "useful") params.set("area", usefulArea);
     if (openInterestId) params.set("interest", openInterestId);
     if (sharedAnswers && activeView === "quiz") params.set("answers", sharedAnswers);
-    if (filters.query) params.set("q", filters.query);
-    if (filters.domain !== "all") params.set("domain", filters.domain);
-    if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);
-    if (filters.setting !== "all") params.set("setting", filters.setting);
-    if (filters.cost !== "all") params.set("cost", filters.cost);
-    if (filters.budget) params.set("budget", filters.budget);
-    if (filters.noMonthly) params.set("nofees", "1");
-    if (filters.location && filters.location !== "all") params.set("loc", filters.location);
-    if (filters.weather && filters.weather !== "all") params.set("weather", filters.weather);
-    if (filters.access && filters.access !== "all") params.set("access", filters.access);
-    if (filters.dailyLife) params.set("daily", "1");
-    if (filters.yields && filters.yields !== "all") params.set("result", filters.yields);
-    if (filters.onTheGo) params.set("go", "1");
-    if (filters.owned) params.set("own", "1");
-    if (filters.social !== "all") params.set("social", filters.social);
-    if (filters.commitment !== "all") params.set("commitment", filters.commitment);
-    if (filters.energy !== "all") params.set("energy", filters.energy);
-    if (filters.mentalLoad && filters.mentalLoad !== "all") params.set("mentalLoad", filters.mentalLoad);
-    if (filters.setup && filters.setup !== "all") params.set("setup", filters.setup);
-    if (filters.session && filters.session !== "all") params.set("session", filters.session);
-    if (filters.learningCurve && filters.learningCurve !== "all") params.set("learningCurve", filters.learningCurve);
-    if (filters.skillCeiling && filters.skillCeiling !== "all") params.set("skillCeiling", filters.skillCeiling);
-    if (filters.status !== "remaining") params.set("status", filters.status);
-    if (filters.tag) params.set("tag", filters.tag);
-    if (filters.similarTo) params.set("similar", filters.similarTo);
-    if (filters.sort !== "recommended") params.set("sort", filters.sort);
-    const qs = params.toString();
+    if (!home) setFilterParams(params, filters);
+    if (sharedIds.length && activeView === "bench") params.set("list", sharedIds.join(","));
+    // Plain For fun must not look like a bare address, or a reload would open Home.
+    if (activeView === "explore" && DEFAULT_VIEW !== "explore" && !params.toString()) params.set("view", "explore");
+    // Commas are safe in a query and keep a shared list readable.
+    const qs = params.toString().replaceAll("%2C", ",");
     window.history.replaceState(window.history.state, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
   } catch {}
 }

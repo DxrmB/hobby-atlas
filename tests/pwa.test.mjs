@@ -19,5 +19,5 @@ test("manifest icons are real PNG files of the sizes they claim, cached offline"
     assert.ok(sw.includes(`"${icon.src}"`), `sw.js is missing ${icon.src}`);
   }
   assert.ok(manifest.icons.some((i) => i.purpose === "maskable"), "needs a maskable icon");
-  for (const s of manifest.shortcuts) assert.match(s.url, /^\.\/index\.html(\?view=(quiz|useful|interests))?$/);
+  for (const s of manifest.shortcuts) assert.match(s.url, /^\.\/index\.html(\?view=(quiz|useful|interests|explore))?$/);
 });

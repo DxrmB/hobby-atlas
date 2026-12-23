@@ -239,7 +239,7 @@ test("the URL carries shared answers only on the quiz view", () => {
     syncFiltersToUrl(createDefaultFilters(), "quiz", null, null, "", null, "abc");
     assert.equal(url, "/?view=quiz&answers=abc");
     syncFiltersToUrl(createDefaultFilters(), "explore", null, null, "", null, "abc");
-    assert.equal(url, "/");
+    assert.equal(url, "/?view=explore");
   } finally { globalThis.window = before; }
 });
 

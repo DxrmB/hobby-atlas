@@ -155,7 +155,7 @@ test("the chosen area is kept in the URL on the Useful view only", () => {
     globalThis.window.location.search = "?view=useful&area=money";
     assert.equal(readUrlContext().usefulArea, "money");
     syncFiltersToUrl(createDefaultFilters(), "explore", null, null, "money");
-    assert.equal(url, "/");
+    assert.equal(url, "/?view=explore");
   } finally {
     globalThis.window = prev;
   }

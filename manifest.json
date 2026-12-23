@@ -16,7 +16,7 @@
   ],
   "shortcuts": [
     { "name": "Match Quiz", "url": "./index.html?view=quiz", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "For fun", "url": "./index.html", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "For fun", "url": "./index.html?view=explore", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Useful", "url": "./index.html?view=useful", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Curious", "url": "./index.html?view=interests", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
   ]
