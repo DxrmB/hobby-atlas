@@ -40342,7 +40342,10 @@
     "weather": "all-weather",
     "needsCar": true,
     "needs": null,
-    "yields": []
+    "yields": [],
+    "ageLegal": {
+      "note": "In Ireland you need Waterways Ireland's permission to take anything out of the canals and waterways it runs, and using a detection device to search for archaeological objects needs a licence. If you find something that may be archaeological, report it to the National Museum of Ireland within 96 hours; for a weapon or ammunition, leave it alone and ring the Gardaí."
+    }
   },
   {
     "id": "manga-collecting",
@@ -43118,7 +43121,8 @@
       ],
       "starter": [
         "Entry belt-drive turntable (factory-preset models like the Audio-Technica AT-LP60X, or a used turntable with an adjustable counterweight)",
-        "Powered speakers (used is fine)", "Carbon-fiber brush and stylus cleaner",
+        "Powered speakers (used is fine)",
+        "Carbon-fiber brush and stylus cleaner",
         "3–5 favorite albums stored vertically"
       ],
       "upgrade": [
@@ -65943,7 +65947,7 @@
       "water",
       "safety"
     ],
-    "summary": "Head onto safely frozen northern lakes with a short stubby jigging rod, hand auger, and warm insulated boots to target perch, walleye, and trout. CRITICAL SAFETY: never go alone, carry neck-worn ice picks/claws, verify at least 10cm (4 in) of clear solid blue ice with local reports, avoid moving currents/springs/docks, and dress for windchill.",
+    "summary": "Head onto safely frozen northern lakes with a short stubby jigging rod, hand auger, and warm insulated boots to target perch, walleye, and trout. CRITICAL SAFETY: never go alone, carry neck-worn ice picks/claws, verify at least 10cm (4 in) of clear solid blue ice with local reports, avoid moving currents/springs/docks, and dress for windchill. Irish lakes and canals are not safe to walk on when frozen: do this only somewhere with reliable winter ice.",
     "firstTenMinutes": [
       "Check official regional ice-thickness advisories and fishing licenses before packing anything.",
       "Review the buddy rule + self-rescue ice-pick drill (turn back toward the thicker ice you came from).",
@@ -67818,7 +67822,10 @@
     "needs": null,
     "yields": [
       "skill"
-    ]
+    ],
+    "ageLegal": {
+      "note": "In Ireland, driving or camping on tracks and forest land needs the owner's permission. Coillte bans off-road vehicles in its forests and allows camping only in a few listed places."
+    }
   },
   {
     "id": "peak-bagging",
