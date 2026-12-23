@@ -14,6 +14,8 @@
   --surface-hover: #eae0cc;
   --border: #e1d4be;
   --border-strong: #c8b698;
+  /* Edges of boxes you type or pick in: 3:1 or more against every surface (WCAG 1.4.11). */
+  --border-input: #8f7d66;
 
   --text: #1e1612;
   --text-secondary: #4a3c33;
@@ -104,6 +106,7 @@
   --surface-hover: #352d26;
   --border: #362d26;
   --border-strong: #4e4137;
+  --border-input: #8a7766;
 
   --text: #f5efe6;
   --text-secondary: #d6cab8;

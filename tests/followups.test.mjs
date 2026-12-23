@@ -138,3 +138,36 @@ test("the undated tick and the dated note are labelled so they cannot be mixed u
   assert.deepEqual([saved.tried, saved.ratings, saved.sessions.length], [["lichess"], { lichess: 4 }, 1]);
   assert.match(bench(saved), />I did it today</);
 });
+
+test("boxes you type or pick in have edges of 3:1 or more in both themes", () => {
+  const css = (name) => fs.readFileSync(new URL(`../styles/${name}.css`, import.meta.url), "utf8");
+  const tokens = css("tokens");
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const themes = { light: tokens.slice(0, tokens.indexOf('[data-theme="dark"]')), dark: tokens.slice(tokens.indexOf('[data-theme="dark"]')) };
+  for (const [theme, block] of Object.entries(themes)) {
+    const value = (name) => new RegExp(`--${name}: (#[0-9a-f]{6});`).exec(block)[1];
+    for (const surface of ["bg", "bg-elevated", "surface", "surface-2", "surface-hover"]) {
+      const ratio = contrast(value("border-input"), value(surface));
+      assert.ok(ratio >= 3, `${theme} --${surface}: ${ratio.toFixed(2)}`);
+    }
+  }
+  // No text box or list may go back to one of the faint borders.
+  const field = /(^|[\s,>+~])(input|select|textarea)\b|\.cmd-input/;
+  let checked = 0;
+  for (const name of ["components", "layout"]) {
+    for (const [, selector, body] of css(name).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!field.test(selector.trim())) continue;
+      checked += 1;
+      assert.doesNotMatch(body, /border[^;:]*:[^;]*var\(--(border|border-strong|accent-border)\)/, selector.trim());
+    }
+  }
+  assert.ok(checked > 5);
+});
