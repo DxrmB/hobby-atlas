@@ -2040,7 +2040,69 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
   .bench-row .hairline-meta { max-width: 110px; white-space: normal; text-align: right; }
 }
 
-/* Useful section */
+/* Useful section: area chips, "Carry on", grouped skill tiles and the side panel. */
+.useful-wrap { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
+.useful-chips { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
+.useful-list { display: flex; flex-direction: column; gap: 24px; }
+.useful-block { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.useful-block .hairline-group-head { min-height: 34px; flex-wrap: wrap; }
+.useful-head-note { font-size: 0.72rem; color: var(--muted); }
+.useful-head-action { margin-left: auto; }
+.useful-hint { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.useful-grid,
+.useful-carry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.useful-carry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.useful-tile,
+.useful-carry-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.useful-tile { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; text-align: left; cursor: pointer; }
+.useful-tile:hover { border-color: var(--accent-border); background: var(--surface-2); }
+.useful-tile-text { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.useful-tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.useful-tile-name { font-size: 0.9rem; font-weight: 600; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+.useful-tile-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.useful-count { flex-shrink: 0; font-size: 0.72rem; color: var(--muted); }
+.useful-count.is-done { font-weight: 600; color: var(--ok); }
+.useful-bar { display: block; height: 4px; margin-top: 3px; border-radius: var(--radius-pill); background: var(--border); overflow: hidden; }
+.useful-bar > span { display: block; height: 100%; background: var(--accent); }
+.useful-bar-lg { height: 6px; margin-top: 0; }
+.useful-bar.is-done > span,
+.useful-tile.is-done .useful-bar > span { background: var(--ok); }
+.useful-carry-card { display: flex; flex-direction: column; gap: 8px; padding: 11px 12px; border-color: var(--accent-border); }
+.useful-carry-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; border: none; background: none; text-align: left; cursor: pointer; }
+.useful-carry-head .useful-count { margin-left: auto; }
+.useful-carry-head:hover .useful-tile-name { color: var(--accent); }
+.useful-carry-card .useful-bar { margin-top: 0; }
+.useful-carry-next { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; font-size: 0.85rem; line-height: 1.45; cursor: pointer; }
+.useful-carry-next input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.useful-next { font-weight: 700; color: var(--accent); }
+.useful-alldone { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; border-radius: var(--radius-md); background: var(--ok-soft); color: var(--ok); font-size: 0.86rem; font-weight: 600; }
+@media (max-width: 1080px) {
+  .useful-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .useful-carry-grid { grid-template-columns: minmax(0, 1fr); }
+  /* One swipeable row, bleeding to the screen edges so it is clear there is more. */
+  .useful-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -12px; padding-inline: 12px; scrollbar-width: none; }
+  .useful-chips::-webkit-scrollbar { display: none; }
+  .useful-chips .chip { flex-shrink: 0; min-height: 36px; }
+}
+@media (max-width: 600px) {
+  .useful-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
 .useful-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.52rem; line-height: 1.15; }
 .useful-tagline { margin: 4px 0 0; color: var(--text-secondary); font-size: 0.88rem; }
 .useful-summary { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }

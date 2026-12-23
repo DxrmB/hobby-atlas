@@ -163,6 +163,7 @@ const FOCUS_ATTRS = [
   "data-int-kind", "data-int-another", "data-int-pick-link", "data-int-pick-done",
   "data-int-queue-open", "data-int-queue-back", "data-int-queue-later",
   "data-open-useful", "data-open-hobby-page", "data-own-item", "data-quiz-show-results", "data-quiz-retake", "data-quiz-compare-top", "data-quiz-reset-feedback",
+  "data-useful-area", "data-carry-tick", "data-useful-carry-more",
 ];
 // Extra attributes that tell apart controls sharing the attribute above.
 const FOCUS_QUALIFIERS = ["data-val", "data-int-id", "data-pick-url", "data-hobby-id", "data-nearby-target"];

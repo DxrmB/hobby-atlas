@@ -26,6 +26,7 @@ import {
 } from "./views/interests.js";
 import {
   getUsefulItems, getUsefulProgress, searchUsefulItems, renderUsefulView, renderUsefulResults, renderUsefulDrawer,
+  setUsefulTick,
 } from "./views/useful.js";
 
 let baseHobbies = [];
@@ -36,6 +37,8 @@ let shoppingData = null;
 let usefulData = { only: [], checklists: {}, entries: [] };
 let usefulOnly = new Set();
 let usefulQuery = "";
+let usefulArea = "";
+let usefulAllStarted = false;
 let openUsefulId = null;
 let interestsLoading = false;
 let interestFilters = createInterestFilters();
@@ -48,6 +51,7 @@ let state = loadState();
 let filters = applyUrlToFilters(createDefaultFilters());
 const initialUrlCtx = readUrlContext();
 let activeView = initialUrlCtx.view;
+usefulArea = initialUrlCtx.usefulArea;
 let openHobbyId = null;
 let exploreLimit = EXPLORE_PAGE_SIZE;
 let pickerMode = "surprise";
@@ -69,12 +73,14 @@ function funHobbies() { return allHobbies().filter((h) => !usefulOnly.has(h.id))
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
 function usefulItems() { return getUsefulItems(allHobbies(), usefulData); }
 function getUsefulItem(id) { return usefulItems().find((it) => it.id === id) || null; }
-function syncUrl() { syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId); }
+function syncUrl() { syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId, usefulArea); }
+function usefulView() { return { areas: usefulData.areas, area: usefulArea, allStarted: usefulAllStarted }; }
 
 // Whether the hobby page holds anything of the user's own for this hobby.
+// The note is left out: the Useful page shows it too.
 function hasSavedData(id) {
   return ["active", "shortlisted", "tried", "dismissed", "compare"].some((key) => (state[key] || []).includes(id))
-    || Boolean(state.notes[id] || state.ratings[id])
+    || Boolean(state.ratings[id])
     || state.sessions.some((s) => s.hobbyId === id);
 }
 function getInterestById(id) { return interestsData?.interests?.find((it) => it.id === id) || null; }
@@ -524,8 +530,8 @@ function openDrawer(hobbyId, { push = true, hobbyPage = false } = {}) {
 }
 
 function renderUsefulPage(item) {
-  const hobbyLabel = !usefulOnly.has(item.id) ? "Hobby page" : hasSavedData(item.id) ? "My notes & sessions" : "";
-  renderUsefulDrawer(item, state, hobbyLabel);
+  const hobbyLabel = !usefulOnly.has(item.id) ? "Hobby page" : hasSavedData(item.id) ? "My sessions & rating" : "";
+  renderUsefulDrawer(item, state, hobbyLabel, { items: usefulItems(), areas: usefulData.areas });
 }
 
 function openUsefulDrawer(id, { push = true } = {}) {
@@ -535,6 +541,8 @@ function openUsefulDrawer(id, { push = true } = {}) {
   openInterestId = null;
   openUsefulId = id;
   renderUsefulPage(item);
+  // Moving on to a related skill starts at its top.
+  document.getElementById("drawer-body").scrollTop = 0;
   document.getElementById("detail-drawer").setAttribute("aria-label", `${item.name} details`);
   showDrawer(push);
   syncUrl();
@@ -584,7 +592,10 @@ function hideDrawer() {
   document.getElementById("drawer-backdrop").classList.remove("open");
   document.getElementById("detail-drawer").classList.remove("open");
   if (drawerOpener?.isConnected && drawerOpener !== document.body) drawerOpener.focus({ preventScroll: true });
-  else restoreFocusKey(drawerOpenerKey);
+  else if (!restoreFocusKey(drawerOpenerKey) && drawerOpener?.dataset?.openUseful) {
+    // A tick can move the skill from the starters to "Carry on".
+    document.querySelector(`#useful-root [data-open-useful="${drawerOpener.dataset.openUseful}"]`)?.focus({ preventScroll: true });
+  }
   drawerOpener = null;
   drawerOpenerKey = null;
   // Dismissing the suggested topic removes what opened it; stay near the chooser.
@@ -884,7 +895,7 @@ function renderAll() {
   } else if (activeView === "bench") {
     renderBenchView(document.getElementById("bench-root"), everything, state, benchSessionFilter, intDoc, shoppingData, usefulOnly);
   } else if (activeView === "useful") {
-    renderUsefulView(document.getElementById("useful-root"), usefulItems(), state, usefulQuery);
+    renderUsefulView(document.getElementById("useful-root"), usefulItems(), state, usefulQuery, usefulView());
   } else if (activeView === "interests") {
     const intRoot = document.getElementById("interests-root");
     if (!interestsData) ensureInterestsLoaded();
@@ -1460,10 +1471,7 @@ function wireEvents() {
     const id = openUsefulId;
     const itemId = box.dataset.usefulTick;
     const on = box.checked;
-    keepThroughUndo((s) => {
-      const rest = (s.usefulDone[id] || []).filter((x) => x !== itemId);
-      s.usefulDone[id] = on ? [...rest, itemId] : rest;
-    });
+    keepThroughUndo((s) => setUsefulTick(s, id, itemId, on));
     renderAll();
   });
 
@@ -1471,18 +1479,39 @@ function wireEvents() {
   usefulRoot.addEventListener("input", (e) => {
     if (e.target.id !== "useful-search") return;
     usefulQuery = e.target.value;
-    renderUsefulResults(usefulRoot, usefulItems(), state, usefulQuery);
+    renderUsefulResults(usefulRoot, usefulItems(), state, usefulQuery, usefulView());
   });
   usefulRoot.addEventListener("click", (e) => {
     const row = e.target.closest("[data-open-useful]");
-    if (row) openUsefulDrawer(row.dataset.openUseful);
+    if (row) { openUsefulDrawer(row.dataset.openUseful); return; }
+    if (e.target.closest("[data-useful-carry-more]")) {
+      usefulAllStarted = !usefulAllStarted;
+      renderAll();
+      return;
+    }
+    const areaBtn = e.target.closest("[data-useful-area]");
+    if (!areaBtn) return;
+    usefulArea = areaBtn.dataset.usefulArea;
+    const fromChips = Boolean(areaBtn.closest("#useful-chips"));
+    renderAll();
+    // "Show all" sits down the page and is gone afterwards: go back up to the chips.
+    if (!fromChips) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      usefulRoot.querySelector("#useful-chips .chip.active")?.focus({ preventScroll: true });
+    }
   });
-  usefulRoot.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    const row = e.target.closest("[data-open-useful]");
-    if (!row) return;
-    e.preventDefault();
-    openUsefulDrawer(row.dataset.openUseful);
+  usefulRoot.addEventListener("change", (e) => {
+    const box = e.target.closest("[data-carry-tick]");
+    if (!box) return;
+    const { carryTick: id, tickItem: itemId } = box.dataset;
+    const item = getUsefulItem(id);
+    if (!item) return;
+    const { done, total } = getUsefulProgress(item, state);
+    // The next step takes this box's place, so offer a way back.
+    mutateState(`tick on ${item.name}`, (s) => setUsefulTick(s, id, itemId, true, { bump: false }), {
+      toast: done + 1 === total ? `All of ${item.name} ticked. Nice work.` : `Ticked: ${item.name}`,
+    });
+    if (document.activeElement === document.body) usefulRoot.querySelector("#useful-chips .chip.active")?.focus({ preventScroll: true });
   });
 
   document.getElementById("drawer-body").addEventListener("click", (e) => {
@@ -1548,6 +1577,10 @@ function wireEvents() {
     const text = e.target.value;
     if (e.target.id === "drawer-note-input" && openHobbyId) {
       const id = openHobbyId;
+      keepThroughUndo((s) => { s.notes[id] = text; });
+    }
+    if (e.target.id === "useful-note-input" && openUsefulId) {
+      const id = openUsefulId;
       keepThroughUndo((s) => { s.notes[id] = text; });
     }
     if (e.target.id === "int-note-input" && openInterestId) {
@@ -1631,7 +1664,7 @@ function wireEvents() {
       renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     const miniAll = e.target.closest("[data-mini-all]");
-    if (miniAll) { switchView(miniAll.dataset.miniAll === "useful" ? "useful" : "interests"); return; }
+    if (miniAll) { usefulArea = ""; switchView(miniAll.dataset.miniAll === "useful" ? "useful" : "interests"); return; }
     const miniSkill = e.target.closest("[data-open-useful]");
     if (miniSkill) { openUsefulDrawer(miniSkill.dataset.openUseful); return; }
     const miniTopic = e.target.closest("[data-open-interest]");
@@ -2050,6 +2083,7 @@ async function init() {
     }
   } catch {}
   usefulOnly = new Set(usefulData.only || []);
+  if (!Object.hasOwn(usefulData.areas || {}, usefulArea)) usefulArea = "";
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));
   syncNavCurrent();
