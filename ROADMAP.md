@@ -286,6 +286,7 @@ Charlie asked to keep making everything better while away. Claude subagents, mer
 - **Useful**: areas, carry on, progress and notes; 77 checklist items reworded and three added (stroke and heart attack signs, carrying knives, claiming back tax).
 - **Curious**: one-pick chooser, grouped picks, queue; 43 picks added and 15 dead or hijacked addresses replaced.
 - **Quiz**: plain reasons, near-misses, wildcard, shareable results, fairer ranking (`js/quiz-rank.js`).
+- **First-visit walkthrough**: Back and Forward move through the app, one **Save** replaces Shortlist, Follow, Curious and Queue, plainer button names, saved topics show on My Bench and Home.
 - **Checks**: a bug hunt (two tabs overwriting each other, undo after import, long quiz links) and an accessibility pass (keyboard, screen-reader names, contrast, targets, large text).
 - **Data**: about 525 fixes to hobby facts, safety warnings, jargon and quiz tags; shopping lists got missing safety kit and 11 starting costs rose to match; guide links repaired on 26 hobbies.
 
