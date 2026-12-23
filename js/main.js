@@ -61,6 +61,8 @@ let activeView = initialUrlCtx.view;
 usefulArea = initialUrlCtx.usefulArea;
 let openHobbyId = null;
 let exploreLimit = EXPLORE_PAGE_SIZE;
+// The order For fun is showing, so saving a hobby does not move it.
+let heldOrder = null;
 let pickerMode = "surprise";
 let benchSessionFilter = "all";
 let quizDraft = getQuizDraft(state);
@@ -175,7 +177,7 @@ function performUndo() {
   if (saved) showToast(`Undid: ${prev.label}`);
 }
 
-function toggleListMember(listKey, hobbyId, labelAdd, labelRemove) {
+function toggleListMember(listKey, hobbyId, labelAdd, labelRemove, addToast = null) {
   const h = getHobbyById(hobbyId);
   const name = h ? h.name : hobbyId;
   const exists = state[listKey].includes(hobbyId);
@@ -185,8 +187,15 @@ function toggleListMember(listKey, hobbyId, labelAdd, labelRemove) {
       if (exists) s[listKey] = s[listKey].filter((x) => x !== hobbyId);
       else { s[listKey].push(hobbyId); s.dismissed = s.dismissed.filter((x) => x !== hobbyId); }
     },
-    { toast: `${exists ? labelRemove : labelAdd} "${name}"` }
+    { toast: (!exists && addToast) || `${exists ? labelRemove : labelAdd} "${name}"` }
   );
+}
+
+// The toast says where a saved hobby went.
+function toggleSaved(hobbyId) {
+  const name = getHobbyById(hobbyId)?.name || hobbyId;
+  const saved = state.shortlisted.includes(hobbyId);
+  toggleListMember("shortlisted", hobbyId, "Saved", "Removed from saved:", saved ? null : `Saved "${name}" to My Bench`);
 }
 
 function toggleCompare(hobbyId) {
@@ -213,7 +222,7 @@ function dismissHobby(hobbyId) {
   const name = h ? h.name : hobbyId;
   const already = state.dismissed.includes(hobbyId);
   mutateState(
-    already ? `Restore ${name}` : `Dismiss ${name}`,
+    already ? `Restore ${name}` : `Hide ${name}`,
     (s) => {
       if (already) s.dismissed = s.dismissed.filter((x) => x !== hobbyId);
       else {
@@ -221,14 +230,14 @@ function dismissHobby(hobbyId) {
         s.compare = (s.compare || []).filter((x) => x !== hobbyId);
       }
     },
-    { toast: already ? `Restored "${name}"` : `Dismissed "${name}"` }
+    { toast: already ? `Restored "${name}"` : `Hid "${name}"` }
   );
 }
 
 function toggleActive(hobbyId) {
   const name = getHobbyById(hobbyId)?.name || hobbyId;
   const inActive = (state.active || []).includes(hobbyId);
-  const label = inActive ? `Removed "${name}" from Active` : `Added "${name}" to Active`;
+  const label = inActive ? `No longer doing "${name}"` : `Marked "${name}" as doing`;
   mutateState(
     label,
     (s) => {
@@ -246,14 +255,14 @@ function setInterestStatus(interestId, nextStatus) {
   const it = getInterestById(interestId);
   const name = it ? it.name : interestId;
   const cur = getInterestState(state);
-  const already = cur[nextStatus]?.includes(interestId);
-  const labels = {
-    following: already ? `Unfollowed "${name}"` : `Following "${name}"`,
-    curious: already ? `Removed "${name}" from Curious` : `Marked "${name}" curious`,
-    dismissed: already ? `Restored "${name}"` : `Dismissed "${name}"`,
-  };
+  // "following" is what Save writes; a topic saved the older way counts too.
+  const saving = nextStatus !== "dismissed";
+  const already = saving ? cur.following.includes(interestId) || cur.curious.includes(interestId) : cur.dismissed.includes(interestId);
+  const toast = saving
+    ? (already ? `Removed from saved: "${name}"` : `Saved "${name}" to My Bench`)
+    : (already ? `Restored "${name}"` : `Hid "${name}"`);
   mutateState(
-    already ? `Clear ${nextStatus} on ${name}` : `Mark ${name} ${nextStatus}`,
+    saving ? `${already ? "Unsave" : "Save"} ${name}` : `${already ? "Restore" : "Hide"} ${name}`,
     (s) => {
       if (!s.interests || typeof s.interests !== "object") {
         s.interests = { following: [], curious: [], dismissed: [], notes: {}, savedLinks: [], ratings: {}, custom: [] };
@@ -263,7 +272,7 @@ function setInterestStatus(interestId, nextStatus) {
       s.interests.dismissed = (s.interests.dismissed || []).filter((x) => x !== interestId);
       if (!already) s.interests[nextStatus].push(interestId);
     },
-    { toast: labels[nextStatus] || `Updated "${name}"` }
+    { toast }
   );
 }
 
@@ -678,7 +687,7 @@ function addFromSharedList(ids) {
   mutateState(`Add ${what} from a shared list`, (s) => {
     for (const id of adding) if (!s.shortlisted.includes(id)) s.shortlisted.push(id);
     s.dismissed = s.dismissed.filter((id) => !adding.has(id));
-  }, { toast: `Added ${what} to your shortlist` });
+  }, { toast: `Saved ${what} to My Bench` });
   // The last Add button is gone once everything is saved.
   if (document.activeElement === document.body) document.querySelector("#bench-root [data-list-close]")?.focus({ preventScroll: true });
 }
@@ -693,10 +702,22 @@ async function shareMyList() {
   const url = window.location.protocol.startsWith("http")
     ? `${window.location.origin}${window.location.pathname}?list=${ids.join(",")}`
     : "";
-  const result = await shareLink({ title: "My hobby shortlist · Otium", text: url ? `Hobbies I might try: ${names}` : names, url });
+  const result = await shareLink({ title: "Hobbies I saved · Otium", text: url ? `Hobbies I might try: ${names}` : names, url });
   const short = all.length > ids.length ? ` (the first ${ids.length})` : "";
   if (result === "copied") showToast(url ? `Link to your list copied${short}` : `List copied${short}`);
   else if (result === "failed") showToast(url ? `Copy this link: ${url}` : "Could not copy");
+}
+
+// Saving or marking a hobby changes what "Best first" would pick next. The list on
+// screen keeps its order until the filters change or For fun is opened again.
+function holdOrder(found) {
+  const key = JSON.stringify([filters, state.quiz]);
+  if (heldOrder?.key === key) {
+    const at = (x) => heldOrder.at.get(x.hobby.id) ?? heldOrder.at.size;
+    found.sort((a, b) => at(a) - at(b));
+  }
+  heldOrder = { key, at: new Map(found.map((x, i) => [x.hobby.id, i])) };
+  return found;
 }
 
 // `newStep` gives Back something to undo even when the section stays the same.
@@ -705,6 +726,7 @@ function switchView(nextView, { newStep = false, fromHistory = false, query = ""
   const hadFocus = !focusIsLost();
   if (!fromHistory && (newStep || nextView !== activeView)) startViewStep(nextView);
   else if (panelIsOpen()) closeDrawer();
+  if (!fromHistory) heldOrder = null;
   activeView = nextView;
   // Coming back to Home starts afresh, with its three doors.
   homeQuery = query;
@@ -1123,7 +1145,7 @@ function togglePickDone(url) {
 function toggleQueuedPick({ intSavePick: interestId, pickUrl: url, pickTitle: title, pickFormat }) {
   const format = pickFormat || "article";
   const exists = state.interests.savedLinks.some((l) => l.interestId === interestId && l.url === url);
-  mutateState(exists ? "Remove from queue" : "Save to queue", (s) => {
+  mutateState(exists ? "Remove saved link" : "Save link", (s) => {
     if (exists) {
       s.interests.savedLinks = s.interests.savedLinks.filter((l) => !(l.interestId === interestId && l.url === url));
     } else {
@@ -1137,7 +1159,7 @@ function toggleQueuedPick({ intSavePick: interestId, pickUrl: url, pickTitle: ti
         savedAt: todayIso(),
       });
     }
-  }, { toast: exists ? "Removed from queue" : "Saved to queue" });
+  }, { toast: exists ? "Removed from saved links" : "Saved for later" });
 }
 
 // Opening or closing the queue removes the button that was used.
@@ -1244,7 +1266,7 @@ function renderAll() {
     if (!interestsData) ensureInterestsLoaded();
     renderHome();
   } else if (activeView === "explore") {
-    const filtered = filterAndSortHobbies(catalog, state, filters, intDoc);
+    const filtered = holdOrder(filterAndSortHobbies(catalog, state, filters, intDoc));
     renderQuizBanner();
     const filterCount = countActiveDrawerFilters(filters);
     const eyebrowEl = document.getElementById("hero-eyebrow");
@@ -1376,7 +1398,7 @@ function setLogRating(value) {
 function openLogSessionModal(hobbyId, presetMinutes = 15, existingSession = null) {
   const h = getHobbyById(hobbyId);
   if (!h && !existingSession) return;
-  document.getElementById("log-modal-title").textContent = existingSession ? "Edit Session" : "Log Session";
+  document.getElementById("log-modal-title").textContent = existingSession ? "Edit" : "I did this";
   document.getElementById("log-edit-id").value = existingSession ? existingSession.id : "";
   document.getElementById("log-hobby-id").value = existingSession ? existingSession.hobbyId : h.id;
   document.getElementById("log-hobby-name").textContent = h ? h.name : (existingSession?.hobbyId || "");
@@ -1394,7 +1416,7 @@ function openDismissedModal() {
   const items = allHobbies().filter((h) => state.dismissed.includes(h.id) && (!search || h.name.toLowerCase().includes(search)));
   list.innerHTML = items.length
     ? items.map((h) => `<div class="session-row"><div><strong>${escapeHtml(h.name)}</strong><span style="color:var(--muted);margin-left:6px;font-size:0.78rem">${escapeHtml(h.domain)}</span></div><button class="btn btn-sm" data-restore-id="${escapeHtml(h.id)}" aria-label="Restore ${escapeHtml(h.name)}">Restore</button></div>`).join("")
-    : `<p style="color:var(--muted);margin:8px 0">No dismissed hobbies${search ? " matching search" : ""}.</p>`;
+    : `<p style="color:var(--muted);margin:8px 0">No hidden hobbies${search ? " matching search" : ""}.</p>`;
   const dlg = document.getElementById("dismissed-modal");
   if (!dlg.open) dlg.showModal();
 }
@@ -1443,7 +1465,7 @@ function renderPickerResult() {
     s.recentPicks = [h.id, ...prev.filter((id) => id !== h.id)].slice(0, MAX_RECENT_PICKS);
   });
   const isStarred = state.shortlisted.includes(h.id);
-  const sourceLabel = source === "stack" ? "From your bench" : source === "filtered" ? "Untried · filtered Explore" : "Untried · full catalog";
+  const sourceLabel = source === "stack" ? "One you saved" : "New to you";
   out.innerHTML = `
     <div class="picker-result-head">
       <div class="picker-result-title-row">
@@ -1466,7 +1488,7 @@ function renderPickerResult() {
     </div>
     <div class="pill-group">
       <button type="button" class="btn btn-sm btn-solid" data-picker-open="${escapeHtml(h.id)}">Open Details</button>
-      <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-picker-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "☆ Shortlist"}</button>
+      <button type="button" class="btn btn-sm ${isStarred ? "btn-primary" : ""}" data-picker-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "☆ Save"}</button>
     </div>`;
 }
 
@@ -1476,7 +1498,7 @@ function syncPickerStar() {
   const starred = state.shortlisted.includes(btn.dataset.pickerStar);
   btn.classList.toggle("btn-primary", starred);
   btn.setAttribute("aria-pressed", String(starred));
-  btn.textContent = starred ? "★ Saved" : "☆ Shortlist";
+  btn.textContent = starred ? "★ Saved" : "☆ Save";
 }
 
 function openPickerModal(defaultMode = "surprise") {
@@ -1494,13 +1516,13 @@ function openIoModal() {
     const totalMins = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
     const count = (ids) => (interestsData ? countKnown(interestsData, ids) : ids.length);
     const parts = [
-      `<span><strong class="tabular">${(state.active || []).length}</strong> active</span>`,
-      `<span><strong class="tabular">${state.shortlisted.length}</strong> shortlisted</span>`,
+      `<span><strong class="tabular">${(state.active || []).length}</strong> doing</span>`,
+      `<span><strong class="tabular">${state.shortlisted.length}</strong> saved</span>`,
       `<span><strong class="tabular">${state.tried.length}</strong> tried</span>`,
-      `<span><strong class="tabular">${state.dismissed.length}</strong> dismissed</span>`,
-      `<span><strong class="tabular">${state.sessions.length}</strong> sessions (${totalMins}m)</span>`,
-      `<span><strong class="tabular">${count(is.following)}</strong> following · <strong class="tabular">${count(is.curious)}</strong> curious</span>`,
-      `<span><strong class="tabular">${is.savedLinks.length}</strong> queued</span>`,
+      `<span><strong class="tabular">${state.dismissed.length}</strong> hidden</span>`,
+      `<span><strong class="tabular">${state.sessions.length}</strong> times done (${totalMins}m)</span>`,
+      `<span><strong class="tabular">${count([...new Set([...is.following, ...is.curious])])}</strong> saved topics</span>`,
+      `<span><strong class="tabular">${is.savedLinks.length}</strong> saved links</span>`,
     ];
     sumEl.innerHTML = parts.join("");
   }
@@ -1623,7 +1645,7 @@ function wireEvents() {
     const starBtn = e.target.closest("[data-picker-star]");
     if (starBtn) {
       const hid = starBtn.dataset.pickerStar;
-      toggleListMember("shortlisted", hid, "Shortlisted", "Removed from shortlist");
+      toggleSaved(hid);
     }
   });
   document.getElementById("io-btn").addEventListener("click", openIoModal);
@@ -1829,7 +1851,7 @@ function wireEvents() {
       e.stopPropagation();
       const act = actionBtn.dataset.action;
       if (act === "compare") toggleCompare(id);
-      if (act === "star") toggleListMember("shortlisted", id, "Shortlisted", "Removed from shortlist");
+      if (act === "star") toggleSaved(id);
       if (act === "tried") toggleListMember("tried", id, "Marked tried", "Unmarked tried");
       if (act === "dismiss") dismissHobby(id);
       return;
@@ -1875,7 +1897,7 @@ function wireEvents() {
     const openBtn = e.target.closest("[data-compare-open]");
     if (openBtn) { document.getElementById("compare-modal").close(); openDrawer(openBtn.dataset.compareOpen); return; }
     const starBtn = e.target.closest("[data-compare-star]");
-    if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.compareStar, "Shortlisted", "Removed from shortlist"); }
+    if (starBtn) { toggleSaved(starBtn.dataset.compareStar); }
   });
 
   document.getElementById("compare-modal-clear").addEventListener("click", () => {
@@ -2082,7 +2104,7 @@ function wireEvents() {
     setDrawerFooterMenuOpen(false);
     const act = btn.dataset.drawerAction;
     if (act === "active") toggleActive(openHobbyId);
-    if (act === "star") toggleListMember("shortlisted", openHobbyId, "Shortlisted", "Removed from shortlist");
+    if (act === "star") toggleSaved(openHobbyId);
     if (act === "tried") toggleListMember("tried", openHobbyId, "Marked tried", "Unmarked tried");
     if (act === "compare") toggleCompare(openHobbyId);
     if (act === "dismiss") dismissHobby(openHobbyId);
@@ -2177,7 +2199,7 @@ function wireEvents() {
     }
     if (e.target.closest("[data-quiz-retake]")) { quizDraft = {}; quizUi = { phase: "mood", stepIndex: 0 }; renderAll(); focusQuizHeading(); scrollToTop(); return; }
     const starBtn = e.target.closest("[data-quiz-star]");
-    if (starBtn) { toggleListMember("shortlisted", starBtn.dataset.quizStar, "Shortlisted", "Removed from shortlist"); return; }
+    if (starBtn) { toggleSaved(starBtn.dataset.quizStar); return; }
     const rejReasonBtn = e.target.closest("[data-quiz-reject-reason]");
     if (rejReasonBtn) { rejectQuizHobby(rejReasonBtn.dataset.hobbyId, rejReasonBtn.dataset.quizRejectReason); return; }
     if (e.target.closest("[data-quiz-reject-cancel]")) {
@@ -2323,7 +2345,7 @@ function wireEvents() {
       return;
     }
     const delSess = e.target.closest("[data-delete-session]");
-    if (delSess) { mutateState("Delete session log", (s) => { s.sessions = s.sessions.filter((x) => x.id !== delSess.dataset.deleteSession); }, { toast: "Removed session" }); return; }
+    if (delSess) { mutateState("Delete session", (s) => { s.sessions = s.sessions.filter((x) => x.id !== delSess.dataset.deleteSession); }, { toast: "Removed" }); return; }
     if (e.target.closest("[data-open-picker]")) { openPickerModal("bench"); return; }
     const openH = e.target.closest("[data-open-hobby]");
     if (openH) openDrawer(openH.dataset.openHobby);
@@ -2386,11 +2408,11 @@ function wireEvents() {
         return;
       }
       if (e.target.closest("[data-int-queue-mark-all]")) {
-        mutateState("Mark all queued links done", (s) => { for (const l of s.interests.savedLinks) setInterestFinished(s, l.url, true); }, { toast: "Marked all queued links done" });
+        mutateState("Mark all saved links done", (s) => { for (const l of s.interests.savedLinks) setInterestFinished(s, l.url, true); }, { toast: "Marked all saved links done" });
         return;
       }
       if (e.target.closest("[data-int-queue-clear-done]")) {
-        mutateState("Clear completed queued links", (s) => {
+        mutateState("Clear finished links", (s) => {
           // They stay marked as done in their topic after leaving the queue.
           for (const l of s.interests.savedLinks) if (l.done) setInterestFinished(s, l.url, true);
           s.interests.savedLinks = s.interests.savedLinks.filter((l) => !l.done);
@@ -2401,17 +2423,17 @@ function wireEvents() {
       const doneLinkBtn = e.target.closest("[data-int-link-done]");
       if (doneLinkBtn) {
         const link = state.interests.savedLinks.find((l) => l.id === doneLinkBtn.dataset.intLinkDone);
-        if (link) mutateState("Toggle queued link done", (s) => setInterestFinished(s, link.url, !link.done), { allowUndo: false });
+        if (link) mutateState("Toggle saved link done", (s) => setInterestFinished(s, link.url, !link.done), { allowUndo: false });
         return;
       }
       const remLinkBtn = e.target.closest("[data-int-link-remove]");
       if (remLinkBtn) {
         const lid = remLinkBtn.dataset.intLinkRemove;
-        mutateState("Remove queued link", (s) => {
+        mutateState("Remove saved link", (s) => {
           const gone = s.interests.savedLinks.find((l) => l.id === lid);
           if (gone?.done) setInterestFinished(s, gone.url, true);
           s.interests.savedLinks = s.interests.savedLinks.filter((l) => l.id !== lid);
-        }, { toast: "Removed from queue" });
+        }, { toast: "Removed from saved links" });
         return;
       }
       const statusTab = e.target.closest("[data-int-status-tab]");
@@ -2457,7 +2479,7 @@ function wireEvents() {
         const idx = s.sessions.findIndex((x) => x.id === editId);
         if (idx >= 0) s.sessions[idx] = { ...s.sessions[idx], date, minutes, rating, note };
         if (rating > 0) s.ratings[hobbyId] = rating;
-      }, { toast: "Updated session" });
+      }, { toast: "Updated" });
     } else {
       mutateState(`Log session for ${h ? h.name : hobbyId}`, (s) => {
         s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date, minutes, rating, note });

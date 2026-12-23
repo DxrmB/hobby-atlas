@@ -54,7 +54,7 @@
         <div id="more-menu" class="more-menu hidden" role="menu" aria-label="More actions">
           <button id="cmd-btn" class="more-menu-item" role="menuitem" type="button"><span>Commands</span><kbd>⌘K</kbd></button>
           <button id="location-btn" class="more-menu-item" role="menuitem" type="button"><span>My Location</span><span id="location-menu-label" class="nav-pill">Off</span></button>
-          <button id="dismissed-btn" class="more-menu-item" role="menuitem" type="button"><span>Dismissed</span><span id="dismissed-count" class="nav-pill tabular">0</span></button>
+          <button id="dismissed-btn" class="more-menu-item" role="menuitem" type="button"><span>Hidden</span><span id="dismissed-count" class="nav-pill tabular">0</span></button>
           <div class="more-menu-sep" role="separator"></div>
           <button id="io-btn" class="more-menu-item" role="menuitem" type="button"><span>Backup</span></button>
           <button id="shortcuts-btn" class="more-menu-item" role="menuitem" type="button"><span>Keyboard Shortcuts</span><kbd>?</kbd></button>
@@ -112,7 +112,7 @@
               <h3 class="filter-section-title">What to show</h3>
               <div class="filter-group">
                 <label class="filter-label" for="filter-status">Show</label>
-                <select id="filter-status"><option value="remaining">All but dismissed</option><option value="active">Active (●)</option><option value="shortlisted">Shortlisted (★)</option><option value="tried">Tried (✓)</option><option value="untried">Not tried yet</option></select>
+                <select id="filter-status"><option value="remaining">Everything not hidden</option><option value="active">Doing now (●)</option><option value="shortlisted">Saved (★)</option><option value="tried">Tried (✓)</option><option value="untried">Not tried yet</option></select>
               </div>
               <div class="filter-group">
                 <label class="filter-label" for="filter-domain">Kind</label>
@@ -291,13 +291,13 @@
   </dialog>
 
   <dialog id="log-modal" aria-labelledby="log-modal-heading" class="modal">
-    <div class="modal-head"><h2 id="log-modal-heading"><span id="log-modal-title">Log Session</span> — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
+    <div class="modal-head"><h2 id="log-modal-heading"><span id="log-modal-title">I did this</span> — <span id="log-hobby-name"></span></h2><button class="icon-btn" data-close="log-modal" aria-label="Close">✕</button></div>
     <form id="log-form">
       <input id="log-edit-id" type="hidden" />
       <input id="log-hobby-id" type="hidden" />
       <div class="modal-body">
         <div class="form-grid-2">
-          <label class="field">Duration (minutes)<input id="log-minutes" type="number" min="1" max="600" value="15" required /></label>
+          <label class="field">How long (minutes)<input id="log-minutes" type="number" min="1" max="600" value="15" required /></label>
           <label class="field">Date<input id="log-date" type="date" required /></label>
         </div>
         <div class="field">
@@ -305,15 +305,15 @@
           <div class="rating-row" role="group" aria-labelledby="log-rating-label"><button type="button" class="star-btn" data-log-rate="1" aria-label="Rate 1 star" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="2" aria-label="Rate 2 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="3" aria-label="Rate 3 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="4" aria-label="Rate 4 stars" aria-pressed="false">★</button><button type="button" class="star-btn" data-log-rate="5" aria-label="Rate 5 stars" aria-pressed="false">★</button></div>
           <input id="log-rating" type="hidden" />
         </div>
-        <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="What you tried, score achieved, or whether to repeat..."></textarea></label>
+        <label class="field">Quick Note (optional)<textarea id="log-note" rows="2" placeholder="Anything you want to remember…"></textarea></label>
       </div>
-      <div class="modal-foot"><button type="button" class="btn" data-close="log-modal">Cancel</button><button type="submit" class="btn btn-solid">Save Session</button></div>
+      <div class="modal-foot"><button type="button" class="btn" data-close="log-modal">Cancel</button><button type="submit" class="btn btn-solid">Save</button></div>
     </form>
   </dialog>
 
   <dialog id="dismissed-modal" aria-labelledby="dismissed-modal-heading" class="modal">
-    <div class="modal-head"><h2 id="dismissed-modal-heading">Dismissed Hobbies</h2><button class="icon-btn" data-close="dismissed-modal" aria-label="Close">✕</button></div>
-    <div class="modal-body"><input id="dismissed-search" type="search" aria-label="Filter dismissed hobbies" placeholder="Filter dismissed hobbies..." /><div id="dismissed-list" style="display:flex;flex-direction:column;gap:7px"></div></div>
+    <div class="modal-head"><h2 id="dismissed-modal-heading">Hidden hobbies</h2><button class="icon-btn" data-close="dismissed-modal" aria-label="Close">✕</button></div>
+    <div class="modal-body"><input id="dismissed-search" type="search" aria-label="Search hidden hobbies" placeholder="Search hidden hobbies…" /><div id="dismissed-list" style="display:flex;flex-direction:column;gap:7px"></div></div>
     <div class="modal-foot"><button id="restore-all-btn" class="btn">Restore All</button><button class="btn" data-close="dismissed-modal">Close</button></div>
   </dialog>
 

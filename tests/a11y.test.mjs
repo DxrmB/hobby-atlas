@@ -74,12 +74,12 @@ test("repeated card, list and compare buttons say which hobby they act on", () =
   for (const { hobby } of items) {
     const name = escapeHtml(hobby.name);
     for (const html of [renderCardHtml({ hobby }, state), renderListHtml([{ hobby }], state)]) {
-      for (const label of [`Compare ${name}`, `Shortlist ${name}`, `Mark ${name} tried`, `Dismiss ${name}`]) {
+      for (const label of [`Compare ${name}`, `Save ${name}`, `Mark ${name} tried`, `Hide ${name}`]) {
         assert.ok(html.includes(`aria-label="${label}"`), label);
       }
     }
     assert.ok(box.innerHTML.includes(`aria-label="Open ${name}"`));
-    assert.ok(box.innerHTML.includes(`aria-label="Shortlist ${name}"`));
+    assert.ok(box.innerHTML.includes(`aria-label="Save ${name}"`));
   }
   assert.ok(box.innerHTML.includes('<th scope="row">'));
 });
@@ -95,7 +95,7 @@ test("every quiz screen has a page heading and result buttons name their hobby",
   assert.match(box.innerHTML, /<h1 class="quiz-results-title">/);
   assert.ok(box.innerHTML.includes('<h2 class="sr-only">Your matches</h2>'));
   assert.match(box.innerHTML, /aria-label="Not for me: [^"]+"/);
-  assert.match(box.innerHTML, /aria-label="Shortlist [^"]+"/);
+  assert.match(box.innerHTML, /aria-label="Save [^"]+"/);
 });
 
 test("Useful search says how many skills it found", () => {

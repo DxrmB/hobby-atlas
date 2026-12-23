@@ -150,11 +150,11 @@ test("an empty Bench is one start card; a used one hides empty sections", () => 
   const empty = html((box) => renderBenchView(box, hobbies, createDefaultState(), "all", interests, null, new Set(), { usefulItems }));
   assert.ok(empty.includes("Nothing saved yet"));
   for (const go of ["quiz", "explore"]) assert.ok(empty.includes(`data-bench-go="${go}"`), go);
-  for (const gone of ["Active (", "Shortlisted (", "Tried (", "data-share-list"]) assert.ok(!empty.includes(gone), gone);
+  for (const gone of ["Doing now (", "Saved hobbies (", "Tried (", "data-share-list"]) assert.ok(!empty.includes(gone), gone);
 
   const full = html((box) => renderBenchView(box, hobbies, savedState(), "all", interests, null, new Set(), { usefulItems }));
   assert.ok(!full.includes("Nothing saved yet") && !full.includes("Tried ("));
-  for (const shown of [`Active (<span class="tabular">1</span>)`, "Shortlisted (1)", "data-share-list", `data-open-useful="sewing"`, "A &lt;talk&gt;"]) {
+  for (const shown of [`Doing now (<span class="tabular">1</span>)`, "Saved hobbies (1)", "data-share-list", `data-open-useful="sewing"`, "A &lt;talk&gt;"]) {
     assert.ok(full.includes(shown), shown);
   }
 });
@@ -168,7 +168,7 @@ test("a friend's list is shown, never saved by looking at it", () => {
   assert.equal(JSON.stringify(state), before);
   assert.ok(out.includes(`data-list-add="lichess"`) && out.includes(`data-list-add="crosswords"`));
   assert.ok(!out.includes(`data-list-add="photography"`), "already saved");
-  assert.ok(out.includes("Add all 2 to my shortlist"));
+  assert.ok(out.includes("Save all 2"));
   const none = html((box) => renderBenchView(box, hobbies, state, "all", interests, null, new Set(), { shared: [] }));
   assert.ok(none.includes("That shared list is empty"));
 });

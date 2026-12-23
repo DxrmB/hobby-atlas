@@ -203,9 +203,9 @@ test("views render cleanly and escape untrusted content", () => {
   assert.ok(list.includes("hobby-list-row"));
   const listed = escapeHtml(items[0].hobby.name);
   assert.ok(list.includes(`aria-label="Compare ${listed}"`));
-  assert.ok(list.includes(`aria-label="Shortlist ${listed}"`));
+  assert.ok(list.includes(`aria-label="Save ${listed}"`));
   assert.ok(list.includes(`aria-label="Mark ${listed} tried"`));
-  assert.ok(list.includes(`aria-label="Dismiss ${listed}"`));
+  assert.ok(list.includes(`aria-label="Hide ${listed}"`));
   assert.ok(!list.includes("badge-match"), "list should hide Quiz Match % when no quiz profile exists");
 
   const quizState = { ...state, quiz: { maxCost: "free", settings: ["on-screen", "indoors"], social: "solo" } };
@@ -227,8 +227,8 @@ test("views render cleanly and escape untrusted content", () => {
 
   const benchBox = { innerHTML: "" };
   renderBenchView(benchBox, hobbies, state, "all");
-  assert.ok(benchBox.innerHTML.includes("Active ("));
-  assert.ok(benchBox.innerHTML.includes("Related Suggestions"));
+  assert.ok(benchBox.innerHTML.includes("Doing now ("));
+  assert.ok(benchBox.innerHTML.includes("You might also like"));
   assert.ok(benchBox.innerHTML.includes("data-edit-session"));
   assert.ok(!benchBox.innerHTML.includes("Projects &amp; Milestones"), "streamlined Bench omits Projects CRUD");
   assert.ok(!benchBox.innerHTML.includes("Gear Inventory &amp; Budget"), "streamlined Bench omits Gear Inventory CRUD");
@@ -329,9 +329,9 @@ test("HobbyStack-inspired features: rejections, cost/gear tiers, momentum, saved
   };
   const bBox = { innerHTML: "" };
   renderBenchView(bBox, hobbies, benchState, "all");
-  assert.ok(bBox.innerHTML.includes("Active ("));
+  assert.ok(bBox.innerHTML.includes("Doing now ("));
   assert.ok(bBox.innerHTML.includes("12-Week Activity"));
-  assert.ok(bBox.innerHTML.includes("Shortlisted ("));
+  assert.ok(bBox.innerHTML.includes("Saved hobbies ("));
 
   // Compare modal shows venue & startup cost rows
   const cmpBox = { innerHTML: "" };
@@ -435,7 +435,8 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   assert.ok(navajoFiltered.some((it) => it.id === "navajo-folklore"));
 
   const followingOnly = filterInterests(interests, { ...f, status: "following" }, san);
-  assert.deepEqual(followingOnly.map((it) => it.id), ["cryptids"]);
+  // A topic saved with the older "Curious" button still counts as saved.
+  assert.deepEqual(followingOnly.map((it) => it.id), ["cryptids", "navajo-folklore"]);
 
   const themeMap = new Map(interests.themes.map((t) => [t.id, t]));
   const card = renderInterestCardHtml(followingOnly[0], themeMap, san);
@@ -456,7 +457,7 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   assert.ok(!intBox.innerHTML.includes("topics ·"));
   assert.ok(nodes["[data-int-grid]"].innerHTML.includes("hairline-group-head"));
   assert.ok(!nodes["[data-int-grid]"].innerHTML.includes("hairline-group-count"));
-  assert.ok(nodes["[data-int-summary]"].textContent.includes("1 following"));
+  assert.ok(nodes["[data-int-summary]"].textContent.includes("2 saved topics"));
 
   renderInterestsView(intBox, interests, { ...f, layout: "grid" }, san);
   assert.ok(nodes["[data-int-grid]"].innerHTML.includes("int-card"));
@@ -1259,7 +1260,7 @@ test("A4 Explore search, pills, skillCeiling filter, hybrid setting, and fresh t
   assert.ok(pillsBox.innerHTML.includes('data-clear-filter="dailyLife"'));
   assert.ok(pillsBox.innerHTML.includes("Daily-life skill"));
   assert.ok(pillsBox.innerHTML.includes('data-clear-filter="status"'));
-  assert.ok(pillsBox.innerHTML.includes("Status: Shortlisted"));
+  assert.ok(pillsBox.innerHTML.includes("Status: Saved"));
   assert.ok(pillsBox.innerHTML.includes('data-clear-filter="skillCeiling"'));
   assert.ok(pillsBox.innerHTML.includes("Endless to learn"));
   // Default status "remaining" does not show a pill

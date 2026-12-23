@@ -1558,24 +1558,6 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
 .int-group { display: flex; flex-direction: column; gap: 0; }
 .int-row.is-umbrella { background: color-mix(in srgb, var(--accent-soft) 42%, transparent); }
 .int-row.is-umbrella:hover { background: var(--accent-soft); }
-.int-follow-btn {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1;
-  display: inline-grid;
-  place-items: center;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-.int-follow-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.int-follow-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .int-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
@@ -1602,7 +1584,6 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
 }
 .int-card.is-umbrella { border-color: var(--accent-border); }
 .int-card.is-following { border-color: var(--accent); }
-.int-card.is-curious { border-color: var(--star); }
 .int-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .int-theme-label {
   display: inline-flex;
@@ -2582,3 +2563,5 @@ select { max-width: 100%; min-width: 0; }
 .drawer-header:has(.drawer-back-row:not(.hidden)) #drawer-header-content { order: 1; flex-basis: 100%; }
 .drawer-back { max-width: 100%; margin-left: -8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; text-align: left; }
 #drawer-header-content { flex: 1; min-width: 0; }
+/* A message waits above the open "more actions" menu instead of covering it. */
+body:has([data-drawer-more-toggle][aria-expanded="true"]) .toast { bottom: 250px; }

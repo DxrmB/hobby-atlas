@@ -603,9 +603,9 @@ export function computeAffinityMap(allHobbies, state, interestsData = null) {
     sim -= negDirectWeights.get(h.id) || 0;
     sim -= (negDomainWeights.get(h.domain) || 0) * 1.4;
     if (sim > 0) {
-      const reason = sources.length > 0 ? `Related to ${sources.slice(0, 2).join(" & ")}`
+      const reason = sources.length > 0 ? `Goes with ${sources.slice(0, 2).join(" & ")}`
         : intBoost ? `From interest: ${intBoost.names.join(" & ")}`
-        : matchedTags.length > 0 ? `Matches #${matchedTags.slice(0, 2).join(", #")}`
+        : matchedTags.length > 0 ? `Also about ${matchedTags.slice(0, 2).join(", ")}`
         : `In ${h.domain}`;
       scores.set(h.id, { sim, reason });
     }

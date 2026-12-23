@@ -31,10 +31,9 @@ export const INTEREST_TONE_LABELS = {
 
 export const INTEREST_STATUS_OPTIONS = [
   { id: "active", label: "All" },
-  { id: "following", label: "Following" },
-  { id: "curious", label: "Curious" },
-  { id: "queue", label: "Queue" },
-  { id: "dismissed", label: "Dismissed" },
+  { id: "following", label: "Saved topics" },
+  { id: "queue", label: "Saved links" },
+  { id: "dismissed", label: "Hidden" },
 ];
 
 export function countKnown(data, ids) {
@@ -178,7 +177,13 @@ export function chooseInterestPick(topics, state, kind, { current = null, rand =
   return again ? { ...again, reset: pool.flatMap((t) => t.picks.map((c) => c.url)) } : null;
 }
 
-// Topics linked to the ones you follow or are curious about.
+// Saved topics. Older versions had two buttons, Follow and Curious; both count as saved.
+export function savedTopicIds(state) {
+  const is = getInterestState(state);
+  return [...new Set([...is.following, ...is.curious])];
+}
+
+// Topics linked to the ones you saved.
 export function interestsForYou(data, state, limit = 4) {
   const is = getInterestState(state);
   const byId = new Map((data?.interests || []).map((it) => [it.id, it]));
@@ -209,7 +214,7 @@ export function interestStartPick(interest, state) {
 }
 
 function renderPickQueueButton(interest, pick, url, isSaved) {
-  return `<button type="button" class="btn btn-sm ${isSaved ? "btn-primary" : "btn-ghost"}" data-int-save-pick="${escapeHtml(interest.id)}" data-pick-title="${escapeHtml(pick.title)}" data-pick-url="${escapeHtml(url)}" data-pick-format="${escapeHtml(pick.format || "article")}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Remove from queue" : "Add to queue"}: ${escapeHtml(pick.title)}" title="${isSaved ? "Remove from queue" : "Save to queue"}">${isSaved ? "✓ Queued" : "+ Queue"}</button>`;
+  return `<button type="button" class="btn btn-sm ${isSaved ? "btn-primary" : "btn-ghost"}" data-int-save-pick="${escapeHtml(interest.id)}" data-pick-title="${escapeHtml(pick.title)}" data-pick-url="${escapeHtml(url)}" data-pick-format="${escapeHtml(pick.format || "article")}" aria-pressed="${isSaved}" aria-label="Save link: ${escapeHtml(pick.title)}" title="${isSaved ? "Saved. Press to remove" : "Save for later"}">${isSaved ? "★ Saved" : "☆ Save"}</button>`;
 }
 
 function renderPickDoneButton(title, url, status) {
@@ -274,8 +279,7 @@ export function renderInterestChoiceHtml(data, choice, state) {
   const status = interest ? getInterestStatus(interest.id, state) : "dismissed";
   if (!pick || status === "dismissed") return "";
   const theme = (data.themes || []).find((t) => t.id === interest.theme);
-  const why = status === "following" ? "You follow this"
-    : status === "curious" ? "You're curious about this"
+  const why = isSavedStatus(status) ? "You saved this"
       : interest.theme === "casual" ? "An easy one to start with" : "Something different";
   const url = choice.url;
   const pickStatus = interestPickStatus(url, state);
@@ -314,7 +318,7 @@ function renderInterestNowHtml(data, f, state, choice) {
           <h2 id="int-now-title">Got some free time?</h2>
           <p>One good thing ${theme ? `from ${escapeHtml(theme.short)} ` : ""}to open right now.</p>
         </div>
-        ${links.length ? `<button type="button" class="btn btn-sm int-now-queue" data-int-queue-open>Your queue${waiting ? ` <span class="nav-pill tabular">${waiting}</span>` : ""}</button>` : ""}
+        ${links.length ? `<button type="button" class="btn btn-sm int-now-queue" data-int-queue-open>Saved links${waiting ? ` <span class="nav-pill tabular">${waiting}</span>` : ""}</button>` : ""}
       </div>
       <div class="int-now-kinds" role="group" aria-label="What do you feel like?">
         ${kinds}
@@ -351,12 +355,12 @@ function renderInterestQueueHtml(links, intById, themeMap, state) {
   };
   const format = (l) => `<span class="badge">${escapeHtml(INTEREST_FORMAT_LABELS[l.format] || l.format)}</span>`;
   const doneBtn = (l) => `<button type="button" class="btn btn-sm ${l.done ? "btn-ok" : ""}" data-int-link-done="${escapeHtml(l.id)}" aria-pressed="${l.done}" aria-label="${l.done ? "Done" : "Mark done"}: ${escapeHtml(l.title)}">${l.done ? "✓ Done" : "Mark done"}</button>`;
-  const removeBtn = (l) => `<button type="button" class="icon-btn dismiss" data-int-link-remove="${escapeHtml(l.id)}" title="Remove from queue" aria-label="Remove from queue: ${escapeHtml(l.title)}">✕</button>`;
+  const removeBtn = (l) => `<button type="button" class="icon-btn dismiss" data-int-link-remove="${escapeHtml(l.id)}" title="Remove from saved links" aria-label="Remove from saved links: ${escapeHtml(l.title)}">✕</button>`;
 
   const head = `
     <div class="int-queue-head">
       <button type="button" class="btn btn-sm btn-ghost" data-int-queue-back>← All topics</button>
-      <h2>Your queue</h2>
+      <h2>Saved links</h2>
     </div>`;
   const bulkBar = links.length
     ? `<div class="int-queue-bar">
@@ -418,7 +422,7 @@ export function filterInterests(data, f, state) {
   const items = data.interests.filter((it) => {
     const status = getInterestStatus(it.id, state);
     if (f.status === "active" && status === "dismissed") return false;
-    if (f.status === "following" && status !== "following") return false;
+    if (f.status === "following" && status !== "following" && status !== "curious") return false;
     if (f.status === "curious" && status !== "curious") return false;
     if (f.status === "unmarked" && status !== "none") return false;
     if (f.status === "dismissed" && status !== "dismissed") return false;
@@ -446,7 +450,8 @@ export function filterInterests(data, f, state) {
   if (f.sort === "alpha") {
     items.sort((a, b) => a.name.localeCompare(b.name));
   } else if (f.sort === "following") {
-    const rank = (id) => (is.following.includes(id) ? 0 : is.curious.includes(id) ? 1 : 2);
+    const saved = new Set(savedTopicIds(state));
+    const rank = (id) => (saved.has(id) ? 0 : 1);
     items.sort((a, b) => rank(a.id) - rank(b.id) || (b.umbrella ? 1 : 0) - (a.umbrella ? 1 : 0) || a.name.localeCompare(b.name));
   } else {
     items.sort((a, b) => {
@@ -465,16 +470,16 @@ export function hasActiveInterestFilters(f) {
   return Object.keys(def).some((k) => k !== "sort" && k !== "layout" && f[k] !== def[k]);
 }
 
+const isSavedStatus = (status) => status === "following" || status === "curious";
+
 function renderStatusActions(it, status) {
-  const isFollowing = status === "following";
-  const isCurious = status === "curious";
+  const isSaved = isSavedStatus(status);
   const isDismissed = status === "dismissed";
   if (isDismissed) {
     return `<button type="button" class="btn btn-sm btn-ghost" data-int-status="dismissed" data-int-id="${escapeHtml(it.id)}" aria-pressed="true" title="Restore topic">↺ Restore</button>`;
   }
   return `
-    <button type="button" class="icon-btn ${isCurious ? "starred" : ""}" data-int-status="curious" data-int-id="${escapeHtml(it.id)}" aria-pressed="${isCurious}" title="${isCurious ? "Remove Curious" : "Mark Curious"}" aria-label="${isCurious ? "Remove Curious" : "Mark Curious"}: ${escapeHtml(it.name)}">${isCurious ? "★" : "☆"}</button>
-    <button type="button" class="int-follow-btn ${isFollowing ? "active" : ""}" data-int-status="following" data-int-id="${escapeHtml(it.id)}" aria-pressed="${isFollowing}" title="${isFollowing ? "Unfollow" : "Follow"}" aria-label="${isFollowing ? "Unfollow" : "Follow"} ${escapeHtml(it.name)}">${isFollowing ? "✓" : "+"}</button>`;
+    <button type="button" class="icon-btn ${isSaved ? "starred" : ""}" data-int-status="following" data-int-id="${escapeHtml(it.id)}" aria-pressed="${isSaved}" title="${isSaved ? "Saved. Press to remove" : "Save"}" aria-label="Save ${escapeHtml(it.name)}">${isSaved ? "★" : "☆"}</button>`;
 }
 
 export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false) {
@@ -482,19 +487,17 @@ export function renderInterestRowHtml(it, themeMap, state, showThemeDot = false)
   const status = getInterestStatus(it.id, state);
   const is = getInterestState(state);
   const hasNote = Boolean(is.notes[it.id]?.trim());
-  const fmtCount = (it.formats || []).length;
   const hobbyCount = (it.relatedHobbies || []).length;
   const metaParts = [];
-  if (fmtCount) metaParts.push(`${fmtCount} format${fmtCount === 1 ? "" : "s"}`);
   if (hobbyCount) metaParts.push(`${hobbyCount} hobb${hobbyCount === 1 ? "y" : "ies"}`);
 
   return `
-    <div class="hairline-row int-row ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}">
+    <div class="hairline-row int-row ${it.umbrella ? "is-umbrella" : ""} ${isSavedStatus(status) ? "is-following" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}">
       <div class="hairline-main">
         <div class="hairline-title-line">
           ${showThemeDot ? `<span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>` : ""}
           <span class="hairline-title"><button type="button" class="card-primary-btn" aria-label="Open ${escapeHtml(it.name)}">${escapeHtml(it.name)}</button></span>
-          ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
+          ${it.umbrella ? '<span class="micro-badge">Overview</span>' : ""}
           ${hasNote ? '<span class="micro-dot" title="Has note" role="img" aria-label="Has note"></span>' : ""}
         </div>
         <span class="hairline-sub">${escapeHtml(it.tagline)}</span>
@@ -516,12 +519,12 @@ export function renderInterestCardHtml(it, themeMap, state) {
   if (formats.length > 3) metaParts.push(`+${formats.length - 3}`);
 
   return `
-    <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${status === "following" ? "is-following" : ""} ${status === "curious" ? "is-curious" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" style="--c:${theme?.color || "var(--accent)"}">
+    <article class="int-card ${it.umbrella ? "is-umbrella" : ""} ${isSavedStatus(status) ? "is-following" : ""} ${status === "dismissed" ? "is-dismissed" : ""}" data-int-open="${escapeHtml(it.id)}" style="--c:${theme?.color || "var(--accent)"}">
       <div class="int-card-top">
         <span class="int-theme-label">
           <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
           ${escapeHtml(theme?.short || it.theme)}
-          ${it.umbrella ? '<span class="micro-badge">Hub</span>' : ""}
+          ${it.umbrella ? '<span class="micro-badge">Overview</span>' : ""}
           ${hasNote ? '<span class="micro-dot" title="Has note" role="img" aria-label="Has note"></span>' : ""}
         </span>
         <div class="hairline-actions" role="group" aria-label="Track ${escapeHtml(it.name)}">${renderStatusActions(it, status)}</div>
@@ -565,7 +568,7 @@ export function renderInterestsResults(root, data, f, state) {
     if (emptyEl) {
       emptyEl.textContent = is.savedLinks.length
         ? "No saved links match these filters."
-        : "Nothing saved yet. Tap + Queue on anything and it waits for you here.";
+        : "No saved links yet. Press ☆ Save on anything and it waits for you here.";
       emptyEl.classList.toggle("hidden", links.length > 0);
     }
     return;
@@ -578,7 +581,8 @@ export function renderInterestsResults(root, data, f, state) {
     // Read out as someone types or filters, so the result count comes first.
     const narrowed = f.query.trim() || ["theme", "tone", "format"].some((k) => f[k] !== "all") || f.status !== "active";
     const shown = narrowed ? `${items.length} ${items.length === 1 ? "topic" : "topics"} shown · ` : "";
-    summaryEl.textContent = `${shown}${countKnown(data, is.following)} following · ${countKnown(data, is.curious)} curious · ${is.savedLinks.length} saved`;
+    const topics = countKnown(data, savedTopicIds(state));
+    summaryEl.textContent = `${shown}${topics} saved ${topics === 1 ? "topic" : "topics"} · ${is.savedLinks.length} saved ${is.savedLinks.length === 1 ? "link" : "links"}`;
   }
   if (gridEl) {
     if (layout === "grid") {
@@ -643,8 +647,7 @@ export function renderInterestsView(root, data, f, state, ui = {}) {
 
   const statusCounts = {
     active: activeCount,
-    following: countKnown(data, is.following),
-    curious: countKnown(data, is.curious),
+    following: countKnown(data, savedTopicIds(state)),
     queue: is.savedLinks.filter((l) => !l.done).length,
     dismissed: countKnown(data, is.dismissed),
   };
@@ -742,8 +745,8 @@ export function renderInterestDrawer(interest, data, allHobbies, state, { openGr
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
       <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
       <span style="font-size:0.78rem;font-weight:600;color:var(--muted)">${escapeHtml(theme?.name || interest.theme)}</span>
-      ${interest.umbrella ? '<span class="micro-badge">Hub Guide</span>' : ""}
-      <span class="badge">${interest.cadence === "news-driven" ? "News-driven" : "Timeless"}</span>
+      ${interest.umbrella ? '<span class="micro-badge">Overview</span>' : ""}
+      ${interest.cadence === "news-driven" ? '<span class="badge">Follows the news</span>' : ""}
     </div>
     <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.68rem;line-height:1.12;letter-spacing:-0.015em">${escapeHtml(interest.name)}</h2>
     <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(interest.tagline)}</p>
@@ -766,7 +769,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state, { openGr
   const relInts = (interest.relatedInterests || []).map((id) => intById.get(id)).filter(Boolean);
   const relIntsHtml = relInts.length
     ? `<div class="drawer-section">
-        <h3>Related Interests</h3>
+        <h3>Similar topics</h3>
         <div class="related-grid">
           ${relInts.map((ri) => {
             const rt = themeMap.get(ri.theme);
@@ -783,7 +786,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state, { openGr
   const relHobbies = (interest.relatedHobbies || []).map((id) => hobbyById.get(id)).filter(Boolean);
   const relHobbiesHtml = relHobbies.length
     ? `<div class="drawer-section">
-        <h3>Try an Active Hobby</h3>
+        <h3>Hobbies to try</h3>
         <div class="related-grid">
           ${relHobbies.map((h) => `<button type="button" class="related-card" data-open-hobby="${escapeHtml(h.id)}">
             <strong>${escapeHtml(h.name)}</strong>
@@ -815,10 +818,9 @@ export function renderInterestDrawer(interest, data, allHobbies, state, { openGr
 
   footer.innerHTML = `
     <div class="pill-group">
-      <button type="button" class="btn btn-sm ${status === "following" ? "btn-solid" : ""}" data-int-status="following" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "following"}">${status === "following" ? "✓ Following" : "+ Follow"}</button>
-      <button type="button" class="btn btn-sm ${status === "curious" ? "btn-primary" : ""}" data-int-status="curious" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${status === "curious"}">${status === "curious" ? "★ Curious" : "☆ Curious"}</button>
+      <button type="button" class="btn btn-sm ${isSavedStatus(status) ? "btn-primary" : ""}" data-int-status="following" data-int-id="${escapeHtml(interest.id)}" aria-pressed="${isSavedStatus(status)}">${isSavedStatus(status) ? "★ Saved" : "☆ Save topic"}</button>
     </div>
     <div class="pill-group">
-      <button type="button" class="btn btn-sm ${status === "dismissed" ? "" : "btn-danger"}" data-int-status="dismissed" data-int-id="${escapeHtml(interest.id)}">${status === "dismissed" ? "Restore" : "Dismiss"}</button>
+      <button type="button" class="btn btn-sm ${status === "dismissed" ? "" : "btn-danger"}" data-int-status="dismissed" data-int-id="${escapeHtml(interest.id)}">${status === "dismissed" ? "Restore" : "✕ Not for me"}</button>
     </div>`;
 }

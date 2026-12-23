@@ -156,7 +156,7 @@ export function getHomeCarryOn({ hobbies, usefulItems, state }) {
   const saved = (state.shortlisted || []).filter((id) => byId.has(id) && !active.includes(id));
   const own = [
     ...active.map((id) => ({ hobby: byId.get(id), why: "You’re doing this" })),
-    ...saved.map((id) => ({ hobby: byId.get(id), why: "On your shortlist" })),
+    ...saved.map((id) => ({ hobby: byId.get(id), why: "Saved" })),
   ];
   const skills = getStartedUseful(usefulItems, state);
   const picks = getInterestState(state).savedLinks.filter((l) => !l.done && safeUrl(l.url));
@@ -239,7 +239,7 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
       || (HOME_CURVE_RANK[a.item.learningCurve] ?? 3) - (HOME_CURVE_RANK[b.item.learningCurve] ?? 3)
       || a.item.name.localeCompare(b.item.name));
   const hobbyRows = hobbyHits.slice(0, HOME_SEARCH_SHOWN.hobbies).map(({ item, score }) => ({
-    id: item.id, item, score, name: item.name, line: gone.has(item.id) ? "You dismissed this" : item.tagline,
+    id: item.id, item, score, name: item.name, line: gone.has(item.id) ? "You hid this" : item.tagline,
   }));
 
   const listed = searchUsefulItems(usefulItems, terms.join(" ")).filter((x) => homeStartsWords(homeSkillText(x), terms));
@@ -327,7 +327,7 @@ function renderCarryOn(carry, state, interests) {
     )),
     ...carry.picks.map((link) => {
       const url = safeUrl(link.url);
-      const line = [INTEREST_FORMAT_LABELS[link.format] || link.format, topicName(link.interestId), "in your queue"].filter(Boolean).join(" · ");
+      const line = [INTEREST_FORMAT_LABELS[link.format] || link.format, topicName(link.interestId), "saved link"].filter(Boolean).join(" · ");
       return `<li><a class="home-row" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-int-pick-link data-pick-url="${escapeHtml(url)}">
           <span class="hobby-icon-tile icon-tile-sm">${renderIcon("book")}</span>
           <span class="home-row-text"><span class="home-row-name">${escapeHtml(link.title)}</span><span class="home-row-line">${escapeHtml(line)}</span></span>

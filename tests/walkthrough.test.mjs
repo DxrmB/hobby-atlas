@@ -141,4 +141,16 @@ test("Back returns to the page before, in sections and in the side panel", async
   await back();
   assert.ok(!panel());
   assert.equal(search(), "");
+
+  // Saving a hobby from For fun leaves every card where it was.
+  click("home-root", "data-home-go", { homeGo: "explore" });
+  const order = () => [...page.get("hobby-grid").innerHTML.matchAll(/data-hobby-id="([^"]+)"/g)].map((m) => m[1]);
+  const before = order();
+  const card = { dataset: { hobbyId: before[0] } };
+  const star = { dataset: { action: "star" }, closest: () => card };
+  const target = { closest: (s) => (s === "[data-action]" ? star : s === "[data-hobby-id]" ? card : null) };
+  const event = { target, stopPropagation() {}, preventDefault() {} };
+  page.get("hobby-grid").handlers.click.forEach((fn) => fn(event));
+  assert.match(page.get("hobby-grid").innerHTML, /aria-pressed="true">★/, "saved");
+  assert.deepEqual(order(), before);
 });
