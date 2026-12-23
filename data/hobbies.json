@@ -12975,7 +12975,7 @@
       "craft",
       "safety"
     ],
-    "summary": "With one sharp carving knife, a cut-resistant glove, and soft basswood blocks, carve clean faceted figures or small spoons anywhere.",
+    "summary": "With one sharp carving knife, a cut-resistant glove, and soft basswood blocks, carve clean faceted figures or small spoons at home. SAFETY: Knife cuts are the usual injury, so wear the glove and keep fingers and legs out of the blade's path. Carrying a knife in public without a good reason is an offence in Ireland.",
     "firstTenMinutes": [
       "Put on a cut-resistant thumb guard/glove and clamp or hold a small basswood block.",
       "Practice controlled 'push cuts' away from your body using your opposing thumb as a brake.",
@@ -30842,7 +30842,7 @@
       "diy",
       "safety"
     ],
-    "summary": "Show up monthly at a neighborhood Repair Café to volunteer alongside neighbors mending toasters, zippers, lamps, bikes, and wooden chairs. Tools are shared, mistakes are learned collaboratively, and keeping things out of landfills feels genuinely great.",
+    "summary": "Show up monthly at a neighborhood Repair Café to volunteer alongside neighbors mending toasters, zippers, lamps, bikes, and wooden chairs. Tools are shared, mistakes are learned collaboratively, and keeping things out of landfills feels genuinely great. SAFETY: Mains electricity can kill, so unplug anything before opening it and have an experienced fixer check every electrical repair.",
     "firstTenMinutes": [
       "Look up your closest event on the global Repair Café map (or local library 'fix-it clinic').",
       "Note one area where you can help—sewing, basic screws/gluing, testing cords, or just greeting visitors and logging items.",
@@ -31806,7 +31806,7 @@
       "camping",
       "safety"
     ],
-    "summary": "Cook real meals over glowing hardwood embers instead of roaring flames—using foil packets, skewers, grates, and heavy lidded pots. Mastering heat zones (hot coals vs. warm ashes) turns any firepit or campsite into an outdoor kitchen.",
+    "summary": "Cook real meals over glowing hardwood embers instead of roaring flames—using foil packets, skewers, grates, and heavy lidded pots. Mastering heat zones (hot coals vs. warm ashes) turns any firepit or campsite into an outdoor kitchen. SAFETY: Embers and ash can burn you hours after the flames die, so drown the fire with water, stir it and drown it again before you leave.",
     "firstTenMinutes": [
       "Use a firepit or a campsite that allows fires, keep a bucket of water beside it, then build a small crisscross fire and let it burn down to an even bed of orange coals.",
       "Rake a thin layer of coals to one side so you have a high-heat sear zone and a gentle simmer zone.",
@@ -32016,10 +32016,10 @@
       "patience",
       "safety"
     ],
-    "summary": "Salt, cure, dry, and age meats such as duck prosciutto, pancetta, lonzino, or bresaola by tracking exact weight loss. Safety comes first: always weigh Prague Powder accurately on a 0.01g scale (Cure #1 for cooked/smoked, max ~0.25% / 2.5g per kg meat, or Cure #2 for long dry-cured meats—never eyeball, as excess nitrite is toxic) and hold safe temperature and humidity (around 12–15°C and 70–75% RH).",
+    "summary": "Salt, cure, dry, and age meats such as duck prosciutto, pancetta, lonzino, or bresaola by tracking exact weight loss. SAFETY: Food poisoning and too much curing salt are the real dangers. Salt meat in a fridge at 5°C or colder, then dry it at around 12–15°C and 70–75% RH. Weigh cure on a 0.01g scale, never by eye, because too much nitrite is toxic. Use at most about 2.5g of Prague Powder Cure #1 per kg (cooked or smoked meat); Cure #2 is for long dry-curing. European nitrite salt is far weaker, so never swap one for another.",
     "firstTenMinutes": [
       "Learn the difference between Cure #1 (sodium nitrite), Cure #2 (nitrite + nitrate), and plain sea salt.",
-      "Pick a low-risk beginner project like duck breast prosciutto or equilibrium-cured bacon before dry-aged salami.",
+      "Start with equilibrium-cured bacon, which you cook before eating, before trying anything eaten raw.",
       "Verify your refrigerator or curing chamber holds steady temp and airflow with a calibrated hygrometer."
     ],
     "resources": [
@@ -32066,7 +32066,7 @@
       "startupEurMax": 45,
       "monthlyEurMin": 15,
       "monthlyEurMax": 35,
-      "note": "Start with equilibrium bacon or duck prosciutto in your normal fridge before building a dedicated curing chamber."
+      "note": "Start with equilibrium bacon in your normal fridge before building a dedicated curing chamber."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -32080,7 +32080,7 @@
       ]
     },
     "typicalWeek": "1× 45m weigh-in and cure rotation every 1–2 weeks",
-    "firstMilestone": "Cure a duck breast and dry it to 30–35% weight loss, or cure bacon and cook it through",
+    "firstMilestone": "Cure your own bacon and cook it through",
     "nextSteps": [
       "Week 2: Track daily weight logs and inspect surfaces carefully—discard meat with fuzzy black, green, pink, or orange mold.",
       "Week 3: Try a spiced pancetta rolled or flat with black pepper, juniper, and bay.",
@@ -32119,7 +32119,7 @@
       "fermentation",
       "safety"
     ],
-    "summary": "Transform warm milk with acid or rennet, cut curds, drain whey, and press or age cheeses ranging from 30-minute ricotta and paneer to bloomy brie and farmhouse cheddar. Strict sanitation, pasteurized (non-ultra-pasteurized) milk—especially for fresh/soft cheeses to avoid Listeria and other raw-milk pathogens—and steady temperature control turn chemistry into dinner.",
+    "summary": "Transform warm milk with acid or rennet, cut curds, drain whey, and press or age cheeses ranging from 30-minute ricotta and paneer to bloomy brie and farmhouse cheddar. Strict sanitation, pasteurized (non-ultra-pasteurized) milk—especially for fresh/soft cheeses to avoid Listeria and other raw-milk pathogens—and steady temperature control turn chemistry into dinner. SAFETY: Homemade fresh cheese can carry food poisoning, so keep it in the fridge and eat it within a few days.",
     "firstTenMinutes": [
       "Check your milk label—avoid ultra-pasteurized (UHT) milk because high heat ruins curd formation.",
       "Sanitize a stainless pot, slotted spoon, and thermometer with boiling water.",
@@ -33011,7 +33011,7 @@
     "firstMilestone": "Cold-smoke a block of cheddar, rest it sealed for 1 week so bitterness mellows, and taste",
     "nextSteps": [
       "Week 2: Smoke flaky sea salt, whole almonds, and butter for instant kitchen upgrades.",
-      "Week 3: Try cold-smoked dry-cured salmon (gravlax-style cure + Cure #1/safe temp rules), freezing the raw fish first (-20°C for 7 days) to kill parasites.",
+      "Week 3: Try cold-smoked salmon with a gravlax-style salt cure, using fish already deep-frozen for raw eating (many home freezers are not cold enough to kill parasites).",
       "Week 4: Compare light cherry vs. bold hickory smoke times (1h vs. 3h)."
     ],
     "weather": "seasonal",
@@ -33257,11 +33257,11 @@
       "practical",
       "safety"
     ],
-    "summary": "Remove moisture gently from sliced apples, citrus, tomatoes, herbs, or lean marinated beef using a cracked-open kitchen oven at low heat (or a countertop dehydrator). For meat jerky, food safety comes first: follow USDA/FSA guidelines by pre-heating meat to 71°C internal (or post-baking) so bacteria cannot survive low drying temps.",
+    "summary": "Remove moisture gently from sliced apples, citrus, tomatoes, herbs, or lean marinated beef using a cracked-open kitchen oven at low heat (or a countertop dehydrator). SAFETY: Low drying heat doesn't kill the germs in raw meat, so heat jerky meat to 71°C inside (poultry 75°C) before you dry it.",
     "firstTenMinutes": [
       "Slice 1 apple thinly (2–3mm) and dip lightly in diluted lemon juice to prevent browning.",
       "Lay slices flat on a parchment-lined wire rack in your oven at the lowest setting (60–75°C), door cracked slightly.",
-      "Read USDA/FSA jerky safety guidance before drying meat so you hit a safe 71°C internal kill-step."
+      "Read USDA jerky safety guidance before drying meat so you hit a safe 71°C internal kill-step."
     ],
     "resources": [
       {
@@ -33324,7 +33324,7 @@
     "firstMilestone": "Dry crisp apple rings and safely heat-treated lean beef jerky with balanced chew",
     "nextSteps": [
       "Week 2: Dry orange wheels and fresh rosemary for cocktails, teas, and cooking salts.",
-      "Week 3: Try semi-dried cherry tomatoes tossed in olive oil, garlic, and thyme.",
+      "Week 3: Try semi-dried cherry tomatoes tossed in olive oil, garlic, and thyme. Keep them in the fridge and eat within a few days, as garlic in oil can grow botulism.",
       "Week 4: Test a homemade fruit leather sheet blended from ripe berries and honey."
     ],
     "needs": null,
@@ -33358,7 +33358,7 @@
       "cooking",
       "safety"
     ],
-    "summary": "Mix enriched brioche-style dough, proof until puffy, and fry briefly at 175–180°C for light, airy doughnuts with that classic pale white ring around the middle. Controlling oil temperature with a thermometer prevents greasy soggy centers or burnt outsides.",
+    "summary": "Mix enriched brioche-style dough, proof until puffy, and fry briefly at 175–180°C for light, airy doughnuts with that classic pale white ring around the middle. Controlling oil temperature with a thermometer prevents greasy soggy centers or burnt outsides. SAFETY: Hot oil is the danger: never fill the pot more than a third or walk away from it, and if it catches fire don't move it or use water. Get out and call 999 or 112.",
     "firstTenMinutes": [
       "Check that you have a heavy deep pot with at least 8cm clearance above the oil line, and a lid to hand (never put water on an oil fire).",
       "Weigh flour, sugar, warm milk, yeast, egg, and softened butter for a clean enriched dough.",
@@ -33568,7 +33568,7 @@
       "chemistry",
       "safety"
     ],
-    "summary": "Start with lacto-fermentation (vegetables, 2% salt by weight, and a jar) for tangy quick pickles, sauerkraut and kimchi, then build out the home larder with salted preserved lemons, spiced chutneys, vinegar shrubs, and water-bath pickled beets, turning seasonal gluts into bright jars that last months.",
+    "summary": "Start with lacto-fermentation (vegetables, 2% salt by weight, and a jar) for tangy quick pickles, sauerkraut and kimchi, then build out the home larder with salted preserved lemons, spiced chutneys, vinegar shrubs, and water-bath pickled beets, turning seasonal gluts into bright jars that last months. SAFETY: Fermenting jars build up gas and can burst, so loosen lids daily, keep vegetables under the brine and throw out anything with fuzzy mould.",
     "firstTenMinutes": [
       "Inventory 3 clean glass jars with tight lids and inspect your fridge for produce nearing its peak.",
       "Salt 1kg quartered lemons with ~100g salt in a jar and press them down until their own juice covers them (add lemon juice if it doesn't) for easy Moroccan preserved lemons.",
@@ -34886,7 +34886,7 @@
       "gifts",
       "safety"
     ],
-    "summary": "Cook peak-season berries, stone fruit, or bitter citrus with sugar and acid right up to the 105°C gel point so fruit shines brightly instead of tasting like heavy syrup. Start with small 2-jar fridge batches before bothering with full water-bath sealing.",
+    "summary": "Cook peak-season berries, stone fruit, or bitter citrus with sugar and acid right up to the 105°C gel point so fruit shines brightly instead of tasting like heavy syrup. Start with small 2-jar fridge batches before bothering with full water-bath sealing. SAFETY: Boiling jam sticks and burns badly, so never fill the pot more than halfway, and cool any burn under running water for 20 minutes.",
     "firstTenMinutes": [
       "Stick 2 small ceramic saucers in the freezer for the classic wrinkle-test gel check.",
       "Macerate 500g halved strawberries or berries with 300g sugar and 1 tbsp lemon juice for 15 minutes.",
@@ -36479,11 +36479,11 @@
       "precision",
       "safety"
     ],
-    "summary": "Clip an immersion circulator into any tall stockpot to hold water within 0.1°C, cooking sealed chicken breasts, steaks, carrots, or custards perfectly edge-to-edge with zero risk of overcooking. Pat proteins bone-dry before a fast blistering skillet sear.",
+    "summary": "Clip an immersion circulator into any tall stockpot to hold water within 0.1°C, cooking sealed chicken breasts, steaks, carrots, or custards perfectly edge-to-edge with zero risk of overcooking. Pat proteins bone-dry before a fast blistering skillet sear. SAFETY: Food held too cool or too briefly can make you ill, so stick to tested times and temperatures, then eat it straight away or chill it fast.",
     "firstTenMinutes": [
       "Clip your circulator onto a large stockpot filled with warm tap water (faster preheat than cold).",
       "Season chicken breast or thick steak with salt/pepper inside a freezer zip-top bag and push air out by water immersion.",
-      "Set 60–65°C for chicken breast (at least 1½ hours for 25mm thick; 2–2½ hours for 30–40mm thick at 60°C) or 54–57°C for medium-rare steak, and prep sides while the bath does the waiting."
+      "Set 60–65°C for chicken breast (at least 1½ hours for 25mm thick; 2–2½ hours for 30–40mm thick at 60°C) or 55–57°C for medium-rare steak, and prep sides while the bath does the waiting."
     ],
     "resources": [
       {
@@ -36763,7 +36763,7 @@
       "hands-on",
       "safety"
     ],
-    "summary": "Great sushi starts with the rice, not the fish: rinse short-grain japonica rice clear, season warm with rice vinegar, sugar, and salt, and fan lightly to gloss before rolling crisp cucumber/avocado maki or shaping nigiri. 'Sushi-grade' is an unregulated label—for raw fish, buy fish commercially deep-frozen to kill parasites (standard home freezers do not reliably reach safe temperatures), or start worry-free with cooked fillings.",
+    "summary": "Great sushi starts with the rice, not the fish: rinse short-grain japonica rice clear, season warm with rice vinegar, sugar, and salt, and fan lightly to gloss before rolling crisp cucumber/avocado maki or shaping nigiri. 'Sushi-grade' is an unregulated label—for raw fish, buy fish commercially deep-frozen to kill parasites (standard home freezers do not reliably reach safe temperatures), or start worry-free with cooked fillings. SAFETY: Food poisoning is the risk, so don't leave cooked rice or fish sitting out, and never eat ordinary shop fish raw.",
     "firstTenMinutes": [
       "Rinse short-grain sushi rice 4–5 times until water turns nearly clear, drain, and rest 20 minutes before cooking.",
       "Stir together 3 tbsp rice vinegar, 1 tbsp sugar, and ½ tsp salt per ~200g dry rice to season while hot.",
@@ -36850,7 +36850,7 @@
       "gifts",
       "safety"
     ],
-    "summary": "Explore classic confectionery—chewy salted caramels, silky fudge, nutty peanut brittle, honeycomb, and marshmallows—by watching pure boiling sugar climb through distinct temperature stages (soft ball 115°C, firm ball 120°C, hard crack 150°C). A reliable clip-on thermometer removes all guesswork. Boiling sugar burns badly: cool any splash under running water for 20 minutes.",
+    "summary": "Explore classic confectionery—chewy salted caramels, silky fudge, nutty peanut brittle, honeycomb, and marshmallows—by watching pure boiling sugar climb through distinct temperature stages (soft ball 115°C, firm ball 120°C, hard crack 150°C). A reliable clip-on thermometer removes all guesswork. SAFETY: Boiling sugar burns badly, so never touch or taste it hot, and cool any splash under running water for 20 minutes.",
     "firstTenMinutes": [
       "Set out a lined baking sheet, pre-measured cream/butter, and a tall mug of cool water BEFORE heating sugar.",
       "Brush pot walls with a wet pastry brush during early boiling to wash down stray sugar crystals.",
@@ -42947,7 +42947,7 @@
       "restoration",
       "safety"
     ],
-    "summary": "Collect and conserve classic bakelite, cathedral wood, and transistor radios—as objects, not just for listening—studying mid-century industrial design, the valves (tubes) inside, and strict mains-voltage safety before ever powering old sets.",
+    "summary": "Collect and conserve classic bakelite, cathedral wood, and transistor radios—as objects, not just for listening—studying mid-century industrial design, the valves (tubes) inside, and strict mains-voltage safety before ever powering old sets. SAFETY: Old mains radios can give a deadly shock, even after unplugging, so don't open one or power up an unserviced set. Ask a qualified repairer.",
     "firstTenMinutes": [
       "Browse RadioMuseum.org to research classic manufacturers, cabinet styles, and schematic histories.",
       "Memorize the critical safety rule: never plug in an unrestored mains tube radio blindly—old electrolytic and wax capacitors can short, smoke, or pose shock hazards.",
@@ -43028,7 +43028,7 @@
     "typicalWeek": "30–60m researching schematics, polishing cabinets safely, and tuning evening AM/SW broadcasts",
     "firstMilestone": "Identify a radio's exact year, chassis model, and power type (battery vs AC/DC transformerless) and clean its cabinet safely",
     "nextSteps": [
-      "Week 2: Understand 'All-American Five' transformerless chassis hazards—never work on live mains radios without an isolation transformer.",
+      "Week 2: Learn why many old 'AC/DC' radios can have a live metal chassis, and leave work on mains sets to someone trained.",
       "Week 3: Tune an evening AM band after sunset to catch distant clear-channel broadcasts via skywave.",
       "Week 4: Keep an index card inside the back panel recording service history and any replaced parts."
     ],
@@ -43732,7 +43732,7 @@
       "traditional",
       "safety"
     ],
-    "summary": "Apply hot beeswax-paraffin resist with a canting spout or brush onto natural cotton or silk, dye the exposed areas, then build multi-color patterns by re-waxing. Use good ventilation and keep hot wax away from open flames.",
+    "summary": "Apply hot beeswax-paraffin resist with a canting spout or brush onto natural cotton or silk, dye the exposed areas, then build multi-color patterns by re-waxing. Use good ventilation and keep hot wax away from open flames. SAFETY: Overheated wax can catch fire and burns badly, so use a pot with a thermostat, never leave it on and never put water on a wax fire.",
     "firstTenMinutes": [
       "Stretch a washed square of white cotton over a simple frame or cardboard barrier.",
       "Melt a small beeswax-paraffin blend in a dedicated electric wax pot in a ventilated room.",
@@ -43793,7 +43793,7 @@
         "Custom copper tjap stamps and large studio immersion vats"
       ],
       "starter": [
-        "Beeswax/paraffin blend, cheap thrift slow cooker (wax only), tjanting pen, fiber-reactive dye, soda ash, and gloves"
+        "Beeswax/paraffin blend, cheap thrift slow cooker (wax only), tjanting pen, fiber-reactive dye, soda ash, a dust mask for dye powder, and gloves"
       ],
       "upgrade": [
         "Multi-size brass tjanting set, electric thermometer, and natural linen or habotai silk blanks"
@@ -44557,7 +44557,7 @@
         "Fine-aggregate craft concrete, nitrile gloves, safety glasses, P2/N95 mask, mixing tub, putty knife, and 1–2 silicone planter molds"
       ],
       "upgrade": [
-        "Iron-oxide color pigments, orbital sander for terrazzo polishing, and penetrating concrete sealer"
+        "Iron-oxide color pigments, wet-sanding pads for terrazzo polishing, and penetrating concrete sealer"
       ]
     },
     "typicalWeek": "1× 60m pour + 24–48h cure & wet sanding",
@@ -44601,7 +44601,7 @@
       "craft",
       "safety"
     ],
-    "summary": "Blend EVA foam sculpting, sewing, painting, and basic LEDs to turn fictional characters into wearable costumes and display props. SAFETY: Use proper ventilation and a respirator whenever heating foam, spraying paint, or working with contact cement.",
+    "summary": "Blend EVA foam sculpting, sewing, painting, and basic LEDs to turn fictional characters into wearable costumes and display props. SAFETY: Use proper ventilation and a respirator whenever heating foam, spraying paint, or working with contact cement, and let the glue dry before the heat gun goes near it.",
     "firstTenMinutes": [
       "Pick one iconic accessory or bracer rather than a whole suit for your first build.",
       "Wrap your forearm in cling film and masking tape, draw the armor lines, and cut it flat as a pattern.",
@@ -46000,7 +46000,7 @@
         "Set of weighted copper boppers, abrading stone for edge preparation, and chert/flint spalls"
       ]
     },
-    "typicalWeek": "1× 90m outdoor backyard/park tarp session",
+    "typicalWeek": "1× 90m outdoor backyard tarp session",
     "firstMilestone": "Drive clean, controlled thinning flakes across a glass or flint blank to shape a simple leaf point",
     "nextSteps": [
       "Week 2: Learn platform abrading—lightly grinding sharp edges strengthens them for longer flakes.",
@@ -47482,7 +47482,7 @@
       "craft",
       "safety"
     ],
-    "summary": "Saw, grind, and polish rough agates, jasper, or self-collected rocks into smooth domed cabochons or tumbled gems. Safety: ALWAYS cut and grind stones wet and wear a P2/N95 respirator + safety glasses—dry grinding creates dangerous respirable silica dust!",
+    "summary": "Saw, grind, and polish rough agates, jasper, or rocks you have permission to collect (beach stones aren't free to take) into smooth domed cabochons or tumbled gems. Safety: ALWAYS cut and grind stones wet and wear a P2/N95 respirator + safety glasses—dry grinding creates dangerous respirable silica dust!",
     "firstTenMinutes": [
       "Wet a few rough stones to preview hidden bands and colours, and pick ones of similar hardness.",
       "Fill the tumbler barrel about two-thirds full of stones, add coarse grit and water to just below the top layer, and seal the lid tightly.",
@@ -47548,7 +47548,7 @@
     "firstMilestone": "Tumble-polish a batch of rough stones to a bright wet-looking shine—or shape one smooth oval cabochon",
     "nextSteps": [
       "Week 2: Rinse every rock and barrel thoroughly between grit stages so coarse grit never scratches polish.",
-      "Week 3: Try hand-sanding a soft stone (soapstone/serpentine) wet through 220→2000 grit.",
+      "Week 3: Try hand-sanding soapstone sold as asbestos-free, wet, through 220→2000 grit.",
       "Week 4: Wire-wrap or bezel-set your favorite polished stone into a wearable pendant."
     ],
     "weather": "all-weather",
@@ -50635,7 +50635,7 @@
       "craft",
       "safety"
     ],
-    "summary": "Unlike kiln-melted fused glass, classic stained glass (Tiffany copper-foil or lead came) scores, grinds, wraps edges in copper tape, and solders cold colored panes into light-catching windows and suncatchers. Safety: wear safety glasses, ventilate soldering flux fumes, and wash hands thoroughly after handling lead solder (or use lead-free solder).",
+    "summary": "Unlike kiln-melted fused glass, classic stained glass (Tiffany copper-foil or lead came) scores, grinds, wraps edges in copper tape, and solders cold colored panes into light-catching windows and suncatchers. SAFETY: Glass cuts, fumes and lead are the risks. Wear safety glasses, air the room when soldering, use lead-free solder, and wash your hands before eating, especially after handling lead came.",
     "firstTenMinutes": [
       "Draw a 4-piece geometric suncatcher with straight cuts only (no deep inside curves yet).",
       "Wearing safety glasses, score each piece flat with a glass cutter in one even line, then snap cleanly with running pliers.",
@@ -50691,7 +50691,7 @@
         "Full-size lead-came lightboxes and floor-standing glass saws"
       ],
       "starter": [
-        "Safety glasses, glass cutter, running/grozing pliers, copper foil tape, fid, flux, 60/40 or lead-free solder, and temperature-controlled iron"
+        "Safety glasses, glass cutter, running/grozing pliers, copper foil tape, fid, flux, lead-free solder, and temperature-controlled iron"
       ],
       "upgrade": [
         "Tabletop wet diamond glass grinder (smooths tight curves cleanly) and patina bottle (black/copper finish)"
@@ -52171,7 +52171,7 @@
       "traditional",
       "safety"
     ],
-    "summary": "Heat mild steel in a forge until it glows orange-yellow and shape it on an anvil into hooks, bottle openers, leaves, and tools. SAFETY: Always wear safety glasses, ear protection, natural-fiber clothes, and work outdoors or with heavy ventilation around fire and scale.",
+    "summary": "Heat mild steel in a forge until it glows orange-yellow and shape it on an anvil into hooks, bottle openers, leaves, and tools. SAFETY: Always wear safety glasses, ear protection and natural-fiber clothes, and forge outdoors or with the doors wide open, because the fire gives off carbon monoxide.",
     "firstTenMinutes": [
       "Search for a beginner blacksmithing day-class or local guild open forge near you before buying equipment.",
       "Learn basic hammer control and forging heat colors (red vs. bright orange) from r/Blacksmith wiki posts.",
@@ -52237,7 +52237,7 @@
     },
     "gearTiers": {
       "skipOrBorrow": [
-        "Heavy cast-steel anvils and power hammers — take a guild workshop or forge on a rail track first"
+        "Heavy cast-steel anvils and power hammers — take a guild workshop or use an offcut of rail as your first anvil"
       ],
       "starter": [
         "Safety glasses, ear protection, 1 kg cross-peen hammer, beginner tongs, and mild steel rod"
@@ -52297,7 +52297,7 @@
       "craft",
       "safety"
     ],
-    "summary": "Build a seaworthy stitch-and-glue kayak, wooden dinghy, or rowing skiff in a garage or community boathouse. Combines woodworking, lofting curves, fiberglassing, and the thrill of launching something you made yourself.",
+    "summary": "Build a seaworthy stitch-and-glue kayak, wooden dinghy, or rowing skiff in a garage or community boathouse. Combines woodworking, lofting curves, fiberglassing, and the thrill of launching something you made yourself. SAFETY: Epoxy can cause a lasting skin allergy, so always wear gloves. On the water wear a lifejacket, which Irish law requires in open boats under 7 m and for under-16s.",
     "firstTenMinutes": [
       "Browse stitch-and-glue kits (such as CLC designs; Pygmy Boats closed in 2020) to see how flat plywood panels form curved hulls.",
       "Measure your workspace length—even a 3 m dinghy needs walk-around clearance and ventilation for epoxy.",
@@ -52353,7 +52353,7 @@
         "Full traditional lapstrake steam-bending setups — start with stitch-and-glue plywood"
       ],
       "starter": [
-        "Proven CNC-cut kayak or dinghy kit, epoxy/fiberglass pack, clamps, OV respirator, nitrile gloves, and eye protection"
+        "Proven CNC-cut kayak or dinghy kit, epoxy/fiberglass pack, clamps, respirator with vapour and dust filters, nitrile gloves, and eye protection"
       ],
       "upgrade": [
         "Block plane, pull saw, random-orbit sander with dust extractor, and varnish setup"
@@ -52506,7 +52506,7 @@
       "vintage",
       "safety"
     ],
-    "summary": "Bring dusty thrift-store 35mm film cameras and vintage lenses back to life by replacing crumbled light seals, cleaning hazy optics, and adjusting sluggish shutters. SAFETY: Always discharge high-voltage flash capacitors before touching camera flash circuitry.",
+    "summary": "Bring dusty thrift-store 35mm film cameras and vintage lenses back to life by replacing crumbled light seals, cleaning hazy optics, and adjusting sluggish shutters. SAFETY: A camera flash can give a nasty shock even with the battery out, so leave flash units closed unless someone trained shows you how.",
     "firstTenMinutes": [
       "Inspect a cheap thrift-store film body for sticky foam light seals along the back door hinges.",
       "Set up an organized magnetic tray or egg carton to hold microscopic screws in disassembly order.",
@@ -52777,7 +52777,7 @@
     "nextSteps": [
       "Week 2: Label every harness wire and bag every bolt by step with a sharpie.",
       "Week 3: Wire-wheel surface rust, apply primer/rust converter, and test basic electrical grounds.",
-      "Week 4: Replace aging rubber brake/fuel lines and flush fluids before the first shake-down."
+      "Week 4: Get skilled help to replace old brake and fuel lines before the first drive, and flush the fluids."
     ],
     "location": {
       "kind": "shop",
@@ -53257,7 +53257,7 @@
     "firstTenMinutes": [
       "Install Inkscape (free) and draw a simple rectangle with 3 mm finger-joint tabs using a free box generator.",
       "Search for a local public makerspace, fablab, or library laser cutter induction class.",
-      "Check the laser-safe materials list (birch plywood, acrylic, leather—NEVER PVC, vinyl, or unknown plastics)."
+      "Check the laser-safe materials list (birch plywood, acrylic, vegetable-tanned leather—NEVER PVC, vinyl, or unknown plastics)."
     ],
     "resources": [
       {
@@ -53722,7 +53722,7 @@
       "craft",
       "safety"
     ],
-    "summary": "Shape soft sheet copper into textured bowls, bookmarks, cuffs, and vessel trays using wooden stumps, ball-peen hammers, and periodic torch annealing. Wear eye and ear protection, handle hot metal with tongs, and ventilate around flux or pickling baths.",
+    "summary": "Shape soft sheet copper into textured bowls, bookmarks, cuffs, and vessel trays using wooden stumps, ball-peen hammers, and periodic torch annealing. SAFETY: Sharp edges and hot metal that looks cold catch people out, so file edges, use tongs, protect eyes and ears, and ventilate around flux or pickling baths.",
     "firstTenMinutes": [
       "Cut a small circle from thin 20–22 gauge copper sheet, taking care with the razor-sharp cut edge.",
       "Rest the disc on a firm sandbag (a sturdy sock filled with sand works) or a shallow hollow in your stump.",
@@ -54058,9 +54058,9 @@
       "diy",
       "safety"
     ],
-    "summary": "Convert a sturdy donor bicycle into a custom electric commuter using a hub or mid-drive motor kit, controller, and lithium battery pack. SAFETY: always buy UL-certified packs with proper BMS protection, install torque arms, verify upgraded brake pads, and follow local power/speed limits.",
+    "summary": "Convert a sturdy donor bicycle into a custom electric commuter using a hub or mid-drive motor kit, controller, and lithium battery pack. SAFETY: Always buy a certified battery pack with BMS protection and never charge it unattended or overnight. Fit torque arms and good brake pads.",
     "firstTenMinutes": [
-      "Check your country's legal road wattage and pedal-assist speed limits (e.g., 250 W / 25 km/h in the EU).",
+      "Know the Irish rule: your e-bike counts as a bicycle only if the motor is 250 W or less, cuts out at 25 km/h and runs only while you pedal. Anything else is an e-moped that must be registered.",
       "Measure your donor bike's bottom-bracket width and rear dropout spacing with a ruler.",
       "Compare geared hub motors (simple, cheap) vs. mid-drive kits (better hill climbing) for your route."
     ],
@@ -54119,7 +54119,7 @@
     "firstMilestone": "Complete a safe test ride verifying brake stopping power and secure battery mounts",
     "nextSteps": [
       "Week 2: Cleanly zip-tie and weatherproof all connectors against road spray.",
-      "Week 3: Tune pedal-assist levels for natural range rather than full-throttle surges.",
+      "Week 3: Tune pedal-assist levels so the help feels smooth and the battery lasts.",
       "Week 4: Re-check spoke tension, axle nuts, and torque arm bolts after 100 km."
     ],
     "location": {
@@ -54293,7 +54293,7 @@
       "home",
       "safety"
     ],
-    "summary": "Rescue solid-wood chairs, dressers, and coffee tables from charity shops by tightening loose joints, cleaning grimy finishes, and rubbing on warm oils or shellac. SAFETY: Always test old painted pieces for lead, sand with a dust mask, and ventilate around strippers and finishes.",
+    "summary": "Rescue solid-wood chairs, dressers, and coffee tables from charity shops by tightening loose joints, cleaning grimy finishes, and rubbing on warm oils or shellac. SAFETY: Test old paint for lead first, and if it has lead don't sand or heat it. Wear a dust mask for other sanding and air the room around strippers and finishes.",
     "firstTenMinutes": [
       "Inspect a thrift piece to verify if the top is solid wood or ultra-thin veneer (never sand hard through veneer!).",
       "Wipe a hidden underside corner with mineral spirits to see how the grain glows when cleaned.",
@@ -54391,11 +54391,11 @@
       "diy",
       "safety"
     ],
-    "summary": "Build or refurbish a small gas or electric go-kart, balancing steering geometry, chain tension, braking, and chassis welds. SAFETY: always install chain guards, test brakes before high-speed runs, wear a helmet/gloves when driving, and use eye/ear protection during grinding or welding.",
+    "summary": "Build or refurbish a small gas or electric go-kart, balancing steering geometry, chain tension, braking, and chassis welds. SAFETY: always install chain guards, test brakes before high-speed runs, wear a helmet/gloves when driving, use eye/ear protection during grinding or welding, and never run a petrol engine indoors.",
     "firstTenMinutes": [
       "Decide between refreshing a cheap used rolling frame (fastest path) or welding a fresh box-tube chassis.",
       "Measure steering geometry basics (Ackermann steering) and chain alignment straightness.",
-      "Look up local outdoor kart tracks or private property rules where homemade karts may run safely."
+      "Find a kart track or private land where you're allowed to drive it. On a road or car park it's illegal in Ireland without tax, insurance and a licence."
     ],
     "resources": [
       {
@@ -55166,7 +55166,7 @@
       "seasonal",
       "safety"
     ],
-    "summary": "Wire colour LED strips where each light is controlled separately (WS2811/WS2812) to small controllers running WLED, or sequence them in xLights, to run dazzling window matrices, roofline chases, and music-synced holiday displays. SAFETY: use RCD-protected outdoor sockets, weatherproof enclosures, proper wire gauges, and inline DC fuses on every power-injection run.",
+    "summary": "Wire colour LED strips where each light is controlled separately (WS2811/WS2812) to small controllers running WLED, or sequence them in xLights, to run dazzling window matrices, roofline chases, and music-synced holiday displays. SAFETY: use RCD-protected outdoor sockets, weatherproof enclosures, proper wire gauges, and inline DC fuses on every power-injection run. Leave mains wiring to a registered electrician, and have someone steady any ladder.",
     "firstTenMinutes": [
       "Install xLights (free) and preview a virtual house layout to choreograph your first color chase with zero hardware.",
       "Plug the ESP32 into a computer and load WLED with the free web installer at install.wled.me (use Chrome or Edge).",
@@ -55221,7 +55221,7 @@
         "ESP32 board, 5 m addressable LED strip, 5 V power supply, inline fuse holder, and heat-shrink (~€55)"
       ],
       "upgrade": [
-        "Waterproof outdoor 12 V bullet pixels, Falcon/Kulp controller, Falcon Pi Player, and FM transmitter (check local low-power radio rules; e.g. US FCC Part 15 § 15.239 limits unlicensed FM to 250 µV/m at 3 m)"
+        "Waterproof outdoor 12 V bullet pixels, Falcon/Kulp controller, Falcon Pi Player, and FM transmitter (in Ireland only very low-power ones, up to 50 nW, need no licence)"
       ]
     },
     "typicalWeek": "1× sequencing evening in xLights + autumn outdoor build weekends",
@@ -56229,7 +56229,7 @@
       "sculpture",
       "safety"
     ],
-    "summary": "Melt scrap aluminum, bronze, or low-temp pewter and pour it into packed sand or lost-PLA molds to create solid ingots, figurines, and hardware parts. SAFETY: preheat ALL molds, ingots, and tools bone-dry (trapped moisture causes explosive steam blowouts!), wear leather apron, face shield, welding gloves, and natural fibers, and pour outdoors over dry sand/concrete—never wet pavement.",
+    "summary": "Melt scrap aluminum, bronze, or low-temp pewter and pour it into packed sand or lost-PLA molds to create solid ingots, figurines, and hardware parts. SAFETY: preheat ALL molds, ingots, and tools bone-dry (trapped moisture causes explosive steam blowouts!), wear leather apron, face shield, welding gloves, and natural fibers, and pour outdoors over a deep bed of dry sand, never bare concrete (it can burst) or wet ground.",
     "firstTenMinutes": [
       "Read backyard foundry safety rules first: moisture + molten metal = explosion, galvanized zinc = toxic fumes.",
       "Practise packing the oil-bonded casting sand (never add water to it) around a simple wooden knob or coin to understand draft angles and vents.",
@@ -56338,7 +56338,7 @@
       "precision",
       "safety"
     ],
-    "summary": "Transform blueprints and solid brass/aluminum bar stock into miniature running wobbler steam engines, Stirling heat engines, or live-steam locomotives. Combines lathe work, silver soldering, and fit tolerances. SAFETY: follow strict rotating-machinery discipline (no gloves/loose sleeves) and hydro-test any pressurized steam boiler well above working pressure before steaming.",
+    "summary": "Transform blueprints and solid brass/aluminum bar stock into miniature running wobbler steam engines, Stirling heat engines, or live-steam locomotives. Combines lathe work, silver soldering, and fit tolerances. SAFETY: follow strict rotating-machinery discipline (no gloves/loose sleeves) and never steam a boiler until a model engineering club inspector has pressure-tested and passed it.",
     "firstTenMinutes": [
       "Download plans for a classic beginner 'oscillating cylinder' (wobbler) air engine—run safely on compressed air first!",
       "Connect with a local model engineering society; many have club workshops and seasoned mentors.",
@@ -57276,7 +57276,7 @@
       "electronics",
       "safety"
     ],
-    "summary": "Unlike simply playing pinball, restoration brings battered electromechanical (EM) or solid-state arcade cabinets back to crisp playing condition—rebuilding flipper coils, replacing brittle rubber rings, waxing playfields, and recapping boards. SAFETY: ALWAYS unplug the machine AND safely discharge high-voltage filter capacitors/displays before touching power or score-display boards; live mains voltage exists inside the switch box even when switched off.",
+    "summary": "Unlike simply playing pinball, restoration brings battered electromechanical (EM) or solid-state arcade cabinets back to crisp playing condition—rebuilding flipper coils, replacing brittle rubber rings, waxing playfields, and recapping boards. SAFETY: Always unplug the machine first. Capacitors and score displays can still hold a dangerous charge, so leave those to someone experienced until you've been shown how. While plugged in, the switch box is live even when off.",
     "firstTenMinutes": [
       "Read PinWiki's safety and repair intro for either EM stepper-relay tables or solid-state CPU boards.",
       "Take high-resolution photos of every wiring harness under a lifted playfield before loosening a screw.",
@@ -58956,7 +58956,7 @@
       "mindful",
       "safety"
     ],
-    "summary": "Carve ergonomic eating and cooking spoons straight from fresh green birch, cherry, or fruitwood logs using just a sloyd knife and a curved hook knife. Fresh green wood slices like stiff butter—calm, portable, and soothing. Wear a cut-resistant glove on your holding hand and learn safe thumb-push grips.",
+    "summary": "Carve ergonomic eating and cooking spoons straight from fresh green birch, cherry, or fruitwood logs using just a sloyd knife and a curved hook knife. Fresh green wood slices like stiff butter—calm, portable, and soothing. SAFETY: Knife cuts are the usual injury, so wear a cut-resistant glove on your holding hand and learn safe thumb-push grips. Carrying a knife in public without a good reason is an offence in Ireland.",
     "firstTenMinutes": [
       "Learn the safe 'chest lever' and 'thumb-push' grips so the blade never travels toward your thighs or fingers.",
       "Sketch a gentle curved spoon outline (notice the crank angle between bowl and handle) on scrap birch.",
@@ -59018,7 +59018,7 @@
         "Small hand carving axe for splitting green logs, wooden chopping block, and baking/walnut oil curing"
       ]
     },
-    "typicalWeek": "2× peaceful 45m porch/park carving sessions",
+    "typicalWeek": "2× peaceful 45m porch or garden carving sessions",
     "firstMilestone": "Finish one usable, smooth-rimmed cooking or coffee scoop spoon oiled with food-safe oil",
     "nextSteps": [
       "Week 2: Keep green wood blanks sealed inside a ziplock bag in the fridge between sessions so they stay soft.",
@@ -74430,7 +74430,7 @@
       "sculpture",
       "safety"
     ],
-    "summary": "Transform crystal-clear directional-frozen ice blocks into shimmering bowls, geometric lanterns, or stylized creatures using flat chisels and hand saws. SAFETY: wear non-slip insulated waterproof boots, cut-resistant insulated gloves, and safety glasses against flying ice shards—never rush with chainsaws without formal training.",
+    "summary": "Transform crystal-clear directional-frozen ice blocks into shimmering bowls, geometric lanterns, or stylized creatures using flat chisels and hand saws. SAFETY: wear non-slip insulated waterproof boots, cut-resistant insulated gloves, and safety glasses against flying ice shards—never use a chainsaw without proper training.",
     "firstTenMinutes": [
       "Freeze a clear starter block using the cooler method: fill a small open-top insulated cooler with tap water in a chest freezer so air bubbles push downward.",
       "Sketch simple bold front and side profiles on plain paper—thin fragile necks snap fast in ice.",
@@ -80797,7 +80797,7 @@
       "repair",
       "safety"
     ],
-    "summary": "Routine checks and small jobs: engine oil, coolant, washer fluid, tyre pressure and tread, bulbs, wiper blades and filters. Leave brakes, airbags and high-voltage hybrid or electric parts to a qualified mechanic.",
+    "summary": "Routine checks and small jobs: engine oil, coolant, washer fluid, tyre pressure and tread, bulbs, wiper blades and filters. Leave brakes, airbags and high-voltage hybrid or electric parts to a qualified mechanic. SAFETY: A car can slip off a jack and crush you, so never get under it on a jack alone, and never open the coolant cap while hot.",
     "firstTenMinutes": [
       "Park on level ground with the engine off and cold, then find the dipstick, coolant tank and washer bottle using the owner's manual.",
       "Check each tyre's pressure against the figure on the door frame or in the manual, and look for cuts, bulges and worn tread.",
