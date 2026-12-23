@@ -171,3 +171,9 @@ test("boxes you type or pick in have edges of 3:1 or more in both themes", () =>
   }
   assert.ok(checked > 5);
 });
+
+test("the quiz strip on For fun comes after the page title", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const [title, strip, kinds] = ["<h1>For fun</h1>", 'id="quiz-banner"', 'id="domain-strip"'].map((s) => html.indexOf(s));
+  assert.ok(title > 0 && strip > title && kinds > strip);
+});

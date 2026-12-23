@@ -104,7 +104,6 @@
 .drawer-footer-dismiss { margin-left: auto; }
 
 /* Explore Quiz Callout Banner */
-.quiz-banner { margin-top: 4px; margin-bottom: 4px; }
 .quiz-banner-card {
   display: flex;
   align-items: center;
