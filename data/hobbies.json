@@ -5764,6 +5764,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "mindful",
       "no-gear",
@@ -16900,6 +16901,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "systems",
       "writing"
@@ -17004,6 +17006,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "practical",
       "exploration",
@@ -29989,6 +29992,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "infinite",
+    "dailyLife": true,
     "tags": [
       "repair",
       "community",
@@ -30514,6 +30518,7 @@
     "mentalLoad": "low",
     "skillCeiling": "casual",
     "popularity": 1,
+    "dailyLife": true,
     "tags": [
       "walking",
       "fitness",
@@ -33636,6 +33641,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "hosting",
       "social",
@@ -61585,6 +61591,7 @@
     "energy": "medium",
     "mentalLoad": "medium",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "pets",
       "fitness"
@@ -63934,6 +63941,7 @@
     "mentalLoad": "low",
     "skillCeiling": "deep",
     "popularity": 2,
+    "dailyLife": true,
     "tags": [
       "plants",
       "decor",
@@ -74616,6 +74624,7 @@
     "energy": "low",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "fashion",
       "vintage",
@@ -93215,6 +93224,7 @@
     "energy": "medium",
     "mentalLoad": "low",
     "skillCeiling": "deep",
+    "dailyLife": true,
     "tags": [
       "fitness",
       "strength"
