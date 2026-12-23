@@ -7205,7 +7205,7 @@
       "exploration",
       "safety"
     ],
-    "summary": "Pair any bicycle with Wandrer or Squadrats to turn ordinary rides into a fog-of-war map completion game. Every forgotten side street, canal path, and rural lane adds percentage points to your local map—giving cardio rides a built-in sense of discovery.",
+    "summary": "Pair any bicycle with Wandrer or Squadrats to turn ordinary rides into a fog-of-war map completion game. Every forgotten side street, canal path, and rural lane adds percentage points to your local map—giving cardio rides a built-in sense of discovery. SAFETY: cars are the main danger, so wear a helmet, use lights and look behind you before you turn.",
     "firstTenMinutes": [
       "Pick one nearby road or lane you have never ridden down.",
       "Ride a 20-minute loop connecting 2 new side roads.",
@@ -19753,7 +19753,7 @@
       "exploration",
       "safety"
     ],
-    "summary": "Check local spring low-tide charts and explore rocky shorelines—spotting beadlet anemones, blennies, barnacles, and sea slugs right in natural rock aquariums.",
+    "summary": "Check local spring low-tide charts and explore rocky shorelines—spotting beadlet anemones, blennies, barnacles, and sea slugs right in natural rock aquariums. SAFETY: the tide can cut you off and wet rock is slippery, so check the tide times, bring someone and keep watching the sea.",
     "firstTenMinutes": [
       "Check today's low-tide time for your nearest rocky coast.",
       "Arrive 45 minutes before dead low tide wearing grippy waterproof shoes, watch the incoming tide so you are never cut off, and never turn your back on the sea.",
@@ -26958,10 +26958,10 @@
       "observation",
       "safety"
     ],
-    "summary": "Check local geological maps for sedimentary limestone, shale, or coastal shingle beds, then scan loose scree piles along public beaches and legal exposures for ammonites, crinoids, brachiopods, or plant impressions—leaving cliff faces untouched.",
+    "summary": "Check local geological maps for sedimentary limestone, shale, or coastal shingle beds, then scan loose stones on public beaches and legal exposures for ammonites, crinoids, brachiopods, or plant impressions—leaving cliff faces untouched. SAFETY: falling rock and the rising tide are the real dangers, so keep well away from the foot of cliffs and check the tide times.",
     "firstTenMinutes": [
       "Look up a local geological map to see which rock age (Jurassic, Carboniferous, etc.) outcrops near your coast or river.",
-      "Check access rules and tide times, stay well back from the foot of cliffs (rocks fall without warning), and never hammer cliffs or protected sites.",
+      "Check access rules, any ban on taking beach stones, and tide times, stay well back from the foot of cliffs (rocks fall without warning), and never hammer cliffs or protected sites.",
       "Study photos of the 3 most common fossils in your region so your eyes know what curved ribs or rings to scan for."
     ],
     "resources": [
@@ -29128,7 +29128,7 @@
       "observation",
       "safety"
     ],
-    "summary": "Practice safe armchair radar-reading and stationary skywatching—tracking supercells, shelf clouds, and gust fronts from well outside harm's way, and completing free weather-spotter training (like NOAA SKYWARN) before ever driving toward a storm.",
+    "summary": "Practice safe armchair radar-reading and stationary skywatching—tracking supercells, shelf clouds, and gust fronts from well outside harm's way, and completing free weather-spotter training (like NOAA SKYWARN) before ever driving toward a storm. SAFETY: lightning is the real danger, so go indoors as soon as you hear thunder and stay in until 30 minutes after the last clap.",
     "firstTenMinutes": [
       "Open the NOAA Storm Prediction Center outlook to see how forecasters map convective risk zones.",
       "Bookmark a free SKYWARN online spotter training module to learn storm structure, lightning safety, and reporting criteria.",
@@ -29197,7 +29197,7 @@
       ],
       "upgrade": [
         "One-time radar app (e.g., RadarScope, ~€10) showing base reflectivity, correlation coefficient, and storm-relative velocity",
-        "Basic tripod + phone lightning-capture workflow from behind closed glass"
+        "Basic tripod so your phone can film lightning through a closed window while you stay well back"
       ]
     },
     "typicalWeek": "2× 10–15m convective outlook checks, ramping to 30–60m radar-watching during active fronts",
@@ -38517,6 +38517,9 @@
       "Week 3: Practice safe cleaning—never shock cold glass with boiling water, and keep delicate labels dry.",
       "Week 4: Always backfill your holes completely and pack out modern broken glass or scrap safely."
     ],
+    "ageLegal": {
+      "note": "In Ireland you need the landowner's permission, and digging to look for archaeological objects needs a licence. Report anything that may be archaeological to the National Museum of Ireland within 96 hours."
+    },
     "weather": "fair-weather",
     "needsCar": true,
     "needs": null,
@@ -40254,10 +40257,10 @@
       "water",
       "safety"
     ],
-    "summary": "Cast a high-strength neodymium magnet tied to braided rope into canals, docks, or bridges to pull up lost tools and historic iron—strictly obeying local waterway laws and strict unexploded-ordnance safety rules.",
+    "summary": "Cast a high-strength neodymium magnet tied to braided rope into canals, docks, or bridges to pull up lost tools and historic iron—strictly obeying local waterway laws and strict unexploded-ordnance safety rules. SAFETY: deep water and crushing magnets are the real dangers, so wear gloves, never go alone and never tie the rope to yourself.",
     "firstTenMinutes": [
       "Check local municipal, canal, and heritage laws—magnet fishing is banned in some waterways and countries.",
-      "Review UXO safety rules: if you ever pull up ammunition, grenades, or unexploded ordnance, DO NOT touch or take it home—leave it in the water, move back, and call police immediately.",
+      "Review UXO safety rules: if you ever pull up ammunition, grenades, or unexploded ordnance, do not touch it or bring it ashore. Leave it where it is, move well back and ring 999 or 112.",
       "Tie the magnet on with a bowline or Palomar knot, never loop the rope round your wrist or body, and keep fingers clear: these magnets can crush, and must stay away from pacemakers."
     ],
     "resources": [
@@ -40941,7 +40944,7 @@
       "water",
       "safety"
     ],
-    "summary": "Walk exposed tidal riverbanks and foreshores at low tide to spot clay pipes, pottery sherds, and lost coins by eye—strictly following tide charts, local permits (such as the Port of London Authority Thames Foreshore permit), and heritage reporting rules.",
+    "summary": "Walk exposed tidal riverbanks and foreshores at low tide to spot clay pipes, pottery sherds, and lost coins by eye—strictly following tide charts, local permits (such as the Port of London Authority Thames Foreshore permit), and heritage reporting rules. SAFETY: the tide and soft mud can trap you, so check the tide times, stay off soft mud and never go alone.",
     "firstTenMinutes": [
       "Check legal access and permit requirements first: the Thames requires an official Port of London Authority permit, and many historic foreshores restrict digging or collecting.",
       "Read a live tide chart for your chosen stretch and plan to exit at least 45 minutes before the incoming tide turns risky.",
@@ -41017,10 +41020,13 @@
     "typicalWeek": "One timed low-tide foreshore walk when tides align, followed by gentle fresh-water rinsing and ID",
     "firstMilestone": "Complete a safe, permitted surface-only walk timed strictly to the tide table and identify three eras of pottery or glass",
     "nextSteps": [
-      "Week 2: Check local reporting protocols (like the Portable Antiquities Scheme in the UK) for any significant historic find.",
+      "Week 2: Learn where to report historic finds: the National Museum in Ireland, the Portable Antiquities Scheme in England and Wales.",
       "Week 3: Treat river water cautiously—keep cuts covered and wash hands thoroughly before eating.",
       "Week 4: Keep a tide-and-stretch journal noting how winter storms uncover new shingle patches."
     ],
+    "ageLegal": {
+      "note": "In Ireland, digging or using a detector to look for archaeological objects needs a licence. Report anything that may be archaeological to the National Museum of Ireland within 96 hours."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -50300,7 +50306,7 @@
     "summary": "Unlike balm/serum blending (DIY skincare), soapmaking transforms plant oils with sodium hydroxide (lye) into lasting cleansing bars—or starts gently with melt-and-pour bases. Safety for cold-process: lye (NaOH) causes severe chemical burns; ALWAYS wear sealed splash goggles, heavy nitrile gloves, long sleeves, ventilate fumes, and ALWAYS pour lye INTO cold water (never water into lye).",
     "firstTenMinutes": [
       "Try one gentle melt-and-pour glycerin bar first, OR read a verified lye calculator guide end-to-end before touching NaOH.",
-      "Set aside a dedicated stick blender, thermometer, and silicone loaf mold strictly for soap—never food.",
+      "Set aside a dedicated stick blender, thermometer, and silicone loaf mold strictly for soap—never food. Keep aluminium pots and spoons away from lye: they react.",
       "If you go cold-process, put goggles and gloves on before opening the lye, and weigh every oil and lye gram on a digital scale (never by volume)."
     ],
     "resources": [
@@ -54006,6 +54012,9 @@
       "Week 3: Practice slow compound moves (pull-back + subtle tilt up) for cinematic reveals.",
       "Week 4: Always review wind aloft and battery return-to-home margins before takeoff."
     ],
+    "ageLegal": {
+      "note": "In Ireland you must be 16 to register as a drone operator with the IAA. Under 16, a parent or guardian registers and has to train and supervise you."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -54241,6 +54250,9 @@
       "Week 3: Learn Betaflight basics (always remove propellers while plugged into USB!).",
       "Week 4: Replace a bent prop or motor plug and log your first outdoor park flight with a spotter."
     ],
+    "ageLegal": {
+      "note": "In Ireland, register with the IAA before flying outdoors any drone of 250 g or more, or with a camera. You must be 16 to register; under 16, a parent or guardian registers and supervises you."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -57803,6 +57815,9 @@
       "Week 3: Practice slow figure-eights keeping collective pitch smooth in gentle breeze.",
       "Week 4: Always inspect rotor blade grips, links, and tail belt tension after any hard landing."
     ],
+    "ageLegal": {
+      "note": "In Ireland model aircraft count as drones: register with the IAA if yours is 250 g or more or has a camera. You must be 16 to register; under 16, a parent or guardian registers and supervises you."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -57932,6 +57947,9 @@
       "Week 3: Practice flying strictly into the wind during takeoff and final landing flare.",
       "Week 4: Repair a dented foam nose cleanly with hot glue and packing tape (badges of honor!)."
     ],
+    "ageLegal": {
+      "note": "In Ireland model aircraft count as drones: register with the IAA if yours is 250 g or more or has a camera. You must be 16 to register; under 16, a parent or guardian registers and supervises you."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -60628,7 +60646,7 @@
       "mapping",
       "safety"
     ],
-    "summary": "Combine distance hiking with overnight backcountry camping, balancing shelter, water filtration, calories, and pack weight. Follow Leave No Trace, check local fire bans and permits, carry offline maps plus a backup battery, and always share your route and return time.",
+    "summary": "Combine distance hiking with overnight backcountry camping, balancing shelter, water filtration, calories, and pack weight. Follow Leave No Trace, check local fire bans and permits, carry offline maps plus a backup battery, and always share your route and return time. SAFETY: cold, wet weather catches beginners out, so check the forecast and keep one set of warm clothes dry.",
     "firstTenMinutes": [
       "Pick a forgiving 1-night beginner route (6–10km each way) with reliable water and legal camp spots.",
       "List the three big things to own or borrow: a backpack, a tent, and a sleeping bag with a mat.",
@@ -61104,7 +61122,7 @@
     "summary": "Manage honeybee hives across the seasons — reading brood frames, monitoring varroa mites, preventing swarms, and harvesting surplus honey. Safety & legal: join a local association first, wear a ventilated suit and veil, know your sting-allergy status (carry an EpiPen if prescribed), check municipal hive placement rules, and register hives where required.",
     "firstTenMinutes": [
       "Find your nearest local beekeeping association — nearly all run beginner taster days with spare suits.",
-      "Check local city/HOA/agricultural hive registration rules and safe water-source etiquette for neighbors.",
+      "Ask them about registering with the Department of Agriculture (needed if you produce honey) and giving bees water so they stay out of neighbours' gardens.",
       "Read a quick overview of the seasonal calendar (spring buildup, swarm season, mite checks, winter prep)."
     ],
     "resources": [
@@ -61668,6 +61686,9 @@
       "Week 3: Practice safe ferro-rod ignition using cotton balls or shed birch bark in a permitted fire ring.",
       "Week 4: Learn five useful native woods (best tinder, best bow-drill, best spoon carving)."
     ],
+    "ageLegal": {
+      "note": "In Ireland it is an offence to have a knife in a public place without a good reason. Keep it packed away until you are somewhere you have permission to use it."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -64212,7 +64233,7 @@
         "9ft 5wt combo with line, tapered leader, barbless fly assortment, polarized glasses, and nippers (€220)"
       ],
       "upgrade": [
-        "Breathable chest waders/boots, silicone net, tying vise to craft your own flies, and wading staff"
+        "Breathable chest waders with a wading belt, boots, silicone net, tying vise to craft your own flies, and wading staff"
       ]
     },
     "typicalWeek": "1× 20m lawn casting drill + 1 weekend morning river/lake session",
@@ -64499,7 +64520,7 @@
       "cooking",
       "safety"
     ],
-    "summary": "Learn wildlife ecology, scent/wind reading, ethical shot placement, and nose-to-tail butchery through licensed conservation-based hunting. Safety & legal: complete official hunter-education safety courses, hold valid licenses/tags and explicit landowner permission, treat every firearm/bow as loaded, verify target and safe backstop, and wear high-visibility hunter orange as required.",
+    "summary": "Learn wildlife ecology, scent/wind reading, ethical shot placement, and nose-to-tail butchery through licensed conservation-based hunting. Safety & legal: take a hunter safety course, get a firearm certificate, any hunting licence and the landowner's permission, and treat every firearm as loaded. Be sure of your target and what is behind it, and wear high-visibility orange.",
     "firstTenMinutes": [
       "Look up your region's mandatory hunter-safety education course and licensing requirements.",
       "Research mentored newcomer programs run by wildlife agencies or conservation groups.",
@@ -64555,13 +64576,13 @@
         "€1,000+ camo wardrobes and rangefinders — scent awareness, wind direction, and quiet sitting beat fancy patterns"
       ],
       "starter": [
-        "Safety course, tags/license, orange vest/hat, sharp field knife, and borrowed binoculars (about €115, plus club fees)"
+        "Safety course, licence, orange vest/hat, sharp field knife, and borrowed binoculars (about €115, plus club fees)"
       ],
       "upgrade": [
-        "Reliable 8×42 optics, dedicated firearm/bow with safe locking storage, vacuum sealer, and meat grinder"
+        "Reliable 8×42 optics, your own firearm with safe locked storage, vacuum sealer, and meat grinder"
       ]
     },
-    "typicalWeek": "Off-season: scouting & range/archery practice; season: dawn/dusk field sits",
+    "typicalWeek": "Off-season: scouting & range practice; season: dawn/dusk field sits",
     "firstMilestone": "Complete official hunter-safety certification and shadow an experienced ethical mentor",
     "nextSteps": [
       "Week 2: Practice quiet walking, wind checking, and judging distances accurately outdoors.",
@@ -64570,7 +64591,7 @@
     ],
     "ageLegal": {
       "minAge": 16,
-      "note": "In Ireland, hunting with a firearm requires age 16+, a Garda firearm certificate, landowner permission and (for deer) an NPWS licence with approved training; 14+ may hold a supervised training certificate."
+      "note": "In Ireland, hunting with a firearm requires age 16+, a Garda firearm certificate, landowner permission and (for deer) an NPWS licence with approved training; 14+ may hold a supervised training certificate. Hunting animals with arrows, including from a bow or crossbow, is illegal."
     },
     "weather": "seasonal",
     "needsCar": true,
@@ -65476,7 +65497,7 @@
     "firstMilestone": "Research your region's native amphibians and reptiles, complete a quiet field walk checking sun-warmed edges or damp ponds, and log one photo or audio call cleanly.",
     "nextSteps": [
       "Week 2: Practice 'biosecurity boot cleaning' between wetlands and distinguish frogspawn clumps from toadspawn ribbons and newt egg-wrapped leaves.",
-      "Week 3: Compare diurnal basking spots (south-facing stone walls, bramble margins at 10–11 AM) against nocturnal damp road-verge listening conditions.",
+      "Week 3: Compare diurnal basking spots (south-facing stone walls, bramble margins at 10–11 AM) against damp road verges after dark (go with someone and wear hi-vis).",
       "Week 4: Submit sightings to a regional herp atlas or iNaturalist with sensitive locations obscured so rare hibernacula and breeding ponds stay protected."
     ],
     "location": {
@@ -65704,7 +65725,7 @@
         "Mason/Kilner jars, airlock lids, garden trowel, seeds, and basic hand-tool repair set (€60)"
       ],
       "upgrade": [
-        "Pressure canner, rain-barrel irrigation, raised cedar beds, and backyard poultry run"
+        "Pressure canner, rain-barrel irrigation, raised cedar beds, and backyard hen run (even one hen must be registered with the Department of Agriculture)"
       ]
     },
     "typicalWeek": "2–3 small weekend/evening craft, garden, or pantry batch sessions",
@@ -67129,7 +67150,7 @@
     ],
     "ageLegal": {
       "minAge": 16,
-      "note": "In Ireland, road riding needs a motorcycle licence: AM or A1 from 16, A2 from 18, and A from 20 (progressive) or 24 (direct access)."
+      "note": "In Ireland, road riding needs a motorcycle licence: AM or A1 from 16, A2 from 18, and A from 20 (progressive) or 24 (direct access). Learners must finish Initial Basic Training (IBT) before riding on the road."
     },
     "weather": "fair-weather",
     "needsCar": true,
@@ -67727,10 +67748,10 @@
       "adventure",
       "safety"
     ],
-    "summary": "Travel slowly along legal unpaved tracks, forest roads, and remote landscapes relying on your own vehicle for camp, water, cooking, and navigation. Ethics & safety: stay strictly on legal public tracks (Tread Lightly!), never drive solo into deep mud/water crossings without recovery training, carry offline maps, extra water, and tire repair gear.",
+    "summary": "Travel slowly along unpaved tracks you are allowed to use, relying on your own vehicle for camp, water, cooking, and navigation. Ethics & safety: stay strictly on legal public tracks (Tread Lightly!), never drive solo into deep mud/water crossings without recovery training, carry offline maps, extra water, and tire repair gear.",
     "firstTenMinutes": [
-      "Check legal green-lane / public-land / forestry road maps in your region (tread-lightly access matters!).",
-      "Audit the vehicle you *already* own — most AWDs and wagons handle easy gravel forest tracks safely.",
+      "Find out which tracks you may drive: in Ireland you need the owner's permission, and Coillte bans off-road vehicles in its forests.",
+      "Audit the vehicle you *already* own — most AWDs and wagons handle easy gravel tracks safely.",
       "Assemble a realistic weekend loadout list: water jug, air compressor, tow strap, and simple camp stove."
     ],
     "resources": [
@@ -69550,9 +69571,9 @@
       "fishing",
       "safety"
     ],
-    "summary": "The most selective, zero-bycatch form of fishing — combining freediving calm with careful underwater stalking for legally sized reef or coastal fish. CRITICAL SAFETY: NEVER dive alone (strict one-up/one-down buddy system prevents fatal shallow-water blackout!), NEVER hyperventilate, take a certified freediving safety course first, use a high-vis dive flag/float (boat traffic!), hold valid permits/size limits, and never load bands out of water.",
+    "summary": "The most selective, zero-bycatch form of fishing — combining freediving calm with careful underwater stalking for legally sized reef or coastal fish. CRITICAL SAFETY: NEVER dive alone (strict one-up/one-down buddy system prevents fatal shallow-water blackout!), NEVER hyperventilate, take a certified freediving safety course first, use a high-vis dive flag/float (boat traffic!), keep to permits and size limits, and never load bands out of water.",
     "firstTenMinutes": [
-      "Look up local spearfishing laws, protected marine reserves, licensing, and species size/bag limits.",
+      "Check the rules first: in Ireland a speargun needs a Garda firearm certificate. Look up protected marine areas and size and bag limits too.",
       "Find a certified beginner freediving course (Level 1 / AIDA 1–2) to learn breath-hold rescue *before* buying a speargun.",
       "Practice calm, comfortable snorkeling and duck-diving with a buddy in a clear shallow bay."
     ],
@@ -69628,6 +69649,10 @@
       "Week 3: Practice slow silent duck dives and equalizing ears early before pressure hurts.",
       "Week 4: Always confirm exact species ID and legal minimum size *before* taking any shot."
     ],
+    "ageLegal": {
+      "minAge": 16,
+      "note": "In Ireland a speargun counts as a firearm: you need a Garda firearm certificate to own or use one, and you must be at least 16."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -70430,6 +70455,9 @@
       "Week 3: Keep a dedicated 'always-packed' kit so Friday departures take 10 minutes flat.",
       "Week 4: Always leave overnight pull-outs cleaner than found and respect local quiet hours."
     ],
+    "ageLegal": {
+      "note": "In Ireland a van taxed as a goods vehicle cannot be used for leisure trips; it has to be taxed privately. Tell your insurer about any changes you make to the vehicle."
+    },
     "location": {
       "kind": "venue",
       "required": false,
@@ -79331,7 +79359,7 @@
       "community",
       "safety"
     ],
-    "summary": "Transform blank interior accent walls, backyard fences, or legal community spaces with bold giant-scale graphics using exterior acrylic house paint, rollers, or spray cans. SAFETY: always obtain explicit property permission first, wear a certified VOC respirator when using spray paints or oil primers, and follow sturdy ladder safety.",
+    "summary": "Transform blank interior accent walls, backyard fences, or legal community spaces with bold giant-scale graphics: interior paint indoors, exterior acrylic paint or spray cans outside. SAFETY: always obtain explicit property permission first, wear a certified VOC respirator when using spray paints or oil primers, and follow sturdy ladder safety.",
     "firstTenMinutes": [
       "Sketch one crisp high-contrast colour design at A4 ratio matching your target wall or plywood sheet (e.g., 2×3).",
       "Learn the fast 'doodle grid' trick: cover a big wall loosely in random playful symbols, photograph it, overlay your sketch at 50% opacity on your phone, and transfer curves cleanly with zero tedious string grids!",
@@ -93956,7 +93984,7 @@
       "endurance",
       "safety"
     ],
-    "summary": "Full-body rhythmic gliding across flat and rolling winter trails using lightweight skis with free heels—much cheaper and quieter than downhill resorts. Classic style in parallel tracks feels as natural as brisk walking with a joyful slide.",
+    "summary": "Full-body rhythmic gliding across flat and rolling winter trails using lightweight skis with free heels—much cheaper and quieter than downhill resorts. Classic style in parallel tracks feels as natural as brisk walking with a joyful slide. SAFETY: beginners mostly get hurt going downhill, so learn to slow down with a snowplough (ski tips together) before you try hills.",
     "firstTenMinutes": [
       "Rent classic cross-country skis, boots, and poles at a Nordic center trailhead.",
       "Step into the flat nursery lane and glide forward transferring weight fully from left ski to right.",
@@ -100947,10 +100975,10 @@
         "Ropes, harnesses, and trad racks until ready to progress to guided Grade 2/3 scrambling"
       ],
       "starter": [
-        "Grippy trail/approach shoes, rain shell, 20 L pack, whistle, paper map, and dry weather window"
+        "Grippy trail/approach shoes, climbing helmet, rain shell, 20 L pack, whistle, paper map, and dry weather window"
       ],
       "upgrade": [
-        "Lightweight climbing helmet (for rockfall gullies), compact bivy bag, and mountain navigation course"
+        "Compact bivy bag, and mountain navigation course"
       ]
     },
     "typicalWeek": "1× weekend dry-weather ridge or gully outing",
@@ -101412,7 +101440,7 @@
     "firstMilestone": "Complete a safe 500 m vertical guided tour including clean kick-turns and skin transition",
     "nextSteps": [
       "Week 2: Check your region's daily avalanche bulletin even on weeks you aren't heading out.",
-      "Week 3: Practice fast transceiver-search drills buried in a park or snowbank with partners.",
+      "Week 3: With partners, hide a beacon (never a person) in a park or snowbank and practise finding it fast.",
       "Week 4: Always pack an emergency bivy, headlamp, extra warm gloves, and clear turnaround time."
     ],
     "location": {
@@ -101760,7 +101788,7 @@
     "firstMilestone": "Link calm heel-to-toe S-turns down an entire green run without catching an edge",
     "nextSteps": [
       "Week 2: Keep weight subtly over your lead foot—leaning back guarantees spinning out.",
-      "Week 3: Practice falling cleanly with forearms crossed over chest (never catching with open palms!).",
+      "Week 3: Practise falling with your fists closed, staying loose and rolling with it; never catch yourself with an open hand.",
       "Week 4: Always respect slope right-of-way rules and stop off to the side where riders uphill can see you."
     ],
     "location": {
@@ -103248,7 +103276,7 @@
       "balance",
       "safety"
     ],
-    "summary": "Exploring unpaved forestry tracks, green lanes, and rocky backroads on nimble lightweight dual-sport or trail bikes—half balance puzzle, half backcountry adventure. Safety reminder: ride strictly on legal marked trails with proper licensing, ALWAYS wear full armored kit (MX helmet, goggles, rigid off-road boots, knee/elbow/chest protection), and never ride remote trails alone.",
+    "summary": "Exploring dirt tracks and rocky backroads, where riding is allowed, on nimble lightweight dual-sport or trail bikes—half balance puzzle, half backcountry adventure. Safety reminder: ride strictly on legal marked trails with proper licensing, ALWAYS wear full armored kit (MX helmet, goggles, rigid off-road boots, knee/elbow/chest protection), and never ride remote trails alone.",
     "firstTenMinutes": [
       "Book a guided beginner trail-riding school day with lightweight dual-sport bike and full armored kit supplied.",
       "Stand calmly on the footpegs over bumpy sections—keep knees gripping the tank lightly and elbows raised.",
@@ -103305,7 +103333,7 @@
         "Own certified MX helmet, rigid ankle-braced dirt boots, knee guards, and compact tube/tool roll"
       ]
     },
-    "typicalWeek": "1–2× monthly guided or buddy legal green-lane rides",
+    "typicalWeek": "1–2× monthly guided or buddy rides where off-road biking is allowed",
     "firstMilestone": "Clear a full beginner dirt-and-gravel loop standing balanced over loose climbs and ruts",
     "nextSteps": [
       "Week 2: Slow down past horses, cyclists, and hikers—cut throttle completely to keep legal trails open.",
