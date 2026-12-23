@@ -207,7 +207,7 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 | Section | For | Holds |
 |---|---|---|
 | **For fun** | Enjoying yourself | 944 hobbies |
-| **Useful** | Learning something you will need | 77 entries: 70 Daily-life skills and 7 Useful-only ones |
+| **Useful** | Learning something you will need | 76 entries: 69 Daily-life skills and 7 Useful-only ones |
 | **Curious** | Getting into a topic | 76 interests |
 
 - Decided by Charlie (23 Dec 2026): First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting and Everyday Negotiation are Useful only; other Daily-life skills show in both. A Useful page is a checklist plus guides, with no cost, commitment or quiz matching.
@@ -228,6 +228,7 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - **Decided** (Charlie, 21 Dec 2026): party tricks such as bottle flipping do not count. The label is for skills that are useful in daily life, and they are not.
 - New skill entries need Charlie's approval like any other new hobby.
 - **23 Dec 2026**: ten more labelled (walking, home workouts, mobility, dog training, houseplants, repair café fixing, thrift shopping, hosting dinner parties, personal style, knowledge vaults), 70 in total.
+- **23 Dec 2026**: PC Building unlabelled at Charlie's request (it stays in For fun), 69 in total.
 
 ## Session log
 

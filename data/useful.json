@@ -13,7 +13,7 @@
     "mind": ["study-skills", "clear-writing", "public-speaking", "language-learning", "debating", "shorthand", "memory-palace", "note-systems", "personal-knowledge-vault", "bullet-journaling", "fermi-estimation", "zetamac", "calligraphy-handlettering", "sign-language-basics"],
     "travel": ["driving", "bicycle-maintenance", "car-maintenance", "orient-map-compass", "car-detailing", "motorcycle-maintenance", "small-engine-repair", "camping", "bushcraft"],
     "body": ["first-aid", "swimming", "daily-walking", "strength-training", "home-workouts", "mobility-stretching", "boxing", "brazilian-jiu-jitsu", "judo", "krav-maga"],
-    "tech": ["online-safety", "monkeytype", "photography", "pc-building", "self-hosting-homelab"],
+    "tech": ["online-safety", "monkeytype", "photography", "self-hosting-homelab"],
     "self": ["hair-braiding", "home-haircutting", "personal-style", "dog-training-and-agility"]
   },
   "checklists": {
@@ -1583,36 +1583,6 @@
       {
         "id": "call-112-999-ask",
         "text": "Call 112 or 999 and ask for Mountain Rescue, giving your location, if in trouble in the hills"
-      }
-    ],
-    "pc-building": [
-      {
-        "id": "name-main-parts-pc",
-        "text": "Name the main parts of a PC and what each does"
-      },
-      {
-        "id": "check-parts-list-for",
-        "text": "Check a parts list for compatibility and enough power"
-      },
-      {
-        "id": "shut-down-unplug-ground",
-        "text": "Shut down, unplug and ground yourself before touching parts"
-      },
-      {
-        "id": "add-replace-stick-ram",
-        "text": "Add or replace a stick of RAM or a drive"
-      },
-      {
-        "id": "assemble-pc-that-boots",
-        "text": "Assemble a PC that boots to the BIOS, never opening the power supply itself"
-      },
-      {
-        "id": "install-operating-system-drivers",
-        "text": "Install an operating system and drivers"
-      },
-      {
-        "id": "check-temperatures-work-out",
-        "text": "Check temperatures and work out why a PC won't start"
       }
     ],
     "personal-budgeting": [
