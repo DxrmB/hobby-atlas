@@ -29,7 +29,7 @@ Local-first catalog of **949 active hobbies** across 8 domains (seven of them sp
 
 ## Planned
 See [ROADMAP.md](ROADMAP.md).
-Open work is listed under Open Now there: checking the Useful checklists and some startup costs, and better links for 23 hobbies.
+Open work is listed under Open Now there: better links for 23 hobbies and a test on a real phone.
 
 ## Run Locally
 ```bash

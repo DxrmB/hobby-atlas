@@ -7047,7 +7047,7 @@
         "Carbon frames, power meters, and paid cycling subscriptions"
       ],
       "starter": [
-        "Existing bike, helmet, floor pump, and phone in pocket"
+        "Your own bike or a used one (from ~€150), helmet, floor pump, and phone in pocket"
       ],
       "upgrade": [
         "Simple bar phone mount, rechargeable lights, and spare tube + levers"
@@ -35005,10 +35005,10 @@
       "meal-optimization"
     ],
     "costBreakdown": {
-      "startup": "€200–280",
+      "startup": "€260–330",
       "monthly": "€10–25",
-      "startupEurMin": 200,
-      "startupEurMax": 280,
+      "startupEurMin": 260,
+      "startupEurMax": 330,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
       "note": "Do NOT confuse a pressure cooker/Instant Pot with a certified stovetop pressure canner."
@@ -43409,10 +43409,10 @@
       "scale-models-gunpla"
     ],
     "costBreakdown": {
-      "startup": "€55–90",
+      "startup": "€80–120",
       "monthly": "€15–40",
-      "startupEurMin": 55,
-      "startupEurMax": 90,
+      "startupEurMin": 80,
+      "startupEurMax": 120,
       "monthlyEurMin": 15,
       "monthlyEurMax": 40,
       "note": "Interlocking gym floor mats are an affordable EVA foam source for learning armor shapes."
@@ -58993,10 +58993,10 @@
       "orient-map-compass"
     ],
     "costBreakdown": {
-      "startup": "€50–250",
+      "startup": "€140–300",
       "monthly": "€10–30",
-      "startupEurMin": 50,
-      "startupEurMax": 250,
+      "startupEurMin": 140,
+      "startupEurMax": 300,
       "monthlyEurMin": 10,
       "monthlyEurMax": 30,
       "note": "Start cheap by borrowing/renting a pack and tent for your first shakedown overnight, then buy used or budget trail staples."
@@ -59006,7 +59006,7 @@
         "Ultralight titanium cooksets and €600 down quilts — borrow a friend's spare tent or rent for night one"
       ],
       "starter": [
-        "Used 55L pack, foam sleeping pad, water squeeze filter, headlamp, and basic budget tent/sleeping bag (€60–150)"
+        "Used 55L pack, foam sleeping pad, water squeeze filter, headlamp, and basic budget tent/sleeping bag (€140–250)"
       ],
       "upgrade": [
         "Sub-1kg trekking-pole tent, R4+ inflatable pad, down quilt, and lightweight trail runners"
@@ -60421,10 +60421,10 @@
       "hiking"
     ],
     "costBreakdown": {
-      "startup": "€45–150",
+      "startup": "€80–180",
       "monthly": "€15–40",
-      "startupEurMin": 45,
-      "startupEurMax": 150,
+      "startupEurMin": 80,
+      "startupEurMax": 180,
       "monthlyEurMin": 15,
       "monthlyEurMax": 40,
       "note": "Start with a basic 2–3 person tent and borrowed sleeping bags before investing in higher-R-value pads or stoves."
@@ -60434,7 +60434,7 @@
         "Giant 6-person cabin tents and power stations — borrow first to learn how cold/warm you actually sleep"
       ],
       "starter": [
-        "Basic dome tent, foam pad, warm sleeping bag, headlamp, and enamel mug (€50–120)"
+        "Basic dome tent, foam pad, warm sleeping bag, headlamp, and enamel mug (€80–150)"
       ],
       "upgrade": [
         "Thick insulated inflatable pad, canister/double-burner stove, camp chair, and tarp awning"
@@ -72133,10 +72133,10 @@
       "calligraphy-handlettering"
     ],
     "costBreakdown": {
-      "startup": "€35–65",
+      "startup": "€70–100",
       "monthly": "€10–25",
-      "startupEurMin": 35,
-      "startupEurMax": 65,
+      "startupEurMin": 70,
+      "startupEurMax": 100,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
       "note": "Start free/cheap in your marker blackbook; once visiting a legal wall, invest in a proper VOC respirator first and 3–4 low-pressure cans (~€5–6 each)."
@@ -72146,7 +72146,7 @@
         "20-can artist packs before locking letter fundamentals in a blackbook"
       ],
       "starter": [
-        "A4 marker blackbook, alcohol/acrylic markers, VOC respirator, and 3–4 cans + caps for a legal board (~€50)"
+        "A4 marker blackbook, alcohol/acrylic markers, VOC respirator, and 3–4 cans + caps for a legal board (~€70)"
       ],
       "upgrade": [
         "Low-pressure artist cans (Montana/Loop), full cap assortment, reusable half-mask respirator, and plywood practice sheet"

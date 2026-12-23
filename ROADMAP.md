@@ -4,16 +4,15 @@ Living plan for **Otium** (called Hobby Atlas until 23 Dec 2026).
 
 ## Open Now (23 Dec 2026)
 Everything planned so far is built. What is left:
-- **Check the Useful checklists** against sources. Written in one pass; see Session log for what was not checked.
-- **Startup costs**: review the figures that look wrong (see Planned features, Starter shopping list).
 - **Weak links**: 23 hobbies still have no better source (see Next up).
-- **Untested**: a real phone, offline / service worker update, Find Nearby and the Match Quiz since the free-time app change.
+- **Untested**: a real phone (needs Charlie).
 
 Waiting on Charlie:
 - Should someone who saved a Useful-only hobby still get its normal hobby page from My Bench (current behaviour)?
 - Should the quiz start with "What are you in the mood for?"
 - Rename the repository (would probably break the old website link)?
 - More interests (on 20 Dec: not yet).
+- Parametric CAD Modeling costs €180+ for a 3D printer, though its page says you do not need one. Make it free, or list the printer in its starter gear?
 
 ## Current Direction
 - **Free time, not only hobbies** (set 23 Dec 2026): three sections, For fun, Useful and Curious (see Free-time app). New Useful entries need Charlie's approval, like new hobbies.
@@ -194,7 +193,7 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 
 ## Planned features (all built 23 Dec 2026)
 Chosen by Charlie, 22 Dec 2026.
-- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged); only a few prices were spot-checked. Open: some startup figures look too low (backpacking, camping, pressure canning, cosplay, graffiti) and cycling-exploration and 3d-printing-cad cost gear their starter list does not mention.
+- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged); only a few prices were spot-checked. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. Open: 3d-printing-cad (see Waiting on Charlie).
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`. **Done** (23 Dec 2026).
 - **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 908 of 949 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
 
@@ -256,3 +255,9 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 - New guide links: the advanced driving course is a paid UK one, the advanced food link is a 2011 FSAI report; rsa.ie, safefood.net and garda.ie blocked checks so are not linked.
 - Pairs: gold panning and balloon radio rules not confirmed.
 - Shopping prices: most not checked. Spot checks suggest respirators, pressure canners, Raspberry Pi and the 3D printer are listed low.
+
+### 23 Dec 2026: checklist, cost and browser checks
+- Useful checklists: the legal, first aid, food safety and water claims were checked against official pages or search summaries; no changes needed. Permit age, EDT, the 6-month wait and N plates still rest on search summaries (citizensinformation and rsa.ie block automated reads); the 12-session EDT count was not confirmed. Practical technique steps (tools, knife, strength, Krav Maga wording) were not source-checked.
+- Startup costs: five raised (above). `sw.js` cache is `v74`.
+- Browser (Firefox): Match Quiz through to results, Find Nearby with live OpenStreetMap results around Letterkenny, offline reload and a service worker update all worked.
+- Weak links: not rechecked again (already done the same day).
