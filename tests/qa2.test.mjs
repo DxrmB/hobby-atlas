@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { focusKey, restoreFocusKey } from "../js/utils.js";
 import { createDefaultState, createDefaultFilters, applyUrlToFilters } from "../js/state.js";
 import { renderBenchView } from "../js/views/bench.js";
+import { renderDetailDrawer } from "../js/views/catalog.js";
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
 const hobbies = read("data/hobbies.json");
@@ -56,5 +57,26 @@ test("a link cannot set a filter to a value the app does not offer", () => {
     const values = [...options.matchAll(/value="([^"]+)"/g)].map((m) => m[1]).filter((value) => value !== "all");
     assert.ok(values.length, id);
     for (const value of values) assert.equal(open(`?${key}=${value}`)[key], value, `${key}=${value}`);
+  }
+});
+
+test("\"More details\" on a hobby page stays open when the page is redrawn", () => {
+  const body = { innerHTML: "", dataset: {}, querySelector: () => ({ open: opened }) };
+  const parts = { "drawer-header-content": {}, "drawer-body": body, "drawer-footer": {} };
+  let opened = false;
+  const before = globalThis.document;
+  globalThis.document = { getElementById: (id) => parts[id] };
+  const draw = (id) => {
+    renderDetailDrawer(hobbies.find((h) => h.id === id), hobbies, createDefaultState());
+    return body.innerHTML.includes('<details class="more-facts" open>');
+  };
+  try {
+    assert.equal(draw("sewing"), false);
+    opened = true;
+    assert.equal(draw("sewing"), true);
+    // A different hobby starts closed.
+    assert.equal(draw("lichess"), false);
+  } finally {
+    globalThis.document = before;
   }
 });

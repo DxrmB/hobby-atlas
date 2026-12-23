@@ -569,10 +569,13 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
     ["Weather", hobby.weather ? WEATHER_LABELS[hobby.weather] || hobby.weather : ""],
     ["Getting there", typeof hobby.needsCar === "boolean" ? ACCESS_LABELS[hobby.needsCar ? "car" : "no-car"] : ""],
   ].filter(([, value]) => value);
+  // Redrawing the same page (Save, a rating, another tab) leaves "More details" as it was.
+  const moreOpen = bodyEl.dataset?.hobby === hobby.id && bodyEl.querySelector?.("details.more-facts")?.open;
+  if (bodyEl.dataset) bodyEl.dataset.hobby = hobby.id;
   const factsHtml = `<div class="drawer-facts">
       <div class="quick-facts">${facts.map(specBox).join("")}</div>
       ${costInfo.note ? `<p class="drawer-text money-note"><strong>Money tip:</strong> ${escapeHtml(costInfo.note)}</p>` : ""}
-      ${moreFacts.length ? `<details class="more-facts"><summary>More details</summary><div class="spec-grid">${moreFacts.map(specBox).join("")}</div></details>` : ""}
+      ${moreFacts.length ? `<details class="more-facts"${moreOpen ? " open" : ""}><summary>More details</summary><div class="spec-grid">${moreFacts.map(specBox).join("")}</div></details>` : ""}
     </div>`;
   const venueFirst = Boolean(hobby.location?.required);
 
