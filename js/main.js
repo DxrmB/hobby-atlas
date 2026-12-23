@@ -504,11 +504,11 @@ function renderHobbyDrawer(h, nearby) {
   });
 }
 
-function openDrawer(hobbyId, { push = true } = {}) {
+function openDrawer(hobbyId, { push = true, hobbyPage = false } = {}) {
   const h = getHobbyById(hobbyId);
   if (!h) return;
-  // A Useful-only hobby has a hobby page only for someone who has saved it.
-  if (usefulOnly.has(hobbyId) && !hasSavedData(hobbyId)) { openUsefulDrawer(hobbyId, { push }); return; }
+  // A Useful-only hobby opens its checklist; its saved notes are a button away from there.
+  if (usefulOnly.has(hobbyId) && !hobbyPage) { openUsefulDrawer(hobbyId, { push }); return; }
   openInterestId = null;
   openUsefulId = null;
   openHobbyId = hobbyId;
@@ -1385,7 +1385,7 @@ function wireEvents() {
     const toUseful = e.target.closest("[data-open-useful]");
     if (toUseful) { openUsefulDrawer(toUseful.dataset.openUseful); return; }
     const toHobby = e.target.closest("[data-open-hobby-page]");
-    if (toHobby) openDrawer(toHobby.dataset.openHobbyPage);
+    if (toHobby) openDrawer(toHobby.dataset.openHobbyPage, { hobbyPage: true });
   });
 
   document.getElementById("drawer-body").addEventListener("change", (e) => {
@@ -1522,7 +1522,11 @@ function wireEvents() {
 
   document.getElementById("quiz-root").addEventListener("click", (e) => {
     const single = e.target.closest("[data-quiz-single]");
-    if (single) { quizDraft[single.dataset.quizSingle] = single.dataset.val; renderAll(); return; }
+    if (single) {
+      quizDraft[single.dataset.quizSingle] = single.dataset.val;
+      quizUi = { phase: "step", stepIndex: Math.min(QUIZ_STEPS.length - 1, (quizUi.stepIndex || 0) + 1) };
+      renderAll(); focusQuizHeading(); return;
+    }
     const multi = e.target.closest("[data-quiz-multi]");
     if (multi) {
       const f = multi.dataset.quizMulti, list = new Set(quizDraft[f] || []);
@@ -1546,10 +1550,15 @@ function wireEvents() {
     if (answer) {
       const { miniAnswer: field, val } = answer.dataset;
       const step = MINI_QUIZZES[quizUi.kind].steps[quizUi.stepIndex];
-      const list = new Set(quizUi.answers[field] || []);
-      if (list.has(val)) list.delete(val); else list.add(val);
-      quizUi.answers[field] = step.type === "multi" ? [...list] : val;
-      renderAll(); return;
+      if (step.type === "multi") {
+        const list = new Set(quizUi.answers[field] || []);
+        if (list.has(val)) list.delete(val); else list.add(val);
+        quizUi.answers[field] = [...list];
+        renderAll(); return;
+      }
+      quizUi.answers[field] = val;
+      quizUi = { ...quizUi, stepIndex: quizUi.stepIndex + 1 };
+      renderAll(); focusQuizHeading(); return;
     }
     const miniGo = e.target.closest("[data-mini-go]");
     if (miniGo) {

@@ -113,17 +113,6 @@ export const QUIZ_STEPS = [
     ],
   },
   {
-    field: "dailyLife",
-    type: "single",
-    shortLabel: "Daily life",
-    question: "Do you want your hobby to be practical in daily life?",
-    subtitle: "Yes gives daily-life skills a modest boost — nothing gets hidden.",
-    options: [
-      { val: "yes", label: "Yes", sub: "Skills you’ll use anyway", icon: "wrench" },
-      { val: "any", label: "Don’t mind", sub: "No preference", icon: "globe" },
-    ],
-  },
-  {
     field: "domains",
     type: "multi",
     optional: true,
@@ -197,15 +186,24 @@ export const MINI_QUIZZES = {
   },
 };
 
-// Every skill in the picked areas that is not fully ticked; started ones first.
+export const USEFUL_RESULTS = 12;
+
+// Unfinished skills from the picked areas: started ones first, then one area at a
+// time in the order data/useful.json lists them (most basic first).
 export function rankUseful(items, areas, state, answers = {}) {
-  const picked = answers.areas?.length ? new Set(answers.areas.flatMap((a) => areas?.[a] || [])) : null;
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const names = answers.areas?.length ? answers.areas : Object.keys(areas || {});
   const ticks = (item) => (state?.usefulDone?.[item.id] || []).length;
-  return items
-    .filter((item) => !picked || picked.has(item.id))
-    .filter((item) => answers.cost !== "free" || (item.hobby ? item.hobby.cost === "free" : !item.paid))
-    .filter((item) => !item.checklist.length || ticks(item) < item.checklist.length)
-    .sort((a, b) => Number(ticks(b) > 0) - Number(ticks(a) > 0) || a.name.localeCompare(b.name));
+  const fits = (item) => item
+    && (answers.cost !== "free" || (item.hobby ? item.hobby.cost === "free" : !item.paid))
+    && (!item.checklist.length || ticks(item) < item.checklist.length);
+  const queues = names.map((name) => (areas?.[name] || []).map((id) => byId.get(id)).filter(fits));
+  const mixed = [];
+  for (let i = 0; queues.some((queue) => i < queue.length); i += 1) {
+    for (const queue of queues) if (queue[i]) mixed.push(queue[i]);
+  }
+  const started = mixed.filter((item) => ticks(item) > 0);
+  return [...started, ...mixed.filter((item) => !ticks(item))].slice(0, USEFUL_RESULTS);
 }
 
 // Six topics: theme counts most, then each matching feel, then old or new.
@@ -216,12 +214,11 @@ export function rankInterests(interests, state, answers = {}) {
   const score = (it) => (themes.has(it.theme) ? 10 : 0)
     + 3 * tones.filter((group) => group.some((t) => it.tones?.includes(t))).length
     + (it.cadence === answers.cadence ? 2 : 0);
-  return interests
+  const ranked = interests
     .filter((it) => !dismissed.has(it.id))
     .map((it) => ({ it, score: score(it) }))
-    .sort((a, b) => b.score - a.score || a.it.name.localeCompare(b.it.name))
-    .slice(0, 6)
-    .map((r) => r.it);
+    .sort((a, b) => b.score - a.score || a.it.name.localeCompare(b.it.name));
+  return spreadByDomain(ranked, (r) => r.score, (r) => r.it.theme).slice(0, 6).map((r) => r.it);
 }
 
 function optionCard(attrs, icon, label, sub = "", selected = null) {
@@ -233,6 +230,11 @@ function optionCard(attrs, icon, label, sub = "", selected = null) {
         ${sub ? `<span class="quiz-option-sub">${escapeHtml(sub)}</span>` : ""}
       </span>
     </button>`;
+}
+
+function progressNote(item, state) {
+  const done = (state?.usefulDone?.[item.id] || []).length;
+  return done ? `${done} of ${item.checklist.length} ticked · ` : "";
 }
 
 function renderMiniView(ui, state, data) {
@@ -265,7 +267,7 @@ function renderMiniView(ui, state, data) {
     ? rankUseful(data.usefulItems || [], data.areas, state, answers)
     : rankInterests(data.interests, state, answers);
   const cards = found.map((it) => (useful
-    ? optionCard(`data-open-useful="${escapeHtml(it.id)}"`, "wrench", it.name, it.tagline)
+    ? optionCard(`data-open-useful="${escapeHtml(it.id)}"`, "wrench", it.name, progressNote(it, state) + it.tagline)
     : optionCard(`data-open-interest="${escapeHtml(it.id)}"`, "compass", it.name, it.tagline))).join("");
   const empty = loading ? "Loading topics…" : "Nothing left to suggest for those answers.";
   return `
@@ -329,6 +331,7 @@ function rankHobbies(allHobbies, draft, state) {
     .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
     .sort((a, b) =>
       b.score - a.score
+      || (b.hobby.popularity || 0) - (a.hobby.popularity || 0)
       || (SETUP_ORDER[a.hobby.setup] ?? 9) - (SETUP_ORDER[b.hobby.setup] ?? 9)
       || a.hobby.name.localeCompare(b.hobby.name)
     );

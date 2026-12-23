@@ -7,13 +7,13 @@
     "everyday-negotiation"
   ],
   "areas": {
-    "food": ["knife-skills", "knife-sharpening", "meal-optimization", "herb-windowsill-gardening", "cast-iron-seasoning", "cast-iron-cooking", "fermenting-preserving", "home-baking", "home-cooking", "hosting-dinner-parties", "food-shopping-meal-planning"],
-    "home": ["household-diy-fixes", "shoe-care-polishing", "decluttering-organising", "laundry-care", "home-cleaning", "sewing", "clothing-mending", "electronics-repair", "soldering-diy-kits", "repair-cafe-fixing", "woodworking", "knot-tying", "leathercraft", "lawn-care", "houseplants", "gardening", "vegetable-gardening", "composting"],
-    "money": ["investing", "personal-budgeting", "bills-and-tax", "thrift-value-hunting", "everyday-negotiation", "job-applications"],
-    "mind": ["study-skills", "clear-writing", "public-speaking", "debating", "language-learning", "shorthand", "memory-palace", "note-systems", "personal-knowledge-vault", "bullet-journaling", "fermi-estimation", "zetamac", "calligraphy-handlettering", "sign-language-basics"],
-    "travel": ["driving", "car-maintenance", "car-detailing", "motorcycle-maintenance", "small-engine-repair", "bicycle-maintenance", "orient-map-compass", "camping", "bushcraft"],
-    "body": ["first-aid", "daily-walking", "home-workouts", "strength-training", "mobility-stretching", "swimming", "boxing", "brazilian-jiu-jitsu", "judo", "krav-maga"],
-    "tech": ["monkeytype", "online-safety", "pc-building", "self-hosting-homelab", "photography"],
+    "food": ["home-cooking", "knife-skills", "food-shopping-meal-planning", "home-baking", "knife-sharpening", "meal-optimization", "herb-windowsill-gardening", "cast-iron-seasoning", "cast-iron-cooking", "fermenting-preserving", "hosting-dinner-parties"],
+    "home": ["household-diy-fixes", "home-cleaning", "laundry-care", "clothing-mending", "shoe-care-polishing", "decluttering-organising", "sewing", "electronics-repair", "soldering-diy-kits", "repair-cafe-fixing", "woodworking", "knot-tying", "leathercraft", "lawn-care", "houseplants", "gardening", "vegetable-gardening", "composting"],
+    "money": ["personal-budgeting", "bills-and-tax", "job-applications", "investing", "thrift-value-hunting", "everyday-negotiation"],
+    "mind": ["study-skills", "clear-writing", "public-speaking", "language-learning", "debating", "shorthand", "memory-palace", "note-systems", "personal-knowledge-vault", "bullet-journaling", "fermi-estimation", "zetamac", "calligraphy-handlettering", "sign-language-basics"],
+    "travel": ["driving", "bicycle-maintenance", "car-maintenance", "orient-map-compass", "car-detailing", "motorcycle-maintenance", "small-engine-repair", "camping", "bushcraft"],
+    "body": ["first-aid", "swimming", "daily-walking", "strength-training", "home-workouts", "mobility-stretching", "boxing", "brazilian-jiu-jitsu", "judo", "krav-maga"],
+    "tech": ["online-safety", "monkeytype", "photography", "pc-building", "self-hosting-homelab"],
     "self": ["hair-braiding", "home-haircutting", "personal-style", "dog-training-and-agility"]
   },
   "checklists": {

@@ -8,7 +8,7 @@ Everything planned so far is built. What is left:
 - **Untested**: a real phone (needs Charlie).
 
 Waiting on Charlie:
-- Should someone who saved a Useful-only hobby still get its normal hobby page from My Bench (current behaviour)?
+- Nothing right now.
 
 Decided (23 Dec 2026): no more interests yet and no repository rename for now; the aim is making the current catalog very good.
 
@@ -243,7 +243,7 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 - Browser check: three bugs fixed (above).
 
 **Choices made during the build**
-- Saved data on a Useful-only hobby keeps its normal hobby page reachable.
+- A Useful-only skill always opens its checklist, with a "My notes & sessions" button if you saved it (Charlie, 23 Dec 2026).
 - Useful-only hobbies still appear in search, labelled Useful.
 - Ticks are saved as `usefulDone` in the existing state key and included in backups.
 
@@ -261,3 +261,4 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 - Weak links: not rechecked again (already done the same day).
 - Later the same day (Charlie): quiz mood question added; Parametric CAD Modeling made free. `sw.js` cache is `v75`.
 - Later still (Charlie): Useful and Curious got their own short quizzes. `sw.js` cache is `v76`.
+- Quiz pass (Charlie: improve as seen fit): single-choice questions advance on tap; the daily-life question was dropped (For fun is nine questions); ties go to well-known hobbies; Useful shows up to 12 skills mixed across areas; Curious mixes themes. `sw.js` cache is `v77`.

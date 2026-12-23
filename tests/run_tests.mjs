@@ -793,7 +793,7 @@ test("A1 match quiz: unanswered start, dealbreakers, new questions, symmetry, re
   assert.equal(countAnsweredQuizSteps(emptyDraft), 0);
   assert.deepEqual(scoreHobbyForQuiz(hobbies[0], emptyDraft), { score: 0, reasons: [] });
 
-  // Step 1 with only "No Limit" budget gives every hobby the same score, hides teaser, and does not put Logic & Puzzles on top
+  // Step 1 with only "No Limit" budget gives every hobby the same score, hides teaser, and leads the tie with a well-known hobby
   const noLimitDraft = { maxCost: "high" };
   assert.equal(countAnsweredQuizSteps(noLimitDraft), 1);
   assert.ok(countAnsweredQuizSteps(noLimitDraft) < TEASER_MIN_ANSWERS);
@@ -806,11 +806,11 @@ test("A1 match quiz: unanswered start, dealbreakers, new questions, symmetry, re
   renderQuizView(qBox, noLimitDraft, hobbies, state, { phase: "results" });
   const topName = qBox.innerHTML.match(/<h3 class="quiz-result-name">([^<]+)<\/h3>/)[1];
   const topHobby = hobbies.find((h) => escapeHtml(h.name) === topName);
-  assert.ok(topHobby && topHobby.domain !== "Logic, Math & Computing" && topHobby.domain !== "Puzzles & Games", `expected non-Logic/Puzzles top pick on No Limit, got ${topHobby?.name} (${topHobby?.domain})`);
+  assert.equal(topHobby?.popularity, 3, `a tie should put a well-known hobby first, got ${topHobby?.name}`);
 
   // 2. QUIZ_STEPS includes session and venue while keeping maxSetup and commitment
   const fields = QUIZ_STEPS.map((s) => s.field);
-  for (const req of ["maxCost", "social", "settings", "venue", "maxSetup", "session", "commitment", "vibe", "dailyLife", "domains"]) {
+  for (const req of ["maxCost", "social", "settings", "venue", "maxSetup", "session", "commitment", "vibe", "domains"]) {
     assert.ok(fields.includes(req), `missing quiz step ${req}`);
   }
 
@@ -2401,6 +2401,7 @@ test("Useful and Curious have their own quizzes", () => {
   const areas = { food: ["a-paid", "b-free", "c-started", "d-done"], home: [] };
   const ids = (list) => list.map((i) => i.id);
   assert.deepEqual(ids(rankUseful(items, areas, state, { areas: ["food"], cost: "any" })), ["c-started", "a-paid", "b-free"]);
+  assert.equal(rankUseful(Array.from({ length: 30 }, (_, i) => item(`s${i}`, "free")), { x: Array.from({ length: 30 }, (_, i) => `s${i}`) }, {}).length, 12);
   assert.deepEqual(ids(rankUseful(items, areas, state, { cost: "free" })), ["c-started", "b-free"]);
   assert.deepEqual(rankUseful(items, areas, state, { areas: ["home"] }), []);
 
