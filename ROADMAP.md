@@ -281,7 +281,7 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 Charlie asked to keep making everything better while away. Claude subagents, merged and checked by Claude.
 
 **Done**
-- **Home** screen as the first screen; calmer **My Bench** with **Share my list**; installable icons and shortcuts.
+- **Home** screen as the first screen, with one search over all three sections; a somewhat faster first load; calmer **My Bench** with **Share my list**; installable icons and shortcuts.
 - **For fun** and hobby pages: less chrome on phones, plainer words, **Stay safe** box, typo-tolerant search, Share.
 - **Useful**: areas, carry on, progress and notes; 77 checklist items reworded and three added (stroke and heart attack signs, carrying knives, claiming back tax).
 - **Curious**: one-pick chooser, grouped picks, queue; 43 picks added and 15 dead or hijacked addresses replaced.

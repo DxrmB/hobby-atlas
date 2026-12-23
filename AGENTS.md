@@ -39,7 +39,7 @@ After any change to the data, features or direction, and whenever a domain is fi
 ## Conventions
 - **CSS tokens**: Only use variables defined in `styles/tokens.css` (tests fail on undefined `var(--...)`).
 - **XSS safety**: Escape user/data strings with `escapeHtml()` and validate external URLs with `safeUrl()`.
-- **New files**: if you add a JS/CSS/data file, add it to `scripts/build_standalone.py` and `sw.js`, and bump `CACHE_NAME` in `sw.js`. Do not commit `hobby-atlas-standalone.html`.
+- **New files**: if you add a JS/CSS/data file, add it to `scripts/build_standalone.py` and `sw.js`, and bump `CACHE_NAME` in `sw.js`. A new JS module also needs a `modulepreload` line in `index.html`. Do not commit `hobby-atlas-standalone.html`.
 - **Local state**: Keep `sanitizeState()` in `js/state.js` backwards-compatible so older JSON backups import cleanly.
 - **Run `make check`** before committing. CI runs the same checks.
 - **Merge and push**: Always merge changes into `main` and push to `origin/main` (which deploys the GitHub Pages site) unless intentionally working on a separate workspace/branch.
