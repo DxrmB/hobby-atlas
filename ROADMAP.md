@@ -181,7 +181,7 @@ Chosen by Charlie, 22 Dec 2026.
 - **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once.
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`.
 - **On the go**: filter for hobbies you can do while out, such as on a bus, on a break or on a trip (reading, for example). Needs tagging.
-- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. Needs pairs written per hobby.
+- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 916 of 949 hobbies have a pair in `data/pairs.json`; 33 were skipped where nothing convincing fitted. The sentences are written by judgement, not checked against outside sources.
 
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.

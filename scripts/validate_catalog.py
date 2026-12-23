@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "hobbies.json"
 INTERESTS_DATA = ROOT / "data" / "interests.json"
+PAIRS_DATA = ROOT / "data" / "pairs.json"
 ALLOWED_TAGS_FILE = ROOT / "scripts" / "allowed_tags.json"
 ICONS_JS = ROOT / "js" / "icons.js"
 
@@ -110,6 +111,40 @@ def derive_cost_tier(s_min: int, s_max: int, m_min: int, m_max: int) -> str:
     if base < 150:
         return "moderate"
     return "high"
+
+def validate_pairs(pairs, hobby_ids: set) -> list[str]:
+    """data/pairs.json: {hobbyId: [{"id": partnerId, "idea": sentence}]}, one or two per hobby."""
+    if not isinstance(pairs, dict):
+        return ["data/pairs.json must be an object keyed by hobby ID"]
+    errors = []
+    seen_ideas = set()
+    for hid, entries in pairs.items():
+        if hid not in hobby_ids:
+            errors.append(f"pairs {hid}: unknown hobby ID")
+        if not isinstance(entries, list) or not 1 <= len(entries) <= 2:
+            errors.append(f"pairs {hid}: needs a list of one or two pairs")
+            continue
+        partners = set()
+        for entry in entries:
+            if not isinstance(entry, dict) or set(entry) != {"id", "idea"}:
+                errors.append(f"pairs {hid}: each pair needs exactly 'id' and 'idea'")
+                continue
+            other, idea = entry["id"], entry["idea"]
+            if other == hid:
+                errors.append(f"pairs {hid}: cannot pair with itself")
+            elif not isinstance(other, str) or other not in hobby_ids:
+                errors.append(f"pairs {hid}: broken partner ID {other!r}")
+            elif other in partners:
+                errors.append(f"pairs {hid}: duplicate partner '{other}'")
+            else:
+                partners.add(other)
+            if not isinstance(idea, str) or idea != idea.strip() or not 30 <= len(idea) <= 200 or not idea.endswith("."):
+                errors.append(f"pairs {hid}: idea must be a sentence of 30 to 200 characters ending in '.'")
+            elif idea in seen_ideas:
+                errors.append(f"pairs {hid}: idea repeats another hobby's sentence")
+            else:
+                seen_ideas.add(idea)
+    return errors
 
 def main():
     items = json.loads(DATA.read_text(encoding="utf-8"))
@@ -409,6 +444,11 @@ def main():
             for hid_ref in it.get("relatedHobbies", []):
                 if hid_ref not in id_set:
                     errors.append(f"interest {iid}: broken relatedHobbies ID '{hid_ref}'")
+
+    if PAIRS_DATA.exists():
+        errors += validate_pairs(json.loads(PAIRS_DATA.read_text(encoding="utf-8")), id_set)
+    else:
+        errors.append("Missing data/pairs.json")
 
     if errors:
         print("VALIDATION FAILED:")

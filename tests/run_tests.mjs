@@ -2110,3 +2110,49 @@ test("accent, ok and unfilled-star colours meet contrast on light and dark surfa
   }
   for (const block of [light, dark]) assert.ok(ratio(token(block, "star-off"), token(block, "surface")) >= 3);
 });
+
+test("Pairs well with: data schema, drawer output, escaping, and offline copies", () => {
+  const pairs = JSON.parse(fs.readFileSync(path.join(ROOT, "data/pairs.json"), "utf8"));
+  const ids = new Set(hobbies.map((h) => h.id));
+  for (const [id, list] of Object.entries(pairs)) {
+    assert.ok(ids.has(id), `unknown pairs key ${id}`);
+    assert.ok(list.length >= 1 && list.length <= 2, `${id}: one or two pairs`);
+    for (const p of list) assert.ok(ids.has(p.id) && p.id !== id && p.idea.endsWith("."), `${id}: bad pair ${p.id}`);
+  }
+
+  const els = {};
+  const prevDocument = globalThis.document;
+  globalThis.document = { getElementById: (id) => (els[id] ||= { innerHTML: "" }) };
+  const draw = (hobby, data) => {
+    renderDetailDrawer(hobby, hobbies, createDefaultState(), null, null, data);
+    return els["drawer-body"].innerHTML;
+  };
+  const hobby = hobbies.find((h) => h.id === "hiking");
+  const real = draw(hobby, pairs);
+  const hostile = draw(hobby, { hiking: [{ id: "photography", idea: '<img src=x onerror="a">.' }, { id: "no-such-hobby", idea: "Never shown." }] });
+  const none = draw(hobby, {});
+  globalThis.document = prevDocument;
+
+  assert.ok(real.includes("Pairs well with") && real.includes(escapeHtml(pairs.hiking[0].idea)));
+  assert.ok(real.includes(`data-open-related="${pairs.hiking[0].id}"`));
+  assert.ok(hostile.includes("&lt;img src=x") && !hostile.includes("<img src=x") && !hostile.includes("Never shown."));
+  assert.ok(!none.includes("Pairs well with"));
+
+  assert.ok(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8").includes('"./data/pairs.json"'));
+  assert.ok(fs.readFileSync(path.join(ROOT, "hobby-atlas-standalone.html"), "utf8").includes("window.__PAIRS_DATA__ = {"));
+});
+
+test("Pairs well with: the validator rejects broken pairs", () => {
+  const script = [
+    "import sys; sys.path.insert(0, 'scripts')",
+    "from validate_catalog import validate_pairs as v",
+    "ids = {'a', 'b', 'c', 'd'}",
+    "ok = {'id': 'b', 'idea': 'Take both of these out on the same day.'}",
+    "assert v({'a': [ok]}, ids) == []",
+    "bad = [[], {'x': [ok]}, {'a': []}, {'a': [ok, ok]}, {'a': [dict(ok, id='a')]}, {'a': [dict(ok, id='z')]},",
+    "       {'a': [dict(ok, idea='Too short.')]}, {'a': [dict(ok, extra=1)]}, {'a': [ok], 'c': [ok]},",
+    "       {'a': [ok, dict(ok, id='c', idea=ok['idea'] + ' Two.'), dict(ok, id='d', idea=ok['idea'] + ' Three.')]}]",
+    "for case in bad: assert v(case, ids), case",
+  ].join("\n");
+  execFileSync("python3", ["-B", "-c", script], { cwd: ROOT });
+});

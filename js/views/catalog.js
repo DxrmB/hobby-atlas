@@ -294,7 +294,7 @@ export function renderNearbyResultsHtml(nearbyState, prefs = {}) {
 
 const RESOURCE_LEVELS = [["start", "Start here"], ["further", "Go further"], ["advanced", "Advanced"], ["tool", "Tools & sites"]];
 
-export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null) {
+export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null, pairsData = null) {
   const headerEl = document.getElementById("drawer-header-content");
   const bodyEl = document.getElementById("drawer-body");
   const footerEl = document.getElementById("drawer-footer");
@@ -455,6 +455,11 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       }).join("")
     : `<span style="color:var(--muted);font-size:0.82rem">No linked hobbies yet.</span>`;
 
+  const pairsHtml = (pairsData?.[hobby.id] || []).map((pair) => {
+    const other = hobbyById.get(pair.id);
+    return other ? `<button type="button" class="related-card pair-card" data-open-related="${escapeHtml(other.id)}"><strong>${escapeHtml(other.name)}</strong><span>${escapeHtml(pair.idea)}</span></button>` : "";
+  }).join("");
+
   const themeMap = new Map((interestsData?.themes || []).map((t) => [t.id, t]));
   const relatedInterests = (interestsData?.interests || []).filter((it) => (it.relatedHobbies || []).includes(hobby.id));
   const relatedInterestsHtml = relatedInterests.length
@@ -512,6 +517,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <div style="display:flex;align-items:center;justify-content:space-between"><h3>Session Log (${sessions.length})</h3><button class="btn btn-sm btn-primary" data-open-log="${escapeHtml(hobby.id)}">+ Log Session</button></div>
       ${sessionHistoryHtml}
     </div>
+    ${pairsHtml ? `<div class="drawer-section"><h3>Pairs well with</h3>${pairsHtml}</div>` : ""}
     <div class="drawer-section">
       <h3>Related Hobbies</h3>
       <div class="related-grid">${relatedHtml}</div>

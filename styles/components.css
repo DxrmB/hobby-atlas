@@ -919,6 +919,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
 .related-card:hover { border-color: var(--accent); }
 .related-card strong { display: block; font-size: 0.84rem; color: var(--text); }
 .related-card span { font-size: 0.75rem; color: var(--muted); }
+.pair-card span { display: block; margin-top: 3px; font-size: 0.8rem; color: var(--text-secondary); }
 
 /* Match Quiz — Guided Flow & Results Showcase */
 .quiz-stage {
