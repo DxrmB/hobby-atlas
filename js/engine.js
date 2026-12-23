@@ -250,7 +250,11 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   }
 
   if (maxPoints === 0) return { score: 0, reasons: [] };
-  const rawPct = Math.round((points / maxPoints) * 100 * dealbreakerFactor) - Math.round(penalty);
+  // Newcomers first: a hard start costs a few points unless the hobby is widely known.
+  if ((hobby.popularity || 0) < 2) penalty += { steep: 8, moderate: 3 }[hobby.learningCurve] || 0;
+  // Widely known hobbies get a small lift, unless they break a dealbreaker or match nothing.
+  const lift = points > 0 && dealbreakerFactor === 1 ? (hobby.popularity || 0) * 4 : 0;
+  const rawPct = Math.round((points / maxPoints) * 100 * dealbreakerFactor) + lift - Math.round(penalty);
   const reasons = [...distinctiveReasons, ...genericReasons].slice(0, 3);
   return { score: Math.max(0, Math.min(100, rawPct)), reasons };
 }

@@ -15,6 +15,7 @@ export const INTEREST_FORMAT_LABELS = {
 };
 
 export const INTEREST_TONE_LABELS = {
+  light: "Light",
   awe: "Awe",
   analytical: "Analytical",
   dark: "Dark",

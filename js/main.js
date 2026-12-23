@@ -17,7 +17,7 @@ import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
-import { QUIZ_STEPS, MINI_QUIZZES, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
+import { QUIZ_STEPS, MINI_QUIZZES, quizRunEnd, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
@@ -1524,8 +1524,10 @@ function wireEvents() {
     const single = e.target.closest("[data-quiz-single]");
     if (single) {
       quizDraft[single.dataset.quizSingle] = single.dataset.val;
-      quizUi = { phase: "step", stepIndex: Math.min(QUIZ_STEPS.length - 1, (quizUi.stepIndex || 0) + 1) };
-      renderAll(); focusQuizHeading(); return;
+      const step = quizUi.stepIndex || 0;
+      if (step >= quizRunEnd(step)) { saveQuiz(); quizUi = { phase: "results", stepIndex: step }; }
+      else quizUi = { phase: "step", stepIndex: step + 1 };
+      renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     const multi = e.target.closest("[data-quiz-multi]");
     if (multi) {
@@ -1579,9 +1581,9 @@ function wireEvents() {
     }
     if (e.target.closest("[data-quiz-next]")) {
       const next = (quizUi.stepIndex || 0) + 1;
-      if (next >= QUIZ_STEPS.length) {
+      if (next > quizRunEnd(next - 1)) {
         saveQuiz();
-        quizUi = { phase: "results", stepIndex: QUIZ_STEPS.length - 1 };
+        quizUi = { phase: "results", stepIndex: next - 1 };
       } else quizUi = { phase: "step", stepIndex: next };
       renderAll(); if (quizUi.phase === "results") focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }

@@ -8,118 +8,122 @@ import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
 export const TEASER_MIN_ANSWERS = 3;
 
+// The first few are the whole quiz; `extra` ones are optional fine-tuning from the results.
 export const QUIZ_STEPS = [
   {
-    field: "maxCost",
+    field: "vibe",
     type: "single",
-    shortLabel: "Budget",
-    question: "What’s your starting budget?",
-    subtitle: "Over-budget hobbies drop far down the list — nothing gets hidden.",
+    shortLabel: "Feel",
+    question: "What sounds good right now?",
+    subtitle: "Go with your gut.",
     options: [
-      { val: "free", label: "Strictly Free", sub: "Use what you own", icon: "wallet" },
-      { val: "low", label: "Low (<€30)", sub: "Small starter items", icon: "coins" },
-      { val: "moderate", label: "Moderate (<€150)", sub: "Mid-range gear", icon: "sparkles" },
-      { val: "high", label: "No Limit", sub: "All cost tiers", icon: "globe" },
-    ],
-  },
-  {
-    field: "social",
-    type: "single",
-    shortLabel: "Social",
-    question: "Solo or with others?",
-    subtitle: "A mismatch drops far down the list — hobbies marked Either fit both.",
-    options: [
-      { val: "solo", label: "Solo", sub: "Independent focus", icon: "user" },
-      { val: "group", label: "Social / Group", sub: "Shared with others", icon: "users" },
-      { val: "any", label: "Either", sub: "No preference", icon: "globe" },
+      { val: "chill-unwind", label: "Something relaxing", sub: "Slow and easy", icon: "wind" },
+      { val: "tactile-hands", label: "Making things", sub: "Craft, fixing, food", icon: "hand" },
+      { val: "active-body", label: "Moving around", sub: "Sport and fresh air", icon: "activity" },
+      { val: "sharp-logic", label: "Using my head", sub: "Puzzles and strategy", icon: "brain" },
+      { val: "any", label: "Surprise me", sub: "Open to anything", icon: "sparkles" },
     ],
   },
   {
     field: "settings",
     type: "multi",
-    shortLabel: "Setting",
-    question: "Where would you like to do it?",
-    subtitle: "Pick as many as you like. Unpicked settings drop far down the list.",
+    shortLabel: "Place",
+    question: "Where would you do it?",
+    subtitle: "Pick any that work for you, or just press Next.",
     options: [
-      { val: "on-screen", label: "On-Screen", sub: "Browser, PC, or phone", icon: "terminal" },
-      { val: "indoors", label: "Indoors Offline", sub: "Away from screens", icon: "home" },
-      { val: "outdoors", label: "Outdoors", sub: "Walks, parks, fresh air", icon: "trees" },
-      { val: "hybrid", label: "Hybrid", sub: "Mix of indoor, outdoor, or screen", icon: "layers" },
+      { val: "indoors", label: "At home, no screen", sub: "Table, kitchen, shed", icon: "home" },
+      { val: "outdoors", label: "Outside", sub: "Garden, park, hills", icon: "trees" },
+      { val: "on-screen", label: "On a screen", sub: "Phone or computer", icon: "terminal" },
+      { val: "hybrid", label: "A bit of each", sub: "Mix of indoor, outdoor, or screen", icon: "layers" },
     ],
   },
   {
-    field: "venue",
+    field: "maxCost",
     type: "single",
-    shortLabel: "Venue",
-    question: "Stay home or go to a venue?",
-    subtitle: "Uses whether a hobby needs a gym, studio, club, or dedicated site.",
+    shortLabel: "Money",
+    question: "What would you spend to start?",
+    subtitle: "One-off cost to get going.",
     options: [
-      { val: "home", label: "Stay home", sub: "No special venue needed", icon: "home" },
-      { val: "venue", label: "Go to a venue", sub: "Gym, studio, club, or site", icon: "map-pin" },
-      { val: "any", label: "Either", sub: "Home or out & about", icon: "globe" },
+      { val: "free", label: "Nothing", sub: "Use what I have", icon: "wallet" },
+      { val: "low", label: "Up to €30", sub: "A few basics", icon: "coins" },
+      { val: "moderate", label: "Up to €150", sub: "Some proper kit", icon: "sparkles" },
+      { val: "high", label: "Doesn’t matter", sub: "Show me everything", icon: "globe" },
     ],
   },
   {
-    field: "maxSetup",
+    field: "social",
     type: "single",
-    shortLabel: "Setup",
-    question: "How much setup are you up for?",
-    subtitle: "Before a typical session starts.",
+    shortLabel: "People",
+    question: "On your own or with people?",
+    subtitle: "Lots of hobbies work both ways.",
     options: [
-      { val: "quick", label: "Quick (<10m)", sub: "Jump right in", icon: "zap" },
-      { val: "prep", label: "Some Prep (10–30m)", sub: "Getting tools out", icon: "timer" },
-      { val: "heavy", label: "Heavy Setup (30m+)", sub: "Travel or full bench", icon: "clock" },
-      { val: "any", label: "Any Setup", sub: "No prep limit", icon: "compass" },
+      { val: "solo", label: "On my own", sub: "My own pace", icon: "user" },
+      { val: "group", label: "With people", sub: "Clubs, friends, teams", icon: "users" },
+      { val: "any", label: "Either", sub: "Don’t mind", icon: "globe" },
     ],
   },
   {
     field: "session",
     type: "single",
-    shortLabel: "Session",
-    question: "How long per session?",
-    subtitle: "Pick the longest block you usually want to spend at once.",
+    shortLabel: "Time",
+    question: "How long do you usually have?",
+    subtitle: "For one go at it.",
     options: [
-      { val: "flexible", label: "Drop-in (<30m)", sub: "Pick up briefly", icon: "zap" },
-      { val: "short", label: "Up to 1 hr", sub: "30–60 min sessions", icon: "timer" },
-      { val: "block", label: "1–3 hours", sub: "Focused block", icon: "clock" },
-      { val: "any", label: "Any length", sub: "Half-day & full-day too", icon: "compass" },
+      { val: "flexible", label: "A few minutes", sub: "Under half an hour", icon: "zap" },
+      { val: "short", label: "About an hour", sub: "30 to 60 minutes", icon: "timer" },
+      { val: "block", label: "An afternoon", sub: "1 to 3 hours", icon: "clock" },
+      { val: "any", label: "Depends", sub: "Any length", icon: "compass" },
     ],
   },
   {
+    extra: true,
+    field: "maxSetup",
+    type: "single",
+    shortLabel: "Prep",
+    question: "How much getting ready is OK?",
+    subtitle: "Before you can start each time.",
+    options: [
+      { val: "quick", label: "Almost none", sub: "Under 10 minutes", icon: "zap" },
+      { val: "prep", label: "A little", sub: "10 to 30 minutes", icon: "timer" },
+      { val: "heavy", label: "A lot is fine", sub: "Travel or a full workspace", icon: "clock" },
+      { val: "any", label: "Don’t mind", sub: "", icon: "compass" },
+    ],
+  },
+  {
+    extra: true,
+    field: "venue",
+    type: "single",
+    shortLabel: "Where",
+    question: "Should it be doable at home?",
+    subtitle: "Some need a club, gym or studio.",
+    options: [
+      { val: "home", label: "Yes, at home", sub: "No special place needed", icon: "home" },
+      { val: "venue", label: "I’d like to go somewhere", sub: "Gym, studio, club", icon: "map-pin" },
+      { val: "any", label: "Don’t mind", sub: "", icon: "globe" },
+    ],
+  },
+  {
+    extra: true,
     field: "commitment",
     type: "single",
-    shortLabel: "Commitment",
-    question: "What kind of commitment feels good?",
-    subtitle: "Casual drop-in or a deeper ongoing arc.",
+    shortLabel: "How often",
+    question: "How often would you do it?",
+    subtitle: "You can always change your mind.",
     options: [
-      { val: "zero", label: "Zero", sub: "Pick up & stop anytime", icon: "feather" },
-      { val: "light", label: "Light Routine", sub: "Occasional practice", icon: "clock" },
-      { val: "ongoing", label: "Ongoing", sub: "Multi-session build", icon: "award" },
-      { val: "any", label: "No Preference", sub: "Any cadence works", icon: "mountain" },
+      { val: "zero", label: "Whenever I feel like it", sub: "Drop it any time", icon: "feather" },
+      { val: "light", label: "Now and then", sub: "A bit of practice", icon: "clock" },
+      { val: "ongoing", label: "Regularly", sub: "Something to get good at", icon: "award" },
+      { val: "any", label: "No idea yet", sub: "", icon: "mountain" },
     ],
   },
   {
-    field: "vibe",
-    type: "single",
-    shortLabel: "Activity",
-    question: "What kind of energy are you after?",
-    subtitle: "Pick the feel that sounds best right now.",
-    options: [
-      { val: "sharp-logic", label: "Logic & Puzzles", sub: "Strategy and systems", icon: "brain" },
-      { val: "chill-unwind", label: "Calm & Low-Strain", sub: "Easy wind-down", icon: "wind" },
-      { val: "tactile-hands", label: "Hands-On", sub: "Craft, fixing, food", icon: "hand" },
-      { val: "active-body", label: "Active", sub: "Movement and skill", icon: "activity" },
-      { val: "any", label: "Mixed", sub: "Open to anything", icon: "sparkles" },
-    ],
-  },
-  {
+    extra: true,
     field: "domains",
     type: "multi",
-    optional: true,
     dense: true,
-    shortLabel: "Domains",
-    question: "Any domains you’re drawn to?",
-    subtitle: "Optional — pick as many as you like, or skip straight to your matches.",
+    shortLabel: "Areas",
+    question: "Any areas that interest you?",
+    subtitle: "Pick any, or go straight to your matches.",
     options: Object.entries(DOMAIN_META).map(([dom, meta]) => ({
       val: dom,
       label: meta.short,
@@ -128,6 +132,13 @@ export const QUIZ_STEPS = [
     })),
   },
 ];
+
+export const CORE_STEPS = QUIZ_STEPS.filter((s) => !s.extra).length;
+
+// Last step of the run that stepIndex belongs to (main questions or fine-tuning).
+export function quizRunEnd(stepIndex) {
+  return (stepIndex < CORE_STEPS ? CORE_STEPS : QUIZ_STEPS.length) - 1;
+}
 
 // Asked before the quiz proper; not saved and not scored. Only For fun has more questions.
 export const MOODS = [
@@ -163,6 +174,7 @@ export const MINI_QUIZZES = {
     all: "See all of Curious",
     steps: [
       { field: "themes", type: "multi", question: "What pulls you in?", subtitle: "Pick as many as you like.", options: [
+        { val: "casual", label: "Easy & everyday", icon: "sparkles" },
         { val: "horror", label: "Horror", icon: "moon" },
         { val: "folklore", label: "Folklore & myth", icon: "feather" },
         { val: "science", label: "Science & space", icon: "globe" },
@@ -171,15 +183,16 @@ export const MINI_QUIZZES = {
         { val: "design", label: "Design & culture", icon: "layers" },
       ] },
       { field: "tones", type: "multi", question: "What should it feel like?", subtitle: "Pick as many as you like.", options: [
+        { val: "light", label: "Light & fun", icon: "zap" },
         { val: "dark eerie psychological", label: "Dark & eerie", icon: "moon" },
         { val: "awe aesthetic", label: "Wonder & beauty", icon: "sparkles" },
         { val: "analytical", label: "Working things out", icon: "brain" },
         { val: "historical mythic dramatic", label: "Big stories", icon: "award" },
         { val: "cozy nostalgic", label: "Cosy & nostalgic", icon: "feather" },
       ] },
-      { field: "cadence", type: "single", question: "Old or new?", subtitle: "Some topics keep changing with the news.", options: [
-        { val: "timeless", label: "Timeless", icon: "clock" },
-        { val: "news-driven", label: "Happening now", icon: "zap" },
+      { field: "depth", type: "single", question: "How deep do you want to go?", subtitle: "You can always change later.", options: [
+        { val: "easy", label: "Just enjoy it", icon: "feather" },
+        { val: "deep", label: "Really get into it", icon: "layers" },
         { val: "any", label: "Either", icon: "globe" },
       ] },
     ],
@@ -206,14 +219,14 @@ export function rankUseful(items, areas, state, answers = {}) {
   return [...started, ...mixed.filter((item) => !ticks(item))].slice(0, USEFUL_RESULTS);
 }
 
-// Six topics: theme counts most, then each matching feel, then old or new.
+// Six topics: theme counts most, then each matching feel, then how deep to go.
 export function rankInterests(interests, state, answers = {}) {
   const dismissed = new Set(state?.interests?.dismissed || []);
   const themes = new Set(answers.themes || []);
   const tones = (answers.tones || []).map((group) => group.split(" "));
   const score = (it) => (themes.has(it.theme) ? 10 : 0)
     + 3 * tones.filter((group) => group.some((t) => it.tones?.includes(t))).length
-    + (it.cadence === answers.cadence ? 2 : 0);
+    + (answers.depth === (it.theme === "casual" ? "easy" : "deep") ? 4 : 0);
   const ranked = interests
     .filter((it) => !dismissed.has(it.id))
     .map((it) => ({ it, score: score(it) }))
@@ -346,7 +359,7 @@ function formatStepSummary(step, draft) {
     return match ? match.label : "Any";
   }
   const selected = Array.isArray(draft?.[step.field]) ? draft[step.field] : [];
-  if (selected.length === 0) return step.optional ? "Any domain" : "Any";
+  if (selected.length === 0) return "Any";
   const labels = selected.map((v) => step.options.find((o) => o.val === v)?.label || v);
   if (labels.length <= 2) return labels.join(", ");
   if (labels.length === step.options.length) return `All ${step.shortLabel.toLowerCase()}`;
@@ -354,16 +367,20 @@ function formatStepSummary(step, draft) {
 }
 
 function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCount) {
-  const totalSteps = QUIZ_STEPS.length;
-  const pct = Math.round(((stepIndex + 1) / totalSteps) * 100);
+  const fine = stepIndex >= CORE_STEPS;
+  const first = fine ? CORE_STEPS : 0;
+  const totalSteps = quizRunEnd(stepIndex) - first + 1;
+  const position = stepIndex - first + 1;
+  const pct = Math.round((position / totalSteps) * 100);
   const strongCount = ranked.filter((p) => p.score >= 70).length;
   const topPick = ranked[0] || null;
-  const isLast = stepIndex === totalSteps - 1;
+  const isLast = stepIndex === quizRunEnd(stepIndex);
   const showTeaser = answeredCount >= TEASER_MIN_ANSWERS && ranked.length > 0;
 
-  const dotsHtml = QUIZ_STEPS.map((s, i) => {
+  const dotsHtml = QUIZ_STEPS.slice(first, quizRunEnd(stepIndex) + 1).map((s, offset) => {
+    const i = first + offset;
     const cls = i === stepIndex ? "is-active" : (i < stepIndex ? "is-done" : "");
-    return `<button type="button" class="quiz-step-dot ${cls}" data-quiz-goto-step="${i}" aria-label="Go to step ${i + 1}: ${escapeHtml(s.shortLabel)}"${i === stepIndex ? ' aria-current="step"' : ""}></button>`;
+    return `<button type="button" class="quiz-step-dot ${cls}" data-quiz-goto-step="${i}" aria-label="Go to step ${offset + 1}: ${escapeHtml(s.shortLabel)}"${i === stepIndex ? ' aria-current="step"' : ""}></button>`;
   }).join("");
 
   const optionsHtml = step.options.map((o) => {
@@ -404,7 +421,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
     <div class="quiz-stage">
       <div class="quiz-stage-top">
         <div class="quiz-stage-top-row">
-          <span class="quiz-step-indicator tabular">Step ${stepIndex + 1} of ${totalSteps}</span>
+          <span class="quiz-step-indicator tabular">${fine ? "Fine-tune" : "Question"} ${position} of ${totalSteps}</span>
           <div class="quiz-step-dots" role="navigation" aria-label="Quiz steps">
             ${dotsHtml}
           </div>
@@ -416,7 +433,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
       </div>
 
       <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
-        ${step.optional ? `<span class="quiz-optional-pill">Optional</span>` : ""}
+        ${fine ? `<span class="quiz-optional-pill">Optional</span>` : ""}
         <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(step.question)}</h2>
         <p class="quiz-stage-sub">${escapeHtml(step.subtitle)}</p>
 
@@ -454,11 +471,11 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
       </div>`
     : "";
 
-  const prefChipsHtml = QUIZ_STEPS.map((step, i) => `
+  const prefChipsHtml = QUIZ_STEPS.map((step, i) => (step.extra && formatStepSummary(step, draft) === "Any" ? "" : `
     <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${i}" title="Edit ${escapeHtml(step.shortLabel)}">
       <span class="quiz-pref-key">${escapeHtml(step.shortLabel)}:</span>
       <span class="quiz-pref-val">${escapeHtml(formatStepSummary(step, draft))}</span>
-    </button>`).join("");
+    </button>`)).join("");
 
   const cardsHtml = topSix.length === 0
     ? `
@@ -564,6 +581,7 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
 
       <div class="quiz-pref-chips" aria-label="Your quiz preferences">
         ${prefChipsHtml}
+        <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${CORE_STEPS}"><span class="quiz-pref-val">+ Fine-tune</span></button>
       </div>
 
       ${feedbackBannerHtml}

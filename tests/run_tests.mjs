@@ -31,7 +31,7 @@ import {
   renderCardHtml, renderListHtml, renderSubdomainStrip, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
-import { QUIZ_STEPS, MINI_QUIZZES, rankUseful, rankInterests, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
+import { QUIZ_STEPS, CORE_STEPS, quizRunEnd, MINI_QUIZZES, rankUseful, rankInterests, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
 import {
   createInterestFilters, getInterestStatus, filterInterests,
   renderInterestRowHtml, renderInterestCardHtml, renderInterestsView, countKnown,
@@ -392,7 +392,7 @@ test("interests dataset includes must-haves, valid cross-links, filtering, and r
   const themeIds = new Set(interests.themes.map((t) => t.id));
   const intIds = new Set(interests.interests.map((it) => it.id));
 
-  assert.equal(interests.themes.length, 6);
+  assert.equal(interests.themes.length, 7);
   assert.ok(interests.interests.length >= 32, `expected >= 32 interests, got ${interests.interests.length}`);
   assert.ok(intIds.has("navajo-folklore"), "missing Navajo folklore entry");
   assert.ok(intIds.has("cryptids"), "missing Cryptids entry");
@@ -793,12 +793,14 @@ test("A1 match quiz: unanswered start, dealbreakers, new questions, symmetry, re
   assert.equal(countAnsweredQuizSteps(emptyDraft), 0);
   assert.deepEqual(scoreHobbyForQuiz(hobbies[0], emptyDraft), { score: 0, reasons: [] });
 
-  // Step 1 with only "No Limit" budget gives every hobby the same score, hides teaser, and leads the tie with a well-known hobby
+  // One answer only separates hobbies by how approachable they are, hides teaser, and leads the tie with a well-known hobby
   const noLimitDraft = { maxCost: "high" };
   assert.equal(countAnsweredQuizSteps(noLimitDraft), 1);
   assert.ok(countAnsweredQuizSteps(noLimitDraft) < TEASER_MIN_ANSWERS);
   const scores = new Set(hobbies.map((h) => scoreHobbyForQuiz(h, noLimitDraft).score));
-  assert.equal(scores.size, 1, "No Limit alone should not secretly rank by hidden defaults");
+  assert.ok(scores.size <= 6, "No Limit alone should only separate by popularity and how hard the start is");
+  const plain = hobbies.filter((h) => !h.popularity && h.learningCurve === "easy");
+  assert.equal(new Set(plain.map((h) => scoreHobbyForQuiz(h, noLimitDraft).score)).size, 1, "no hidden answers");
   const qBox = { innerHTML: "" };
   renderQuizView(qBox, noLimitDraft, hobbies, state, { phase: "step", stepIndex: 0 });
   assert.ok(!qBox.innerHTML.includes("quiz-teaser-bar"), "step 1 should hide teaser bar");
@@ -1287,6 +1289,24 @@ test("A4 Explore search, pills, skillCeiling filter, hybrid setting, and fresh t
   assert.ok(!front1.some((h) => h.id === "streetcomplete"), "fresh top 8 should not lead with StreetComplete");
   const quizHybrid = QUIZ_STEPS.find((s) => s.field === "settings").options.find((o) => o.val === "hybrid");
   assert.equal(quizHybrid.sub, "Mix of indoor, outdoor, or screen");
+});
+
+test("quiz: five main questions, optional fine-tuning, and well-known easy hobbies first", () => {
+  assert.equal(CORE_STEPS, 5);
+  assert.deepEqual(QUIZ_STEPS.slice(0, CORE_STEPS).map((s) => s.field), ["vibe", "settings", "maxCost", "social", "session"]);
+  assert.equal(quizRunEnd(0), 4);
+  assert.equal(quizRunEnd(CORE_STEPS), QUIZ_STEPS.length - 1);
+  const box = { innerHTML: "" };
+  const state = createDefaultState();
+  renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: 4 });
+  assert.ok(box.innerHTML.includes("Question 5 of 5") && box.innerHTML.includes("See My Matches"));
+  renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: 5 });
+  assert.ok(box.innerHTML.includes("Fine-tune 1 of 4"));
+  renderQuizView(box, { vibe: "any" }, hobbies, state, { phase: "results" });
+  assert.ok(box.innerHTML.includes("+ Fine-tune") && !box.innerHTML.includes('title="Edit Prep"'));
+  const base = hobbies.find((h) => !h.popularity && h.learningCurve === "steep");
+  const score = (extra) => scoreHobbyForQuiz({ ...base, ...extra }, { maxCost: "high" }).score;
+  assert.ok(score({ popularity: 3 }) > score({}) && score({ learningCurve: "easy" }) > score({}));
 });
 
 test("B6 duplicate gear field removed: data, validator, search, and Compare use gearTiers.starter", () => {

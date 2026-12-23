@@ -10,7 +10,7 @@ Everything planned so far is built. What is left:
 Waiting on Charlie:
 - Add Gaelic games (hurling, camogie, Gaelic football)? None are in the catalog.
 
-Decided (23 Dec 2026): no more interests yet and no repository rename for now; the aim is making the current catalog very good.
+Decided (23 Dec 2026): no repository rename for now; the aim is making the app very good. Later that day Charlie asked for more casual interests and a better quiz (both done, see below).
 
 ## Current Direction
 - **Free time, not only hobbies** (set 23 Dec 2026): three sections, For fun, Useful and Curious (see Free-time app). New Useful entries need Charlie's approval, like new hobbies.
@@ -30,7 +30,7 @@ Decided (23 Dec 2026): no more interests yet and no repository rename for now; t
 
 ## Current Snapshot
 - **Explore** (`data/hobbies.json`): 949 hobbies across 8 domains (281 Free, 261 Low, 317 Moderate, 90 High; Food, Home & Practical 139, Physical & Dexterity 153, Logic, Math & Computing 38, Puzzles & Games 59, Science, Observation & Learning 62, Outdoors & Nature 145, Making, Fixing & Craft 170, Visual, Audio & Expression 183). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 58 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 19 tier-1) for the fresh Explore first screen. 949 have all three guide levels (8 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,587 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
-- **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (196 of them books) plus 36 Wikipedia or Reddit extras.
+- **Interests** (`data/interests.json`): 76 topics across 7 themes, 709 starter picks: 673 sources (198 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Milestones
 In order; 1–5 are done.
@@ -48,7 +48,7 @@ In order; 1–5 are done.
 3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked in the browser pass of 22 Dec 2026.
 4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Rechecked 22 Dec 2026: the amentsoc, gardenmothscheme and REI links all load; openlibrary.org still refused connections from two networks. Rechecked 23 Dec 2026: all 180 Open Library links load and are the right books. Reddit blocks automated checks.
 5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** B10 done (first pass 22 Dec, second pass 23 Dec 2026). B11 was replaced by subdomains (see below).
-6. **More interests**, with specific starter links cross-linked to hobbies. Not started (on hold, 20 Dec 2026).
+6. **More interests**, with specific starter links cross-linked to hobbies. 12 casual ones added 23 Dec 2026 (Easy & Everyday theme); more only if Charlie asks.
 
 ## Audit Follow-ups
 **Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). B10 done (two passes, 22 and 23 Dec 2026). B11 was replaced by subdomains.** The open choices are settled: domain moves applied and `philosophy-reading` removed (B8), B10 covered all hobbies. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
@@ -208,12 +208,12 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 |---|---|---|
 | **For fun** | Enjoying yourself | 944 hobbies |
 | **Useful** | Learning something you will need | 77 entries: 70 Daily-life skills and 7 Useful-only ones |
-| **Curious** | Getting into a topic | 64 interests |
+| **Curious** | Getting into a topic | 76 interests |
 
 - Decided by Charlie (23 Dec 2026): First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting and Everyday Negotiation are Useful only; other Daily-life skills show in both. A Useful page is a checklist plus guides, with no cost, commitment or quiz matching.
 - New entries approved and added: driving, cleaning, online safety, study skills, CVs and interviews, bills and tax, food shopping and meal planning. They live in `data/useful.json`. Further entries still need approval.
 - **Not fully checked**: checklists were written in one pass with only some safety points checked against sources; a few new guide links are UK or US; rsa.ie and safefood.net block automated checks.
-- **Done** (23 Dec 2026): the quiz starts with "What are you in the mood for?". Each has its own quiz: For fun the ten questions; Useful area and spend (`areas` in `data/useful.json`); Curious themes, feel, old or new. Only the For fun answers are saved.
+- **Done** (23 Dec 2026): the quiz starts with "What are you in the mood for?". Each has its own quiz: For fun five questions plus four optional Fine-tune ones; Useful area and spend (`areas` in `data/useful.json`); Curious themes, feel, how deep. Only the For fun answers are saved.
 - **Name** (done): Otium, Latin for free time spent well. An iPhone screen-time blocker shares it; no trademark check done.
 - Saved data keeps the `hobby_atlas_state_v2` key. The repository is still `hobby-atlas`; renaming it is optional and undecided, and would probably break the old website link.
 
@@ -264,3 +264,7 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 - Quiz pass (Charlie: improve as seen fit): single-choice questions advance on tap; the daily-life question was dropped (For fun is nine questions); ties go to well-known hobbies; Useful shows up to 12 skills mixed across areas; Curious mixes themes. `sw.js` cache is `v77`.
 - Search and updates: everyday words (bike, gym, lifting, jog) now find the right hobbies; reloads always fetch the current site and an open tab says when it has been updated. `sw.js` cache is `v78`.
 - Gap found, needs approval: no Gaelic games (hurling, camogie, Gaelic football); "GAA" finds nothing.
+
+### 23 Dec 2026: casual interests and a simpler quiz
+- Added the **Easy & Everyday** theme (12 topics, listed first): animals, how things are made, restoration videos, street food, travel, films and TV, new music, football, Formula 1, games, fun facts, comedy. Every link was fetched; All About Birds and HowStuffWorks answer scripts with a bot check. Videos and podcasts were not watched or listened to.
+- For fun quiz: five plain questions, the rest optional. Well-known hobbies get a small score lift and hard-to-start niche ones a small penalty. `sw.js` cache is `v79`.

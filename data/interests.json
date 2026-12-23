@@ -1,6 +1,13 @@
 {
   "themes": [
     {
+      "id": "casual",
+      "name": "Easy & Everyday",
+      "short": "Easy",
+      "color": "var(--dom-physical)",
+      "description": "Light things to watch, hear and enjoy. Nothing to study first."
+    },
+    {
       "id": "horror",
       "name": "Horror",
       "short": "Horror",
@@ -1173,7 +1180,8 @@
         "urban-legends",
         "folk-horror",
         "unexplained-mysteries",
-        "deep-sea-oceanography"
+        "deep-sea-oceanography",
+        "animals-wildlife"
       ],
       "relatedHobbies": [
         "wildlife-tracking",
@@ -2391,7 +2399,8 @@
         "evolution-prehistory",
         "retro-tech-futurism",
         "mesoamerican-andean-myths",
-        "weather-atmospheric-phenomena"
+        "weather-atmospheric-phenomena",
+        "fun-facts"
       ],
       "relatedHobbies": [
         "naked-eye-astronomy",
@@ -2487,7 +2496,8 @@
         "maritime-disaster-history",
         "evolution-prehistory",
         "earth-science-volcanology",
-        "survival-isolation-horror"
+        "survival-isolation-horror",
+        "animals-wildlife"
       ],
       "relatedHobbies": [
         "ship-spotting-ais",
@@ -2613,7 +2623,8 @@
         "astrobiology-extremophiles",
         "natural-history-cabinets",
         "ancient-civilizations",
-        "mycology-plant-intelligence"
+        "mycology-plant-intelligence",
+        "animals-wildlife"
       ],
       "relatedHobbies": [
         "fossil-hunting",
@@ -3337,7 +3348,8 @@
         "secret-societies-esoterica",
         "quantum-physics-reality",
         "history-of-medicine-plagues",
-        "fashion-textile-history"
+        "fashion-textile-history",
+        "how-things-are-made"
       ],
       "relatedHobbies": [
         "pottery",
@@ -4183,7 +4195,8 @@
         "silk-road-medieval-world",
         "materials-everyday-chemistry",
         "anthropology-everyday-rituals",
-        "mycology-plant-intelligence"
+        "mycology-plant-intelligence",
+        "street-food-cooking"
       ],
       "relatedHobbies": [
         "sourdough-baking",
@@ -4371,7 +4384,8 @@
         "survival-isolation-horror",
         "maps-cartography",
         "natural-history-cabinets",
-        "weather-atmospheric-phenomena"
+        "weather-atmospheric-phenomena",
+        "travel-places"
       ],
       "relatedHobbies": [
         "mountaineering",
@@ -4943,7 +4957,8 @@
         "ancient-civilizations",
         "typography-graphic-design",
         "anthropology-everyday-rituals",
-        "nordic-slavic-folklore"
+        "nordic-slavic-folklore",
+        "fun-facts"
       ],
       "relatedHobbies": [
         "etymology-rabbit-holes",
@@ -5690,7 +5705,8 @@
         "espionage-cold-war",
         "geopolitics-current-events",
         "weather-atmospheric-phenomena",
-        "railroads-trains-infrastructure"
+        "railroads-trains-infrastructure",
+        "formula-1"
       ],
       "relatedHobbies": [
         "aircraft-spotting",
@@ -5983,7 +5999,9 @@
         "anime-manga-animation",
         "music-history-subcultures",
         "architecture-interior-design",
-        "video-game-history-design"
+        "video-game-history-design",
+        "movies-tv",
+        "comedy"
       ],
       "relatedHobbies": [
         "film-analysis",
@@ -6179,7 +6197,8 @@
         "polar-exploration-expeditions",
         "mesoamerican-andean-myths",
         "silk-road-medieval-world",
-        "natural-history-cabinets"
+        "natural-history-cabinets",
+        "travel-places"
       ],
       "relatedHobbies": [
         "cartography-qgis",
@@ -6276,7 +6295,8 @@
         "internet-tech-history",
         "retro-tech-futurism",
         "fashion-textile-history",
-        "anime-manga-animation"
+        "anime-manga-animation",
+        "new-music"
       ],
       "relatedHobbies": [
         "music-digging-albums",
@@ -6376,7 +6396,8 @@
         "retro-tech-futurism",
         "liminal-spaces-architectural-dread",
         "film-storytelling",
-        "information-systems-thinking"
+        "information-systems-thinking",
+        "games-to-play"
       ],
       "relatedHobbies": [
         "making-video-games",
@@ -6476,7 +6497,8 @@
         "japanese-yokai-folklore",
         "j-horror-asian-ghost-lore",
         "retro-tech-futurism",
-        "music-history-subcultures"
+        "music-history-subcultures",
+        "movies-tv"
       ],
       "relatedHobbies": [
         "anime",
@@ -6688,6 +6710,1012 @@
         "vintage-radio-collecting",
         "typewriters",
         "watch-collecting"
+      ]
+    },
+    {
+      "id": "animals-wildlife",
+      "name": "Animals & Wildlife",
+      "tagline": "Clever, strange and very cute creatures",
+      "theme": "casual",
+      "summary": "Watch animals being brilliant or ridiculous, from garden birds to octopuses. No study needed: pick a clip and enjoy.",
+      "tones": [
+        "light",
+        "cozy",
+        "awe"
+      ],
+      "formats": [
+        "video-essay",
+        "live-feed",
+        "documentary",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Which animals use tools?",
+        "How pets ended up living with us",
+        "The strangest animals in the sea"
+      ],
+      "starterPicks": [
+        {
+          "title": "Ze Frank: True Facts",
+          "format": "video-essay",
+          "note": "Very funny, accurate portraits of odd animals.",
+          "url": "https://www.youtube.com/@zefrank"
+        },
+        {
+          "title": "Animalogic",
+          "format": "video-essay",
+          "note": "Friendly profiles, one animal at a time.",
+          "url": "https://www.youtube.com/@animalogic"
+        },
+        {
+          "title": "BBC Earth",
+          "format": "documentary",
+          "note": "Short clips from the big nature series.",
+          "url": "https://www.youtube.com/@bbcearth"
+        },
+        {
+          "title": "The Dodo",
+          "format": "video-essay",
+          "note": "Feel-good rescue and pet stories.",
+          "url": "https://www.youtube.com/@TheDodo"
+        },
+        {
+          "title": "Explore.org live cams",
+          "format": "live-feed",
+          "note": "Bears, puppies, birds and more, live.",
+          "url": "https://explore.org/livecams"
+        },
+        {
+          "title": "Monterey Bay Aquarium live cams",
+          "format": "live-feed",
+          "note": "Sea otters, jellyfish and sharks on camera.",
+          "url": "https://www.montereybayaquarium.org/cams-videos/live-cams"
+        },
+        {
+          "title": "Comedy Wildlife Photography Awards",
+          "format": "article",
+          "note": "Galleries of animals caught looking silly.",
+          "url": "https://www.comedywildlifephoto.com/"
+        },
+        {
+          "title": "All About Birds",
+          "format": "article",
+          "note": "Look up any bird you spot.",
+          "url": "https://www.allaboutbirds.org/"
+        },
+        {
+          "title": "Animal Diversity Web",
+          "format": "article",
+          "note": "Browse the whole animal family tree.",
+          "url": "https://animaldiversity.org/",
+          "hub": true
+        }
+      ],
+      "relatedInterests": [
+        "deep-sea-oceanography",
+        "evolution-prehistory",
+        "cryptids"
+      ],
+      "relatedHobbies": [
+        "birdwatching"
+      ]
+    },
+    {
+      "id": "how-things-are-made",
+      "name": "How Things Are Made",
+      "tagline": "Factories, gadgets and the stuff around you",
+      "theme": "casual",
+      "summary": "Short, clear videos showing how everyday things are built and why they work.",
+      "tones": [
+        "light",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "documentary",
+        "podcast"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "How crisps, crayons and coins are made",
+        "What is inside your phone?",
+        "Why everyday objects are shaped that way"
+      ],
+      "starterPicks": [
+        {
+          "title": "Science Channel: How It's Made",
+          "format": "documentary",
+          "note": "The classic factory-floor series.",
+          "url": "https://www.youtube.com/@ScienceChannel"
+        },
+        {
+          "title": "Tom Scott",
+          "format": "video-essay",
+          "note": "Short visits to unusual places and machines.",
+          "url": "https://www.youtube.com/@TomScottGo"
+        },
+        {
+          "title": "Technology Connections",
+          "format": "video-essay",
+          "note": "Cheerful deep looks at ordinary appliances.",
+          "url": "https://www.youtube.com/@TechnologyConnections"
+        },
+        {
+          "title": "Business Insider",
+          "format": "documentary",
+          "note": "Big Business and Still Standing factory films.",
+          "url": "https://www.youtube.com/@BusinessInsider"
+        },
+        {
+          "title": "Mark Rober",
+          "format": "video-essay",
+          "note": "Engineering as big, silly experiments.",
+          "url": "https://www.youtube.com/@MarkRober"
+        },
+        {
+          "title": "HowStuffWorks",
+          "format": "article",
+          "note": "Plain explanations of almost anything.",
+          "url": "https://www.howstuffworks.com/",
+          "hub": true
+        },
+        {
+          "title": "99% Invisible",
+          "format": "podcast",
+          "note": "Stories behind design you never noticed.",
+          "url": "https://99percentinvisible.org/"
+        },
+        {
+          "title": "Animagraffs",
+          "format": "article",
+          "note": "Animated cutaways of how things work.",
+          "url": "https://animagraffs.com/"
+        },
+        {
+          "title": "The New Way Things Work",
+          "format": "book",
+          "note": "David Macaulay's illustrated guide to machines.",
+          "url": "https://openlibrary.org/works/OL31974647W"
+        }
+      ],
+      "relatedInterests": [
+        "materials-everyday-chemistry",
+        "restoration-cleaning",
+        "fun-facts"
+      ],
+      "relatedHobbies": [
+        "3d-printing"
+      ]
+    },
+    {
+      "id": "restoration-cleaning",
+      "name": "Restoration & Cleaning Videos",
+      "tagline": "Rusty, filthy things made like new",
+      "theme": "casual",
+      "summary": "Calm, satisfying videos of old tools, rugs, shoes and paintings being brought back to life. Easy to watch with your brain off.",
+      "tones": [
+        "light",
+        "cozy"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "community"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "How paintings are cleaned",
+        "Why rust happens and how it comes off",
+        "Before-and-after house gardens"
+      ],
+      "starterPicks": [
+        {
+          "title": "Baumgartner Restoration",
+          "format": "video-essay",
+          "note": "A conservator repairs damaged paintings, narrated.",
+          "url": "https://www.youtube.com/@BaumgartnerRestoration"
+        },
+        {
+          "title": "my mechanics",
+          "format": "video-essay",
+          "note": "Silent, precise rebuilds of old objects.",
+          "url": "https://www.youtube.com/@mymechanics"
+        },
+        {
+          "title": "Hand Tool Rescue",
+          "format": "video-essay",
+          "note": "Old tools and odd machines revived.",
+          "url": "https://www.youtube.com/@HandToolRescue"
+        },
+        {
+          "title": "Odd Tinkering",
+          "format": "video-essay",
+          "note": "Old consoles and toys made clean again.",
+          "url": "https://www.youtube.com/@OddTinkering"
+        },
+        {
+          "title": "SB Mowing",
+          "format": "video-essay",
+          "note": "Overgrown gardens cleared for free.",
+          "url": "https://www.youtube.com/@SBMowing"
+        },
+        {
+          "title": "Rescue & Restore",
+          "format": "video-essay",
+          "note": "Battered toys and tools taken apart and rebuilt.",
+          "url": "https://www.youtube.com/@rescuerestore"
+        },
+        {
+          "title": "iFixit",
+          "format": "article",
+          "note": "Free repair guides if you want to try one.",
+          "url": "https://www.ifixit.com/Guide",
+          "hub": true
+        },
+        {
+          "title": "The Restart Project",
+          "format": "article",
+          "note": "Community repair events and stories.",
+          "url": "https://therestartproject.org/"
+        }
+      ],
+      "relatedInterests": [
+        "how-things-are-made"
+      ],
+      "relatedHobbies": [
+        "furniture-restoration"
+      ]
+    },
+    {
+      "id": "street-food-cooking",
+      "name": "Street Food & Food Videos",
+      "tagline": "What the world eats, one bite at a time",
+      "theme": "casual",
+      "summary": "Market stalls, giant pans and friendly cooks. Watch for fun, or copy something for dinner.",
+      "tones": [
+        "light",
+        "cozy",
+        "aesthetic"
+      ],
+      "formats": [
+        "video-essay",
+        "article",
+        "documentary",
+        "podcast"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "One dish across five countries",
+        "How street stalls cook so fast",
+        "Snacks you have never heard of"
+      ],
+      "starterPicks": [
+        {
+          "title": "Mark Wiens",
+          "format": "video-essay",
+          "note": "Very happy food walks around the world.",
+          "url": "https://www.youtube.com/@MarkWiens"
+        },
+        {
+          "title": "Best Ever Food Review Show",
+          "format": "video-essay",
+          "note": "Unusual foods tried with good humour.",
+          "url": "https://www.youtube.com/@BestEverFoodReviewShow"
+        },
+        {
+          "title": "Aden Films",
+          "format": "video-essay",
+          "note": "Close-up street cooking with no talking.",
+          "url": "https://www.youtube.com/@AdenFilms"
+        },
+        {
+          "title": "Pasta Grannies",
+          "format": "video-essay",
+          "note": "Italian grandmothers make pasta by hand.",
+          "url": "https://www.youtube.com/@pastagrannies"
+        },
+        {
+          "title": "Sorted Food",
+          "format": "video-essay",
+          "note": "Friends testing recipes and gadgets.",
+          "url": "https://www.youtube.com/@SortedFood"
+        },
+        {
+          "title": "Atlas Obscura: Gastro Obscura",
+          "format": "article",
+          "note": "Odd and wonderful foods and where to find them.",
+          "url": "https://www.atlasobscura.com/gastro",
+          "hub": true
+        },
+        {
+          "title": "BBC Good Food",
+          "format": "article",
+          "note": "Simple recipes when you get hungry.",
+          "url": "https://www.bbcgoodfood.com/"
+        },
+        {
+          "title": "Off Menu",
+          "format": "podcast",
+          "note": "Comedians ask guests for their dream meal.",
+          "url": "https://www.offmenupodcast.co.uk/"
+        }
+      ],
+      "relatedInterests": [
+        "food-culinary-history",
+        "travel-places"
+      ],
+      "relatedHobbies": [
+        "home-cooking"
+      ]
+    },
+    {
+      "id": "travel-places",
+      "name": "Travel & Places",
+      "tagline": "See the world from the sofa",
+      "theme": "casual",
+      "summary": "Walking tours, live cameras and odd places. Good for daydreaming or planning a trip.",
+      "tones": [
+        "light",
+        "awe",
+        "aesthetic"
+      ],
+      "formats": [
+        "video-essay",
+        "live-feed",
+        "article",
+        "documentary"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "The strangest places people live",
+        "Night walks through big cities",
+        "What to see within an hour of home"
+      ],
+      "starterPicks": [
+        {
+          "title": "Rick Steves' Europe",
+          "format": "documentary",
+          "note": "Relaxed, practical tours of European places.",
+          "url": "https://www.youtube.com/@RickStevesEurope"
+        },
+        {
+          "title": "Yes Theory",
+          "format": "video-essay",
+          "note": "Friends saying yes to unfamiliar places.",
+          "url": "https://www.youtube.com/@YesTheory"
+        },
+        {
+          "title": "Kara and Nate",
+          "format": "video-essay",
+          "note": "A couple's easygoing travel diaries.",
+          "url": "https://www.youtube.com/@KaraandNate"
+        },
+        {
+          "title": "Rambalac",
+          "format": "video-essay",
+          "note": "Long quiet walks around Japan.",
+          "url": "https://www.youtube.com/@Rambalac"
+        },
+        {
+          "title": "Atlas Obscura",
+          "format": "article",
+          "note": "A map of curious places near and far.",
+          "url": "https://www.atlasobscura.com/",
+          "hub": true
+        },
+        {
+          "title": "EarthCam",
+          "format": "live-feed",
+          "note": "Live cameras from streets and landmarks.",
+          "url": "https://www.earthcam.com/"
+        },
+        {
+          "title": "Discover Ireland",
+          "format": "article",
+          "note": "Places and days out in Ireland.",
+          "url": "https://www.discoverireland.ie/"
+        },
+        {
+          "title": "GeoGuessr",
+          "format": "article",
+          "note": "Guess where you are from a street view.",
+          "url": "https://www.geoguessr.com/"
+        }
+      ],
+      "relatedInterests": [
+        "maps-cartography",
+        "street-food-cooking",
+        "polar-exploration-expeditions"
+      ],
+      "relatedHobbies": [
+        "hiking"
+      ]
+    },
+    {
+      "id": "movies-tv",
+      "name": "Films & TV to Watch",
+      "tagline": "Find your next show without the homework",
+      "theme": "casual",
+      "summary": "Recommendations, trailers and fun chat about what is on. No film theory required.",
+      "tones": [
+        "light",
+        "dramatic",
+        "nostalgic"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "article",
+        "community"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "One great film from each decade",
+        "Shows you can finish in a weekend",
+        "Famous movie mistakes"
+      ],
+      "starterPicks": [
+        {
+          "title": "Letterboxd",
+          "format": "community",
+          "note": "Log what you watch and copy friends' lists.",
+          "url": "https://letterboxd.com/",
+          "hub": true
+        },
+        {
+          "title": "JustWatch",
+          "format": "article",
+          "note": "See which service has a film or show.",
+          "url": "https://www.justwatch.com/ie"
+        },
+        {
+          "title": "Rotten Tomatoes",
+          "format": "article",
+          "note": "Quick scores before you press play.",
+          "url": "https://www.rottentomatoes.com/"
+        },
+        {
+          "title": "IFCO",
+          "format": "article",
+          "note": "Irish age ratings and why each was given.",
+          "url": "https://www.ifco.ie/"
+        },
+        {
+          "title": "Kermode & Mayo's Take",
+          "format": "podcast",
+          "note": "Long-running, funny film chat.",
+          "url": "https://www.youtube.com/@kermodeandmayostake"
+        },
+        {
+          "title": "CinemaSins",
+          "format": "video-essay",
+          "note": "Light-hearted nitpicking of big films.",
+          "url": "https://www.youtube.com/@CinemaSins"
+        },
+        {
+          "title": "Corridor Crew",
+          "format": "video-essay",
+          "note": "Effects artists react to good and bad CGI.",
+          "url": "https://www.youtube.com/@CorridorCrew"
+        },
+        {
+          "title": "Empire",
+          "format": "article",
+          "note": "Lists, reviews and what is coming out.",
+          "url": "https://www.empireonline.com/"
+        }
+      ],
+      "relatedInterests": [
+        "film-storytelling",
+        "anime-manga-animation",
+        "comedy"
+      ],
+      "relatedHobbies": [
+        "film-analysis"
+      ]
+    },
+    {
+      "id": "new-music",
+      "name": "Finding New Music",
+      "tagline": "Songs and artists you haven't heard yet",
+      "theme": "casual",
+      "summary": "Easy ways to discover music: live sessions, song stories and playlists.",
+      "tones": [
+        "light",
+        "nostalgic"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "article"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "The story behind a song you love",
+        "One album from a country you can't place",
+        "What your parents listened to"
+      ],
+      "starterPicks": [
+        {
+          "title": "NPR Tiny Desk",
+          "format": "video-essay",
+          "note": "Short, stripped-back live sets.",
+          "url": "https://www.youtube.com/@nprmusic"
+        },
+        {
+          "title": "COLORS",
+          "format": "video-essay",
+          "note": "One artist, one colour, one song.",
+          "url": "https://www.youtube.com/@COLORSxSTUDIOS"
+        },
+        {
+          "title": "KEXP",
+          "format": "video-essay",
+          "note": "Live sessions with lots of new bands.",
+          "url": "https://www.youtube.com/@kexp"
+        },
+        {
+          "title": "Song Exploder",
+          "format": "podcast",
+          "note": "Musicians take one song apart.",
+          "url": "https://songexploder.net/"
+        },
+        {
+          "title": "Radiooooo",
+          "format": "article",
+          "note": "Pick a country and decade and press play.",
+          "url": "https://radiooooo.com/"
+        },
+        {
+          "title": "Every Noise at Once",
+          "format": "article",
+          "note": "A clickable map of thousands of genres.",
+          "url": "https://everynoise.com/",
+          "hub": true
+        },
+        {
+          "title": "Bandcamp Daily",
+          "format": "article",
+          "note": "Friendly guides to independent music.",
+          "url": "https://daily.bandcamp.com/"
+        },
+        {
+          "title": "RTÉ 2FM",
+          "format": "live-feed",
+          "note": "Irish chart and new-music radio.",
+          "url": "https://www.rte.ie/radio/2fm/"
+        }
+      ],
+      "relatedInterests": [
+        "music-history-subcultures"
+      ],
+      "relatedHobbies": [
+        "music-digging-albums"
+      ]
+    },
+    {
+      "id": "football",
+      "name": "Football",
+      "tagline": "Matches, stories and great goals",
+      "theme": "casual",
+      "summary": "Follow a club or just enjoy the drama: highlights, simple explainers and famous stories.",
+      "tones": [
+        "light",
+        "dramatic"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "article",
+        "live-feed"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "The greatest comebacks",
+        "Ireland at World Cups",
+        "Why offside exists"
+      ],
+      "starterPicks": [
+        {
+          "title": "BBC Sport Football",
+          "format": "live-feed",
+          "note": "Scores, news and live text.",
+          "url": "https://www.bbc.com/sport/football"
+        },
+        {
+          "title": "RTÉ Sport Soccer",
+          "format": "article",
+          "note": "Irish and international coverage.",
+          "url": "https://www.rte.ie/sport/soccer/"
+        },
+        {
+          "title": "FAI",
+          "format": "article",
+          "note": "Irish teams, leagues and fixtures.",
+          "url": "https://www.fai.ie/",
+          "hub": true
+        },
+        {
+          "title": "FIFA",
+          "format": "documentary",
+          "note": "Official match clips and World Cup archive.",
+          "url": "https://www.youtube.com/@fifa"
+        },
+        {
+          "title": "UEFA",
+          "format": "video-essay",
+          "note": "Champions League and Euros highlights.",
+          "url": "https://www.youtube.com/@UEFA"
+        },
+        {
+          "title": "Tifo Football",
+          "format": "video-essay",
+          "note": "Animated explainers of tactics and history.",
+          "url": "https://www.youtube.com/@Tifo"
+        },
+        {
+          "title": "The Athletic FC",
+          "format": "video-essay",
+          "note": "Stories and analysis in plain talk.",
+          "url": "https://www.youtube.com/@TheAthleticFC"
+        },
+        {
+          "title": "The Rest Is Football",
+          "format": "podcast",
+          "note": "Former players chatting about the week.",
+          "url": "https://www.youtube.com/@TheRestIsFootball"
+        },
+        {
+          "title": "These Football Times",
+          "format": "article",
+          "note": "Long stories about players and clubs.",
+          "url": "https://thesefootballtimes.co/"
+        }
+      ],
+      "relatedInterests": [
+        "formula-1"
+      ],
+      "relatedHobbies": [
+        "five-a-side-football"
+      ]
+    },
+    {
+      "id": "formula-1",
+      "name": "Formula 1",
+      "tagline": "Fast cars, big rivalries",
+      "theme": "casual",
+      "summary": "Watch the races, learn the teams and enjoy the gossip. Newcomers can pick it up in a weekend.",
+      "tones": [
+        "light",
+        "dramatic",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "article",
+        "live-feed"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Why pit stops take two seconds",
+        "Famous rivalries",
+        "Jordan, the Irish team that won races"
+      ],
+      "starterPicks": [
+        {
+          "title": "Formula 1 official",
+          "format": "video-essay",
+          "note": "Race highlights and onboard clips.",
+          "url": "https://www.youtube.com/@Formula1"
+        },
+        {
+          "title": "Formula1.com",
+          "format": "live-feed",
+          "note": "Calendar, standings and beginner guides.",
+          "url": "https://www.formula1.com/",
+          "hub": true
+        },
+        {
+          "title": "Chain Bear",
+          "format": "video-essay",
+          "note": "Simple animations explaining the rules and tech.",
+          "url": "https://www.youtube.com/@chainbear"
+        },
+        {
+          "title": "Driver61",
+          "format": "video-essay",
+          "note": "A racing driver shows how laps are driven.",
+          "url": "https://www.youtube.com/@Driver61"
+        },
+        {
+          "title": "The Race",
+          "format": "article",
+          "note": "News and clear analysis.",
+          "url": "https://www.the-race.com/"
+        },
+        {
+          "title": "RaceFans",
+          "format": "article",
+          "note": "Independent news and race data.",
+          "url": "https://www.racefans.net/"
+        },
+        {
+          "title": "BBC Sport Formula 1",
+          "format": "article",
+          "note": "Straightforward race reports.",
+          "url": "https://www.bbc.com/sport/formula1"
+        },
+        {
+          "title": "P1 with Matt & Tommy",
+          "format": "video-essay",
+          "note": "Two fans, light and funny.",
+          "url": "https://www.youtube.com/@MattP1Tommy"
+        }
+      ],
+      "relatedInterests": [
+        "aviation-flight",
+        "football"
+      ],
+      "relatedHobbies": [
+        "sim-racing"
+      ]
+    },
+    {
+      "id": "games-to-play",
+      "name": "Video Games to Play",
+      "tagline": "What's good right now, and what's cosy",
+      "theme": "casual",
+      "summary": "Find games that suit you, including short and relaxing ones, without needing to know the history.",
+      "tones": [
+        "light",
+        "cozy",
+        "nostalgic"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "article",
+        "community"
+      ],
+      "cadence": "news-driven",
+      "rabbitHoles": [
+        "Games you can finish in one evening",
+        "The best two-player couch games",
+        "Free games worth trying"
+      ],
+      "starterPicks": [
+        {
+          "title": "Game Maker's Toolkit",
+          "format": "video-essay",
+          "note": "Why games feel good, explained simply.",
+          "url": "https://www.youtube.com/@GMTK"
+        },
+        {
+          "title": "Nintendo Life",
+          "format": "article",
+          "note": "News and reviews for Nintendo players.",
+          "url": "https://www.nintendolife.com/"
+        },
+        {
+          "title": "Eurogamer",
+          "format": "article",
+          "note": "Reviews without a score out of 100.",
+          "url": "https://www.eurogamer.net/"
+        },
+        {
+          "title": "HowLongToBeat",
+          "format": "community",
+          "note": "Check how many hours a game takes.",
+          "url": "https://howlongtobeat.com/"
+        },
+        {
+          "title": "Co-Optimus",
+          "format": "article",
+          "note": "Find games to play together.",
+          "url": "https://www.co-optimus.com/"
+        },
+        {
+          "title": "itch.io free games",
+          "format": "community",
+          "note": "Thousands of small free games.",
+          "url": "https://itch.io/games/free",
+          "hub": true
+        },
+        {
+          "title": "PEGI",
+          "format": "article",
+          "note": "Age ratings and what is in a game.",
+          "url": "https://pegi.info/"
+        },
+        {
+          "title": "Outside Xbox",
+          "format": "video-essay",
+          "note": "Funny lists and playthroughs.",
+          "url": "https://www.youtube.com/@outsidexbox"
+        },
+        {
+          "title": "Triple Click",
+          "format": "podcast",
+          "note": "Friendly weekly chat about games.",
+          "url": "https://maximumfun.org/podcasts/triple-click/"
+        }
+      ],
+      "relatedInterests": [
+        "video-game-history-design"
+      ],
+      "relatedHobbies": [
+        "retro-gaming"
+      ]
+    },
+    {
+      "id": "fun-facts",
+      "name": "Fun Facts & Everyday Questions",
+      "tagline": "Why is the sky blue, and other good ones",
+      "theme": "casual",
+      "summary": "Small answers to the questions you wonder about. Five minutes each.",
+      "tones": [
+        "light",
+        "awe",
+        "analytical"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "article",
+        "book"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Why do we yawn?",
+        "World records that sound made up",
+        "Words with silly origins"
+      ],
+      "starterPicks": [
+        {
+          "title": "Kurzgesagt",
+          "format": "video-essay",
+          "note": "Bright animations on big questions.",
+          "url": "https://www.youtube.com/@kurzgesagt"
+        },
+        {
+          "title": "Vsauce",
+          "format": "video-essay",
+          "note": "Odd questions followed wherever they go.",
+          "url": "https://www.youtube.com/@Vsauce"
+        },
+        {
+          "title": "TED-Ed",
+          "format": "video-essay",
+          "note": "Five-minute animated lessons.",
+          "url": "https://www.youtube.com/@TEDEd",
+          "hub": true
+        },
+        {
+          "title": "No Such Thing as a Fish",
+          "format": "podcast",
+          "note": "The QI researchers share their best facts.",
+          "url": "https://www.nosuchthingasafish.com/"
+        },
+        {
+          "title": "What If? (xkcd)",
+          "format": "article",
+          "note": "Serious answers to absurd questions.",
+          "url": "https://what-if.xkcd.com/"
+        },
+        {
+          "title": "BBC Science Focus Q&A",
+          "format": "article",
+          "note": "Short answers to everyday science questions.",
+          "url": "https://www.sciencefocus.com/"
+        },
+        {
+          "title": "Guinness World Records",
+          "format": "article",
+          "note": "Records to browse and argue about.",
+          "url": "https://www.guinnessworldrecords.com/"
+        },
+        {
+          "title": "Sporcle",
+          "format": "article",
+          "note": "Quick quizzes on anything.",
+          "url": "https://www.sporcle.com/"
+        },
+        {
+          "title": "A Short History of Nearly Everything",
+          "format": "book",
+          "note": "Bill Bryson's friendly tour of science.",
+          "url": "https://openlibrary.org/works/OL74128W"
+        }
+      ],
+      "relatedInterests": [
+        "linguistics-etymology",
+        "space-astrophysics",
+        "how-things-are-made"
+      ],
+      "relatedHobbies": [
+        "pub-quizzes-trivia"
+      ]
+    },
+    {
+      "id": "comedy",
+      "name": "Comedy",
+      "tagline": "Something to make you laugh",
+      "theme": "casual",
+      "summary": "Sketches, panel shows and funny podcasts. Start anywhere.",
+      "tones": [
+        "light"
+      ],
+      "formats": [
+        "video-essay",
+        "podcast",
+        "article"
+      ],
+      "cadence": "timeless",
+      "rabbitHoles": [
+        "Best Irish comedians",
+        "How a joke is built",
+        "Classic sketches that still work"
+      ],
+      "starterPicks": [
+        {
+          "title": "Foil Arms and Hog",
+          "format": "video-essay",
+          "note": "Quick Irish sketches.",
+          "url": "https://www.youtube.com/@foilarmsandhog"
+        },
+        {
+          "title": "Taskmaster",
+          "format": "video-essay",
+          "note": "Comedians doing daft challenges, full episodes.",
+          "url": "https://www.youtube.com/@Taskmaster"
+        },
+        {
+          "title": "Dropout",
+          "format": "video-essay",
+          "note": "Improv and game-show comedy.",
+          "url": "https://www.youtube.com/@dropout"
+        },
+        {
+          "title": "Mr Bean",
+          "format": "video-essay",
+          "note": "Silent slapstick that works at any age.",
+          "url": "https://www.youtube.com/@MrBean"
+        },
+        {
+          "title": "British Comedy Guide",
+          "format": "article",
+          "note": "Find shows, radio and podcasts.",
+          "url": "https://www.comedy.co.uk/",
+          "hub": true
+        },
+        {
+          "title": "The Onion",
+          "format": "article",
+          "note": "Spoof news headlines.",
+          "url": "https://theonion.com/"
+        },
+        {
+          "title": "Waterford Whispers News",
+          "format": "article",
+          "note": "Irish spoof news.",
+          "url": "https://waterfordwhispersnews.com/"
+        },
+        {
+          "title": "The Blindboy Podcast",
+          "format": "podcast",
+          "note": "Funny, odd stories and chat from a Limerick writer.",
+          "url": "https://play.acast.com/s/blindboy"
+        }
+      ],
+      "relatedInterests": [
+        "film-storytelling",
+        "movies-tv"
+      ],
+      "relatedHobbies": [
+        "stand-up-comedy"
       ]
     }
   ]
