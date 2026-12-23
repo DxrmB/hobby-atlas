@@ -36002,13 +36002,13 @@
       "meal-optimization"
     ],
     "costBreakdown": {
-      "startup": "€260–330",
+      "startup": "€300–360",
       "monthly": "€10–25",
-      "startupEurMin": 260,
-      "startupEurMax": 330,
+      "startupEurMin": 300,
+      "startupEurMax": 360,
       "monthlyEurMin": 10,
       "monthlyEurMax": 25,
-      "note": "Do NOT confuse a pressure cooker/Instant Pot with a certified stovetop pressure canner."
+      "note": "Do NOT confuse a pressure cooker/Instant Pot with a certified stovetop pressure canner. Canners are hard to find in Irish shops, so expect to order one from abroad."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -47747,13 +47747,13 @@
       "sublimation-printing"
     ],
     "costBreakdown": {
-      "startup": "€450–650",
+      "startup": "€520–650",
       "monthly": "€15–30",
-      "startupEurMin": 450,
+      "startupEurMin": 520,
       "startupEurMax": 650,
       "monthlyEurMin": 15,
       "monthlyEurMax": 30,
-      "note": "A home single-needle combo machine is the biggest expense; thread cones and cutaway stabilizer are inexpensive."
+      "note": "A home single-needle embroidery machine is the biggest expense (about €480 new); thread and stabilizer are inexpensive."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -54096,13 +54096,13 @@
       "cycling-exploration"
     ],
     "costBreakdown": {
-      "startup": "€500–900",
+      "startup": "€530–900",
       "monthly": "€5–15",
-      "startupEurMin": 500,
+      "startupEurMin": 530,
       "startupEurMax": 900,
       "monthlyEurMin": 5,
       "monthlyEurMax": 15,
-      "note": "Motor kits run €200–400 and safe BMS-protected lithium batteries €250–450—never cut corners on battery safety."
+      "note": "A 250 W motor kit starts around €210 and a battery with charger around €190–210—never cut corners on battery safety."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -80410,9 +80410,9 @@
       "vintage-cameras"
     ],
     "costBreakdown": {
-      "startup": "€300–550+",
+      "startup": "€275–550+",
       "monthly": "€25–60",
-      "startupEurMin": 300,
+      "startupEurMin": 275,
       "startupEurMax": 550,
       "monthlyEurMin": 25,
       "monthlyEurMax": 60,
@@ -80423,7 +80423,7 @@
         "Potentially lethal potassium cyanide fixer (use safe sodium thiosulfate/hypo!) or buying unvented indoor setups"
       ],
       "starter": [
-        "Hands-on weekend tintype workshop + dedicated PPE (splash goggles, heavy nitrile gloves, apron) (~€350)"
+        "Hands-on weekend tintype workshop + dedicated PPE (splash goggles, heavy nitrile gloves, apron) (~€300)"
       ],
       "upgrade": [
         "Used 4×5/8×10 field camera, brass Petzval lens, UV-light darkbox, and sandarac/lavender varnish kit (190-proof alcohol — extremely flammable hazardous material; keep away from open flames while pouring and ventilate when warming)"
@@ -85806,20 +85806,20 @@
       "hand-drums"
     ],
     "costBreakdown": {
-      "startup": "€600–1,200",
+      "startup": "€500–1,200",
       "monthly": "€0–5",
-      "startupEurMin": 600,
+      "startupEurMin": 500,
       "startupEurMax": 1200,
       "monthlyEurMin": 0,
       "monthlyEurMax": 5,
-      "note": "Well-tuned beginner handpans from vetted makers start around €600–900; ultra-cheap €180 Amazon pans almost always arrive badly out of tune."
+      "note": "Beginner handpans with a bag start around €500 new; ultra-cheap €180 Amazon pans almost always arrive badly out of tune."
     },
     "gearTiers": {
       "skipOrBorrow": [
         "Suspicious sub-€250 online mystery pans—poor steel ruins pitch permanently and cannot be retuned"
       ],
       "starter": [
-        "Reputable entry nitrided-steel 9-note D Kurd handpan + padded case (~€700–950)"
+        "Reputable entry nitrided-steel 9-note D Kurd handpan + padded case (~€500–750)"
       ],
       "upgrade": [
         "Stainless-steel long-sustain pan, bottom mutant notes, Evatek hard shell, and tripod stand"
@@ -97486,9 +97486,9 @@
       "kite-flying-stunt"
     ],
     "costBreakdown": {
-      "startup": "€300–500",
+      "startup": "€270–500",
       "monthly": "€40–120",
-      "startupEurMin": 300,
+      "startupEurMin": 270,
       "startupEurMax": 500,
       "monthlyEurMin": 40,
       "monthlyEurMax": 120,
@@ -98362,9 +98362,9 @@
       "orient-map-compass"
     ],
     "costBreakdown": {
-      "startup": "€300–550",
+      "startup": "€310–550",
       "monthly": "€30–100",
-      "startupEurMin": 300,
+      "startupEurMin": 310,
       "startupEurMax": 550,
       "monthlyEurMin": 30,
       "monthlyEurMax": 100,
@@ -99270,13 +99270,13 @@
       "cloud-spotting"
     ],
     "costBreakdown": {
-      "startup": "€150–400",
+      "startup": "€220–400",
       "monthly": "€40–100",
-      "startupEurMin": 150,
+      "startupEurMin": 220,
       "startupEurMax": 400,
       "monthlyEurMin": 40,
       "monthlyEurMax": 100,
-      "note": "Start with discovery ground-handling or tandem sessions; formal training protects you from costly gear mistakes."
+      "note": "Start with one training day or a tandem flight. Full training is often 7 to 10 days at about €220 a day, and protects you from costly gear mistakes."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -100935,13 +100935,13 @@
       "caving"
     ],
     "costBreakdown": {
-      "startup": "€60–110",
+      "startup": "€95–130",
       "monthly": "€0–25",
-      "startupEurMin": 60,
-      "startupEurMax": 110,
+      "startupEurMin": 95,
+      "startupEurMax": 130,
       "monthlyEurMin": 0,
       "monthlyEurMax": 25,
-      "note": "Build from ordinary hill-walking clothes plus a sturdy pair of sticky-rubber approach shoes and climbing helmet."
+      "note": "Build from ordinary hill-walking clothes plus grippy trail or approach shoes; add a climbing helmet for rocky gullies."
     },
     "gearTiers": {
       "skipOrBorrow": [
@@ -103959,7 +103959,7 @@
         "Heavy trad racks and unrated DIY webbing slings (never safe on steel cable falls!)"
       ],
       "starter": [
-        "Rental certified VF set (harness, helmet, energy absorber), fingerless leather gloves, and approach shoes"
+        "Rental certified VF set (harness, helmet, energy absorber), fingerless leather gloves, and grippy trail or approach shoes"
       ],
       "upgrade": [
         "Own lightweight climbing helmet, rest-loop sling with locking carabiner, and proper VF gloves"
