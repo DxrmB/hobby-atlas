@@ -27,7 +27,7 @@
     "summary": "Browser puzzle game where you wire NAND gates into adders, memory, an ALU, and eventually a programmable computer, one short level at a time.",
     "firstTenMinutes": [
       "Open nandgame.com—no signup needed.",
-      "Solve the first 3 levels (Invert, And, Or) in under 4 minutes.",
+      "Solve the first levels in order: Nand (built from switches called relays), then Invert and And.",
       "Inspect the truth table tab whenever a circuit fails a test case."
     ],
     "resources": [
@@ -214,7 +214,7 @@
   {
     "id": "bandit-overthewire",
     "name": "OverTheWire: Bandit",
-    "tagline": "Linux terminal wargame over SSH",
+    "tagline": "Linux command-line puzzles on a remote server",
     "domain": "Logic, Math & Computing",
     "icon": "shield",
     "setting": "on-screen",
@@ -238,7 +238,7 @@
     ],
     "summary": "Progressive SSH-based command-line puzzles where each level hides the password to the next inside files, permissions, pipes, or network sockets.",
     "firstTenMinutes": [
-      "Open a terminal and SSH into bandit0@bandit.labs.overthewire.org -p 2220.",
+      "Open a terminal and run: ssh bandit0@bandit.labs.overthewire.org -p 2220 (password: bandit0).",
       "Use ls and cat to find the readme password for Level 1.",
       "Keep a plain text file of your level passwords so you can drop in anytime."
     ],
@@ -895,9 +895,9 @@
     ],
     "summary": "Given a starting text file and a target output, craft the shortest sequence of Vim/Neovim motions and macros to transform one into the other.",
     "firstTenMinutes": [
-      "Browse vimgolf.com or try vim-adventures.com in the browser.",
-      "Pick a beginner challenge like swapping columns or reformatting a list.",
-      "Compare your keystroke count against top community solutions to learn new motions."
+      "Open a terminal and run vimtutor (it comes with Vim), or play the free first levels at vim-adventures.com.",
+      "Practise moving with h, j, k and l, deleting with x and dd, and quitting with :q!.",
+      "Reorder a short list in Vim (dd cuts a line, p pastes it), count your keystrokes, then try to beat that number."
     ],
     "resources": [
       {
@@ -1197,7 +1197,7 @@
     "session": "short",
     "learningCurve": "steep",
     "commitment": "zero",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "high",
     "noise": "quiet",
     "mess": "clean",
@@ -1325,7 +1325,7 @@
       "coding",
       "digital-art"
     ],
-    "summary": "Write tiny GLSL fragment shaders or p5.js sketches where trig functions, noise, and signed distance fields paint hypnotic animated patterns.",
+    "summary": "Write tiny programs (GLSL shaders or p5.js sketches) where simple maths and controlled randomness paint hypnotic animated patterns on screen.",
     "firstTenMinutes": [
       "Open shadertoy.com/new or editor.p5js.org.",
       "Change the RGB formula in the default starter shader and hit compile.",
@@ -2245,11 +2245,11 @@
       "computing",
       "measurable"
     ],
-    "summary": "Run free open-source Plover software on an N-key rollover keyboard to learn court-reporter chorded typing—pressing whole syllables at once rather than single letters. Steep upfront, deeply ergonomic, and capable of calm, effortless 180–200+ WPM speeds.",
+    "summary": "Run free open-source Plover software on a keyboard that can register many keys at once (“N-key rollover”) to learn court-reporter chorded typing—pressing whole syllables at once rather than single letters. Steep upfront, deeply ergonomic, and capable of calm, effortless 180–200+ WPM speeds.",
     "firstTenMinutes": [
-      "Open art of chording or Typey Type's browser lessons.",
-      "Learn the home-row chord layout (STPH / FPLT).",
-      "Chord your first 10 single-syllable words like CAT, SAT, and RUN."
+      "Test your keyboard: hold six or more keys at once in an online key-rollover test. If some do not show, you need an NKRO keyboard to practise.",
+      "Open Art of Chording (a free online book) and study the layout: two rows of consonants, with the vowels under your thumbs.",
+      "In Typey Type or Plover, try your first one-stroke words, such as CAT and SAT."
     ],
     "resources": [
       {
@@ -2331,7 +2331,7 @@
   {
     "id": "turing-complete",
     "name": "Logic Gate & CPU Design Games",
-    "tagline": "Engineer full architectures from scratch",
+    "tagline": "Build a computer processor from scratch",
     "domain": "Logic, Math & Computing",
     "icon": "cpu",
     "setting": "on-screen",
@@ -2356,8 +2356,8 @@
     "summary": "Build registers, opcodes, and assembly programs inside sandbox simulators like Turing Complete, SHENZHEN I/O, or Digital (free).",
     "firstTenMinutes": [
       "Download the free open-source 'Digital' logic simulator or try NandGame first.",
-      "Wire a 1-bit half adder from XOR and AND gates.",
-      "Chain four together into a working 4-bit binary calculator."
+      "Wire a 1-bit half adder: an XOR gate gives the sum and an AND gate gives the carry.",
+      "Add a second half adder and an OR gate to make a full adder; four full adders in a chain add 4-bit numbers."
     ],
     "resources": [
       {
@@ -2820,8 +2820,8 @@
     ],
     "summary": "Completely free, open-source chess platform with infinite tactical puzzles, Puzzle Storm 3-minute sprints, and instant matchmaking.",
     "firstTenMinutes": [
-      "Open lichess.org/training (no account required).",
-      "Solve 5 tactical puzzles focusing on checks, captures, and threats.",
+      "New to chess? First learn how the pieces move at lichess.org/learn (no account needed).",
+      "Open lichess.org/training and solve 5 tactical puzzles, looking for checks, captures, and threats.",
       "Try one 3-minute 'Puzzle Storm' run to get a quick score."
     ],
     "resources": [
@@ -2933,7 +2933,7 @@
     "firstTenMinutes": [
       "Open nonograms.org or puzzle-nonograms.com.",
       "Start with a 5x5 or 10x10 black-and-white grid.",
-      "Fill lines whose clues exceed half the row length, and mark impossible squares with X."
+      "If a line's only number is more than half its length, fill the middle squares it must cover wherever it sits, and X squares that cannot be filled."
     ],
     "resources": [
       {
@@ -3431,7 +3431,7 @@
       ]
     },
     "typicalWeek": "2–3× 15–25m five-round games plus quick clue review",
-    "firstMilestone": "Score over 15,000 points across a 5-round standard game by correctly identifying all five continents and at least three exact countries.",
+    "firstMilestone": "Score over 15,000 points across a 5-round standard game by naming the right continent in every round and the exact country in at least three.",
     "nextSteps": [
       "Week 2: Learn the top 5 universal signifiers: left/right driving side, sun hemisphere, road-line color (yellow vs. white), Cyrillic/Hangul/Thai scripts, and European blue plate strips.",
       "Week 3: Pick one region (e.g., Europe or Latin America) and drill bollards, chevron arrows, and utility-pole silhouettes (like concrete holey poles in Poland/Romania).",
@@ -3705,7 +3705,7 @@
     ],
     "summary": "A chess relative where captured enemy pieces enter your hand and can be dropped back onto the board as your own—making endgames explosive.",
     "firstTenMinutes": [
-      "Open lishogi.org (Lichess's sister site for Shogi).",
+      "Open lishogi.org (a free shogi site built on Lichess's code).",
       "Switch piece style to internationalized directional symbols.",
       "Complete the first 4 'Learn Shogi' interactive lessons."
     ],
@@ -4356,7 +4356,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "noise": "quiet",
-    "mess": "some",
+    "mess": "clean",
     "space": "small",
     "skillCeiling": "deep",
     "tags": [
@@ -4580,7 +4580,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "noise": "some",
-    "mess": "some",
+    "mess": "clean",
     "space": "small",
     "skillCeiling": "infinite",
     "tags": [
@@ -4590,9 +4590,9 @@
     ],
     "summary": "Solve a magnetic speedcube using layer-by-layer or CFOP algorithms—satisfying tactile fidgeting with clear personal-best timing via csTimer.",
     "firstTenMinutes": [
-      "Buy a €8–€12 magnetic 3x3 (like a MoYu RS3M) or grab any cube you own.",
-      "Follow J Perm's 10-minute beginner method to solve the white cross and first layer.",
-      "Time full solves on cstimer.net to watch your average drop rapidly."
+      "Pick up your 3x3 cube and find the centre squares: they never move, so each one shows that face's colour.",
+      "Follow J Perm's beginner video to make the white cross, then try the first layer.",
+      "Scramble, make the cross again, and time it on cstimer.net so you have a number to beat."
     ],
     "resources": [
       {
@@ -5232,7 +5232,7 @@
         "Long world-building lore dumps before playing your very first scene"
       ],
       "starter": [
-        "Free Ironsworn (or Thousand Year Old Vampire / 2400) PDF rules",
+        "Free Ironsworn PDF rules",
         "Ordinary notebook, pen, and a free browser dice roller or 1d6 + 2d10"
       ],
       "upgrade": [
@@ -5418,7 +5418,7 @@
     "summary": "Skip repetitive routines and train discrete skill milestones—crow pose, L-sit, pistol squat, wall handstand, or dragon flag—in tiny daily bouts.",
     "firstTenMinutes": [
       "Pick one skill: Crow Pose (balance) or L-Sit (core).",
-      "Watch a 2-minute form breakdown and test the easiest regression for 3 sets of 10 seconds.",
+      "Watch a 2-minute form video, put a cushion in front of your face for Crow Pose, and try the easiest version 3 times for up to 10 seconds.",
       "Log your hold time in seconds—even +2s next week is clear progress."
     ],
     "resources": [
@@ -5834,7 +5834,7 @@
       "coordination",
       "measurable"
     ],
-    "summary": "Start with rolled-up socks to learn the 3-ball cascade in under an hour, then explore mathematical 'siteswap' patterns (423, Mills Mess, 4 balls).",
+    "summary": "Start with rolled-up socks to learn the 3-ball cascade over a few practice sessions, then explore mathematical 'siteswap' patterns (423, Mills Mess, 4 balls).",
     "firstTenMinutes": [
       "Roll 3 pairs of socks into tight balls (they won't roll away when dropped).",
       "Throw 1 ball in an eye-level arc back and forth until both hands match.",
@@ -6029,7 +6029,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "mindful",
@@ -6037,7 +6037,7 @@
       "no-gear",
       "relaxing"
     ],
-    "summary": "Objective, non-mystical breathing techniques—box breathing (4-4-4-4), physiological sighs, and safe dry apnea CO2 tables for stress control.",
+    "summary": "Objective, non-mystical breathing techniques—box breathing (4-4-4-4), physiological sighs, and gentle breath-hold drills (CO2 tables) for stress control. SAFETY: hold your breath only while sitting or lying on dry land—never in water, in the bath or while driving.",
     "firstTenMinutes": [
       "Sit upright and do 5 cycles of box breathing: inhale 4s, hold 4s, exhale 4s, hold 4s.",
       "Notice heart rate and shoulder tension drop within 3 minutes.",
@@ -6425,9 +6425,9 @@
     ],
     "summary": "Modern unresponsive ball-bearing yo-yos spin silently for minutes, letting you build intricate string trapezes, whips, slacks, and multi-step flow combos. Small enough for a jacket pocket, it rewards brief 10-minute focus bursts with crisp physical progress.",
     "firstTenMinutes": [
-      "Start with a €15 plastic convertible yo-yo (like a Replay or Fizz).",
-      "Nail a straight 'sleeper' throw and clean return.",
-      "Learn the 'Trapeze' side-mount—the foundation for 90% of string tricks."
+      "With the yo-yo resting on the floor, trim the string at belly-button height, tie a new loop and slip it onto your middle finger.",
+      "Fit the responsive bearing if yours came with two: an unresponsive one will not come back with a simple tug.",
+      "Away from faces and screens, curl your arm, throw down with your palm up, then turn your palm down to catch. When that is easy, let it spin at the bottom (the 'sleeper')."
     ],
     "resources": [
       {
@@ -6809,9 +6809,9 @@
     ],
     "summary": "Repeatable throwing mechanics paired with crisp 501 checkout arithmetic—easy to throw ten focused minutes between tasks. Because every millimeter of grip, stance, and release shows up instantly on the board, small tweaks deliver deeply satisfying feedback.",
     "firstTenMinutes": [
-      "Stand squarely at the oche and keep your elbow still—pivot only the forearm.",
-      "Play 'Around the Clock' (hit 1 through 20 in order) to log your dart count.",
-      "Track how many darts it takes to finish 501 solo."
+      "Hang the board with the bull 1.73 m high, away from doors and walkways, and mark a throwing line 2.37 m from the face of the board.",
+      "Stand at the line with your throwing-side foot forward, keep your elbow still and throw from the forearm.",
+      "Play 'Around the Clock' (hit 1 to 20 in order) and count how many darts it takes."
     ],
     "resources": [
       {
@@ -6902,11 +6902,11 @@
       "walking",
       "social"
     ],
-    "summary": "Most disc golf courses in public parks are completely free to play; grab one midrange disc and master hyzer/anhyzer flight curves.",
+    "summary": "Most disc golf courses in public parks are completely free to play; grab one midrange disc and learn to make it curve left or right on purpose.",
     "firstTenMinutes": [
-      "Check udisc.com/courses to see if there is a free course nearby.",
-      "Buy a single versatile putter or midrange disc (~€12).",
-      "Practice throwing flat and level in an open field for 10 minutes before playing 9 holes."
+      "Find your nearest course with the free UDisc app or website.",
+      "In an empty part of a field, stand side-on, hold the disc flat and pull it straight across your chest for smooth, short throws.",
+      "Only throw when nobody is in front of you, and shout 'Fore!' if a disc heads towards someone."
     ],
     "resources": [
       {
@@ -7305,9 +7305,9 @@
     ],
     "summary": "A calm, meditative, quantifiable target sport that blends postural consistency, breath control, and repeatable release mechanics. Almost every local club runs affordable beginner taster courses with recurve bows, arrows, and arm guards provided.",
     "firstTenMinutes": [
-      "Search for a local archery club beginner session (gear included).",
-      "Focus on consistent anchor point (finger touching jaw) rather than aiming.",
-      "Track tight arrow groupings rather than bullseyes at first."
+      "Find a club near you (Archery Ireland lists them) and ask when the next beginners' course starts—clubs usually lend the bow and arrows.",
+      "Without a bow, practise the stance: side-on, feet shoulder-width, one arm out towards a mark on the wall, other hand drawn back to under your chin. Hold 5 seconds, 10 times.",
+      "Learn the first range rule: never release a drawn bowstring without an arrow, and only shoot or collect arrows when told."
     ],
     "resources": [
       {
@@ -7393,7 +7393,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "casual",
     "tags": [
       "walking",
@@ -7855,7 +7855,7 @@
   {
     "id": "cloud-spotting",
     "name": "Cloud & Weather Reading",
-    "tagline": "Identify cloud genera and read incoming fronts",
+    "tagline": "Name the clouds and spot changing weather",
     "domain": "Science",
     "subdomain": "Sky & Weather",
     "icon": "cloud",
@@ -7870,7 +7870,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "nature",
@@ -7985,14 +7985,14 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "science",
       "nature",
       "observation"
     ],
-    "summary": "Learn star-hopping from the Plough/Big Dipper and Orion to locate planets, bright deep-sky clusters (Pleiades, Andromeda), and meteor showers.",
+    "summary": "Learn star-hopping from the Plough/Big Dipper and Orion to locate planets, bright deep-sky sights (the Pleiades star cluster, the Andromeda Galaxy), and meteor showers.",
     "firstTenMinutes": [
       "Open Stellarium Web (stellarium-web.org) for your location and time.",
       "Step outside on a clear evening and locate 2 bright constellations plus any visible planet.",
@@ -8097,7 +8097,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "casual",
     "tags": [
       "science",
@@ -8208,7 +8208,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "casual",
     "tags": [
       "walking",
@@ -8758,7 +8758,7 @@
       ]
     },
     "weather": "all-weather",
-    "needsCar": true,
+    "needsCar": false,
     "needs": [
       [
         "computer",
@@ -8908,7 +8908,7 @@
       "mapping",
       "practical"
     ],
-    "summary": "Decode contour intervals, saddles, spurs, and magnetic declination—turning paper maps into a 3D mental model of hills and valleys.",
+    "summary": "Learn to read hill shapes from contour lines (ridges, dips and slopes) and allow for the gap between map north and compass north, turning a flat paper map into a 3D picture of hills and valleys.",
     "firstTenMinutes": [
       "Open opentopomap.org and study the contour lines around a local hill you know.",
       "Identify the steepest slope (tightest lines) and a valley stream.",
@@ -9795,7 +9795,7 @@
   {
     "id": "radio-sdr",
     "name": "WebSDR & Shortwave Radio Listening",
-    "tagline": "Tune live global radio spectra from your browser",
+    "tagline": "Listen to far-off radio stations in your web browser",
     "domain": "Science",
     "subdomain": "Experiments & Tech",
     "icon": "radio",
@@ -9808,8 +9808,8 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
-    "noise": "some",
-    "mess": "some",
+    "noise": "quiet",
+    "mess": "clean",
     "space": "small",
     "skillCeiling": "deep",
     "tags": [
@@ -9820,9 +9820,9 @@
     ],
     "summary": "Listen to live shortwave broadcasts, air-traffic weather (VOLMET), Morse beacons, maritime bands, and eerie 'numbers stations' via public KiwiSDR receivers worldwide.",
     "firstTenMinutes": [
-      "Open rx.linkfanel.net (KiwiSDR global map) and click any green receiver near Europe.",
-      "Click visible waterfall peaks on the 40m or 20m bands in USB/AM mode.",
-      "Try decoding a slow Morse beacon or tuning a coastal maritime weather broadcast."
+      "Open rx.linkfanel.net, a map of free online radio receivers, and pick one in Europe.",
+      "Put on headphones and click a bright line on the scrolling 'waterfall' picture to tune to it.",
+      "Set the mode to AM for broadcast stations; for radio amateurs talking, use LSB on the 40m band or USB on 20m."
     ],
     "resources": [
       {
@@ -9931,8 +9931,8 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "some",
-    "mess": "some",
+    "noise": "quiet",
+    "mess": "clean",
     "space": "small",
     "skillCeiling": "deep",
     "tags": [
@@ -9941,9 +9941,9 @@
     ],
     "summary": "Use the Koch method on LCWO to learn Morse by pure sound rhythm (never visual dot-dash charts!) starting with just two letters at 20 WPM.",
     "firstTenMinutes": [
-      "Open lcwo.net or morsecode.world/international/trainer/trainer.html.",
-      "Start Lesson 1 with only K and M at 20 WPM character speed.",
-      "Train for 5 minutes by ear—never count dots visually."
+      "Make a free account at lcwo.net and put on headphones.",
+      "Start Koch lesson 1, which has just two letters, K and M, sent at 20 words a minute.",
+      "Practise for 5 minutes by ear and type what you hear; never count dots and dashes."
     ],
     "resources": [
       {
@@ -10012,7 +10012,7 @@
       ]
     },
     "typicalWeek": "5× 7–10m daily ear-rhythm drills",
-    "firstMilestone": "Score 90%+ accuracy copying random 5-letter groups of K, M, R, S, and U at 20 WPM character speed on LCWO Lesson 4.",
+    "firstMilestone": "Score 90%+ accuracy copying random 5-letter groups of K, M, U, R, and E at 20 WPM character speed on LCWO Lesson 4.",
     "nextSteps": [
       "Week 2: Keep character speed brisk (18–20 WPM) with generous Farnsworth spacing (5–8 WPM effective) so letters stay whole sound-shapes.",
       "Week 3: Push steadily through LCWO Lessons 5–10 (adding N, A, P, T, L, W) using strictly short sessions—two 7-minute runs beat one fatigued hour.",
@@ -10403,7 +10403,7 @@
     "firstTenMinutes": [
       "Open a Hangul or Cyrillic phonetic chart (Hangul takes ~30 minutes to decode).",
       "Sound out 10 real street signs or place names using the chart.",
-      "Lock them in with 5 minutes of flashcards tomorrow."
+      "Cover the chart, write down the letters you remember, then check them."
     ],
     "resources": [
       {
@@ -10840,11 +10840,11 @@
       "nature",
       "observation"
     ],
-    "summary": "Start with a €5 origami Foldscope paper microscope or an entry-level compound scope to inspect moss water, onion cells, pollen, and pond microbes.",
+    "summary": "Start with a cheap origami Foldscope paper microscope or an entry-level compound scope to inspect moss water, onion cells, pollen, and pond microbes.",
     "firstTenMinutes": [
       "Squeeze a few drops of water from wet outdoor moss onto a glass slide.",
-      "Focus at low magnification first (40x–100x) to scan for moving ciliates or rotifers.",
-      "Sketch or snap a phone photo straight through the eyepiece."
+      "Look at your lowest magnification (a Foldscope has just one) and move the slide slowly to find anything swimming.",
+      "Sketch or snap a phone photo straight through the eyepiece, then wash your hands."
     ],
     "resources": [
       {
@@ -11045,7 +11045,7 @@
       "practical",
       "visual"
     ],
-    "summary": "Pick up your regional sign language alphabet (ISL, BSL, or ASL) and core everyday signs—a tactile, spatial language skill.",
+    "summary": "Pick up your regional sign language alphabet (ISL, BSL, or ASL) and core everyday signs—a visual, spatial language skill.",
     "firstTenMinutes": [
       "Search a free fingerspelling chart for your regional sign language (e.g., Irish Sign Language / ISL).",
       "Practice spelling your own name and 5 short words smoothly.",
@@ -11108,7 +11108,7 @@
       ]
     },
     "typicalWeek": "4× 10m mirror & reading-speed drills",
-    "firstMilestone": "Fingerspell your full name, town, and 10 common short words smoothly using your dominant hand without peeking at the alphabet chart.",
+    "firstMilestone": "Fingerspell your full name, town, and 10 common short words smoothly without peeking at the alphabet chart.",
     "nextSteps": [
       "Week 2: Drill receptive reading (decoding someone else's moving hand) on asl.ms or regional videos—start slow and focus on whole-word shapes, not letters.",
       "Week 3: Separate easily confused handshape pairs (e.g., M/N, U/V, G/H in ASL; or tricky vowel-hand pairings in BSL/ISL) until transitions stay fluid.",
@@ -11240,7 +11240,7 @@
   {
     "id": "architecture-spotting",
     "name": "Everyday Architecture Spotting",
-    "tagline": "Identify roof trusses, arches, brickwork, and eras on walks",
+    "tagline": "Identify roof shapes, arches, brickwork, and eras on walks",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
     "icon": "landmark",
@@ -11595,7 +11595,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "popularity": 1,
     "tags": [
@@ -11689,7 +11689,7 @@
       ]
     },
     "weather": "fair-weather",
-    "needsCar": true,
+    "needsCar": false,
     "needs": [
       [
         "binoculars"
@@ -16316,11 +16316,11 @@
       "dexterity",
       "precision"
     ],
-    "summary": "Turn everyday meal prep into crisp tactile practice—learning pinch grip, tucked-knuckle claw, uniform brunoise/julienne cuts, and zero-effort onion dicing.",
+    "summary": "Turn everyday meal prep into crisp tactile practice—learning pinch grip, tucked-knuckle claw, neat small cubes and matchsticks, and zero-effort onion dicing.",
     "firstTenMinutes": [
       "Hold your chef's knife by pinching the blade heel (not just the handle).",
       "Curl your guide-hand fingertips inward like a claw so knuckles guide the flat of the blade.",
-      "Practice slicing one onion or carrot slowly into uniform cubes—speed comes later."
+      "Cut one onion or carrot in half so it sits flat on the board, then slice it slowly into even cubes—speed comes later."
     ],
     "resources": [
       {
@@ -16409,9 +16409,9 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "low",
-    "noise": "some",
+    "noise": "quiet",
     "mess": "some",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "dailyLife": true,
     "tags": [
@@ -16424,7 +16424,7 @@
     "firstTenMinutes": [
       "Soak a 1000-grit whetstone (or wet a splash-and-go stone) on a damp towel.",
       "Hold the blade at a consistent ~15–20° angle (a third of the way from flat to 45°).",
-      "Stroke evenly until you feel a faint burr along the opposite edge, then deburr lightly."
+      "Stroke evenly until you feel a faint burr on the other side (brush a finger lightly off the edge, never along it), then remove it with a few light strokes."
     ],
     "resources": [
       {
@@ -16515,7 +16515,7 @@
     "firstTenMinutes": [
       "Mix 400g flour, 280g water, 8g salt, and 1g instant yeast in one bowl (takes 3 minutes).",
       "Cover and let it ferment overnight at room temperature.",
-      "Bake hot inside a covered oven-safe pot (or on a tray with steam) for 35 minutes."
+      "Next day, fold it into a ball and bake at about 230°C in a preheated covered pot (or on a tray with steam) for about 40 minutes, taking the lid off for the last 10; use oven gloves."
     ],
     "resources": [
       {
@@ -17070,7 +17070,7 @@
     "firstTenMinutes": [
       "Use a €8 plastic Hario V60 cone or French press with a kitchen scale.",
       "Dose 15g coffee to 250g water, bloom with 45g water for 30s, then pour steadily.",
-      "Taste for sour (grind finer) vs. bitter (grind coarser) and adjust one click next cup."
+      "Taste it: sour means grind finer next time, bitter means coarser (with pre-ground coffee, pour more slowly if sour, faster if bitter)."
     ],
     "resources": [
       {
@@ -17380,7 +17380,7 @@
       "systems",
       "writing"
     ],
-    "summary": "Create a durable, plain-text folder of interlinked Markdown notes covering books, recipes, troubleshooting fixes, and mental models—zero cloud lock-in.",
+    "summary": "Keep your own folder of simple text notes that link to each other (books, recipes, fixes and ideas), stored on your device and not locked into any one app.",
     "firstTenMinutes": [
       "Create a single folder with 3 Markdown files: Recipes.md, Fixes.md, and Cool-Ideas.md.",
       "Write 1 short atomic note solving a problem you actually solved this week.",
@@ -17470,7 +17470,7 @@
     "domain": "Home, Garden & Pets",
     "subdomain": "Home & Life Skills",
     "icon": "shopping-bag",
-    "setting": "outdoors",
+    "setting": "indoors",
     "social": "solo",
     "cost": "free",
     "setup": "prep",
@@ -17581,7 +17581,7 @@
   {
     "id": "cast-iron-seasoning",
     "name": "Pan Restoration & Heat Control",
-    "tagline": "Master Maillard browning and polymerized pan care",
+    "tagline": "Get a good sear and look after your pans",
     "domain": "Food & Drink",
     "subdomain": "Cooking & Baking",
     "icon": "flame-pot",
@@ -17604,11 +17604,11 @@
       "practical",
       "hands-on"
     ],
-    "summary": "Learn stainless-steel Leidenfrost water-bead temperature testing and cast-iron oil polymerization so food releases cleanly without relying on fragile coatings.",
+    "summary": "Learn to tell when a stainless-steel pan is hot enough by how water drops skate across it, and how heating thin coats of oil gives cast iron a natural non-stick surface, so food releases cleanly without fragile coatings.",
     "firstTenMinutes": [
-      "Heat a dry stainless pan over medium until a drop of water glides like mercury (Leidenfrost effect).",
-      "Drop heat slightly, add a whisper of fat, and sear an egg or chicken breast without sticking.",
-      "Deglaze browned fond with 2 tablespoons of water to make an instant pan sauce."
+      "Heat a dry stainless pan over medium until a drop of water skates around in a ball instead of just sizzling away.",
+      "Turn the heat down a little, add a thin film of oil and fry an egg, or a thin piece of chicken until cooked right through (no pink), leaving it alone until it lifts easily.",
+      "Carefully add 2 tablespoons of water to the pan (it will spit) and scrape up the browned bits for a quick sauce."
     ],
     "resources": [
       {
@@ -18007,7 +18007,7 @@
       "practical",
       "measurable"
     ],
-    "summary": "Weigh everything in your daily backpack or hiking kit on a kitchen scale, cut dead weight, and engineer neat pouch modularity using LighterPack.",
+    "summary": "Weigh everything in your daily backpack or hiking kit on a kitchen scale, cut dead weight, and sort what's left into neat pouches, tracking it with LighterPack.",
     "firstTenMinutes": [
       "Empty your everyday backpack onto a table and weigh each item on a kitchen scale.",
       "Enter items into lighterpack.com (free) to see a pie chart of where the weight actually hides.",
@@ -18103,9 +18103,9 @@
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "low",
-    "noise": "loud",
-    "mess": "messy",
-    "space": "room",
+    "noise": "some",
+    "mess": "some",
+    "space": "small",
     "skillCeiling": "deep",
     "dailyLife": true,
     "tags": [
@@ -18114,7 +18114,7 @@
       "mechanical",
       "tinkering"
     ],
-    "summary": "Build lifetime self-reliance one 10-minute task at a time—tightening wobbly cabinet doors, silencing squeaks, clearing sink traps, and learning wall anchors.",
+    "summary": "Build lifetime self-reliance one 10-minute task at a time—tightening wobbly cabinet doors, silencing squeaks, clearing sink traps, and learning wall anchors. SAFETY: never touch a wire that could be live, leave new wiring to a registered electrician, and check for hidden cables and pipes before drilling.",
     "firstTenMinutes": [
       "Find one minor annoyance (a crooked cabinet hinge or wobbly chair leg).",
       "Look up how European cup hinges adjust in 3 axes (in/out, up/down, left/right).",
@@ -19271,7 +19271,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "strength",
@@ -19370,9 +19370,9 @@
     ],
     "summary": "Accessible at community centers, youth clubs, or outdoor concrete park tables—mastering topspin loops, backspin pushes, and deceptive serves.",
     "firstTenMinutes": [
-      "Practice bouncing a ball 50 times in a row alternating forehand and backhand sides of the paddle.",
-      "Keep knees bent and paddle angle closed slightly forward on topspin drives.",
-      "Play first-to-11 games focusing on placing returns deep on the table."
+      "Bounce a ball on one side of the bat and count your best run; aim for 20.",
+      "Now try turning the bat to alternate sides between bounces.",
+      "At a table (park, leisure centre or a friend's), rally gently with someone, just trying to keep the ball going."
     ],
     "resources": [
       {
@@ -19476,9 +19476,9 @@
     ],
     "summary": "Easy for complete beginners to rally on minute one, yet fiercely athletic at higher speeds—most local sports halls rent courts cheaply.",
     "firstTenMinutes": [
-      "Hold the racket in a relaxed 'handshake' grip—never a stiff pan-handle.",
-      "Warm up with 5 minutes of high deep clears from baseline to baseline.",
-      "Practice returning to the center T-position after every shot."
+      "Hold the racket in a relaxed 'handshake' grip.",
+      "Tap the shuttle gently upwards and count how many you can manage in a row.",
+      "With a partner a few metres away, rally with soft underarm hits, moving further apart as it gets easier."
     ],
     "resources": [
       {
@@ -20007,7 +20007,7 @@
     ],
     "summary": "Unlike single-string kids' kites, a two-line parafoil stunt kite packs into a coat pocket and responds like a nimble RC glider to tiny wrist pulls.",
     "firstTenMinutes": [
-      "Unwind both lines to equal length in an open field away from power lines.",
+      "Unwind both lines to equal length in an open field well away from power lines, roads and people, and never fly when thunder is about.",
       "Stand with your back directly to the wind and pull smoothly to launch.",
       "Pull right hand slightly to bank right, left hand to bank left—try 3 clean figure-eights."
     ],
@@ -20119,7 +20119,7 @@
       "walking",
       "botany"
     ],
-    "summary": "Wet climates host astonishingly diverse mosses and lichens (crustose, foliose, fruticose)—bio-indicators of air quality (some species tolerate or thrive on nitrogen pollution, while others need clean air) hiding on every stone wall.",
+    "summary": "Damp climates are home to a surprising range of mosses and lichens (crusty, leafy and bushy kinds) on every stone wall. Lichens hint at air quality: some cope with or even thrive on nitrogen pollution, while others need clean air.",
     "firstTenMinutes": [
       "Stop by one damp stone wall or old tree trunk and count how many distinct moss/lichen textures grow within 30cm.",
       "Notice leafy ('foliose') vs. crusty ('crustose') vs. shrubby ('fruticose') forms.",
@@ -20234,8 +20234,8 @@
     "summary": "Physics papers proved the magic attack angle is ~20 degrees with high gyroscopic spin—chasing 10+ skips on calm lakes or harbors is pure tactile joy.",
     "firstTenMinutes": [
       "Hunt 5 flat, smooth, palm-sized stones with even weight distribution.",
-      "Crouch low near the water surface and curl your index finger around the stone's rim for snap-spin.",
-      "Aim flat at ~20° entry angle and count clean consecutive skips."
+      "Check nobody is swimming, paddling or boating nearby, then crouch low and curl your index finger around the stone's rim.",
+      "Throw low and fast, nearly level with the water, with the stone's front edge tilted up about 20°, and count the skips."
     ],
     "resources": [
       {
@@ -20290,7 +20290,7 @@
       ]
     },
     "typicalWeek": "1× 20–30m waterside session when conditions go glassy",
-    "firstMilestone": "Land your first clean 6+ skip throw by keeping a low crouch, firm wrist snap, and ~20° water-entry angle",
+    "firstMilestone": "Land your first clean 6+ skip throw with a low crouch, firm wrist snap and the stone's front edge tilted up about 20°",
     "nextSteps": [
       "Week 2: Sort 10 found stones into 'best' and 'worst' shapes before throwing, then verify your prediction on actual skip counts.",
       "Week 3: Film one throw in slow motion on your phone to check whether your stones nose-dive (too steep) or tumble (not enough spin).",
@@ -20306,7 +20306,7 @@
   {
     "id": "sunrise-sunset-chasing",
     "name": "Golden Hour & Horizon Watching",
-    "tagline": "Track seasonal solstice shifts and atmospheric optics",
+    "tagline": "Watch sunrises, sunsets and the colours they paint",
     "domain": "Science",
     "subdomain": "Sky & Weather",
     "icon": "sunrise",
@@ -20321,14 +20321,14 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "casual",
     "tags": [
       "relaxing",
       "observation",
       "nature"
     ],
-    "summary": "Catch crepuscular rays, Belt of Venus twilight bands, sun dogs, and seasonal sunset azimuth drift from a favorite local hill or viewpoint.",
+    "summary": "Watch for sunbeams fanning through cloud, the pink 'Belt of Venus' at twilight, bright 'sun dogs' beside the sun, and how far the sunset point moves through the year, from a favorite local hill or viewpoint.",
     "firstTenMinutes": [
       "Check exact sunset time and step outside 15 minutes before.",
       "Look OPPOSITE the setting sun to spot the pinkish 'Belt of Venus' over Earth's dark blue shadow.",
@@ -20443,9 +20443,9 @@
     ],
     "summary": "Use free open-source QGIS and public elevation data (DEM) to render dramatic shaded-relief mountain maps, river basins, and custom poster maps of your own county.",
     "firstTenMinutes": [
-      "Install QGIS (free, open-source, native on Linux/macOS/Windows).",
-      "Add OpenStreetMap basemap or download a free SRTM elevation tile for your region.",
-      "Apply Hillshade + color ramp styling to watch local hills pop in 3D relief."
+      "Install QGIS (free, for Windows, macOS and Linux).",
+      "In the Browser panel, open XYZ Tiles, double-click OpenStreetMap and zoom in on your own county.",
+      "Use Project → Import/Export → Export Map to Image to save your first map."
     ],
     "resources": [
       {
@@ -20653,7 +20653,7 @@
     "firstTenMinutes": [
       "Play 'I Shot the Serif' or learn the difference between Helvetica and Arial (compare the uppercase 'G' and 'R').",
       "Spot 3 geometric sans-serifs (like Futura's circular 'O') on product labels or signs today.",
-      "Browse Font In Use (fontsinuse.com) for 5 minutes."
+      "Browse Fonts In Use (fontsinuse.com) for 5 minutes."
     ],
     "resources": [
       {
@@ -21741,11 +21741,11 @@
     "session": "block",
     "learningCurve": "easy",
     "commitment": "zero",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
-    "space": "small",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "tabletop",
@@ -21988,7 +21988,7 @@
       "reflexes",
       "social"
     ],
-    "summary": "Drop into a barcade, free-play retro hall, or local amusement center for punchy, coin-op runs on fighters, shmups, light-gun games, and beat-'em-ups designed to hook you in 30 seconds. Chasing a one-credit clear or topping a cabinet's local leaderboard gives short visits surprising depth.",
+    "summary": "Drop into a barcade, free-play retro hall, or local amusement center for punchy, coin-op runs on fighters, shoot-'em-ups, light-gun games, and beat-'em-ups designed to hook you in 30 seconds. Chasing a one-credit clear or topping a cabinet's local leaderboard gives short visits surprising depth.",
     "firstTenMinutes": [
       "Look up a nearby free-play arcade, barcade, or bowling alley cabinet lineup.",
       "Pick one classic game (Pac-Man, Galaga, Street Fighter II, or Metal Slug) for three consecutive runs.",
@@ -22207,7 +22207,7 @@
   {
     "id": "board-games",
     "name": "Board Games",
-    "tagline": "Modern Euro, co-op, and engine-building nights",
+    "tagline": "Modern strategy and teamwork games around a table",
     "domain": "Puzzles & Games",
     "subdomain": "Board, Card & Tile",
     "icon": "dice",
@@ -22231,7 +22231,7 @@
       "teamwork",
       "social"
     ],
-    "summary": "Gather around a table to play modern tabletop designs—from engine builders and worker placement Euros to tense cooperative puzzles and deckbuilders. Unlike Monopoly-era classics, sessions wrap cleanly in 45–90 minutes with zero player elimination and meaningful decisions every turn.",
+    "summary": "Gather around a table to play modern tabletop designs—from games where you build up your own little economy to tense team puzzles and card-collecting games. Unlike Monopoly, most wrap up in 45–90 minutes, rarely knock anyone out early, and give you real choices every turn.",
     "firstTenMinutes": [
       "Check a board game café, library, or friend's shelf for one modern gateway title (Azul, Splendor, Carcassonne, or Pandemic).",
       "Watch a 5-minute rules teach video so you skip reading the rulebook cold at the table.",
@@ -22576,9 +22576,9 @@
     ],
     "summary": "A Canadian heirloom tabletop game played on a smooth circular hardwood board where two or four players flick wooden discs toward the center 20-hole while knocking opponents out. Rounds take under three minutes and spark instant rematches with total beginners.",
     "firstTenMinutes": [
-      "Try a board at a local board game café or club before investing in hardwood.",
-      "Anchor your wrist off the rail and flick with your index or middle finger—never push the disc.",
-      "Play to 100 points, learning when to peel an opponent's disc versus sneaking in a 20-hole shot."
+      "Borrow a board or find a board game café that has one, sit square to it and put a disc on your shooting line.",
+      "Flick it with your index finger without pushing, and take ten shots at the centre hole.",
+      "Learn the key rule: if your opponent has a disc on the board, your shot must hit one of theirs (directly or off another disc) or it is removed."
     ],
     "resources": [
       {
@@ -23030,9 +23030,9 @@
     ],
     "summary": "Two players trade spacing, blocks, throws, and punished mistakes on a 2D or 3D plane—often described as chess at 60 frames per second. Matches end in minutes, and modern games offer simple control options so you can focus on reading your opponent right away.",
     "firstTenMinutes": [
-      "Pick one popular fighter (e.g., Street Fighter 6 demo, Tekken 8, or free-to-play Fightcade classics).",
-      "Enter training mode with one character and learn just three buttons: a fast poke, an anti-air, and a throw.",
-      "Queue 3 online matches focusing solely on blocking low and reacting to jumps."
+      "Pick one fighting game: your sale copy, or the free Street Fighter 6 demo.",
+      "In training mode or a practice match, learn just three moves with one character: a quick poke, an anti-air (to hit jumping opponents), and a throw.",
+      "Play 3 matches against the computer, focusing only on blocking low and stopping jump attacks."
     ],
     "resources": [
       {
@@ -23525,7 +23525,7 @@
   {
     "id": "investing",
     "name": "Investing",
-    "tagline": "Paper trading, index basics, and market literacy",
+    "tagline": "Practise with pretend money and learn how markets work",
     "domain": "Home, Garden & Pets",
     "subdomain": "Home & Life Skills",
     "icon": "bar-chart",
@@ -23989,9 +23989,9 @@
     ],
     "summary": "Command small squads or full armies across sculpted terrain using tape measures, line-of-sight rules, cover modifiers, and dice rolls. Focusing on skirmish-scale games (5–15 models per side) keeps setup light, costs manageable, and decisions sharp every activation.",
     "firstTenMinutes": [
-      "Visit a local hobby shop on skirmish night to watch a demo game (Kill Team, Gaslands, or Frostgrave).",
-      "Read one free quickstart rules PDF for a miniature-agnostic skirmish game.",
-      "Run a solo test turn on a kitchen table using coins as models and books as terrain walls."
+      "Download free quickstart rules for a skirmish game that works with any figures (One Page Rules is one).",
+      "Run a solo test turn on a kitchen table, using coins as models and books as walls.",
+      "Look up your local game shop's skirmish night so you can watch a demo game."
     ],
     "resources": [
       {
@@ -24403,7 +24403,7 @@
   {
     "id": "pub-quizzes-trivia",
     "name": "Pub Quizzes & Trivia",
-    "tagline": "Weekly team trivia nights over drinks and buzzers",
+    "tagline": "Weekly team trivia nights in your local pub or café",
     "domain": "History, Language & Collecting",
     "subdomain": "Learning & Trivia",
     "icon": "lightbulb",
@@ -24528,7 +24528,7 @@
     "session": "half-day",
     "learningCurve": "steep",
     "commitment": "light",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "high",
     "noise": "quiet",
     "mess": "clean",
@@ -24540,9 +24540,9 @@
     ],
     "summary": "Tackle sprawling, MIT-Mystery-Hunt-style events where every puzzle hides an undocumented mechanic, yields a short phrase answer, and feeds into an overarching 'metapuzzle' that unlocks the finale. Free online archives give teams thousands of unforgettable aha moments.",
     "firstTenMinutes": [
-      "Open the MIT Mystery Hunt archive (puzzles.mit.edu) and look for a beginner-tagged round.",
-      "Set up a shared Google Sheet with 2–3 friends so everyone can inspect data live.",
-      "Start by identifying the extraction clue—how the puzzle turns intermediate answers into one final word."
+      "Open the Puzzle Archive on puzzledpint.org: free sets designed to be friendly to newcomers.",
+      "Download one month's set and start a shared Google Sheet with 2–3 friends so everyone sees the same notes.",
+      "Solve one puzzle together, then work out its extraction step: how the filled-in answers spell one final word."
     ],
     "resources": [
       {
@@ -24608,7 +24608,7 @@
       ]
     },
     "typicalWeek": "1× 2h weekend team solve session",
-    "firstMilestone": "Crack three beginner-tagged hunt puzzles and solve one mini 'metapuzzle' that combines their short word answers into a final phrase",
+    "firstMilestone": "Finish one newcomer-friendly set, including the 'metapuzzle' that combines the earlier answers into a final phrase",
     "nextSteps": [
       "Week 2: Memorize the classic hunt extraction toolkit — indexing (A=1..Z=26), Braille, Semaphore, Morse, and reading first letters of sorted clues.",
       "Week 3: Practice knowing when to call 'stuck' after 20 minutes and hand a puzzle to a fresh teammate with clean notes on your sheet.",
@@ -24864,11 +24864,11 @@
       "vintage",
       "gaming"
     ],
-    "summary": "Revisit or discover 1980s–2000s classics with crisp CRT shaders, save-state discipline, and organized libraries of homebrew or legally backed-up ROMs you own via handheld emulators or original hardware. Keeping your active library to five curated titles stops endless scrolling and lets classics shine.",
+    "summary": "Revisit or discover 1980s–2000s classics on original consoles or emulators (software that mimics old consoles), playing free fan-made games or legal backups of games you own. Keeping your active library to five curated titles stops endless scrolling and lets classics shine.",
     "firstTenMinutes": [
-      "Install RetroArch on a PC/phone or research one pocket-sized emulation handheld.",
-      "Pick just 3 foundational classics from one console era (e.g., SNES, GBA, or PS1).",
-      "Enable a subtle CRT scanline shader and map rewind/save-state hotkeys cleanly."
+      "Install RetroArch, a free emulator app, on your computer or phone (or plug in a console you already own).",
+      "Load a free fan-made (homebrew) game or a legal backup of a game you own.",
+      "Play for a few minutes and try a 'save state', which bookmarks your exact spot so you can return to it."
     ],
     "resources": [
       {
@@ -25060,7 +25060,7 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "ongoing",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
@@ -25195,9 +25195,9 @@
     ],
     "summary": "Build custom decks or draft fresh packs on the spot in games like Magic: The Gathering, Pokémon, Lorcana, or Flesh and Blood—combining resource curves, combos, and bluffing. Starting with preconstructed starter decks or local draft nights keeps spending sharply capped.",
     "firstTenMinutes": [
-      "Pick one active game with players at your local shop—or try Magic: The Gathering Arena's free tutorial.",
-      "Buy a pair of low-cost starter decks (or borrow one at a shop learn-to-play night).",
-      "Play two relaxed matches tracking mana/resource curve and card advantage."
+      "Pick one active game with players at your local shop, or try Magic: The Gathering Arena's free tutorial.",
+      "Open your two-player starter kit, or borrow decks at a shop learn-to-play night.",
+      "Play one relaxed practice game, reading each card before you use it."
     ],
     "resources": [
       {
@@ -25521,9 +25521,9 @@
       "fitness",
       "movement"
     ],
-    "summary": "Slip on a standalone headset in a cleared living-room square for 20-minute bursts of Beat Saber, Walkabout Mini Golf, Eleven Table Tennis, or immersive puzzle rooms. Treating sessions as playful cardio keeps comfort high and avoids motion fatigue.",
+    "summary": "Slip on a standalone headset in a cleared living-room square for 20-minute bursts of Beat Saber, Walkabout Mini Golf, Eleven Table Tennis, or immersive puzzle rooms. Short sessions, and stopping as soon as you feel queasy, help you avoid motion sickness.",
     "firstTenMinutes": [
-      "Clear a 2×2 meter floor space, put down a small mat underfoot to sense center, and turn on a fan.",
+      "Clear a 2×2 m floor space, set up the headset's safety boundary, and keep people and pets out of it.",
       "Start with stationary or teleport-movement apps (Beat Saber, Superhot VR, or mini-golf) for VR legs.",
       "Stop immediately for a break at the very first hint of warm cheeks or slight dizziness."
     ],
@@ -25734,8 +25734,8 @@
     "commitment": "zero",
     "energy": "low",
     "mentalLoad": "medium",
-    "noise": "some",
-    "mess": "some",
+    "noise": "quiet",
+    "mess": "clean",
     "space": "small",
     "skillCeiling": "deep",
     "tags": [
@@ -26064,7 +26064,7 @@
       "weather",
       "observation"
     ],
-    "summary": "Read live solar wind speed, IMF Bz polarity, and Kp forecasts to predict geomagnetic storms, then head toward the poleward dark horizon (north in the Northern Hemisphere, south in the Southern Hemisphere) when substorms hit. Even faint displays pop vividly on a 3–8 second phone exposure.",
+    "summary": "Check free live readings of the solar wind and aurora strength forecasts to see a storm coming, then head toward the poleward dark horizon (north in the Northern Hemisphere, south in the Southern Hemisphere) when activity flares up. Even faint displays pop vividly on a 3–8 second phone exposure.",
     "firstTenMinutes": [
       "Open NOAA's Space Weather Prediction Center or SpaceWeatherLive to check current Kp index and the 3-day aurora forecast.",
       "Learn what a negative Bz value means (southward magnetic field lets solar wind couple into Earth's magnetosphere).",
@@ -26391,7 +26391,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "some",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "chemistry",
@@ -26498,7 +26498,7 @@
     "summary": "Track upcoming lunar eclipses visible from your backyard and map future paths of solar totality years ahead. Always wear certified ISO 12312-2 solar eclipse glasses during every partial phase of a solar eclipse.",
     "firstTenMinutes": [
       "Check NASA's Eclipses portal or EclipseWise for the next lunar or solar eclipse visible from your country.",
-      "Punch two tiny holes in a sheet of cardstock to practice safe indirect pinhole projection on the ground.",
+      "Punch a small hole in a piece of card and, with your back to the Sun, let light through it onto a second sheet. Never look at the Sun through the hole.",
       "Mark the next total lunar eclipse on your calendar—it needs zero special eyewear and lasts hours."
     ],
     "resources": [
@@ -26962,7 +26962,7 @@
     "summary": "Check local geological maps for sedimentary limestone, shale, or coastal shingle beds, then scan loose scree piles along public beaches and legal exposures for ammonites, crinoids, brachiopods, or plant impressions—leaving cliff faces untouched.",
     "firstTenMinutes": [
       "Look up a local geological map to see which rock age (Jurassic, Carboniferous, etc.) outcrops near your coast or river.",
-      "Check site access and collecting rules—never hammer unstable sea cliffs or protected heritage sites.",
+      "Check access rules and tide times, stay well back from the foot of cliffs (rocks fall without warning), and never hammer cliffs or protected sites.",
       "Study photos of the 3 most common fossils in your region so your eyes know what curved ribs or rings to scan for."
     ],
     "resources": [
@@ -27401,8 +27401,8 @@
     "commitment": "zero",
     "energy": "medium",
     "mentalLoad": "medium",
-    "noise": "loud",
-    "mess": "some",
+    "noise": "quiet",
+    "mess": "clean",
     "space": "big",
     "skillCeiling": "deep",
     "tags": [
@@ -27977,7 +27977,7 @@
   {
     "id": "meteorite-hunting",
     "name": "Meteorite Hunting",
-    "tagline": "Scan dry flats and roofs for cosmic iron specks",
+    "tagline": "Hunt for tiny specks of space iron close to home",
     "domain": "Science",
     "subdomain": "Sky & Weather",
     "icon": "magnet",
@@ -27999,10 +27999,10 @@
       "geology",
       "science"
     ],
-    "summary": "Learn to distinguish true fusion-crusted space rocks from everyday slag ('meteorwrongs'), or start right at home by sweeping a strong magnet along dry roof-gutter sediment to recover microscopic micrometeorites (typically 0.2–0.4 mm) for inspection under a microscope.",
+    "summary": "Learn to distinguish true fusion-crusted space rocks from everyday slag ('meteorwrongs'), or start right at home by sweeping a strong magnet through dried grit from the bottom of a downpipe (never climb onto a roof for it) to recover microscopic micrometeorites (typically 0.2–0.4 mm) for inspection under a microscope.",
     "firstTenMinutes": [
       "Read the quick 'meteorwrong' checklist (vesicles/bubbles usually mean volcanic rock or industrial slag, not meteorite).",
-      "Sweep a strong magnet inside a plastic bag through dry rooftop gutter dust into a clean white tray.",
+      "Wearing gloves, collect grit from where a gutter downpipe drains (never climb onto a roof), let it dry, then sweep a magnet in a plastic bag through it over a white tray.",
       "Inspect dark, shiny metallic spherules with a macro lens or magnifier for smooth round cosmic micrometeorites."
     ],
     "resources": [
@@ -28679,9 +28679,9 @@
     ],
     "summary": "Use a low-cost SDR receiver and a simple wire dipole or small dish antenna to detect invisible sky signals—from meteor-scatter pings bouncing off ionized trails to the 1420 MHz hydrogen line sweeping across the Milky Way.",
     "firstTenMinutes": [
-      "Browse NASA's Radio JOVE project to hear real audio recordings of Jupiter decametric storms and solar radio bursts.",
-      "Check if your existing RTL-SDR can tune FM frequencies to spot sudden brief meteor-scatter pings from distant stations.",
-      "Sketch the dimensions of a basic 1420 MHz cantenna or 20.1 MHz dipole before ordering coaxial adapters."
+      "Listen to recordings of Jupiter and Sun radio bursts on NASA's Radio JOVE website.",
+      "Pick a first project: meteor pings (easiest) or the Milky Way's hydrogen signal.",
+      "List the aerial and parts that project needs before ordering, and plan to keep outdoor wires well clear of power lines."
     ],
     "resources": [
       {
@@ -28896,7 +28896,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "space",
@@ -28906,9 +28906,9 @@
     ],
     "summary": "Observe shifting sunspot groups and solar granulation in daylight using ONLY certified ISO 12312-2 solar eclipse viewers for naked-eye viewing, or purpose-made full-aperture front-mounted solar filters (metal-on-glass, aluminized polyester film, or black polymer) on optics—never look at the Sun unfiltered or use screw-in eyepiece filters, which can crack and cause instant permanent eye damage.",
     "firstTenMinutes": [
-      "Read the AAS solar eye-safety checklist: inspect any certified ISO 12312-2 filter against a bright lamp for pinholes or creases before every use.",
-      "Start completely risk-free by projecting the Sun onto white paper through a tiny pinhole in cardboard—never look directly through optics without a front-mounted certified solar filter.",
-      "Compare what you see against today's live NASA SOHO magnetogram to identify active sunspot group numbers."
+      "Before every use, check your certified ISO 12312-2 solar glasses and filter against a bright lamp for holes or scratches, and bin damaged ones.",
+      "Fit the solar filter over the front of your binoculars or telescope (both lenses, or cap one) and cap any finder scope. Eclipse glasses alone never make binoculars or a telescope safe to look through.",
+      "Sketch the spots you see and compare them with today's sunspot picture on NASA's SDO website."
     ],
     "resources": [
       {
@@ -29118,7 +29118,7 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "zero",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "clean",
@@ -29209,7 +29209,7 @@
       "Week 4: Log a personal lightning safety protocol (if you hear thunder, move immediately to safe shelter and stay at least 30 minutes after the last thunder) and build a saved checklist of three regional weather links (outlook, radar, surface winds/dewpoints)."
     ],
     "weather": "seasonal",
-    "needsCar": true,
+    "needsCar": false,
     "needs": [
       [
         "computer",
@@ -29455,7 +29455,7 @@
     "social": "group",
     "cost": "free",
     "setup": "prep",
-    "session": "block",
+    "session": "short",
     "learningCurve": "easy",
     "commitment": "ongoing",
     "energy": "low",
@@ -29992,7 +29992,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "some",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "casual",
     "dailyLife": true,
     "tags": [
@@ -30087,7 +30087,7 @@
     "social": "either",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
@@ -30225,7 +30225,7 @@
     "firstTenMinutes": [
       "Browse BeWelcome (free, non-profit) or Warmshowers (for touring cyclists) to read local host profiles.",
       "Write down your honest house rules: maximum nights, quiet hours, pets, and whether you can show guests around.",
-      "Draft a concise profile photo and neighborhood summary before marking yourself open to requests."
+      "Add a photo and a short note about your home and area, and only accept guests after reading their profile and references."
     ],
     "resources": [
       {
@@ -30404,7 +30404,7 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "ongoing",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
@@ -30955,7 +30955,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "big",
+    "space": "small",
     "skillCeiling": "casual",
     "tags": [
       "audio",
@@ -31059,7 +31059,7 @@
     "social": "either",
     "cost": "low",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "ongoing",
     "energy": "low",
@@ -31171,7 +31171,7 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "ongoing",
-    "energy": "medium",
+    "energy": "low",
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
@@ -31185,7 +31185,7 @@
     "firstTenMinutes": [
       "Pick one subject you remember clearly—basic algebra, English reading, essay structure, or a language.",
       "Check Khan Academy's curriculum map to refresh how that level is currently taught.",
-      "Look up a local library homework club, youth nonprofit, or community literacy program needing volunteer tutors."
+      "Look up a local homework club, youth charity, or literacy program needing volunteer tutors, and ask about Garda vetting, which groups need before you work with children."
     ],
     "resources": [
       {
@@ -31284,7 +31284,7 @@
     "summary": "Show up for a concrete shift at a food bank, park cleanup, animal shelter, library book sale, or trail maintenance crew. Picking hands-on, well-organized tasks lets you meet neighbors outside work and see tangible results in one afternoon.",
     "firstTenMinutes": [
       "List 2 causes you care about (food security, green spaces, animals, housing, libraries).",
-      "Search VolunteerMatch or your city's civic volunteering board for a single one-off trial shift.",
+      "Search your local volunteer centre or listings site (in Ireland, volunteer.ie) for a single one-off trial shift.",
       "Sign up for one shift this month—no long-term pledge needed until you see the team vibe."
     ],
     "resources": [
@@ -31803,7 +31803,7 @@
     ],
     "summary": "Cook real meals over glowing hardwood embers instead of roaring flames—using foil packets, skewers, grates, and heavy lidded pots. Mastering heat zones (hot coals vs. warm ashes) turns any firepit or campsite into an outdoor kitchen.",
     "firstTenMinutes": [
-      "Build a small crisscross fire and wait until logs burn down into an even bed of orange coals.",
+      "Use a firepit or a campsite that allows fires, keep a bucket of water beside it, then build a small crisscross fire and let it burn down to an even bed of orange coals.",
       "Rake a thin layer of coals to one side so you have a high-heat sear zone and a gentle simmer zone.",
       "Wrap sliced potatoes, garlic, butter, and herbs in a double-folded foil packet and rotate it every 5 minutes."
     ],
@@ -31914,7 +31914,7 @@
     ],
     "summary": "Separate from pan seasoning and restoration, this is about recipes that thrive on heavy thermal mass: blistered steaks, skillet cornbread, crispy-edged potatoes, Dutch babies, and slow Dutch-oven braises that move smoothly from burner to oven.",
     "firstTenMinutes": [
-      "Preheat a 25–30cm cast-iron skillet over low-medium heat for 5 full minutes so heat distributes evenly.",
+      "Preheat a 25–30cm cast-iron skillet over low-medium heat for 5 full minutes so heat spreads evenly (the handle gets hot too, so use a dry cloth or glove).",
       "Crisp diced potatoes or sear thick mushrooms undisturbed until a deep crust forms and releases cleanly.",
       "Wipe the warm pan out, rinse quickly with hot water, and dry on the burner for 60 seconds."
     ],
@@ -32723,9 +32723,9 @@
     ],
     "summary": "Heat raw green coffee beans while listening for first crack (~196°C) and watching chaff blow off to unlock bright fruity or rich chocolatey profiles far fresher than supermarket bags. Ventilation matters—roasting produces fragrant smoke, so work outdoors or under a strong hood, and never leave a roast unattended (chaff can catch fire).",
     "firstTenMinutes": [
-      "Order 500g of washed Central American green beans—they show color changes clearly for beginners.",
-      "Set up outside or next to an exhaust fan with two metal colanders ready for rapid cooling.",
-      "Watch one short demo of hearing 'first crack' (sounds like popcorn) vs. 'second crack' (sharper snap)."
+      "Set up outside or by an extractor fan with two metal colanders ready for cooling, and never leave a roast unattended.",
+      "Put about 80g of green beans in a dry skillet (or a popcorn popper with side vents, not a mesh floor) and keep them moving over the heat.",
+      "Listen for 'first crack' (like popcorn popping), then tip the beans into a colander and toss until cool."
     ],
     "resources": [
       {
@@ -33535,7 +33535,7 @@
   {
     "id": "fermenting-preserving",
     "name": "Fermenting & Preserving",
-    "tagline": "Stock your pantry with kraut, kimchi, chutneys, and shrubs",
+    "tagline": "Stock your pantry with kraut, kimchi, chutneys, and pickles",
     "domain": "Food & Drink",
     "subdomain": "Fermenting & Preserving",
     "icon": "jar",
@@ -33566,7 +33566,7 @@
     "summary": "Start with lacto-fermentation (vegetables, 2% salt by weight, and a jar) for tangy quick pickles, sauerkraut and kimchi, then build out the home larder with salted preserved lemons, spiced chutneys, vinegar shrubs, and water-bath pickled beets, turning seasonal gluts into bright jars that last months.",
     "firstTenMinutes": [
       "Inventory 3 clean glass jars with tight lids and inspect your fridge for produce nearing its peak.",
-      "Salt 1kg quartered lemons with ~100g salt in a jar—pack tightly for easy Moroccan preserved lemons.",
+      "Salt 1kg quartered lemons with ~100g salt in a jar and press them down until their own juice covers them (add lemon juice if it doesn't) for easy Moroccan preserved lemons.",
       "Label every jar with contents, salt/acid ratio, and date so you can track flavor evolution."
     ],
     "resources": [
@@ -33662,7 +33662,7 @@
       "cooking",
       "hosting"
     ],
-    "summary": "Forget rigid 'fish = white' rules and run real mouthfeel experiments instead—tasting how salty cheese softens tannin, how acid cuts rich cream, and how sweet heat crushes dry bone-sharp wines. A few deliberate bite-and-sip tests teach more than memorizing charts.",
+    "summary": "Forget rigid 'fish = white' rules and run real mouthfeel experiments instead—tasting how salty cheese softens tannin, how acid cuts rich cream, and how sweet or spicy food can make a very dry wine taste harsh. A few deliberate bite-and-sip tests teach more than memorizing charts.",
     "firstTenMinutes": [
       "Set a lemon wedge, a pinch of salt, a slice of cheddar, and a square of sweet chocolate on one plate.",
       "Sip a crisp dry white wine after each bite and notice how acidity and fruit jump or flatten.",
@@ -33764,7 +33764,7 @@
     "energy": "low",
     "mentalLoad": "medium",
     "noise": "quiet",
-    "mess": "clean",
+    "mess": "some",
     "space": "small",
     "skillCeiling": "infinite",
     "tags": [
@@ -33776,7 +33776,7 @@
     "firstTenMinutes": [
       "Pick one pantry staple (black pepper, potatoes, vanilla, or soy sauce) and scan its global journey online.",
       "Browse a free public-domain cookbook on Archive.org or Wikisource (like Mrs. Beeton or Apicius).",
-      "Flag one historical recipe using simple ingredients you can actually cook this weekend."
+      "Flag one simple recipe you can cook this weekend, checking old ingredients are safe today (Roman herbs such as rue and pennyroyal can poison you)."
     ],
     "resources": [
       {
@@ -33987,8 +33987,8 @@
     "summary": "Part baking, part model engineering: roll crisp construction-grade gingerbread (low leavening so walls stay flat), cut paper templates, glue seams with stiff royal icing, and add gelatin windows, pretzel fencing, or sugar-dusted roofs.",
     "firstTenMinutes": [
       "Sketch a simple 4-wall + 2-roof-panel house template onto thin cardstock and test-tape it upright.",
-      "Trim edges straight right while baked panels are still warm and soft—once cool they snap cleanly.",
-      "Whip a thick royal-icing mortar that holds sharp peaks before attempting vertical walls."
+      "Weigh out and mix a stiff gingerbread dough (flour, butter, sugar, treacle or golden syrup, ginger), then wrap it and chill.",
+      "When the panels come out of the oven, trim their edges straight while still warm and soft—once cool they crack."
     ],
     "resources": [
       {
@@ -34180,7 +34180,7 @@
       "hosting",
       "safety"
     ],
-    "summary": "Beyond flipping burgers over blazing flames, great grilling runs on two-zone heat: a blistering sear side for Maillard crust and a cooler indirect side to finish thick steaks, chicken, and vegetables evenly without scorching.",
+    "summary": "Beyond flipping burgers over blazing flames, great grilling runs on two-zone heat: a very hot side for a browned crust and a cooler side to finish thick steaks, chicken, and vegetables evenly without scorching. SAFETY: use charcoal and gas grills outdoors only—never in a garage, tent or other enclosed space.",
     "firstTenMinutes": [
       "Dump hot charcoal on only HALF the grate (or leave half the gas burners on low/off) for an instant safety zone.",
       "Oil the food lightly—not the grate—clean hot grates with a bristle-free brush or scraper (or inspect closely for loose wire bristles), and wipe with a damp towel before placing food down.",
@@ -34687,11 +34687,11 @@
       "fermentation",
       "gifts"
     ],
-    "summary": "Separate from broad sauce formulation, hot sauce making focuses strictly on chili varieties—fresh, roasted, smoked, or fermented—balanced with bright vinegar, garlic, or mango into pourable woozy bottles. Wear nitrile gloves when seeding superhots and keep windows open before blending.",
+    "summary": "Separate from broad sauce formulation, hot sauce making focuses strictly on chili varieties—fresh, roasted, smoked, or fermented—balanced with bright vinegar, garlic, or mango into pourable sauce bottles. Wear nitrile gloves when seeding superhots and keep windows open before blending.",
     "firstTenMinutes": [
       "Pick one approachable chili (jalapeño, fresno, or Thai bird's eye) and put on kitchen gloves.",
-      "Simmer halved chilies, garlic, onion, and vinegar (plus a pinch of salt and sugar) for 10 minutes, then let cool slightly.",
-      "Blend no more than half-full with the lid plug removed and covered by a folded towel (steam from hot chili vinegar can blow a sealed lid off), taste with a neutral tortilla chip, and strain."
+      "With a window open, simmer halved chilies, garlic, onion, and vinegar (plus a pinch of salt and sugar) for 10 minutes without leaning over the steam, then let cool slightly.",
+      "Blend no more than half-full with the lid plug removed and covered by a folded towel (steam from hot chili vinegar can blow a sealed lid off), taste with a neutral tortilla chip, strain, and keep it in the fridge."
     ],
     "resources": [
       {
@@ -34885,7 +34885,7 @@
     "firstTenMinutes": [
       "Stick 2 small ceramic saucers in the freezer for the classic wrinkle-test gel check.",
       "Macerate 500g halved strawberries or berries with 300g sugar and 1 tbsp lemon juice for 15 minutes.",
-      "Boil briskly in a wide pot, skim surface foam, and drop a dab onto a chilled saucer—if it wrinkles when nudged, stop."
+      "Boil briskly in a wide pot (careful: it spits and burns badly), skim surface foam, and drop a dab onto a chilled saucer—if it wrinkles when nudged, stop."
     ],
     "resources": [
       {
@@ -35249,7 +35249,7 @@
   {
     "id": "miso-and-koji",
     "name": "Miso & Koji",
-    "tagline": "Harness Aspergillus oryzae mold for umami pastes and shio koji",
+    "tagline": "Use koji, a friendly mould, to make miso and savoury marinades",
     "domain": "Food & Drink",
     "subdomain": "Fermenting & Preserving",
     "icon": "jar",
@@ -35351,7 +35351,7 @@
   {
     "id": "molecular-gastronomy",
     "name": "Molecular Gastronomy",
-    "tagline": "Gels, foams, and flavor pearls using hydrocolloid science",
+    "tagline": "Make gels, foams and flavour pearls with kitchen science",
     "domain": "Food & Drink",
     "subdomain": "Cooking & Baking",
     "icon": "flask",
@@ -35374,11 +35374,11 @@
       "chemistry",
       "creative"
     ],
-    "summary": "Play with culinary textures—crisp agar fluid gels, silky balsamic caviar pearls, and airy soy-lecithin foams—using tiny, gram-exact doses of pantry-safe hydrocolloids. Treating your kitchen like a friendly lab teaches you why starches, proteins, and acids behave the way they do.",
+    "summary": "Play with culinary textures—crisp agar fluid gels, silky balsamic caviar pearls, and airy soy-lecithin foams—using tiny, gram-exact doses of food-safe gelling agents. Treating your kitchen like a friendly lab teaches you why starches, proteins, and acids behave the way they do.",
     "firstTenMinutes": [
-      "Measure 0.1g–1g precision using a cheap pocket scale—hydrocolloids work at 0.3%–1.5% ratios.",
-      "Try basic cold-oil agar 'caviar': boil fruit juice with 1% agar-agar, then drip into icy-cold neutral oil.",
-      "Strain and rinse your glossy flavor pearls briefly in cool water and taste their clean burst."
+      "Stand a tall glass of cooking oil in the freezer for about 30 minutes.",
+      "Weigh 1g agar-agar, stir it into 100ml fruit juice, boil for a minute, then let it cool for a few minutes.",
+      "Drip it from a squeeze bottle into the cold oil, then lift out and rinse the little pearls."
     ],
     "resources": [
       {
@@ -35756,9 +35756,9 @@
     ],
     "summary": "Explore classic French pastry foundations—crisp pâte sucrée tarts, silky crème pâtissière, puffed choux pastry, and eventually laminated croissants. Temperature discipline (chilled butter, exact oven steam) turns four humble ingredients into bakery-window pieces.",
     "firstTenMinutes": [
-      "Pick an approachable foundational duo first: crisp choux puffs (cream puffs) + vanilla pastry cream.",
-      "Chill butter, bowls, and surfaces ahead of time if tackling shortcrust or laminated doughs.",
-      "Weigh eggs separately from shells so your choux hydration stops at the exact glossy 'V-shape' stage."
+      "Weigh out a small choux pastry batch: 125ml water, 50g butter, 75g plain flour, a pinch of salt and 2 eggs.",
+      "Boil the water and butter, beat in the flour off the heat, then add beaten egg bit by bit until the paste drops from the spoon in a glossy V.",
+      "Spoon or pipe small mounds onto a lined tray and bake at about 200°C until puffed and golden, without opening the oven early."
     ],
     "resources": [
       {
@@ -35944,7 +35944,7 @@
     "commitment": "light",
     "energy": "medium",
     "mentalLoad": "high",
-    "noise": "quiet",
+    "noise": "some",
     "mess": "some",
     "space": "small",
     "skillCeiling": "deep",
@@ -35953,11 +35953,11 @@
       "safety",
       "practical"
     ],
-    "summary": "Preserve low-acid foods—broths, beans, stews, meats, and vegetables—above boiling point (116°C at 10–15 psi) to destroy Clostridium botulinum spores safely. Never improvise times or thickenings: strictly follow current tested recipes (NCHFP / Ball), vent steam 10 full minutes, and calibrate dial gauges annually (or prefer reliable weighted gauges).",
+    "summary": "Preserve low-acid foods—broths, beans, stews, meats, and vegetables—above boiling point (116–121°C at 10–15 psi) to destroy Clostridium botulinum spores safely. Never improvise times or thickenings: strictly follow current tested recipes (NCHFP / Ball), vent steam 10 full minutes, and calibrate dial gauges annually (or prefer reliable weighted gauges).",
     "firstTenMinutes": [
       "Read the NCHFP Introduction to Pressure Canning to understand why low-acid foods require pressure (not water-bath).",
       "Check your stove burner type—some glass-top ranges disallow heavy canners, so verify manufacturer specs first.",
-      "Practice lifting, venting, and sealing plain water jars on your very first run to build calm muscle memory."
+      "Do a first practice run with jars of plain water, and let the pressure fall to zero on its own before you open the lid."
     ],
     "resources": [
       {
@@ -36268,7 +36268,7 @@
       "diy",
       "cooking"
     ],
-    "summary": "Build bright, less-sweet homemade sodas—fiery ginger beer, citrus-rosemary tonic, hibiscus cola, or spiced shrub spritzers—either by mixing rich cooked syrups with chilled sparkling water or naturally fermenting with a live ginger bug.",
+    "summary": "Build bright, less-sweet homemade sodas—fiery ginger beer, citrus-rosemary tonic, hibiscus cola, or spiced shrub spritzers—either by mixing rich cooked syrups with chilled sparkling water or naturally fermenting with a live ginger bug. SAFETY: fermented soda builds pressure and can burst glass bottles—use plastic bottles and refrigerate them once they feel firm.",
     "firstTenMinutes": [
       "Simmer sliced fresh ginger, sugar, water, and a strip of lemon peel for 15 minutes; strain into a clean jar.",
       "Spoon 2–3 tbsp syrup over ice, top with crisp sparkling water, and adjust tartness with fresh lime juice.",
@@ -36366,11 +36366,11 @@
       "fermentation",
       "mindful"
     ],
-    "summary": "Distinct from yeasted no-knead bread, sourdough revolves around cultivating a living wild yeast and Lactobacillus starter—feeding ratios, reading peak dome rise, bulk fermentation timing, tension shaping, and cold-retarding dough for blistered crusts and complex tang.",
+    "summary": "Unlike quick yeast bread, sourdough starts with a 'starter': a jar of flour and water alive with wild yeast that you feed regularly. You learn to tell when it is ready, how long to let dough rise, how to shape it, and how a night in the fridge gives a blistered crust and rich tang.",
     "firstTenMinutes": [
-      "Ask a friend or local bakery for 20g of active starter (or mix 30g whole rye flour + 30g warm water to begin day 1).",
-      "Put a rubber band around your clean glass jar right at the starting level so you can literally see doubling.",
-      "Start saving a backup dry smear of healthy starter on parchment once it peaks reliably."
+      "Mix 30g wholemeal rye flour with 30g lukewarm water in a clean jar (or ask a friend or bakery for 20g of active starter).",
+      "Put a rubber band around the jar at the starting level so you can see it rise.",
+      "Cover it loosely and leave it somewhere warm; each day keep about 30g and stir in 30g flour and 30g water."
     ],
     "resources": [
       {
@@ -36849,7 +36849,7 @@
     "firstTenMinutes": [
       "Set out a lined baking sheet, pre-measured cream/butter, and a tall mug of cool water BEFORE heating sugar.",
       "Brush pot walls with a wet pastry brush during early boiling to wash down stray sugar crystals.",
-      "Test a fast batch of golden honeycomb (syrup + baking soda) or salted butter-caramel squares."
+      "Test a fast batch of golden honeycomb (syrup + baking soda, in a deep pot because it foams up fast) or salted butter-caramel squares."
     ],
     "resources": [
       {
@@ -37016,11 +37016,11 @@
     "session": "full-day",
     "learningCurve": "steep",
     "commitment": "light",
-    "energy": "high",
+    "energy": "medium",
     "mentalLoad": "high",
     "noise": "some",
-    "mess": "clean",
-    "space": "big",
+    "mess": "some",
+    "space": "room",
     "skillCeiling": "infinite",
     "tags": [
       "cooking",
@@ -37197,7 +37197,7 @@
     "setup": "quick",
     "session": "short",
     "learningCurve": "easy",
-    "commitment": "ongoing",
+    "commitment": "light",
     "energy": "low",
     "mentalLoad": "low",
     "noise": "quiet",
@@ -37275,7 +37275,7 @@
   {
     "id": "whisky-tasting",
     "name": "Whisky Tasting",
-    "tagline": "Decode cask wood, peat smoke, mash bills, and water drops",
+    "tagline": "Notice wood, smoke, grain and what a few drops of water do",
     "domain": "Food & Drink",
     "subdomain": "Drinks & Tasting",
     "icon": "glasses",
@@ -37514,7 +37514,7 @@
       "drinks",
       "social"
     ],
-    "summary": "Replace intimidated guessing with the 4-step tasting grid: look (clarity, rim color), swirl & smell (fruit, floral, oak, earth), taste structure (sweetness, acid drool, drying tannin, alcohol warmth), and finish. Two side-by-side glasses reveal more in 10 minutes than reading a book.",
+    "summary": "Replace intimidated guessing with the 4-step tasting grid: look (clarity, rim color), swirl & smell (fruit, floral, oak, earth), taste structure (sweetness, mouth-watering acidity, drying tannin, alcohol warmth), and finish. Two side-by-side glasses reveal more in 10 minutes than reading a book.",
     "firstTenMinutes": [
       "Pour two contrasting small tastes (e.g., crisp Sauvignon Blanc vs. oaky Chardonnay, or Pinot Noir vs. Cabernet).",
       "Notice mouth-watering saliva on the sides of your tongue (acidity) vs. tea-bag grip on gums (tannin).",
@@ -37572,7 +37572,7 @@
     ],
     "location": {
       "kind": "venue",
-      "required": true,
+      "required": false,
       "venue": "Winery or tasting room",
       "search": "wine tasting winery",
       "osmTags": [
@@ -38438,7 +38438,7 @@
       "history",
       "safety"
     ],
-    "summary": "Locate old household rubbish dumps to recover embossed glass, stoneware, and medicine bottles—strictly with landowner permission, protective gear, and respect for protected heritage sites.",
+    "summary": "Locate old household rubbish dumps to recover embossed glass, stoneware, and medicine bottles—strictly with landowner permission, protective gear, and respect for protected heritage sites. Never tunnel or dig under a bank: it can collapse on you.",
     "firstTenMinutes": [
       "Verify local heritage laws and land-access rules in your region—never dig on protected archaeological sites, parks, or unpermitted land.",
       "Compare historic town maps against modern satellite overlays to understand where pre-1950s rural farms once stood.",
@@ -38523,7 +38523,7 @@
   {
     "id": "car-spotting",
     "name": "Car Spotting",
-    "tagline": "Track rare specs, coachbuilders, and street finds",
+    "tagline": "Spot rare models and hand-built cars on the street",
     "domain": "History, Language & Collecting",
     "subdomain": "Collecting & Spotting",
     "icon": "camera",
@@ -38546,11 +38546,11 @@
       "photography",
       "logging"
     ],
-    "summary": "Turn everyday walks and weekend drives into an automotive scavenger hunt—learning to identify rare trims, generation codes, classic imports, and coachbuilt specials in the wild and keeping a photo log.",
+    "summary": "Turn everyday walks and days out into a car scavenger hunt—learning to spot rare versions, tell model generations apart, and find classic imports and hand-built specials, then keep a photo log. SAFETY: never photograph or log while driving.",
     "firstTenMinutes": [
-      "Pick a mini-list of five realistic targets (e.g., an air-cooled classic, a JDM import, a homologation special) to spot on your next walk.",
-      "Check a local Sunday morning 'Cars & Coffee' meetup or classic rally route near your city.",
-      "Create a dedicated album on your phone titled 'Spots' to track location, model year, and notable spec details."
+      "Pick five realistic targets for your next walk, such as a classic car, a Japanese import, or a convertible.",
+      "Check for a local Sunday morning 'Cars & Coffee' meet or classic car run near you.",
+      "Create a phone album called 'Spots' and note where you saw each car, its model, and its year."
     ],
     "resources": [
       {
@@ -39677,7 +39677,7 @@
     "firstTenMinutes": [
       "Smell two fragrances you already own (or kitchen spices like citrus peel and vanilla) and note what disappears first versus last.",
       "Bookmark Fragrantica or Parfumo to log notes, perfumers, and seasonal wear impressions.",
-      "Commit to buying 1–2ml sample vials before ever committing to a full bottle."
+      "Spray one on a paper strip, smell it now and again after ten minutes, and jot down what changed."
     ],
     "resources": [
       {
@@ -40254,7 +40254,7 @@
     "firstTenMinutes": [
       "Check local municipal, canal, and heritage laws—magnet fishing is banned in some waterways and countries.",
       "Review UXO safety rules: if you ever pull up ammunition, grenades, or unexploded ordnance, DO NOT touch or take it home—leave it in the water, move back, and call police immediately.",
-      "Learn how to tie a reliable Palomar or bowline knot so your magnet stays attached to the rope."
+      "Tie the magnet on with a bowline or Palomar knot, never loop the rope round your wrist or body, and keep fingers clear: these magnets can crush, and must stay away from pacemakers."
     ],
     "resources": [
       {
@@ -41293,9 +41293,9 @@
     ],
     "summary": "Compose your own fragrances from scratch—distinct from collecting bottles—by measuring aroma chemicals and naturals on a precision scale, testing top/heart/base accords on blotters, and following safe IFRA skin-dilution limits.",
     "firstTenMinutes": [
-      "Read a short primer on the fragrance pyramid (volatile top, floral/spicy heart, tenacious base notes) and safe dilution math.",
-      "Check IFRA (International Fragrance Association) safety limits—never apply neat essential oils or aroma chemicals directly to skin.",
-      "Browse a beginner perfumer kit list (e.g., 10–15 materials plus perfumer's alcohol and blotters)."
+      "Dip a separate blotter strip into three of your materials (say bergamot, lavender and cedar), label each one and smell them.",
+      "Sniff them again after ten minutes and note which has faded most (top note) and which is still strong (base note).",
+      "Count equal drops of the three into a labelled vial and write the recipe down, keeping it off your skin until you have checked the safe limits (IFRA)."
     ],
     "resources": [
       {
@@ -41505,7 +41505,7 @@
   {
     "id": "postcard-collecting",
     "name": "Postcard Collecting",
-    "tagline": "Study deltiology, local views, and vintage messages",
+    "tagline": "Collect old local views and the messages on the back",
     "domain": "History, Language & Collecting",
     "subdomain": "Collecting & Spotting",
     "icon": "image",
@@ -41762,7 +41762,7 @@
       "paper",
       "history"
     ],
-    "summary": "Hunt antiquarian shops and online catalogs for first editions, private-press printings, and notable bindings—learning to decode copyright number lines, jacket states, foxing, and safe shelf care.",
+    "summary": "Hunt antiquarian shops and online catalogs for first editions, private-press printings, and notable bindings—learning to tell printings apart from the copyright page, judge dust-jacket wear and brown age spots, and store books safely.",
     "firstTenMinutes": [
       "Pull three hardcover books from your shelf and learn to read the copyright-page number line to find the printing number.",
       "Pick a tight, affordable collecting scope (e.g., Penguin paperbacks of a decade, regional natural-history guides, or one favorite author).",
@@ -42090,7 +42090,7 @@
   {
     "id": "sports-cards",
     "name": "Sports Cards",
-    "tagline": "Organize player PCs, sets, and graded condition",
+    "tagline": "Collect your favorite players and team sets",
     "domain": "Puzzles & Games",
     "subdomain": "Board, Card & Tile",
     "icon": "trophy",
@@ -42111,7 +42111,7 @@
       "collecting",
       "data"
     ],
-    "summary": "Build a focused personal collection ('PC') around favorite athletes, classic rookie years, or vintage team sets—buying smart singles instead of chasing box breaks, inspecting corners/centering, and protecting stock cleanly.",
+    "summary": "Build a focused collection around favorite athletes, rookie-year cards, or vintage team sets—buying the single cards you want instead of gambling on sealed boxes, checking corners and centering, and storing them safely.",
     "firstTenMinutes": [
       "Choose a clear lane: one hometown team, a favorite sport's legends, or a clean vintage base set.",
       "Browse TCDB (Trading Card Database) to view exact checklists and parallel variations for your favorite year.",
@@ -42237,7 +42237,7 @@
     ],
     "summary": "Explore philately and postal history by sorting world postage stamps, postmarks, and first-day covers, examining perforations, watermarks, and historic routes.",
     "firstTenMinutes": [
-      "Save the next few stamped envelopes from your mailbox and inspect their cancellation marks and perforation edges.",
+      "Dig out any stamped envelopes or postcards at home (or your starter packet) and look at the postmarks and perforated edges.",
       "Look up an unfamiliar country stamp on StampWorld or Colnect to see its issue date and theme.",
       "Pick a starter collecting focus: space exploration, botanicals, airmail covers, or a single country."
     ],
@@ -43633,7 +43633,7 @@
     "summary": "Blend baking soda, citric acid, carrier oils, and safe colorants into molded spheres that fizz on contact with warm water. Keep citric acid dust from eyes and measure moisture tightly.",
     "firstTenMinutes": [
       "Whisk a small test batch: 2 parts baking soda to 1 part citric acid in a dry bowl.",
-      "Drizzle a few grams of light oil and witch hazel slowly until it clumps like damp sand.",
+      "Add a few grams of the oil, then spritz very lightly with water, stirring fast, until it clumps like damp sand.",
       "Pack firmly into a silicone mold or sphere mold and let cure dry for 24 hours."
     ],
     "resources": [
@@ -43939,7 +43939,7 @@
       "analog",
       "paper"
     ],
-    "summary": "Pair a dot-grid notebook with rapid-logging symbols, monthly spreads, and habit trackers tailored exactly to how you think—minimalist or illustrated. Active communities include r/bulletjournal, r/BasicBulletJournals, r/bujo, and r/digitalbujo.",
+    "summary": "Pair a dot-grid notebook with rapid-logging symbols, monthly spreads, and habit trackers tailored exactly to how you think—minimalist or illustrated. Keep it as plain or as decorative as you like.",
     "firstTenMinutes": [
       "Number the first few pages of any dot-grid or plain notebook and create a simple Index.",
       "Write a 4-symbol key (• task, × done, > migrated, ○ event) on the inside front cover.",
@@ -45263,7 +45263,7 @@
       "practical",
       "home"
     ],
-    "summary": "Unlike soapmaking (lye chemistry and curing bars), DIY skincare focuses on anhydrous balms, whipped body butters, sugar scrubs, and botanical salves. Keep equipment sanitized, patch-test ingredients, and note that any water-based lotion requires a broad-spectrum preservative.",
+    "summary": "Unlike soapmaking (lye chemistry and curing bars), DIY skincare focuses on water-free balms, whipped body butters, sugar scrubs, and botanical salves. Keep equipment sanitized, patch-test ingredients, and note that any water-based lotion requires a broad-spectrum preservative.",
     "firstTenMinutes": [
       "Start anhydrous (no water, no spoilage risk): plan a 3-ingredient lip balm (beeswax, shea butter, sweet almond oil).",
       "Wipe glass beakers and spoons down with 70% rubbing alcohol and let air-dry.",
@@ -50288,7 +50288,7 @@
     "firstTenMinutes": [
       "Try one gentle melt-and-pour glycerin bar first, OR read a verified lye calculator guide end-to-end before touching NaOH.",
       "Set aside a dedicated stick blender, thermometer, and silicone loaf mold strictly for soap—never food.",
-      "Weigh every oil and lye gram cleanly using a digital scale (never measure by volume)."
+      "If you go cold-process, put goggles and gloves on before opening the lye, and weigh every oil and lye gram on a digital scale (never by volume)."
     ],
     "resources": [
       {
@@ -53472,9 +53472,9 @@
     ],
     "summary": "Scratch your own itch by turning weekend ideas into tiny working websites, CLI utilities, browser extensions, or scripts—with zero clients and full creative control. Keeping scope tiny turns half-finished folders into things you actually ship.",
     "firstTenMinutes": [
-      "Write down one tiny daily annoyance you could solve in under 100 lines of code.",
-      "Create a fresh Git repo with a 3-bullet README defining 'v0.1 done' (no feature creep).",
-      "Write the ugliest working prototype first before refactoring or picking frameworks."
+      "Write down one tiny daily annoyance a small program could fix.",
+      "Open your code editor (or a free one in the browser) and get one line to run, such as printing your name.",
+      "Start the roughest version that works before worrying about tidying it or choosing frameworks."
     ],
     "resources": [
       {
@@ -53912,7 +53912,7 @@
     "summary": "Pilot GPS-stabilized camera quadcopters to frame sweeping coastlines, architecture, and golden-hour landscapes from above. SAFETY: check local aviation registration/airspace maps (avoid airports and crowds), maintain visual line of sight (VLOS), and store/charge LiPo batteries safely.",
     "firstTenMinutes": [
       "Open your national aviation authority's free drone airspace map to check local flight zones and weight limits.",
-      "Notice how sub-250 g drones often qualify for simpler hobby rules in many regions.",
+      "In the EU, including Ireland, you must register as an operator before flying any drone with a camera, even one under 250 g.",
       "Practice basic compass-orientation thinking: which way left/right turns when the drone faces you."
     ],
     "resources": [
@@ -54151,9 +54151,9 @@
     ],
     "summary": "Fly tiny ducted 'whoops' indoors or fast freestyle quads outdoors wearing live-video goggles in full manual acro mode. SAFETY: props off during bench work, charge/store LiPo batteries carefully in fire-safe bags, use a visual spotter when wearing goggles, and follow local radio/aviation rules.",
     "firstTenMinutes": [
-      "Download an FPV simulator (paid options like Liftoff, TRYP FPV, or Uncrashed run roughly €13–20 on Steam) before buying a flying quad.",
-      "Hold an actual radio controller with pinches or thumbs to build muscle memory for throttle/yaw vs. pitch/roll.",
-      "Complete 20 minutes of hovering inside a virtual gate without crashing into the floor."
+      "Download an FPV flight simulator (Liftoff, TRYP FPV or Uncrashed, about €13–20 on Steam) before buying any drone.",
+      "Plug in an FPV radio controller (a games pad will do for a first try) and find which stick does power, turning and tilting.",
+      "Practise gentle take-offs and short hops; crashing costs nothing here."
     ],
     "resources": [
       {
@@ -54576,7 +54576,7 @@
   {
     "id": "hacking-challenges",
     "name": "Hacking Challenges",
-    "tagline": "Crack hands-on cybersecurity labs and boot-to-root boxes",
+    "tagline": "Learn cybersecurity by legally breaking into practice computers",
     "domain": "Logic, Math & Computing",
     "icon": "shield",
     "setting": "on-screen",
@@ -54596,7 +54596,7 @@
       "security",
       "open-source"
     ],
-    "summary": "Practice ethical penetration testing, privilege escalation, and web-app defense inside legal browser/VPN lab networks like TryHackMe and Hack The Box, or downloadable local VMs from VulnHub. Unlike single beginner CTFs, these full lab tracks simulate real networks—always test only explicitly authorized targets.",
+    "summary": "Practise ethical hacking (finding weak spots, gaining admin access, and defending websites) inside legal practice labs like TryHackMe and Hack The Box, or on downloadable virtual machines from VulnHub. Unlike one-off beginner puzzles, these labs behave like real networks—only ever test systems you are explicitly allowed to.",
     "firstTenMinutes": [
       "Create a free account on TryHackMe and launch one introductory room in the built-in browser AttackBox.",
       "Start a simple Markdown notes file to record every IP address, open port, and credential discovered.",
@@ -54700,7 +54700,7 @@
     "subdomain": "Experiments & Tech",
     "icon": "radio",
     "setting": "hybrid",
-    "social": "group",
+    "social": "either",
     "cost": "moderate",
     "setup": "prep",
     "session": "flexible",
@@ -55312,7 +55312,7 @@
       ]
     },
     "typicalWeek": "1× 30m evening tweaking one useful automation",
-    "firstMilestone": "Automate a washing-machine-done notification from a smart plug's power curve",
+    "firstMilestone": "Automate a washing-machine-done notification from the power readings of a smart plug rated for the machine",
     "nextSteps": [
       "Week 2: Enable automated encrypted backups before editing complex YAML dashboards.",
       "Week 3: Add presence/sunset triggers that fade warm evening lamps smoothly.",
@@ -55886,9 +55886,9 @@
     ],
     "summary": "Unlike playing video games, game development blends coding, pixel/3D art, level design, and sound effects into tiny playable prototypes. Free open-source engines like Godot let you build and export browser games from scratch in a single weekend.",
     "firstTenMinutes": [
-      "Download Godot (free, tiny download, zero licensing fees) and create an empty 2D project.",
-      "Drop a single square sprite in a scene and wire 8 lines of GDScript so arrow keys move it.",
-      "Add one screen edge clamp and a bouncing coin—you already have a tiny game loop."
+      "Download Godot (free, small download) and create an empty 2D project.",
+      "Open the 'Your first 2D game' tutorial in Godot's official docs alongside it.",
+      "Follow the player step so the arrow keys move a simple shape around the screen."
     ],
     "resources": [
       {
@@ -56083,7 +56083,7 @@
     "domain": "Logic, Math & Computing",
     "icon": "network",
     "setting": "hybrid",
-    "social": "group",
+    "social": "either",
     "cost": "moderate",
     "setup": "prep",
     "session": "flexible",
@@ -56101,9 +56101,9 @@
     ],
     "summary": "Build and deploy tiny battery- or solar-powered LoRa mesh nodes (like Meshtastic or Reticulum) that relay encrypted text messages and GPS pins mile after mile without internet or cell service. Great for hiking groups, emergency prep, and rooftop antenna experiments.",
     "firstTenMinutes": [
-      "Check the Meshtastic live node map or local regional frequency (e.g., 868 MHz EU, 915 MHz US).",
-      "Confirm you use the legal license-free ISM band frequency for your country.",
-      "Read how line-of-sight height beats raw transmit power—a balcony node often reaches 20+ km."
+      "Screw the antenna on before powering the board, as running it without one can damage the radio.",
+      "Plug it into your computer and install Meshtastic with the web flasher at flasher.meshtastic.org.",
+      "Pair it with the Meshtastic phone app and set the region for your country (EU_868 in Ireland)."
     ],
     "resources": [
       {
@@ -56552,7 +56552,7 @@
     "summary": "Assemble lightweight cardboard-and-balsa rockets powered by certified commercial solid-propellant motors, calculate stability and apogee, and recover them safely on parachutes or streamers. SAFETY: strictly follow the NAR/local Model Rocketry Safety Code—wide open field clear of power lines/trees, dry grass check, water/extinguisher handy, and NEVER manufacture homemade rocket motors.",
     "firstTenMinutes": [
       "Read the NAR Model Rocketry Safety Code (takes 3 minutes) covering minimum field sizes and launch standoffs.",
-      "Install OpenRocket (free) and simulate a basic 3-fin rocket to watch Center of Gravity stay ahead of Center of Pressure.",
+      "Install OpenRocket (free), open one of its example rockets and run a simulation to see how high it would fly.",
       "Check local parks or rocketry clubs to confirm legal open-field launch permission."
     ],
     "resources": [
@@ -57337,7 +57337,7 @@
   {
     "id": "raspberry-pi-projects",
     "name": "Raspberry Pi Projects",
-    "tagline": "Build Linux SBC gadgets, displays, and camera rigs",
+    "tagline": "Build little Linux gadgets, displays, and camera rigs",
     "domain": "Logic, Math & Computing",
     "icon": "server",
     "setting": "indoors",
@@ -57473,7 +57473,7 @@
     ],
     "summary": "Pilot brisk brushless V-hulls, agile catamarans, or detailed scale tugboats across calm lakes and park ponds. Keep a waterproof recovery plan (tennis ball on fishing line or calm shore access), check hatch seals before launch, and charge LiPo packs in fire-safe bags.",
     "firstTenMinutes": [
-      "Confirm your local park pond allows quiet electric RC boats (avoid waterfowl nesting areas and swimmers).",
+      "Confirm your local park pond allows quiet electric RC boats (avoid waterfowl nesting areas and swimmers), and never wade or swim out for a stalled boat.",
       "Learn why marine hulls need flexible shaft grease and clean hatch tape before every run.",
       "Decide between fast sport racing hulls vs. relaxing, ultra-detailed scale tugboats or trawlers."
     ],
@@ -57834,11 +57834,11 @@
       "rc",
       "safety"
     ],
-    "summary": "Pilot fixed-wing foam trainers, soaring thermal gliders, or DIY dollar-tree foamboard planes from open fields. Start completely free with RC flight simulators and local club 'buddy-box' trainer days. SAFETY: obey local aviation rules/height ceilings, keep wide clear of spectators and trees, and store/charge LiPo packs safely.",
+    "summary": "Pilot fixed-wing foam trainers, soaring thermal gliders, or home-made foamboard planes from open fields. Start completely free with RC flight simulators and local club 'buddy-box' trainer days. SAFETY: obey local aviation rules/height ceilings, keep wide clear of spectators and trees, and store/charge LiPo packs safely.",
     "firstTenMinutes": [
       "Download a free PC RC flight simulator (like PicaSim) to practice flying toward yourself.",
       "Find a nearby RC flying club—most happily offer free dual-control 'buddy-box' first flights to newcomers.",
-      "Learn the #1 fixed-wing rule: if nose-down feels reversed coming toward you, steer under the low wing."
+      "Learn the #1 rule for when the plane flies towards you and left and right look swapped: move the stick towards the low wing to level it."
     ],
     "resources": [
       {
@@ -60270,7 +60270,7 @@
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "some",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "community",
@@ -60382,7 +60382,7 @@
   {
     "id": "ant-keeping",
     "name": "Ant Keeping",
-    "tagline": "Raise and observe a thriving ant colony in a glass formicarium",
+    "tagline": "Raise a colony of ants and watch them in their own clear nest",
     "domain": "Home, Garden & Pets",
     "subdomain": "Animals & Pets",
     "icon": "microscope",
@@ -60405,7 +60405,7 @@
       "terrarium",
       "observation"
     ],
-    "summary": "Capture a newly mated local queen during a summer nuptial flight (or acquire a native starter colony) and house her from test-tube founding into a modular formicarium and outworld. Keep only local native species and never release non-native colonies into the wild.",
+    "summary": "Catch a newly mated local queen after a summer mating flight (or buy a native starter colony), start her in a test tube, then move the colony into an ant nest with a small foraging area. Keep only local native species and never release non-native colonies into the wild.",
     "firstTenMinutes": [
       "Read a beginner care guide for common local species like Lasius niger (black garden ant) or Tetramorium.",
       "Learn how the classic water-reservoir test-tube setup gives a founding queen humidity for months.",
@@ -60613,7 +60613,7 @@
     "summary": "Combine distance hiking with overnight backcountry camping, balancing shelter, water filtration, calories, and pack weight. Follow Leave No Trace, check local fire bans and permits, carry offline maps plus a backup battery, and always share your route and return time.",
     "firstTenMinutes": [
       "Pick a forgiving 1-night beginner route (6–10km each way) with reliable water and legal camp spots.",
-      "List your 'Big Three' weights: pack, shelter, and sleep system (pad + bag).",
+      "List the three big things to own or borrow: a backpack, a tent, and a sleeping bag with a mat.",
       "Download offline topo maps for the trail area and verify weather and fire-ban advisories."
     ],
     "resources": [
@@ -61286,7 +61286,7 @@
     "social": "either",
     "cost": "moderate",
     "setup": "quick",
-    "session": "block",
+    "session": "flexible",
     "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
@@ -61432,7 +61432,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "some",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "plants",
@@ -61677,7 +61677,7 @@
   {
     "id": "butterfly-rearing",
     "name": "Butterfly Rearing",
-    "tagline": "Raise native caterpillars to release indoors in mesh habitats",
+    "tagline": "Raise native caterpillars in mesh cages, then set them free",
     "domain": "Outdoors & Nature",
     "subdomain": "Animals Outdoors",
     "icon": "sparkles",
@@ -61692,7 +61692,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "some",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "insects",
@@ -62417,7 +62417,7 @@
     "mentalLoad": "low",
     "noise": "some",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "pets",
@@ -63184,7 +63184,7 @@
   {
     "id": "dog-showing",
     "name": "Dog Showing",
-    "tagline": "Train ring poise, gaiting, and breed presentation in events",
+    "tagline": "Train your dog to stand and trot smartly in the show ring",
     "domain": "Outdoors & Nature",
     "subdomain": "Animals Outdoors",
     "icon": "award",
@@ -63206,11 +63206,11 @@
       "competitive",
       "community"
     ],
-    "summary": "Explore conformation dog shows where dogs are assessed calmly against their breed standard for structure, sound movement, and ring composure. Prioritizes joyful partnership, ethical breeding knowledge, and stress-free socialization with fellow enthusiasts.",
+    "summary": "Dog shows where judges calmly compare each dog with the written standard for its breed: body shape, movement and behaviour in the ring. Entering official shows takes a registered pedigree dog, but you can start by watching. It rewards a happy partnership, responsible breeding knowledge and relaxed time with fellow enthusiasts.",
     "firstTenMinutes": [
-      "Visit a local open show or ringcraft evening as a spectator to watch how relaxed beginner classes run.",
+      "Search your national kennel club's website for a nearby show or ringcraft (show practice) class you can watch.",
       "Read your breed's official kennel-club standard to learn the functional reason behind each trait.",
-      "Practice standing your dog square and still on a mat for 10 cheerful seconds (free stacking)."
+      "If you have a dog, practise getting it to stand square and still for 10 cheerful seconds."
     ],
     "resources": [
       {
@@ -63308,7 +63308,7 @@
     "commitment": "ongoing",
     "energy": "medium",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "some",
     "space": "room",
     "skillCeiling": "deep",
@@ -63440,9 +63440,9 @@
     ],
     "summary": "Keep a small flock of friendly Khaki Campbells, Indian Runners, or Welsh Harlequins that forage slugs, lay rich eggs, and thrive in wet weather. Check local poultry bylaws, predator-proof with welded hardware cloth (never flimsy chicken wire), and plan for messy waterers plus avian-vet access.",
     "firstTenMinutes": [
-      "Check municipal zoning rules for keeping waterfowl (drakes are quiet; hens can be surprisingly chatty!).",
+      "Check local rules for keeping waterfowl and register your birds (in Ireland even one bird must be registered with the Department of Agriculture); drakes are quiet but hens can be very chatty.",
       "Read why ducks need head-deep water bowls to rinse eyes/nares — and how pea gravel drains splash mess.",
-      "Compare breeds: Runner ducks for personality/eggs vs Call ducks for tiny size."
+      "Compare breeds: Runner ducks for personality and eggs vs Call ducks for tiny size (but very loud)."
     ],
     "resources": [
       {
@@ -63888,7 +63888,7 @@
       "nature",
       "relaxing"
     ],
-    "summary": "Create a peaceful miniature aquatic ecosystem combining hardscape rock, live plants, beneficial filter bacteria, and well-matched tropical or coldwater fish. Welfare rule: always finish the 4-week nitrogen cycle *before* adding fish, match tank size to adult fish size (no tiny betta bowls!), and never release aquarium species outdoors.",
+    "summary": "Create a peaceful miniature aquatic ecosystem combining hardscape rock, live plants, beneficial filter bacteria, and well-matched tropical or coldwater fish. Welfare rule: always finish the nitrogen cycle (usually 4–8 weeks) before adding fish, match tank size to adult fish size (no tiny betta bowls!), and never release aquarium species outdoors.",
     "firstTenMinutes": [
       "Read a 5-minute summary of the aquarium nitrogen cycle (ammonia -> nitrite -> nitrate).",
       "Pick a forgiving starter footprint (55–75L / 15–20 gal is far more stable than tiny 10L jars).",
@@ -63991,7 +63991,7 @@
     ],
     "summary": "Transform borders, planters, or a sunny patio strip into shifting seasonal color using easy annuals (cosmos, zinnias, nasturtiums), hardy perennials, and autumn bulbs — cutting fresh bouquets straight from your backyard.",
     "firstTenMinutes": [
-      "Watch one bed or planter for a sunny afternoon to map full sun (6+ hrs), partial shade, or deep shade.",
+      "Look at one bed or pot spot now and note sun or shade; check again later to tell full sun (6+ hrs) from partial or deep shade.",
       "Pick one repeating color palette (say cream, purple, and soft coral) so beds look intentional.",
       "Choose 3 dead-easy starters: cosmos seeds, lavender, and autumn tulip/daffodil bulbs."
     ],
@@ -64580,7 +64580,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "birds",
@@ -64590,7 +64590,7 @@
     ],
     "summary": "Attract finches, tits, robins, nuthatches, and woodpeckers right outside your window with quality sunflower hearts, suet, fresh water, and smart placement. Hygiene & safety: scrub feeders weekly with mild disinfectant to prevent trichomonosis/disease, move stations slightly to avoid dropping buildup, and keep clear of ambush spots for cats or glass-strike hazards.",
     "firstTenMinutes": [
-      "Pick a visible hanging spot 2m from cover (shrubs) for bird safety — or right against glass (<1m) to stop fatal window strikes.",
+      "Pick a spot you can see, about 2 m from shrubs so birds can dart to cover, and either within 1 m of a window or well away from it, to prevent window strikes.",
       "Buy a small bag of husk-free sunflower hearts (the universal favorite with zero messy shells).",
       "Put out a shallow dish of clean drinking/bathing water at eye level."
     ],
@@ -64684,7 +64684,7 @@
     "social": "solo",
     "cost": "low",
     "setup": "prep",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -64702,7 +64702,7 @@
     "summary": "Think like a landscape architect — mapping sun/shade paths, sightlines, privacy screens, seating zones, and structural winter evergreens before digging a single hole. You can practice on your own courtyard, a friend's patio, or purely on paper.",
     "firstTenMinutes": [
       "Sketch your outdoor space (or a dream balcony) roughly to scale on graph paper with north arrow.",
-      "Mark where sunlight lands at 9am, 1pm, and 5pm plus your favorite indoor window sightline.",
+      "Note which parts are in sun and which in shade right now (check again later in the day), plus the view from your favourite window.",
       "Circle one practical desire (morning coffee spot, herb reach, hidden bin screen) as the anchor."
     ],
     "resources": [
@@ -65281,7 +65281,7 @@
     "commitment": "ongoing",
     "energy": "low",
     "mentalLoad": "low",
-    "noise": "quiet",
+    "noise": "some",
     "mess": "some",
     "space": "room",
     "skillCeiling": "deep",
@@ -65618,9 +65618,9 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "ongoing",
-    "energy": "high",
+    "energy": "medium",
     "mentalLoad": "medium",
-    "noise": "loud",
+    "noise": "some",
     "mess": "messy",
     "space": "room",
     "skillCeiling": "infinite",
@@ -65910,7 +65910,7 @@
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "anchor",
     "setting": "outdoors",
-    "social": "either",
+    "social": "group",
     "cost": "moderate",
     "setup": "heavy",
     "session": "half-day",
@@ -66132,7 +66132,7 @@
     ],
     "summary": "Keep a cheerful small flock of 3–4 hens for warm morning eggs, bug patrol, and nitrogen-rich compost. Legal & biosecurity: check local bylaws (hens are widely allowed; roosters often aren't), register flocks if required nationally, build rock-solid predator-proofing with welded hardware cloth, and wash hands after coop chores.",
     "firstTenMinutes": [
-      "Verify local city/council backyard-chicken rules, setback distances, and bird-flu housing alerts.",
+      "Check local backyard-chicken rules and bird-flu housing alerts, and register your flock (in Ireland even one hen must be registered with the Department of Agriculture).",
       "Pick calm beginner breeds (e.g., ISA Brown, Sussex, Orpington, or rescue ex-battery hens).",
       "Plan a predator-proof coop+run footprint (at least 0.3–0.4m² indoor + 1m²+ run per hen)."
     ],
@@ -66304,20 +66304,13 @@
       "Week 4: Experiment with wrapping a tiny spring bulb (muscari/narcissus) for seasonal gifts."
     ],
     "location": {
-      "kind": "venue",
+      "kind": "shop",
       "required": false,
-      "venue": "Allotment or community plot",
-      "search": "allotment",
+      "venue": "Garden centre",
+      "search": "garden centre",
       "osmTags": [
-        "landuse=allotments"
-      ],
-      "supplies": {
-        "label": "Garden centre",
-        "search": "garden centre",
-        "osmTags": [
-          "shop=garden_centre"
-        ]
-      }
+        "shop=garden_centre"
+      ]
     },
     "needs": null,
     "yields": [
@@ -66877,20 +66870,13 @@
       "Week 4: Stagger-sow every 4 days so one crisp tray is always ready to cut."
     ],
     "location": {
-      "kind": "venue",
+      "kind": "shop",
       "required": false,
-      "venue": "Allotment or community plot",
-      "search": "allotment",
+      "venue": "Garden centre",
+      "search": "garden centre",
       "osmTags": [
-        "landuse=allotments"
-      ],
-      "supplies": {
-        "label": "Garden centre",
-        "search": "garden centre",
-        "osmTags": [
-          "shop=garden_centre"
-        ]
-      }
+        "shop=garden_centre"
+      ]
     },
     "needs": null,
     "yields": [
@@ -66909,7 +66895,7 @@
     "social": "either",
     "cost": "moderate",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "zero",
     "energy": "low",
@@ -67151,8 +67137,8 @@
     "energy": "low",
     "mentalLoad": "low",
     "noise": "quiet",
-    "mess": "messy",
-    "space": "room",
+    "mess": "some",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "nature",
@@ -67229,7 +67215,7 @@
   {
     "id": "mushroom-identification",
     "name": "Mushroom Identification",
-    "tagline": "Key out wild fungi using spore prints, gills, and field guides",
+    "tagline": "Identify wild mushrooms using spore prints, gills, and field guides",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
     "icon": "microscope",
@@ -67252,11 +67238,11 @@
       "science",
       "safety"
     ],
-    "summary": "Dedicated field mycology — far deeper than casual photo apps: documenting gill attachment, ring/volva anatomy, host tree species, bruising reactions, smell, and overnight spore prints. CRITICAL SAFETY: treat this strictly as look-and-learn science until trained by an expert — NEVER consume any wild mushroom without 100% absolute certainty across multiple verified traits (deadly Amanita/Galerina lookalikes kill).",
+    "summary": "Going far deeper than photo apps: you check the gills, the whole stem and its base, nearby trees, colour changes when bruised, smell, and the spore print left overnight. CRITICAL SAFETY: treat this strictly as look-and-learn science until trained by an expert — NEVER consume any wild mushroom without 100% absolute certainty across multiple verified traits (deadly Amanita/Galerina lookalikes kill).",
     "firstTenMinutes": [
       "Pick a damp autumn woodland walk (after rain is magic) and bring your phone solely for *underneath* photos.",
       "Learn the 4 essential ID shots: cap top, underside gills/pores, full stem base (ring/volva!), and nearby trees.",
-      "Make a safe zero-cost spore print at home tonight by setting one fallen cap gill-down on white/black paper under a bowl."
+      "Make a free spore print at home tonight: set one fallen cap gill-down on white or black paper under a bowl, out of reach of children and pets, and wash your hands afterwards."
     ],
     "resources": [
       {
@@ -67373,7 +67359,7 @@
       "nature",
       "logging"
     ],
-    "summary": "Keep a lifelong quest to explore your country's national parks, state reserves, or AONBs — going deeper than a quick car-park photo by hiking at least one signature trail, talking to a ranger, and stamping a pocket park logbook.",
+    "summary": "Keep a lifelong quest to explore your country's national parks, state reserves, or protected landscapes — going deeper than a quick car-park photo by hiking at least one signature trail, talking to a ranger, and stamping a pocket park logbook.",
     "firstTenMinutes": [
       "Pull up the official list of national parks or nature reserves in your country and mark ones you've genuinely explored.",
       "Set one personal 'counts as visited' rule (e.g., hike 3km+ or attend a ranger talk, not just driving through).",
@@ -67487,7 +67473,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "infinite",
     "tags": [
       "drawing",
@@ -67601,7 +67587,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "some",
-    "space": "room",
+    "space": "small",
     "skillCeiling": "deep",
     "tags": [
       "plants",
@@ -67943,7 +67929,7 @@
     "social": "either",
     "cost": "free",
     "setup": "quick",
-    "session": "block",
+    "session": "short",
     "learningCurve": "moderate",
     "commitment": "light",
     "energy": "low",
@@ -67958,7 +67944,7 @@
       "sustainability",
       "gardening"
     ],
-    "summary": "Systems-thinking ecological design — stacking fruit trees, berry shrubs, herbs, and mulch guilds, zoning beds by how often you walk to them, and harvesting rainwater so nature does the heavy lifting instead of constant digging and spraying.",
+    "summary": "Design a garden that works like nature does: layers of fruit trees, berry bushes, herbs and mulch, the beds you visit most nearest the door, and rainwater saved, so nature does the heavy lifting instead of constant digging and spraying.",
     "firstTenMinutes": [
       "Learn the 5-zone rule: Zone 1 (herbs/greens) right outside your kitchen door; Zone 5 left completely wild.",
       "Observe one sunny yard/balcony for sun arc, wind direction, wet puddles, and foot-traffic shortcuts.",
@@ -68181,7 +68167,7 @@
     "firstTenMinutes": [
       "Pick one classic route (or a nearby single-stage historic footway) you can walk in a single Saturday.",
       "Look up its official waymarker symbol (yellow scallop shell, painted arrows, or stone crosses).",
-      "Test-walk 10km from home wearing the exact shoes and daypack you'd bring."
+      "Put on the shoes and daypack you plan to use and take a short walk from home to check nothing rubs."
     ],
     "resources": [
       {
@@ -68530,7 +68516,7 @@
     ],
     "summary": "Keep tiny, surprisingly quiet Coturnix (Japanese) quail in small suburban gardens or sheltered aviaries — hens lay speckled eggs as early as 8 weeks old and need a fraction of chicken space. Predator-proof strictly with 1/2\" hardware cloth (snakes/rats fit larger mesh!) and keep ceilings low (~45cm) or high (2m+) so startled birds don't jump and injure themselves.",
     "firstTenMinutes": [
-      "Verify local backyard-bird/poultry rules (Coturnix hens are virtually silent and often apartment-garden friendly).",
+      "Check local poultry rules and register your birds (in Ireland even one quail must be registered with the Department of Agriculture); Coturnix hens are quiet.",
       "Learn the classic spacing rule: roughly 0.1m² (1 sq ft) minimum per bird plus dust bath and hideouts.",
       "Compare buying 5-week-old feathered hens vs hatching eggs (skipping rooster ratios reduces stress)."
     ],
@@ -68724,7 +68710,7 @@
       "terrarium",
       "science"
     ],
-    "summary": "Design thermostatically controlled, UV-lit desert or tropical vivariums for hardy captive-bred species like leopard geckos or corn snakes. Welfare & legal: research 15–20+ year lifespans, confirm local exotic-pet laws and reptile-vet access, always run *every* heat source on a thermostat, wash hands after handling (Salmonella), and never release pets outdoors.",
+    "summary": "Design thermostatically controlled, UV-lit desert or tropical vivariums for hardy captive-bred species like leopard geckos or corn snakes. Welfare & legal: research 15–20+ year lifespans, confirm local exotic-pet laws and reptile-vet access, always run every heat source on a thermostat, wash hands after handling (Salmonella), and never release pets outdoors.",
     "firstTenMinutes": [
       "Read a modern ReptiFiles care guide for ONE beginner captive-bred species (e.g., leopard gecko or corn snake).",
       "Check which specialist exotic vets operate locally before buying a single piece of glass.",
@@ -69287,7 +69273,7 @@
     "subdomain": "Water, Snow & Mountain",
     "icon": "waves",
     "setting": "outdoors",
-    "social": "either",
+    "social": "group",
     "cost": "moderate",
     "setup": "prep",
     "session": "half-day",
@@ -70222,7 +70208,7 @@
     "subdomain": "Exploring & Places",
     "icon": "camera",
     "setting": "outdoors",
-    "social": "either",
+    "social": "group",
     "cost": "moderate",
     "setup": "prep",
     "session": "block",
@@ -70351,7 +70337,7 @@
     ],
     "summary": "Convert a modest panel van, estate car, or MPV into a comfortable micro-camper for weekend escapes and slow regional travel — combining smart woodworking, 12V electrics, and minimalist living. Safety & etiquette: ALWAYS install a battery-powered carbon monoxide alarm + ventilation roof vent when sleeping inside, follow local overnight parking/Leave No Trace rules, and keep vehicle gross weight safely legal.",
     "firstTenMinutes": [
-      "Rent a campervan (or fold down seats in your current car!) for ONE weekend trial before buying or cutting wood.",
+      "Fold down the seats in your car (or look up a weekend campervan rental), lie down and measure the bed length before buying or cutting any wood.",
       "Sketch your 'non-negotiables' on paper: bed length, standing height, ventilation, and simple stove space.",
       "Watch one beginner diagram of safe 12V fused auxiliary wiring (never cut corners with fuses or gas lockers!)."
     ],
@@ -71028,7 +71014,7 @@
     "firstTenMinutes": [
       "Walk your outdoor space and pick ONE corner you'll stop over-tidying (leaves, twigs, and wild stems = winter homes!).",
       "Check if a small 13×13cm gap at the base of your fence would let hedgehogs/wildlife roam safely between yards.",
-      "Pick 3 powerhouse native pollinator plants matched to your sun exposure (e.g., lavender, knapweed, foxglove, ivy)."
+      "Pick 3 pollinator plants that suit your sun, ideally native ones such as knapweed, foxglove or ivy."
     ],
     "resources": [
       {
@@ -81420,7 +81406,7 @@
   {
     "id": "argentine-tango",
     "name": "Argentine Tango",
-    "tagline": "Improvise close-embrace walks and turns to live music",
+    "tagline": "Improvise close-embrace walks and turns to classic tango music",
     "domain": "Dance & Circus",
     "subdomain": "Dance",
     "icon": "heart-pulse",
@@ -82541,7 +82527,7 @@
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
-    "space": "big",
+    "space": "room",
     "skillCeiling": "infinite",
     "tags": [
       "dance",
@@ -82766,7 +82752,7 @@
     "mentalLoad": "low",
     "noise": "some",
     "mess": "clean",
-    "space": "big",
+    "space": "room",
     "skillCeiling": "deep",
     "tags": [
       "dance",
@@ -83007,11 +82993,11 @@
       "acrobatics",
       "safety"
     ],
-    "summary": "Born in the Bronx and now an Olympic sport, breaking weaves standing groove (toprock), fast crouched floor patterns (footwork), power moves, and dramatic balance holds (freezes). SAFETY: warm up wrists thoroughly, protect knees/elbows on concrete, and learn headspins/flips only with pads and coaching.",
+    "summary": "Born in the Bronx and featured at the 2024 Paris Olympics, breaking weaves standing groove (toprock), fast crouched floor patterns (footwork), power moves, and dramatic balance holds (freezes). SAFETY: warm up wrists thoroughly, protect knees/elbows on concrete, and learn headspins/flips only with pads and coaching.",
     "firstTenMinutes": [
+      "Warm up wrists and forearms with circles and gentle palm stretches for 2 minutes before putting weight on your hands.",
       "Put on an upbeat funk breakbeat (e.g., 'Apache' or James Brown) and drill the classic Indian Step toprock standing up.",
-      "Drop onto a clean smooth floor or linoleum/cardboard mat and trace a slow 6-step circle.",
-      "Warm up wrists and forearms with circles and gentle palm stretches for 2 minutes before weight-bearing moves."
+      "Drop onto a clean smooth floor or linoleum/cardboard mat and trace a slow 6-step circle."
     ],
     "resources": [
       {
@@ -84138,7 +84124,7 @@
     "mentalLoad": "medium",
     "noise": "some",
     "mess": "clean",
-    "space": "big",
+    "space": "room",
     "skillCeiling": "infinite",
     "tags": [
       "dance",
@@ -84208,7 +84194,7 @@
     ],
     "location": {
       "kind": "venue",
-      "required": true,
+      "required": false,
       "venue": "Dance studio",
       "search": "contemporary dance class",
       "osmTags": [
@@ -84477,9 +84463,9 @@
     ],
     "summary": "Spin a large hourglass prop on a string held between two handsticks—building hypnotic speed to launch it sky-high, loop it around limbs, or juggle two at once. Super satisfying tactile flow toy for parks and quiet squares.",
     "firstTenMinutes": [
-      "Watch a 3-minute beginner video explaining why a medium/large diabolo (~120–130 mm) is vastly easier than tiny toy models.",
-      "Compare fixed-axle diabolos (classic, great for learning loops) vs. one-way bearing diabolos (hold huge spin speed effortlessly).",
-      "Clear an outdoor park patch free of low branches and parked cars before practicing high tosses."
+      "In a clear space, put the diabolo on the ground to your right (left if left-handed) with the string under its axle.",
+      "Roll it along the ground across your body with the string, then lift so it leaves the floor already spinning.",
+      "Keep it spinning with quick upward flicks of your strong-hand stick; if it starts to tip, move that stick slightly forward or back until it levels. No high tosses yet."
     ],
     "resources": [
       {
@@ -85479,7 +85465,7 @@
     "domain": "Dance & Circus",
     "subdomain": "Dance",
     "icon": "footprints",
-    "setting": "outdoors",
+    "setting": "hybrid",
     "social": "group",
     "cost": "low",
     "setup": "quick",
@@ -86039,7 +86025,7 @@
     ],
     "location": {
       "kind": "venue",
-      "required": true,
+      "required": false,
       "venue": "Dance studio",
       "search": "hip hop dance class",
       "osmTags": [
@@ -86294,11 +86280,11 @@
       "cardio",
       "skill-toy"
     ],
-    "summary": "Forget tiny rigid toy hoops—modern adult hoop dance uses larger weighted HDPE hoops (easy waist flow) and snappy lightweight polypro hoops (mind-bending hand isolations, coin flips, and wedgies). Pure joyful cardio and flow meditation.",
+    "summary": "Forget tiny rigid toy hoops—modern adult hoop dance uses larger, heavier hoops (easier to keep at your waist) and small, light hoops for tricks with your hands. Pure joyful cardio and flow meditation.",
     "firstTenMinutes": [
-      "Measure from the floor to just above your belly button: that's your ideal adult beginner hoop diameter (usually 36–40\").",
-      "Watch one 3-minute tutorial on pulsing front-to-back or side-to-side rather than swirling in giant panicked circles.",
-      "Queue two upbeat 105–120 bpm tracks and clear lamps or ceiling fans nearby."
+      "Clear an arm's length all round, away from lamps, screens, pets and people.",
+      "Stand with one foot slightly forward, hold the hoop against the small of your back, give it a firm spin and rock your weight forward and back rather than circling your hips.",
+      "Each time it drops, start again, then try spinning it the other way; a bigger, heavier hoop is easier to keep up."
     ],
     "resources": [
       {
@@ -87650,9 +87636,9 @@
     ],
     "summary": "Separate from pure visual cardistry flourishes, close-up magic combines covert sleight-of-hand tricks (cards, coins, everyday objects), psychological misdirection, scripting, and storytelling to create moments of genuine wonder at a table.",
     "firstTenMinutes": [
-      "Grab a single deck of Bicycle Rider Back cards or two identical coins and practice hiding tension in your hands.",
-      "Pick one timeless classic to learn first—e.g., the French Drop coin vanish or a self-working mathematical card prediction.",
-      "Remind yourself of the cardinal magician rule: eye contact directs every spectator's attention where you want it."
+      "Learn the French Drop: hold a coin by its edges between your left thumb and fingers, then reach over with your right hand as if to take it.",
+      "As your right hand covers the coin, let it drop into your left fingers; close your right hand, move it away and follow it with your eyes. Try it 10 times in a mirror.",
+      "Learn one self-working card trick, such as the 21 Card Trick, and try it on someone."
     ],
     "resources": [
       {
@@ -88557,7 +88543,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "fitness",
@@ -88569,7 +88555,7 @@
     "summary": "A fiercely empowering calisthenics-meets-dance discipline combining fluid floor choreography, spinning climbs, and jaw-dropping vertical strength holds. SAFETY: start at a studio with certified bolted poles, thick crash mats, and instructors—never trust unbraced DIY tension poles on hollow drywall ceilings, and never attempt inverted moves solo without a mat.",
     "firstTenMinutes": [
       "Search '[your city] beginner pole fitness intro'—many studios run free/discounted first-timer trial classes.",
-      "Run a quick grip & shoulder warm-up (scapular pulls, wrist circles, gentle squats) to see how much strength matters early.",
+      "Run a quick grip & shoulder warm-up (shoulder rolls, wrist circles, gentle squats) to see how much strength matters early.",
       "Skip body lotion or oily moisturizers for 24 hours before class—clean dry skin is what keeps you safely gripped on steel."
     ],
     "resources": [
@@ -89913,7 +89899,7 @@
     "summary": "Part lively folk dance, part kinetic moving puzzle: four couples form a square and execute interlocking calls (Allemande Left, Do-Si-Do, Promenade, Swing) shouted live—fun mental agility and warm intergenerational community.",
     "firstTenMinutes": [
       "Search '[your city] modern square dance club' or 'barn dance open house'—most run free autumn open nights.",
-      "Compare casual modern square dances (jeans, tees, pop/country tracks) vs. traditional live-fiddle barn dances.",
+      "Try an 'Allemande Left' with someone: join left forearms, walk once around each other and finish where you started.",
       "Walk through a crisp imaginary 'Do-Si-Do' (pass right shoulders, slide behind back-to-back, pass left back home)."
     ],
     "resources": [
@@ -90341,7 +90327,7 @@
   {
     "id": "swing-and-lindy-hop",
     "name": "Swing & Lindy Hop",
-    "tagline": "Bounce, swing out, and grin to live big-band jazz",
+    "tagline": "Bounce, swing out, and grin to big-band jazz",
     "domain": "Dance & Circus",
     "subdomain": "Dance",
     "icon": "music",
@@ -90363,7 +90349,7 @@
       "music",
       "social"
     ],
-    "summary": "Joyful, playful 1930s Harlem jazz partner dancing uniting elastic bounce, rhythmic Charleston kicks, witty improvisation, and iconic 'swing outs' to roaring live brass bands. Most scenes welcome newbies with free intro taster classes.",
+    "summary": "Joyful, playful 1930s Harlem jazz partner dancing uniting elastic bounce, rhythmic Charleston kicks, witty improvisation, and iconic 'swing outs' to roaring big-band brass. Most scenes welcome newbies with free intro taster classes.",
     "firstTenMinutes": [
       "Search '[your city] Lindy Hop swing dance' for weekly socials—almost every venue runs a free 30-minute taster beforehand.",
       "Put on Count Basie or Ella Fitzgerald and practice a soft rhythmic pulse ('bounce') standing comfortably in place.",
@@ -90825,9 +90811,9 @@
     ],
     "summary": "A legendary 10-hour puzzle for your cerebellum: one wheel, zero handlebars, pure weight control. Almost everyone wobbles absurdly days 1–5—until one miraculous afternoon your brain clicks and you glide silently down the pavement smiling ear to ear. SAFETY: always wear a bike helmet and sturdy wrist guards outdoors.",
     "firstTenMinutes": [
-      "Find a quiet flat path right beside a smooth chain-link fence or solid handrail for your first safe week of wall-assisted riding.",
-      "Measure your inseam so you buy the right beginner wheel size (20\" is universally nimble and forgiving for adults).",
-      "Strap on wrist guards and a bike helmet—forward/back slips happen fast when learning balance."
+      "Put on a helmet and wrist guards, and set the saddle so your leg is almost straight with your heel on the lowest pedal.",
+      "Beside a fence or rail you can hold, put the saddle between your legs, one foot on the lower pedal nearest you, then step up with your weight on the saddle.",
+      "Still holding on, rock the pedals a little forward and back, sitting tall and looking ahead."
     ],
     "resources": [
       {
@@ -91493,7 +91479,7 @@
     "summary": "The sleek, super-musical modern cousin of Lindy Hop danced inside an elongated slot to practically anything—pop hits, R&B, blues, acoustic indie, and funk. Celebrated for silky stretchy elasticity and equal playful conversation between lead and follow.",
     "firstTenMinutes": [
       "Watch one famous West Coast Swing 'Jack & Jill' improvised competition clip online—zero memorized routines, pure musical wit!",
-      "Practice rolling gently through heel-ball-toe walks backwards on smooth floors in socks.",
+      "Practice rolling gently through toe-ball-heel walks backwards on smooth floors in socks.",
       "Search '[your city] West Coast Swing social' for welcoming beginner drop-in evenings."
     ],
     "resources": [
@@ -91817,9 +91803,9 @@
     ],
     "summary": "A cooperative Japanese martial art focused on redirecting momentum through circular footwork, pins, and throws rather than striking. Safety reminder: train under a qualified instructor, learn safe breakfalls (ukemi) before full throws, and respect your partner's tap immediately on joint locks.",
     "firstTenMinutes": [
-      "Visit a local aikido dojo and watch or join a free beginner trial session.",
-      "Practice sitting quietly in posture and shifting weight across your feet in basic stance.",
-      "Work slowly on safe kneeling rolls and slapping the mat on breakfalls under the coach's eye."
+      "Find an aikido dojo near you and ask about a beginner trial—loose, long workout clothes are usually fine.",
+      "At home, stand with one foot forward and the back foot turned out, knees soft; step forward and back 10 times without bobbing.",
+      "At your first class, learn rolls and breakfalls slowly before anyone throws you, and tap the mat as soon as a joint lock feels tight."
     ],
     "resources": [
       {
@@ -91917,7 +91903,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "casual",
     "tags": [
       "water",
@@ -92355,9 +92341,9 @@
     ],
     "summary": "Compact 20-inch single-speed bikes built for pump tracks, dirt jumps, street ledges, and skateparks. Safety reminder: always wear a certified skate/BMX helmet (CPSC/EN 1078, or ASTM F1952 full-face for racing/jumps), knee/shin pads, and gloves—check brakes, tire pressure, and intact bar-end plugs (open handlebar tubes can impale in a crash), and start on flat ground or gentle rollers before trying drops or airs.",
     "firstTenMinutes": [
-      "Strap on a certified helmet and test-roll a beginner pump track or flat parking lot.",
-      "Stand level on the pedals with knees bent and practice shifting weight down the backs of rollers.",
-      "Work on controlled bunny-hop prep (pulling bars up, then lifting the rear wheel) on grass or flat asphalt."
+      "Put on your helmet, pads and gloves, then check the brakes and tyre pressure.",
+      "In a flat, empty car park or yard, roll standing with pedals level and knees bent, and practise stopping smoothly.",
+      "Ride slow figure-eights; try a beginner pump track once turning and stopping feel easy."
     ],
     "resources": [
       {
@@ -92439,7 +92425,7 @@
     "subdomain": "Water, Snow & Mountain",
     "icon": "waves",
     "setting": "outdoors",
-    "social": "either",
+    "social": "group",
     "cost": "low",
     "setup": "prep",
     "session": "half-day",
@@ -92460,7 +92446,7 @@
     "firstTenMinutes": [
       "Check the beach flag, tide, and lifeguards before entering waist-deep whitewater.",
       "Fasten the coiled leash to your wrist or bicep and practice kicking smoothly with swim fins.",
-      "Lie with hips near the tail, push the nose down slightly as whitewater lifts you, and glide straight ashore."
+      "Lie with your hips near the tail and, as the whitewater picks you up, keep the nose just above the water so it does not dig in, then glide straight ashore."
     ],
     "resources": [
       {
@@ -92541,7 +92527,7 @@
   {
     "id": "bodybuilding",
     "name": "Bodybuilding",
-    "tagline": "Structured hypertrophy training, symmetry, and recovery",
+    "tagline": "Muscle-building training, symmetry, and recovery",
     "domain": "Sport & Fitness",
     "subdomain": "Fitness & Movement",
     "icon": "dumbbell",
@@ -92668,9 +92654,9 @@
     ],
     "summary": "Distinct from solo shadowboxing, gym boxing puts you on heavy bags, focus mitts, speed bags, and coached partner drills under a boxing coach. Safety reminder: always wrap your wrists properly before hitting bags, train with a qualified coach, and keep any sparring light, technical, and strictly optional with proper headgear and mouthguard.",
     "firstTenMinutes": [
-      "Join a beginner boxing fitness or amateur gym intro class (loaner gloves are usually available).",
-      "Have a coach show you how to wrap your wrists and knuckles snugly without cutting off circulation.",
-      "Spend your first 3-minute round throwing crisp jabs and straight rights with chin tucked and heels light."
+      "Find a boxing gym with a beginner class and ask whether they lend gloves.",
+      "At home, stand with your weaker-hand side forward, knees soft, hands by your cheeks, and throw 20 slow jabs, bringing the fist straight back each time.",
+      "At your first class, ask a coach to wrap your hands before you hit anything, and keep your chin down and guard up."
     ],
     "resources": [
       {
@@ -92866,7 +92852,7 @@
     "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "running",
@@ -93081,9 +93067,9 @@
     ],
     "summary": "A playful Afro-Brazilian art blending rhythmic kicks, low dodges (esquivas), acrobatics, singing, and percussion inside a circle called a roda. Safety reminder: build wrist, shoulder, and hamstring mobility gradually, learn under an experienced instructor, and control kicks cleanly inside the roda rather than aiming to injure.",
     "firstTenMinutes": [
-      "Drop into a local beginner capoeira class in loose pants and bare feet.",
-      "Practice the foundational triangular swaying step called the ginga until your arms guard your face naturally.",
-      "Pair the ginga with one low side dodge (esquiva) and watch the instructor's rhythm."
+      "Find a capoeira group that takes beginners; wear loose trousers and expect to train barefoot.",
+      "In a clear space, learn the ginga (basic sway): from feet wide apart, step one foot back into a shallow lunge, bring it level, then step the other back.",
+      "Add your arms: keep one forearm up in front of your face, swapping arms as you swap feet, and keep it going to music for two minutes."
     ],
     "resources": [
       {
@@ -93624,7 +93610,7 @@
     "mentalLoad": "low",
     "noise": "some",
     "mess": "clean",
-    "space": "big",
+    "space": "room",
     "skillCeiling": "deep",
     "tags": [
       "social",
@@ -94139,7 +94125,7 @@
     "session": "block",
     "learningCurve": "moderate",
     "commitment": "light",
-    "energy": "low",
+    "energy": "medium",
     "mentalLoad": "high",
     "noise": "some",
     "mess": "clean",
@@ -94579,9 +94565,9 @@
     ],
     "summary": "Twenty paddlers driving a long decorated hull together to the beat of a bow drummer and rear steerperson—pure camaraderie and effortless aerobic fitness. Safety reminder: always wear a properly fitted PFD, listen to the helm's commands immediately, and stay seated low until clear of the dock.",
     "firstTenMinutes": [
-      "Attend a community dragon-boat club's free 'Come and Try' session (paddles and PFDs included).",
-      "Sit tall with hips square, rotate your torso forward, and lock your eyes on the shoulder directly ahead.",
-      "Drop your blade straight in together at the catch—timing matters far more than raw arm pulling."
+      "Find a dragon boat club and sign up for a 'come and try' session; tell them if you cannot swim.",
+      "Sit on the front edge of a chair with a broom handle and practise the stroke: reach forward from the hips, dip beside your knee, pull back to your hip as you sit up.",
+      "On the water, wear your buoyancy aid, follow the helm's calls at once and keep time with the paddlers in front."
     ],
     "resources": [
       {
@@ -95427,9 +95413,9 @@
     ],
     "summary": "Blending road-bike speed with off-road versatility to string together farm tracks, forest fire roads, and low-traffic lanes away from fast cars. Safety reminder: wear a helmet, use slightly lower tire pressure for loose gravel grip, carry a puncture kit and lights, and check braking distance on descents.",
     "firstTenMinutes": [
-      "Fit the widest lightly-treaded tires your existing hybrid, hardtail, or gravel bike clears safely.",
-      "Plan a 15–25 km loop on Komoot or OpenStreetMap linking paved lanes to smooth packed gravel paths.",
-      "Keep elbows loose, stay seated on steep loose climbs for rear-wheel traction, and enjoy the quiet."
+      "Check brakes and chain, and pump your tyres to near the lower end of the range printed on their sides.",
+      "Plan a short 10–15 km loop on Komoot or OpenStreetMap linking quiet lanes and smooth gravel paths.",
+      "Put on your helmet and try a smooth gravel stretch first: elbows loose, braking gently before corners."
     ],
     "resources": [
       {
@@ -95633,9 +95619,9 @@
     ],
     "summary": "Fast, athletic team handball (7-a-side) blends basketball-like ball movement, three-step drives, and dramatic jump shots aimed past a goalkeeper guarding a 6-meter arc. Friendly adult club divisions make it welcoming even if you've never played before.",
     "firstTenMinutes": [
-      "Attend an adult beginner or social team handball session at a local sports hall.",
-      "Practice catching on the run, taking up to 3 steps without dribbling, and crisp chest-high passing.",
-      "Keep your body balanced as you jump outside the 6 m crease before releasing a shot."
+      "Find a beginner team handball session (Olympic handball, not the Irish wall game) and tell them you are new.",
+      "With a soft ball, throw overarm at a sturdy wall from about 3 metres and catch with both hands, 30 times.",
+      "Learn three rules: at most 3 steps while holding the ball, hold it no more than 3 seconds, and only the goalkeeper may stand in the 6-metre area."
     ],
     "resources": [
       {
@@ -95738,9 +95724,9 @@
     ],
     "summary": "Historical European Martial Arts (HEMA) reconstructs real fighting systems from surviving Renaissance manuscripts—longsword, rapier, saber, and wrestling. Safety reminder: never fence with steel or synthetic blades without a HEMA-rated fencing mask, throat guard, padded jacket, and armored gloves under instructor supervision.",
     "firstTenMinutes": [
-      "Drop into a local HEMA club's beginner course where masks, padded jackets, and trainers are loaned.",
-      "Learn the basic longsword guards, relaxed two-handed grip, and stepping through diagonal cuts.",
-      "Practice slow-motion cooperative partner exchanges feeling blade leverage (the bind) safely."
+      "Find a historical fencing (HEMA) club with a beginners' course and ask what kit they lend.",
+      "With empty hands, practise footwork: stand with one foot forward and knees soft, step the back foot past it, then step back again, 10 times.",
+      "At your first class, learn guards and cuts slowly with loaned kit; never spar with anything at home."
     ],
     "resources": [
       {
@@ -96301,9 +96287,9 @@
     ],
     "summary": "High-speed team sport on ice—and beginner 'learn to play' and adult rec (beer) leagues welcome total newcomers who start by skating slowly. Safety reminder: full protective gear (helmet with cage/shield, shoulder/elbow/shin pads, padded pants, gloves, and neck/mouthguard) is essential even in non-checking rec leagues.",
     "firstTenMinutes": [
-      "Master comfortable forward skating, gentle turns, and a snowplow stop at public ice-skating sessions first.",
-      "Contact a local rink about adult 'Learn to Play' intro nights (many keep loaner full-gear bags).",
-      "Handle a puck low on the tape with your top hand doing the turning and bottom hand loose."
+      "Find your nearest rink and ask about adult 'Learn to Play' nights and loaner kit.",
+      "In trainers, practise the hockey stance: feet wider than shoulders, knees well bent, back straight, head up; hold 20 seconds, 5 times.",
+      "Book a public skating session to practise gliding and a snowplough stop, wearing gloves and a helmet."
     ],
     "resources": [
       {
@@ -96743,9 +96729,9 @@
     ],
     "summary": "An Olympic Japanese grappling art built around maximum efficiency with minimum effort—off-balancing partners into crisp throws and ground pins. Safety reminder: train under a qualified sensei on proper sprung mats, drill safe breakfalls (ukemi) every session, and respect taps immediately.",
     "firstTenMinutes": [
-      "Attend a local judo club's beginner trial class (most keep clean loaner gis on hand).",
-      "Spend the first session smiling through breakfalls—slapping the mat cleanly with tucked chin.",
-      "Practice basic lapel-and-sleeve grip posture and feeling how a gentle step pulls a partner off balance."
+      "Find a judo club with an adult beginners' session and ask whether they lend a jacket.",
+      "Trim your fingernails and toenails short and pack flip-flops and a water bottle.",
+      "At your first class, learn to fall safely before any throwing: chin tucked, slap the mat with your arm as you land. Do not try throws at home."
     ],
     "resources": [
       {
@@ -97638,9 +97624,9 @@
     ],
     "summary": "A broad family of Chinese martial arts (Wing Chun, Shaolin, Wushu, Baguazhang, and more) blending flowing choreographed forms, agile stances, hand sensitivity, and rich history. Safety reminder: build deep low stances gradually to protect knees, train under a reputable sifu, and keep any sparring drills controlled.",
     "firstTenMinutes": [
-      "Check nearby schools to see which style speaks to you (close-range Wing Chun, athletic Shaolin, or internal arts).",
-      "Drop into a trial lesson focusing on relaxed shoulders and rooting weight smoothly into horse and bow stances.",
-      "Follow a simple 4-move chain slowly with steady breath before trying to move quickly."
+      "Look up schools near you: Wing Chun is close-range, Shaolin and Wushu are more athletic, and Tai Chi styles are gentler.",
+      "Try a horse stance: feet about twice shoulder-width, knees bent over your toes only as far as is comfortable; hold 20 seconds, 3 times.",
+      "Message a school to book a trial lesson, and wear loose trousers and flat trainers."
     ],
     "resources": [
       {
@@ -97742,9 +97728,9 @@
     ],
     "summary": "Fast, creative field sport using long-handled netted sticks (crosses) to scoop, cradle, whip-pass, and shoot a solid rubber ball. Safety reminder: wear appropriate helmet/gloves/mouthguard (or eyewear/mouthguard in women's rules) supplied by your club during scrimmages.",
     "firstTenMinutes": [
-      "Visit a local university or community club beginner night—they almost always lend sticks and pads free.",
-      "Practice scooping a rolling ball low with your knees bent rather than swatting at it.",
-      "Throw softly against a rebound wall (wall ball!) alternating dominant catches and cradles."
+      "Find a club with a beginner session and ask whether they lend a stick and protective kit.",
+      "Throw a tennis ball underarm against a wall and catch it one-handed, alternating hands, 30 times.",
+      "At your first session, scoop ground balls by bending your knees and pushing the stick head under the ball, not stabbing down."
     ],
     "resources": [
       {
@@ -98298,7 +98284,7 @@
     ],
     "summary": "Reaching high-altitude peaks by combining hiking, scrambling, navigation, rope travel, crampons, and weather judgment. Critical safety reminder: never venture onto glaciers, snow slopes, or roped ridges untrained—take accredited alpine courses covering avalanche safety, crevasse rescue, navigation, and turnaround discipline.",
     "firstTenMinutes": [
-      "Build a foundation on local mountain hiking trails carrying a loaded 8 kg daypack at steady pace.",
+      "Put a few kilos in a daypack and walk a hilly route near home at a steady pace to see how it feels.",
       "Join a national alpine club (AAC, BMC, DAV, CAF) to access beginner skills courses and gear libraries.",
       "Read a mountain weather forecast comparing valley temps, freezing level, and summit wind gusts."
     ],
@@ -98519,7 +98505,7 @@
       "coordination",
       "cardio"
     ],
-    "summary": "Fast, tactical 7-a-side ball game where you cannot run with the ball—rewarding quick spatial awareness, crisp passes, clean one-step pivots, and high-arc shooting into a rimless hoop. Thrives in super-friendly mixed and women's 'Back to Netball' social leagues.",
+    "summary": "Fast, tactical 7-a-side ball game where you cannot run with the ball—rewarding quick spatial awareness, crisp passes, clean one-step pivots, and high-arc shooting into a ring with no backboard. Thrives in super-friendly mixed and women's 'Back to Netball' social leagues.",
     "firstTenMinutes": [
       "Join a casual mixed social league or 'Back to Netball' drop-in night (balls and bibs supplied).",
       "Remember the golden rule: once you catch the ball, keep your landing foot glued and pivot cleanly on the other.",
@@ -99309,7 +99295,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "movement",
@@ -99653,11 +99639,11 @@
       "social",
       "relaxing"
     ],
-    "summary": "Pocket-billiards games turning angles, friction, and gentle cue-ball English into hypnotic tabletop geometry—from relaxed 8-ball pub nights to exacting large-table snooker frames. House cues and balls are provided everywhere.",
+    "summary": "Pocket-billiards games turning angles, friction, and gentle cue-ball spin into hypnotic tabletop geometry—from relaxed 8-ball pub nights to exacting large-table snooker frames. House cues and balls are provided everywhere.",
     "firstTenMinutes": [
       "Grab a straight house cue at a local pool hall, youth/community center, or quiet pub table and chalk the tip lightly.",
       "Stand solidly with your chin low over the cue line and keep your bridge hand completely still.",
-      "Practice straight stop shots by striking slightly below center with controlled speed so cloth drag removes the backspin and the cue ball arrives sliding with no spin (stun) and stops dead at impact."
+      "Try a 'stop shot': line a ball up straight in front of a pocket and hit the cue ball firmly, a little below centre, so it stops where it hits."
     ],
     "resources": [
       {
@@ -99770,7 +99756,7 @@
     "mentalLoad": "medium",
     "noise": "quiet",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "infinite",
     "tags": [
       "strength",
@@ -99983,7 +99969,7 @@
     "social": "either",
     "cost": "high",
     "setup": "prep",
-    "session": "half-day",
+    "session": "block",
     "learningCurve": "easy",
     "commitment": "light",
     "energy": "high",
@@ -100211,9 +100197,9 @@
     ],
     "summary": "Fast flat-track team sport on quad roller skates where blockers form walls and jammers weave through laps to score points—celebrated for fiercely inclusive, welcoming leagues and beginner 'Fresh Meat' intakes. Safety reminder: full certified protective gear (helmet, mouthguard, wrist guards, elbow pads, and thick knee pads) is mandatory before contact drills.",
     "firstTenMinutes": [
-      "Attend a local league's open rookie intake or scrimmage night (most maintain loaner skate and pad bins).",
-      "Start low in 'derby stance'—knees bent, hips dropped, learning controlled knee-pad falls onto the floor.",
-      "Practice crisp plow stops and skating close together side-by-side without looking at your feet."
+      "Find your nearest roller derby league and ask when the next beginner intake is and what kit they lend.",
+      "In trainers, practise 'derby stance': feet shoulder-width, knees well bent, hips low, chest up; hold 20 seconds, 5 times.",
+      "On skates, have all your pads on before you stand up, and learn to fall forward onto your knee pads first."
     ],
     "resources": [
       {
@@ -100513,9 +100499,9 @@
     ],
     "summary": "Smooth, hypnotic aerobic power gliding backward in sleek racing shells—mostly leg drive followed by gentle hip swing and arm finish. Safety reminder: join a coached club 'Learn to Row' course, follow river traffic patterns and coxswain calls strictly, wear visible gear in cold water, and learn capsize drills before solo sculling.",
     "firstTenMinutes": [
-      "Join a community boathouse 'Learn to Row' taster (or sit on a gym Concept2 ergometer for a free trial).",
-      "Set the damper modestly (3–5 on an erg) and break the stroke down calmly: legs, body, arms—then reverse on recovery.",
-      "Sit tall with relaxed shoulders; avoid yanking with bent elbows before your knees straighten."
+      "Find a rowing club with a 'Learn to Row' course and ask about their swimming requirement.",
+      "Sit on the floor and practise the order of one stroke slowly, 20 times: push with your legs, lean back a little, pull your arms in; then arms out, lean forward, bend your knees.",
+      "At your first session, or on a gym rowing machine, keep your back tall and let your legs do most of the work."
     ],
     "resources": [
       {
@@ -100626,11 +100612,11 @@
       "cardio",
       "safety"
     ],
-    "summary": "Full-contact 15-a-side (or 7s) team sport celebrating every body shape—fast wingers, steady passers, powerful forwards—and famously warm clubhouse camaraderie after the final whistle. Safety reminder: learn safe low-head-outside tackling technique strictly under a qualified coach, and always wear a fitted mouthguard.",
+    "summary": "Full-contact 15-a-side (or 7s) team sport celebrating every body shape—fast wingers, steady passers, powerful forwards—and famously warm clubhouse camaraderie after the final whistle. Safety reminder: learn to tackle safely (head to the side of the runner, never in front) strictly under a qualified coach, and always wear a fitted mouthguard.",
     "firstTenMinutes": [
-      "Attend an open training evening at a local social/community club (all builds and total beginners welcome).",
-      "Keep passes strictly backward or flat with both hands swinging smoothly across your hips toward a teammate's chest.",
-      "Jog straight into contact drills learning safe cheek-to-cheek shoulder tackle form with your head strictly outside."
+      "Find a local club's social or beginner training night and tell them you are completely new.",
+      "With a partner, practise passing: ball in two hands, swing it across your hips and finish pointing at them. In a game you can only pass sideways or backwards.",
+      "At training, do not join any tackling until a coach has taught you how: head to the side of the runner, never in front."
     ],
     "resources": [
       {
@@ -100870,7 +100856,7 @@
     ],
     "summary": "Steep, exhilarating mountain ascents using hands and feet across solid rocky gullies and airy ridges—generally without ropes on Grade 1 classics. Safety reminder: check weather and visibility closely (wet rock triples slip risk), test every handhold before weighting it, carry a headlamp and emergency layer, and turn back early if exposure exceeds comfort.",
     "firstTenMinutes": [
-      "Choose a well-documented dry Grade 1 beginner scramble with clear escape paths on the guidebook map.",
+      "Choose a well-documented dry Grade 1 beginner scramble with clear escape paths, and go with an experienced scrambler or guide the first time: even easy grades have dangerous drops.",
       "Wear supportive grippy approach/hiking shoes and pack a helmet, rain shell, warm fleece, water, and offline map.",
       "Use 'three points of contact', push gently down on holds instead of yanking loose blocks outward, and move calmly."
     ],
@@ -101229,9 +101215,9 @@
     ],
     "summary": "A creative movement craft pairing push-and-cruise balance with tricks, manuals, banks, and bowls on compact maple decks. Safety reminder: always wear a certified skate helmet, wrist guards, and knee/elbow pads while learning (especially in parks and bowls!), inspect decks for cracks, and progress calmly from flat ground to small banks.",
     "firstTenMinutes": [
-      "Gear up with a certified helmet and wrist guards on smooth flat concrete—never start learning tricks on grass alone.",
-      "Find your stance (regular or goofy) by gently pushing off into a comfortable rolling glide, knees soft and low.",
-      "Practice lifting your nose slightly (tic-tacs) and stopping safely by stepping off smoothly onto your back foot."
+      "Put on helmet, wrist guards and pads, then stand on the board on carpet or grass to find which foot feels natural in front.",
+      "On smooth, flat, empty concrete, push gently with your back foot and glide, knees soft.",
+      "Before going any faster, practise slowing by dragging the sole of your back shoe lightly along the ground."
     ],
     "resources": [
       {
@@ -102093,7 +102079,7 @@
     "commitment": "ongoing",
     "energy": "high",
     "mentalLoad": "low",
-    "noise": "loud",
+    "noise": "some",
     "mess": "clean",
     "space": "room",
     "skillCeiling": "deep",
@@ -102338,8 +102324,8 @@
     ],
     "summary": "Zero-impact full-body aerobic flow gliding quietly up and down heated pool lanes—equal parts breathing meditation and smooth hydrodynamic craft. Fantastic cross-training for knees, backs, and calm evenings.",
     "firstTenMinutes": [
-      "Bring goggles, swimwear, and a towel to a municipal pool during casual lap hours (check lane speed signs).",
-      "Start with 2 easy lengths of breaststroke or relaxed freestyle, resting 30 seconds at the wall to catch breath.",
+      "Bring goggles, swimwear and a towel to a lifeguarded pool—if you can't swim yet, book adult lessons and stay in the shallow end.",
+      "If you can swim, start with 2 easy lengths of breaststroke or relaxed freestyle, resting 30 seconds at the wall to catch your breath.",
       "Exhale steadily underwater through your nose or mouth so your quick side breath takes zero gasping effort."
     ],
     "resources": [
@@ -102434,7 +102420,7 @@
     "mentalLoad": "medium",
     "noise": "loud",
     "mess": "clean",
-    "space": "room",
+    "space": "big",
     "skillCeiling": "deep",
     "tags": [
       "tabletop",
@@ -102524,7 +102510,7 @@
     ],
     "location": {
       "kind": "venue",
-      "required": false,
+      "required": true,
       "venue": "Pub or games venue",
       "search": "table football",
       "osmTags": [
@@ -103118,7 +103104,7 @@
     "summary": "Driving your own road car or motorcycle (or a rental) in calm non-racing novice groups on a real closed tarmac circuit—zero traffic, zero speed cameras, real coaching. Safety reminder: obey all marshals and flag colors, pass strictly where instructed, complete pre-track brake/tire/fluid checks, and wear a certified helmet and long sleeves.",
     "firstTenMinutes": [
       "Book a beginner-friendly novice-group track day that includes an instructor sighting lap and classroom briefing.",
-      "Inspect tire tread, brake pads/fluid, oil level, and remove every loose item from the cabin beforehand.",
+      "Inspect tire tread, brake pads/fluid, oil level, and remove every loose item from the cabin beforehand. Check with your insurer too—normal car and bike policies usually do not cover track driving.",
       "Start smooth and unhurried—smooth hands, straight-line braking, and looking far ahead beats chasing speed."
     ],
     "resources": [
@@ -103338,7 +103324,7 @@
     ],
     "summary": "Trading asphalt pacing watches for tree roots, soft dirt, rolling hills, and woodland views—where power-hiking steep climbs is smart strategy, not cheating. Safety reminder: keep eyes scanning 2–3 meters ahead for roots/rocks, pack water/layers on remote loops, share your route, and watch daylight timing.",
     "firstTenMinutes": [
-      "Pick an easy local forest or park dirt loop and slow your pace 1–2 minutes/km below road pace.",
+      "Pick an easy local forest or park dirt loop and go slowly enough that you can still talk—walking is fine.",
       "Take shorter quick steps on uneven patches, lifting knees gently and walking briskly up steep hills.",
       "Pause once at a quiet viewpoint or crest—trail running rewards effort and scenery over rigid pace splits."
     ],
