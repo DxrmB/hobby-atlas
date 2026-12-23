@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 import { focusKey, restoreFocusKey } from "../js/utils.js";
-import { createDefaultState } from "../js/state.js";
+import { createDefaultState, createDefaultFilters, applyUrlToFilters } from "../js/state.js";
 import { renderBenchView } from "../js/views/bench.js";
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
@@ -29,4 +29,32 @@ test("My Bench is never a bare header when all there is is a low rating", () => 
   };
   for (const stars of [1, 2, 3]) assert.ok(page(stars).includes("Nothing saved yet"), `${stars} stars`);
   assert.ok(page(5).includes("You might also like") && !page(5).includes("Nothing saved yet"));
+});
+
+test("a link cannot set a filter to a value the app does not offer", () => {
+  const open = (search) => {
+    const before = globalThis.window;
+    globalThis.window = { location: { search } };
+    try {
+      return applyUrlToFilters(createDefaultFilters());
+    } finally {
+      globalThis.window = before;
+    }
+  };
+  const keys = ["setting", "cost", "social", "commitment", "energy", "status", "sort"];
+  for (const value of ["bogus", "constructor", "toString", "__proto__"]) {
+    assert.deepEqual(open(`?${keys.map((key) => `${key}=${value}`).join("&")}`), createDefaultFilters(), value);
+  }
+  const good = { setting: "hybrid", cost: "low-or-free", social: "group", commitment: "zero", energy: "high", status: "dismissed", sort: "alpha" };
+  assert.deepEqual(open(`?${new URLSearchParams(good)}`), { ...createDefaultFilters(), ...good });
+
+  // Every choice in the drop-downs still works from a link.
+  const page = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const ids = { setting: "filter-setting", cost: "filter-cost", social: "filter-social", commitment: "filter-commitment", energy: "filter-energy", status: "filter-status", sort: "sort-select" };
+  for (const [key, id] of Object.entries(ids)) {
+    const [, options] = new RegExp(`<select id="${id}"[^>]*>([\\s\\S]*?)</select>`).exec(page);
+    const values = [...options.matchAll(/value="([^"]+)"/g)].map((m) => m[1]).filter((value) => value !== "all");
+    assert.ok(values.length, id);
+    for (const value of values) assert.equal(open(`?${key}=${value}`)[key], value, `${key}=${value}`);
+  }
 });

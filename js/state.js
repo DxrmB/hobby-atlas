@@ -25,6 +25,16 @@ const VALID_LOCATION_MODES = new Set(["all", "anywhere", "venue", "has-nearby"])
 const VALID_WEATHER = new Set(["all-weather", "fair-weather", "seasonal"]);
 const VALID_ACCESS = new Set(["all", "no-car", "car"]);
 const VALID_YIELDS = new Set(["wear", "eat", "display", "give", "skill"]);
+// A shared or mistyped link may only set values the filters actually offer.
+const URL_FILTER_VALUES = {
+  setting: ["on-screen", "indoors", "outdoors", "hybrid"],
+  cost: ["free", "low-or-free", "moderate-or-less", "low", "moderate", "high"],
+  social: ["solo", "group"],
+  commitment: ["zero", "light", "ongoing"],
+  energy: ["low", "medium", "high"],
+  status: ["remaining", "all-active", "active", "shortlisted", "tried", "untried", "dismissed"],
+  sort: ["recommended", "match", "setup", "session", "learning", "cost", "alpha"],
+};
 const VALID_QUIZ_COST = new Set(["free", "low", "moderate", "high"]);
 const VALID_QUIZ_SETTINGS = new Set(["on-screen", "indoors", "outdoors", "hybrid"]);
 const VALID_QUIZ_SETUP = new Set(["quick", "prep", "heavy", "any"]);
@@ -923,8 +933,6 @@ export function applyUrlToFilters(filters) {
     if (LEGACY_DOMAINS[filters.domain]) filters.domain = moved || "all";
     else if (moved && filters.domain !== "all") filters.domain = moved;
     if (!moved) filters.subdomain = "all";
-    if (params.get("setting")) filters.setting = params.get("setting");
-    if (params.get("cost")) filters.cost = params.get("cost");
     if (params.get("budget")) filters.budget = sanitizeBudget(params.get("budget"));
     if (params.get("nofees") === "1") filters.noMonthly = true;
     const locParam = params.get("loc");
@@ -937,9 +945,6 @@ export function applyUrlToFilters(filters) {
     if (VALID_YIELDS.has(params.get("result"))) filters.yields = params.get("result");
     if (params.get("go") === "1") filters.onTheGo = true;
     if (params.get("own") === "1") filters.owned = true;
-    if (params.get("social")) filters.social = params.get("social");
-    if (params.get("commitment")) filters.commitment = params.get("commitment");
-    if (params.get("energy")) filters.energy = params.get("energy");
     const mentalParam = params.get("mentalLoad");
     if (mentalParam && VALID_LEVELS.has(mentalParam)) filters.mentalLoad = mentalParam;
     const setupParam = params.get("setup");
@@ -950,10 +955,11 @@ export function applyUrlToFilters(filters) {
     if (curveParam && VALID_LEARNING_CURVE.has(curveParam)) filters.learningCurve = curveParam;
     const ceilingParam = params.get("skillCeiling");
     if (ceilingParam && VALID_SKILL_CEILING.has(ceilingParam)) filters.skillCeiling = ceilingParam;
-    if (params.get("status")) filters.status = params.get("status");
     if (params.get("tag")) filters.tag = params.get("tag");
     if (params.get("similar")) filters.similarTo = params.get("similar");
-    if (params.get("sort")) filters.sort = params.get("sort");
+    for (const [key, values] of Object.entries(URL_FILTER_VALUES)) {
+      if (values.includes(params.get(key))) filters[key] = params.get(key);
+    }
   } catch {}
   return filters;
 }
