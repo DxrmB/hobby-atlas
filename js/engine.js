@@ -731,6 +731,7 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
   const activeSet = new Set(state.active || []);
   const triedSet = new Set(state.tried || []);
   const filtered = [];
+  const budget = filters.budget ? Number(filters.budget) : null;
 
   for (const h of allHobbies) {
     const isDismissed = dismissedSet.has(h.id);
@@ -753,6 +754,10 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (filters.cost === "low-or-free" && !["free", "low"].includes(h.cost)) continue;
     if (filters.cost === "moderate-or-less" && h.cost === "high") continue;
     if (["low", "moderate", "high"].includes(filters.cost) && h.cost !== filters.cost) continue;
+
+    // A hobby with no numeric cost cannot be shown to fit a budget, so it is left out.
+    if (budget !== null && !(h.costBreakdown?.startupEurMin <= budget)) continue;
+    if (filters.noMonthly && h.costBreakdown?.monthlyEurMin > 0) continue;
 
     if (filters.dailyLife && !h.dailyLife) continue;
     if (filters.location && filters.location !== "all" && !matchesLocationFilter(h, filters.location)) continue;

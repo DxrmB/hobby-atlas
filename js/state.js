@@ -301,6 +301,13 @@ export function createDefaultState() {
   };
 }
 
+// "I have €__ to start": whole euros as a string, "" when the box is empty or unusable.
+export function sanitizeBudget(value) {
+  const text = String(value ?? "").trim();
+  const n = Number(text);
+  return text && Number.isFinite(n) && n >= 0 ? String(Math.min(Math.floor(n), 1000000)) : "";
+}
+
 export function createDefaultFilters() {
   return {
     query: "",
@@ -308,6 +315,8 @@ export function createDefaultFilters() {
     subdomain: "all",
     setting: "all",
     cost: "all",
+    budget: "",
+    noMonthly: false,
     location: "all",
     weather: "all",
     access: "all",
@@ -503,7 +512,11 @@ function sanitizePresetPatch(raw) {
   let count = 0;
   for (const [k, v] of Object.entries(raw)) {
     if (!isSafeKey(k) || k.length > 40) continue;
-    if (typeof v === "string") out[k] = v.slice(0, 120);
+    if (k === "budget") {
+      const budget = sanitizeBudget(v);
+      if (!budget) continue;
+      out[k] = budget;
+    } else if (typeof v === "string") out[k] = v.slice(0, 120);
     else if (typeof v === "boolean") out[k] = v;
     else continue;
     count += 1;
@@ -798,6 +811,8 @@ export function applyUrlToFilters(filters) {
     if (params.get("sub")) filters.subdomain = params.get("sub");
     if (params.get("setting")) filters.setting = params.get("setting");
     if (params.get("cost")) filters.cost = params.get("cost");
+    if (params.get("budget")) filters.budget = sanitizeBudget(params.get("budget"));
+    if (params.get("nofees") === "1") filters.noMonthly = true;
     const locParam = params.get("loc");
     if (locParam && VALID_LOCATION_MODES.has(locParam)) filters.location = locParam;
     const weatherParam = params.get("weather");
@@ -850,6 +865,8 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);
     if (filters.setting !== "all") params.set("setting", filters.setting);
     if (filters.cost !== "all") params.set("cost", filters.cost);
+    if (filters.budget) params.set("budget", filters.budget);
+    if (filters.noMonthly) params.set("nofees", "1");
     if (filters.location && filters.location !== "all") params.set("loc", filters.location);
     if (filters.weather && filters.weather !== "all") params.set("weather", filters.weather);
     if (filters.access && filters.access !== "all") params.set("access", filters.access);

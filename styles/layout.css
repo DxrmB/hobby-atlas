@@ -493,6 +493,10 @@
   gap: 6px;
 }
 
+.budget-box { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.budget-label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; }
+.budget-label input[type="number"] { width: 6.5em; padding: 4px 8px; }
+
 .toolbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
 
 .active-filters-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }

@@ -10,7 +10,7 @@ import {
 } from "./location.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, sanitizeQuiz, loadState,
-  saveState, UndoStack, applyUrlToFilters, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
+  saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
 } from "./state.js";
 import { filterAndSortHobbies, pickContextHobby, searchRelevance } from "./engine.js";
 import {
@@ -587,6 +587,9 @@ function syncFilterInputsFromState() {
   setVal("filter-domain", filters.domain);
   setVal("filter-setting", filters.setting);
   setVal("filter-cost", filters.cost);
+  // Only rewrite the budget box when the filter changed elsewhere, so typing is left alone.
+  const budgetEl = document.getElementById("budget-input");
+  if (budgetEl && sanitizeBudget(budgetEl.value) !== filters.budget) budgetEl.value = filters.budget;
   setVal("filter-location", filters.location || "all");
   setVal("filter-weather", filters.weather || "all");
   setVal("filter-access", filters.access || "all");
@@ -717,6 +720,9 @@ function renderAll() {
       dailyBtn.setAttribute("aria-pressed", String(filters.dailyLife));
       dailyBtn.querySelector("[data-daily-count]").textContent = String(catalog.filter((h) => h.dailyLife).length);
     }
+    const noFeesBtn = document.querySelector("[data-quick-nofees]");
+    noFeesBtn?.classList.toggle("active", filters.noMonthly);
+    noFeesBtn?.setAttribute("aria-pressed", String(filters.noMonthly));
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderSubdomainStrip(document.getElementById("subdomain-strip"), catalog, filters.domain, filters.subdomain);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
@@ -727,7 +733,8 @@ function renderAll() {
       state,
       catalog,
       exploreLimit,
-      document.getElementById("explore-more-wrap")
+      document.getElementById("explore-more-wrap"),
+      filters.budget !== ""
     );
   } else if (activeView === "quiz") {
     renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state, quizUi);
@@ -1155,6 +1162,8 @@ function wireEvents() {
   bindFilter("filter-ceiling", "skillCeiling");
   bindFilter("filter-status", "status");
   bindFilter("sort-select", "sort");
+  bindFilter("budget-input", "budget", sanitizeBudget);
+  document.querySelector("[data-quick-nofees]")?.addEventListener("click", () => { filters.noMonthly = !filters.noMonthly; exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
 
   document.getElementById("reset-all-filters").addEventListener("click", () => { filters = createDefaultFilters(); exploreLimit = EXPLORE_PAGE_SIZE; renderAll(); });
   document.querySelectorAll("[data-layout]").forEach((btn) => btn.addEventListener("click", () => { keepThroughUndo((s) => { s.viewLayout = btn.dataset.layout; }); renderAll(); }));

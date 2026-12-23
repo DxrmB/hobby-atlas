@@ -1,4 +1,4 @@
-const CACHE_NAME = "hobby-atlas-v65";
+const CACHE_NAME = "hobby-atlas-v66";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./styles/tokens.css", "./styles/layout.css", "./styles/components.css",

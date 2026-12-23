@@ -53,6 +53,8 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.dailyLife) pills.push({ key: "dailyLife", label: DAILY_LIFE_LABEL });
   if (filters.setting !== "all") pills.push({ key: "setting", label: SETTING_LABELS[filters.setting] || filters.setting });
   if (filters.cost !== "all") pills.push({ key: "cost", label: `Budget: ${COST_FILTER_LABELS[filters.cost] || filters.cost}` });
+  if (filters.budget) pills.push({ key: "budget", label: `Have €${filters.budget} to start` });
+  if (filters.noMonthly) pills.push({ key: "noMonthly", label: "No monthly fees" });
   if (filters.location && filters.location !== "all") {
     const locLabels = { anywhere: "Do anywhere", venue: "Needs a venue", "has-nearby": "Find Nearby ready" };
     pills.push({ key: "location", label: locLabels[filters.location] || filters.location });
@@ -78,7 +80,16 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   ).join("");
 }
 
-export function renderCardHtml(item, state) {
+// Shown in place of the cost tier while a budget is entered.
+function startupCostParts(h) {
+  const c = h.costBreakdown;
+  if (!Number.isFinite(c?.startupEurMin)) return null;
+  const from = c.startupEurMax > c.startupEurMin ? "From " : "";
+  const fee = c.monthlyEurMin > 0 ? `${c.monthlyEurMax > c.monthlyEurMin ? "From " : ""}€${c.monthlyEurMin}/mo fee` : "";
+  return { start: `${from}€${c.startupEurMin} to start`, fee };
+}
+
+export function renderCardHtml(item, state, showStartup = false) {
   const { hobby: h, quizMatch, affinity } = item;
   const isStarred = state.shortlisted.includes(h.id);
   const isActive = (state.active || []).includes(h.id);
@@ -89,7 +100,10 @@ export function renderCardHtml(item, state) {
 
   const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}%</span>` : "";
   const activeBadge = isActive ? `<span class="badge badge-active">Active</span>` : "";
-  const costBadge = h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
+  const startup = showStartup ? startupCostParts(h) : null;
+  const costBadge = startup
+    ? `<span class="badge tabular">${escapeHtml(startup.start)}</span>${startup.fee ? `<span class="badge tabular">${escapeHtml(startup.fee)}</span>` : ""}`
+    : h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
   const venueBadge = h.location?.required ? `<span class="badge badge-venue" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>` : "";
   const legalBadge = h.ageLegal ? `<span class="badge badge-legal" title="${escapeHtml(h.ageLegal.note)}">${escapeHtml(formatAgeLegalBadge(h.ageLegal))}</span>` : "";
   const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
@@ -135,7 +149,7 @@ export function renderCardHtml(item, state) {
     </article>`;
 }
 
-export function renderListHtml(items, state) {
+export function renderListHtml(items, state, showStartup = false) {
   const showMatch = Boolean(state.quiz);
   const rows = items.map(({ hobby: h, quizMatch }) => {
     const isStarred = state.shortlisted.includes(h.id);
@@ -169,6 +183,11 @@ export function renderListHtml(items, state) {
       ...statusChips,
     ];
 
+    const startup = showStartup ? startupCostParts(h) : null;
+    const costCell = startup
+      ? `<div class="list-cost-line tabular">${escapeHtml(startup.start)}</div>${startup.fee ? `<div class="list-cost-line tabular">${escapeHtml(startup.fee)}</div>` : ""}`
+      : h.cost === "free" ? '<span class="list-cost-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost);
+
     const rowClasses = ["hobby-list-row"];
     if (isStarred) rowClasses.push("shortlisted");
     if (isActive) rowClasses.push("is-active-stack");
@@ -188,7 +207,7 @@ export function renderListHtml(items, state) {
           <span class="card-domain"><span class="domain-dot" style="background:${domainColor(h.domain)}"></span>${escapeHtml(domShort)}</span>
         </div>
         <div class="list-col-cost">
-          ${h.cost === "free" ? '<span class="list-cost-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost)}
+          ${costCell}
         </div>
         <div class="list-col-setting">
           ${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}
@@ -220,7 +239,7 @@ export function renderListHtml(items, state) {
     </div>`;
 }
 
-export function renderCatalog(gridEl, emptyEl, items, state, _allHobbies = [], limit = null, moreEl = null) {
+export function renderCatalog(gridEl, emptyEl, items, state, _allHobbies = [], limit = null, moreEl = null, showStartup = false) {
   if (items.length === 0) {
     gridEl.innerHTML = "";
     gridEl.className = "hobby-grid";
@@ -232,10 +251,10 @@ export function renderCatalog(gridEl, emptyEl, items, state, _allHobbies = [], l
   const visibleItems = Number.isFinite(limit) && limit > 0 ? items.slice(0, limit) : items;
   if (state.viewLayout === "list") {
     gridEl.className = "";
-    gridEl.innerHTML = renderListHtml(visibleItems, state);
+    gridEl.innerHTML = renderListHtml(visibleItems, state, showStartup);
   } else {
     gridEl.className = "hobby-grid";
-    gridEl.innerHTML = visibleItems.map((it) => renderCardHtml(it, state)).join("");
+    gridEl.innerHTML = visibleItems.map((it) => renderCardHtml(it, state, showStartup)).join("");
   }
   if (moreEl) {
     const remaining = items.length - visibleItems.length;

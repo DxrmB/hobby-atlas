@@ -14,6 +14,7 @@ import {
 import { ICONS, getHobbyIconName, renderIcon, renderHobbyIconTile } from "../js/icons.js";
 import {
   createDefaultState, createDefaultFilters, sanitizeState, UndoStack, isBackup, MAX_RECENT_PICKS,
+  sanitizeBudget, applyUrlToFilters, syncFiltersToUrl,
 } from "../js/state.js";
 import {
   scoreHobbyForQuiz, computeSimilarityMap, computeAffinityMap, filterAndSortHobbies,
@@ -1651,6 +1652,58 @@ test("B5 weather and needsCar: outdoor/hybrid coverage, filtering, pills, drawer
   const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   const cacheMatch = swSrc.match(/CACHE_NAME\s*=\s*"hobby-atlas-v(\d+)"/);
   assert.ok(cacheMatch && Number(cacheMatch[1]) >= 44, `expected sw.js cache >= v44, got ${cacheMatch?.[0]}`);
+});
+
+test("exact budget: filtering, fee option, URL sync, pills, cost labels, and stored values", () => {
+  const state = createDefaultState();
+  const run = (patch) => filterAndSortHobbies(hobbies, state, { ...createDefaultFilters(), ...patch }).map((it) => it.hobby);
+  assert.equal(run({ budget: "", noMonthly: false }).length, hobbies.length);
+  for (const budget of ["0", "25", "200"]) {
+    const res = run({ budget });
+    assert.equal(res.length, hobbies.filter((h) => h.costBreakdown.startupEurMin <= Number(budget)).length);
+  }
+  const noFees = run({ budget: "50", noMonthly: true });
+  assert.ok(noFees.length > 0 && noFees.every((h) => h.costBreakdown.startupEurMin <= 50 && h.costBreakdown.monthlyEurMin === 0));
+
+  for (const [raw, want] of [["50", "50"], [" 12.9 ", "12"], ["0", "0"], ["-5", ""], ["abc", ""], ["", ""], [null, ""], ["Infinity", ""]]) {
+    assert.equal(sanitizeBudget(raw), want, `sanitizeBudget(${raw})`);
+  }
+
+  const prevWindow = globalThis.window;
+  let url = "";
+  globalThis.window = {
+    location: { protocol: "http:", pathname: "/", search: "?budget=40&nofees=1" },
+    history: { state: null, replaceState: (_s, _t, next) => { url = next; } },
+  };
+  try {
+    const filters = applyUrlToFilters(createDefaultFilters());
+    assert.equal(filters.budget, "40");
+    assert.equal(filters.noMonthly, true);
+    syncFiltersToUrl(filters);
+    assert.equal(url, "/?budget=40&nofees=1");
+    syncFiltersToUrl(createDefaultFilters());
+    assert.equal(url, "/");
+    window.location.search = "?budget=junk";
+    assert.equal(applyUrlToFilters(createDefaultFilters()).budget, "");
+  } finally {
+    globalThis.window = prevWindow;
+  }
+
+  const pillBox = { innerHTML: "" };
+  renderActiveFilterPills(pillBox, { ...createDefaultFilters(), budget: "0", noMonthly: true }, hobbies);
+  assert.ok(pillBox.innerHTML.includes("Have €0 to start") && pillBox.innerHTML.includes('data-clear-filter="budget"'));
+  assert.ok(pillBox.innerHTML.includes('data-clear-filter="noMonthly"'));
+
+  const hobby = { ...hobbies[0], cost: "moderate", costBreakdown: { startupEurMin: 30, startupEurMax: 60, monthlyEurMin: 10, monthlyEurMax: 10 } };
+  for (const html of [renderCardHtml({ hobby }, state, true), renderListHtml([{ hobby }], state, true)]) {
+    assert.ok(html.includes("From €30 to start") && html.includes("€10/mo fee"));
+  }
+  for (const html of [renderCardHtml({ hobby }, state), renderListHtml([{ hobby }], state)]) {
+    assert.ok(!html.includes("to start") && !html.includes("/mo"));
+  }
+
+  const stored = sanitizeState({ savedPresets: [{ id: "a", label: "A", patch: { budget: 25, noMonthly: true } }, { id: "b", label: "B", patch: { budget: "-1", cost: "free" } }] });
+  assert.deepEqual(stored.savedPresets.map((p) => p.patch), [{ budget: "25", noMonthly: true }, { cost: "free" }]);
 });
 
 test("E interests fixes: unique hostnames, hub replacements, swaps, and casing", () => {
