@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 import { createDefaultState } from "../js/state.js";
-import { searchEverything, describeHomeSearch, readHomeAsk, renderHomeView } from "../js/views/home.js";
+import {
+  searchEverything, describeHomeSearch, readHomeAsk, renderHomeView, homeHobbyPool, chooseHomeIdeas,
+} from "../js/views/home.js";
 import { getUsefulItems } from "../js/views/useful.js";
 import { interestPickKind } from "../js/views/interests.js";
 
@@ -95,4 +97,17 @@ test("everyday words for money and mending find the right thing", () => {
   const free = look("something with no money").sections.find((s) => s.id === "hobbies");
   assert.ok(free.rows.length && free.rows.every((r) => byId.get(r.id).cost === "free"));
   assert.equal(look("fix my bike").sections[0].rows[0].id, "bicycle-maintenance");
+});
+
+test("with no time chosen, the idea fits an ordinary evening", () => {
+  const state = createDefaultState();
+  const pool = homeHobbyPool(hobbies, state, "any");
+  assert.ok(pool.every((h) => h.session === "flexible" || h.session === "short"));
+  // Over two months, nothing that needs a town, a club or people to organise comes up.
+  const ideas = Array.from({ length: 60 }, (_, i) => chooseHomeIdeas({
+    hobbies: funHobbies, usefulItems, interests, state, day: `2027-02-${i}`,
+  }).hobby.id);
+  for (const id of ["thrift-value-hunting", "volunteering", "hosting-dinner-parties", "book-clubs", "street-art-hunting"]) {
+    assert.ok(!ideas.includes(id), id);
+  }
 });

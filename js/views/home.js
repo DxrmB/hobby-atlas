@@ -79,7 +79,6 @@ const HOME_FRIENDLY_HOBBIES = new Set([
   "herb-windowsill-gardening", "cloud-spotting", "naked-eye-astronomy", "merlin-bird-id", "inaturalist",
   "entomology", "stone-skipping", "forest-bathing", "geocaching", "home-workouts", "podcast-listening",
   "music-digging-albums", "micro-fiction-drabbles", "decluttering-organising", "classic-card-games",
-  "book-clubs", "hosting-dinner-parties", "thrift-value-hunting", "street-art-hunting", "volunteering",
   "butterfly-watching",
 ]);
 const HOME_FRIENDLY_SKILLS = new Set([
@@ -89,7 +88,8 @@ const HOME_FRIENDLY_SKILLS = new Set([
 
 // What fits each amount of time, going by how long a go lasts and how long it takes to set up.
 const HOME_HOBBY_FITS = {
-  any: (h) => h.setup !== "heavy",
+  // Something for an ordinary evening; whole afternoons have their own button.
+  any: (h) => h.setup !== "heavy" && (h.session === "flexible" || h.session === "short"),
   short: (h) => h.session === "flexible" && h.setup === "quick",
   hour: (h) => (h.session === "flexible" || h.session === "short") && h.setup !== "heavy",
   long: (h) => h.session === "block" || h.session === "half-day",
