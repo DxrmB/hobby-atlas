@@ -103,6 +103,8 @@ function funHobbies() { return allHobbies().filter((h) => !usefulOnly.has(h.id))
 function getHobbyById(id) { return allHobbies().find((h) => h.id === id) || null; }
 function usefulItems() { return getUsefulItems(allHobbies(), usefulData); }
 function getUsefulItem(id) { return usefulItems().find((it) => it.id === id) || null; }
+// A saved thing is a hobby or a Useful skill; both live in the one saved list.
+function getSavedName(id) { return getHobbyById(id)?.name || getUsefulItem(id)?.name || id; }
 function syncUrl() {
   syncFiltersToUrl(filters, activeView, openHobbyId, openUsefulId, usefulArea, openInterestId, quizUi.shared ? quizUi.code : null, sharedIds || []);
 }
@@ -111,7 +113,7 @@ function usefulView() { return { areas: usefulData.areas, area: usefulArea, allS
 // Whether the hobby page holds anything of the user's own for this hobby.
 // The note is left out: the Useful page shows it too.
 function hasSavedData(id) {
-  return ["active", "shortlisted", "tried", "dismissed", "compare"].some((key) => (state[key] || []).includes(id))
+  return ["active", "tried", "dismissed", "compare"].some((key) => (state[key] || []).includes(id))
     || Boolean(state.ratings[id])
     || state.sessions.some((s) => s.hobbyId === id);
 }
@@ -178,8 +180,7 @@ function performUndo() {
 }
 
 function toggleListMember(listKey, hobbyId, labelAdd, labelRemove, addToast = null) {
-  const h = getHobbyById(hobbyId);
-  const name = h ? h.name : hobbyId;
+  const name = getSavedName(hobbyId);
   const exists = state[listKey].includes(hobbyId);
   mutateState(
     exists ? `${labelRemove} ${name}` : `${labelAdd} ${name}`,
@@ -193,7 +194,7 @@ function toggleListMember(listKey, hobbyId, labelAdd, labelRemove, addToast = nu
 
 // The toast says where a saved hobby went.
 function toggleSaved(hobbyId) {
-  const name = getHobbyById(hobbyId)?.name || hobbyId;
+  const name = getSavedName(hobbyId);
   const saved = state.shortlisted.includes(hobbyId);
   toggleListMember("shortlisted", hobbyId, "Saved", "Removed from saved:", saved ? null : `Saved "${name}" to My Bench`);
 }
@@ -1249,9 +1250,10 @@ function renderAll() {
   const elDis = document.getElementById("dismissed-count");
   const known = new Set(everything.map((h) => h.id));
   if (elBench) {
-    // Everything saved: hobbies, topics and links still to open. Nothing to count, no pill.
+    // Everything saved: hobbies, skills, topics and links still to open. Nothing to count, no pill.
     const interests = getInterestState(state);
-    const saved = new Set([...(state.active || []), ...state.shortlisted].filter((id) => known.has(id))).size
+    const skills = new Set((usefulData.entries || []).map((e) => e.id));
+    const saved = new Set([...(state.active || []), ...state.shortlisted].filter((id) => known.has(id) || skills.has(id))).size
       + savedTopicIds(state).length + interests.savedLinks.filter((l) => !l.done).length;
     elBench.textContent = String(saved);
     elBench.classList.toggle("hidden", !saved);
@@ -2104,6 +2106,11 @@ function wireEvents() {
       return;
     }
     const btn = e.target.closest("[data-drawer-action]");
+    // A skill page has the one button.
+    if (openUsefulId) {
+      if (btn?.dataset.drawerAction === "star") toggleSaved(openUsefulId);
+      return;
+    }
     if (!btn || !openHobbyId) return;
     // On phones the menu closes over this button, so hand focus to its toggle first.
     if (btn.closest("#drawer-footer-menu.open")) document.querySelector("[data-drawer-more-toggle]")?.focus({ preventScroll: true });

@@ -1,0 +1,82 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+import { createDefaultState, sanitizeState, isBackup, UndoStack } from "../js/state.js";
+import { getUsefulItems, setUsefulTick, renderUsefulDrawer } from "../js/views/useful.js";
+import { renderBenchView } from "../js/views/bench.js";
+import { getHomeCarryOn, homeSkillPool, renderHomeView } from "../js/views/home.js";
+
+const read = (file) => JSON.parse(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
+const hobbies = read("data/hobbies.json");
+const useful = read("data/useful.json");
+const usefulItems = getUsefulItems(hobbies, useful);
+const usefulOnly = new Set(useful.only);
+const skill = (id) => usefulItems.find((x) => x.id === id);
+// A skill of its own, one that is hidden from For fun, and one that is also a hobby.
+const ENTRY = useful.entries[0].id;
+const ONLY = useful.only[0];
+const BOTH = usefulItems.find((x) => x.hobby && !usefulOnly.has(x.id) && x.checklist.length).id;
+
+const bench = (state) => {
+  const box = { innerHTML: "" };
+  renderBenchView(box, hobbies, state, "all", null, null, usefulOnly, { usefulItems });
+  return box.innerHTML;
+};
+
+function drawer(item, state) {
+  const parts = {};
+  const before = globalThis.document;
+  globalThis.document = { getElementById: (id) => (parts[id] ||= { innerHTML: "" }) };
+  try {
+    renderUsefulDrawer(item, state);
+  } finally {
+    globalThis.document = before;
+  }
+  return parts["drawer-footer"].innerHTML;
+}
+
+test("a skill page has the same Save button as hobbies and topics", () => {
+  const state = createDefaultState();
+  for (const id of [ENTRY, ONLY, BOTH]) {
+    assert.match(drawer(skill(id), state), /data-drawer-action="star">☆ Save</, id);
+  }
+  state.shortlisted = [ENTRY];
+  assert.match(drawer(skill(ENTRY), state), /data-drawer-action="star">★ Saved</);
+});
+
+test("saved skills show on My Bench and in Home's Carry on", () => {
+  const state = createDefaultState();
+  state.shortlisted = [ENTRY, ONLY];
+  const out = bench(state);
+  assert.ok(!out.includes("Nothing saved yet"));
+  assert.match(out, /Saved skills \(2\)/);
+  assert.ok(!out.includes("Saved hobbies"), "a Useful-only skill is not listed as a hobby");
+  for (const id of [ENTRY, ONLY]) assert.ok(out.includes(`data-open-useful="${id}"`), id);
+
+  const carry = getHomeCarryOn({ hobbies, usefulItems, state });
+  assert.deepEqual(carry.hobbies.map((x) => x.hobby.id), [ENTRY, ONLY]);
+  const home = { innerHTML: "" };
+  renderHomeView(home, { state, hobbies, usefulItems });
+  assert.ok(home.innerHTML.includes("Carry on") && home.innerHTML.includes(`data-open-useful="${ENTRY}"`));
+  assert.ok(!homeSkillPool(usefulItems, state).some((x) => x.id === ENTRY), "not offered again as a new idea");
+
+  // A skill that is also a For fun hobby is one saved thing, under hobbies.
+  state.shortlisted = [BOTH];
+  assert.match(bench(state), /Saved hobbies \(1\)/);
+  assert.ok(!bench(state).includes("Saved skills"));
+});
+
+test("a saved skill keeps its progress through backup and undo", () => {
+  const state = createDefaultState();
+  state.shortlisted = [ENTRY];
+  setUsefulTick(state, ENTRY, skill(ENTRY).checklist[0].id, true);
+  const restored = sanitizeState(JSON.parse(JSON.stringify(state)));
+  assert.ok(isBackup(state));
+  assert.deepEqual(restored.shortlisted, [ENTRY]);
+  assert.match(bench(restored), new RegExp(`1 of ${skill(ENTRY).checklist.length}`));
+
+  const undo = new UndoStack();
+  undo.push("Saved", state);
+  assert.deepEqual(undo.pop().state.shortlisted, [ENTRY]);
+});

@@ -57,28 +57,42 @@ function renderActiveStackHtml(activeHobbies) {
     </section>`;
 }
 
-// Checklists from Useful that are started but not finished.
-function renderBenchSkillsHtml(started, state) {
-  if (!started.length) return "";
+// One Useful skill: the next step and how far along it is, once something is ticked.
+function renderBenchSkillRow(item, state) {
+  const { done, total } = getUsefulProgress(item, state);
+  const step = done ? getNextUsefulStep(item, state) : null;
+  const line = step ? `Next: ${step.text}` : item.tagline;
+  const count = !done ? "" : done === total ? "✓ Done" : `${done} of ${total}`;
   return `
-    <section class="bench-section">
-      <div class="hairline-group-head"><h2>Checklists you’ve started (${started.length})</h2></div>
-      <div class="hairline-list">${started.map((item) => {
-        const { done, total } = getUsefulProgress(item, state);
-        return `
         <div class="hairline-row bench-row" data-open-useful="${escapeHtml(item.id)}">
           <div class="hairline-main">
             <div class="hairline-title-line">
               ${renderHobbyIconTile(item.hobby || item, "icon-tile-xs")}
               <span class="hairline-title"><button type="button" class="card-primary-btn">${escapeHtml(item.name)}</button></span>
             </div>
-            <span class="hairline-sub">Next: ${escapeHtml(getNextUsefulStep(item, state)?.text || "")}</span>
+            <span class="hairline-sub">${escapeHtml(line)}</span>
           </div>
-          <div class="hairline-right">
-            <span class="hairline-meta tabular">${done} of ${total}</span>
-          </div>
+          ${count ? `<div class="hairline-right"><span class="hairline-meta tabular">${count}</span></div>` : ""}
         </div>`;
-      }).join("")}</div>
+}
+
+// Checklists from Useful that are started but not finished.
+function renderBenchSkillsHtml(started, state) {
+  if (!started.length) return "";
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head"><h2>Checklists you’ve started (${started.length})</h2></div>
+      <div class="hairline-list">${started.map((item) => renderBenchSkillRow(item, state)).join("")}</div>
+    </section>`;
+}
+
+// Skills saved from Useful that have no For fun hobby of their own.
+function renderBenchSavedSkillsHtml(skills, state) {
+  if (!skills.length) return "";
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head"><h2>Saved skills (${skills.length})</h2></div>
+      <div class="hairline-list">${skills.map((item) => renderBenchSkillRow(item, state)).join("")}</div>
     </section>`;
 }
 
@@ -174,7 +188,7 @@ function renderBenchStartHtml(state) {
   return `
     <section class="bench-start" aria-labelledby="bench-start-title">
       <h2 id="bench-start-title">Nothing saved yet</h2>
-      <p>This is where the things you want to come back to are kept. Press ☆ on any hobby or topic to save it here.</p>
+      <p>This is where the things you want to come back to are kept. Press ☆ on any hobby, skill or topic to save it here.</p>
       <div class="bench-actions">
         <button type="button" class="btn btn-solid" data-bench-go="quiz">${state.quiz ? "See your quiz matches" : "Answer a few questions"}</button>
         <button type="button" class="btn" data-bench-go="explore">Browse hobbies</button>
@@ -223,6 +237,11 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const byId = new Map(allHobbies.map((h) => [h.id, h]));
   const active = (state.active || []).map((id) => byId.get(id)).filter(Boolean);
   const shortlisted = state.shortlisted.map((id) => byId.get(id)).filter(Boolean);
+  // A saved thing that lives only in Useful is listed as a skill, not as a hobby.
+  const skillById = new Map(usefulItems.map((item) => [item.id, item]));
+  const savedSkills = state.shortlisted.map((id) => skillById.get(id))
+    .filter((item) => item && (!item.hobby || noSuggest.has(item.id)));
+  const savedHobbies = shortlisted.filter((h) => !savedSkills.some((item) => item.id === h.id));
   const tried = state.tried.map((id) => byId.get(id)).filter(Boolean);
   const totalMinutes = state.sessions.reduce((sum, s) => sum + (Number(s.minutes) || 0), 0);
   const recs = getTopRecommendations(allHobbies, state, 6, interestsData, noSuggest);
@@ -231,7 +250,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const savedTopics = new Set(savedTopicIds(state));
   const topics = (interestsData?.interests || []).filter((it) => savedTopics.has(it.id));
   const rated = Object.keys(state.ratings || {}).some((id) => state.ratings[id] && byId.has(id));
-  const empty = !(active.length || shortlisted.length || tried.length || state.sessions.length
+  const empty = !(active.length || shortlisted.length || savedSkills.length || tried.length || state.sessions.length
     || started.length || queued.length || savedTopics.size || rated);
   const canShare = shortlisted.some((h) => !h.isCustom);
 
@@ -320,7 +339,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   // Numbers only earn their space once sessions are being logged.
   const stats = state.sessions.length ? [
     { v: active.length, k: "Doing", color: "var(--accent)" },
-    { v: shortlisted.length, k: "Saved", color: "var(--star)" },
+    { v: savedHobbies.length + savedSkills.length, k: "Saved", color: "var(--star)" },
     { v: tried.length, k: "Tried", color: "var(--ok)" },
     { v: state.sessions.length, k: "Times done" },
     { v: `${totalMinutes}m`, k: "Total time" },
@@ -334,11 +353,12 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const savedHtml = empty ? "" : [
     stats.length ? `<div class="stat-strip">${stats.map((stat) => `<div class="stat-strip-item"><span class="stat-strip-v"${stat.color ? ` style="color:${stat.color}"` : ""}>${stat.v}</span><span class="stat-strip-k">${stat.k}</span></div>`).join("")}</div>` : "",
     renderActiveStackHtml(active),
-    shortlisted.length ? section(
-      `Saved hobbies (${shortlisted.length})`,
-      renderRows(shortlisted),
+    savedHobbies.length ? section(
+      `Saved hobbies (${savedHobbies.length})`,
+      renderRows(savedHobbies),
       canShare ? `<button type="button" class="btn btn-sm bench-head-action" data-share-list>Share my list</button>` : "",
     ) : "",
+    renderBenchSavedSkillsHtml(savedSkills, state),
     renderBenchSkillsHtml(started, state),
     renderBenchQueueHtml(queued, interestsData),
     renderBenchTopicsHtml(topics),

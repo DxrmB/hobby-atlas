@@ -354,5 +354,10 @@ export function renderUsefulDrawer(item, state, hobbyLabel = "", { items = [], a
     </div>
     ${relatedHtml}`;
 
-  footerEl.innerHTML = "";
+  // The same Save as on hobby and topic pages: one list, shown on My Bench.
+  const saved = state.shortlisted.includes(item.id);
+  footerEl.innerHTML = `
+    <div class="drawer-footer-primary">
+      <button type="button" class="btn btn-sm ${saved ? "btn-primary" : ""}" data-drawer-action="star">${saved ? "★ Saved" : "☆ Save"}</button>
+    </div>`;
 }
