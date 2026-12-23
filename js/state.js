@@ -916,13 +916,14 @@ export function readUrlContext() {
       hobbyId: params.get("hobby") || null,
       usefulId: params.get("useful") || null,
       usefulArea: params.get("area") || "",
+      interestId: params.get("interest") || null,
     };
   } catch {
-    return { view: "explore", hobbyId: null, usefulId: null, usefulArea: "" };
+    return { view: "explore", hobbyId: null, usefulId: null, usefulArea: "", interestId: null };
   }
 }
 
-export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null, usefulArea = "") {
+export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null, usefulArea = "", openInterestId = null) {
   try {
     if (window.location.protocol === "file:") return;
     const params = new URLSearchParams();
@@ -930,6 +931,7 @@ export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = 
     if (openHobbyId) params.set("hobby", openHobbyId);
     if (openUsefulId) params.set("useful", openUsefulId);
     if (usefulArea && activeView === "useful") params.set("area", usefulArea);
+    if (openInterestId) params.set("interest", openInterestId);
     if (filters.query) params.set("q", filters.query);
     if (filters.domain !== "all") params.set("domain", filters.domain);
     if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);

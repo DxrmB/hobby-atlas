@@ -1,4 +1,4 @@
-import { escapeHtml, safeUrl, formatAgeLegalBadge } from "../utils.js";
+import { escapeHtml, safeUrl, formatAgeLegalBadge, renderSummaryHtml, renderShareButton } from "../utils.js";
 import { renderHobbyIconTile } from "../icons.js";
 import { MINI_QUIZZES } from "./quiz.js";
 
@@ -295,7 +295,10 @@ export function renderUsefulDrawer(item, state, hobbyLabel = "", { items = [], a
         <div class="card-domain">Useful${area ? ` · ${escapeHtml(area)}` : ""}</div>
         <h2 class="useful-title">${escapeHtml(item.name)}</h2>
         <p class="useful-tagline">${escapeHtml(item.tagline)}</p>
-        ${item.hobby && hobbyLabel ? `<div class="drawer-head-actions"><button type="button" class="btn btn-sm" data-open-hobby-page="${escapeHtml(item.id)}">${escapeHtml(hobbyLabel)}</button></div>` : ""}
+        <div class="drawer-head-actions">
+          ${item.hobby && hobbyLabel ? `<button type="button" class="btn btn-sm" data-open-hobby-page="${escapeHtml(item.id)}">${escapeHtml(hobbyLabel)}</button>` : ""}
+          ${renderShareButton("useful", item.id)}
+        </div>
       </div>
     </div>`;
 
@@ -337,7 +340,7 @@ export function renderUsefulDrawer(item, state, hobbyLabel = "", { items = [], a
   const note = state.notes && Object.hasOwn(state.notes, item.id) ? state.notes[item.id] : "";
 
   bodyEl.innerHTML = `
-    <p class="useful-summary">${escapeHtml(item.summary)}</p>
+    ${renderSummaryHtml(item.summary, "useful-summary")}
     ${ageLegalHtml}
     ${checklistHtml}
     ${guidesHtml ? `<div class="drawer-section"><h3>Guides</h3><ul class="useful-guides">${guidesHtml}</ul></div>` : ""}

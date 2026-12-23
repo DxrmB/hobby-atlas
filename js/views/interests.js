@@ -1,4 +1,4 @@
-import { escapeHtml, safeUrl, domainColor, SETUP_SHORT, LEARNING_CURVE_LABELS } from "../utils.js";
+import { escapeHtml, safeUrl, domainColor, SETUP_SHORT, LEARNING_CURVE_LABELS, renderShareButton } from "../utils.js";
 
 export const INTEREST_FORMAT_LABELS = {
   podcast: "Podcast",
@@ -742,7 +742,8 @@ export function renderInterestDrawer(interest, data, allHobbies, state, { openGr
       <span class="badge">${interest.cadence === "news-driven" ? "News-driven" : "Timeless"}</span>
     </div>
     <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.68rem;line-height:1.12;letter-spacing:-0.015em">${escapeHtml(interest.name)}</h2>
-    <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(interest.tagline)}</p>`;
+    <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(interest.tagline)}</p>
+    <div class="drawer-head-actions">${renderShareButton("interest", interest.id)}</div>`;
 
   const toneBadges = (interest.tones || []).map((t) => `<span class="badge">${escapeHtml(INTEREST_TONE_LABELS[t] || t)}</span>`).join("");
 

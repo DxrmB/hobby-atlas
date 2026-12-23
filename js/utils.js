@@ -45,7 +45,7 @@ export function domainOfSubdomain(sub) {
 export const DAILY_LIFE_LABEL = "Daily-life skill";
 export const DAILY_LIFE_BADGE = `<span class="badge badge-daily">${DAILY_LIFE_LABEL}</span>`;
 
-export const COST_LABELS = { free: "Free", low: "Low (<€30)", moderate: "Mod (€30–150)", high: "High (€150+)" };
+export const COST_LABELS = { free: "Free", low: "Under €30", moderate: "€30–150", high: "€150+" };
 export const COST_ORDER = { free: 0, low: 1, moderate: 2, high: 3 };
 export const SETUP_LABELS = { quick: "Quick (<10m)", prep: "Some prep (10–30m)", heavy: "Heavy setup (30m+)" };
 export const SETUP_SHORT = { quick: "Quick", prep: "Prep", heavy: "Heavy setup" };
@@ -67,8 +67,10 @@ export const SESSION_SHORT = {
 export const SESSION_ORDER = { flexible: 0, short: 1, block: 2, "half-day": 3, "full-day": 4 };
 export const LEARNING_CURVE_LABELS = { easy: "Easy", moderate: "Moderate", steep: "Steep" };
 export const LEARNING_CURVE_ORDER = { easy: 0, moderate: 1, steep: 2 };
-export const CEILING_LABELS = { casual: "Casual", deep: "Deep", infinite: "Infinite" };
-export const SETTING_LABELS = { "on-screen": "On-screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Hybrid" };
+export const CEILING_LABELS = { casual: "Simple to master", deep: "Lots to learn", infinite: "Endless to learn" };
+// The learning curve in words a newcomer would use.
+export const EASE_LABELS = { easy: "Easy to start", moderate: "Takes some practice", steep: "Hard at first" };
+export const SETTING_LABELS = { "on-screen": "On a screen", indoors: "Indoors", outdoors: "Outdoors", hybrid: "Indoors or out" };
 export const WEATHER_LABELS = { "all-weather": "All-weather", "fair-weather": "Fair-weather", seasonal: "Seasonal" };
 export const ACCESS_LABELS = { "no-car": "No car needed", car: "Car usually needed" };
 export function formatAgeLegalBadge(ageLegal) {
@@ -141,6 +143,66 @@ export function triggerToastUndo() {
   if (toast) toast.classList.add("hidden");
 }
 
+// A summary's own safety sentence, so it can be shown as a callout. Display only.
+const SAFETY_LABEL_RE = /(^|[.!?]['"’”)]?\s+)([^.!?:]{0,55}safety[^.!?:]{0,30}):\s*/i;
+// Words capitalised for emphasis read as shouting; real acronyms stay as they are.
+const SHOUTED_RE = /\b(NEVER|ALWAYS|AND|ALL|BEFORE|SPONTANEOUSLY|COMBUST|HIGH|CHEMICAL|CAUTION|INTO|NOT|NO|BATTERY)\b/g;
+
+export function splitSafety(summary) {
+  const full = String(summary || "");
+  const m = full.match(SAFETY_LABEL_RE);
+  if (!m) return { text: full, title: "", note: "" };
+  const label = m[2].trim();
+  const calm = full.slice(m.index + m[0].length).trim().replace(SHOUTED_RE, (word, _group, at, all) => (
+    /(^|[.!?]\s+)$/.test(all.slice(0, at)) ? word[0] + word.slice(1).toLowerCase() : word.toLowerCase()
+  ));
+  // "For meat jerky, food safety comes first: …" keeps what it is about.
+  const about = label.includes(",") ? `${label.slice(0, label.indexOf(","))}: ` : "";
+  const note = about ? about + calm : calm.charAt(0).toUpperCase() + calm.slice(1);
+  const title = /critical/i.test(label) ? "Important safety"
+    : /gear/i.test(label) ? "Safety gear"
+      : /legal/i.test(label) ? "Safety and the law"
+        : /ethic|etiquette|rules/i.test(label) ? "Safety and good manners"
+          : "Stay safe";
+  return { text: (full.slice(0, m.index) + m[1].trim()).trim(), title, note };
+}
+
+export function renderSummaryHtml(summary, className) {
+  const { text, title, note } = splitSafety(summary);
+  return (text ? `<p class="${escapeHtml(className)}">${escapeHtml(text)}</p>` : "")
+    + (note ? `<div class="safety-note" role="note"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(note)}</p></div>` : "");
+}
+
+export function renderShareButton(kind, id) {
+  return `<button type="button" class="btn btn-sm" data-share="${escapeHtml(kind)}" data-share-id="${escapeHtml(id)}">Share</button>`;
+}
+
+// The phone's share sheet where there is one, otherwise the clipboard.
+export async function shareLink({ title, text, url }, nav = globalThis.navigator, doc = globalThis.document) {
+  if (nav?.share) {
+    try {
+      await nav.share(url ? { title, text, url } : { title, text });
+      return "shared";
+    } catch (err) {
+      if (err?.name === "AbortError") return "cancelled";
+    }
+  }
+  const copy = url || `${title}: ${text}`;
+  try {
+    await nav.clipboard.writeText(copy);
+    return "copied";
+  } catch { /* no clipboard, e.g. plain http on a home network */ }
+  if (!doc?.execCommand) return "failed";
+  const box = doc.createElement("textarea");
+  box.value = copy;
+  box.setAttribute("readonly", "");
+  doc.body.appendChild(box);
+  box.select();
+  const ok = doc.execCommand("copy");
+  box.remove();
+  return ok ? "copied" : "failed";
+}
+
 export function downloadTextFile(filename, content, mime = "application/json") {
   const blob = new Blob([content], { type: mime });
   const a = document.createElement("a");
@@ -164,6 +226,7 @@ const FOCUS_ATTRS = [
   "data-int-queue-open", "data-int-queue-back", "data-int-queue-later",
   "data-open-useful", "data-open-hobby-page", "data-own-item", "data-quiz-show-results", "data-quiz-retake", "data-quiz-compare-top", "data-quiz-reset-feedback",
   "data-useful-area", "data-carry-tick", "data-useful-carry-more",
+  "data-share", "data-drop-filter", "data-try-search",
 ];
 // Extra attributes that tell apart controls sharing the attribute above.
 const FOCUS_QUALIFIERS = ["data-val", "data-int-id", "data-pick-url", "data-hobby-id", "data-nearby-target"];

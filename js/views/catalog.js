@@ -1,9 +1,9 @@
 import {
   DOMAIN_META, SUBDOMAINS, COST_LABELS, COST_ORDER, SETTING_LABELS,
-  SETUP_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_LABELS, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, CEILING_LABELS, DAILY_LIFE_LABEL, DAILY_LIFE_BADGE,
+  SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
+  CEILING_LABELS, EASE_LABELS, DAILY_LIFE_LABEL, DAILY_LIFE_BADGE,
   WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
-  escapeHtml, safeUrl, domainColor, formatShortDate,
+  escapeHtml, safeUrl, domainColor, formatShortDate, renderSummaryHtml, renderShareButton,
 } from "../utils.js";
 import { renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 import { isValidLocation, isShopLocation, buildMapLinks, formatDistance, formatRadius, NEARBY_RADII_KM } from "../location.js";
@@ -13,7 +13,7 @@ export const EXPLORE_PAGE_SIZE = 48;
 
 export function renderDomainStrip(container, _allHobbies, _state, activeDomain) {
   if (!container) return;
-  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all" aria-pressed="${activeDomain === "all"}">All domains</button>`;
+  const allChip = `<button class="chip ${activeDomain === "all" ? "active" : ""}" data-domain-chip="all" aria-pressed="${activeDomain === "all"}">Everything</button>`;
   const domChips = Object.entries(DOMAIN_META).map(([dom, meta]) => {
     return `<button class="chip chip-domain ${activeDomain === dom ? "active" : ""}" data-domain-chip="${escapeHtml(dom)}" aria-pressed="${activeDomain === dom}" style="--c:${meta.color}"><span class="domain-chip-icon" aria-hidden="true">${renderDomainIcon(dom)}</span><span>${escapeHtml(meta.short)}</span></button>`;
   }).join("");
@@ -32,8 +32,10 @@ export function renderSubdomainStrip(container, allHobbies, activeDomain, active
     + groups.map((name) => chip(name, name, inDomain.filter((h) => h.subdomain === name).length)).join("");
 }
 
-const COST_FILTER_LABELS = { free: "Free", "low-or-free": "< €30", "moderate-or-less": "< €150", low: "Low (<€30)", moderate: "Moderate", high: "High (€150+)" };
-const SOCIAL_FILTER_LABELS = { solo: "Solo-friendly", group: "Social / group" };
+const COST_FILTER_LABELS = { free: "Free", "low-or-free": "Under €30", "moderate-or-less": "Under €150", low: "€10–30", moderate: "€30–150", high: "€150+" };
+const SOCIAL_FILTER_LABELS = { solo: "Fine on your own", group: "With others" };
+const COMMITMENT_FILTER_LABELS = { zero: "Whenever", light: "Now and then", ongoing: "Regularly" };
+const PLACE_FILTER_LABELS = { anywhere: "Do anywhere", venue: "Needs a special place", "has-nearby": "Can search nearby" };
 const STATUS_FILTER_LABELS = {
   active: "Active Stack",
   shortlisted: "Shortlisted",
@@ -45,7 +47,8 @@ const STATUS_FILTER_LABELS = {
 const YIELD_FILTER_LABELS = { wear: "to wear", eat: "to eat or drink", display: "to display", give: "to give or sell", skill: "a skill" };
 const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export function renderActiveFilterPills(container, filters, allHobbies = []) {
+// Every filter that is narrowing the list, with the words shown on its chip.
+export function getFilterPills(filters, allHobbies = []) {
   const pills = [];
   if (filters.query) pills.push({ key: "query", label: `Search: "${filters.query}"` });
   if (filters.status && filters.status !== "remaining") pills.push({ key: "status", label: `Status: ${STATUS_FILTER_LABELS[filters.status] || capitalise(filters.status)}` });
@@ -59,29 +62,60 @@ export function renderActiveFilterPills(container, filters, allHobbies = []) {
   if (filters.cost !== "all") pills.push({ key: "cost", label: `Budget: ${COST_FILTER_LABELS[filters.cost] || filters.cost}` });
   if (filters.budget) pills.push({ key: "budget", label: `Have €${filters.budget} to start` });
   if (filters.noMonthly) pills.push({ key: "noMonthly", label: "No monthly fees" });
-  if (filters.location && filters.location !== "all") {
-    const locLabels = { anywhere: "Do anywhere", venue: "Needs a venue", "has-nearby": "Find Nearby ready" };
-    pills.push({ key: "location", label: locLabels[filters.location] || filters.location });
-  }
+  if (filters.location && filters.location !== "all") pills.push({ key: "location", label: PLACE_FILTER_LABELS[filters.location] || filters.location });
   if (filters.weather && filters.weather !== "all") pills.push({ key: "weather", label: `Weather: ${WEATHER_LABELS[filters.weather] || filters.weather}` });
   if (filters.access && filters.access !== "all") pills.push({ key: "access", label: ACCESS_LABELS[filters.access] || filters.access });
   if (filters.social !== "all") pills.push({ key: "social", label: SOCIAL_FILTER_LABELS[filters.social] || filters.social });
-  if (filters.commitment !== "all") pills.push({ key: "commitment", label: `Commitment: ${capitalise(filters.commitment)}` });
-  if (filters.energy !== "all") pills.push({ key: "energy", label: `Energy: ${capitalise(filters.energy)}` });
-  if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Mental load: ${capitalise(filters.mentalLoad)}` });
+  if (filters.commitment !== "all") pills.push({ key: "commitment", label: `How often: ${COMMITMENT_FILTER_LABELS[filters.commitment] || filters.commitment}` });
+  if (filters.energy !== "all") pills.push({ key: "energy", label: `Physical effort: ${capitalise(filters.energy)}` });
+  if (filters.mentalLoad !== "all") pills.push({ key: "mentalLoad", label: `Brain effort: ${capitalise(filters.mentalLoad)}` });
   if (filters.setup && filters.setup !== "all") pills.push({ key: "setup", label: `Setup: ${SETUP_SHORT[filters.setup] || filters.setup}` });
-  if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Session: ${SESSION_SHORT[filters.session] || filters.session}` });
-  if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: `Curve: ${LEARNING_CURVE_LABELS[filters.learningCurve] || filters.learningCurve}` });
-  if (filters.skillCeiling && filters.skillCeiling !== "all") pills.push({ key: "skillCeiling", label: `Ceiling: ${CEILING_LABELS[filters.skillCeiling] || filters.skillCeiling}` });
+  if (filters.session && filters.session !== "all") pills.push({ key: "session", label: `Time: ${SESSION_SHORT[filters.session] || filters.session}` });
+  if (filters.learningCurve && filters.learningCurve !== "all") pills.push({ key: "learningCurve", label: EASE_LABELS[filters.learningCurve] || filters.learningCurve });
+  if (filters.skillCeiling && filters.skillCeiling !== "all") pills.push({ key: "skillCeiling", label: CEILING_LABELS[filters.skillCeiling] || filters.skillCeiling });
   if (filters.tag) pills.push({ key: "tag", label: `#${filters.tag}` });
   if (filters.similarTo) {
     const src = allHobbies.find((h) => h.id === filters.similarTo);
     pills.push({ key: "similarTo", label: `Similar to: ${src ? src.name : filters.similarTo}` });
   }
+  return pills;
+}
 
-  container.innerHTML = pills.map(
+export function renderActiveFilterPills(container, filters, allHobbies = []) {
+  container.innerHTML = getFilterPills(filters, allHobbies).map(
     (p) => `<button class="chip active" data-clear-filter="${escapeHtml(p.key)}" title="Remove filter">${escapeHtml(p.label)} ✕</button>`
   ).join("");
+}
+
+const SEARCH_EXAMPLES = ["drawing", "baking", "guitar", "hiking", "chess", "gardening"];
+
+/**
+ * What to show instead of an empty grid: the filter to drop with one tap, hidden
+ * hobbies, matches elsewhere in the app, and a few searches to try.
+ * `drops` come from suggestFilterDrops(); `elsewhere` is `{ kind, id, name }`.
+ */
+export function renderEmptyState(el, { filters, allHobbies = [], drops = [], hidden = 0, elsewhere = [] }) {
+  const query = String(filters.query || "").trim();
+  const labels = new Map(getFilterPills(filters, allHobbies).map((p) => [p.key, p.label]));
+  const dropButton = (d, i) => {
+    const what = d.key === "query" ? "Clear the search" : `Remove “${labels.get(d.key) || d.key}”`;
+    return `<button type="button" class="btn ${i === 0 ? "btn-solid" : ""}" data-drop-filter="${escapeHtml(d.key)}">${escapeHtml(what)} <span class="tabular empty-count">${d.count} ${d.count === 1 ? "hobby" : "hobbies"}</span></button>`;
+  };
+  const onlySearch = labels.size === 1 && labels.has("query");
+  const title = onlySearch ? `Nothing found for “${query}”` : labels.size ? "Nothing matches all of that" : "Nothing to show";
+  const hint = drops.length
+    ? drops.length === 1 && drops[0].key === "query" ? "Try a different word, or start again." : "Remove one of these to see more:"
+    : labels.size ? "Try fewer filters, or a different word." : "You have dismissed every hobby.";
+  el.innerHTML = `
+    <h2 class="empty-title">${escapeHtml(title)}</h2>
+    <p>${escapeHtml(hint)}</p>
+    <div class="empty-actions">
+      ${drops.map(dropButton).join("")}
+      ${labels.size && !(onlySearch && drops.length) ? `<button type="button" class="btn btn-ghost" data-drop-filter="all">Clear everything</button>` : ""}
+      ${hidden ? `<button type="button" class="btn" data-drop-filter="dismissed">Show ${hidden} you dismissed</button>` : ""}
+    </div>
+    ${elsewhere.length ? `<div class="empty-more"><p>Found elsewhere in Otium:</p><div class="empty-actions">${elsewhere.map((x) => `<button type="button" class="chip" data-open-${x.kind === "interest" ? "interest" : "useful"}="${escapeHtml(x.id)}">${escapeHtml(x.name)} <span class="chip-count">${x.kind === "interest" ? "Curious" : "Useful"}</span></button>`).join("")}</div></div>` : ""}
+    ${query ? `<div class="empty-more"><p>Or try:</p><div class="empty-actions">${SEARCH_EXAMPLES.map((w) => `<button type="button" class="chip" data-try-search="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}</div></div>` : ""}`;
 }
 
 // Shown in place of the cost tier while a budget is entered.
@@ -116,7 +150,7 @@ export function renderCardHtml(item, state, showStartup = false) {
   const costBadge = startup
     ? `<span class="badge tabular">${escapeHtml(startup.start)}</span>${startup.fee ? `<span class="badge tabular">${escapeHtml(startup.fee)}</span>` : ""}`
     : h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
-  const venueBadge = h.location?.required ? `<span class="badge badge-venue" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>` : "";
+  const venueBadge = h.location?.required ? `<span class="badge badge-venue" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Needs a venue</span>` : "";
   const legalBadge = h.ageLegal ? `<span class="badge badge-legal" title="${escapeHtml(h.ageLegal.note)}">${escapeHtml(formatAgeLegalBadge(h.ageLegal))}</span>` : "";
   const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
 
@@ -149,11 +183,9 @@ export function renderCardHtml(item, state, showStartup = false) {
             ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
             ${costBadge}
             <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
+            ${EASE_LABELS[h.learningCurve] ? `<span class="badge">${EASE_LABELS[h.learningCurve]}</span>` : ""}
             ${venueBadge}
             ${legalBadge}
-            ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
-            ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
-            ${h.learningCurve && h.skillCeiling ? `<span class="badge badge-curve" title="Learning curve → Skill ceiling">Curve: ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} → Ceiling: ${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</span>` : ""}
             ${rating ? `<span class="badge" style="color:var(--star)">★ ${rating}/5</span>` : ""}
           </div>
         </div>
@@ -171,15 +203,11 @@ export function renderListHtml(items, state, showStartup = false) {
     const rating = state.ratings[h.id] || 0;
     const domShort = DOMAIN_META[h.domain]?.short || h.domain;
 
-    const curveLabel = LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve || "Easy";
-    const ceilLabel = CEILING_LABELS[h.skillCeiling] || h.skillCeiling || "Deep";
     const effortNotes = [];
     if (h.setup === "prep" || h.setup === "heavy") effortNotes.push(SETUP_SHORT[h.setup] || h.setup);
     if (h.session && h.session !== "flexible") effortNotes.push(SESSION_SHORT[h.session] || h.session);
     if (h.mentalLoad === "high") effortNotes.push("High focus");
     if (h.energy && h.energy !== "low") effortNotes.push("Physical");
-    if (h.commitment === "light") effortNotes.push("Routine");
-    else if (h.commitment === "ongoing") effortNotes.push("Ongoing");
 
     const statusChips = [];
     if (isActive) statusChips.push(`<span class="list-tag is-active">Active</span>`);
@@ -225,7 +253,7 @@ export function renderListHtml(items, state, showStartup = false) {
           ${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}
         </div>
         <div class="list-col-effort">
-          <div class="list-effort-main" title="Learning curve → Skill ceiling">Curve: ${escapeHtml(curveLabel)} → Ceiling: ${escapeHtml(ceilLabel)}</div>
+          <div class="list-effort-main">${EASE_LABELS[h.learningCurve] || EASE_LABELS.easy}</div>
           ${secondaryParts.length ? `<div class="list-effort-tags">${secondaryParts.join("")}</div>` : ""}
         </div>
         <div class="list-col-actions card-actions">
@@ -241,10 +269,10 @@ export function renderListHtml(items, state, showStartup = false) {
     <div class="hobby-list" role="region" aria-label="Hobbies list">
       <div class="hobby-list-head" aria-hidden="true">
         <div>Hobby</div>
-        <div>Domain</div>
+        <div>Kind</div>
         <div>Cost</div>
-        <div>Setting</div>
-        <div>Effort &amp; Time</div>
+        <div>Where</div>
+        <div>Effort and time</div>
         <div style="text-align:right">Actions</div>
       </div>
       ${rows}
@@ -323,6 +351,12 @@ export function renderNearbyResultsHtml(nearbyState, prefs = {}) {
   return "";
 }
 
+// Panel wording: whole phrases instead of the short codes used in filters.
+const SESSION_PLAIN = { flexible: "Stop any time", short: "30–60 minutes", block: "1–3 hours", "half-day": "Half a day", "full-day": "A whole day" };
+const SETUP_PLAIN = { quick: "Ready in minutes", prep: "10–30 min to set up", heavy: "30+ min to set up" };
+const COMPANY_PLAIN = { solo: "Fine on your own", group: "Done with others", either: "Alone or with others" };
+const HOW_OFTEN_PLAIN = { zero: "Whenever you like", light: "Now and then", ongoing: "Little and often" };
+
 const RESOURCE_LEVELS = [["start", "Start here"], ["further", "Go further"], ["advanced", "Advanced"], ["tool", "Tools & sites"]];
 
 export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null, interestsData = null, pairsData = null, { discoverable = true, checklist = null } = {}) {
@@ -353,8 +387,9 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
         <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:1.52rem;letter-spacing:-0.015em;line-height:1.15">${escapeHtml(hobby.name)}</h2>
         <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.88rem">${escapeHtml(hobby.tagline)}</p>
         <div class="drawer-head-actions">
-          ${discoverable ? `<button type="button" class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">Find Similar</button>` : ""}
+          ${discoverable ? `<button type="button" class="btn btn-sm" data-find-similar="${escapeHtml(hobby.id)}">More like this</button>` : ""}
           ${checklist ? `<button type="button" class="btn btn-sm" data-open-useful="${escapeHtml(hobby.id)}">Useful checklist <span class="tabular">${checklist.done}/${checklist.total}</span></button>` : ""}
+          ${renderShareButton("hobby", hobby.id)}
         </div>
       </div>
     </div>`;
@@ -458,7 +493,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
 
   const momentum = getHobbyMomentum(hobby);
   const goingHtml = `<div class="drawer-section">
-      <h3>Getting Going</h3>
+      <h3>After your first go</h3>
       <h4 class="drawer-subhead">Typical week</h4>
       <p class="drawer-text">${escapeHtml(momentum.typicalWeek)}</p>
       <h4 class="drawer-subhead">First milestone</h4>
@@ -467,12 +502,14 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
       <ul class="drawer-list">${momentum.nextSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
     </div>`;
 
-  const quickPeekSteps = hobby.firstTenMinutes || [];
-  const quickPeekHtml = quickPeekSteps.length
-    ? `<details class="drawer-peek">
-        <summary>Quick start peek (${quickPeekSteps.length} steps)</summary>
-        <ol class="drawer-peek-list">${quickPeekSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
-      </details>`
+  const firstSteps = hobby.firstTenMinutes || [];
+  const beginnerGuide = resources.find((r) => r.level === "start" && safeUrl(r.url));
+  const startHtml = firstSteps.length
+    ? `<div class="drawer-section start-card">
+        <h3>Your first 10 minutes</h3>
+        <ol class="start-steps">${firstSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+        ${beginnerGuide ? `<a class="start-guide" href="${escapeHtml(safeUrl(beginnerGuide.url))}" target="_blank" rel="noopener noreferrer">Beginner guide: ${escapeHtml(beginnerGuide.label)} ↗</a>` : ""}
+      </div>`
     : "";
 
   const hobbyById = new Map(allHobbies.map((h) => [h.id, h]));
@@ -517,31 +554,40 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
   const ageLegalHtml = hobby.ageLegal
     ? `<div class="age-legal-note"><span class="badge badge-legal">${escapeHtml(formatAgeLegalBadge(hobby.ageLegal))}</span><p>${escapeHtml(hobby.ageLegal.note)}</p></div>`
     : "";
-  const weatherAccessBoxes = [
-    hobby.weather ? `<div class="spec-box"><div class="spec-k">Weather</div><div class="spec-v">${escapeHtml(WEATHER_LABELS[hobby.weather] || hobby.weather)}</div></div>` : "",
-    typeof hobby.needsCar === "boolean" ? `<div class="spec-box"><div class="spec-k">Getting there</div><div class="spec-v">${escapeHtml(hobby.needsCar ? ACCESS_LABELS.car : ACCESS_LABELS["no-car"])}</div></div>` : "",
-  ].join("");
+  // The four things a newcomer asks first, then the rest behind "More details".
+  const specBox = ([label, value, extra]) => `<div class="spec-box"><div class="spec-k">${label}</div><div class="spec-v">${escapeHtml(value)}</div>${extra ? `<div class="spec-sub">${escapeHtml(extra)}</div>` : ""}</div>`;
+  const whereExtra = hobby.location?.required ? "Needs a venue" : hobby.needsCar ? "Needs a car" : "";
+  const facts = [
+    ["To start", costInfo.startup, /^€0\b/.test(costInfo.monthly) ? `${costInfo.monthly} a month` : `then ${costInfo.monthly} a month`],
+    ["Where", SETTING_LABELS[hobby.setting] || hobby.setting, whereExtra],
+    ["Each go", SESSION_PLAIN[hobby.session] || SESSION_PLAIN.flexible, SETUP_PLAIN[hobby.setup] || SETUP_PLAIN.quick],
+    ["At first", EASE_LABELS[hobby.learningCurve] || EASE_LABELS.easy, CEILING_LABELS[hobby.skillCeiling] || ""],
+  ];
+  const moreFacts = [
+    ["Company", COMPANY_PLAIN[hobby.social]],
+    ["How often", HOW_OFTEN_PLAIN[hobby.commitment]],
+    ["Weather", hobby.weather ? WEATHER_LABELS[hobby.weather] || hobby.weather : ""],
+    ["Getting there", typeof hobby.needsCar === "boolean" ? ACCESS_LABELS[hobby.needsCar ? "car" : "no-car"] : ""],
+  ].filter(([, value]) => value);
+  const factsHtml = `<div class="drawer-facts">
+      <div class="quick-facts">${facts.map(specBox).join("")}</div>
+      ${costInfo.note ? `<p class="drawer-text money-note"><strong>Money tip:</strong> ${escapeHtml(costInfo.note)}</p>` : ""}
+      ${moreFacts.length ? `<details class="more-facts"><summary>More details</summary><div class="spec-grid">${moreFacts.map(specBox).join("")}</div></details>` : ""}
+    </div>`;
+  const venueFirst = Boolean(hobby.location?.required);
 
   bodyEl.innerHTML = `
-    <p style="margin:0;color:var(--text-secondary);font-size:0.9rem">${escapeHtml(hobby.summary)}</p>
+    ${renderSummaryHtml(hobby.summary, "drawer-summary")}
     ${ageLegalHtml}
-    <div class="spec-grid">
-      <div class="spec-box"><div class="spec-k">Cost to start</div><div class="spec-v">${escapeHtml(costInfo.startup)}</div></div>
-      <div class="spec-box"><div class="spec-k">Setting</div><div class="spec-v">${escapeHtml(SETTING_LABELS[hobby.setting] || hobby.setting)}</div></div>
-      <div class="spec-box"><div class="spec-k">Setup</div><div class="spec-v">${escapeHtml(SETUP_LABELS[hobby.setup] || hobby.setup || "Quick (<10m)")}</div></div>
-      <div class="spec-box"><div class="spec-k">Session</div><div class="spec-v">${escapeHtml(SESSION_LABELS[hobby.session] || hobby.session || "Flexible")}</div></div>
-      <div class="spec-box"><div class="spec-k">Learning Curve</div><div class="spec-v">${escapeHtml(LEARNING_CURVE_LABELS[hobby.learningCurve] || hobby.learningCurve || "Easy")}</div></div>
-      <div class="spec-box"><div class="spec-k">Skill Ceiling</div><div class="spec-v">${escapeHtml(CEILING_LABELS[hobby.skillCeiling] || hobby.skillCeiling)}</div></div>
-      ${weatherAccessBoxes}
-    </div>
-    <p class="drawer-text"><strong>Monthly:</strong> ${escapeHtml(costInfo.monthly)}${costInfo.note ? ` · ${escapeHtml(costInfo.note)}` : ""}</p>
-    ${nearbyHtml}
-    ${resourceGroups ? `<div class="drawer-section"><h3>Guides &amp; Links</h3>${resourceGroups}</div>` : ""}
-    ${gearHtml ? `<div class="drawer-section"><h3>Gear</h3>${gearHtml}</div>` : ""}
-    ${quickPeekHtml}
+    ${factsHtml}
+    ${startHtml}
+    ${venueFirst ? nearbyHtml : ""}
+    ${resourceGroups ? `<div class="drawer-section"><h3>Guides and links</h3>${resourceGroups}</div>` : ""}
+    ${gearHtml ? `<div class="drawer-section"><h3>What you need</h3>${gearHtml}</div>` : ""}
+    ${venueFirst ? "" : nearbyHtml}
     ${goingHtml}
     <div class="drawer-section">
-      <h3>Rating &amp; Notes</h3>
+      <h3>Your rating and notes</h3>
       <div class="rating-row" role="group" aria-label="Your rating">${starsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
       <textarea id="drawer-note-input" aria-label="Personal note" rows="3" placeholder="Write a quick personal note (thoughts, local spots, links, observations)...">${escapeHtml(note)}</textarea>
     </div>
@@ -610,19 +656,19 @@ export function renderCompareModalBody(container, hobbies, state) {
           })}
           ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
           ${row("Venue", (h) => `<td>${h.location ? (h.location.kind === "shop" ? `Supplies (${escapeHtml(h.location.venue)})` : h.location.required ? `Required (${escapeHtml(h.location.venue)})` : `Optional (${escapeHtml(h.location.venue)})`) : "Anywhere"}</td>`)}
-          ${row("Setup", (h) => {
+          ${row("Getting set up", (h) => {
             const best = (SETUP_ORDER[h.setup] ?? 9) === minSetup && hobbies.length > 1;
-            return `<td class="${best ? "compare-best" : ""}">${escapeHtml(SETUP_LABELS[h.setup] || h.setup || "Quick (<10m)")}</td>`;
+            return `<td class="${best ? "compare-best" : ""}">${escapeHtml(SETUP_PLAIN[h.setup] || SETUP_PLAIN.quick)}</td>`;
           })}
-          ${row("Session", (h) => `<td>${escapeHtml(SESSION_LABELS[h.session] || h.session || "Flexible (drop-in)")}</td>`)}
-          ${row("Learning Curve", (h) => `<td>${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve || "Easy")}</td>`)}
-          ${row("Setting", (h) => `<td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>`)}
-          ${row("Commitment", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.commitment)}</td>`)}
-          ${row("Physical Energy", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.energy)}</td>`)}
-          ${row("Mental Load", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.mentalLoad)}</td>`)}
-          ${row("Social Mode", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.social)}</td>`)}
-          ${row("Skill Ceiling", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.skillCeiling)}</td>`)}
-          ${row("Gear", (h) => `<td>${escapeHtml(getHobbyGearTiers(h).starter.join(", "))}</td>`)}
+          ${row("Each go", (h) => `<td>${escapeHtml(SESSION_PLAIN[h.session] || SESSION_PLAIN.flexible)}</td>`)}
+          ${row("At first", (h) => `<td>${escapeHtml(EASE_LABELS[h.learningCurve] || EASE_LABELS.easy)}</td>`)}
+          ${row("Where", (h) => `<td>${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</td>`)}
+          ${row("How often", (h) => `<td>${escapeHtml(HOW_OFTEN_PLAIN[h.commitment] || h.commitment)}</td>`)}
+          ${row("Physical effort", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.energy)}</td>`)}
+          ${row("Brain effort", (h) => `<td style="text-transform:capitalize">${escapeHtml(h.mentalLoad)}</td>`)}
+          ${row("Company", (h) => `<td>${escapeHtml(COMPANY_PLAIN[h.social] || h.social)}</td>`)}
+          ${row("How much to learn", (h) => `<td>${escapeHtml(CEILING_LABELS[h.skillCeiling] || h.skillCeiling)}</td>`)}
+          ${row("What you need", (h) => `<td>${escapeHtml(getHobbyGearTiers(h).starter.join(", "))}</td>`)}
           ${row("Actions", (h) => `
             <td>
               <div class="pill-group">

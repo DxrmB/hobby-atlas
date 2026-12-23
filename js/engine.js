@@ -696,7 +696,11 @@ function termMatchesWordStart(term, words, rawTokens = []) {
   return words.some((w) => w.startsWith(term)) || rawTokens.some((tok) => tok.startsWith(term));
 }
 
+const searchFieldsCache = new WeakMap();
+
 function extractHobbySearchFields(hobby) {
+  const cached = hobby && searchFieldsCache.get(hobby);
+  if (cached) return cached;
   const nameRaw = String(hobby?.name || "").toLowerCase();
   const nameWords = splitSearchWords(nameRaw);
   const nameTokens = nameRaw.split(/\s+/).filter(Boolean);
@@ -711,44 +715,252 @@ function extractHobbySearchFields(hobby) {
     .toLowerCase();
   const otherWords = splitSearchWords(otherText);
   const otherTokens = otherText.split(/\s+/).filter(Boolean);
-  return { nameRaw, nameWords, nameTokens, tagWords, taglineWords, otherWords, otherTokens };
+  const fields = { nameRaw, nameWords, nameTokens, tagWords, taglineWords, otherWords, otherTokens };
+  if (hobby && typeof hobby === "object") searchFieldsCache.set(hobby, fields);
+  return fields;
 }
 
-// Everyday words for things the catalog names differently.
+// Everyday words for things the catalog names differently. Each entry is another
+// way to match (whole words only), never a replacement for what was typed.
 const SEARCH_SYNONYMS = {
-  bike: "cycling", biking: "cycling", gym: "strength", lifting: "strength", weights: "strength",
-  weightlifting: "strength", jog: "running", jogging: "running",
+  bike: ["cycling"], biking: ["cycling"], bicycle: ["cycling"],
+  gym: ["strength"], lifting: ["strength"], weights: ["strength"], weightlifting: ["strength"],
+  exercise: ["fitness", "strength"], workout: ["fitness", "strength", "calisthenics"], keepfit: ["fitness"],
+  jog: ["running"], jogging: ["running"],
+  bake: ["baking"], baking: ["bake"], cakes: ["cake"],
+  cook: ["cooking"], food: ["cooking"],
+  dance: ["dancing"], dancing: ["dance"],
+  sing: ["singing", "choir"], singing: ["choir"],
+  dnd: ["tabletop role playing"], dungeons: ["tabletop role playing"], rpg: ["tabletop role playing", "larp"],
+  warhammer: ["wargaming", "miniature painting"],
+  minecraft: ["video games"], gaming: ["video games"], gamer: ["video games"], fortnite: ["video games"],
+  videogames: ["video games"], videogame: ["video games"], boardgames: ["board games"], boardgame: ["board games"],
+  movie: ["film", "filmmaking", "cinema"], movies: ["film", "filmmaking", "movie", "cinema"],
+  cinema: ["film", "movie"], films: ["film"],
+  star: ["astronomy", "stargazing", "astrophotography"], stars: ["astronomy", "stargazing", "astrophotography"],
+  space: ["astronomy"], stargazing: ["astronomy"],
+  soccer: ["football"],
+  computer: ["coding", "computing"], computers: ["coding", "computing"], programming: ["coding"], code: ["coding"],
+  crafts: ["craft"], crafting: ["craft"],
+  hike: ["hiking"], hill: ["hiking"], hillwalking: ["hiking"],
+  jewelry: ["jewellery"], jewellery: ["jewelry"],
+  maths: ["math"], math: ["maths"],
+  clothes: ["sewing", "dressmaking"], animals: ["wildlife", "pet"], animal: ["wildlife", "pet"],
+  pets: ["pet", "dog training", "cat training", "fishkeeping"],
+  lego: ["brick"], language: ["languages"], languages: ["language"],
+  sketch: ["drawing"], sketching: ["drawing"], doodle: ["drawing"], doodling: ["drawing"],
+  robot: ["robotics"], robots: ["robotics"],
+  gardening: ["garden"], plants: ["houseplants", "gardening"],
 };
 
-// The better of the typed words and their synonyms; a synonym hit ranks just below a direct one.
-export function searchRelevance(hobby, q, terms) {
-  const direct = matchRelevance(hobby, q, terms);
-  const words = (Array.isArray(terms) ? terms : []).map((t) => String(t || "").toLowerCase());
-  if (!words.some((t) => Object.hasOwn(SEARCH_SYNONYMS, t))) return direct;
-  const swapped = words.map((t) => (Object.hasOwn(SEARCH_SYNONYMS, t) ? SEARCH_SYNONYMS[t] : t));
-  return Math.max(direct, matchRelevance(hobby, swapped.join(" "), swapped) - 0.5);
+// Words that say nothing about which hobby is wanted: "learn to sew" means "sew".
+const SEARCH_FILLER = new Set([
+  "a", "an", "the", "to", "of", "for", "my", "and", "some", "something", "stuff", "i", "want", "how",
+  "learn", "learning", "start", "get", "into", "try", "do", "doing", "go", "going", "play", "playing",
+  "make", "making", "lessons", "class", "classes", "club", "kit", "kits", "set", "sets", "hobby", "hobbies",
+]);
+
+// Whole searches that describe a wish rather than a name.
+const SEARCH_WISHES = {
+  free: (h) => h.cost === "free",
+  cheap: (h) => h.cost === "free" || h.cost === "low",
+  "at home": (h) => !h.location?.required && h.setting !== "outdoors",
+  indoors: (h) => h.setting === "indoors",
+  outdoors: (h) => h.setting === "outdoors",
+  outside: (h) => h.setting === "outdoors",
+  "with friends": (h) => h.social === "group",
+  friends: (h) => h.social === "group",
+  alone: (h) => h.social === "solo",
+  solo: (h) => h.social === "solo",
+  relax: (h) => h.energy === "low" && h.mentalLoad === "low",
+  relaxing: (h) => h.energy === "low" && h.mentalLoad === "low",
+  calm: (h) => h.energy === "low" && h.mentalLoad === "low",
+  chill: (h) => h.energy === "low" && h.mentalLoad === "low",
+  easy: (h) => h.learningCurve === "easy",
+  music: (h) => h.subdomain === "Music",
+  sport: (h) => h.domain === "Sport & Fitness",
+  sports: (h) => h.domain === "Sport & Fitness",
+  craft: (h) => h.domain === "Making, Fixing & Craft",
+  crafts: (h) => h.domain === "Making, Fixing & Craft",
+};
+
+// The word itself and its everyday endings: run/running, bake/baking, hobby/hobbies.
+function searchWordForms(word) {
+  const stems = [word];
+  if (word.length > 3 && word.endsWith("ies")) stems.push(`${word.slice(0, -3)}y`);
+  else if (word.length > 3 && word.endsWith("s") && !word.endsWith("ss")) stems.push(word.slice(0, -1));
+  const forms = new Set();
+  for (const s of stems) {
+    for (const form of [s, `${s}s`, `${s}es`, `${s}ing`, `${s}${s.slice(-1)}ing`]) forms.add(form);
+    if (s.endsWith("e")) forms.add(`${s.slice(0, -1)}ing`);
+  }
+  return forms;
 }
 
-// Word-start matching: name hits outrank tag hits, which outrank tagline and summary/domain/gear hits.
-function matchRelevance(hobby, q, terms) {
-  const norm = typeof q === "string" ? q.trim().toLowerCase() : "";
-  const cleanTerms = (Array.isArray(terms) ? terms : [])
-    .map((t) => String(t || "").toLowerCase().replace(/^#+/, ""))
-    .filter(Boolean);
-  if (!cleanTerms.length) return 0;
+// Each typed word becomes a slot: how it was typed, plus other words that count.
+function searchSlots(terms) {
+  return terms.map((term) => ({
+    term,
+    forms: searchWordForms(term),
+    alts: (Object.hasOwn(SEARCH_SYNONYMS, term) ? SEARCH_SYNONYMS[term] : [])
+      .map((alt) => alt.split(" ").map(searchWordForms)),
+  }));
+}
 
+const hasForm = (words, forms) => words.some((w) => forms.has(w));
+
+// Name hits outrank tag hits, which outrank tagline and summary/domain/gear hits.
+// `useAlts` lets synonyms fill a slot; a strict slot needs a whole word outside the name.
+function searchTier(f, q, slots, useAlts) {
+  if (q && f.nameRaw === q) return 6;
+  const fill = (slot, words, tokens, loose) => hasForm(words, slot.forms)
+    || (loose && termMatchesWordStart(slot.term, words, tokens))
+    || (useAlts && slot.alts.some((alt) => alt.every((forms) => hasForm(words, forms))));
+  if (slots.every((s) => fill(s, f.nameWords, f.nameTokens, true)) || (q && f.nameRaw.startsWith(q))) {
+    return slots.every((s) => hasForm(f.nameWords, s.forms) || (useAlts && s.alts.length)) ? 5 : 4.5;
+  }
+  const levels = [
+    [3, f.tagWords, f.tagWords],
+    [2, f.taglineWords, []],
+    [1, f.otherWords, f.otherTokens],
+  ];
+  const words = [...f.nameWords];
+  const tokens = [...f.nameTokens];
+  for (const [tier, more, moreTokens] of levels) {
+    words.push(...more);
+    tokens.push(...moreTokens);
+    if (slots.every((s) => fill(s, words, tokens, !s.strict))) return tier;
+  }
+  return 0;
+}
+
+// Direct matches first; a synonym hit ranks just below a direct one.
+function searchScoreSlots(hobby, q, slots) {
+  if (!slots.length) return 0;
   const f = extractHobbySearchFields(hobby);
-  if (norm && f.nameRaw === norm) return 6;
-  if (norm && f.nameRaw.startsWith(norm)) return 5;
-  if (cleanTerms.every((t) => termMatchesWordStart(t, f.nameWords, f.nameTokens))) return 4;
-  const nameAndTagWords = [...f.nameWords, ...f.tagWords];
-  const nameAndTagTokens = [...f.nameTokens, ...f.tagWords];
-  if (cleanTerms.every((t) => termMatchesWordStart(t, nameAndTagWords, nameAndTagTokens))) return 3;
-  const nameTagTaglineWords = [...nameAndTagWords, ...f.taglineWords];
-  if (cleanTerms.every((t) => termMatchesWordStart(t, nameTagTaglineWords, nameAndTagTokens))) return 2;
-  const allWords = [...nameTagTaglineWords, ...f.otherWords];
-  const allTokens = [...nameAndTagTokens, ...f.otherTokens];
-  return cleanTerms.every((t) => termMatchesWordStart(t, allWords, allTokens)) ? 1 : 0;
+  const direct = searchTier(f, q, slots, false);
+  if (!slots.some((s) => s.alts.length)) return direct;
+  return Math.max(direct, searchTier(f, q, slots, true) - 0.5);
+}
+
+function cleanSearchTerms(terms) {
+  return (Array.isArray(terms) ? terms : []).map((t) => String(t || "").toLowerCase().replace(/^#+/, "")).filter(Boolean);
+}
+
+export function searchRelevance(hobby, q, terms) {
+  const norm = typeof q === "string" ? q.trim().toLowerCase() : "";
+  return searchScoreSlots(hobby, norm, searchSlots(cleanSearchTerms(terms)));
+}
+
+// Letters changed, added, dropped or swapped between two words; stops past `max`.
+function typoDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2 = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      let d = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+      row.push(d);
+    }
+    if (Math.min(...row) > max) return max + 1;
+    prev2 = prev;
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+// Every word the catalog knows, weighted so names and tags win a tie.
+function searchVocabulary(hobbies) {
+  const vocab = new Map();
+  const add = (word, weight) => vocab.set(word, (vocab.get(word) || 0) + weight);
+  for (const word of Object.keys(SEARCH_SYNONYMS)) add(word, 50);
+  for (const h of hobbies) {
+    const f = extractHobbySearchFields(h);
+    for (const w of f.nameWords) add(w, 100);
+    for (const w of f.tagWords) add(w, 20);
+    for (const w of f.taglineWords) add(w, 2);
+    for (const w of f.otherWords) add(w, 1);
+  }
+  return vocab;
+}
+
+// A word the catalog has never heard of becomes the closest one it has.
+function fixTypo(term, vocab) {
+  if (term.length < 4 || /\d/.test(term) || SEARCH_FILLER.has(term) || Object.hasOwn(SEARCH_WISHES, term)) return term;
+  for (const word of vocab.keys()) if (word.startsWith(term)) return term;
+  const max = term.length < 7 ? 1 : 2;
+  let best = term;
+  let bestDistance = max + 1;
+  let bestWeight = 0;
+  for (const [word, weight] of vocab) {
+    const distance = typoDistance(term, word, max);
+    if (distance < bestDistance || (distance === bestDistance && weight > bestWeight)) {
+      best = word;
+      bestDistance = distance;
+      bestWeight = weight;
+    }
+  }
+  return bestDistance <= max ? best : term;
+}
+
+/**
+ * Everything one search needs: a scorer for each hobby, and `corrected` when a
+ * misspelt word was swapped for a known one.
+ */
+export function prepareSearch(hobbies, query) {
+  const typed = cleanSearchTerms(String(query || "").toLowerCase().replace(/\bd\s*(&|and|n)\s*d\b/g, "dnd").split(/\s+/));
+  if (!typed.length) return { terms: [], corrected: null, score: () => 0 };
+  const vocab = searchVocabulary(hobbies);
+  // "star gazing" and "bird watching" are also tried as one word.
+  const oneWord = typed.length === 2 && (vocab.has(typed.join("")) || Object.hasOwn(SEARCH_SYNONYMS, typed.join("")))
+    ? typed.join("")
+    : "";
+  const terms = oneWord ? typed : typed.map((t) => fixTypo(t, vocab));
+  const corrected = terms.some((t, i) => t !== typed[i]) ? terms.join(" ") : null;
+  const q = terms.join(" ");
+  const slots = searchSlots(terms);
+  // "sing" should not match "single" when real singing hobbies exist.
+  for (const slot of slots) {
+    if (slot.term.length <= 4) {
+      slot.strict = hobbies.some((h) => {
+        const f = extractHobbySearchFields(h);
+        return hasForm(f.nameWords, slot.forms) || hasForm(f.tagWords, slot.forms);
+      });
+    }
+  }
+  const core = terms.filter((t) => !SEARCH_FILLER.has(t));
+  const coreSlots = core.length && core.length < terms.length ? slots.filter((s) => !SEARCH_FILLER.has(s.term)) : null;
+  const wishKey = Object.hasOwn(SEARCH_WISHES, q) ? q : core.join(" ");
+  const wish = Object.hasOwn(SEARCH_WISHES, wishKey) ? SEARCH_WISHES[wishKey] : null;
+  const joined = oneWord ? searchSlots([oneWord]) : null;
+  const score = (h) => {
+    let best = searchScoreSlots(h, q, slots);
+    if (joined) best = Math.max(best, searchScoreSlots(h, oneWord, joined) - 0.25);
+    if (coreSlots) best = Math.max(best, searchScoreSlots(h, core.join(" "), coreSlots) - 0.25);
+    if (wish?.(h)) best = Math.max(best, 5.25);
+    return best;
+  };
+  return { terms, corrected, score };
+}
+
+/**
+ * For an empty result: which single filter (or the search) to drop to see
+ * something, most results first.
+ */
+export function suggestFilterDrops(allHobbies, state, filters, defaults, interestsData = null) {
+  return Object.keys(defaults)
+    .filter((key) => key !== "sort" && filters[key] !== defaults[key])
+    .map((key) => {
+      const next = { ...filters, [key]: defaults[key] };
+      if (key === "domain") next.subdomain = defaults.subdomain;
+      return { key, count: filterAndSortHobbies(allHobbies, state, next, interestsData).length };
+    })
+    .filter((option) => option.count > 0)
+    // Keep what the person typed where possible: clearing the search comes last.
+    .sort((a, b) => (a.key === "query") - (b.key === "query") || b.count - a.count)
+    .slice(0, 3);
 }
 
 // Deterministic tie-breaker for equal-rank hobbies (especially fresh Explore):
@@ -801,8 +1013,8 @@ export function spreadByDomain(sorted, scoreOf, domainOf) {
 }
 
 export function filterAndSortHobbies(allHobbies, state, filters, interestsData = null) {
-  const q = (filters.query || "").trim().toLowerCase();
-  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  const search = prepareSearch(allHobbies, filters.query);
+  const terms = search.terms;
   const affinity = computeAffinityMap(allHobbies, state, interestsData);
   const similarTarget = filters.similarTo ? allHobbies.find((h) => h.id === filters.similarTo) : null;
   const similarity = similarTarget ? computeSimilarityMap(similarTarget, allHobbies) : null;
@@ -867,8 +1079,8 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
 
     let searchScore = 0;
     if (terms.length > 0) {
-      searchScore = searchRelevance(h, q, terms);
-      if (searchScore === 0) continue;
+      searchScore = search.score(h);
+      if (searchScore <= 0) continue;
     }
 
     const simEntry = similarity ? (h.id === similarTarget.id ? { sim: 999, reason: "Source hobby" } : similarity.get(h.id)) : null;
@@ -904,7 +1116,8 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
     if (sort === "match" && state.quiz) return (b.quizMatch?.score || 0) - (a.quizMatch?.score || 0) || sa - sb || ta - tb;
     if (sort === "recommended") {
       if (terms.length > 0) {
-        const byRelevance = b.searchScore - a.searchScore;
+        // Among equally good matches, a newcomer wants the well-known, easy one.
+        const byRelevance = b.searchScore - a.searchScore || (hb.popularity || 0) - (ha.popularity || 0) || la - lb;
         if (byRelevance) return byRelevance;
       }
       const byRank = rank(b) - rank(a);
