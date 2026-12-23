@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 import { rankForQuiz, quizMisses, quizWhy, vibeFit } from "../js/quiz-rank.js";
-import { pruneQuiz } from "../js/views/quiz.js";
+import { pruneQuiz, rankUseful } from "../js/views/quiz.js";
+import { getUsefulItems } from "../js/views/useful.js";
 
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 const all = read("hobbies");
@@ -51,4 +52,16 @@ test("Moving around, gently, is walking, tai chi or bowls", () => {
   assert.ok(quizWhy(byId("lawn-bowls"), nora).includes("Gentle movement"));
   assert.deepEqual(quizMisses(byId("tai-chi"), { settings: ["indoors", "outdoors"] }), [], "a mix of the two is fine");
   assert.ok(quizMisses(byId("tai-chi"), { settings: ["outdoors"] }).length);
+});
+
+test("the Useful quiz never ends empty just because an area has nothing free", () => {
+  const items = getUsefulItems(all, useful);
+  for (const area of Object.keys(useful.areas)) {
+    assert.ok(rankUseful(items, useful.areas, {}, { areas: [area], cost: "free" }).length, area);
+  }
+});
+
+test("asking for company does not push out walking or trampolining", () => {
+  assert.ok(shown(run({ vibe: "any", settings: ["outdoors"], maxCost: "free", social: "group", session: "block" })).some((h) => h.id === "daily-walking"));
+  assert.ok(shown(run({ vibe: "active-body", maxCost: "low", social: "group", session: "short", intensity: "medium" })).some((h) => h.id === "trampolining"));
 });

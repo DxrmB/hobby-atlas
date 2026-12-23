@@ -346,14 +346,18 @@ export const USEFUL_RESULTS = 12;
 
 // Unfinished skills from the picked areas: started ones first, then one area at a
 // time in the order data/useful.json lists them (most basic first).
+const isFreeSkill = (item) => (item.hobby ? item.hobby.cost === "free" : !item.paid);
+
 export function rankUseful(items, areas, state, answers = {}) {
   const byId = new Map(items.map((item) => [item.id, item]));
   const names = answers.areas?.length ? answers.areas : Object.keys(areas || {});
   const ticks = (item) => (state?.usefulDone?.[item.id] || []).length;
   const fits = (item) => item
-    && (answers.cost !== "free" || (item.hobby ? item.hobby.cost === "free" : !item.paid))
+    && (answers.cost !== "free" || isFreeSkill(item))
     && (!item.checklist.length || ticks(item) < item.checklist.length);
   const queues = names.map((name) => (areas?.[name] || []).map((id) => byId.get(id)).filter(fits));
+  // Some areas have nothing free: show what there is instead of an empty page.
+  if (answers.cost === "free" && !queues.some((queue) => queue.length)) return rankUseful(items, areas, state, { ...answers, cost: "" });
   const mixed = [];
   for (let i = 0; queues.some((queue) => i < queue.length); i += 1) {
     for (const queue of queues) if (queue[i]) mixed.push(queue[i]);
@@ -430,7 +434,7 @@ function usefulWhy(item, areas, state, answers) {
     answers.pace === "slow" && of.learningCurve && of.learningCurve !== "easy" && "A bigger skill",
     answers.place === "out" && (of.setting === "outdoors" || of.setting === "hybrid") && "Out and about",
     answers.place === "home" && of.setting !== "outdoors" && of.space !== "big" && "At home",
-    answers.cost === "free" && "Free",
+    answers.cost === "free" && isFreeSkill(item) && "Free",
   ].filter(Boolean).slice(0, 3).join(" · ");
 }
 
@@ -547,13 +551,14 @@ function renderMiniView(ui, state, data) {
     ? optionCard(`data-open-useful="${escapeHtml(it.id)}"`, "wrench", it.name, it.tagline, null, 0, usefulWhy(it, data.areas, state, answers))
     : optionCard(`data-open-interest="${escapeHtml(it.id)}"`, "compass", it.name, it.tagline, null, 0, topicWhy(it, answers)))).join("");
   const empty = loading ? "Loading topics…" : "Nothing left to suggest for those answers.";
+  const noneFree = useful && answers.cost === "free" && found.length && !found.some(isFreeSkill);
   return `
     <div class="quiz-stage">
       <h1 class="sr-only">Match Quiz</h1>
       ${sharedNote(ui)}
       <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
         <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(quiz.title)}</h2>
-        ${cards ? `<p class="quiz-stage-sub">Tap one to open it. Start with whichever catches your eye.</p>
+        ${cards ? `<p class="quiz-stage-sub">${noneFree ? "Nothing there is free to learn, so here is what there is." : "Tap one to open it. Start with whichever catches your eye."}</p>
         <div class="quiz-option-grid">${cards}</div>` : `<p class="quiz-stage-sub">${empty}</p>`}
       </section>
       ${linkBox(ui.link)}

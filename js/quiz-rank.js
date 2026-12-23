@@ -123,11 +123,13 @@ function newcomerPenalty(hobby, quiz) {
   return penalty;
 }
 
-// Someone who wants people gets real group hobbies first. "Either" ones follow,
-// and last those usually done alone at home, such as coding.
+// Someone who wants people gets real group hobbies first. "Either" ones follow
+// close behind if they take you out (walking, a trampoline park), and well
+// behind if they are usually done alone at home, such as coding.
 function companyPenalty(hobby, quiz) {
   if (quiz.social !== "group" || hobby.social !== "either") return 0;
-  return hobby.space === "big" || !matchesLocationFilter(hobby, "anywhere") ? 8 : 18;
+  const out = hobby.setting === "outdoors" || hobby.setting === "hybrid" || hobby.space === "big" || !matchesLocationFilter(hobby, "anywhere");
+  return out ? 3 : 18;
 }
 
 // Small preferences among equals: quick to start, easy, cheap.
