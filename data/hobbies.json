@@ -345,8 +345,8 @@
     ],
     "resources": [
       {
-        "label": "picoCTF",
-        "url": "https://picoctf.org/",
+        "label": "CyLab Security Academy: practice challenges (formerly picoCTF)",
+        "url": "https://learn.cylabacademy.org/",
         "level": "tool"
       },
       {
@@ -679,11 +679,6 @@
       {
         "label": "Zetamac",
         "url": "https://arithmetic.zetamac.com/",
-        "level": "tool"
-      },
-      {
-        "label": "Mental Math Trainer",
-        "url": "https://www.mathtrainer.org/",
         "level": "tool"
       },
       {
@@ -6342,6 +6337,11 @@
         "level": "start"
       },
       {
+        "label": "tgpbegleri: basic getting-started tutorial",
+        "url": "https://www.youtube.com/watch?v=gw8qr7mYou4",
+        "level": "start"
+      },
+      {
         "label": "Begleri.cz: Begleri trick & combo guide (PDF)",
         "url": "https://www.begleri.cz/user/documents/upload/Begleri%20Guide%20(EN).pdf",
         "level": "further"
@@ -7434,7 +7434,7 @@
       },
       {
         "label": "Every Door: companion mobile OSM editor",
-        "url": "https://everydoor.app/",
+        "url": "https://every-door.app/",
         "level": "further"
       },
       {
@@ -9492,7 +9492,7 @@
       },
       {
         "label": "Eterna: player-created strategy guides wiki",
-        "url": "https://eternagame.org/wiki/Player-Created_Guides",
+        "url": "https://wiki.eternagame.org/wiki/Player-Created_Guides",
         "level": "further"
       },
       {
@@ -13653,7 +13653,7 @@
       },
       {
         "label": "Chronoglide: professional watchmaking academy tutorials (YouTube)",
-        "url": "https://www.youtube.com/@Chronoglide",
+        "url": "https://www.youtube.com/@ChronoglideWatchmaking",
         "level": "further"
       },
       {
@@ -17512,8 +17512,8 @@
         "level": "advanced"
       },
       {
-        "label": "London Assay Office: Precious metal hallmarks guide",
-        "url": "https://www.assayofficelondon.co.uk/hallmarking",
+        "label": "Dublin Assay Office: the compulsory hallmarks explained",
+        "url": "https://www.assay.ie/hallmarking/hallmarks-explained/compulsory-hallmarks/",
         "level": "advanced"
       },
       {
@@ -28704,8 +28704,8 @@
         "level": "start"
       },
       {
-        "label": "NRAO (Condon & Ransom): Essential Radio Astronomy Textbook",
-        "url": "https://www.cv.nrao.edu/~sransom/web/xxx.html",
+        "label": "NRAO (Condon & Ransom): Essential Radio Astronomy Textbook (archived copy)",
+        "url": "https://web.archive.org/web/20261202181335/https://www.cv.nrao.edu/~sransom/web/xxx.html",
         "level": "further"
       },
       {
@@ -30012,8 +30012,8 @@
         "level": "start"
       },
       {
-        "label": "KonMari: Official Marie Kondo site",
-        "url": "https://konmari.com/",
+        "label": "KonMari: about the KonMari Method",
+        "url": "https://konmari.com/about-the-konmari-method/",
         "level": "start"
       },
       {
@@ -30347,8 +30347,8 @@
         "level": "further"
       },
       {
-        "label": "Cheatham et al. (PMC): Systematic review of foam rolling and roller massage",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4637917",
+        "label": "Massage Sloth: using forearms and elbows effectively (video)",
+        "url": "https://www.youtube.com/watch?v=hcQ5VTsbtlQ",
         "level": "advanced"
       }
     ],
@@ -31526,6 +31526,11 @@
       {
         "label": "Iyengar Yoga UK: Classic study texts (Light on Yoga)",
         "url": "https://iyengaryoga.org.uk/resources-2/books/",
+        "level": "advanced"
+      },
+      {
+        "label": "B.K.S. Iyengar: full yoga demonstration (1976 film)",
+        "url": "https://www.youtube.com/watch?v=Hs4ZqJwR14o",
         "level": "advanced"
       }
     ],
@@ -34512,8 +34517,8 @@
         "level": "advanced"
       },
       {
-        "label": "BJCP: Beer Judge Certification Program",
-        "url": "https://www.bjcp.org/exam-certification/program/",
+        "label": "John Palmer (Brülosophy): mastering beer pH",
+        "url": "https://www.youtube.com/watch?v=ubdVwpDO1Dc",
         "level": "advanced"
       },
       {
@@ -37320,8 +37325,8 @@
         "level": "further"
       },
       {
-        "label": "Charles MacLean (Whisky Magazine): Sensory evaluation",
-        "url": "https://www.whiskymag.com/articles/sensory-evaluation/",
+        "label": "Charles MacLean (Scotch Malt Whisky Society): whisky masterclass",
+        "url": "https://www.youtube.com/watch?v=MrQpZ1HqUnA",
         "level": "advanced"
       }
     ],
@@ -40512,8 +40517,8 @@
         "level": "advanced"
       },
       {
-        "label": "International Map Collectors' Society: Awards in Cartographic Scholarship",
-        "url": "https://www.imcos.org/about-us/awards/",
+        "label": "Eliane Dotson (Rocky Mountain Map Society): What's my map worth? How to value antique maps",
+        "url": "https://www.youtube.com/watch?v=Hu8wPFBfPRk",
         "level": "advanced"
       }
     ],
@@ -41654,6 +41659,11 @@
     ],
     "resources": [
       {
+        "label": "Swann Auction Galleries: what to know before buying a vintage poster",
+        "url": "https://www.swanngalleries.com/news/vintage-posters/2019/07/key-points-to-consider-when-buying-a-vintage-poster/",
+        "level": "start"
+      },
+      {
         "label": "Poster (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Poster"
       },
@@ -41664,7 +41674,7 @@
       {
         "label": "U.S. National Park Service: Conserve O Gram 13/2 — How to flatten folded or rolled paper",
         "url": "https://www.nps.gov/articles/000/conserve-o-gram-13-2-flatten-folded-rolled-paper.htm",
-        "level": "start"
+        "level": "further"
       },
       {
         "label": "Poster House: Museum of poster design and history",
@@ -42134,7 +42144,7 @@
       {
         "label": "Topps: RIPPED editorial hub (sports card guides and hobby coverage)",
         "url": "https://ripped.topps.com/",
-        "level": "start"
+        "level": "further"
       },
       {
         "label": "PSA: Official Grading Standards (centering, corners, edges, surface)",
@@ -42382,8 +42392,8 @@
         "level": "further"
       },
       {
-        "label": "Google Arts & Culture: Street Art digital archive project",
-        "url": "https://artsandculture.google.com/project/street-art",
+        "label": "Martha Cooper (TEDxVienna): graffiti and street art, a lifelong photo quest",
+        "url": "https://www.youtube.com/watch?v=20IxPsf8aXw",
         "level": "advanced"
       }
     ],
@@ -49188,8 +49198,8 @@
         "level": "further"
       },
       {
-        "label": "Royal Botanic Gardens, Kew: The Herbarium scientific collection",
-        "url": "https://www.kew.org/science/collections-and-resources/collections/herbarium",
+        "label": "Flower Press Studio: making a large pressed-flower artwork",
+        "url": "https://www.youtube.com/watch?v=eC2xEmZNK5c",
         "level": "advanced"
       },
       {
@@ -56920,6 +56930,11 @@
         "level": "start"
       },
       {
+        "label": "FortNine: 4 mechanical jobs every motorcyclist should learn",
+        "url": "https://www.youtube.com/watch?v=zsGN9GVjBwo",
+        "level": "start"
+      },
+      {
         "label": "RevZilla: Common Tread motorcycle blog",
         "url": "https://www.revzilla.com/common-tread",
         "level": "further"
@@ -63248,8 +63263,8 @@
         "level": "advanced"
       },
       {
-        "label": "Crufts: World's greatest dog show overview",
-        "url": "https://crufts.org.uk/",
+        "label": "Gavin Robertson (Crufts 2013 Best in Show handler): dog show tips",
+        "url": "https://www.youtube.com/watch?v=TQoSm33tl68",
         "level": "advanced"
       }
     ],
@@ -70804,6 +70819,11 @@
       {
         "label": "Photography Life: How to Photograph Waterfalls (complete field guide)",
         "url": "https://photographylife.com/how-to-photograph-waterfalls",
+        "level": "start"
+      },
+      {
+        "label": "Advnture: safety tips for waterfall hikes",
+        "url": "https://www.advnture.com/features/waterfall-safety",
         "level": "start"
       },
       {
@@ -80240,9 +80260,14 @@
         "level": "start"
       },
       {
+        "label": "TheStarfishface: Webcomics 101, how to start your webcomic",
+        "url": "https://www.youtube.com/watch?v=PZhfRAQTJmo",
+        "level": "start"
+      },
+      {
         "label": "Krita: Official User Manual",
         "url": "https://docs.krita.org/en/",
-        "level": "start"
+        "level": "tool"
       },
       {
         "label": "Scott McCloud: Making Comics (author's book page)",
@@ -83023,6 +83048,11 @@
       {
         "label": "Red Bull BC One: World Final Tokyo 2025",
         "url": "https://www.youtube.com/watch?v=IsEtCB2UlmM",
+        "level": "advanced"
+      },
+      {
+        "label": "Red Bull BC One: power move dynamics and transitions with Cico and Lil G",
+        "url": "https://www.youtube.com/watch?v=pwHkH2UY9lY",
         "level": "advanced"
       }
     ],
@@ -90357,8 +90387,8 @@
     ],
     "resources": [
       {
-        "label": "Laura Glaess: Lindy hop 6-count basic",
-        "url": "https://www.youtube.com/watch?v=U9yKEnewTas",
+        "label": "Laura Glaess: For Beginner Dancers, lindy hop lesson series (playlist)",
+        "url": "https://www.youtube.com/playlist?list=PL3kGjHGQAvAJfru0irB7kRXW0bJz8II2e",
         "level": "start"
       },
       {
@@ -97210,7 +97240,7 @@
       },
       {
         "label": "Kendo Star: The Kendo Show channel",
-        "url": "https://www.youtube.com/@KendoStar",
+        "url": "https://www.youtube.com/@TheKendoShow",
         "level": "further"
       },
       {
@@ -97409,8 +97439,8 @@
     ],
     "resources": [
       {
-        "label": "Flukes Kitesurfing: Basic overview to watch before your first lesson",
-        "url": "https://www.youtube.com/watch?v=-n1R0hwEr6s",
+        "label": "Red Bull: Beginner's guide to kitesurfing",
+        "url": "https://www.redbull.com/int-en/beginners-guide-to-kitesurfing",
         "level": "start"
       },
       {
