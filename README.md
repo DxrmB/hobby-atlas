@@ -23,12 +23,13 @@ Local-first catalog of **949 active hobbies** across 8 domains (seven of them sp
 - **Compare**: Select up to 4 hobbies (`⇄`) for side-by-side comparison across cost, venue needs, setup, session length, load, and gear.
 - **Match Quiz**: Client-side weighted scorer (ten questions, starting unanswered, including time per session, stay home vs venue, and daily-life skills) with dealbreaker penalties, rejection feedback, and direct top-3 comparison.
 - **My Bench**: Calm overview of your active rotation, shortlisted and tried hobbies, related suggestions, recent sessions, and a gentle 12-week activity strip.
-- **Interests**: Passive curiosity browser with 64 topics across 6 themes, 608 multi-format starter picks (at least 8 reputable sources per interest, 12 for the deeper ones, each with a “More sources” link), follow/curious/dismiss tracking, notes, bookmarkable **Queue**, and cross-links to active hobbies.
+- **Useful**: 77 skills, each a tick-off checklist of what you should be able to do plus a few guides, with progress and search. Ticks are saved on the device.
+- **Curious (Interests)**: Passive curiosity browser with 64 topics across 6 themes, 608 multi-format starter picks (at least 8 reputable sources per interest, 12 for the deeper ones, each with a “More sources” link), follow/curious/dismiss tracking, notes, bookmarkable **Queue**, and cross-links to active hobbies.
 - **Local Data & Backup**: Download or file-import JSON backups. Imports are checked before they replace anything, and Reset asks first.
 
 ## Planned
 See [ROADMAP.md](ROADMAP.md).
-- **Resource quality pass**: all 949 hobbies have all three guide levels; a first pass over 281 flagged hobbies replaced 295 weak Start/Advanced links (B10, 22 Dec 2026), and a second pass over 668 of the other 668 replaced or removed 748 more (23 Dec 2026).
+Open work is listed under Open Now there: checking the Useful checklists and some startup costs, and better links for 23 hobbies.
 
 ## Run Locally
 ```bash

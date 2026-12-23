@@ -2,7 +2,21 @@
 
 Living plan for **Otium** (called Hobby Atlas until 23 Dec 2026).
 
+## Open Now (23 Dec 2026)
+Everything planned so far is built. What is left:
+- **Check the Useful checklists** against sources. Written in one pass; see Session log for what was not checked.
+- **Startup costs**: review the figures that look wrong (see Planned features, Starter shopping list).
+- **Weak links**: 23 hobbies still have no better source (see Next up).
+- **Untested**: a real phone, offline / service worker update, Find Nearby and the Match Quiz since the free-time app change.
+
+Waiting on Charlie:
+- Should someone who saved a Useful-only hobby still get its normal hobby page from My Bench (current behaviour)?
+- Should the quiz start with "What are you in the mood for?"
+- Rename the repository (would probably break the old website link)?
+- More interests (on 20 Dec: not yet).
+
 ## Current Direction
+- **Free time, not only hobbies** (set 23 Dec 2026): three sections, For fun, Useful and Curious (see Free-time app). New Useful entries need Charlie's approval, like new hobbies.
 - **Improve before adding**: keep improving the existing hobbies. New hobbies in `data/hobbies.json` only when Charlie specifically approves them (set 20 Dec 2026). Interests can be added any time.
 - **A finished hobby**: its page shows all of its data, and it links to at least one **proper beginner guide** (see below). Where bad advice could hurt someone (food safety, water, heights, flying), it has been fact-checked.
 - **Link standard**: every link that counts is backed by reputation in that hobby's community: a recognised person (a well-known teacher, maker or competitor) or organisation (a federation or established club). Check that the reputation is real and the link works. Reddit and Wikipedia can be extras but do not count.
@@ -21,8 +35,8 @@ Living plan for **Otium** (called Hobby Atlas until 23 Dec 2026).
 - **Explore** (`data/hobbies.json`): 949 hobbies across 8 domains (280 Free, 261 Low, 317 Moderate, 91 High; Food, Home & Practical 139, Physical & Dexterity 153, Logic, Math & Computing 38, Puzzles & Games 59, Science, Observation & Learning 62, Outdoors & Nature 145, Making, Fixing & Craft 170, Visual, Audio & Expression 183). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 58 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 19 tier-1) for the fresh Explore first screen. 949 have all three guide levels (8 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,587 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
 - **Interests** (`data/interests.json`): 64 topics across 6 themes, 608 starter picks: 572 sources (196 of them books) plus 36 Wikipedia or Reddit extras.
 
-## Next Milestones
-In order:
+## Milestones
+In order; 1–5 are done.
 1. **Finish hobbies one domain at a time** (all eight **done**, 20 Dec 2026; per-domain counts below are pre-B8, current counts are in Current Snapshot): meet the strict guide standard, fact-check risky advice. Once a domain is done, make `scripts/validate_catalog.py` enforce it.
    - Food, Home & Practical: **done** (20 Dec 2026), all 125 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a certification body or competition home page; hair braiding's is a magazine feature.
    - Physical & Dexterity: **done** (20 Dec 2026), all 153 have all three levels (enforced by `make validate`) and risky advice was checked. Links resolve and video titles and channels were confirmed; videos were not watched. Weakest picks: some Advanced links are a rulebook, syllabus, records page or leaderboard rather than footage (e.g. acrobatics, adult ballet, breathwork, massage, VR), and a few videos are fan uploads (belly dance, square dancing).
@@ -33,14 +47,14 @@ In order:
    - Making, Fixing & Craft: **done** (20 Dec 2026), all 165 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Start or Advanced links sit behind bot checks so were not opened by script (e.g. leather, glass and printmaking shops and museum essays), a few Advanced links are a gallery, press feature or magazine article rather than a master's own work (e.g. miniature food, scrapbooking), and the pinball and scale-model database links block automated checks.
    - Visual, Audio & Expression: **done** (20 Dec 2026), all 181 have all three levels (enforced by `make validate`) and risky advice was checked. Links were checked to load; pages were not all read end to end. Weakest picks: several Advanced links are a gallery, archive, exhibition or press feature rather than an expert's own work (e.g. street-art hunting, poster collecting, instant photography), some sites block automated checks (Blender, RateYourMusic, StoryGraph, MyFigureCollection, Smithsonian Open Access), and two community hubs that stopped answering (Mural Routes, Pan On The Net) were dropped.
    - **Decided**: a hobby page shows Start here / Go further / Advanced / Tools & sites headings, with Reddit or Wikipedia under Also (set per link with `level` in `data/hobbies.json`: `start`, `further`, `advanced`, or `tool`). Interests keep their source standard only.
-2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Not yet checked against live Overpass results.
-3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked by tests only, not looked at in a browser yet.
+2. **Expand `location` metadata**: **done** (20 Dec 2026). All 690 hobbies that are not on-screen and had no metadata were reviewed; 337 got venue entries, the rest have no venue worth searching for. Every OSM tag was checked on taginfo (at least 500 uses; Gemini reviewed the first 150, the rest was reviewed by Claude when its quota ran out), and older entries whose tags matched almost nothing (makerspace, BJJ, caving and similar) were repaired. Checked against live Overpass results on 22 and 23 Dec 2026 (see B2).
+3. **Find Nearby polish**: **done** (20 Dec 2026): search radius (10 / 25 / 50 km) and km / mi, both remembered in `localStorage`. Checked in the browser pass of 22 Dec 2026.
 4. **Link health check** every so often; remove dead links. Last run 20 Dec 2026 over all 5,038 non-Reddit, non-Wikipedia links in hobbies and interests: no 404 or 410 pages; 4,818 load, 40 sit behind bot checks (403, 429, 401), and 180 could not be reached from the test machine (174 Open Library book pages, the whole site refused connections; also amentsoc.org, gardenmothscheme.org.uk and three REI pages). Rechecked 22 Dec 2026: the amentsoc, gardenmothscheme and REI links all load; openlibrary.org still refused connections from two networks. Rechecked 23 Dec 2026: all 180 Open Library links load and are the right books. Reddit blocks automated checks.
 5. **Audit follow-ups** (Gemini audit, 20 Dec 2026, re-checked against the code): see **Audit Follow-ups** below. **A, B1–B9, D and E done (21 Dec 2026).** B10 done (first pass 22 Dec, second pass 23 Dec 2026). B11 was replaced by subdomains (see below).
-6. **More interests**, with specific starter links cross-linked to hobbies.
+6. **More interests**, with specific starter links cross-linked to hobbies. Not started (on hold, 20 Dec 2026).
 
 ## Audit Follow-ups
-**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). B10 done (two passes, 22 and 23 Dec 2026). B11 was replaced by subdomains.** Open choices (domain moves, how much of B10, whether to build B11 families, whether `philosophy-reading` stays) are decided when the work starts. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
+**Status: A1–A5, B1–B9, D and E done (21 Dec 2026, built by Gemini Helium and verified by Claude; browser pass on 22 Dec 2026, see below). B10 done (two passes, 22 and 23 Dec 2026). B11 was replaced by subdomains.** The open choices are settled: domain moves applied and `philosophy-reading` removed (B8), B10 covered all hobbies. Raw audit replies and input files are kept in `~/gemini-audit-2/`.
 
 Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.js`, the quiz code and 20 sample entries. Claude re-checked each claim against `js/` and `data/` the same day and recounted every number below from the repo. Most claims held. A second round the same day (interests, screenshots, domain placement, a 40-entry sample) is folded in below: A5, B7, B8, B10, B11, E. Round-two claims were spot-checked against the data and screenshots; the domain moves and "weak link" verdicts are Gemini's judgement and need Charlie's yes before any change.
 
@@ -53,7 +67,7 @@ Source: a Gemini 4 Neon audit (20 Dec 2026) of the compact catalog, `js/engine.j
 ### A. Code only (no data migration)
 Effort: S small, M medium, L large.
 
-**A1. Match Quiz** (M, very high) — **done** (21 Dec 2026, tests only, not yet looked at in a browser)
+**A1. Match Quiz** (M, very high) — **done** (21 Dec 2026)
 - Start every answer unanswered and score only answered steps. `DEFAULT_QUIZ` (`js/views/quiz.js:8`) is merged into every draft by `getQuizDraft`, so step 1 already ranks by Solo, Logic & Puzzles, Quick setup and Zero commitment, even if you pick "No Limit" budget.
 - Dealbreakers get a heavy multiplicative penalty (nothing hidden): budget, Solo/group and setting. Today `social` is worth 8 points (`js/engine.js:64`) and a hybrid hobby keeps 14 of 20 setting points even when Hybrid was not picked (`js/engine.js:40`).
 - Add a "time per session" question (`session`) and a "stay home or go to a venue" choice (uses `location.required`). Add them, do not drop the setup and commitment questions; keep the quiz short (design detail, decide when building).
@@ -73,7 +87,7 @@ Effort: S small, M medium, L large.
 **A4. Explore search and filters** (S, high) — **done** (21 Dec 2026)
 - Word-start search (`searchRelevance`) ranking name > tags > tagline > summary/domain/setting/`gearTiers.starter`; active-filter pills for `dailyLife`, `status`, and `skillCeiling`; new `skillCeiling` filter; `matchesSettingFilter` includes `hybrid` for Indoors and Outdoors (clarified UI wording as mix of indoor, outdoor, or screen); deterministic fresh Explore tie-break (related in-degree + daily-life + non-Reddit/Wikipedia guide count + average tag frequency, then name) across all 8 domains.
 
-**A5. UI polish from the screenshots** (S each, mostly phone) — **done** (21 Dec 2026, tests only, not yet looked at in a browser)
+**A5. UI polish from the screenshots** (S each, mostly phone) — **done** (21 Dec 2026)
 - Phone hobby page: wrapped link pills (`overflow-wrap: anywhere`, `white-space: normal`), reduced mobile drawer padding, and compacted sticky footer into one row (`Set Active`, `Shortlist`, plus `⋯` popover menu for `Mark Tried`, `Compare`, `Dismiss`).
 - Phone Explore: single-column cards (`<= 560px`) and dropped the tiny card icon row (plus list Dismiss icon) to avoid accidental Dismiss taps.
 - Quiz step 1: verified no pre-selected answers and `.quiz-teaser-bar` hidden until 3 answers (`TEASER_MIN_ANSWERS = 3`).
@@ -117,7 +131,7 @@ Effort: S small, M medium, L large.
 - Migrated all **232** unlevelled non-Reddit/Wikipedia links across **201** hobbies to `level: "tool"` (leaving 1,200 Reddit/Wikipedia extras unlevelled; `start`: 1,477, `further`: 1,593, `advanced`: 1,319; live totals after B8/D are in Current Snapshot).
 - Updated `scripts/validate_catalog.py` to require `level` (`start`, `further`, `advanced`, or `tool`) on every non-Reddit/Wikipedia link, keep Reddit/Wikipedia links unlevelled, and keep the three-level guide requirement strictly on `start`/`further`/`advanced` (`tool` does not count).
 
-**B8. Duplicates, stale IDs, domain placement** (L, medium) — **done** (21 Dec 2026, tests only, not yet looked at in a browser)
+**B8. Duplicates, stale IDs, domain placement** (L, medium) — **done** (21 Dec 2026)
 - **Merges**: Charlie said to merge only pairs that really make sense. None qualified: Cake/Cookie, No-Knead/Sourdough, Dog Training/Agility, Stained/Fused Glass, Conservation/Trail Maintenance, Collage/Decoupage and the crossword and word-game entries each say how they differ, so they stay separate. The one removal is **Philosophy** (`philosophy-reading`): it is an interest (`philosophy-big-questions` exists), so the hobby was dropped and saved data maps to `philosophy-thought-experiments` through `MERGED_HOBBY_IDS`. Count is now 949.
 - **Stale IDs**: left as they are (Charlie: only worth it if cheap, and it is not). Nobody sees IDs.
 - **Domain moves**: all 82 from Gemini's table applied by script (checked each hobby was in the domain the table named). New domain sizes are in the snapshot. `daily-reading` moved to Visual, so `language-learning` became a tier-3 `popularity` hobby to keep one flagship per domain in the fresh top 8. `sw.js` cache is `v50`.
@@ -132,9 +146,9 @@ Effort: S small, M medium, L large.
 - Caveat: YouTube rate-limited the checks, so some videos were confirmed by title, channel and search-result length, not watched.
 - **Second pass** (done, 23 Dec 2026): 668 of the 668 other hobbies reviewed (most suspect first); 748 weak or broken links replaced or removed across 498 hobbies (257 Start, 36 Further, 455 Advanced). Every new link was opened by script; videos were not watched.
 - Round two sample: 20 of 40 entries had a weak Advanced link (a rulebook, an organisation or event homepage, a gallery, a general talk or press feature) and 7 of 40 a weak Start link (a single narrow clip, a "Part 3" video, a homepage, a museum film instead of a how-to). This repeats the "weakest picks" already noted under milestone 1, so it is a measured size of a known gap, not a new surprise.
-- Plan: add a rule of thumb to the guide standard (an Advanced link shows an expert's own work or a deep technique, not a rules PDF or an event page), then replace the worst picks domain by domain. Start with entries already named as weakest in milestone 1. Scope is Charlie's call: all 950 is large, so default to the worst third first.
+- Original plan, before the passes: add a rule of thumb to the guide standard (an Advanced link shows an expert's own work or a deep technique, not a rules PDF or an event page), then replace the worst picks domain by domain. Start with entries already named as weakest in milestone 1. Scope is Charlie's call: all 950 is large, so default to the worst third first.
 
-**B11. Hobby families** (decide first, then M)
+**B11. Hobby families** — **not built**, replaced by Subdomains
 - Gemini's UI review says grouping helps the first screen if it stays optional: a "Grouped / All" toggle or expandable family cards on Explore, with every hobby still searchable and still scored by the quiz and Pick for Me (their cost, setting and session differ too much to merge).
 - Its domain pass found 33 families of 3 or more hobbies (Dance 27, Collecting 27, Gardening and Plants 26, Needlework and Textiles 23, Martial Arts 18, Animal keeping 16, Painting 15, Photography 11 ...). Full list in `result-3-domains.md`.
 - This is the alternative to merging duplicates (B8): a `family` field, one per hobby. To decide: whether to build it, and whether families replace the Domain strip on the first screen or sit beside it.
@@ -164,6 +178,10 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - Checked in Firefox: Explore, filters, the quiz and results, compare, hobby page, My Bench, Interests; on phone width mainly Explore, Interests and a hobby page. Find Similar, Pick for Me, the location dialog (with faked OpenStreetMap replies) and backup/import were checked later the same day, with accessibility fixes (focus, keyboard, labels, contrast). Firefox only, no real screen reader.
 - Fixed: toast covering the hobby page footer and the compare bar; compare bar too tall on phones.
 - Testing note: the automation Firefox has Dark Reader, which recolours the light theme (add `<meta name="darkreader-lock">` before screenshots), and reused localhost ports can serve an old cached copy (use a fresh port).
+
+## Browser check (23 Dec 2026)
+- Useful list and checklists, deep links, search, shopping list, budget box, pairs, tag filters and the standalone file, desktop and 390px width.
+- Fixed: budget box not changing the total or filter count; "I already own this" losing keyboard focus; My Bench tab cut off on phones.
 
 ## Next up
 - **No better source found** (rechecked 23 Dec 2026: 8 of 31 hobbies got a better link; 23 remain, recheck now and then): `art-toys`, `balance-board`, `begleri`, `breakdancing`, `busking`, `clothing-mending`, `conservation-work`, `contra-dancing`, `harmonica-tin-whistle`, `kitesurfing`, `magnet-fishing`, `military-history`, `motorcycle-maintenance`, `national-park-bagging`, `pen-plotting`, `simon-tatham-puzzles`, `solo-card-games`, `swing-and-lindy-hop`, `tablescaping`, `treehouse-building`, `waterfall-hunting`, `world-heritage-site-visiting`, `yoga`.
@@ -213,3 +231,28 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - **Decided** (Charlie, 21 Dec 2026): party tricks such as bottle flipping do not count. The label is for skills that are useful in daily life, and they are not.
 - New skill entries need Charlie's approval like any other new hobby.
 - **23 Dec 2026**: ten more labelled (walking, home workouts, mobility, dog training, houseplants, repair café fixing, thrift shopping, hosting dinner parties, personal style, knowledge vaults), 70 in total.
+
+## Session log
+
+### 23 Dec 2026: free-time app and checks
+Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
+
+**Charlie chose**: build the free-time app, browser-test the newest features, verify the one-pass data, recheck weak links. Five skills are Useful only; a Useful page is a checklist plus guides; all seven new entries approved.
+
+**Done**
+- Built For fun / Useful / Curious (`js/views/useful.js`, `data/useful.json`): 77 checklists (570 items), 39 guide links on the seven new entries.
+- Tags: 37 hobbies corrected. Pairs: 19 rewritten, 8 removed. Shopping: 7 duplicate items merged.
+- Links: 8 of 31 weak ones replaced.
+- Browser check: three bugs fixed (above).
+
+**Choices made during the build**
+- Saved data on a Useful-only hobby keeps its normal hobby page reachable.
+- Useful-only hobbies still appear in search, labelled Useful.
+- Ticks are saved as `usefulDone` in the existing state key and included in backups.
+
+**Not checked**
+- Checklists: lawn mower and petrol handling, woodworking, strength and Krav Maga (including the self-defence wording), knife handling, hillwalking, the two-hour fridge limit, lead-free solder, the recovery position and fitting a plug fuse.
+- Driving: theory test age (15), pass mark and certificate length confirmed on theorytest.ie. Permit age, EDT, the 6-month wait and N plates rest on search summaries. No permit fee given (official pages disagree).
+- New guide links: the advanced driving course is a paid UK one, the advanced food link is a 2011 FSAI report; rsa.ie, safefood.net and garda.ie blocked checks so are not linked.
+- Pairs: gold panning and balloon radio rules not confirmed.
+- Shopping prices: most not checked. Spot checks suggest respirators, pressure canners, Raspberry Pi and the 3D printer are listed low.
