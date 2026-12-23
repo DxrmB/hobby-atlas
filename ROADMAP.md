@@ -166,7 +166,7 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - Testing note: the automation Firefox has Dark Reader, which recolours the light theme (add `<meta name="darkreader-lock">` before screenshots), and reused localhost ports can serve an old cached copy (use a fresh port).
 
 ## Next up
-- **No better source found** (second link pass, 33 links on 31 hobbies; recheck now and then): `art-toys`, `balance-board`, `ballroom-dancing`, `begleri`, `breakdancing`, `bridge-card-game`, `busking`, `clothing-mending`, `coasteering`, `conservation-work`, `contra-dancing`, `gig-going`, `harmonica-tin-whistle`, `herping`, `kitesurfing`, `magnet-fishing`, `memory-palace`, `military-history`, `motorcycle-maintenance`, `national-park-bagging`, `pen-plotting`, `simon-tatham-puzzles`, `solo-card-games`, `swing-and-lindy-hop`, `tablescaping`, `treehouse-building`, `unicycling`, `ventriloquism`, `waterfall-hunting`, `world-heritage-site-visiting`, `yoga`.
+- **No better source found** (rechecked 23 Dec 2026: 8 of 31 hobbies got a better link; 23 remain, recheck now and then): `art-toys`, `balance-board`, `begleri`, `breakdancing`, `busking`, `clothing-mending`, `conservation-work`, `contra-dancing`, `harmonica-tin-whistle`, `kitesurfing`, `magnet-fishing`, `military-history`, `motorcycle-maintenance`, `national-park-bagging`, `pen-plotting`, `simon-tatham-puzzles`, `solo-card-games`, `swing-and-lindy-hop`, `tablescaping`, `treehouse-building`, `waterfall-hunting`, `world-heritage-site-visiting`, `yoga`.
 - **Videos** picked by either link pass were checked by title, channel and length, not watched.
 
 ## Safety tag
@@ -176,49 +176,38 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 
 ## Planned features (all built 23 Dec 2026)
 Chosen by Charlie, 22 Dec 2026.
-- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures, not checked against shops.
+- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged); only a few prices were spot-checked. Open: some startup figures look too low (backpacking, camping, pressure canning, cosplay, graffiti) and cycling-exploration and 3d-printing-cad cost gear their starter list does not mention.
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`. **Done** (23 Dec 2026).
-- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 916 of 949 hobbies have a pair in `data/pairs.json`; 33 were skipped where nothing convincing fitted. The sentences are written by judgement, not checked against outside sources.
+- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 908 of 949 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
 
 ## Tag filters (23 Dec 2026)
 - **I already own this**, **What you end up with** and **On the go** are built (filter drawer, **Gear & Results**). Each hobby has `needs` (`null` if something must be bought, else lists of acceptable items from `data/own_items.json`, 27 items), `yields` and optionally `onTheGo`; `make validate` enforces them.
-- Counts: 322 hobbies can be covered by ticks (8 need nothing, 89 open with just a smartphone); results: 859 skill, 262 display, 213 give or sell, 79 eat or drink, 38 wear, 50 none; 58 on the go.
+- Counts: 336 hobbies can be covered by ticks (11 need nothing, 84 open with just a smartphone); results: 850 skill, 262 display, 213 give or sell, 82 eat or drink, 38 wear, 58 none; 59 on the go.
 - Rules used: any monthly cost means something to buy; ordinary clothes and everyday shoes count as owned, trainers, boots and household bits must be ticked; club-loaned kit needs no purchase; tasting and collecting do not count as something to eat or a skill.
-- Tagged in one pass from the starter gear and costs, so expect a few misjudgements; fix them as they are spotted.
+- Tagged from the starter gear and costs, then reviewed on 23 Dec 2026 (37 hobbies changed). Fix misjudgements as they are spotted.
 
-## Free-time app (agreed 23 Dec 2026, not built)
+## Free-time app (built 23 Dec 2026)
 The app becomes "things to do in your free time", not only hobbies. Three sections, by why you are doing it:
 
 | Section | For | Holds |
 |---|---|---|
-| **For fun** | Enjoying yourself | Most of today's Explore |
-| **Useful** | Learning something you will need | First aid, budgeting, driving, cooking |
-| **Curious** | Getting into a topic | Today's Interests |
+| **For fun** | Enjoying yourself | 944 hobbies |
+| **Useful** | Learning something you will need | 77 entries: 70 Daily-life skills and 7 Useful-only ones |
+| **Curious** | Getting into a topic | 64 interests |
 
-- One entry can appear under both For fun and Useful (cooking) without being entered twice.
-- The quiz could start with "What are you in the mood for?" (idea, not decided).
-- Replaces the "a label, not a third category" rule under Daily-Life Skills. New entries still need Charlie's approval.
-- **Name** (done 23 Dec 2026): Otium, Latin for free time spent well. An iPhone screen-time blocker shares it; no trademark check done.
-- **Open**: which entries go in Useful only, and what a Useful page shows (suggested: a tick-off checklist with guides).
-- A rename must keep saved data (`hobby_atlas_state_v2`); renaming the repository would change the site address.
-- The repository is still `hobby-atlas`. Renaming it is optional and undecided; the old website link would probably stop working.
+- Decided by Charlie (23 Dec 2026): First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting and Everyday Negotiation are Useful only; other Daily-life skills show in both. A Useful page is a checklist plus guides, with no cost, commitment or quiz matching.
+- New entries approved and added: driving, cleaning, online safety, study skills, CVs and interviews, bills and tax, food shopping and meal planning. They live in `data/useful.json`. Further entries still need approval.
+- **Not fully checked**: checklists were written in one pass with only some safety points checked against sources; a few new guide links are UK or US; rsa.ie and safefood.net block automated checks.
+- **Idea, not decided**: the quiz could start with "What are you in the mood for?".
+- **Name** (done): Otium, Latin for free time spent well. An iPhone screen-time blocker shares it; no trademark check done.
+- Saved data keeps the `hobby_atlas_state_v2` key. The repository is still `hobby-atlas`; renaming it is optional and undecided, and would probably break the old website link.
 
 ### Why (from the 23 Dec 2026 discussion)
 - Some useful things are skills, not hobbies: Charlie would like to learn them, but they fit badly in a hobby list. A hobby is something you would do even if you did not need to.
 - Interests already made the app more than a hobby catalog. The aim is one place for free time: useful, fun or out of interest.
 
-### Candidate entries (suggestions, none approved)
-- **In Explore now, likely Useful only**: First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting, Everyday Negotiation.
-- **In the app, both fun and useful**: cooking, woodworking, gardening, swimming, photography.
-- **New, not in the app**: driving, cleaning (kitchen, bathroom, stains), online safety (passwords, spotting scams), study skills and time management, job interviews and CVs, food shopping and meal planning, understanding bills and tax.
-- **In the app, could get the Daily-life skill label**: Sourdough Baking, Jam & Preserves, Furniture Restoration, Dressmaking, Road Cycling (as transport), Structured Online Courses.
-
-### Useful page idea (not decided)
-- A short checklist of what you should be able to do, with a few guides; tick items off as you learn them.
-- No cost, commitment or quiz matching.
-
 ## Daily-Life Skills
-- A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
+- A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies; it also puts them in the Useful section. Interests stay separate.
 - One-tap button on Explore, badge on cards and hobby pages, and a Match Quiz question ("Yes" ranks skills higher, hides nothing).
 - **What counts**: you would use it in ordinary life without setting out to do the hobby (typing, cooking, first aid count; chess does not). Keep it strict.
 - **Decided** (Charlie, 21 Dec 2026): party tricks such as bottle flipping do not count. The label is for skills that are useful in daily life, and they are not.

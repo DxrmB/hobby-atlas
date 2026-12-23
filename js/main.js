@@ -361,7 +361,7 @@ async function runNearbyLookup(hobbyId, target = "primary") {
 
 function countActiveDrawerFilters(f) {
   const def = createDefaultFilters();
-  const keys = ["yields", "onTheGo", "owned", "status", "domain", "subdomain", "cost", "location", "weather", "access", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo"];
+  const keys = ["yields", "onTheGo", "owned", "status", "domain", "subdomain", "cost", "location", "weather", "access", "setting", "setup", "session", "learningCurve", "skillCeiling", "commitment", "energy", "mentalLoad", "social", "tag", "similarTo", "dailyLife", "budget", "noMonthly"];
   let n = 0;
   for (const k of keys) if (f[k] !== def[k]) n += 1;
   return n;
@@ -747,7 +747,7 @@ function renderAll() {
     const filterCount = countActiveDrawerFilters(filters);
     const eyebrowEl = document.getElementById("hero-eyebrow");
     if (eyebrowEl) {
-      const isFiltered = filterCount > 0 || Boolean(filters.query.trim()) || filters.dailyLife;
+      const isFiltered = filterCount > 0 || Boolean(filters.query.trim());
       const text = isFiltered
         ? `Hands-on hobbies to try · ${filtered.length} of ${catalog.length}`
         : `Hands-on hobbies to try · ${catalog.length} total`;

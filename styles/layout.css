@@ -606,6 +606,11 @@
   .btn-sm { min-height: 36px; }
 }
 
+/* All five tabs fit without sideways scrolling on narrow phones. */
+@media (max-width: 420px) {
+  .mode-nav .nav-tab { padding-inline: 5px; }
+}
+
 @media (max-width: 560px) {
   .hobby-grid { grid-template-columns: 1fr; gap: 12px; }
 }

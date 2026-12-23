@@ -234,6 +234,12 @@ def validate_shopping(shopping, hobbies: list) -> list[str]:
     errors.extend(f"shopping item {iid}: not used by any hobby" for iid in items if iid not in used)
     return errors
 
+USEFUL_ENTRY_IDS = {
+    "driving", "home-cleaning", "online-safety", "study-skills",
+    "job-applications", "bills-and-tax", "food-shopping-meal-planning",
+}
+
+
 def validate_useful(doc, hobbies: list, valid_icons: set) -> list[str]:
     """data/useful.json: {"only": [hobbyId], "checklists": {hobbyId: [{"id", "text"}]}, "entries": [...]}.
 
@@ -291,7 +297,10 @@ def validate_useful(doc, hobbies: list, valid_icons: set) -> list[str]:
                 errors.append(f"useful {eid}: missing {key}")
         if valid_icons and entry.get("icon") not in valid_icons:
             errors.append(f"useful {eid}: unknown icon {entry.get('icon')!r}")
-        check_checklist(eid, entry.get("checklist", []))
+        checklist = entry.get("checklist", [])
+        check_checklist(eid, checklist)
+        if isinstance(checklist, list) and not 4 <= len(checklist) <= 10:
+            errors.append(f"useful {eid}: needs a checklist of 4-10 items")
         resources = entry.get("resources")
         resources = resources if isinstance(resources, list) else []
         for r in resources:
@@ -305,6 +314,8 @@ def validate_useful(doc, hobbies: list, valid_icons: set) -> list[str]:
             errors.append(f"useful {eid}: needs at least one start guide")
         if "ageLegal" in entry and not (isinstance(entry["ageLegal"], dict) and text(entry["ageLegal"].get("note"))):
             errors.append(f"useful {eid}: ageLegal needs a note")
+    for eid in sorted(USEFUL_ENTRY_IDS - {str(i) for i in seen_ids}):
+        errors.append(f"useful: missing entry '{eid}'")
     return errors
 
 

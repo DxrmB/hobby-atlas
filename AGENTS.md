@@ -16,12 +16,13 @@ make serve     # python3 -m http.server 8000
 ## Key Files
 - `data/hobbies.json` — Active, practical hobbies shown in Explore, Quiz, and My Bench. Add new hobbies only when Charlie specifically approves them (see `ROADMAP.md`).
 - `data/interests.json` — Passive topics/curiosity browser shown in the separate **Interests** tab.
+- `data/useful.json` — Useful section: `only` (hobby IDs hidden from For fun), `checklists` for every `dailyLife` hobby, and `entries` (Useful-only skills; add only with Charlie's approval).
 - `data/shopping.json` — Starter shopping list in My Bench. `items` maps id to label; `hobbies` lists `{item, eur}` for every hobby, empty when `startupEurMin` is 0, adding up to about that figure. Reuse an item id only for genuinely the same purchase.
 - `data/pairs.json` — "Pairs well with" on hobby pages: one or two `{id, idea}` per hobby ID; skip a hobby rather than force a weak pair.
 - `js/state.js` — `localStorage` persistence (`hobby_atlas_state_v2`), sanitization, undo stack, URL sync.
 - `js/engine.js` — Filtering, gear classification, quiz scoring, similarity/affinity maps.
 - `js/location.js` — Find Nearby: venue search (OpenStreetMap Overpass + Nominatim) and map links, driven by the optional `location` field in `data/hobbies.json`.
-- `js/views/` — One ES module per view (`catalog.js`, `quiz.js`, `bench.js`, `interests.js`).
+- `js/views/` — One ES module per view (`catalog.js`, `quiz.js`, `bench.js`, `interests.js`, `useful.js`).
 - `styles/tokens.css` — Single source of truth for CSS custom properties (Terracotta light/dark themes).
 - `sw.js` — Offline service worker asset list and cache version.
 - `ROADMAP.md` — Project direction and phased plan for bringing Directory hobbies into Explore.
