@@ -177,3 +177,9 @@ test("the quiz strip on For fun comes after the page title", () => {
   const [title, strip, kinds] = ["<h1>For fun</h1>", 'id="quiz-banner"', 'id="domain-strip"'].map((s) => html.indexOf(s));
   assert.ok(title > 0 && strip > title && kinds > strip);
 });
+
+test("single-key shortcuts can be switched off, and the choice survives a backup", () => {
+  assert.equal(createDefaultState().singleKeys, true);
+  assert.equal(sanitizeState({}).singleKeys, true);
+  assert.equal(sanitizeState({ singleKeys: false }).singleKeys, false);
+});

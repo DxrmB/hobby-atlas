@@ -319,6 +319,7 @@ export function createDefaultState() {
     theme: prefersDark ? "dark" : "light",
     viewLayout: "grid",
     timerSound: true,
+    singleKeys: true,
     dismissed: [],
     shortlisted: [],
     active: [],
@@ -830,6 +831,7 @@ export function sanitizeState(raw) {
     theme: raw.theme === "dark" ? "dark" : "light",
     viewLayout,
     timerSound: raw.timerSound !== false,
+    singleKeys: raw.singleKeys !== false,
     dismissed: sanitizeIdList(raw.dismissed),
     // Pause was removed; anything paused stays on the Bench as shortlisted.
     shortlisted: sanitizeShortlisted(raw.shortlisted, raw.paused),

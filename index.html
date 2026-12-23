@@ -334,13 +334,14 @@
   <dialog id="shortcuts-modal" aria-labelledby="shortcuts-modal-heading" class="modal">
     <div class="modal-head"><h2 id="shortcuts-modal-heading">Keyboard Shortcuts</h2><button class="icon-btn" data-close="shortcuts-modal" aria-label="Close">✕</button></div>
     <div class="modal-body">
-      <div class="shortcut-row"><span>Focus search</span><kbd>/</kbd></div>
+      <label class="shortcut-row"><span>Single-key shortcuts (<kbd>/</kbd> <kbd>?</kbd> <kbd>1</kbd>–<kbd>9</kbd>)</span><input id="single-keys-toggle" type="checkbox" checked /></label>
+      <div class="shortcut-row" data-single-key><span>Focus search</span><kbd>/</kbd></div>
       <div class="shortcut-row"><span>Open command palette</span><span><kbd>Ctrl</kbd> <kbd>K</kbd></span></div>
       <div class="shortcut-row"><span>Undo last action</span><span><kbd>Ctrl</kbd> <kbd>Z</kbd></span></div>
       <div class="shortcut-row"><span>Close detail drawer</span><kbd>Esc</kbd></div>
-      <div class="shortcut-row"><span>Answer a quiz question</span><span><kbd>1</kbd>–<kbd>9</kbd></span></div>
+      <div class="shortcut-row" data-single-key><span>Answer a quiz question</span><span><kbd>1</kbd>–<kbd>9</kbd></span></div>
       <div class="shortcut-row"><span>Next or back in a quiz</span><span><kbd>Enter</kbd> <kbd>Backspace</kbd></span></div>
-      <div class="shortcut-row"><span>Open shortcuts list</span><kbd>?</kbd></div>
+      <div class="shortcut-row" data-single-key><span>Open shortcuts list</span><kbd>?</kbd></div>
     </div>
     <div class="modal-foot"><button class="btn" data-close="shortcuts-modal">Close</button></div>
   </dialog>

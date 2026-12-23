@@ -323,7 +323,7 @@ function handleQuizKey(e) {
   const options = root.querySelectorAll("[data-quiz-single], [data-quiz-multi], [data-mini-answer], [data-quiz-mood]");
   if (!options.length) return false;
   let target = null;
-  if (/^[1-9]$/.test(e.key)) target = options[Number(e.key) - 1];
+  if (/^[1-9]$/.test(e.key)) target = state.singleKeys ? options[Number(e.key) - 1] : null;
   else if (e.key === "Backspace") target = root.querySelector(".quiz-nav-back");
   // Enter on a focused button or link already presses it.
   else if (e.key === "Enter" && !e.target.closest?.("a, button")) target = root.querySelector(".quiz-nav-next");
@@ -1232,7 +1232,14 @@ async function sharePanel(kind, id) {
   else if (result === "failed") showToast(url ? `Copy this link: ${url}` : "Could not copy");
 }
 
+function applyKeySetting() {
+  document.documentElement.classList.toggle("no-single-keys", !state.singleKeys);
+  const toggle = document.getElementById("single-keys-toggle");
+  if (toggle) toggle.checked = state.singleKeys;
+}
+
 function renderAll() {
+  applyKeySetting();
   if (!dataReady) {
     if (activeView === "home") renderHome();
     return;
@@ -1658,6 +1665,11 @@ function wireEvents() {
   });
   document.getElementById("io-btn").addEventListener("click", openIoModal);
   document.getElementById("shortcuts-btn").addEventListener("click", () => document.getElementById("shortcuts-modal").showModal());
+  // People who dictate or type by voice can turn the one-key shortcuts off.
+  document.getElementById("single-keys-toggle").addEventListener("change", (e) => {
+    keepThroughUndo((s) => { s.singleKeys = e.target.checked; });
+    applyKeySetting();
+  });
   document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
 
   document.getElementById("more-menu-btn").addEventListener("click", (e) => {
@@ -2648,8 +2660,8 @@ function wireEvents() {
     if (e.key === "Tab" && !anyModalOpen) { trapPanelFocus(e); return; }
     if (inInput || anyModalOpen) return;
     if (activeView === "quiz" && !openHobbyId && !openInterestId && !openUsefulId && handleQuizKey(e)) return;
-    if (e.key === "?") { e.preventDefault(); document.getElementById("shortcuts-modal").showModal(); return; }
-    if (e.key === "/" && !openHobbyId && !openInterestId && !openUsefulId) {
+    if (e.key === "?" && state.singleKeys) { e.preventDefault(); document.getElementById("shortcuts-modal").showModal(); return; }
+    if (e.key === "/" && state.singleKeys && !openHobbyId && !openInterestId && !openUsefulId) {
       e.preventDefault();
       if (activeView === "home") { document.getElementById("home-root").querySelector("#home-search")?.focus(); return; }
       if (activeView === "useful") { document.getElementById("useful-root").querySelector("#useful-search")?.focus(); return; }

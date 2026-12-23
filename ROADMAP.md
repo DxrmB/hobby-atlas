@@ -188,7 +188,7 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 ## Next up
 - **No better source found** (rechecked 23 Dec 2026; 16 remain, recheck now and then): `art-toys`, `balance-board`, `busking`, `clothing-mending`, `conservation-work`, `contra-dancing`, `harmonica-tin-whistle`, `magnet-fishing`, `military-history`, `national-park-bagging`, `pen-plotting`, `simon-tatham-puzzles`, `solo-card-games`, `tablescaping`, `treehouse-building`, `world-heritage-site-visiting`.
 - **Videos** picked by any link pass were checked by title, channel and length, not watched.
-- **Accessibility left over**: single-key shortcuts cannot be turned off, and some columns truncate at 200% text on desktop.
+- **Accessibility left over**: at 200% text size some one- and two-line summaries are shortened with “…” (the full text is on the item’s page).
 - **NRAO** (radio astronomy) points to a Wayback copy while its sites are offline; try the original again around March 2027.
 
 ## Safety tag
@@ -286,7 +286,7 @@ Charlie asked to keep making everything better while away. Claude subagents, mer
 - **Useful**: areas, carry on, progress and notes; 77 checklist items reworded and three added (stroke and heart attack signs, carrying knives, claiming back tax).
 - **Curious**: one-pick chooser, grouped picks, queue; 43 picks added and 15 dead or hijacked addresses replaced.
 - **Quiz**: plain reasons, near-misses, wildcard, shareable results, fairer ranking (`js/quiz-rank.js`).
-- **First-visit walkthrough**: Back and Forward move through the app, one **Save** replaces Shortlist, Follow, Curious and Queue, plainer button names, saved topics show on My Bench and Home. Then: **Save** on skill pages, one row per thing on My Bench, clearer “tried it before” and “did it today” buttons, visible input borders, dark-mode checkboxes.
+- **First-visit walkthrough**: Back and Forward move through the app, one **Save** replaces Shortlist, Follow, Curious and Queue, plainer button names, saved topics show on My Bench and Home. Then: **Save** on skill pages, one row per thing on My Bench, clearer “tried it before” and “did it today” buttons, visible input borders, dark-mode checkboxes, and a switch for the single-key shortcuts.
 - **Checks**: a bug hunt (two tabs overwriting each other, undo after import, long quiz links) and an accessibility pass (keyboard, screen-reader names, contrast, targets, large text).
 - **Data**: about 525 fixes to hobby facts, safety warnings, jargon and quiz tags; shopping lists got missing safety kit and 11 starting costs rose to match; guide links repaired on 26 hobbies.
 

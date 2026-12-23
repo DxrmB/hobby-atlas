@@ -1493,6 +1493,11 @@ body:has(#detail-drawer.open) .toast { bottom: 76px; }
 
 .shortcut-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
 .shortcut-row:last-child { border-bottom: none; }
+label.shortcut-row { cursor: pointer; }
+.shortcut-row input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+/* Switched off: no hints for keys that will not work. */
+.no-single-keys :is(.search-hint, .quiz-key, .quiz-key-hint, #shortcuts-btn kbd) { display: none; }
+.no-single-keys .shortcut-row[data-single-key] { color: var(--muted); text-decoration: line-through; }
 
 .back-to-top {
   position: fixed;
