@@ -290,6 +290,7 @@ Charlie asked to keep making everything better while away. Claude subagents, mer
 - **Checks**: a bug hunt (two tabs overwriting each other, undo after import, long quiz links) and an accessibility pass (keyboard, screen-reader names, contrast, targets, large text).
 - **Data**: about 525 fixes to hobby facts, safety warnings, jargon and quiz tags; shopping lists got missing safety kit and 11 starting costs rose to match; guide links repaired on 26 hobbies.
 - **Safety**: the practical steps in Useful checked against official or recognised sources; 30 lines and two hobby notes corrected (rice times, starting fluid, stoves in tents, gas smell, mower refuelling and more). Then all 215 For fun hobbies tagged `#safety`: dangerous or illegal advice fixed (leaded solder, raw cured meat as a first project, capacitor discharging, fire spinning near dry grass, bows for hunting and more), “Stay safe” and Irish legal notes added where missing. Some points rest only on search summaries or non-Irish sources.
+- **Second walkthrough** (a teenager on a phone, rural, little money): Home search answers whole sentences, and the daily ideas fit an ordinary evening.
 - **Second bug hunt**: eight fixes (cursor jumping while typing, blank My Bench, junk link values, two-tab Hidden list and others).
 - **Prices**: starter prices for about 40 hobbies updated from Irish and EU shops (instruments, respirators, heat press and more). A few rest only on search results.
 
