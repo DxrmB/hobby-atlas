@@ -174,7 +174,7 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - 23 Dec 2026: all 201 B3 candidates reviewed; 110 tagged, 91 skipped, 195 hobbies now carry it. The tag no longer counts in Find Similar, recommendations or quiz rejections.
 - 23 Dec 2026: 20 more risky hobbies tagged (215 carry it). Also fixed 161 wrong tags on 147 hobbies left by the B3 tag merge (e.g. `fermentation` on retro game collecting, `drinks` on oil painting, `chemistry` on investing).
 
-## Planned features (not started)
+## Planned features (all built 23 Dec 2026)
 Chosen by Charlie, 22 Dec 2026.
 - **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures, not checked against shops.
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`. **Done** (23 Dec 2026).
