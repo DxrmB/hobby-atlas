@@ -1,4 +1,6 @@
-# Hobby Atlas — Development Guide
+# Otium — Development Guide
+
+The app was called Hobby Atlas until 23 Dec 2026. The repository, `hobby-atlas-standalone.html`, the cache name and the storage key keep the old name.
 
 Local-first vanilla JS catalog (no build step, no bundler, no accounts). Runs over a static HTTP server; `make build` also makes a single-file copy, `hobby-atlas-standalone.html` (not committed).
 

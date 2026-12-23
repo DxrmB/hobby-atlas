@@ -1640,7 +1640,7 @@ function wireEvents() {
     document.getElementById("dismissed-modal").close();
   });
 
-  document.getElementById("export-json-btn").addEventListener("click", () => { downloadTextFile(`hobby-atlas-backup-${todayIso()}.json`, JSON.stringify(state, null, 2)); showToast("Downloaded JSON backup"); });
+  document.getElementById("export-json-btn").addEventListener("click", () => { downloadTextFile(`otium-backup-${todayIso()}.json`, JSON.stringify(state, null, 2)); showToast("Downloaded JSON backup"); });
   document.getElementById("import-file-btn")?.addEventListener("click", () => { document.getElementById("import-file-input")?.click(); });
   document.getElementById("import-file-input")?.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
@@ -1658,7 +1658,7 @@ function wireEvents() {
       const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
       if (saved) showToast(`Imported ${file.name}`, () => performUndo());
-    } catch { showToast("That file is not a Hobby Atlas backup — nothing changed"); }
+    } catch { showToast("That file is not a Otium backup — nothing changed"); }
   });
   document.getElementById("import-apply-btn").addEventListener("click", () => {
     try {
@@ -1669,7 +1669,7 @@ function wireEvents() {
       const saved = persistState(); applyTheme(); quizDraft = getQuizDraft(state); quizUi = { phase: state.quiz ? "results" : "step", stepIndex: 0 }; renderAll();
       document.getElementById("io-modal").close();
       if (saved) showToast("Backup imported", () => performUndo());
-    } catch { showToast("That is not a Hobby Atlas backup — nothing changed"); }
+    } catch { showToast("That is not a Otium backup — nothing changed"); }
   });
   document.getElementById("reset-state-btn").addEventListener("click", () => {
     if (!window.confirm("Reset all saved hobbies, notes, ratings and sessions? Download a backup first if you want to keep them.")) return;

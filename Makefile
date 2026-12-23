@@ -3,7 +3,7 @@
 PORT ?= 8000
 
 help:
-	@echo "Hobby Atlas commands:"
+	@echo "Otium commands:"
 	@echo "  make check     Validate catalogs, rebuild standalone bundle, and run tests"
 	@echo "  make validate  Validate data/hobbies.json and data/interests.json"
 	@echo "  make build     Rebuild hobby-atlas-standalone.html"

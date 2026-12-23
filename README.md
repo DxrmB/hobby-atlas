@@ -1,4 +1,6 @@
-# Hobby Atlas
+# Otium
+
+Something to do with your free time. (Formerly Hobby Atlas.)
 
 Local-first catalog of **949 active hobbies** across 8 domains (seven of them split into subdomains) and **64 passive interests** across 6 themes — focused on helping you discover hobbies, jump to curated **off-app guides**, jot down **quick personal notes**, and **find nearby venues** for location-based activities. Zero accounts and offline-capable.
 

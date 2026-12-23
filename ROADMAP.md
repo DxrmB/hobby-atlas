@@ -1,6 +1,6 @@
-# Hobby Atlas Roadmap
+# Otium Roadmap
 
-Living plan for **Hobby Atlas**.
+Living plan for **Otium** (called Hobby Atlas until 23 Dec 2026).
 
 ## Current Direction
 - **Improve before adding**: keep improving the existing hobbies. New hobbies in `data/hobbies.json` only when Charlie specifically approves them (set 20 Dec 2026). Interests can be added any time.
@@ -198,7 +198,8 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - One entry can appear under both For fun and Useful (cooking) without being entered twice.
 - The quiz could start with "What are you in the mood for?" (idea, not decided).
 - Replaces the "a label, not a third category" rule under Daily-Life Skills. New entries still need Charlie's approval.
-- **Open**: the new name (suggested: Spare Time; not confirmed or checked for clashes), which entries go in Useful only, and what a Useful page shows (suggested: a tick-off checklist with guides).
+- **Name** (done 23 Dec 2026): Otium, Latin for free time spent well. An iPhone screen-time blocker shares it; no trademark check done.
+- **Open**: which entries go in Useful only, and what a Useful page shows (suggested: a tick-off checklist with guides).
 - A rename must keep saved data (`hobby_atlas_state_v2`); renaming the repository would change the site address.
 
 ## Daily-Life Skills
