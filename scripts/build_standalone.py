@@ -48,6 +48,7 @@ def build(output_path: Path = OUT):
     html = re.sub(r'\s*<link rel="stylesheet" href="\./styles/[^"]+" />\s*', "\n", html)
     html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
     html = html.replace('<link rel="manifest" href="./manifest.json" />\n', "")
+    html = html.replace('<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />\n', "")
 
     inline_script = (
         f"<script>\nwindow.__HOBBY_DATA__ = {data_json};\n"

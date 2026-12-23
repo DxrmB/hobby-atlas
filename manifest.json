@@ -1,16 +1,23 @@
 {
   "name": "Otium",
   "short_name": "Otium",
-  "description": "Something to do with your free time: a local-first catalog of hobbies and interests with faceted filters, weighted matching, action steps, side-by-side comparison, and session logging.",
+  "description": "Something to do with your free time: hobbies to try, useful skills and topics to get into. Works offline, no accounts.",
+  "id": "./",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f7f1e5",
   "theme_color": "#b05226",
+  "categories": ["lifestyle", "education"],
   "icons": [
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23b05226'/%3E%3Cpath d='M96 42a54 54 0 1 0 0 108 54 54 0 1 0 0-108zm0 24a30 30 0 1 1 0 60 30 30 0 1 1 0-60z' fill='%23fffdf9'/%3E%3C/svg%3E",
-      "sizes": "192x192",
-      "type": "image/svg+xml"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Match Quiz", "url": "./index.html?view=quiz", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "For fun", "url": "./index.html", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Useful", "url": "./index.html?view=useful", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Curious", "url": "./index.html?view=interests", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
