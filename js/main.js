@@ -264,7 +264,9 @@ function setInterestStatus(interestId, nextStatus) {
 function rememberMiniQuiz() {
   const { kind, answers, stepIndex, shared, fromLink } = quizUi;
   // Answers that came from a link never replace saved ones without "Keep as my answers".
-  if (shared || (fromLink && state.miniQuiz?.[kind]) || stepIndex < MINI_QUIZZES[kind].steps.length) return;
+  // Once the person changes one, they are their own and are kept as usual.
+  const untouched = fromLink && JSON.stringify(answers) === quizUi.linkAnswers;
+  if (shared || (untouched && state.miniQuiz?.[kind]) || stepIndex < MINI_QUIZZES[kind].steps.length) return;
   keepThroughUndo((s) => { s.miniQuiz = { ...s.miniQuiz, [kind]: structuredClone(answers) }; });
 }
 
@@ -1947,7 +1949,8 @@ function wireEvents() {
       const stepIndex = Number(miniGo.dataset.miniGo);
       // Once changed, the answers no longer match the link they came from.
       const fromLink = Boolean(quizUi.shared || quizUi.fromLink);
-      quizUi = stepIndex < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "mini", kind: quizUi.kind, answers: quizUi.answers, stepIndex, fromLink };
+      const linkAnswers = quizUi.shared ? JSON.stringify(quizUi.answers) : quizUi.linkAnswers;
+      quizUi = stepIndex < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "mini", kind: quizUi.kind, answers: quizUi.answers, stepIndex, fromLink, linkAnswers };
       if (stepIndex >= 0) rememberMiniQuiz();
       renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }

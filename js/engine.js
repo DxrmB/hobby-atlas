@@ -887,9 +887,12 @@ function searchVocabulary(hobbies) {
   return vocab;
 }
 
+// Real activities the catalog does not have: an empty result beats "curling" for "hurling".
+const NOT_IN_CATALOG = new Set(["hurling", "camogie"]);
+
 // A word the catalog has never heard of becomes the closest one it has.
 function fixTypo(term, vocab) {
-  if (term.length < 4 || /\d/.test(term) || SEARCH_FILLER.has(term) || Object.hasOwn(SEARCH_WISHES, term)) return term;
+  if (term.length < 4 || /\d/.test(term) || SEARCH_FILLER.has(term) || NOT_IN_CATALOG.has(term) || Object.hasOwn(SEARCH_WISHES, term)) return term;
   for (const word of vocab.keys()) if (word.startsWith(term)) return term;
   const max = term.length < 7 ? 1 : 2;
   let best = term;
