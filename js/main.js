@@ -29,7 +29,7 @@ import {
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
   renderInterestsView, renderInterestDrawer, getInterestState, countKnown,
-  chooseInterestPick, interestPickStatus, markInterestOpened, setInterestFinished, rememberInterestOffer,
+  chooseInterestPick, interestPickStatus, markInterestOpened, setInterestFinished, rememberInterestOffer, savedTopicIds,
 } from "./views/interests.js";
 import {
   getUsefulItems, getUsefulProgress, searchUsefulItems, renderUsefulView, renderUsefulResults, renderUsefulDrawer,
@@ -1249,7 +1249,14 @@ function renderAll() {
   const elBench = document.getElementById("badge-bench");
   const elDis = document.getElementById("dismissed-count");
   const known = new Set(everything.map((h) => h.id));
-  if (elBench) elBench.textContent = String(new Set([...(state.active || []), ...state.shortlisted].filter((id) => known.has(id))).size);
+  if (elBench) {
+    // Everything saved: hobbies, topics and links still to open. Nothing to count, no pill.
+    const interests = getInterestState(state);
+    const saved = new Set([...(state.active || []), ...state.shortlisted].filter((id) => known.has(id))).size
+      + savedTopicIds(state).length + interests.savedLinks.filter((l) => !l.done).length;
+    elBench.textContent = String(saved);
+    elBench.classList.toggle("hidden", !saved);
+  }
   if (elDis) elDis.textContent = String(state.dismissed.filter((id) => known.has(id)).length);
   const menuLabel = document.getElementById("location-menu-label");
   if (menuLabel) {

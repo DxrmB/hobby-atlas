@@ -5,7 +5,7 @@ import {
 import { renderHobbyIconTile } from "../icons.js";
 import { getTopRecommendations, buildShoppingList } from "../engine.js";
 import { getStartedUseful, getNextUsefulStep, getUsefulProgress } from "./useful.js";
-import { getInterestState, INTEREST_FORMAT_LABELS } from "./interests.js";
+import { getInterestState, savedTopicIds, INTEREST_FORMAT_LABELS } from "./interests.js";
 
 const BENCH_QUEUE_SHOWN = 5;
 
@@ -116,6 +116,22 @@ function renderBenchQueueHtml(queued, interestsData) {
     </section>`;
 }
 
+// Topics saved from Curious.
+function renderBenchTopicsHtml(topics) {
+  if (!topics.length) return "";
+  return `
+    <section class="bench-section">
+      <div class="hairline-group-head"><h2>Saved topics (${topics.length})</h2></div>
+      <div class="hairline-list">${topics.map((it) => `
+        <div class="hairline-row bench-row" data-int-open="${escapeHtml(it.id)}">
+          <div class="hairline-main">
+            <span class="hairline-title"><button type="button" class="card-primary-btn">${escapeHtml(it.name)}</button></span>
+            <span class="hairline-sub">${escapeHtml(it.tagline)}</span>
+          </div>
+        </div>`).join("")}</div>
+    </section>`;
+}
+
 // A list opened from a friend's "?list=" link. Nothing is saved until a button is pressed.
 function renderSharedListHtml(shared, state) {
   if (!shared) return "";
@@ -212,9 +228,11 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const recs = getTopRecommendations(allHobbies, state, 6, interestsData, noSuggest);
   const started = getStartedUseful(usefulItems, state);
   const queued = getInterestState(state).savedLinks.filter((l) => !l.done);
+  const savedTopics = new Set(savedTopicIds(state));
+  const topics = (interestsData?.interests || []).filter((it) => savedTopics.has(it.id));
   const rated = Object.keys(state.ratings || {}).some((id) => state.ratings[id] && byId.has(id));
   const empty = !(active.length || shortlisted.length || tried.length || state.sessions.length
-    || started.length || queued.length || rated);
+    || started.length || queued.length || savedTopics.size || rated);
   const canShare = shortlisted.some((h) => !h.isCustom);
 
   const renderRows = (items, { showLog = true } = {}) => {
@@ -323,6 +341,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
     ) : "",
     renderBenchSkillsHtml(started, state),
     renderBenchQueueHtml(queued, interestsData),
+    renderBenchTopicsHtml(topics),
     renderShoppingHtml(shortlisted, shopping),
     recsHtml ? section("You might also like", recsHtml, `<span class="bench-note">Based on what you’ve saved and rated</span>`) : "",
     tried.length ? section(`Tried (${tried.length})`, renderRows(tried)) : "",

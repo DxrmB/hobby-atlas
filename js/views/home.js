@@ -2,7 +2,7 @@
 import { escapeHtml, safeUrl, splitSafety } from "../utils.js";
 import { renderIcon, renderHobbyIconTile } from "../icons.js";
 import { getStartedUseful, getNextUsefulStep, getUsefulProgress, searchUsefulItems } from "./useful.js";
-import { getInterestState, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
+import { getInterestState, savedTopicIds, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
 import { prepareSearch } from "../engine.js";
 
 export const HOME_TIMES = [
@@ -58,6 +58,7 @@ const HOME_SESSION_WORDS = {
 const HOME_CARRY_HOBBIES = 3;
 const HOME_CARRY_SKILLS = 2;
 const HOME_CARRY_PICKS = 2;
+const HOME_CARRY_TOPICS = 2;
 
 // A fixed scramble of a string: the same day gives the same order, the next day another.
 function homeHash(text) {
@@ -149,22 +150,28 @@ export function chooseHomeIdeas({ hobbies, usefulItems, interests, state, day, t
   };
 }
 
-// What the person already has on the go: their hobbies, part-done checklists and queued picks.
-export function getHomeCarryOn({ hobbies, usefulItems, state }) {
+// What the person already has on the go: their hobbies, part-done checklists,
+// saved links and saved topics.
+export function getHomeCarryOn({ hobbies, usefulItems, state, interests = null }) {
   const byId = new Map(hobbies.map((h) => [h.id, h]));
   const active = (state.active || []).filter((id) => byId.has(id));
   const saved = (state.shortlisted || []).filter((id) => byId.has(id) && !active.includes(id));
+  const skills = getStartedUseful(usefulItems, state);
+  // A hobby whose checklist row is shown is not listed a second time.
+  const ticking = new Set(skills.slice(0, HOME_CARRY_SKILLS).map((item) => item.id));
   const own = [
     ...active.map((id) => ({ hobby: byId.get(id), why: "You’re doing this" })),
     ...saved.map((id) => ({ hobby: byId.get(id), why: "Saved" })),
-  ];
-  const skills = getStartedUseful(usefulItems, state);
+  ].filter((x) => !ticking.has(x.hobby.id));
   const picks = getInterestState(state).savedLinks.filter((l) => !l.done && safeUrl(l.url));
+  const savedTopics = new Set(savedTopicIds(state));
+  const topics = (interests?.interests || []).filter((it) => savedTopics.has(it.id));
   return {
     hobbies: own.slice(0, HOME_CARRY_HOBBIES),
     skills: skills.slice(0, HOME_CARRY_SKILLS),
     picks: picks.slice(0, HOME_CARRY_PICKS),
-    total: own.length + skills.length + picks.length,
+    topics: topics.slice(0, HOME_CARRY_TOPICS),
+    total: own.length + skills.length + picks.length + topics.length,
   };
 }
 
@@ -334,6 +341,10 @@ function renderCarryOn(carry, state, interests) {
           <span class="home-chevron" aria-hidden="true">↗</span>
         </a></li>`;
     }),
+    ...carry.topics.map((topic) => renderCarryRow(
+      `data-int-open="${escapeHtml(topic.id)}"`, `<span class="hobby-icon-tile icon-tile-sm">${renderIcon("compass")}</span>`,
+      topic.name, "Saved topic",
+    )),
   ].join("");
   return `
     <section class="home-block" aria-labelledby="home-carry-title">
@@ -452,7 +463,7 @@ export function renderHomeView(root, {
       <span class="home-door-text"><span class="home-door-title">${escapeHtml(d.title)}</span><span class="home-door-line">${escapeHtml(d.line)}</span></span>
       <span class="home-chevron" aria-hidden="true">›</span>
     </button></li>`).join("");
-  const carry = getHomeCarryOn({ hobbies, usefulItems, state });
+  const carry = getHomeCarryOn({ hobbies, usefulItems, state, interests });
   const chips = HOME_TIMES.map((t) => `<button type="button" class="chip ${t.id === time ? "active" : ""}" data-home-time="${t.id}" aria-pressed="${t.id === time}">${escapeHtml(t.label)}</button>`).join("");
   const main = searching ? renderHomeResults(found, loading) : `
       <ul class="home-doors">${doors}</ul>

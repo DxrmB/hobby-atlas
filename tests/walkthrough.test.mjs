@@ -154,3 +154,25 @@ test("Back returns to the page before, in sections and in the side panel", async
   assert.match(page.get("hobby-grid").innerHTML, /aria-pressed="true">★/, "saved");
   assert.deepEqual(order(), before);
 });
+
+test("saved topics and links show on Home and My Bench", async () => {
+  const { createDefaultState } = await import("../js/state.js");
+  const { renderBenchView } = await import("../js/views/bench.js");
+  const { getHomeCarryOn } = await import("../js/views/home.js");
+  const interests = read("interests");
+  const [followed, curious] = interests.interests;
+  const state = createDefaultState();
+  // "curious" is how an older version saved a topic.
+  state.interests.following = [followed.id];
+  state.interests.curious = [curious.id];
+
+  const box = { innerHTML: "" };
+  renderBenchView(box, read("hobbies"), state, "all", interests);
+  assert.ok(!box.innerHTML.includes("Nothing saved yet"));
+  assert.match(box.innerHTML, /Saved topics \(2\)/);
+  for (const it of [followed, curious]) assert.ok(box.innerHTML.includes(`data-int-open="${it.id}"`), it.id);
+
+  const carry = getHomeCarryOn({ hobbies: [], usefulItems: [], state, interests });
+  assert.deepEqual(carry.topics.map((it) => it.id), [followed.id, curious.id]);
+  assert.equal(carry.total, 2);
+});
