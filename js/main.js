@@ -17,7 +17,7 @@ import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
-import { QUIZ_STEPS, MINI_QUIZZES, quizRunEnd, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
+import { QUIZ_STEPS, MINI_QUIZZES, nextQuizStep, prevQuizStep, pruneQuiz, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
@@ -1074,7 +1074,7 @@ function toggleTheme() {
 
 function saveQuiz() {
   if (countAnsweredQuizSteps(quizDraft) === 0) return false;
-  const quiz = sanitizeQuiz(structuredClone(quizDraft));
+  const quiz = sanitizeQuiz(pruneQuiz(structuredClone(quizDraft)));
   if (!quiz) return false;
   keepThroughUndo((s) => { s.quiz = quiz; });
   return true;
@@ -1525,8 +1525,9 @@ function wireEvents() {
     if (single) {
       quizDraft[single.dataset.quizSingle] = single.dataset.val;
       const step = quizUi.stepIndex || 0;
-      if (step >= quizRunEnd(step)) { saveQuiz(); quizUi = { phase: "results", stepIndex: step }; }
-      else quizUi = { phase: "step", stepIndex: step + 1 };
+      const next = nextQuizStep(step, quizDraft);
+      if (next === null) { saveQuiz(); quizUi = { phase: "results", stepIndex: step }; }
+      else quizUi = { phase: "step", stepIndex: next };
       renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
     }
     const multi = e.target.closest("[data-quiz-multi]");
@@ -1575,13 +1576,13 @@ function wireEvents() {
     const miniTopic = e.target.closest("[data-open-interest]");
     if (miniTopic) { openInterestDrawer(miniTopic.dataset.openInterest); return; }
     if (e.target.closest("[data-quiz-prev]")) {
-      const prev = (quizUi.stepIndex || 0) - 1;
+      const prev = prevQuizStep(quizUi.stepIndex || 0, quizDraft);
       quizUi = prev < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "step", stepIndex: prev };
       renderAll(); return;
     }
     if (e.target.closest("[data-quiz-next]")) {
-      const next = (quizUi.stepIndex || 0) + 1;
-      if (next > quizRunEnd(next - 1)) {
+      const next = nextQuizStep(quizUi.stepIndex || 0, quizDraft);
+      if (next === null) {
         saveQuiz();
         quizUi = { phase: "results", stepIndex: next - 1 };
       } else quizUi = { phase: "step", stepIndex: next };

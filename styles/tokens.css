@@ -51,6 +51,11 @@
   --dom-making: #c05621;
   --dom-visual: #b5346c;
   --dom-food: #9c6a00;
+  --dom-dance: #9d2f8f;
+  --dom-history: #8a5a3b;
+  --dom-music: #4a4fc4;
+  --dom-watching: #56707f;
+  --dom-home: #5f7a1f;
 
   --cover-base: color-mix(in srgb, var(--c, var(--accent-raw)) 12%, #f3e9d8);
   --cover-glow: 48%;
@@ -136,6 +141,11 @@
   --dom-making: #ff9f59;
   --dom-visual: #f47eb8;
   --dom-food: #f5cd48;
+  --dom-dance: #e58bdc;
+  --dom-history: #d3a281;
+  --dom-music: #9ea3ff;
+  --dom-watching: #9fc0d3;
+  --dom-home: #b7d665;
 
   --cover-base: color-mix(in srgb, var(--c, var(--accent-raw)) 14%, #1b1613);
   --cover-glow: 58%;

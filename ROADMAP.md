@@ -29,7 +29,7 @@ Decided (23 Dec 2026): no repository rename for now; the aim is making the app v
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 949 hobbies across 8 domains (281 Free, 261 Low, 317 Moderate, 90 High; Food, Home & Practical 139, Physical & Dexterity 153, Logic, Math & Computing 38, Puzzles & Games 59, Science, Observation & Learning 62, Outdoors & Nature 145, Making, Fixing & Craft 170, Visual, Audio & Expression 183). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 58 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 19 tier-1) for the fresh Explore first screen. 949 have all three guide levels (8 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,587 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
+- **Explore** (`data/hobbies.json`): 949 hobbies across 13 domains (281 Free, 261 Low, 317 Moderate, 90 High; Logic, Math & Computing 38, Puzzles & Games 59, Sport & Fitness 107, Dance & Circus 46, Outdoors & Nature 134, Science 26, History, Language & Collecting 47, Making, Fixing & Craft 170, Art, Photo & Writing 82, Music & Performance 76, Watching & Reading 25, Food & Drink 68, Home, Garden & Pets 71). 476 have `location` metadata (362 venues, 155 required, 207 optional, 95 with separate `supplies` shop searches; 114 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 59 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 20 tier-1) for the fresh Explore first screen. 949 have all three guide levels (all 13 domains finished); 235 non-Reddit/Wikipedia tool and site links across 203 hobbies carry `level: "tool"` (1,475 `start`, 1,587 `further`, 1,317 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 23 carry Ireland-fact-checked `ageLegal` notes (17 with `minAge`, 6 `Legal note` only). All 366 outdoor and hybrid hobbies (231 outdoors, 135 hybrid) have `weather` (202 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (232 false, 134 true).
 - **Interests** (`data/interests.json`): 76 topics across 7 themes, 709 starter picks: 673 sources (198 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Milestones
@@ -167,8 +167,11 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 - **Open Library**: rechecked 23 Dec 2026, all 180 links load and match their titles.
 - **Hobbies vs Interests boundary**: decided (21 Dec 2026). Reading and Classic & Sci-Fi Short Fiction stay as hobbies; Philosophy is an interest only (hobby dropped, see B8); Logic Fallacies & Thought Experiments stays.
 
+## Domains and quizzes
+- **23 Dec 2026** (Charlie chose): 8 domains became 13, quizzes gained follow-up questions, and every hobby was tagged `noise`, `mess` and `space` (by subdomain with per-hobby overrides; judgement calls, not checked one by one). Old domain names in saved quizzes and links are mapped.
+
 ## Subdomains
-- **Built 22 Dec 2026** (Charlie approved the draft): every hobby outside Logic, Math & Computing has one `subdomain` (911 hobbies, 46 groups), shown as a second chip row under the selected domain. This replaces the B11 hobby families idea.
+- **Built 22 Dec 2026** (Charlie approved the draft): every hobby outside Logic, Math & Computing has one `subdomain` (now 911 hobbies, 48 groups), shown as a second chip row under the selected domain. This replaces the B11 hobby families idea.
 - Sorted in one pass, so expect a few misplacements; fix them as they are spotted. A review on 23 Dec 2026 moved 26.
 
 ## Browser pass (22 Dec 2026)

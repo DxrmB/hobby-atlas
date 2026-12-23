@@ -31,7 +31,7 @@ import {
   renderCardHtml, renderListHtml, renderSubdomainStrip, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
-import { QUIZ_STEPS, CORE_STEPS, quizRunEnd, MINI_QUIZZES, rankUseful, rankInterests, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
+import { QUIZ_STEPS, CORE_STEPS, nextQuizStep, prevQuizStep, pruneQuiz, MINI_QUIZZES, rankUseful, rankInterests, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
 import {
   createInterestFilters, getInterestStatus, filterInterests,
   renderInterestRowHtml, renderInterestCardHtml, renderInterestsView, countKnown,
@@ -1291,22 +1291,46 @@ test("A4 Explore search, pills, skillCeiling filter, hybrid setting, and fresh t
   assert.equal(quizHybrid.sub, "Mix of indoor, outdoor, or screen");
 });
 
-test("quiz: five main questions, optional fine-tuning, and well-known easy hobbies first", () => {
-  assert.equal(CORE_STEPS, 5);
-  assert.deepEqual(QUIZ_STEPS.slice(0, CORE_STEPS).map((s) => s.field), ["vibe", "settings", "maxCost", "social", "session"]);
-  assert.equal(quizRunEnd(0), 4);
-  assert.equal(quizRunEnd(CORE_STEPS), QUIZ_STEPS.length - 1);
+test("quiz: main questions, optional fine-tuning, and well-known easy hobbies first", () => {
+  assert.equal(CORE_STEPS, 11);
+  assert.deepEqual(QUIZ_STEPS.slice(0, CORE_STEPS).map((s) => s.field), ["vibe", "domains", "kinds", "settings", "maxCost", "social", "session", "space", "noise", "mess", "intensity"]);
   const box = { innerHTML: "" };
   const state = createDefaultState();
-  renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: 4 });
-  assert.ok(box.innerHTML.includes("Question 5 of 5") && box.innerHTML.includes("See My Matches"));
-  renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: 5 });
+  renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: 0 });
+  assert.ok(box.innerHTML.includes("Question 1 of 9"), "kinds and effort wait for an answer that needs them");
+  renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: CORE_STEPS });
   assert.ok(box.innerHTML.includes("Fine-tune 1 of 4"));
   renderQuizView(box, { vibe: "any" }, hobbies, state, { phase: "results" });
   assert.ok(box.innerHTML.includes("+ Fine-tune") && !box.innerHTML.includes('title="Edit Prep"'));
   const base = hobbies.find((h) => !h.popularity && h.learningCurve === "steep");
   const score = (extra) => scoreHobbyForQuiz({ ...base, ...extra }, { maxCost: "high" }).score;
   assert.ok(score({ popularity: 3 }) > score({}) && score({ learningCurve: "easy" }) > score({}));
+});
+
+test("quiz follow-ups depend on earlier answers", () => {
+  const at = (field) => QUIZ_STEPS.findIndex((s) => s.field === field);
+  assert.equal(nextQuizStep(at("vibe"), {}), at("domains"));
+  assert.equal(nextQuizStep(at("domains"), {}), at("settings"), "no areas picked, so no kinds question");
+  assert.equal(nextQuizStep(at("domains"), { domains: ["Food & Drink"] }), at("kinds"));
+  assert.equal(nextQuizStep(at("session"), { settings: ["outdoors"] }), null, "nothing at home to ask about");
+  assert.equal(nextQuizStep(at("session"), { settings: ["outdoors"], vibe: "active-body" }), at("intensity"));
+  assert.equal(nextQuizStep(at("noise"), { vibe: "sharp-logic" }), null);
+  assert.equal(prevQuizStep(at("settings"), {}), at("domains"));
+  assert.equal(prevQuizStep(0, {}), -1);
+  assert.deepEqual(pruneQuiz({ domains: ["Food & Drink"], kinds: ["Music", "Cooking & Baking"], settings: ["outdoors"], noise: "quiet" }),
+    { domains: ["Food & Drink"], kinds: ["Cooking & Baking"], settings: ["outdoors"] });
+
+  const box = { innerHTML: "" };
+  renderQuizView(box, { vibe: "sharp-logic" }, hobbies, createDefaultState(), { phase: "step", stepIndex: at("domains") });
+  assert.ok(box.innerHTML.includes('data-val="Science"') && !box.innerHTML.includes('data-val="Food &amp; Drink"'));
+
+  const top = (quiz) => hobbies.filter((h) => scoreHobbyForQuiz(h, quiz).score === Math.max(...hobbies.map((x) => scoreHobbyForQuiz(x, quiz).score)));
+  assert.ok(top({ domains: ["Food & Drink"], kinds: ["Cooking & Baking"] }).every((h) => h.subdomain === "Cooking & Baking"));
+  assert.ok(top({ noise: "quiet", mess: "clean", space: "small" }).every((h) => h.noise === "quiet" && h.mess === "clean" && h.space === "small"));
+  assert.ok(top({ intensity: "high" }).every((h) => h.energy === "high"));
+
+  const old = sanitizeState({ quiz: { domains: ["Food, Home & Practical"], kinds: ["Music", "nope"], noise: "quiet", mess: "bad" } }).quiz;
+  assert.deepEqual(old, { noise: "quiet", kinds: ["Music"], domains: ["Food & Drink", "Home, Garden & Pets"] });
 });
 
 test("B6 duplicate gear field removed: data, validator, search, and Compare use gearTiers.starter", () => {
@@ -1381,21 +1405,16 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
   const mainJs = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
   const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
 
-  // 1. Curated popularity field: 40-60 hobbies across all 8 domains, integers 1..3
+  // 1. Curated popularity field: 40-60 hobbies across all domains, integers 1..3
   const popHobbies = hobbies.filter((h) => h.popularity !== undefined);
   assert.ok(popHobbies.length >= 40 && popHobbies.length <= 60, `expected 40-60 popularity hobbies, got ${popHobbies.length}`);
-  assert.equal(new Set(popHobbies.map((h) => h.domain)).size, 8);
+  assert.equal(new Set(popHobbies.map((h) => h.domain)).size, new Set(hobbies.map((h) => h.domain)).size);
   for (const h of popHobbies) {
     assert.ok(Number.isInteger(h.popularity) && h.popularity >= 1 && h.popularity <= 3, `invalid popularity ${h.popularity} on ${h.id}`);
   }
   const top8 = filterAndSortHobbies(hobbies, createDefaultState(), createDefaultFilters()).slice(0, 8).map((r) => r.hobby);
-  assert.equal(new Set(top8.map((h) => h.domain)).size, 8, "fresh top 8 should include all 8 domains");
+  assert.equal(new Set(top8.map((h) => h.domain)).size, 8, "fresh top 8 should be 8 different domains");
   assert.ok(top8.every((h) => h.popularity === 3), "fresh top 8 should be the tier-3 flagship hobbies");
-  const top8Ids = new Set(top8.map((h) => h.id));
-  for (const expected of ["home-cooking", "running-c25k", "lichess", "photography", "hiking", "language-learning", "woodworking", "coding-side-projects"]) {
-    assert.ok(top8Ids.has(expected), `expected ${expected} in fresh top 8, got ${[...top8Ids].join(", ")}`);
-  }
-
   // Popularity does not override quiz matching or personal affinity
   const chessHobby = hobbies.find((h) => h.id === "lichess");
   const quizState = { ...createDefaultState(), quiz: { maxCost: "high", domains: ["Outdoors & Nature"], settings: ["outdoors"] } };
@@ -2144,7 +2163,7 @@ test("subdomains cover their domains and filter Explore", () => {
     const groups = SUBDOMAINS[h.domain];
     assert.ok(groups ? groups.includes(h.subdomain) : h.subdomain === undefined, h.id);
   }
-  const domain = "Visual, Audio & Expression";
+  const domain = "Music & Performance";
   const filters = { ...createDefaultFilters(), domain, subdomain: "Music" };
   const out = filterAndSortHobbies(hobbies, createDefaultState(), filters);
   assert.equal(out.length, hobbies.filter((h) => h.domain === domain && h.subdomain === "Music").length);
@@ -2436,7 +2455,7 @@ test("Useful and Curious have their own quizzes", () => {
     renderQuizView(box, {}, [], {}, { phase: "mini", kind, stepIndex: 0, answers: {} });
     assert.ok(box.innerHTML.includes(quiz.steps[0].question));
   }
-  renderQuizView(box, {}, [], {}, { phase: "mini", kind: "useful", stepIndex: 2, answers: {} }, { usefulItems: items, areas });
+  renderQuizView(box, {}, [], {}, { phase: "mini", kind: "useful", stepIndex: MINI_QUIZZES.useful.steps.length, answers: {} }, { usefulItems: items, areas });
   assert.ok(box.innerHTML.includes('data-open-useful="b-free"') && !box.innerHTML.includes("<i>"));
 });
 

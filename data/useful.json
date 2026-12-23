@@ -2187,6 +2187,8 @@
   "entries": [
     {
       "id": "driving",
+      "learningCurve": "moderate",
+      "setting": "outdoors",
       "paid": true,
       "name": "Driving a Car",
       "icon": "compass",
@@ -2263,6 +2265,8 @@
     },
     {
       "id": "home-cleaning",
+      "learningCurve": "easy",
+      "setting": "indoors",
       "name": "Home Cleaning",
       "icon": "droplet",
       "tagline": "Clean kitchens, bathrooms and stains safely",
@@ -2336,6 +2340,8 @@
     },
     {
       "id": "online-safety",
+      "learningCurve": "easy",
+      "setting": "on-screen",
       "name": "Online Safety",
       "icon": "shield",
       "tagline": "Protect your accounts and spot scams",
@@ -2404,6 +2410,8 @@
     },
     {
       "id": "study-skills",
+      "learningCurve": "easy",
+      "setting": "indoors",
       "name": "Study Skills and Time Management",
       "icon": "clock",
       "tagline": "Plan your time and study so it sticks",
@@ -2472,6 +2480,8 @@
     },
     {
       "id": "job-applications",
+      "learningCurve": "moderate",
+      "setting": "hybrid",
       "name": "CVs and Job Interviews",
       "icon": "briefcase",
       "tagline": "Apply for jobs and interview with confidence",
@@ -2540,6 +2550,8 @@
     },
     {
       "id": "bills-and-tax",
+      "learningCurve": "moderate",
+      "setting": "indoors",
       "name": "Bills, Payslips and Tax",
       "icon": "coins",
       "tagline": "Understand what you are paid and what you pay",
@@ -2618,6 +2630,8 @@
     },
     {
       "id": "food-shopping-meal-planning",
+      "learningCurve": "easy",
+      "setting": "hybrid",
       "name": "Food Shopping and Meal Planning",
       "icon": "shopping-bag",
       "tagline": "Plan meals, shop to a budget, waste less",

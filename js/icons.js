@@ -181,12 +181,17 @@ export const ICONS = {
 export const DOMAIN_DEFAULT_ICON = {
   "Logic, Math & Computing": "cpu",
   "Puzzles & Games": "puzzle",
-  "Physical & Dexterity": "activity",
+  "Sport & Fitness": "dumbbell",
+  "Dance & Circus": "activity",
   "Outdoors & Nature": "trees",
-  "Science, Observation & Learning": "microscope",
+  "Science": "microscope",
+  "History, Language & Collecting": "scroll",
   "Making, Fixing & Craft": "wrench",
-  "Visual, Audio & Expression": "palette",
-  "Food, Home & Practical": "utensils",
+  "Art, Photo & Writing": "palette",
+  "Music & Performance": "music",
+  "Watching & Reading": "book-open",
+  "Food & Drink": "utensils",
+  "Home, Garden & Pets": "home",
 };
 
 export function getHobbyIconName(hobby) {

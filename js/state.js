@@ -1,3 +1,4 @@
+import { LEGACY_DOMAINS, domainOfSubdomain } from "./utils.js";
 const STORAGE_KEY = "hobby_atlas_state_v2";
 const MAX_UNDO = 30;
 export const MAX_RECENT_PICKS = 8;
@@ -19,6 +20,13 @@ const VALID_QUIZ_VENUE = new Set(["home", "venue", "any"]);
 const VALID_QUIZ_COMMITMENT = new Set(["zero", "light", "ongoing", "any"]);
 const VALID_QUIZ_VIBE = new Set(["sharp-logic", "chill-unwind", "tactile-hands", "active-body", "any"]);
 const VALID_QUIZ_SOCIAL = new Set(["solo", "group", "any"]);
+const VALID_QUIZ_TRAITS = {
+  space: new Set(["small", "any"]),
+  noise: new Set(["quiet", "some", "any"]),
+  mess: new Set(["clean", "some", "any"]),
+  intensity: new Set(["low", "medium", "high", "any"]),
+  challenge: new Set(["easy", "deep", "any"]),
+};
 const VALID_QUIZ_DAILY = new Set(["yes", "any"]);
 
 const MAX_ID_LEN = 120;
@@ -120,6 +128,13 @@ export function sanitizeQuiz(raw) {
   if (!isPlainObject(raw)) return null;
   const out = {};
   if (VALID_QUIZ_COST.has(raw.maxCost)) out.maxCost = raw.maxCost;
+  for (const [field, values] of Object.entries(VALID_QUIZ_TRAITS)) {
+    if (values.has(raw[field])) out[field] = raw[field];
+  }
+  if (Array.isArray(raw.kinds)) {
+    const kinds = sanitizeStringArray(raw.kinds, 80, 60).filter(domainOfSubdomain);
+    if (kinds.length > 0) out.kinds = [...new Set(kinds)];
+  }
   if (Array.isArray(raw.settings)) {
     const valid = [...new Set(raw.settings.filter((s) => VALID_QUIZ_SETTINGS.has(s)))];
     if (valid.length > 0) out.settings = valid;
@@ -140,7 +155,7 @@ export function sanitizeQuiz(raw) {
   if (VALID_QUIZ_DAILY.has(raw.dailyLife)) out.dailyLife = raw.dailyLife;
   if (Array.isArray(raw.domains)) {
     const valid = sanitizeStringArray(raw.domains, 80, 20);
-    if (valid.length > 0) out.domains = valid;
+    if (valid.length > 0) out.domains = [...new Set(valid.flatMap((d) => LEGACY_DOMAINS[d] || [d]))];
   }
   return Object.keys(out).length > 0 ? out : null;
 }
@@ -172,7 +187,7 @@ function sanitizeCustomHobby(h) {
   const next = {
     id,
     name,
-    domain: typeof h.domain === "string" && h.domain.trim() ? h.domain.trim().slice(0, 80) : "Making, Fixing & Craft",
+    domain: typeof h.domain === "string" && h.domain.trim() ? (LEGACY_DOMAINS[h.domain.trim()]?.[0] || h.domain.trim().slice(0, 80)) : "Making, Fixing & Craft",
     tagline: typeof h.tagline === "string" ? h.tagline.trim().slice(0, 200) : "",
     summary: typeof h.summary === "string" ? h.summary.trim().slice(0, 2000) : "",
     setting: VALID_QUIZ_SETTINGS.has(h.setting) ? h.setting : "indoors",
@@ -839,6 +854,11 @@ export function applyUrlToFilters(filters) {
     if (params.get("q")) filters.query = params.get("q");
     if (params.get("domain")) filters.domain = params.get("domain");
     if (params.get("sub")) filters.subdomain = params.get("sub");
+    if (filters.subdomain === "Science & Tech") filters.subdomain = "Experiments & Tech";
+    const moved = domainOfSubdomain(filters.subdomain);
+    if (LEGACY_DOMAINS[filters.domain]) filters.domain = moved || "all";
+    else if (moved && filters.domain !== "all") filters.domain = moved;
+    if (!moved) filters.subdomain = "all";
     if (params.get("setting")) filters.setting = params.get("setting");
     if (params.get("cost")) filters.cost = params.get("cost");
     if (params.get("budget")) filters.budget = sanitizeBudget(params.get("budget"));

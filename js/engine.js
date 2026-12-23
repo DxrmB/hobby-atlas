@@ -1,4 +1,6 @@
-import { COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, SETTING_LABELS, LEARNING_CURVE_ORDER } from "./utils.js";
+import {
+  COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, SETTING_LABELS, LEARNING_CURVE_ORDER, DOMAIN_META, domainOfSubdomain,
+} from "./utils.js";
 import { matchesLocationFilter } from "./location.js";
 
 const COMMITMENT_ORDER = { zero: 0, light: 1, ongoing: 2 };
@@ -48,6 +50,8 @@ const COMMITMENT_REASON_LABELS = {
   light: "Light routine",
   ongoing: "Ongoing",
 };
+
+const ENERGY_ORDER = { low: 0, medium: 1, high: 2 };
 
 export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   if (!quiz || typeof quiz !== "object") return { score: 0, reasons: [] };
@@ -194,13 +198,64 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
     points += Math.min(3, (hobby.tags || []).filter((t) => vibeTags.includes(t)).length) * 6;
   }
 
-  // Domains
+  // Picked areas, then picked kinds within them.
   if (Array.isArray(quiz.domains) && quiz.domains.length > 0) {
     maxPoints += 16;
     if (quiz.domains.includes(hobby.domain)) {
       points += 16;
-      distinctiveReasons.push(hobby.domain.split(",")[0]);
+      distinctiveReasons.push(DOMAIN_META[hobby.domain]?.short || hobby.domain);
+    } else {
+      dealbreakerFactor *= 0.35;
     }
+  }
+  if (Array.isArray(quiz.kinds) && quiz.kinds.length > 0) {
+    maxPoints += 12;
+    if (quiz.kinds.includes(hobby.subdomain)) {
+      points += 12;
+      distinctiveReasons.unshift(hobby.subdomain);
+    } else if (quiz.kinds.some((kind) => domainOfSubdomain(kind) === hobby.domain)) {
+      dealbreakerFactor *= 0.5;
+    } else {
+      points += 8;
+    }
+  }
+
+  // What it is like at home. Hobbies done out in the world ("big") bring no noise or mess home.
+  const away = hobby.space === "big";
+  if (quiz.space === "small") {
+    maxPoints += 12;
+    if (hobby.space === "small") { points += 12; genericReasons.push("Small space"); }
+    else if (away) points += 6;
+    else dealbreakerFactor *= 0.35;
+  }
+  if (quiz.noise === "quiet" || quiz.noise === "some") {
+    maxPoints += 12;
+    if (away || hobby.noise === "quiet") {
+      points += 12;
+      if (!away && quiz.noise === "quiet") distinctiveReasons.push("Quiet");
+    } else if (hobby.noise === "some") points += quiz.noise === "some" ? 12 : 6;
+    else dealbreakerFactor *= quiz.noise === "quiet" ? 0.25 : 0.4;
+  }
+  if (quiz.mess === "clean" || quiz.mess === "some") {
+    maxPoints += 12;
+    if (away || hobby.mess === "clean") points += 12;
+    else if (hobby.mess === "some") points += quiz.mess === "some" ? 12 : 5;
+    else dealbreakerFactor *= quiz.mess === "clean" ? 0.3 : 0.5;
+  }
+
+  if (Object.hasOwn(ENERGY_ORDER, quiz.intensity)) {
+    maxPoints += 14;
+    const dist = Math.abs(ENERGY_ORDER[quiz.intensity] - (ENERGY_ORDER[hobby.energy] ?? 1));
+    if (dist === 0) points += 14;
+    else if (dist === 1) points += 6;
+    else dealbreakerFactor *= 0.6;
+  }
+  if (quiz.challenge === "easy") {
+    maxPoints += 10;
+    points += { easy: 10, moderate: 5 }[hobby.learningCurve] || 0;
+  } else if (quiz.challenge === "deep") {
+    maxPoints += 10;
+    points += { infinite: 10, deep: 7 }[hobby.skillCeiling] || 1;
   }
 
   // "Yes" only ranks daily-life skills higher (capped to ~+12–15); nothing is hidden.

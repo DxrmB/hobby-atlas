@@ -1,12 +1,40 @@
 import {
   DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, escapeHtml,
+  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, SUBDOMAINS, escapeHtml,
 } from "../utils.js";
 import { sanitizeQuiz } from "../state.js";
 import { scoreHobbyForQuiz, spreadByDomain } from "../engine.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
 export const TEASER_MIN_ANSWERS = 3;
+
+// Areas offered for each first answer. Anything already picked stays listed.
+const VIBE_DOMAINS = {
+  "sharp-logic": ["Logic, Math & Computing", "Puzzles & Games", "Science", "History, Language & Collecting"],
+  "tactile-hands": ["Making, Fixing & Craft", "Food & Drink", "Home, Garden & Pets", "Art, Photo & Writing"],
+  "active-body": ["Sport & Fitness", "Dance & Circus", "Outdoors & Nature"],
+  "chill-unwind": ["Watching & Reading", "Art, Photo & Writing", "Music & Performance", "Puzzles & Games", "Home, Garden & Pets", "Food & Drink", "Making, Fixing & Craft", "Outdoors & Nature", "History, Language & Collecting", "Science"],
+};
+
+function areaOptions(draft) {
+  const offered = VIBE_DOMAINS[draft?.vibe];
+  const picked = draft?.domains || [];
+  return Object.entries(DOMAIN_META)
+    .filter(([dom]) => !offered || offered.includes(dom) || picked.includes(dom))
+    .map(([dom, meta]) => ({ val: dom, label: meta.short, sub: "", domain: dom }));
+}
+
+function kindOptions(draft) {
+  return (draft?.domains || []).flatMap((dom) => (SUBDOMAINS[dom] || []).map((kind) => ({ val: kind, label: kind, sub: "", domain: dom })));
+}
+
+function atHome(draft) {
+  const places = draft?.settings || [];
+  return places.length === 0 || places.includes("indoors") || places.includes("hybrid");
+}
+
+const stepOptions = (step, draft) => (typeof step.options === "function" ? step.options(draft) : step.options);
+const isShown = (step, draft) => !step.when || step.when(draft);
 
 // The first few are the whole quiz; `extra` ones are optional fine-tuning from the results.
 export const QUIZ_STEPS = [
@@ -23,6 +51,25 @@ export const QUIZ_STEPS = [
       { val: "sharp-logic", label: "Using my head", sub: "Puzzles and strategy", icon: "brain" },
       { val: "any", label: "Surprise me", sub: "Open to anything", icon: "sparkles" },
     ],
+  },
+  {
+    field: "domains",
+    type: "multi",
+    dense: true,
+    shortLabel: "Areas",
+    question: "Which of these pull you in?",
+    subtitle: "Pick a few, or just press Next.",
+    options: areaOptions,
+  },
+  {
+    field: "kinds",
+    type: "multi",
+    dense: true,
+    shortLabel: "Kinds",
+    when: (draft) => kindOptions(draft).length > 0,
+    question: "Narrow it down?",
+    subtitle: "Pick any kinds you like, or just press Next.",
+    options: kindOptions,
   },
   {
     field: "settings",
@@ -76,6 +123,58 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    field: "space",
+    type: "single",
+    shortLabel: "Space",
+    when: atHome,
+    question: "How much space have you got at home?",
+    subtitle: "For doing it and storing the kit.",
+    options: [
+      { val: "small", label: "A table or a corner", sub: "It has to pack away", icon: "package" },
+      { val: "any", label: "Room to spread out", sub: "A spare room, garage or garden", icon: "home" },
+    ],
+  },
+  {
+    field: "noise",
+    type: "single",
+    shortLabel: "Noise",
+    when: atHome,
+    question: "How much noise can you make?",
+    subtitle: "Think of whoever is next door.",
+    options: [
+      { val: "quiet", label: "Keep it quiet", sub: "Nobody should notice", icon: "moon" },
+      { val: "some", label: "Normal noise", sub: "Talking, kitchen sounds", icon: "speaker" },
+      { val: "any", label: "Loud is fine", sub: "Drums, power tools", icon: "drill" },
+    ],
+  },
+  {
+    field: "mess",
+    type: "single",
+    shortLabel: "Mess",
+    when: (draft) => atHome(draft) && draft?.vibe !== "sharp-logic",
+    question: "How messy can it get?",
+    subtitle: "Paint, dust, soil, grease.",
+    options: [
+      { val: "clean", label: "Keep it clean", sub: "Nothing to scrub", icon: "sparkles" },
+      { val: "some", label: "A bit is fine", sub: "A quick tidy after", icon: "droplet" },
+      { val: "any", label: "Bring on the mess", sub: "I have somewhere for it", icon: "brush" },
+    ],
+  },
+  {
+    field: "intensity",
+    type: "single",
+    shortLabel: "Effort",
+    when: (draft) => draft?.vibe === "active-body",
+    question: "How hard do you want to work?",
+    subtitle: "Physically.",
+    options: [
+      { val: "low", label: "Gently", sub: "No sweat needed", icon: "wind" },
+      { val: "medium", label: "Get warm", sub: "Some effort", icon: "activity" },
+      { val: "high", label: "Properly tired", sub: "Out of breath", icon: "flame" },
+      { val: "any", label: "Don’t mind", sub: "", icon: "globe" },
+    ],
+  },
+  {
     extra: true,
     field: "maxSetup",
     type: "single",
@@ -118,26 +217,48 @@ export const QUIZ_STEPS = [
   },
   {
     extra: true,
-    field: "domains",
-    type: "multi",
-    dense: true,
-    shortLabel: "Areas",
-    question: "Any areas that interest you?",
-    subtitle: "Pick any, or go straight to your matches.",
-    options: Object.entries(DOMAIN_META).map(([dom, meta]) => ({
-      val: dom,
-      label: meta.short,
-      sub: "",
-      domain: dom,
-    })),
+    field: "challenge",
+    type: "single",
+    shortLabel: "Challenge",
+    question: "Easy to pick up, or something to master?",
+    subtitle: "Both are good answers.",
+    options: [
+      { val: "easy", label: "Easy to pick up", sub: "Fun on day one", icon: "feather" },
+      { val: "deep", label: "Hard to master", sub: "Keeps going for years", icon: "mountain" },
+      { val: "any", label: "Don’t mind", sub: "", icon: "globe" },
+    ],
   },
 ];
 
 export const CORE_STEPS = QUIZ_STEPS.filter((s) => !s.extra).length;
 
-// Last step of the run that stepIndex belongs to (main questions or fine-tuning).
-export function quizRunEnd(stepIndex) {
-  return (stepIndex < CORE_STEPS ? CORE_STEPS : QUIZ_STEPS.length) - 1;
+// Shown steps in the run that stepIndex belongs to (main questions or fine-tuning).
+function quizRun(stepIndex, draft) {
+  const fine = stepIndex >= CORE_STEPS;
+  return QUIZ_STEPS.map((step, i) => i).filter((i) => (i >= CORE_STEPS) === fine && isShown(QUIZ_STEPS[i], draft));
+}
+
+// The next question in this run, or null when the run is over.
+export function nextQuizStep(stepIndex, draft) {
+  return quizRun(stepIndex, draft).find((i) => i > stepIndex) ?? null;
+}
+
+// The previous question, or -1 to go back to the mood question.
+export function prevQuizStep(stepIndex, draft) {
+  for (let i = stepIndex - 1; i >= 0; i -= 1) if (isShown(QUIZ_STEPS[i], draft)) return i;
+  return -1;
+}
+
+// Drop answers to questions that no longer apply after an earlier answer changed.
+export function pruneQuiz(draft) {
+  const out = { ...draft };
+  if (out.kinds) {
+    const offered = new Set(kindOptions(out).map((o) => o.val));
+    out.kinds = out.kinds.filter((k) => offered.has(k));
+    if (out.kinds.length === 0) delete out.kinds;
+  }
+  for (const step of QUIZ_STEPS) if (!isShown(step, out)) delete out[step.field];
+  return out;
 }
 
 // Asked before the quiz proper; not saved and not scored. Only For fun has more questions.
@@ -162,6 +283,16 @@ export const MINI_QUIZZES = {
         { val: "body", label: "Fitness & safety", icon: "activity" },
         { val: "tech", label: "Tech & photos", icon: "terminal" },
         { val: "self", label: "Style & pets", icon: "sparkles" },
+      ] },
+      { field: "pace", type: "single", question: "What would help most right now?", subtitle: "Both are worth doing.", options: [
+        { val: "easy", label: "A quick win", icon: "zap" },
+        { val: "slow", label: "A bigger skill", icon: "mountain" },
+        { val: "any", label: "Either", icon: "globe" },
+      ] },
+      { field: "place", type: "single", question: "Where do you want to practise?", subtitle: "Most of the time.", options: [
+        { val: "home", label: "At home", icon: "home" },
+        { val: "out", label: "Out and about", icon: "trees" },
+        { val: "any", label: "Either", icon: "globe" },
       ] },
       { field: "cost", type: "single", question: "Can you spend money on it?", subtitle: "Before you can start.", options: [
         { val: "free", label: "No, keep it free", icon: "wallet" },
@@ -190,6 +321,17 @@ export const MINI_QUIZZES = {
         { val: "historical mythic dramatic", label: "Big stories", icon: "award" },
         { val: "cozy nostalgic", label: "Cosy & nostalgic", icon: "feather" },
       ] },
+      { field: "format", type: "single", question: "How do you like to take things in?", subtitle: "Most topics offer a mix.", options: [
+        { val: "read", label: "Reading", icon: "book-open" },
+        { val: "listen", label: "Listening", icon: "headphones" },
+        { val: "watch", label: "Watching", icon: "video" },
+        { val: "any", label: "Any of them", icon: "globe" },
+      ] },
+      { field: "cadence", type: "single", question: "Settled stories, or still unfolding?", subtitle: "Some topics keep making news.", options: [
+        { val: "timeless", label: "Settled", icon: "landmark" },
+        { val: "news-driven", label: "Still unfolding", icon: "radio-wave" },
+        { val: "any", label: "Either", icon: "globe" },
+      ] },
       { field: "depth", type: "single", question: "How deep do you want to go?", subtitle: "You can always change later.", options: [
         { val: "easy", label: "Just enjoy it", icon: "feather" },
         { val: "deep", label: "Really get into it", icon: "layers" },
@@ -215,18 +357,36 @@ export function rankUseful(items, areas, state, answers = {}) {
   for (let i = 0; queues.some((queue) => i < queue.length); i += 1) {
     for (const queue of queues) if (queue[i]) mixed.push(queue[i]);
   }
-  const started = mixed.filter((item) => ticks(item) > 0);
-  return [...started, ...mixed.filter((item) => !ticks(item))].slice(0, USEFUL_RESULTS);
+  // Pace and place only reorder: skills that suit them come first.
+  const suits = (item) => {
+    const of = item.hobby || item;
+    const pace = answers.pace === "easy" ? of.learningCurve === "easy"
+      : answers.pace === "slow" ? of.learningCurve !== "easy" : false;
+    const place = answers.place === "out" ? of.setting === "outdoors" || of.setting === "hybrid"
+      : answers.place === "home" ? of.setting !== "outdoors" && of.space !== "big" : false;
+    return Number(pace) + Number(place);
+  };
+  const ordered = [...mixed].sort((a, b) => suits(b) - suits(a));
+  const started = ordered.filter((item) => ticks(item) > 0);
+  return [...started, ...ordered.filter((item) => !ticks(item))].slice(0, USEFUL_RESULTS);
 }
 
-// Six topics: theme counts most, then each matching feel, then how deep to go.
+const FORMAT_GROUPS = {
+  read: ["article", "book", "essay", "newsletter"],
+  listen: ["podcast", "oral-history"],
+  watch: ["video-essay", "documentary", "film"],
+};
+
+// Six topics: theme counts most, then each matching feel, then depth, format and how current.
 export function rankInterests(interests, state, answers = {}) {
   const dismissed = new Set(state?.interests?.dismissed || []);
   const themes = new Set(answers.themes || []);
   const tones = (answers.tones || []).map((group) => group.split(" "));
   const score = (it) => (themes.has(it.theme) ? 10 : 0)
     + 3 * tones.filter((group) => group.some((t) => it.tones?.includes(t))).length
-    + (answers.depth === (it.theme === "casual" ? "easy" : "deep") ? 4 : 0);
+    + (answers.depth === (it.theme === "casual" ? "easy" : "deep") ? 4 : 0)
+    + Math.min(3, (FORMAT_GROUPS[answers.format] || []).filter((f) => it.formats?.includes(f)).length)
+    + (answers.cadence === it.cadence ? 3 : 0);
   const ranked = interests
     .filter((it) => !dismissed.has(it.id))
     .map((it) => ({ it, score: score(it) }))
@@ -352,38 +512,39 @@ function rankHobbies(allHobbies, draft, state) {
 }
 
 function formatStepSummary(step, draft) {
+  const options = stepOptions(step, draft);
   if (step.type === "single") {
     const val = draft?.[step.field];
     if (val === undefined || val === null || val === "") return "Any";
-    const match = step.options.find((o) => String(o.val) === String(val));
+    const match = options.find((o) => String(o.val) === String(val));
     return match ? match.label : "Any";
   }
   const selected = Array.isArray(draft?.[step.field]) ? draft[step.field] : [];
   if (selected.length === 0) return "Any";
-  const labels = selected.map((v) => step.options.find((o) => o.val === v)?.label || v);
+  const labels = selected.map((v) => options.find((o) => o.val === v)?.label || v);
   if (labels.length <= 2) return labels.join(", ");
-  if (labels.length === step.options.length) return `All ${step.shortLabel.toLowerCase()}`;
+  if (labels.length === options.length) return `All ${step.shortLabel.toLowerCase()}`;
   return `${labels.length} selected`;
 }
 
 function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCount) {
   const fine = stepIndex >= CORE_STEPS;
-  const first = fine ? CORE_STEPS : 0;
-  const totalSteps = quizRunEnd(stepIndex) - first + 1;
-  const position = stepIndex - first + 1;
+  const run = quizRun(stepIndex, draft);
+  const totalSteps = run.length;
+  const position = run.indexOf(stepIndex) + 1;
   const pct = Math.round((position / totalSteps) * 100);
   const strongCount = ranked.filter((p) => p.score >= 70).length;
   const topPick = ranked[0] || null;
-  const isLast = stepIndex === quizRunEnd(stepIndex);
+  const isLast = nextQuizStep(stepIndex, draft) === null;
   const showTeaser = answeredCount >= TEASER_MIN_ANSWERS && ranked.length > 0;
 
-  const dotsHtml = QUIZ_STEPS.slice(first, quizRunEnd(stepIndex) + 1).map((s, offset) => {
-    const i = first + offset;
+  const dotsHtml = run.map((i, offset) => {
+    const s = QUIZ_STEPS[i];
     const cls = i === stepIndex ? "is-active" : (i < stepIndex ? "is-done" : "");
     return `<button type="button" class="quiz-step-dot ${cls}" data-quiz-goto-step="${i}" aria-label="Go to step ${offset + 1}: ${escapeHtml(s.shortLabel)}"${i === stepIndex ? ' aria-current="step"' : ""}></button>`;
   }).join("");
 
-  const optionsHtml = step.options.map((o) => {
+  const optionsHtml = stepOptions(step, draft).map((o) => {
     const rawVal = draft?.[step.field];
     const isSelected = step.type === "multi"
       ? (Array.isArray(rawVal) && rawVal.includes(o.val))
@@ -471,7 +632,7 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
       </div>`
     : "";
 
-  const prefChipsHtml = QUIZ_STEPS.map((step, i) => (step.extra && formatStepSummary(step, draft) === "Any" ? "" : `
+  const prefChipsHtml = QUIZ_STEPS.map((step, i) => (!isShown(step, draft) || ((step.extra || step.when || step.type === "multi") && formatStepSummary(step, draft) === "Any") ? "" : `
     <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${i}" title="Edit ${escapeHtml(step.shortLabel)}">
       <span class="quiz-pref-key">${escapeHtml(step.shortLabel)}:</span>
       <span class="quiz-pref-val">${escapeHtml(formatStepSummary(step, draft))}</span>
@@ -616,7 +777,7 @@ export function renderQuizView(container, draft, allHobbies, state, ui = {}, dat
   const stepIndex = Math.max(0, Math.min(QUIZ_STEPS.length - 1, rawStep));
 
   const answeredCount = countAnsweredQuizSteps(draft);
-  const ranked = rankHobbies(allHobbies, draft, state);
+  const ranked = rankHobbies(allHobbies, pruneQuiz(draft), state);
   const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
 
   container.innerHTML = phase === "results"

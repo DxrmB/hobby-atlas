@@ -20,45 +20,36 @@ VALID_YIELDS = {"wear", "eat", "display", "give", "skill"}
 VALID_DOMAINS = {
     "Logic, Math & Computing",
     "Puzzles & Games",
-    "Physical & Dexterity",
+    "Sport & Fitness",
+    "Dance & Circus",
     "Outdoors & Nature",
-    "Science, Observation & Learning",
+    "Science",
+    "History, Language & Collecting",
     "Making, Fixing & Craft",
-    "Visual, Audio & Expression",
-    "Food, Home & Practical",
+    "Art, Photo & Writing",
+    "Music & Performance",
+    "Watching & Reading",
+    "Food & Drink",
+    "Home, Garden & Pets",
 }
 # Every hobby in these domains needs one of these subdomains; keep in step with SUBDOMAINS in js/utils.js.
 SUBDOMAINS = {
     "Puzzles & Games": ["Logic & Word Puzzles", "Board, Card & Tile", "Video Games", "Roleplay & Social"],
-    "Physical & Dexterity": ["Ball, Racket & Team Sports", "Fitness & Movement", "Dance", "Martial Arts & Combat", "Skill Toys & Circus", "Wheels, Water & Endurance", "Target Sports"],
-    "Outdoors & Nature": ["Exploring & Places", "Wildlife & Nature Watching", "Sky & Weather", "Gardening & Conservation", "Animals Outdoors", "Fishing, Foraging & Searching", "Walking & Camping", "Water, Snow & Mountain", "Flying & Remote Control"],
-    "Science, Observation & Learning": ["Science & Tech", "History & Heritage", "Language & Words", "Learning & Trivia", "Collecting & Spotting"],
+    "Sport & Fitness": ["Ball, Racket & Team Sports", "Fitness & Movement", "Martial Arts & Combat", "Wheels, Water & Endurance", "Target Sports"],
+    "Dance & Circus": ["Dance", "Skill Toys & Circus"],
+    "Outdoors & Nature": ["Exploring & Places", "Wildlife & Nature Watching", "Gardening & Conservation", "Animals Outdoors", "Fishing, Foraging & Searching", "Walking & Camping", "Water, Snow & Mountain", "Flying & Remote Control"],
+    "Science": ["Experiments & Tech", "Sky & Weather"],
+    "History, Language & Collecting": ["History & Heritage", "Language & Words", "Learning & Trivia", "Collecting & Spotting"],
     "Making, Fixing & Craft": ["Sculpture, Print & Decor", "Textiles & Fibre", "Paper & Books", "Wood, Metal, Stone & Jewellery", "Electronics & Tech", "Repair & Restoration", "Models & Miniatures"],
-    "Visual, Audio & Expression": ["Art & Design", "Music", "Writing", "Performance", "Photo & Film", "Watching, Reading & Collecting"],
-    "Food, Home & Practical": ["Cooking & Baking", "Fermenting & Preserving", "Drinks & Tasting", "Hosting & Community", "Plants & Growing", "Animals & Pets", "Home & Life Skills", "Scent, Soap & Self-care"],
+    "Art, Photo & Writing": ["Art & Design", "Photo & Film", "Writing"],
+    "Music & Performance": ["Music", "Performance"],
+    "Watching & Reading": ["Going to See Things", "Reading, Watching & Listening", "Collecting Media & Art"],
+    "Food & Drink": ["Cooking & Baking", "Fermenting & Preserving", "Drinks & Tasting"],
+    "Home, Garden & Pets": ["Hosting & Community", "Plants & Growing", "Animals & Pets", "Home & Life Skills", "Scent, Soap & Self-care"],
 }
-# Domains where every hobby has a beginner guide; Reddit and Wikipedia do not count.
-GUIDE_COMPLETE_DOMAINS = {
-    "Food, Home & Practical",
-    "Physical & Dexterity",
-    "Logic, Math & Computing",
-    "Puzzles & Games",
-    "Science, Observation & Learning",
-    "Outdoors & Nature",
-    "Making, Fixing & Craft",
-    "Visual, Audio & Expression",
-}
-# Domains where every hobby has all three guide levels.
-THREE_LEVEL_DOMAINS = {
-    "Food, Home & Practical",
-    "Physical & Dexterity",
-    "Logic, Math & Computing",
-    "Puzzles & Games",
-    "Science, Observation & Learning",
-    "Outdoors & Nature",
-    "Making, Fixing & Craft",
-    "Visual, Audio & Expression",
-}
+# Every hobby has a beginner guide and all three guide levels; Reddit and Wikipedia do not count.
+GUIDE_COMPLETE_DOMAINS = VALID_DOMAINS
+THREE_LEVEL_DOMAINS = VALID_DOMAINS
 GUIDE_LEVELS = ("start", "further", "advanced")
 RESOURCE_LEVELS = GUIDE_LEVELS + ("tool",)
 NOT_A_GUIDE = re.compile(r"^https?://([a-z0-9-]+\.)*(reddit|wikipedia)\.(com|org)/", re.I)
@@ -71,6 +62,8 @@ VALID_SESSION = {"flexible", "short", "block", "half-day", "full-day"}
 VALID_LEARNING_CURVE = {"easy", "moderate", "steep"}
 VALID_COMMIT = {"zero", "light", "ongoing"}
 VALID_LEVELS = {"low", "medium", "high"}
+# What it is like to do at home; the quiz asks about each.
+VALID_TRAITS = {"noise": {"quiet", "some", "loud"}, "mess": {"clean", "some", "messy"}, "space": {"small", "room", "big"}}
 VALID_CEILINGS = {"casual", "deep", "infinite"}
 VALID_WEATHER = {"all-weather", "fair-weather", "seasonal"}
 # Hobbies required to carry an Ireland-fact-checked ageLegal note (B4).
@@ -391,6 +384,9 @@ def main():
             errors.append(f"{hid}: invalid energy")
         if h.get("mentalLoad") not in VALID_LEVELS:
             errors.append(f"{hid}: invalid mentalLoad")
+        for trait, values in VALID_TRAITS.items():
+            if h.get(trait) not in values:
+                errors.append(f"{hid}: invalid {trait}")
         if h.get("skillCeiling") not in VALID_CEILINGS:
             errors.append(f"{hid}: invalid skillCeiling")
         if not isinstance(h.get("firstTenMinutes"), list) or len(h["firstTenMinutes"]) < 2:

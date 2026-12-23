@@ -1,24 +1,46 @@
 export const DOMAIN_META = {
   "Logic, Math & Computing": { color: "var(--dom-logic)", short: "Logic & Code" },
   "Puzzles & Games": { color: "var(--dom-puzzles)", short: "Puzzles & Games" },
-  "Physical & Dexterity": { color: "var(--dom-physical)", short: "Physical" },
+  "Sport & Fitness": { color: "var(--dom-physical)", short: "Sport & Fitness" },
+  "Dance & Circus": { color: "var(--dom-dance)", short: "Dance & Circus" },
   "Outdoors & Nature": { color: "var(--dom-outdoors)", short: "Outdoors" },
-  "Science, Observation & Learning": { color: "var(--dom-science)", short: "Science & Learn" },
+  "Science": { color: "var(--dom-science)", short: "Science" },
+  "History, Language & Collecting": { color: "var(--dom-history)", short: "History & Language" },
   "Making, Fixing & Craft": { color: "var(--dom-making)", short: "Making & Craft" },
-  "Visual, Audio & Expression": { color: "var(--dom-visual)", short: "Visual & Audio" },
-  "Food, Home & Practical": { color: "var(--dom-food)", short: "Food & Practical" },
+  "Art, Photo & Writing": { color: "var(--dom-visual)", short: "Art & Writing" },
+  "Music & Performance": { color: "var(--dom-music)", short: "Music & Stage" },
+  "Watching & Reading": { color: "var(--dom-watching)", short: "Watch & Read" },
+  "Food & Drink": { color: "var(--dom-food)", short: "Food & Drink" },
+  "Home, Garden & Pets": { color: "var(--dom-home)", short: "Home & Garden" },
 };
 
 // Second-level groups shown under a selected domain. Domains not listed have none.
 export const SUBDOMAINS = {
   "Puzzles & Games": ["Logic & Word Puzzles", "Board, Card & Tile", "Video Games", "Roleplay & Social"],
-  "Physical & Dexterity": ["Ball, Racket & Team Sports", "Fitness & Movement", "Dance", "Martial Arts & Combat", "Skill Toys & Circus", "Wheels, Water & Endurance", "Target Sports"],
-  "Outdoors & Nature": ["Exploring & Places", "Wildlife & Nature Watching", "Sky & Weather", "Gardening & Conservation", "Animals Outdoors", "Fishing, Foraging & Searching", "Walking & Camping", "Water, Snow & Mountain", "Flying & Remote Control"],
-  "Science, Observation & Learning": ["Science & Tech", "History & Heritage", "Language & Words", "Learning & Trivia", "Collecting & Spotting"],
+  "Sport & Fitness": ["Ball, Racket & Team Sports", "Fitness & Movement", "Martial Arts & Combat", "Wheels, Water & Endurance", "Target Sports"],
+  "Dance & Circus": ["Dance", "Skill Toys & Circus"],
+  "Outdoors & Nature": ["Exploring & Places", "Wildlife & Nature Watching", "Gardening & Conservation", "Animals Outdoors", "Fishing, Foraging & Searching", "Walking & Camping", "Water, Snow & Mountain", "Flying & Remote Control"],
+  "Science": ["Experiments & Tech", "Sky & Weather"],
+  "History, Language & Collecting": ["History & Heritage", "Language & Words", "Learning & Trivia", "Collecting & Spotting"],
   "Making, Fixing & Craft": ["Sculpture, Print & Decor", "Textiles & Fibre", "Paper & Books", "Wood, Metal, Stone & Jewellery", "Electronics & Tech", "Repair & Restoration", "Models & Miniatures"],
-  "Visual, Audio & Expression": ["Art & Design", "Music", "Writing", "Performance", "Photo & Film", "Watching, Reading & Collecting"],
-  "Food, Home & Practical": ["Cooking & Baking", "Fermenting & Preserving", "Drinks & Tasting", "Hosting & Community", "Plants & Growing", "Animals & Pets", "Home & Life Skills", "Scent, Soap & Self-care"],
+  "Art, Photo & Writing": ["Art & Design", "Photo & Film", "Writing"],
+  "Music & Performance": ["Music", "Performance"],
+  "Watching & Reading": ["Going to See Things", "Reading, Watching & Listening", "Collecting Media & Art"],
+  "Food & Drink": ["Cooking & Baking", "Fermenting & Preserving", "Drinks & Tasting"],
+  "Home, Garden & Pets": ["Hosting & Community", "Plants & Growing", "Animals & Pets", "Home & Life Skills", "Scent, Soap & Self-care"],
 };
+
+// Domain names used before 23 Dec 2026, for saved quizzes, custom entries and shared links.
+export const LEGACY_DOMAINS = {
+  "Physical & Dexterity": ["Sport & Fitness", "Dance & Circus"],
+  "Science, Observation & Learning": ["Science", "History, Language & Collecting"],
+  "Visual, Audio & Expression": ["Art, Photo & Writing", "Music & Performance", "Watching & Reading"],
+  "Food, Home & Practical": ["Food & Drink", "Home, Garden & Pets"],
+};
+
+export function domainOfSubdomain(sub) {
+  return Object.keys(SUBDOMAINS).find((d) => SUBDOMAINS[d].includes(sub)) || null;
+}
 
 export const DAILY_LIFE_LABEL = "Daily-life skill";
 export const DAILY_LIFE_BADGE = `<span class="badge badge-daily">${DAILY_LIFE_LABEL}</span>`;
