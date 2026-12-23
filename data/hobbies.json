@@ -17997,7 +17997,7 @@
     "learningCurve": "easy",
     "commitment": "zero",
     "energy": "low",
-    "mentalLoad": "medium",
+    "mentalLoad": "low",
     "noise": "quiet",
     "mess": "clean",
     "space": "small",
