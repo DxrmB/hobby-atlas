@@ -31,7 +31,7 @@ import {
   renderCardHtml, renderListHtml, renderSubdomainStrip, renderCatalog, renderNearbyResultsHtml, renderCompareModalBody,
 } from "../js/views/catalog.js";
 import { renderBenchView } from "../js/views/bench.js";
-import { QUIZ_STEPS, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
+import { QUIZ_STEPS, MINI_QUIZZES, rankUseful, rankInterests, TEASER_MIN_ANSWERS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "../js/views/quiz.js";
 import {
   createInterestFilters, getInterestStatus, filterInterests,
   renderInterestRowHtml, renderInterestCardHtml, renderInterestsView, countKnown,
@@ -2385,11 +2385,36 @@ test("validate_useful rejects bad ids, URLs, levels and short checklists", () =>
     "sys.path.insert(0, 'scripts')",
     "from validate_catalog import validate_useful",
     "item = {'id': 'a', 'text': 'x'}",
-    "doc = {'only': ['chess'], 'checklists': {'cook': [item, item]}, 'entries': [{'id': 'chess', 'name': 'n', 'tagline': 't', 'summary': 's', 'resources': [{'label': 'l', 'url': 'javascript:1', 'level': 'start'}, {'label': 'l', 'url': 'https://example.org', 'level': 'nope'}]}]}",
+    "doc = {'only': ['chess'], 'checklists': {'cook': [item, item]}, 'areas': {'x': ['nope']}, 'entries': [{'id': 'chess', 'name': 'n', 'tagline': 't', 'summary': 's', 'resources': [{'label': 'l', 'url': 'javascript:1', 'level': 'start'}, {'label': 'l', 'url': 'https://example.org', 'level': 'nope'}]}]}",
     "print(json.dumps(validate_useful(doc, [{'id': 'cook', 'dailyLife': True}, {'id': 'chess'}], set())))",
   ].join("\n");
   const errors = JSON.parse(execFileSync("python3", ["-B", "-c", script], { cwd: ROOT, encoding: "utf8" })).join("\n");
-  for (const expected of [/'chess' is not a dailyLife hobby/, /duplicate checklist id 'a'/, /checklist of 4-10/, /id is already used/, /http\(s\) URL/, /invalid resource level/]) {
+  for (const expected of [/'chess' is not a dailyLife hobby/, /duplicate checklist id 'a'/, /checklist of 4-10/, /id is already used/, /http\(s\) URL/, /invalid resource level/, /'cook' is in no area/, /'nope' is not in the Useful section/]) {
     assert.match(errors, expected);
   }
+});
+
+test("Useful and Curious have their own quizzes", () => {
+  const item = (id, cost, ticked = 2) => ({ id, name: id, tagline: "<i>", hobby: { cost }, checklist: Array(ticked).fill({}) });
+  const items = [item("a-paid", "low"), item("b-free", "free"), item("c-started", "free"), item("d-done", "free", 1)];
+  const state = { usefulDone: { "c-started": ["x"], "d-done": ["x"] } };
+  const areas = { food: ["a-paid", "b-free", "c-started", "d-done"], home: [] };
+  const ids = (list) => list.map((i) => i.id);
+  assert.deepEqual(ids(rankUseful(items, areas, state, { areas: ["food"], cost: "any" })), ["c-started", "a-paid", "b-free"]);
+  assert.deepEqual(ids(rankUseful(items, areas, state, { cost: "free" })), ["c-started", "b-free"]);
+  assert.deepEqual(rankUseful(items, areas, state, { areas: ["home"] }), []);
+
+  const list = interests.interests;
+  const top = rankInterests(list, {}, { themes: ["science"], cadence: "timeless" });
+  assert.equal(top.length, 6);
+  assert.ok(top.every((it) => it.theme === "science"));
+  assert.ok(!ids(rankInterests(list, { interests: { dismissed: [top[0].id] } }, { themes: ["science"] })).includes(top[0].id));
+
+  const box = { innerHTML: "" };
+  for (const [kind, quiz] of Object.entries(MINI_QUIZZES)) {
+    renderQuizView(box, {}, [], {}, { phase: "mini", kind, stepIndex: 0, answers: {} });
+    assert.ok(box.innerHTML.includes(quiz.steps[0].question));
+  }
+  renderQuizView(box, {}, [], {}, { phase: "mini", kind: "useful", stepIndex: 2, answers: {} }, { usefulItems: items, areas });
+  assert.ok(box.innerHTML.includes('data-open-useful="b-free"') && !box.innerHTML.includes("<i>"));
 });

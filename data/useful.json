@@ -6,6 +6,16 @@
     "home-haircutting",
     "everyday-negotiation"
   ],
+  "areas": {
+    "food": ["knife-skills", "knife-sharpening", "meal-optimization", "herb-windowsill-gardening", "cast-iron-seasoning", "cast-iron-cooking", "fermenting-preserving", "home-baking", "home-cooking", "hosting-dinner-parties", "food-shopping-meal-planning"],
+    "home": ["household-diy-fixes", "shoe-care-polishing", "decluttering-organising", "laundry-care", "home-cleaning", "sewing", "clothing-mending", "electronics-repair", "soldering-diy-kits", "repair-cafe-fixing", "woodworking", "knot-tying", "leathercraft", "lawn-care", "houseplants", "gardening", "vegetable-gardening", "composting"],
+    "money": ["investing", "personal-budgeting", "bills-and-tax", "thrift-value-hunting", "everyday-negotiation", "job-applications"],
+    "mind": ["study-skills", "clear-writing", "public-speaking", "debating", "language-learning", "shorthand", "memory-palace", "note-systems", "personal-knowledge-vault", "bullet-journaling", "fermi-estimation", "zetamac", "calligraphy-handlettering", "sign-language-basics"],
+    "travel": ["driving", "car-maintenance", "car-detailing", "motorcycle-maintenance", "small-engine-repair", "bicycle-maintenance", "orient-map-compass", "camping", "bushcraft"],
+    "body": ["first-aid", "daily-walking", "home-workouts", "strength-training", "mobility-stretching", "swimming", "boxing", "brazilian-jiu-jitsu", "judo", "krav-maga"],
+    "tech": ["monkeytype", "online-safety", "pc-building", "self-hosting-homelab", "photography"],
+    "self": ["hair-braiding", "home-haircutting", "personal-style", "dog-training-and-agility"]
+  },
   "checklists": {
     "bicycle-maintenance": [
       {
@@ -2207,6 +2217,7 @@
   "entries": [
     {
       "id": "driving",
+      "paid": true,
       "name": "Driving a Car",
       "icon": "compass",
       "tagline": "Get from theory test to full licence in Ireland",

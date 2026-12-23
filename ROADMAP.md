@@ -213,7 +213,7 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - Decided by Charlie (23 Dec 2026): First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting and Everyday Negotiation are Useful only; other Daily-life skills show in both. A Useful page is a checklist plus guides, with no cost, commitment or quiz matching.
 - New entries approved and added: driving, cleaning, online safety, study skills, CVs and interviews, bills and tax, food shopping and meal planning. They live in `data/useful.json`. Further entries still need approval.
 - **Not fully checked**: checklists were written in one pass with only some safety points checked against sources; a few new guide links are UK or US; rsa.ie and safefood.net block automated checks.
-- **Done** (23 Dec 2026): the quiz starts with "What are you in the mood for?". Useful and Curious open their sections; For fun continues.
+- **Done** (23 Dec 2026): the quiz starts with "What are you in the mood for?". Each has its own quiz: For fun the ten questions; Useful area and spend (`areas` in `data/useful.json`); Curious themes, feel, old or new. Only the For fun answers are saved.
 - **Name** (done): Otium, Latin for free time spent well. An iPhone screen-time blocker shares it; no trademark check done.
 - Saved data keeps the `hobby_atlas_state_v2` key. The repository is still `hobby-atlas`; renaming it is optional and undecided, and would probably break the old website link.
 
@@ -260,3 +260,4 @@ Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.
 - Browser (Firefox): Match Quiz through to results, Find Nearby with live OpenStreetMap results around Letterkenny, offline reload and a service worker update all worked.
 - Weak links: not rechecked again (already done the same day).
 - Later the same day (Charlie): quiz mood question added; Parametric CAD Modeling made free. `sw.js` cache is `v75`.
+- Later still (Charlie): Useful and Curious got their own short quizzes. `sw.js` cache is `v76`.

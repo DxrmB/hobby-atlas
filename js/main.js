@@ -17,7 +17,7 @@ import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody,
 } from "./views/catalog.js";
-import { QUIZ_STEPS, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
+import { QUIZ_STEPS, MINI_QUIZZES, getQuizDraft, countAnsweredQuizSteps, renderQuizView } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
@@ -808,7 +808,13 @@ function renderAll() {
       filters.budget !== ""
     );
   } else if (activeView === "quiz") {
-    renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state, quizUi);
+    const mini = quizUi.phase === "mini" ? quizUi.kind : null;
+    if (mini === "curious" && !interestsData) ensureInterestsLoaded();
+    renderQuizView(document.getElementById("quiz-root"), quizDraft, catalog, state, quizUi, {
+      usefulItems: mini === "useful" ? usefulItems() : [],
+      areas: usefulData.areas,
+      interests: interestsData?.interests,
+    });
   } else if (activeView === "bench") {
     renderBenchView(document.getElementById("bench-root"), everything, state, benchSessionFilter, intDoc, shoppingData, usefulOnly);
   } else if (activeView === "useful") {
@@ -1532,10 +1538,31 @@ function wireEvents() {
     }
     const mood = e.target.closest("[data-quiz-mood]");
     if (mood) {
-      if (mood.dataset.quizMood === "useful") { switchView("useful"); return; }
-      if (mood.dataset.quizMood === "curious") { switchView("interests"); return; }
-      quizUi = { phase: "step", stepIndex: 0 }; renderAll(); focusQuizHeading(); return;
+      const kind = mood.dataset.quizMood;
+      quizUi = kind === "fun" ? { phase: "step", stepIndex: 0 } : { phase: "mini", kind, stepIndex: 0, answers: {} };
+      renderAll(); focusQuizHeading(); return;
     }
+    const answer = e.target.closest("[data-mini-answer]");
+    if (answer) {
+      const { miniAnswer: field, val } = answer.dataset;
+      const step = MINI_QUIZZES[quizUi.kind].steps[quizUi.stepIndex];
+      const list = new Set(quizUi.answers[field] || []);
+      if (list.has(val)) list.delete(val); else list.add(val);
+      quizUi.answers[field] = step.type === "multi" ? [...list] : val;
+      renderAll(); return;
+    }
+    const miniGo = e.target.closest("[data-mini-go]");
+    if (miniGo) {
+      const stepIndex = Number(miniGo.dataset.miniGo);
+      quizUi = stepIndex < 0 ? { phase: "mood", stepIndex: 0 } : { ...quizUi, stepIndex };
+      renderAll(); focusQuizHeading(); window.scrollTo({ top: 0, behavior: "smooth" }); return;
+    }
+    const miniAll = e.target.closest("[data-mini-all]");
+    if (miniAll) { switchView(miniAll.dataset.miniAll === "useful" ? "useful" : "interests"); return; }
+    const miniSkill = e.target.closest("[data-open-useful]");
+    if (miniSkill) { openUsefulDrawer(miniSkill.dataset.openUseful); return; }
+    const miniTopic = e.target.closest("[data-open-interest]");
+    if (miniTopic) { openInterestDrawer(miniTopic.dataset.openInterest); return; }
     if (e.target.closest("[data-quiz-prev]")) {
       const prev = (quizUi.stepIndex || 0) - 1;
       quizUi = prev < 0 ? { phase: "mood", stepIndex: 0 } : { phase: "step", stepIndex: prev };

@@ -143,9 +143,144 @@ export const QUIZ_STEPS = [
 // Asked before the quiz proper; not saved and not scored. Only For fun has more questions.
 export const MOODS = [
   { val: "fun", label: "Something fun", sub: "Find a hobby that suits you", icon: "sparkles" },
-  { val: "useful", label: "Something useful", sub: "Skills you will need", icon: "wrench" },
-  { val: "curious", label: "Something to get into", sub: "Topics to read and watch", icon: "compass" },
+  { val: "useful", label: "Something useful", sub: "A skill you will need", icon: "wrench" },
+  { val: "curious", label: "Something to get into", sub: "A topic to read and watch", icon: "compass" },
 ];
+
+// The shorter quizzes behind the other two moods. Answers are kept for this visit only.
+export const MINI_QUIZZES = {
+  useful: {
+    title: "Skills for you",
+    all: "See all of Useful",
+    steps: [
+      { field: "areas", type: "multi", question: "What do you want to get better at?", subtitle: "Pick as many as you like, or none for everything.", options: [
+        { val: "food", label: "Food & cooking", icon: "flame" },
+        { val: "home", label: "Home, repairs & garden", icon: "home" },
+        { val: "money", label: "Money & work", icon: "coins" },
+        { val: "mind", label: "Study, writing & speaking", icon: "brain" },
+        { val: "travel", label: "Getting around & outdoors", icon: "compass" },
+        { val: "body", label: "Fitness & safety", icon: "activity" },
+        { val: "tech", label: "Tech & photos", icon: "terminal" },
+        { val: "self", label: "Style & pets", icon: "sparkles" },
+      ] },
+      { field: "cost", type: "single", question: "Can you spend money on it?", subtitle: "Before you can start.", options: [
+        { val: "free", label: "No, keep it free", icon: "wallet" },
+        { val: "any", label: "Yes, if needed", icon: "coins" },
+      ] },
+    ],
+  },
+  curious: {
+    title: "Topics for you",
+    all: "See all of Curious",
+    steps: [
+      { field: "themes", type: "multi", question: "What pulls you in?", subtitle: "Pick as many as you like.", options: [
+        { val: "horror", label: "Horror", icon: "moon" },
+        { val: "folklore", label: "Folklore & myth", icon: "feather" },
+        { val: "science", label: "Science & space", icon: "globe" },
+        { val: "history", label: "History & world", icon: "mountain" },
+        { val: "mind", label: "Mind & society", icon: "brain" },
+        { val: "design", label: "Design & culture", icon: "layers" },
+      ] },
+      { field: "tones", type: "multi", question: "What should it feel like?", subtitle: "Pick as many as you like.", options: [
+        { val: "dark eerie psychological", label: "Dark & eerie", icon: "moon" },
+        { val: "awe aesthetic", label: "Wonder & beauty", icon: "sparkles" },
+        { val: "analytical", label: "Working things out", icon: "brain" },
+        { val: "historical mythic dramatic", label: "Big stories", icon: "award" },
+        { val: "cozy nostalgic", label: "Cosy & nostalgic", icon: "feather" },
+      ] },
+      { field: "cadence", type: "single", question: "Old or new?", subtitle: "Some topics keep changing with the news.", options: [
+        { val: "timeless", label: "Timeless", icon: "clock" },
+        { val: "news-driven", label: "Happening now", icon: "zap" },
+        { val: "any", label: "Either", icon: "globe" },
+      ] },
+    ],
+  },
+};
+
+// Every skill in the picked areas that is not fully ticked; started ones first.
+export function rankUseful(items, areas, state, answers = {}) {
+  const picked = answers.areas?.length ? new Set(answers.areas.flatMap((a) => areas?.[a] || [])) : null;
+  const ticks = (item) => (state?.usefulDone?.[item.id] || []).length;
+  return items
+    .filter((item) => !picked || picked.has(item.id))
+    .filter((item) => answers.cost !== "free" || (item.hobby ? item.hobby.cost === "free" : !item.paid))
+    .filter((item) => !item.checklist.length || ticks(item) < item.checklist.length)
+    .sort((a, b) => Number(ticks(b) > 0) - Number(ticks(a) > 0) || a.name.localeCompare(b.name));
+}
+
+// Six topics: theme counts most, then each matching feel, then old or new.
+export function rankInterests(interests, state, answers = {}) {
+  const dismissed = new Set(state?.interests?.dismissed || []);
+  const themes = new Set(answers.themes || []);
+  const tones = (answers.tones || []).map((group) => group.split(" "));
+  const score = (it) => (themes.has(it.theme) ? 10 : 0)
+    + 3 * tones.filter((group) => group.some((t) => it.tones?.includes(t))).length
+    + (it.cadence === answers.cadence ? 2 : 0);
+  return interests
+    .filter((it) => !dismissed.has(it.id))
+    .map((it) => ({ it, score: score(it) }))
+    .sort((a, b) => b.score - a.score || a.it.name.localeCompare(b.it.name))
+    .slice(0, 6)
+    .map((r) => r.it);
+}
+
+function optionCard(attrs, icon, label, sub = "", selected = null) {
+  return `
+    <button type="button" class="quiz-option-card ${selected ? "selected" : ""}" ${attrs}${selected === null ? "" : ` aria-pressed="${selected}"`}>
+      <span class="quiz-option-icon" aria-hidden="true">${renderIcon(icon)}</span>
+      <span class="quiz-option-copy">
+        <strong class="quiz-option-label">${escapeHtml(label)}</strong>
+        ${sub ? `<span class="quiz-option-sub">${escapeHtml(sub)}</span>` : ""}
+      </span>
+    </button>`;
+}
+
+function renderMiniView(ui, state, data) {
+  const quiz = MINI_QUIZZES[ui.kind];
+  const answers = ui.answers || {};
+  const step = quiz.steps[ui.stepIndex];
+  if (step) {
+    const chosen = (val) => (step.type === "multi" ? (answers[step.field] || []).includes(val) : answers[step.field] === val);
+    const last = ui.stepIndex === quiz.steps.length - 1;
+    return `
+      <div class="quiz-stage">
+        <span class="quiz-step-indicator tabular">Step ${ui.stepIndex + 1} of ${quiz.steps.length}</span>
+        <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
+          <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(step.question)}</h2>
+          <p class="quiz-stage-sub">${escapeHtml(step.subtitle)}</p>
+          <div class="quiz-option-grid">
+            ${step.options.map((o) => optionCard(`data-mini-answer="${step.field}" data-val="${escapeHtml(o.val)}"`, o.icon, o.label, "", chosen(o.val))).join("")}
+          </div>
+        </section>
+        <footer class="quiz-stage-nav">
+          <button type="button" class="btn btn-ghost quiz-nav-back" data-mini-go="${ui.stepIndex - 1}">← Back</button>
+          <button type="button" class="btn btn-solid quiz-nav-next" data-mini-go="${ui.stepIndex + 1}">${last ? "See My Matches →" : "Next →"}</button>
+        </footer>
+      </div>`;
+  }
+
+  const useful = ui.kind === "useful";
+  const loading = !useful && !data.interests;
+  const found = loading ? [] : useful
+    ? rankUseful(data.usefulItems || [], data.areas, state, answers)
+    : rankInterests(data.interests, state, answers);
+  const cards = found.map((it) => (useful
+    ? optionCard(`data-open-useful="${escapeHtml(it.id)}"`, "wrench", it.name, it.tagline)
+    : optionCard(`data-open-interest="${escapeHtml(it.id)}"`, "compass", it.name, it.tagline))).join("");
+  const empty = loading ? "Loading topics…" : "Nothing left to suggest for those answers.";
+  return `
+    <div class="quiz-stage">
+      <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
+        <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(quiz.title)}</h2>
+        ${cards ? `<div class="quiz-option-grid">${cards}</div>` : `<p class="quiz-stage-sub">${empty}</p>`}
+      </section>
+      <footer class="quiz-stage-nav">
+        <button type="button" class="btn btn-ghost" data-mini-go="0">Change answers</button>
+        <button type="button" class="btn btn-ghost" data-mini-go="-1">Start over</button>
+        <button type="button" class="btn btn-solid" data-mini-all="${ui.kind}">${quiz.all}</button>
+      </footer>
+    </div>`;
+}
 
 function renderMoodView() {
   const optionsHtml = MOODS.map((m) => `
@@ -160,7 +295,7 @@ function renderMoodView() {
     <div class="quiz-stage">
       <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
         <h2 id="quiz-stage-heading" class="quiz-stage-title">What are you in the mood for?</h2>
-        <p class="quiz-stage-sub">Something fun asks a few more questions. The others open their section.</p>
+        <p class="quiz-stage-sub">Each one has its own short quiz.</p>
         <div class="quiz-option-grid">
           ${optionsHtml}
         </div>
@@ -444,12 +579,16 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
     </div>`;
 }
 
-export function renderQuizView(container, draft, allHobbies, state, ui = {}) {
-  const phase = ["mood", "step", "results"].includes(ui?.phase)
+export function renderQuizView(container, draft, allHobbies, state, ui = {}, data = {}) {
+  const phase = ["mood", "mini", "step", "results"].includes(ui?.phase)
     ? ui.phase
     : (state?.quiz ? "results" : "mood");
   if (phase === "mood") {
     container.innerHTML = renderMoodView();
+    return;
+  }
+  if (phase === "mini") {
+    container.innerHTML = renderMiniView(ui, state, data);
     return;
   }
   const rawStep = Number.isInteger(ui?.stepIndex) ? ui.stepIndex : 0;

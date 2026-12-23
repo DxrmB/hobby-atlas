@@ -281,6 +281,19 @@ def validate_useful(doc, hobbies: list, valid_icons: set) -> list[str]:
         if not isinstance(items, list) or not 4 <= len(items) <= 10:
             errors.append(f"useful {hid}: needs a checklist of 4-10 items")
 
+    useful_ids = daily | {e.get("id") for e in doc["entries"] if isinstance(e, dict)}
+    areas = doc.get("areas")
+    if not isinstance(areas, dict):
+        errors.append("useful areas: must map each quiz area to a list of ids")
+    else:
+        placed = [i for ids in areas.values() for i in ids]
+        for i in sorted(useful_ids - set(placed), key=str):
+            errors.append(f"useful areas: '{i}' is in no area")
+        for i in sorted(set(placed) - useful_ids, key=str):
+            errors.append(f"useful areas: '{i}' is not in the Useful section")
+        for i in sorted({i for i in placed if placed.count(i) > 1}):
+            errors.append(f"useful areas: '{i}' is in more than one area")
+
     seen_ids = set()
     for i, entry in enumerate(doc["entries"]):
         if not isinstance(entry, dict):
