@@ -186,6 +186,21 @@ Chosen by Charlie, 22 Dec 2026.
 - Rules used: any monthly cost means something to buy; ordinary clothes and everyday shoes count as owned, trainers, boots and household bits must be ticked; club-loaned kit needs no purchase; tasting and collecting do not count as something to eat or a skill.
 - Tagged in one pass from the starter gear and costs, so expect a few misjudgements; fix them as they are spotted.
 
+## Free-time app (agreed 23 Dec 2026, not built)
+The app becomes "things to do in your free time", not only hobbies. Three sections, by why you are doing it:
+
+| Section | For | Holds |
+|---|---|---|
+| **For fun** | Enjoying yourself | Most of today's Explore |
+| **Useful** | Learning something you will need | First aid, budgeting, driving, cooking |
+| **Curious** | Getting into a topic | Today's Interests |
+
+- One entry can appear under both For fun and Useful (cooking) without being entered twice.
+- The quiz could start with "What are you in the mood for?" (idea, not decided).
+- Replaces the "a label, not a third category" rule under Daily-Life Skills. New entries still need Charlie's approval.
+- **Open**: the new name (suggested: Spare Time; not confirmed or checked for clashes), which entries go in Useful only, and what a Useful page shows (suggested: a tick-off checklist with guides).
+- A rename must keep saved data (`hobby_atlas_state_v2`); renaming the repository would change the site address.
+
 ## Daily-Life Skills
 - A **"Daily-life skill" label** (`"dailyLife": true`) on hobbies, not a third category. Interests stay separate.
 - One-tap button on Explore, badge on cards and hobby pages, and a Match Quiz question ("Yes" ranks skills higher, hides nothing).
