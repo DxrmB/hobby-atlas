@@ -27,6 +27,7 @@ import {
 let baseHobbies = [];
 let ownItems = [];
 let interestsData = null;
+let pairsData = {};
 let interestsLoading = false;
 let interestFilters = createInterestFilters();
 let interestsFiltersOpen = false;
@@ -481,7 +482,7 @@ function openDrawer(hobbyId, { push = true } = {}) {
   openInterestId = null;
   openHobbyId = hobbyId;
   nearbyState = currentNearbyFor(hobbyId);
-  renderDetailDrawer(h, allHobbies(), state, nearbyState, interestsData);
+  renderDetailDrawer(h, allHobbies(), state, nearbyState, interestsData, pairsData);
   document.getElementById("detail-drawer").setAttribute("aria-label", `${h.name} details`);
   showDrawer(push);
   syncFiltersToUrl(filters, activeView, openHobbyId);
@@ -541,7 +542,7 @@ function refreshDrawerIfOpen() {
   }
   if (!openHobbyId) return;
   const h = getHobbyById(openHobbyId);
-  if (h) renderDetailDrawer(h, allHobbies(), state, currentNearbyFor(openHobbyId), interestsData);
+  if (h) renderDetailDrawer(h, allHobbies(), state, currentNearbyFor(openHobbyId), interestsData, pairsData);
   else closeDrawer();
 }
 
@@ -1782,6 +1783,14 @@ async function init() {
     interestsData = window.__INTERESTS_DATA__;
   } else {
     ensureInterestsLoaded();
+  }
+  if (window.__PAIRS_DATA__) pairsData = window.__PAIRS_DATA__;
+  else {
+    // Optional extra: a hobby page without it just has no "Pairs well with" section.
+    try {
+      const res = await fetch("./data/pairs.json");
+      if (res.ok) pairsData = await res.json();
+    } catch {}
   }
   document.querySelectorAll("[data-view-tab]").forEach((btn) => btn.classList.toggle("active", btn.dataset.viewTab === activeView));
   document.querySelectorAll("[data-view-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.viewPanel !== activeView));

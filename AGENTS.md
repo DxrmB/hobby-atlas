@@ -14,6 +14,7 @@ make serve     # python3 -m http.server 8000
 ## Key Files
 - `data/hobbies.json` — Active, practical hobbies shown in Explore, Quiz, and My Bench. Add new hobbies only when Charlie specifically approves them (see `ROADMAP.md`).
 - `data/interests.json` — Passive topics/curiosity browser shown in the separate **Interests** tab.
+- `data/pairs.json` — "Pairs well with" on hobby pages: one or two `{id, idea}` per hobby ID; skip a hobby rather than force a weak pair.
 - `js/state.js` — `localStorage` persistence (`hobby_atlas_state_v2`), sanitization, undo stack, URL sync.
 - `js/engine.js` — Filtering, gear classification, quiz scoring, similarity/affinity maps.
 - `js/location.js` — Find Nearby: venue search (OpenStreetMap Overpass + Nominatim) and map links, driven by the optional `location` field in `data/hobbies.json`.

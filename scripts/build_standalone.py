@@ -24,6 +24,7 @@ def build(output_path: Path = OUT):
 
     data_json = minify_json(ROOT / "data" / "hobbies.json")
     interests_json = minify_json(ROOT / "data" / "interests.json")
+    pairs_json = minify_json(ROOT / "data" / "pairs.json")
 
     own_items_json = minify_json(ROOT / "data" / "own_items.json")
 
@@ -48,7 +49,8 @@ def build(output_path: Path = OUT):
     inline_script = (
         f"<script>\nwindow.__HOBBY_DATA__ = {data_json};\n"
         f"window.__INTERESTS_DATA__ = {interests_json};\n"
-        f"window.__OWN_ITEMS__ = {own_items_json};\n</script>\n"
+        f"window.__OWN_ITEMS__ = {own_items_json};\n"
+        f"window.__PAIRS_DATA__ = {pairs_json.replace('</', '<\\/')};\n</script>\n"
         f"<script>\n(() => {{\n{bundled_js}\n}})();\n</script>"
     )
     html = html.replace('<script type="module" src="./js/main.js"></script>', inline_script)
