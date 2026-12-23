@@ -861,7 +861,8 @@ function typoDistance(a, b, max) {
     const row = [i];
     for (let j = 1; j <= b.length; j += 1) {
       let d = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+      // A swap counts a shade less, so "paino" means "piano" rather than "paint".
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 0.9);
       row.push(d);
     }
     if (Math.min(...row) > max) return max + 1;
