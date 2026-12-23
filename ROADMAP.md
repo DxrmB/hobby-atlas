@@ -10,7 +10,7 @@ Everything planned so far is built. What is left:
 Waiting on Charlie:
 - Add Gaelic games (hurling, camogie, Gaelic football)? None are in the catalog.
 - Home is now the first screen. To open on For fun instead, set `DEFAULT_VIEW = "explore"` in `js/state.js`.
-- Shopping prices are estimates. 30 hobbies’ starter prices were checked against Irish and EU shops (23 Dec 2026); most other items were not. Probably wrong, with no usable source found: paramotoring training, embroidery machine, mountaineering boots, approach shoes, e-bike motor and battery.
+- Shopping prices are estimates. About 40 hobbies’ starter prices were checked against Irish and EU shops (23 Dec 2026); most other items were not. No usable price found: freediving, timber framing, ski touring, ice climbing, trail riding, windsurfing, RC crawler. Not looked at yet: pinball machine, project car, tractor, PC parts, shed timber, projector, used camera, iPad, road bike.
 
 Decided (23 Dec 2026): no repository rename for now; the aim is making the app very good. Later that day Charlie asked for more casual interests and a better quiz (both done), then for an open-ended improvement run (see Session log).
 
@@ -198,7 +198,7 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 
 ## Planned features (all built 23 Dec 2026)
 Chosen by Charlie, 22 Dec 2026.
-- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged). Later that day 30 hobbies’ starter prices were updated from Irish and EU shop pages; most other prices have not been looked up. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. CAD modeling became free (no printer needed).
+- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged). Later that day about 40 hobbies’ starter prices were updated from Irish and EU shop pages; most other prices have not been looked up. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. CAD modeling became free (no printer needed).
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`. **Done** (23 Dec 2026).
 - **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 937 of 949 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
 
@@ -290,7 +290,7 @@ Charlie asked to keep making everything better while away. Claude subagents, mer
 - **Checks**: a bug hunt (two tabs overwriting each other, undo after import, long quiz links) and an accessibility pass (keyboard, screen-reader names, contrast, targets, large text).
 - **Data**: about 525 fixes to hobby facts, safety warnings, jargon and quiz tags; shopping lists got missing safety kit and 11 starting costs rose to match; guide links repaired on 26 hobbies.
 - **Safety**: the practical steps in Useful checked against official or recognised sources; 30 lines and two hobby notes corrected (rice times, starting fluid, stoves in tents, gas smell, mower refuelling and more). Some rest only on search summaries.
-- **Prices**: starter prices for 30 hobbies updated from Irish and EU shops (instruments, respirators, heat press and more).
+- **Prices**: starter prices for about 40 hobbies updated from Irish and EU shops (instruments, respirators, heat press and more). A few rest only on search results.
 
 **Not checked**
-- Most shopping prices (only 30 hobbies’ were looked up) and much For fun technique wording against outside sources.
+- Most shopping prices (about 40 hobbies’ were looked up) and much For fun technique wording against outside sources.
