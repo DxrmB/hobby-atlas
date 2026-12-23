@@ -35,6 +35,7 @@ const MAX_MAP_KEYS = 2000;
 const MAX_NOTE_LEN = 10000;
 const MAX_SESSION_NOTE_LEN = 2000;
 const MAX_CUSTOM_HOBBIES = 200;
+const MAX_REMEMBERED_URLS = 1000;
 const MAX_URL_LEN = 2000;
 const MAX_TAG_LEN = 60;
 const MAX_STEPS_LEN = 100;
@@ -122,6 +123,12 @@ function sanitizeHttpUrl(raw) {
   const trimmed = raw.trim();
   if (!trimmed || trimmed.length > MAX_URL_LEN || !/^https?:\/\//i.test(trimmed)) return "";
   return trimmed;
+}
+
+// Lists of picks opened, done or suggested; the newest are kept.
+function sanitizeUrlList(raw) {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.map(sanitizeHttpUrl).filter(Boolean))].slice(-MAX_REMEMBERED_URLS);
 }
 
 export function sanitizeQuiz(raw) {
@@ -318,6 +325,9 @@ export function createDefaultState() {
       savedLinks: [],
       ratings: {},
       custom: [],
+      opened: [],
+      finished: [],
+      offered: [],
     },
   };
 }
@@ -686,6 +696,9 @@ export function sanitizeState(raw) {
     savedLinks,
     ratings: intRatings,
     custom: intCustom,
+    opened: sanitizeUrlList(rawInt.opened),
+    finished: sanitizeUrlList(rawInt.finished),
+    offered: sanitizeUrlList(rawInt.offered),
   };
   const rawRejects = isPlainObject(raw.quizRejections) ? raw.quizRejections : {};
   const quizRejections = {};
