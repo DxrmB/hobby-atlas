@@ -244,9 +244,9 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
   const queued = getInterestState(state).savedLinks.filter((l) => !l.done);
   const savedTopics = new Set(savedTopicIds(state));
   const topics = (interestsData?.interests || []).filter((it) => savedTopics.has(it.id));
-  const rated = Object.keys(state.ratings || {}).some((id) => state.ratings[id] && byId.has(id));
+  // Stars alone fill the page only when they lead to a suggestion.
   const empty = !(active.length || shortlisted.length || savedSkills.length || tried.length || state.sessions.length
-    || started.length || queued.length || savedTopics.size || rated);
+    || started.length || queued.length || savedTopics.size || recs.length);
   const canShare = shortlisted.some((h) => !h.isCustom);
 
   const renderRows = (items, section) => {
