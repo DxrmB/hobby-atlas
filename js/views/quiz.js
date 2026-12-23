@@ -1,9 +1,10 @@
 import {
-  DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
-  LEARNING_CURVE_LABELS, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, SUBDOMAINS, escapeHtml,
+  DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, SUBDOMAINS,
+  escapeHtml, formatAgeLegalBadge,
 } from "../utils.js";
 import { sanitizeQuiz } from "../state.js";
-import { scoreHobbyForQuiz, spreadByDomain } from "../engine.js";
+import { spreadByDomain } from "../engine.js";
+import { rankForQuiz, pickWildcard, pickQuizTopic, pickQuizSkill, quizWhy, quizShuffle } from "../quiz-rank.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
 export const TEASER_MIN_ANSWERS = 3;
@@ -378,6 +379,7 @@ const FORMAT_GROUPS = {
 };
 
 // Six topics: theme counts most, then each matching feel, then depth, format and how current.
+// Ties are shuffled by the answers, and two closely linked topics are not offered together.
 export function rankInterests(interests, state, answers = {}) {
   const dismissed = new Set(state?.interests?.dismissed || []);
   const themes = new Set(answers.themes || []);
@@ -387,22 +389,121 @@ export function rankInterests(interests, state, answers = {}) {
     + (answers.depth === (it.theme === "casual" ? "easy" : "deep") ? 4 : 0)
     + Math.min(3, (FORMAT_GROUPS[answers.format] || []).filter((f) => it.formats?.includes(f)).length)
     + (answers.cadence === it.cadence ? 3 : 0);
-  const ranked = interests
+  const pool = spreadByDomain(interests
     .filter((it) => !dismissed.has(it.id))
-    .map((it) => ({ it, score: score(it) }))
-    .sort((a, b) => b.score - a.score || a.it.name.localeCompare(b.it.name));
-  return spreadByDomain(ranked, (r) => r.score, (r) => r.it.theme).slice(0, 6).map((r) => r.it);
+    .map((it) => ({ it, score: score(it), mix: quizShuffle(it.id, answers) }))
+    .sort((a, b) => b.score - a.score || b.mix - a.mix), (r) => r.score, (r) => r.it.theme);
+  const out = [];
+  const linked = (it) => out.some((o) => o.relatedInterests?.includes(it.id) || it.relatedInterests?.includes(o.id));
+  while (out.length < 6 && pool.length) {
+    // A linked topic only gives way to one that fits the answers nearly as well.
+    const next = pool.findIndex((r) => r.score >= pool[0].score - 1 && !linked(r.it));
+    out.push(pool.splice(Math.max(0, next), 1)[0].it);
+  }
+  return out;
 }
 
-function optionCard(attrs, icon, label, sub = "", selected = null) {
+const optionLabel = (kind, field, val) => MINI_QUIZZES[kind].steps.find((s) => s.field === field)?.options.find((o) => o.val === val)?.label || "";
+
+// A few words on why a Curious topic came up.
+function topicWhy(topic, answers) {
+  const feels = (answers.tones || []).filter((group) => group.split(" ").some((t) => topic.tones?.includes(t)));
+  return [
+    optionLabel("curious", "themes", topic.theme),
+    ...feels.slice(0, 1).map((group) => optionLabel("curious", "tones", group)),
+    answers.format === "listen" && topic.formats?.some((f) => FORMAT_GROUPS.listen.includes(f)) && "Has podcasts",
+    answers.format === "watch" && topic.formats?.some((f) => FORMAT_GROUPS.watch.includes(f)) && "Has things to watch",
+    answers.format === "read" && topic.formats?.some((f) => FORMAT_GROUPS.read.includes(f)) && "Good to read",
+    answers.cadence === "news-driven" && topic.cadence === "news-driven" && "Still making news",
+  ].filter(Boolean).slice(0, 3).join(" · ");
+}
+
+// The same for a Useful skill.
+function usefulWhy(item, areas, state, answers) {
+  const of = item.hobby || item;
+  const done = (state?.usefulDone?.[item.id] || []).length;
+  const area = Object.keys(areas || {}).find((key) => areas[key].includes(item.id));
+  return [
+    done && `You have ticked ${done} of ${item.checklist.length}`,
+    area && optionLabel("useful", "areas", area),
+    answers.pace === "easy" && of.learningCurve === "easy" && "Quick win",
+    answers.pace === "slow" && of.learningCurve && of.learningCurve !== "easy" && "A bigger skill",
+    answers.place === "out" && (of.setting === "outdoors" || of.setting === "hybrid") && "Out and about",
+    answers.place === "home" && of.setting !== "outdoors" && of.space !== "big" && "At home",
+    answers.cost === "free" && "Free",
+  ].filter(Boolean).slice(0, 3).join(" · ");
+}
+
+// ---- Links that carry answers, so results can be shared and reopened ----
+const SHARE_MAX_CHARS = 2000;
+
+// Only answers a short quiz actually offers get through, whether they came from a link or storage.
+export function cleanMiniAnswers(kind, raw) {
+  const out = {};
+  for (const step of MINI_QUIZZES[kind]?.steps || []) {
+    const allowed = step.options.map((o) => o.val);
+    const value = raw && Object.hasOwn(raw, step.field) ? raw[step.field] : undefined;
+    if (step.type === "multi") {
+      const list = Array.isArray(value) ? allowed.filter((v) => value.includes(v)) : [];
+      if (list.length) out[step.field] = list;
+    } else if (allowed.includes(value)) out[step.field] = value;
+  }
+  return out;
+}
+
+export function encodeQuizShare(kind, answers) {
+  const bytes = new TextEncoder().encode(JSON.stringify({ k: kind, a: answers }));
+  return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+// A link is untrusted text: anything odd in it gives null or is dropped.
+export function decodeQuizShare(code) {
+  if (typeof code !== "string" || code.length > SHARE_MAX_CHARS || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
+  try {
+    const bytes = Uint8Array.from(atob(code.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
+    const { k: kind, a: raw } = JSON.parse(new TextDecoder().decode(bytes));
+    if (kind === "useful" || kind === "curious") return { kind, answers: cleanMiniAnswers(kind, raw) };
+    const quiz = kind === "fun" ? sanitizeQuiz(raw) : null;
+    if (!quiz) return null;
+    if (quiz.domains) quiz.domains = quiz.domains.filter((d) => Object.hasOwn(DOMAIN_META, d));
+    const answers = sanitizeQuiz(pruneQuiz(quiz));
+    return answers ? { kind, answers } : null;
+  } catch { return null; }
+}
+
+const keyBadge = (number) => (number && number <= 9 ? `<span class="quiz-key" aria-hidden="true">${number}</span>` : "");
+const KEY_HINT = `<p class="quiz-key-hint">Keyboard: press a number to pick, Enter for next, Backspace to go back.</p>`;
+
+function optionCard(attrs, icon, label, sub = "", selected = null, number = 0, why = "") {
   return `
     <button type="button" class="quiz-option-card ${selected ? "selected" : ""}" ${attrs}${selected === null ? "" : ` aria-pressed="${selected}"`}>
       <span class="quiz-option-icon" aria-hidden="true">${renderIcon(icon)}</span>
       <span class="quiz-option-copy">
         <strong class="quiz-option-label">${escapeHtml(label)}</strong>
         ${sub ? `<span class="quiz-option-sub">${escapeHtml(sub)}</span>` : ""}
+        ${why ? `<span class="quiz-option-why">${escapeHtml(why)}</span>` : ""}
       </span>
+      ${keyBadge(number)}
     </button>`;
+}
+
+// Sharing: the copy button, the box to copy from if the browser refuses, and the note on an opened link.
+const copyLinkButton = (kind) => `<button type="button" class="btn btn-sm" data-quiz-copy-link="${kind}">Copy link to results</button>`;
+const linkBox = (link) => (link ? `
+  <label class="quiz-link-box">Copy this link
+    <input type="text" readonly value="${escapeHtml(link)}" />
+  </label>` : "");
+
+function sharedNote(ui) {
+  if (!ui.shared) return "";
+  return `
+    <div class="quiz-shared-note">
+      <p><strong>Opened from a link.</strong> Your own saved answers have not changed.</p>
+      <div class="quiz-shared-actions">
+        <button type="button" class="btn btn-sm" data-quiz-adopt="1">${ui.confirmAdopt ? "Yes, replace my saved answers" : "Keep as my answers"}</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-quiz-retake="1">Take the quiz myself</button>
+      </div>
+    </div>`;
 }
 
 function progressNote(item, state) {
@@ -424,8 +525,9 @@ function renderMiniView(ui, state, data) {
           <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(step.question)}</h2>
           <p class="quiz-stage-sub">${escapeHtml(step.subtitle)}</p>
           <div class="quiz-option-grid">
-            ${step.options.map((o) => optionCard(`data-mini-answer="${step.field}" data-val="${escapeHtml(o.val)}"`, o.icon, o.label, "", chosen(o.val))).join("")}
+            ${step.options.map((o, i) => optionCard(`data-mini-answer="${step.field}" data-val="${escapeHtml(o.val)}"`, o.icon, o.label, "", chosen(o.val), i + 1)).join("")}
           </div>
+          ${KEY_HINT}
         </section>
         <footer class="quiz-stage-nav">
           <button type="button" class="btn btn-ghost quiz-nav-back" data-mini-go="${ui.stepIndex - 1}">← Back</button>
@@ -440,32 +542,30 @@ function renderMiniView(ui, state, data) {
     ? rankUseful(data.usefulItems || [], data.areas, state, answers)
     : rankInterests(data.interests, state, answers);
   const cards = found.map((it) => (useful
-    ? optionCard(`data-open-useful="${escapeHtml(it.id)}"`, "wrench", it.name, progressNote(it, state) + it.tagline)
-    : optionCard(`data-open-interest="${escapeHtml(it.id)}"`, "compass", it.name, it.tagline))).join("");
+    ? optionCard(`data-open-useful="${escapeHtml(it.id)}"`, "wrench", it.name, it.tagline, null, 0, usefulWhy(it, data.areas, state, answers))
+    : optionCard(`data-open-interest="${escapeHtml(it.id)}"`, "compass", it.name, it.tagline, null, 0, topicWhy(it, answers)))).join("");
   const empty = loading ? "Loading topics…" : "Nothing left to suggest for those answers.";
   return `
     <div class="quiz-stage">
+      ${sharedNote(ui)}
       <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
         <h2 id="quiz-stage-heading" class="quiz-stage-title">${escapeHtml(quiz.title)}</h2>
-        ${cards ? `<div class="quiz-option-grid">${cards}</div>` : `<p class="quiz-stage-sub">${empty}</p>`}
+        ${cards ? `<p class="quiz-stage-sub">Tap one to open it. Start with whichever catches your eye.</p>
+        <div class="quiz-option-grid">${cards}</div>` : `<p class="quiz-stage-sub">${empty}</p>`}
       </section>
-      <footer class="quiz-stage-nav">
-        <button type="button" class="btn btn-ghost" data-mini-go="0">Change answers</button>
-        <button type="button" class="btn btn-ghost" data-mini-go="-1">Start over</button>
-        <button type="button" class="btn btn-solid" data-mini-all="${ui.kind}">${quiz.all}</button>
+      ${linkBox(ui.link)}
+      <footer class="quiz-stage-nav quiz-mini-nav">
+        <button type="button" class="btn btn-sm btn-ghost" data-mini-go="0">Change answers</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-mini-go="-1">Other quizzes</button>
+        ${copyLinkButton(ui.kind)}
+        <button type="button" class="btn btn-sm btn-solid" data-mini-all="${ui.kind}">${quiz.all}</button>
       </footer>
     </div>`;
 }
 
-function renderMoodView() {
-  const optionsHtml = MOODS.map((m) => `
-      <button type="button" class="quiz-option-card" data-quiz-mood="${m.val}">
-        <span class="quiz-option-icon" aria-hidden="true">${renderIcon(m.icon)}</span>
-        <span class="quiz-option-copy">
-          <strong class="quiz-option-label">${escapeHtml(m.label)}</strong>
-          <span class="quiz-option-sub">${escapeHtml(m.sub)}</span>
-        </span>
-      </button>`).join("");
+function renderMoodView(state) {
+  const saved = (val) => (val === "fun" ? false : Boolean(state?.miniQuiz?.[val]));
+  const optionsHtml = MOODS.map((m, i) => optionCard(`data-quiz-mood="${m.val}"`, m.icon, m.label, saved(m.val) ? "See your last picks" : m.sub, null, i + 1)).join("");
   return `
     <div class="quiz-stage">
       <section class="quiz-question-card" aria-labelledby="quiz-stage-heading">
@@ -474,6 +574,7 @@ function renderMoodView() {
         <div class="quiz-option-grid">
           ${optionsHtml}
         </div>
+        ${KEY_HINT}
       </section>
     </div>`;
 }
@@ -496,19 +597,8 @@ export function countAnsweredQuizSteps(draft) {
   return n;
 }
 
-function rankHobbies(allHobbies, draft, state) {
-  const dismissed = new Set(Array.isArray(state?.dismissed) ? state.dismissed : []);
-  const rejections = state?.quizRejections || null;
-  const ranked = (allHobbies || [])
-    .filter((h) => !dismissed.has(h.id))
-    .map((h) => ({ hobby: h, ...scoreHobbyForQuiz(h, draft, rejections) }))
-    .sort((a, b) =>
-      b.score - a.score
-      || (b.hobby.popularity || 0) - (a.hobby.popularity || 0)
-      || (SETUP_ORDER[a.hobby.setup] ?? 9) - (SETUP_ORDER[b.hobby.setup] ?? 9)
-      || a.hobby.name.localeCompare(b.hobby.name)
-    );
-  return spreadByDomain(ranked, (p) => p.score, (p) => p.hobby.domain);
+export function rankHobbies(allHobbies, draft, state) {
+  return rankForQuiz(allHobbies, draft, { rejections: state?.quizRejections || null, dismissed: state?.dismissed || [] });
 }
 
 function formatStepSummary(step, draft) {
@@ -527,14 +617,15 @@ function formatStepSummary(step, draft) {
   return `${labels.length} selected`;
 }
 
-function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCount) {
+function renderStepView(step, stepIndex, draft, result, answeredCount) {
   const fine = stepIndex >= CORE_STEPS;
   const run = quizRun(stepIndex, draft);
   const totalSteps = run.length;
   const position = run.indexOf(stepIndex) + 1;
   const pct = Math.round((position / totalSteps) * 100);
-  const strongCount = ranked.filter((p) => p.score >= 70).length;
+  const { ranked, fitCount } = result;
   const topPick = ranked[0] || null;
+  const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
   const isLast = nextQuizStep(stepIndex, draft) === null;
   const showTeaser = answeredCount >= TEASER_MIN_ANSWERS && ranked.length > 0;
 
@@ -544,7 +635,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
     return `<button type="button" class="quiz-step-dot ${cls}" data-quiz-goto-step="${i}" aria-label="Go to step ${offset + 1}: ${escapeHtml(s.shortLabel)}"${i === stepIndex ? ' aria-current="step"' : ""}></button>`;
   }).join("");
 
-  const optionsHtml = stepOptions(step, draft).map((o) => {
+  const optionsHtml = stepOptions(step, draft).map((o, index) => {
     const rawVal = draft?.[step.field];
     const isSelected = step.type === "multi"
       ? (Array.isArray(rawVal) && rawVal.includes(o.val))
@@ -561,6 +652,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
           <strong class="quiz-option-label">${escapeHtml(o.label)}</strong>
           ${o.sub ? `<span class="quiz-option-sub">${escapeHtml(o.sub)}</span>` : ""}
         </span>
+        ${keyBadge(index + 1)}
       </button>`;
   }).join("");
 
@@ -568,7 +660,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
     ? `
       <div class="quiz-teaser-bar">
         <p class="quiz-teaser-copy">${topPick
-          ? `${strongCount > 0 ? `${strongCount} strong ${strongCount === 1 ? "match" : "matches"} so far` : `${ranked.length} hobbies ranked`} — Top pick: <strong>${escapeHtml(topPick.hobby.name)}</strong> <span class="tabular">(${topPick.score}%)</span>`
+          ? `${fitCount ? `<span class="tabular">${fitCount}</span> ${fitCount === 1 ? "hobby fits" : "hobbies fit"} so far. Top pick` : "Nothing fits every answer yet. Closest"}: <strong>${escapeHtml(topPick.hobby.name)}</strong>`
           : "No remaining hobbies to match."}</p>
         <button type="button" class="btn btn-ghost btn-sm quiz-teaser-compare" data-quiz-compare-top="1" data-top-ids="${escapeHtml(topThreeIds)}"${ranked.length < 2 ? " disabled" : ""}>Compare Top 3</button>
       </div>`
@@ -601,6 +693,7 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
         <div class="quiz-option-grid ${step.dense ? "quiz-option-grid-dense" : ""}">
           ${optionsHtml}
         </div>
+        ${KEY_HINT}
       </section>
 
       ${teaserHtml}
@@ -612,11 +705,116 @@ function renderStepView(step, stepIndex, draft, ranked, topThreeIds, answeredCou
     </div>`;
 }
 
-function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
-  const topSix = ranked.slice(0, 6);
+// One result: a pick, a near miss, or the wildcard.
+function resultCard({ hobby: h, misses = [] }, { badge, isTop = false, note = "", whyLabel = "Why it fits you", draft, shortlisted, rejectingId }) {
+  const isStarred = shortlisted.has(h.id);
+  const isRejecting = rejectingId === h.id;
+  const why = quizWhy(h, draft).map((line) => `<li>${escapeHtml(line)}</li>`).join("");
+  const against = misses.map((m) => `<li class="is-miss">${escapeHtml(m.text)}</li>`).join("");
+  const costBadge = h.cost === "free"
+    ? `<span class="badge badge-free">Free</span>`
+    : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
+  const legal = formatAgeLegalBadge(h.ageLegal);
+  const firstStep = Array.isArray(h.firstTenMinutes) && h.firstTenMinutes[0]
+    ? `
+      <div class="quiz-result-start">
+        <span class="quiz-result-label">First 10 minutes</span>
+        <p>${escapeHtml(h.firstTenMinutes[0])}</p>
+      </div>`
+    : "";
+  const reason = (val, label) => `<button type="button" class="chip" data-quiz-reject-reason="${val}" data-hobby-id="${escapeHtml(h.id)}">${label}</button>`;
+  const rejectPickerHtml = isRejecting
+    ? `
+      <div class="quiz-reject-panel" role="group" aria-label="Why is this not for you?">
+        <span class="quiz-reject-label">Why skip? (re-ranks remaining matches)</span>
+        <div class="quiz-reject-chips">
+          ${reason("cost", "Too pricey")}${reason("setup", "Too much setup")}${reason("session", "Sessions too long")}
+          ${reason("vibe", "Wrong vibe")}${reason("setting", "Not my setting")}${reason("none", "Just hide")}
+          <button type="button" class="btn btn-sm btn-ghost" data-quiz-reject-cancel="1">Cancel</button>
+        </div>
+      </div>`
+    : "";
+
+  return `
+    <article class="quiz-result-card ${isTop ? "is-top" : ""}">
+      <div class="quiz-result-top">
+        <span class="quiz-rank-badge ${isTop ? "is-top" : ""} tabular">${escapeHtml(badge)}</span>
+        ${legal ? `<span class="badge badge-legal" title="${escapeHtml(h.ageLegal.note || "")}">${escapeHtml(legal)}</span>` : ""}
+      </div>
+
+      <div class="quiz-result-identity">
+        ${renderHobbyIconTile(h, "icon-tile-md")}
+        <div class="quiz-result-headings">
+          <span class="quiz-result-domain">${escapeHtml(DOMAIN_META[h.domain]?.short || h.domain)}</span>
+          ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
+          <h3 class="quiz-result-name">${escapeHtml(h.name)}</h3>
+          <p class="quiz-result-tagline">${escapeHtml(h.tagline)}</p>
+        </div>
+      </div>
+
+      ${note ? `<p class="quiz-result-note">${escapeHtml(note)}</p>` : ""}
+      ${why || against ? `
+      <div class="quiz-result-reasons">
+        <span class="quiz-result-label">${misses.length ? "Good and not so good" : whyLabel}</span>
+        <ul class="quiz-why">${against}${why}</ul>
+      </div>` : ""}
+
+      <div class="quiz-result-facts">
+        ${costBadge}
+        <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
+        ${h.setup === "heavy" ? `<span class="badge">${escapeHtml(SETUP_SHORT.heavy)}</span>` : ""}
+      </div>
+
+      ${firstStep}
+
+      ${rejectPickerHtml}
+
+      <div class="quiz-result-actions">
+        <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}">Open</button>
+        <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
+        <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}" aria-expanded="${isRejecting}">✕ Not for me</button>
+      </div>
+    </article>`;
+}
+
+// Below the picks: something from somewhere else, plus one skill and one topic that match.
+function renderResultExtras(draft, result, state, data, cardOptions) {
+  const picks = [...result.picks, ...result.near].map((e) => e.hobby);
+  if (!picks.length) return "";
+  const known = new Map(result.ranked.map((e) => [e.hobby.id, e.hobby]));
+  const own = [...(state?.active || []), ...(state?.shortlisted || []), ...(state?.tried || [])].map((id) => known.get(id)?.domain);
+  const usual = [...picks.map((h) => h.domain), ...(draft?.domains || []), ...own];
+  const shown = new Set(picks.map((h) => h.id));
+  const wildcard = pickWildcard(result.ranked.filter((e) => !shown.has(e.hobby.id)), draft, usual);
+  const skill = pickQuizSkill(data.usefulItems, data.areas, picks, draft, state);
+  const interests = state?.interests || {};
+  const topic = pickQuizTopic(data.interests, picks, draft, [...(interests.dismissed || []), ...(interests.following || [])], known);
+
+  const wildcardHtml = wildcard ? `
+    <section class="quiz-extra" aria-labelledby="quiz-wildcard-heading">
+      <h2 id="quiz-wildcard-heading" class="quiz-section-title">Something different</h2>
+      <div class="quiz-results-grid">
+        ${resultCard({ hobby: wildcard }, { ...cardOptions, badge: "Wildcard", note: "From outside your usual areas, if you fancy a change.", whyLabel: "Still works for you" })}
+      </div>
+    </section>` : "";
+  const also = [
+    skill && optionCard(`data-open-useful="${escapeHtml(skill.item.id)}"`, "wrench", skill.item.name, "A useful skill", null, 0, skill.why),
+    topic && optionCard(`data-open-interest="${escapeHtml(topic.topic.id)}"`, "compass", topic.topic.name, "Something to read and watch about", null, 0, topic.why),
+  ].filter(Boolean).join("");
+  const alsoHtml = also ? `
+    <section class="quiz-extra" aria-labelledby="quiz-also-heading">
+      <h2 id="quiz-also-heading" class="quiz-section-title">Also for you</h2>
+      <div class="quiz-option-grid">${also}</div>
+    </section>` : "";
+  return wildcardHtml + alsoHtml;
+}
+
+function renderResultsView(draft, result, state, ui = {}, data = {}) {
+  const { picks, near, fitCount, ranked } = result;
+  const shared = Boolean(ui.shared);
   const shortlisted = new Set(Array.isArray(state?.shortlisted) ? state.shortlisted : []);
   const totalRemaining = ranked.length;
-  const rejectingId = ui?.rejectingId || null;
+  const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
   const rejectionEntries = Object.entries(state?.quizRejections || {}).filter(([, v]) => v && v.reason && v.reason !== "none");
   const reasonCounts = new Map();
   for (const [, v] of rejectionEntries) reasonCounts.set(v.reason, (reasonCounts.get(v.reason) || 0) + 1);
@@ -632,132 +830,74 @@ function renderResultsView(draft, ranked, topThreeIds, state, ui = {}) {
       </div>`
     : "";
 
+  // Answers from a link are shown, not edited: editing would overwrite the saved quiz.
   const prefChipsHtml = QUIZ_STEPS.map((step, i) => (!isShown(step, draft) || ((step.extra || step.when || step.type === "multi") && formatStepSummary(step, draft) === "Any") ? "" : `
-    <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${i}" title="Edit ${escapeHtml(step.shortLabel)}">
+    <${shared ? "span" : `button type="button" data-quiz-goto-step="${i}" title="Edit ${escapeHtml(step.shortLabel)}"`} class="quiz-pref-chip">
       <span class="quiz-pref-key">${escapeHtml(step.shortLabel)}:</span>
       <span class="quiz-pref-val">${escapeHtml(formatStepSummary(step, draft))}</span>
-    </button>`)).join("");
+    </${shared ? "span" : "button"}>`)).join("");
 
-  const cardsHtml = topSix.length === 0
+  const cardOptions = { draft, shortlisted, rejectingId: ui.rejectingId || null };
+  const picksHtml = picks.map((entry, idx) => resultCard(entry, { ...cardOptions, isTop: idx === 0, badge: idx === 0 ? "#1 Best fit" : `#${idx + 1}` })).join("");
+  const nearHtml = near.map((entry) => resultCard(entry, { ...cardOptions, badge: "Close" })).join("");
+  const summary = !picks.length && !near.length ? "" : fitCount === 0
+    ? "Nothing fits every answer, so here are the closest."
+    : picks.length < 6
+      ? `Only <span class="tabular">${fitCount}</span> ${fitCount === 1 ? "hobby fits" : "hobbies fit"} every answer.`
+      : `Picked from <span class="tabular">${fitCount}</span> hobbies that fit your answers. One is plenty to start.`;
+
+  const cardsHtml = !picks.length && !near.length
     ? `
       <div class="quiz-empty">
         <h3>No matches left</h3>
         <p>You’ve dismissed everything available right now. Retake the quiz or restore dismissed hobbies from My Bench.</p>
         <button type="button" class="btn btn-solid" data-quiz-retake="1">Retake Quiz</button>
       </div>`
-    : topSix.map(({ hobby: h, score, reasons }, idx) => {
-      const isTop = idx === 0;
-      const isStarred = shortlisted.has(h.id);
-      const isRejecting = rejectingId === h.id;
-      const domShort = DOMAIN_META[h.domain]?.short || h.domain;
-      const costBadge = h.cost === "free"
-        ? `<span class="badge badge-free">Free</span>`
-        : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
-      const reasonsHtml = Array.isArray(reasons) && reasons.length > 0
-        ? `
-          <div class="quiz-result-reasons">
-            <span class="quiz-result-label">Why it fits you</span>
-            <div class="quiz-reason-list">
-              ${reasons.map((r) => `<span class="quiz-reason-chip">${escapeHtml(r)}</span>`).join("")}
-            </div>
-          </div>`
-        : "";
-      const firstStep = Array.isArray(h.firstTenMinutes) && h.firstTenMinutes[0]
-        ? `
-          <div class="quiz-result-start">
-            <span class="quiz-result-label">First 10 minutes</span>
-            <p>${escapeHtml(h.firstTenMinutes[0])}</p>
-          </div>`
-        : "";
-
-      const rejectPickerHtml = isRejecting
-        ? `
-          <div class="quiz-reject-panel" role="group" aria-label="Why is this not for you?">
-            <span class="quiz-reject-label">Why skip? (re-ranks remaining matches)</span>
-            <div class="quiz-reject-chips">
-              <button type="button" class="chip" data-quiz-reject-reason="cost" data-hobby-id="${escapeHtml(h.id)}">Too pricey</button>
-              <button type="button" class="chip" data-quiz-reject-reason="setup" data-hobby-id="${escapeHtml(h.id)}">Too much setup</button>
-              <button type="button" class="chip" data-quiz-reject-reason="session" data-hobby-id="${escapeHtml(h.id)}">Sessions too long</button>
-              <button type="button" class="chip" data-quiz-reject-reason="vibe" data-hobby-id="${escapeHtml(h.id)}">Wrong vibe</button>
-              <button type="button" class="chip" data-quiz-reject-reason="setting" data-hobby-id="${escapeHtml(h.id)}">Not my setting</button>
-              <button type="button" class="chip" data-quiz-reject-reason="none" data-hobby-id="${escapeHtml(h.id)}">Just hide</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-quiz-reject-cancel="1">Cancel</button>
-            </div>
-          </div>`
-        : "";
-
-      return `
-        <article class="quiz-result-card ${isTop ? "is-top" : ""}">
-          <div class="quiz-result-top">
-            <span class="quiz-rank-badge ${isTop ? "is-top" : ""} tabular">${isTop ? "#1 Best fit" : `#${idx + 1}`}</span>
-            <span class="badge badge-match tabular">${score}% match</span>
-          </div>
-
-          <div class="quiz-result-identity">
-            ${renderHobbyIconTile(h, "icon-tile-md")}
-            <div class="quiz-result-headings">
-              <span class="quiz-result-domain">${escapeHtml(domShort)}</span>
-              ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
-              <h3 class="quiz-result-name">${escapeHtml(h.name)}</h3>
-              <p class="quiz-result-tagline">${escapeHtml(h.tagline)}</p>
-            </div>
-          </div>
-
-          ${reasonsHtml}
-
-          <div class="quiz-result-facts">
-            ${costBadge}
-            <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
-            ${h.setup && h.setup !== "quick" ? `<span class="badge">${escapeHtml(SETUP_SHORT[h.setup] || h.setup)}</span>` : ""}
-            ${h.session && h.session !== "flexible" ? `<span class="badge tabular">${escapeHtml(SESSION_SHORT[h.session] || h.session)}</span>` : ""}
-            ${h.learningCurve ? `<span class="badge">${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start</span>` : ""}
-          </div>
-
-          ${firstStep}
-
-          ${rejectPickerHtml}
-
-          <div class="quiz-result-actions">
-            <button type="button" class="btn btn-sm btn-solid" data-open-hobby="${escapeHtml(h.id)}">Open</button>
-            <button type="button" class="btn btn-sm ${isStarred ? "is-starred" : ""}" data-quiz-star="${escapeHtml(h.id)}" aria-pressed="${isStarred}">${isStarred ? "★ Saved" : "★ Shortlist"}</button>
-            <button type="button" class="btn btn-sm btn-ghost quiz-dismiss-btn" data-quiz-dismiss="${escapeHtml(h.id)}" aria-expanded="${isRejecting}">✕ Not for me</button>
-          </div>
-        </article>`;
-    }).join("");
+    : `
+      ${picksHtml ? `<div class="quiz-results-grid">${picksHtml}</div>` : ""}
+      ${nearHtml ? `
+      <section class="quiz-extra" aria-labelledby="quiz-near-heading">
+        <h2 id="quiz-near-heading" class="quiz-section-title">Close, but not quite</h2>
+        <div class="quiz-results-grid">${nearHtml}</div>
+      </section>` : ""}`;
 
   return `
     <div class="quiz-results">
       <header class="quiz-results-head">
         <div class="quiz-results-title-wrap">
-          <h1 class="quiz-results-title">Your Top Matches</h1>
-          <p class="quiz-results-sub">Ranked from <span class="tabular">${totalRemaining}</span> ${totalRemaining === 1 ? "hobby" : "hobbies"} based on your preferences.</p>
+          <h1 class="quiz-results-title">${shared ? "Shared Matches" : "Your Top Matches"}</h1>
+          <p class="quiz-results-sub">${summary}</p>
         </div>
         <div class="quiz-results-actions">
-          <button type="button" class="btn btn-sm" data-quiz-retake="1">Retake Quiz</button>
+          ${shared ? "" : `<button type="button" class="btn btn-sm" data-quiz-retake="1">Retake Quiz</button>`}
+          ${copyLinkButton("fun")}
           <button type="button" class="btn btn-sm" data-quiz-compare-top="1" data-top-ids="${escapeHtml(topThreeIds)}"${ranked.length < 2 ? " disabled" : ""}>Compare Top 3</button>
-          <button type="button" class="btn btn-sm btn-solid" data-quiz-apply="1">Browse All Ranked →</button>
-          ${state?.quiz ? `<button type="button" class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear</button>` : ""}
+          ${state?.quiz && !shared ? `<button type="button" class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear</button>` : ""}
         </div>
       </header>
 
-      <div class="quiz-pref-chips" aria-label="Your quiz preferences">
+      ${sharedNote(ui)}
+      ${linkBox(ui.link)}
+
+      <div class="quiz-pref-chips" role="group" aria-label="Quiz answers">
         ${prefChipsHtml}
-        <button type="button" class="quiz-pref-chip" data-quiz-goto-step="${CORE_STEPS}"><span class="quiz-pref-val">+ Fine-tune</span></button>
+        ${shared ? "" : `<button type="button" class="quiz-pref-chip" data-quiz-goto-step="${CORE_STEPS}"><span class="quiz-pref-val">+ Fine-tune</span></button>`}
       </div>
 
       ${feedbackBannerHtml}
 
-      <div class="quiz-results-grid">
-        ${cardsHtml}
-      </div>
+      ${cardsHtml}
 
+      ${renderResultExtras(draft, result, state, data, cardOptions)}
+
+      ${shared ? "" : `
       <section class="quiz-results-cta">
         <div class="quiz-results-cta-copy">
-          <h3>Want to dig deeper?</h3>
-          <p>See every matching hobby in the full catalog, sorted by fit and ready to filter.</p>
+          <h3>Want to see more?</h3>
+          <p>The full catalog, sorted by fit and ready to filter.</p>
         </div>
         <button type="button" class="btn btn-solid" data-quiz-apply="1">Browse all ${totalRemaining} ${totalRemaining === 1 ? "hobby" : "hobbies"} ranked by match →</button>
-      </section>
+      </section>`}
     </div>`;
 }
 
@@ -766,7 +906,7 @@ export function renderQuizView(container, draft, allHobbies, state, ui = {}, dat
     ? ui.phase
     : (state?.quiz ? "results" : "mood");
   if (phase === "mood") {
-    container.innerHTML = renderMoodView();
+    container.innerHTML = renderMoodView(state);
     return;
   }
   if (phase === "mini") {
@@ -775,12 +915,10 @@ export function renderQuizView(container, draft, allHobbies, state, ui = {}, dat
   }
   const rawStep = Number.isInteger(ui?.stepIndex) ? ui.stepIndex : 0;
   const stepIndex = Math.max(0, Math.min(QUIZ_STEPS.length - 1, rawStep));
-
-  const answeredCount = countAnsweredQuizSteps(draft);
-  const ranked = rankHobbies(allHobbies, pruneQuiz(draft), state);
-  const topThreeIds = ranked.slice(0, 3).map((p) => p.hobby.id).join(",");
+  const answers = phase === "results" && ui?.shared?.kind === "fun" ? ui.shared.answers : draft;
+  const result = rankHobbies(allHobbies, pruneQuiz(answers), state);
 
   container.innerHTML = phase === "results"
-    ? renderResultsView(draft, ranked, topThreeIds, state, ui)
-    : renderStepView(QUIZ_STEPS[stepIndex], stepIndex, draft, ranked, topThreeIds, answeredCount);
+    ? renderResultsView(answers, result, state, ui, data)
+    : renderStepView(QUIZ_STEPS[stepIndex], stepIndex, draft, result, countAnsweredQuizSteps(draft));
 }

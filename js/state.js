@@ -160,6 +160,22 @@ export function sanitizeQuiz(raw) {
   return Object.keys(out).length > 0 ? out : null;
 }
 
+// Answers to the short Useful and Curious quizzes; quiz.js checks them against its own options.
+function sanitizeMiniQuiz(raw) {
+  const out = {};
+  if (!isPlainObject(raw)) return out;
+  for (const kind of ["useful", "curious"]) {
+    if (!isPlainObject(raw[kind])) continue;
+    out[kind] = {};
+    for (const [field, value] of Object.entries(raw[kind]).slice(0, 12)) {
+      if (!isSafeKey(field) || field.length > 40) continue;
+      if (typeof value === "string") out[kind][field] = value.slice(0, 80);
+      else if (Array.isArray(value)) out[kind][field] = sanitizeStringArray(value, 80, 20);
+    }
+  }
+  return out;
+}
+
 function setupMinutesToBucket(mins) {
   const n = Number(mins);
   if (!Number.isFinite(n)) return "quick";
@@ -310,6 +326,7 @@ export function createDefaultState() {
     sessions: [],
     custom: [],
     quiz: null,
+    miniQuiz: {},
     interests: {
       following: [],
       curious: [],
@@ -805,6 +822,7 @@ export function sanitizeState(raw) {
     sessions: sanitizeSessions(raw.sessions),
     custom: sanitizeCustomHobbies(raw.custom),
     quiz: sanitizeQuiz(raw.quiz),
+    miniQuiz: sanitizeMiniQuiz(raw.miniQuiz),
     interests: interestsState,
   };
 }
@@ -902,19 +920,21 @@ export function readUrlContext() {
       view: VALID_VIEWS.has(v) ? v : "explore",
       hobbyId: params.get("hobby") || null,
       usefulId: params.get("useful") || null,
+      answers: params.get("answers") || null,
     };
   } catch {
     return { view: "explore", hobbyId: null, usefulId: null };
   }
 }
 
-export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null) {
+export function syncFiltersToUrl(filters, activeView = "explore", openHobbyId = null, openUsefulId = null, sharedAnswers = null) {
   try {
     if (window.location.protocol === "file:") return;
     const params = new URLSearchParams();
     if (activeView && activeView !== "explore") params.set("view", activeView);
     if (openHobbyId) params.set("hobby", openHobbyId);
     if (openUsefulId) params.set("useful", openUsefulId);
+    if (sharedAnswers && activeView === "quiz") params.set("answers", sharedAnswers);
     if (filters.query) params.set("q", filters.query);
     if (filters.domain !== "all") params.set("domain", filters.domain);
     if (filters.subdomain && filters.subdomain !== "all") params.set("sub", filters.subdomain);

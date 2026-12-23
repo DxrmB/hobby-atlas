@@ -24,7 +24,7 @@ function normalizeQuizSetupRank(val) {
   return 3;
 }
 
-const VIBE_TAGS = {
+export const VIBE_TAGS = {
   "sharp-logic": ["puzzles", "logic", "strategy", "deduction", "math", "coding", "computing", "systems", "optimization"],
   "chill-unwind": ["relaxing", "low-impact", "patience", "nature", "observation", "reading", "sensory", "mindful"],
   "tactile-hands": ["hands-on", "craft", "dexterity", "tactile", "mechanical", "cooking", "wood", "textiles"],
@@ -308,7 +308,7 @@ export function scoreHobbyForQuiz(hobby, quiz, quizRejections = null) {
   // Newcomers first: a hard start costs a few points unless the hobby is widely known.
   if ((hobby.popularity || 0) < 2) penalty += { steep: 8, moderate: 3 }[hobby.learningCurve] || 0;
   // Widely known hobbies get a small lift, unless they break a dealbreaker or match nothing.
-  const lift = points > 0 && dealbreakerFactor === 1 ? (hobby.popularity || 0) * 4 : 0;
+  const lift = points > 0 && dealbreakerFactor === 1 ? (hobby.popularity || 0) * 2 : 0;
   const rawPct = Math.round((points / maxPoints) * 100 * dealbreakerFactor) + lift - Math.round(penalty);
   const reasons = [...distinctiveReasons, ...genericReasons].slice(0, 3);
   return { score: Math.max(0, Math.min(100, rawPct)), reasons };
@@ -881,6 +881,9 @@ export function filterAndSortHobbies(allHobbies, state, filters, interestsData =
       searchScore,
     });
   }
+
+  // Answers like "Surprise me" score nothing, and 0% on every card would only mislead.
+  if (filtered.every((x) => !x.quizMatch?.score)) for (const x of filtered) x.quizMatch = null;
 
   const sort = filters.sort === "match" && !state.quiz ? "recommended" : filters.sort;
   const isFreshExplore = sort === "recommended" && !similarTarget && terms.length === 0 && !state.quiz && affinity.size === 0;
