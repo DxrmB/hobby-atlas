@@ -7,7 +7,8 @@ import path from "node:path";
 
 import { escapeHtml, splitSafety, renderSummaryHtml, shareLink } from "../js/utils.js";
 import { createDefaultState, createDefaultFilters, readUrlContext, syncFiltersToUrl } from "../js/state.js";
-import { filterAndSortHobbies, prepareSearch, suggestFilterDrops } from "../js/engine.js";
+import { filterAndSortHobbies, suggestFilterDrops } from "../js/engine.js";
+import { prepareSearch } from "../js/search.js";
 import { renderDetailDrawer, renderEmptyState, getFilterPills } from "../js/views/catalog.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");

@@ -238,6 +238,12 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 
 ## Session log
 
+### 24 Dec 2026: third review
+- **Search**: 100 or so ordinary words are no longer “corrected” into other words (“boring” became “boxing”, “present” became “prevent”). Gifts, small homes, gardening with no garden, summer, Christmas, being retired or ill, holidays, moving town, couples, job hunting and weekends are understood; “near me” and ages are no longer searched as words.
+- **Fixes**: My Bench rows on a phone put price and button under the name; the “Sort by my quiz” button has enough contrast; “Skip to matches” appears only once something is answered.
+- **Code**: search moved from `js/engine.js` to `js/search.js`.
+- **Not done**: a search for “wheelchair” still finds nothing, because no hobby records whether it can be done seated (needs a new data field, checked per hobby).
+
 ### 24 Dec 2026: polish from a 1–10 review
 - **Search**: ordinary phrases (“cooking for beginners”, “i am shy”, “drawing dogs”, “less time on my phone”) find the obvious thing; when nothing has every word the closest are shown and said to be so.
 - **Plain English**: text in 904 of the hobbies rewritten shorter and less salesy by Claude Haiku workers. A script refused any lost or added number; changes to safety and legal sentences were read one by one, and the original stays where the meaning moved.

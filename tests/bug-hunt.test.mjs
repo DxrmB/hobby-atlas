@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 import { createDefaultState, watchOtherTabs, UndoStack } from "../js/state.js";
-import { prepareSearch } from "../js/engine.js";
+import { prepareSearch } from "../js/search.js";
 import { QUIZ_STEPS, encodeQuizShare, decodeQuizShare, pruneQuiz } from "../js/views/quiz.js";
 import { DOMAIN_META, SUBDOMAINS } from "../js/utils.js";
 

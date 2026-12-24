@@ -4,7 +4,8 @@ import { todayIso, SUBDOMAINS } from "../utils.js";
 import { renderIcon } from "../icons.js";
 import { isValidLocation } from "../location.js";
 import { createDefaultFilters, sanitizeBudget } from "../state.js";
-import { filterAndSortHobbies, prepareSearch, searchSupport, suggestFilterDrops } from "../engine.js";
+import { filterAndSortHobbies, suggestFilterDrops } from "../engine.js";
+import { prepareSearch, searchSupport } from "../search.js";
 import {
   renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems, renderCatalog, pickStarters,
   renderEmptyState,
@@ -46,7 +47,7 @@ function renderQuizBanner() {
     <div class="quiz-banner-compact">
       <span class="quiz-banner-compact-info">${renderIcon("sparkles")}<span>${byMatch ? "Sorted by your quiz answers" : "You’ve done the quiz"}</span></span>
       <div class="pill-group">
-        ${!byMatch ? `<button type="button" class="btn btn-sm btn-primary" data-sort-by-match="1">Best match first</button>` : ""}
+        ${!byMatch ? `<button type="button" class="btn btn-sm btn-primary" data-sort-by-match="1">Sort by my quiz</button>` : ""}
         <button type="button" class="btn btn-sm" data-view-quiz-results="1">See your matches</button>
       </div>
     </div>`;

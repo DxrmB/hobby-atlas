@@ -6,7 +6,7 @@ import path from "node:path";
 import { createDefaultState } from "../js/state.js";
 import { searchEverything } from "../js/views/home.js";
 import { getUsefulItems } from "../js/views/useful.js";
-import { searchSupport } from "../js/engine.js";
+import { searchSupport } from "../js/search.js";
 import { costLabel, splitSafety } from "../js/utils.js";
 import { quizWhy, quizSharedWhy } from "../js/quiz-rank.js";
 import { findNearbyVenues } from "../js/location.js";

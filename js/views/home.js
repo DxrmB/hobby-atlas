@@ -3,7 +3,7 @@ import { escapeHtml, safeUrl, splitSafety } from "../utils.js";
 import { renderIcon, renderHobbyIconTile } from "../icons.js";
 import { getStartedUseful, getNextUsefulStep, getUsefulProgress, searchUsefulItems } from "./useful.js";
 import { getInterestState, savedTopicIds, interestPickKind, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
-import { prepareSearch, searchSupport } from "../engine.js";
+import { prepareSearch, searchSupport } from "../search.js";
 
 export const HOME_TIMES = [
   { id: "any", label: "Any time" },
@@ -12,7 +12,7 @@ export const HOME_TIMES = [
   { id: "long", label: "An afternoon" },
 ];
 
-const HOME_BORED = /\b(bored|boredom)\b|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$|^(i am |im |i'm )?(not sure|no idea) what (to do|i want( to do)?)[\s?!.]*$|^i (dont|don't|do not) know what (to do|i want( to do)?)[\s?!.]*$/i;
+const HOME_BORED = /\b(bored|boredom)\b|^((this|everything|life) is |so |i am |im |i'm )?boring[\s?!.]*$|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$|^(i am |im |i'm )?(not sure|no idea) what (to do|i want( to do)?)[\s?!.]*$|^i (dont|don't|do not) know what (to do|i want( to do)?)[\s?!.]*$/i;
 const HOME_LEISURE = /\b(something|anything|stuff|things)\s+to\s+(watch|read|listen)\b|\b(watch|read|listen)\b.*\b(tonight|today)\b/i;
 
 // Sentences that say what someone is after instead of naming it.
@@ -25,6 +25,10 @@ const HOME_ASK_MOVING = /^$|^(bored|im bored|(something|anything|stuff|things?)(
 const HOME_ASK_DEEP = /^(what (can|could|should) i )?(get|be|become) (really |very |properly |actually )?(good|great|better) at( something| anything)?$|^(something|a skill|a hobby) (to|i can) (master|(get|become) (really |very |properly )?(good|great) at)$/;
 const HOME_ASK_AT = /^(get|become|be) (really |very |properly )?(good|better) at (?!something$|anything$)/;
 const HOME_ASK_SPARE = /^((i have|ive|ive got|got|have got|i got)( got)? )?(a spare |an? |one |1 |half an )?(hour|(5|10|15|20|30|45|five|ten|a few|few) (min|mins|minutes)|afternoon)( free| spare| to (kill|fill|spare))?$/;
+// A free day with nothing named: a few longer ideas.
+const HOME_ASK_DAY = /^((what (can|could|should) (i|we) do|(something|things?)( fun| good)? to do|ideas?( for)?) (on |at |for |this |the )?(a |the )?(weekend|saturday|sunday|day off)|(weekend|saturday|sunday|day off) (ideas?|plans|activities))$/;
+// Someone who wants to do something gets hobbies and skills before things to read about it.
+const HOME_DOING = /^(how (do|can) i |how to |i want to |id like to )?(learn|cook|make|fix|grow|build)\b|\b(near (me|us)|nearby)\b/i;
 const HOME_ASK_TIMES = [
   ["short", /\b(5|10|15|five|ten|few) (min|mins|minutes)\b/],
   ["hour", /\bhour\b|\b(20|30|45) (min|mins|minutes)\b/],
@@ -60,6 +64,7 @@ export function readHomeAsk(typed) {
   }
   if (HOME_ASK_DEEP.test(plain)) return { type: "deep" };
   if (HOME_ASK_AT.test(plain)) return { type: "words", words: plain.replace(HOME_ASK_AT, "") };
+  if (HOME_ASK_DAY.test(plain)) return { type: "bored", time: "long" };
   if (HOME_ASK_SPARE.test(plain) || /\b(bored|boredom)\b/.test(plain)) {
     return { type: "bored", time: HOME_ASK_TIMES.find(([, re]) => re.test(plain))?.[0] || "any" };
   }
@@ -454,6 +459,7 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
     // The section holding the closest match comes first; equal ones keep this order.
     // Someone after "something to watch" wants Curious before hobbies with "watching" in the name.
     .sort((a, b) => (HOME_LEISURE.test(sought) ? (b.id === "topics") - (a.id === "topics") : 0)
+      || (HOME_DOING.test(sought) ? (a.id === "topics") - (b.id === "topics") : 0)
       || b.rows[0].score - a.rows[0].score
       // Among equal ones, a title that begins with the words ("study skills") wins.
       || leads(b.rows[0]) - leads(a.rows[0]));

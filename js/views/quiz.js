@@ -691,7 +691,7 @@ function renderStepView(step, stepIndex, draft, result, answeredCount) {
           <div class="quiz-step-dots" role="navigation" aria-label="Quiz steps">
             ${dotsHtml}
           </div>
-          <button type="button" class="btn btn-ghost btn-sm quiz-skip-btn" data-quiz-show-results="1">Skip to matches</button>
+          ${answeredCount ? `<button type="button" class="btn btn-ghost btn-sm quiz-skip-btn" data-quiz-show-results="1">Skip to matches</button>` : ""}
         </div>
         <div class="quiz-progress-track" aria-hidden="true">
           <div class="quiz-progress-fill" style="width:${pct}%"></div>
