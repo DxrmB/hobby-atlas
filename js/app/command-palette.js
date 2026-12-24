@@ -2,7 +2,7 @@
 
 import { costLabel, escapeHtml } from "../utils.js";
 import { isValidLocation } from "../location.js";
-import { prepareSearch } from "../engine.js";
+import { prepareSearch } from "../search.js";
 import { searchUsefulItems } from "../views/useful.js";
 import { openPickerModal } from "./picker.js";
 import { switchView, openDrawer, openUsefulDrawer, openInterestDrawer } from "./navigation.js";

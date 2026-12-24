@@ -54,7 +54,7 @@ function renderPickerResult() {
     s.recentPicks = [h.id, ...prev.filter((id) => id !== h.id)].slice(0, MAX_RECENT_PICKS);
   });
   const isStarred = app.state.shortlisted.includes(h.id);
-  const sourceLabel = source === "stack" ? "One you saved" : "New to you";
+  const sourceLabel = source !== "stack" ? "New to you" : isStarred ? "One you saved" : "One you’re doing";
   out.innerHTML = `
     <div class="picker-result-head">
       <div class="picker-result-title-row">

@@ -21,7 +21,7 @@
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-sm { min-height: 30px; padding: 4px 10px; font-size: max(12px, 0.78rem); border-radius: 6px; }
-.btn-primary { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); box-shadow: none; }
+.btn-primary { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-strong); box-shadow: none; }
 .btn-primary:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: var(--accent); }
 .btn-solid {
   background: var(--accent);
@@ -2089,7 +2089,11 @@ label.shortcut-row { cursor: pointer; }
 /* Narrow phones: keep bench hobby names visible beside long badges and meta. */
 @media (max-width: 600px) {
   .bench-row .hairline-title-line { flex-wrap: wrap; }
-  .bench-row .hairline-meta { max-width: 110px; white-space: normal; text-align: right; }
+  /* Price and button go under the name, so neither is squeezed into a column. */
+  .bench-row { flex-wrap: wrap; }
+  .bench-row .hairline-main { flex: 1 1 100%; }
+  .bench-row .hairline-right { flex: 1 1 100%; justify-content: flex-end; }
+  .bench-row .hairline-meta { white-space: normal; margin-right: auto; }
 }
 
 /* Useful section: area chips, "Carry on", grouped skill tiles and the side panel. */

@@ -23,8 +23,9 @@ import {
 import {
   scoreHobbyForQuiz, computeSimilarityMap, computeAffinityMap, filterAndSortHobbies,
   getHobbyCostBreakdown, getHobbyGearTiers, getHobbyMomentum, pickContextHobby,
-  SIMILARITY_MIN_SCORE, SIMILARITY_MAX_RESULTS, matchesSettingFilter, searchRelevance, canStartWithOwned,
+  SIMILARITY_MIN_SCORE, SIMILARITY_MAX_RESULTS, matchesSettingFilter, canStartWithOwned,
 } from "../js/engine.js";
+import { searchRelevance } from "../js/search.js";
 import {
   renderDetailDrawer,
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderActiveFilterPills,
