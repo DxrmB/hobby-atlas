@@ -884,7 +884,7 @@ function renderResultsView(draft, result, state, ui = {}, data = {}) {
           <p class="quiz-results-sub">${summary}</p>
         </div>
         <div class="quiz-results-actions">
-          ${shared ? "" : `<button type="button" class="btn btn-sm" data-quiz-retake="1">Retake Quiz</button>`}
+          ${shared ? "" : `<button type="button" class="btn btn-sm" data-quiz-retake="1">Start another quiz</button>`}
           ${copyLinkButton("fun")}
           <button type="button" class="btn btn-sm" data-quiz-compare-top="1" data-top-ids="${escapeHtml(topThreeIds)}"${ranked.length < 2 ? " disabled" : ""}>Compare Top 3</button>
           ${state?.quiz && !shared ? `<button type="button" class="btn btn-sm btn-ghost" data-quiz-clear="1">Clear</button>` : ""}
