@@ -7,7 +7,9 @@ import {
   showActivePanel, switchView, openDrawer, openUsefulDrawer, openInterestDrawer, closeDrawer, onHistoryMove,
 } from "./app/navigation.js";
 import { announceHomeSearch, wireHome } from "./app/home-events.js";
-import { initialUrlCtx, app, undoStack, keepThroughUndo, applyTheme } from "./app/context.js";
+import {
+  initialUrlCtx, app, undoStack, keepThroughUndo, applyTheme, getHobbyById, getUsefulItem, getInterestById,
+} from "./app/context.js";
 import { wireBackupDialog } from "./app/backup-dialog.js";
 import { swapState, performUndo, toggleTheme } from "./app/actions.js";
 import { handleQuizKey, wireQuiz } from "./app/quiz-actions.js";
@@ -220,9 +222,19 @@ async function init() {
     if (app.activeView === "bench" || app.openHobbyId) renderAll();
   });
   // A shared link gets no extra entry, so Back still leaves the site.
-  if (initialUrlCtx.hobbyId) openDrawer(initialUrlCtx.hobbyId, { push: false });
-  else if (initialUrlCtx.usefulId) openUsefulDrawer(initialUrlCtx.usefulId, { push: false });
-  else if (initialUrlCtx.interestId) ensureInterestsLoaded().then(() => openInterestDrawer(initialUrlCtx.interestId, { push: false }));
+  const missing = () => showToast("That link points to something that isn’t here. Try a search.");
+  if (initialUrlCtx.hobbyId) {
+    openDrawer(initialUrlCtx.hobbyId, { push: false });
+    if (hobbies && !getHobbyById(initialUrlCtx.hobbyId)) missing();
+  } else if (initialUrlCtx.usefulId) {
+    openUsefulDrawer(initialUrlCtx.usefulId, { push: false });
+    if (hobbies && !getUsefulItem(initialUrlCtx.usefulId)) missing();
+  } else if (initialUrlCtx.interestId) {
+    ensureInterestsLoaded().then(() => {
+      openInterestDrawer(initialUrlCtx.interestId, { push: false });
+      if (app.interestsData && !getInterestById(initialUrlCtx.interestId)) missing();
+    });
+  }
   if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
     // A tab left open checks for a new version when you come back to it, and says so.
     const hadWorker = Boolean(navigator.serviceWorker.controller);

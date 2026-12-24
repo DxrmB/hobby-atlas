@@ -10709,7 +10709,7 @@
   {
     "id": "reading-short-stories",
     "name": "Classic & Sci-Fi Short Fiction",
-    "tagline": "Complete high-craft stories in a single 15-minute sitting",
+    "tagline": "Read a whole good story in one 15-minute sitting",
     "domain": "Watching & Reading",
     "subdomain": "Reading, Watching & Listening",
     "icon": "book",
@@ -17881,7 +17881,7 @@
   {
     "id": "tea-blending-infusions",
     "name": "Botanical & Spiced Infusions",
-    "tagline": "Craft zero-calorie iced teas and spiced infusions",
+    "tagline": "Make iced teas and spiced drinks with almost no calories",
     "domain": "Food & Drink",
     "subdomain": "Drinks & Tasting",
     "icon": "sprout",
@@ -21636,7 +21636,7 @@
       "practical",
       "chemistry"
     ],
-    "summary": "Freeze roasted chicken bones, onion skins and herb stems in a bag. Simmer them gently with water to make rich stock with no waste. It upgrades rice, soups and sauces.",
+    "summary": "Freeze roasted chicken bones, onion skins and herb stems in a bag. Simmer them gently with water to make rich stock with no waste. It upgrades rice, soups and sauces. Food safety: cool stock quickly, put it in the fridge within two hours, and use it within two days or freeze it.",
     "firstTenMinutes": [
       "Keep one freezer bag for carrot peels, onion ends, and cooked chicken bones (freeze scraps promptly).",
       "Once full, cover with cold water and simmer gently (barely bubbling) for 2–3 hours.",
@@ -41303,7 +41303,7 @@
       "chemistry",
       "craft"
     ],
-    "summary": "Make your own fragrances from scratch, which is different from collecting bottles. Measure aroma chemicals and natural oils on a precise scale, test top, heart and base scent blends (accords) on blotters, and follow IFRA limits on how much can go on skin.",
+    "summary": "Make your own fragrances from scratch, which is different from collecting bottles. Measure aroma chemicals and natural oils on a precise scale, test top, heart and base scent blends (accords) on blotters, and follow IFRA limits on how much can go on skin. Fire safety: perfumer’s alcohol catches fire easily, so keep it away from flames and heat.",
     "firstTenMinutes": [
       "Dip a separate blotter strip into three of your materials (say bergamot, lavender and cedar), label each one and smell them.",
       "Sniff them again after ten minutes and note which has faded most (top note) and which is still strong (base note).",
@@ -43821,7 +43821,7 @@
   {
     "id": "beading",
     "name": "Beading",
-    "tagline": "Weave seed beads into bracelets, charms, and intricate looms",
+    "tagline": "Weave tiny beads into bracelets, charms and patterns",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Wood, Metal, Stone & Jewellery",
     "icon": "sparkles",
@@ -48037,7 +48037,7 @@
   {
     "id": "mosaic",
     "name": "Mosaic",
-    "tagline": "Piece broken tile and stained glass into vibrant grouted surfaces",
+    "tagline": "Set broken tile and stained glass into bright patterns",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Sculpture, Print & Decor",
     "icon": "layout-grid",
@@ -50958,7 +50958,7 @@
   {
     "id": "sublimation-printing",
     "name": "Sublimation Printing",
-    "tagline": "Heat-transfer vibrant permanent art onto mugs, tees, and coasters",
+    "tagline": "Use heat to print bright pictures onto mugs, T-shirts and coasters",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Sculpture, Print & Decor",
     "icon": "image",
@@ -71730,7 +71730,7 @@
   {
     "id": "blogging-newsletters",
     "name": "Blogging & Newsletters",
-    "tagline": "Publish essays, notes, and dispatches to a real audience",
+    "tagline": "Publish essays, notes and news to real readers",
     "domain": "Art, Photo & Writing",
     "subdomain": "Writing",
     "icon": "type",
@@ -74334,7 +74334,7 @@
   {
     "id": "henna-art",
     "name": "Henna Art",
-    "tagline": "Pipe intricate swirling botanicals with natural henna",
+    "tagline": "Draw swirling plant patterns on skin with natural henna",
     "domain": "Art, Photo & Writing",
     "subdomain": "Art & Design",
     "icon": "flower",
@@ -74535,7 +74535,7 @@
   {
     "id": "ink-wash-painting",
     "name": "Ink Wash Painting",
-    "tagline": "Paint serene bamboo, mist, and landscapes in black ink",
+    "tagline": "Paint bamboo, mist and landscapes in black ink",
     "domain": "Art, Photo & Writing",
     "subdomain": "Art & Design",
     "icon": "brush",
@@ -76985,7 +76985,7 @@
   {
     "id": "picture-book-writing",
     "name": "Picture Book Writing",
-    "tagline": "Pack heart, rhythm, and read-aloud magic into 500 words",
+    "tagline": "Write a story for young children in about 500 words",
     "domain": "Art, Photo & Writing",
     "subdomain": "Writing",
     "icon": "book-open",
@@ -79106,7 +79106,7 @@
   {
     "id": "sound-design",
     "name": "Sound Design",
-    "tagline": "Record everyday sounds and craft SFX for films and games",
+    "tagline": "Record everyday sounds and turn them into effects for films and games",
     "domain": "Music & Performance",
     "subdomain": "Music",
     "icon": "speaker",
@@ -79768,7 +79768,7 @@
   {
     "id": "travel-writing",
     "name": "Travel Writing",
-    "tagline": "Turn local trips and far journeys into vivid dispatches",
+    "tagline": "Write about local trips and faraway places",
     "domain": "Art, Photo & Writing",
     "subdomain": "Writing",
     "icon": "compass",

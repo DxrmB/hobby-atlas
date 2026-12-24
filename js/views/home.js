@@ -12,7 +12,7 @@ export const HOME_TIMES = [
   { id: "long", label: "An afternoon" },
 ];
 
-const HOME_BORED = /\b(bored|boredom)\b|^((this|everything|life) is |so |i am |im |i'm )?boring[\s?!.]*$|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$|^(i am |im |i'm )?(not sure|no idea) what (to do|i want( to do)?)[\s?!.]*$|^i (dont|don't|do not) know what (to do|i want( to do)?)[\s?!.]*$/i;
+const HOME_BORED = /\b(bored|boredom)\b|^((this|everything|life) is |so |i am |im |i'm )?boring[\s?!.]*$|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$|^((i (want|need)( to)?|find me|give me|help me find) )?((try |learn |find |start )?(something|anything) (new|different)|(try |find |start )?(a )?new hobby|(a )?hobby|(i )?need a hobby)[\s?!.]*$|^(i am |im |i'm )?(not sure|no idea)( what (to do|i want( to do)?))?[\s?!.]*$|^(dunno|idk)[\s?!.]*$|^i (dont|don't|do not) know what (to do|i want( to do)?)[\s?!.]*$/i;
 const HOME_LEISURE = /\b(something|anything|stuff|things)\s+to\s+(watch|read|listen)\b|\b(watch|read|listen)\b.*\b(tonight|today)\b/i;
 
 // Sentences that say what someone is after instead of naming it.
@@ -26,9 +26,13 @@ const HOME_ASK_DEEP = /^(what (can|could|should) i )?(get|be|become) (really |ve
 const HOME_ASK_AT = /^(get|become|be) (really |very |properly )?(good|better) at (?!something$|anything$)/;
 const HOME_ASK_SPARE = /^((i have|ive|ive got|got|have got|i got)( got)? )?(a spare |an? |one |1 |half an )?(hour|(5|10|15|20|30|45|five|ten|a few|few) (min|mins|minutes)|afternoon)( free| spare| to (kill|fill|spare))?$/;
 // A free day with nothing named: a few longer ideas.
-const HOME_ASK_DAY = /^((what (can|could|should) (i|we) do|(something|things?)( fun| good)? to do|ideas?( for)?) (on |at |for |this |the )?(a |the )?(weekend|saturday|sunday|day off)|(weekend|saturday|sunday|day off) (ideas?|plans|activities))$/;
+const HOME_ASK_DAY = /^((what (can|could|should) (i|we) do|(something|things?)( fun| good)? to do|ideas?( for)?) (on |at |for |this |the )?(a |the )?(weekend|saturday|sunday|day off)|(weekend|saturday|sunday|day off) (ideas?|plans|activities)|(on |for )?(my |a )day off)$/;
+const HOME_ASK_MORNING = /^((what (can|could|should) i do|something( fun)? (to do|for)|ideas?( for)?) )?((on|in|for) )?((a|the|this) )?(((saturday|sunday|weekend) )?mornings?( before (school|work))?|before (school|work))$/;
+// Leaving home is a list of skills, not a hobby to search for.
+const HOME_ASK_MOVING_OUT = /^((i am|im) )?(moving out|moving into (my )?(own |first |new )?(place|flat|apartment|house)|living (on my own|alone) for the first time|(my )?first (flat|apartment))( of home)?( soon| next (week|month|year))?$/;
+const MOVING_OUT_SKILLS = ["home-cooking", "personal-budgeting", "laundry-care", "home-cleaning", "bills-and-tax", "household-diy-fixes"];
 // Someone who wants to do something gets hobbies and skills before things to read about it.
-const HOME_DOING = /^(how (do|can) i |how to |i want to |id like to )?(learn|cook|make|fix|grow|build)\b|\b(near (me|us)|nearby)\b/i;
+const HOME_DOING = /^(how (do|can) i |how to |i want to |id like to )?(learn|cook|make|fix|grow|build|play|join)\b|\b(near (me|us)|nearby)\b/i;
 const HOME_ASK_TIMES = [
   ["short", /\b(5|10|15|five|ten|few) (min|mins|minutes)\b/],
   ["hour", /\bhour\b|\b(20|30|45) (min|mins|minutes)\b/],
@@ -65,6 +69,8 @@ export function readHomeAsk(typed) {
   if (HOME_ASK_DEEP.test(plain)) return { type: "deep" };
   if (HOME_ASK_AT.test(plain)) return { type: "words", words: plain.replace(HOME_ASK_AT, "") };
   if (HOME_ASK_DAY.test(plain)) return { type: "bored", time: "long" };
+  if (HOME_ASK_MORNING.test(plain)) return { type: "bored", time: "any" };
+  if (HOME_ASK_MOVING_OUT.test(plain)) return { type: "movingOut" };
   if (HOME_ASK_SPARE.test(plain) || /\b(bored|boredom)\b/.test(plain)) {
     return { type: "bored", time: HOME_ASK_TIMES.find(([, re]) => re.test(plain))?.[0] || "any" };
   }
@@ -379,6 +385,13 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
   // "I'm bored" names nothing to look up; it gets a few ideas and the three ways in.
   if (ask?.type === "bored" || (!ask && HOME_BORED.test(typed))) {
     return { query: typed, corrected: null, bored: true, time: ask?.time || "any", sections: [] };
+  }
+  if (ask?.type === "movingOut") {
+    const rows = MOVING_OUT_SKILLS.map((id) => usefulItems.find((x) => x.id === id)).filter(Boolean)
+      .map((item) => ({ id: item.id, item: item.hobby || item, score: 0, name: item.name, line: item.tagline }));
+    return { query: typed, corrected: null, ask, sections: rows.length
+      ? [{ id: "skills", label: "Worth knowing before you move", place: "Useful", go: "useful", rows, total: rows.length, more: false, all: { query: "", count: rows.length } }]
+      : [] };
   }
   if (ask?.type === "words") return { ...searchEverything({ query: ask.words, hobbies, usefulItems, interests, state, day }), query: typed };
   if (ask?.type === "deep") {

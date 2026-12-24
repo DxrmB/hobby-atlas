@@ -238,6 +238,14 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 
 ## Session log
 
+### 24 Dec 2026: fifth review
+- **Search**: about 40 everyday phrases now find fitting things (getting out of the house, bad knees, little brother, date night, party games, sleepover, long train journey, late at night, moving out, writing a book, learning Japanese). “no wifi” and “sleepover” are no longer “corrected” into other words. Wheelchair, blind, deaf, autistic, pregnant and similar now say the app does not record this, instead of showing unrelated hobbies.
+- **Fixes**: the quiz match badge no longer cuts off the kind name on cards; For fun and Useful say they are loading; a link to something missing says so.
+- **Pick for Me**: easy, cheap, well-known hobbies come up far more often; all can still come up.
+- **Text**: 11 showy descriptions made plain; food safety note on stock making and fire note on perfume making.
+- **Links**: all 5,741 non-Reddit links checked: none is missing (no 404 or 410). 3,905 loaded; the rest were rate limited or blocked scripts (1,643), or did not answer from this machine (mostly Open Library, as before).
+- **Not done**: a real seated or accessibility field (Charlie passed on it on 20 Dec 2026); real phone and screen reader still untried.
+
 ### 24 Dec 2026: fourth review
 - **Search**: ordinary English words are no longer “corrected” into other words (“mates” became “maths”, “wont” became “want”); a word list in `js/common-words.js` covers them. Wet weekends, weekends, being tired or angry, no screens, the seaside, self defence, Halloween, birthdays, small talk, flat bikes and cars, leaking taps and “I can’t draw” now find fitting hobbies. Coffee is no longer offered for stress or to children. Anxiety shows the help lines.
 - **Phone**: the hobby page’s pinned header is shorter; Back closes the filter panel where the browser supports it (not tried on a real phone).
