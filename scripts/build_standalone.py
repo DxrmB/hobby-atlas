@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a single self-contained HTML file that runs even over file://."""
+import base64
 import json
 import re
 from pathlib import Path
@@ -19,6 +20,15 @@ def build(output_path: Path = OUT):
         (ROOT / "styles" / "layout.css").read_text(encoding="utf-8"),
         (ROOT / "styles" / "components.css").read_text(encoding="utf-8"),
     ])
+    # A single file has nowhere to load fonts from, so they travel inside it.
+    fonts = (ROOT / "styles" / "fonts.css").read_text(encoding="utf-8")
+    fonts = re.sub(
+        r'url\("\.\./fonts/([^"]+)"\)',
+        lambda m: f'url("data:font/woff2;base64,{base64.b64encode((ROOT / "fonts" / m.group(1)).read_bytes()).decode()}")',
+        fonts,
+    )
+    css = f"{fonts}\n\n{css}"
+
     def minify_json(path: Path) -> str:
         return json.dumps(json.loads(path.read_text(encoding="utf-8")), separators=(",", ":"), ensure_ascii=False)
 
@@ -53,6 +63,7 @@ def build(output_path: Path = OUT):
     html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
     html = html.replace('<link rel="manifest" href="./manifest.json" />\n', "")
     html = html.replace('<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />\n', "")
+    html = re.sub(r'\s*<link rel="preload" href="\./fonts/[^"]+"[^>]*/>', "", html)
 
     inline_script = (
         f"<script>\nwindow.__HOBBY_DATA__ = {data_json};\n"

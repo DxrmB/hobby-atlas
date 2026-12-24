@@ -1720,7 +1720,7 @@ function wireEvents() {
     try {
       const loc = await geocodeLocation(q);
       setUserLocation(loc);
-      updateLocationModalUi(`Saved: ${loc.label}`);
+      document.getElementById("location-modal").close();
     } catch (err) {
       updateLocationModalUi(err?.message || "Could not find that location.", true);
     } finally {
@@ -1734,7 +1734,7 @@ function wireEvents() {
     try {
       const loc = await requestBrowserLocation();
       setUserLocation(loc);
-      updateLocationModalUi(`Saved: ${loc.label}`);
+      document.getElementById("location-modal").close();
     } catch (err) {
       updateLocationModalUi(err?.message || "Could not get browser location.", true);
     } finally {

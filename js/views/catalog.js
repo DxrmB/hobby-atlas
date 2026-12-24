@@ -596,7 +596,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
     ${goingHtml}
     <div class="drawer-section">
       <h3>Your rating and notes</h3>
-      <div class="rating-row" role="group" aria-label="Your rating">${starsHtml}<span style="font-size:0.78rem;color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
+      <div class="rating-row" role="group" aria-label="Your rating">${starsHtml}<span style="font-size:max(12px,0.78rem);color:var(--muted);margin-left:6px">${rating ? `${rating}/5` : "Unrated"}</span></div>
       <textarea id="drawer-note-input" aria-label="Personal note" rows="3" placeholder="Write a quick personal note (thoughts, local spots, links, observations)...">${escapeHtml(note)}</textarea>
     </div>
     <div class="drawer-section">
@@ -643,7 +643,7 @@ export function renderCompareModalBody(container, hobbies, state) {
           ${renderHobbyIconTile(h, "icon-tile-sm")}
           <div>
             <strong style="font-family:var(--font-sans);font-size:0.92rem;font-weight:650">${escapeHtml(h.name)}</strong>
-            <div style="font-size:0.74rem;color:var(--muted);margin-top:2px">${escapeHtml(DOMAIN_META[h.domain]?.short || h.domain)}</div>
+            <div style="font-size:max(12px,0.74rem);color:var(--muted);margin-top:2px">${escapeHtml(DOMAIN_META[h.domain]?.short || h.domain)}</div>
           </div>
         </div>
         <button class="icon-btn dismiss" data-compare-remove="${escapeHtml(h.id)}" title="Remove from compare" aria-label="Remove ${escapeHtml(h.name)} from compare">✕</button>
