@@ -400,14 +400,16 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
     // The section holding the closest match comes first; equal ones keep this order.
     // Someone after "something to watch" wants Curious before hobbies with "watching" in the name.
     .sort((a, b) => (HOME_LEISURE.test(sought) ? (b.id === "topics") - (a.id === "topics") : 0)
-      || b.rows[0].score - a.rows[0].score);
+      || b.rows[0].score - a.rows[0].score
+      // Among equal ones, a title that begins with the words ("study skills") wins.
+      || leads(b.rows[0]) - leads(a.rows[0]));
   // Offer "See all" only when there is more to see than is listed here.
   for (const s of sections) s.more = s.total > s.rows.length && s.all.count > s.rows.length;
   // Someone after something to open gets it first; hobbies with "watching" in the name can wait.
   if (ask?.type === "kind") {
     return { query: typed, corrected: null, ask, ready: homeReadyPicks(interests, state, ask.kind, day), sections: sections.filter((s) => s.id === "topics") };
   }
-  return { query: typed, corrected: search.corrected, support, sections };
+  return { query: typed, corrected: search.corrected, partial: search.partial, support, sections };
 }
 
 const HOME_SEARCH_NOUNS = {
@@ -430,7 +432,8 @@ export function describeHomeSearch(found) {
     return `${count} ${HOME_SEARCH_NOUNS[s.id][count === 1 ? 0 : 1]}`;
   });
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
-  return `${found.corrected ? `Showing results for ${found.corrected}. ` : ""}${list} found`;
+  const lead = found.corrected ? `Showing results for ${found.corrected}. ` : found.partial ? "No exact match. Closest: " : "";
+  return `${lead}${list} found`;
 }
 
 function renderCarryRow(attrs, tile, name, line) {
@@ -596,7 +599,8 @@ function renderHomeResults(found, loading, ideas) {
         <span class="home-chevron" aria-hidden="true">→</span>
       </button>`;
   }
-  const corrected = found.corrected ? `<p class="home-wait">Showing results for “${escapeHtml(found.corrected)}”.</p>` : "";
+  const corrected = found.corrected ? `<p class="home-wait">Showing results for “${escapeHtml(found.corrected)}”.</p>`
+    : found.partial ? `<p class="home-wait">Nothing has all of those words. These are the closest.</p>` : "";
   return support + corrected + renderReady(found) + found.sections.map((section) => {
     const rows = section.rows.map((row) => renderCarryRow(
       `${HOME_SEARCH_OPEN[section.id]}="${escapeHtml(row.id)}"`,

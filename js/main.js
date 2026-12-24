@@ -1179,8 +1179,9 @@ function showInterestStatus(root, status, focusSelector) {
 function renderSearchNote(catalog, count) {
   const note = document.getElementById("search-note");
   if (!note) return;
-  const corrected = filters.query.trim() && count ? prepareSearch(catalog, filters.query).corrected : null;
-  const text = [searchSupport(filters.query)?.text, corrected && `Showing results for “${corrected}”.`].filter(Boolean).join(" ");
+  const { corrected, partial } = filters.query.trim() && count ? prepareSearch(catalog, filters.query) : {};
+  const text = [searchSupport(filters.query)?.text, corrected && `Showing results for “${corrected}”.`,
+    partial && "Nothing has all of those words. These are the closest."].filter(Boolean).join(" ");
   // Rewriting a live region with the same text would announce it again.
   if (note.textContent !== text) note.textContent = text;
 }
