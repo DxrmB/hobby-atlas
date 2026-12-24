@@ -45,6 +45,9 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..");
 const hobbies = JSON.parse(fs.readFileSync(path.join(ROOT, "data/hobbies.json"), "utf8"));
 const interests = JSON.parse(fs.readFileSync(path.join(ROOT, "data/interests.json"), "utf8"));
+// The app itself: js/main.js and the modules it was split into.
+const APP_SOURCES = ["js/main.js", ...fs.readdirSync(path.join(ROOT, "js/app")).filter((f) => f.endsWith(".js")).map((f) => `js/app/${f}`)];
+const readAppSource = () => APP_SOURCES.map((rel) => fs.readFileSync(path.join(ROOT, rel), "utf8")).join("\n");
 
 test("catalog has unique ids, expected scale, and bucketed timing/curve schema", () => {
   assert.ok(hobbies.length >= 200, `expected >= 200 hobbies, got ${hobbies.length}`);
@@ -363,7 +366,7 @@ test("every hobby maps to a valid inline SVG icon", () => {
 test("every static getElementById in JS exists in index.html and standalone HTML is valid", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const dynamicIds = new Set(["drawer-note-input", "bench-session-filter", "int-search", "useful-search", "int-note-input", "nearby-results", "nearby-supplies-results"]);
-  for (const rel of ["js/main.js", "js/views/catalog.js", "js/utils.js"]) {
+  for (const rel of [...APP_SOURCES, "js/views/catalog.js", "js/utils.js"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     for (const m of src.matchAll(/getElementById\("([^"]+)"\)/g)) {
       if (dynamicIds.has(m[1])) continue;
@@ -1410,7 +1413,7 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const layoutCss = fs.readFileSync(path.join(ROOT, "styles/layout.css"), "utf8");
   const compCss = fs.readFileSync(path.join(ROOT, "styles/components.css"), "utf8");
-  const mainJs = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+  const mainJs = readAppSource();
   const swSrc = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
 
   // 1. Curated popularity field: 40-60 hobbies across all domains, integers 1..3
@@ -2097,18 +2100,18 @@ test("saveState surfaces quota errors and main.js guards file import size, quota
     globalThis.localStorage = prevStorage;
   }
 
-  const mainJs = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+  const mainJs = readAppSource();
   // 5 MB file import cap checked before reading file text
   const capMatch = mainJs.match(/MAX_IMPORT_BYTES\s*=\s*5\s*\*\s*1024\s*\*\s*1024/);
-  assert.ok(capMatch, "expected 5 MB MAX_IMPORT_BYTES constant in js/main.js");
+  assert.ok(capMatch, "expected 5 MB MAX_IMPORT_BYTES constant in the app sources");
   const sizeCheckIdx = mainJs.indexOf("file.size > MAX_IMPORT_BYTES");
   const readTextIdx = mainJs.indexOf("file.text()");
   assert.ok(sizeCheckIdx > -1 && readTextIdx > sizeCheckIdx, "file size cap must run before file.text()");
 
   // Every saveState call goes through persistState, which returns the boolean and shows storage-full toast
   const saveCalls = mainJs.match(/\bsaveState\(/g) || [];
-  assert.equal(saveCalls.length, 1, "all saves in js/main.js should go through persistState()");
-  assert.ok(mainJs.includes("return saveState(state,"));
+  assert.equal(saveCalls.length, 1, "all saves in the app should go through persistState()");
+  assert.ok(mainJs.includes("return saveState(app.state,"));
   assert.ok(mainJs.includes("Could not save: storage full"));
 
   // Success toasts after persistState must not overwrite the storage-full error toast
@@ -2125,8 +2128,8 @@ test("saveState surfaces quota errors and main.js guards file import size, quota
   const emptyQuizFiltered = filterAndSortHobbies(hobbies, sanitizeState({ quiz: {} }), createDefaultFilters());
   assert.ok(emptyQuizFiltered.every((item) => item.quizMatch === null), "empty sanitized quiz must not produce 0% match badges");
 
-  assert.match(mainJs, /function saveQuiz\(\)\s*\{\s*if \(countAnsweredQuizSteps\(quizDraft\) === 0\) return false;/);
-  assert.match(mainJs, /data-quiz-show-results[\s\S]{0,200}countAnsweredQuizSteps\(quizDraft\) === 0/);
+  assert.match(mainJs, /function saveQuiz\(\)\s*\{\s*if \(countAnsweredQuizSteps\(app\.quizDraft\) === 0\) return false;/);
+  assert.match(mainJs, /data-quiz-show-results[\s\S]{0,200}countAnsweredQuizSteps\(app\.quizDraft\) === 0/);
   assert.match(mainJs, /data-quiz-apply[\s\S]{0,120}if \(!saveQuiz\(\)\)/);
 });
 
@@ -2160,7 +2163,7 @@ test("Find Nearby narrows a full reply, keeps repair stands and drops cliffs for
   } finally {
     globalThis.fetch = realFetch;
   }
-  const main = fs.readFileSync(path.join(ROOT, "js/main.js"), "utf8");
+  const main = readAppSource();
   assert.match(main, /h\.setting === "indoors"/);
 });
 

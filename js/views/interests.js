@@ -744,7 +744,7 @@ export function renderInterestDrawer(interest, data, allHobbies, state, { openGr
   header.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
       <span class="domain-dot" style="background:${theme?.color || "var(--accent)"}"></span>
-      <span style="font-size:0.78rem;font-weight:600;color:var(--muted)">${escapeHtml(theme?.name || interest.theme)}</span>
+      <span style="font-size:max(12px,0.78rem);font-weight:600;color:var(--muted)">${escapeHtml(theme?.name || interest.theme)}</span>
       ${interest.umbrella ? '<span class="micro-badge">Overview</span>' : ""}
       ${interest.cadence === "news-driven" ? '<span class="badge">Follows the news</span>' : ""}
     </div>

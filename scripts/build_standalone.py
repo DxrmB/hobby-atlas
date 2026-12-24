@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a single self-contained HTML file that runs even over file://."""
+import base64
 import json
 import re
 from pathlib import Path
@@ -19,6 +20,15 @@ def build(output_path: Path = OUT):
         (ROOT / "styles" / "layout.css").read_text(encoding="utf-8"),
         (ROOT / "styles" / "components.css").read_text(encoding="utf-8"),
     ])
+    # A single file has nowhere to load fonts from, so they travel inside it.
+    fonts = (ROOT / "styles" / "fonts.css").read_text(encoding="utf-8")
+    fonts = re.sub(
+        r'url\("\.\./fonts/([^"]+)"\)',
+        lambda m: f'url("data:font/woff2;base64,{base64.b64encode((ROOT / "fonts" / m.group(1)).read_bytes()).decode()}")',
+        fonts,
+    )
+    css = f"{fonts}\n\n{css}"
+
     def minify_json(path: Path) -> str:
         return json.dumps(json.loads(path.read_text(encoding="utf-8")), separators=(",", ":"), ensure_ascii=False)
 
@@ -43,6 +53,24 @@ def build(output_path: Path = OUT):
         ROOT / "js" / "views" / "interests.js",
         ROOT / "js" / "views" / "useful.js",
         ROOT / "js" / "views" / "home.js",
+        ROOT / "js" / "app" / "context.js",
+        ROOT / "js" / "app" / "chrome.js",
+        ROOT / "js" / "app" / "actions.js",
+        ROOT / "js" / "app" / "render.js",
+        ROOT / "js" / "app" / "navigation.js",
+        ROOT / "js" / "app" / "nearby.js",
+        ROOT / "js" / "app" / "compare.js",
+        ROOT / "js" / "app" / "session-dialogs.js",
+        ROOT / "js" / "app" / "picker.js",
+        ROOT / "js" / "app" / "backup-dialog.js",
+        ROOT / "js" / "app" / "command-palette.js",
+        ROOT / "js" / "app" / "quiz-actions.js",
+        ROOT / "js" / "app" / "home-events.js",
+        ROOT / "js" / "app" / "bench-events.js",
+        ROOT / "js" / "app" / "interest-events.js",
+        ROOT / "js" / "app" / "explore-events.js",
+        ROOT / "js" / "app" / "drawer-events.js",
+        ROOT / "js" / "app" / "useful-events.js",
         ROOT / "js" / "main.js",
     ]
     bundled_js = "\n\n".join(strip_esm(p.read_text(encoding="utf-8")) for p in js_order)
@@ -53,6 +81,7 @@ def build(output_path: Path = OUT):
     html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
     html = html.replace('<link rel="manifest" href="./manifest.json" />\n', "")
     html = html.replace('<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />\n', "")
+    html = re.sub(r'\s*<link rel="preload" href="\./fonts/[^"]+"[^>]*/>', "", html)
 
     inline_script = (
         f"<script>\nwindow.__HOBBY_DATA__ = {data_json};\n"

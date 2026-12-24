@@ -9,10 +9,9 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b05226'/%3E%3Cpath d='M16 7a9 9 0 1 0 0 18 9 9 0 1 0 0-18zm0 4a5 5 0 1 1 0 10 5 5 0 1 1 0-10z' fill='%23fffdf9'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Text shows in a fallback font until this arrives, rather than waiting for it. -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles/fonts.css" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/layout.css" />
   <link rel="stylesheet" href="./styles/components.css" />
@@ -29,6 +28,24 @@
   <link rel="modulepreload" href="./js/views/interests.js" />
   <link rel="modulepreload" href="./js/views/useful.js" />
   <link rel="modulepreload" href="./js/views/home.js" />
+  <link rel="modulepreload" href="./js/app/context.js" />
+  <link rel="modulepreload" href="./js/app/chrome.js" />
+  <link rel="modulepreload" href="./js/app/actions.js" />
+  <link rel="modulepreload" href="./js/app/render.js" />
+  <link rel="modulepreload" href="./js/app/navigation.js" />
+  <link rel="modulepreload" href="./js/app/nearby.js" />
+  <link rel="modulepreload" href="./js/app/compare.js" />
+  <link rel="modulepreload" href="./js/app/session-dialogs.js" />
+  <link rel="modulepreload" href="./js/app/picker.js" />
+  <link rel="modulepreload" href="./js/app/backup-dialog.js" />
+  <link rel="modulepreload" href="./js/app/command-palette.js" />
+  <link rel="modulepreload" href="./js/app/quiz-actions.js" />
+  <link rel="modulepreload" href="./js/app/home-events.js" />
+  <link rel="modulepreload" href="./js/app/bench-events.js" />
+  <link rel="modulepreload" href="./js/app/interest-events.js" />
+  <link rel="modulepreload" href="./js/app/explore-events.js" />
+  <link rel="modulepreload" href="./js/app/drawer-events.js" />
+  <link rel="modulepreload" href="./js/app/useful-events.js" />
 </head>
 <body>
   <a id="skip-link" class="skip-link" href="#app-main">Skip to content</a>
@@ -43,7 +60,7 @@
         <button class="nav-tab" data-view-tab="explore">For fun</button>
         <button class="nav-tab" data-view-tab="useful">Useful</button>
         <button class="nav-tab" data-view-tab="interests">Curious</button>
-        <button class="nav-tab nav-tab-quiz" data-view-tab="quiz">Match Quiz</button>
+        <button class="nav-tab" data-view-tab="quiz">Match Quiz</button>
         <button class="nav-tab" data-view-tab="bench">My Bench <span id="badge-bench" class="nav-pill hidden">0</span></button>
       </nav>
     </div>
@@ -252,6 +269,7 @@
           <div id="active-filters-bar" class="active-filters-bar"></div>
           <p id="search-note" class="search-note" role="status"></p>
           <h2 class="sr-only">Hobbies</h2>
+          <p id="starter-note" class="starter-note hidden">New here? These are easy to start. Pick a kind above to narrow things down.</p>
           <div id="hobby-grid" class="hobby-grid"></div>
           <div id="explore-more-wrap" class="explore-more hidden"></div>
           <div id="empty-state" class="empty-state hidden"></div>
@@ -325,7 +343,7 @@
         <button id="import-file-btn" class="btn" type="button">Import JSON File</button>
         <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
       </div>
-      <label class="field">State JSON (paste a backup and click Import to restore)<textarea id="io-textarea" rows="10" spellcheck="false" style="font-family:var(--font-mono);font-size:0.78rem"></textarea></label>
+      <label class="field">State JSON (paste a backup and click Import to restore)<textarea id="io-textarea" rows="10" spellcheck="false" style="font-family:var(--font-mono);font-size:max(12px,0.78rem)"></textarea></label>
     </div>
     <div class="modal-foot" style="justify-content:space-between"><button id="reset-state-btn" class="btn btn-danger">Reset All Data</button><div class="pill-group"><button id="import-apply-btn" class="btn btn-solid">Import JSON</button><button class="btn" data-close="io-modal">Close</button></div></div>
   </dialog>

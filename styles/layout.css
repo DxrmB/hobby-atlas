@@ -85,7 +85,7 @@
 
 .nav-pill {
   font-family: var(--font-sans);
-  font-size: 0.69rem;
+  font-size: max(12px, 0.69rem);
   padding: 0 6px;
   min-width: 18px;
   text-align: center;
@@ -99,12 +99,6 @@
 .nav-tab.active .nav-pill {
   background: var(--accent-soft);
   color: var(--accent);
-}
-.nav-tab-quiz {
-  color: var(--accent);
-}
-.nav-tab-quiz:hover {
-  color: var(--accent-strong);
 }
 
 .topbar-right {
@@ -211,7 +205,7 @@
   gap: 6px;
   flex-wrap: wrap;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: max(12px, 0.72rem);
   color: var(--muted);
 }
 
@@ -378,7 +372,7 @@
 .filter-section-title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: max(12px, 0.68rem);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -398,7 +392,7 @@
 .filter-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 
 .filter-label {
-  font-size: 0.75rem;
+  font-size: max(12px, 0.75rem);
   font-weight: 560;
   color: var(--text-secondary);
   display: flex;
@@ -456,7 +450,7 @@
 
 .filter-result-count {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: max(12px, 0.75rem);
   color: var(--text-secondary);
   font-weight: 500;
 }
@@ -578,10 +572,10 @@
   .brand { font-size: 1.08rem; gap: 7px; }
   .brand-mark { width: 24px; height: 24px; font-size: 0.9rem; }
   .topbar-right { flex-wrap: wrap; justify-content: flex-end; gap: 4px; min-width: 0; }
-  .topbar-right .btn { min-height: 36px; padding: 4px 8px; font-size: 0.78rem; }
+  .topbar-right .btn { min-height: 36px; padding: 4px 8px; font-size: max(12px, 0.78rem); }
   .mode-nav { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .mode-nav::-webkit-scrollbar { display: none; }
-  .nav-tab { min-height: 36px; padding: 5px 9px; font-size: 0.78rem; gap: 4px; }
+  .nav-tab { min-height: 36px; padding: 5px 9px; font-size: max(12px, 0.78rem); gap: 4px; }
   .domain-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .domain-strip::-webkit-scrollbar { display: none; }
   .app-main { padding: 8px 12px 96px; }

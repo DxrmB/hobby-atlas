@@ -770,6 +770,7 @@ const SEARCH_SYNONYMS = {
   robot: ["robotics"], robots: ["robotics"],
   gardening: ["garden"], plants: ["houseplants", "gardening"],
   fix: ["repair", "mechanics", "maintenance"], exam: ["study"], exams: ["study"],
+  photo: ["photography"], photos: ["photography"], dinner: ["meals", "cooking"], dinners: ["meals", "cooking"], lunch: ["meals", "cooking"], marathon: ["running"],
   // Apps and brands the hobby names leave out.
   aeropress: ["filter coffee"], v60: ["filter coffee"], pkm: ["personal note"], cssbattle: ["css art"],
   wayback: ["old web"], antichess: ["chess variants"], leetcode: ["coding puzzles"], codeforces: ["coding puzzles"],
@@ -781,8 +782,23 @@ const SEARCH_FILLER = new Set([
   "a", "an", "the", "to", "of", "for", "my", "and", "some", "something", "stuff", "i", "want", "how",
   "learn", "learning", "start", "get", "into", "try", "do", "doing", "go", "going", "play", "playing",
   "make", "making", "lessons", "class", "classes", "club", "kit", "kits", "set", "sets", "hobby", "hobbies",
-  "anything", "things", "today", "tonight", "now",
+  "anything", "things", "thing", "today", "tonight", "now", "like", "love", "enjoy", "best", "idea", "ideas",
+  "own", "better", "help", "me", "with", "on", "about", "beginner", "beginners", "kind", "sort",
 ]);
+
+// Hobbies suited to an aim no name or tag spells out.
+const oneOf = (...ids) => {
+  const set = new Set(ids);
+  return (h) => set.has(h.id);
+};
+const forFocus = oneOf("lichess", "juggling", "archery", "bouldering", "knitting", "crochet-amigurumi", "jigsaw-puzzles", "origami-modular", "woodworking", "drawing");
+const forShy = oneOf("volunteering", "board-games", "book-clubs", "pottery", "community-gardening", "community-choir", "birdwatching", "photography", "daily-walking");
+const forThrills = oneOf("rock-climbing", "surfing", "mountain-biking", "kayaking-and-canoeing", "coasteering", "skateboarding", "parkour", "karting", "canyoning", "snowboarding", "skydiving", "paragliding");
+const forStrength = oneOf("strength-training", "calisthenics-skills", "bouldering", "rock-climbing", "powerlifting", "rowing", "grip-strength-training");
+const forHelping = oneOf("volunteering", "befriending", "repair-cafe-fixing", "animal-rescue", "litter-picking", "community-gardening", "scout-and-guide-leading", "first-aid");
+const forMeditating = oneOf("breathwork-meditation", "yoga", "tai-chi", "qigong");
+const withAnimals = (h) => h.subdomain === "Animals & Pets" || h.subdomain === "Animals Outdoors";
+const isCreative = (h) => ["Art, Photo & Writing", "Making, Fixing & Craft", "Music & Performance"].includes(h.domain);
 
 // Whole searches that describe a wish rather than a name.
 const SEARCH_WISHES = {
@@ -806,6 +822,21 @@ const SEARCH_WISHES = {
   chill: (h) => h.energy === "low" && h.mentalLoad === "low",
   easy: (h) => h.learningCurve === "easy",
   music: (h) => h.subdomain === "Music",
+  quiet: (h) => h.noise === "quiet",
+  creative: isCreative,
+  animals: withAnimals,
+  animal: withAnimals,
+  adhd: forFocus,
+  focus: forFocus,
+  concentrate: forFocus,
+  concentration: forFocus,
+  shy: forShy,
+  adrenaline: forThrills,
+  thrill: forThrills,
+  adventure: forThrills,
+  stronger: forStrength,
+  meditate: forMeditating,
+  meditation: forMeditating,
   sport: (h) => h.domain === "Sport & Fitness",
   sports: (h) => h.domain === "Sport & Fitness",
   craft: (h) => h.domain === "Making, Fixing & Craft",
@@ -840,9 +871,15 @@ const PHRASE_WISHES = [
   [/\b(for free|free|(with )?no money|without (spending|money)( any)?( money)?|costs? nothing|broke|skint)\b/, (h) => h.cost === "free"],
   [/\b(cheap|inexpensive|low cost|not (too )?expensive|on a budget)\b/, (h) => h.cost === "free" || h.cost === "low"],
   [/\b(no car|without a car|(dont|cant) drive)\b/, (h) => h.needsCar !== true],
+  [/\b(less|off|away from|cut down on|limit)( my| the)?( time)?( on)?( my| the)? (phone|screens?|computer)( time)?\b/, (h) => h.setting !== "on-screen"],
+  [/\b(adhd|(cant|help( me)?( to)?) (concentrate|focus)|concentrate|concentration|focus(ing)?)\b/, forFocus],
+  [/\b(shy|introvert(ed)?|socially (anxious|awkward))\b/, forShy],
+  [/\b(adrenaline( rush)?|thrill(s|ing)?|adventur(e|ous))\b/, forThrills],
+  [/\b((get(ting)?|be|become|becoming) stronger|build(ing)? (some )?muscles?)\b/, forStrength],
+  [/\b(help(ing)? (other )?(people|others)|giv(e|ing) back|good cause|charity)\b/, forHelping],
   [/\b(no friends|lonely|loneliness)\b/, isSociable],
   [/\b((cant|cannot|can not|trouble|help( me)?( to)?) (get to |fall )?(a)?sleep(ing)?|fall(ing)? asleep|insomnia|before bed(time)?|wind(ing)? down)\b/, isWindDown],
-  [/\b((mak|earn)(e|ing)( some| extra| a bit of)? (money|cash)|sell(ing)?( (things|stuff|what))?( (i|you) (can )?(make|made))?|side hustle)\b/, (h) => Boolean(h.yields?.includes("give"))],
+  [/\b((make|making|earn|earning)( some| extra| a bit of)? (money|cash)|sell(ing)?( (things|stuff|what))?( (i|you) (can )?(make|made))?|side hustle)\b/, (h) => Boolean(h.yields?.includes("give"))],
 ];
 
 // What "not ...", "no ...", "I hate ..." and the like can rule out.
@@ -895,9 +932,9 @@ function readRuledOut(input) {
 
 const SENTENCE_WISHES = [
   [/\b(depress(ed|ion)|feeling (low|down|sad)|low mood)\b/, isGentle],
-  [/\b((with|for) (my |a )?(dad|mum|mom|mam|parents?|girlfriend|boyfriend|partner|wife|husband|brother|sister|family|grand(ad|pa|ma|mother|father|parents)|granny|nan|son|daughter)|date night|as a couple)\b/, isCompany],
+  [/\b((with|for) (my |a )?(dad|mum|mom|mam|parents?|girlfriend|boyfriend|partner|wife|husband|brother|sister|family|grand(ad|pa|ma|mother|father|parents)|granny|nan|son|daughter)|(first )?date( night| ideas?)|first date|as a couple)\b/, isCompany],
   [/\b(for|with) (my |a |the )?(kids?|children|child|toddlers?)\b/, isForChildren],
-  [/\b(at night|in the evenings?|evenings?|after (work|school))\b/, (h) => (isHome(h) && h.session !== "half-day" && h.session !== "full-day") || /night|star/i.test(h.name)],
+  [/\b(at night( ?time)?|(for |in the )?night ?time|for night|in the evenings?|evenings?|after (work|school))\b/, (h) => (isHome(h) && h.session !== "half-day" && h.session !== "full-day") || /night|star/i.test(h.name)],
   [/\b(in (the )?|for (the )?)?winter\b/, (h) => h.setting !== "outdoors" && h.weather !== "fair-weather"],
   [/\b(outside|outdoors?|(in the )?fresh air)\b/, (h) => h.setting === "outdoors"],
   [/\b(indoors?|inside|(on a )?rainy days?)\b/, (h) => h.setting === "indoors"],
@@ -905,10 +942,13 @@ const SENTENCE_WISHES = [
   [/\b(with (my )?(friends|mates)|with (other )?people|with others|meet(ing)? (new )?people|mak(e|ing) (new )?friends)\b/, (h) => h.social === "group"],
   [/\b(on my own|by myself|alone|solo)\b/, (h) => h.social === "solo"],
   [/\b(relax(ing)?|calm(ing)?|chill(ing)?|unwind|de ?stress|(?<!exams? )stress(ed)?( out| relief)?|anxious|anxiety)\b/, isRelaxing],
-  [/\b(creative|artistic|mak(e|ing) (things|stuff)|with my hands)\b/, (h) => ["Art, Photo & Writing", "Making, Fixing & Craft", "Music & Performance"].includes(h.domain)],
+  [/\b(creative|artistic|mak(e|ing) (things|stuff)|with my hands)\b/, isCreative],
   [/\b(get(ting)? (fit(ter)?|in shape)|keep(ing)? fit|fit|fitness|active|exercise|lose weight)\b/, isActive],
   [/\b(easy|simple)\b/, (h) => h.learningCurve === "easy"],
   [/\bquiet\b/, (h) => h.noise === "quiet"],
+  [/\b(animals?|pets?)\b/, withAnimals],
+  [/\bexperiments?\b/, (h) => h.domain === "Science"],
+  [/\b(in|on) (the )?water\b/, (h) => Boolean(h.tags?.includes("water")) || h.subdomain === "Water, Snow & Mountain"],
 ];
 
 // "20 euro", "under 50" and "15 year old" carry a number that sets the test.
@@ -925,6 +965,7 @@ const SENTENCE_FILLER = new Set([
   "should", "with", "on", "in", "at", "but", "or", "new", "good", "nice", "fun", "activity", "activities", "find", "looking",
   "more", "bit", "really", "very", "also", "way", "ways", "what", "where", "which", "out", "when", "am", "be", "it", "its",
   "dont", "have", "got", "just", "not", "too", "spend", "spending", "money", "pastime", "pastimes", "beginner", "feel",
+  "girl", "boy", "lad", "guy", "woman", "man", "person", "night", "time",
 ]);
 
 // What a sentence asks for, or null when it is one word or names no wish.
@@ -1059,7 +1100,8 @@ const PLAIN_WORDS = new Set((
   + "asleep insomnia depressed depression feeling feel down anxious anxiety stress stressed tired girlfriend boyfriend "
   + "partner wife husband parents father mother brother sister daughter family grandad granny children child teen "
   + "teenager year years euro euros night evening winter summer weekend school work earn cash sell hurt harm myself "
-  + "kill suicide suicidal dying death drive sure idea clue know"
+  + "kill suicide suicidal dying death drive sure idea clue know "
+  + "strong stronger shy adhd adrenaline better marathon concentrate focus date phone thrill meditation own"
 ).split(" "));
 
 // A word the catalog has never heard of becomes the closest one it has.
@@ -1132,7 +1174,7 @@ export function prepareSearch(hobbies, query) {
   const wish = Object.hasOwn(SEARCH_WISHES, wishKey) ? SEARCH_WISHES[wishKey] : null;
   const joined = oneWord ? searchSlots([oneWord]) : null;
   const sentence = wish ? null : readSentence(q);
-  if (sentence) return { terms, ...sentenceSearch(hobbies, q, slots, sentence), corrected };
+  if (sentence) return orClosest(hobbies, { terms, ...sentenceSearch(hobbies, q, slots, sentence), corrected });
   const score = (h) => {
     let best = searchScoreSlots(h, q, slots);
     if (joined) best = Math.max(best, searchScoreSlots(h, oneWord, joined) - 0.25);
@@ -1140,7 +1182,19 @@ export function prepareSearch(hobbies, query) {
     if (wish?.(h)) best = Math.max(best, 5.25);
     return best;
   };
-  return { terms, core: core.length ? core : terms, wish: Boolean(wish), corrected, score };
+  return orClosest(hobbies, { terms, core: core.length ? core : terms, wish: Boolean(wish), corrected, score });
+}
+
+// When nothing has every word ("drawing dogs"), rank by how many of them each one
+// names in its title, tags or tagline, and say so with `partial`.
+function orClosest(items, result) {
+  if (result.wish || result.core.length < 2 || items.some((h) => h.name && result.score(h) > 0)) return result;
+  const parts = result.core.map((word) => ({ word, slots: searchSlots([word]) }));
+  const score = (h) => parts.reduce((sum, p) => {
+    const tier = searchScoreSlots(h, p.word, p.slots);
+    return sum + (tier >= 1.5 ? tier : 0);
+  }, 0) / parts.length;
+  return items.some((h) => h.name && score(h) > 0) ? { ...result, score, partial: true } : result;
 }
 
 // A sentence: the hobby must fit every wish and match whatever words are left.

@@ -24,7 +24,7 @@ test("a price quoted in a cost note matches the shopping list", () => {
 test("starter text prices for handpan and wet plate sit inside the startup range", () => {
   for (const id of ["handpan", "wet-plate-photography"]) {
     const { costBreakdown: cost, gearTiers } = hobbies.get(id);
-    const [, low, high] = gearTiers.starter[0].match(/\(~€(\d+)(?:–(\d+))?/);
+    const [, low, high] = gearTiers.starter[0].match(/\((?:~|about )€(\d+)(?:–(\d+))?/);
     assert.ok(Number(low) >= cost.startupEurMin && Number(high ?? low) <= cost.startupEurMax,
       `${id}: ${low}–${high ?? low} against ${cost.startup}`);
   }
