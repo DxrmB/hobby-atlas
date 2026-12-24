@@ -8,7 +8,6 @@ Everything planned so far is built. What is left:
 - **Untested**: a real phone (needs Charlie), a screen reader, Safari.
 
 Waiting on Charlie:
-- Add Gaelic games (hurling, camogie, Gaelic football)? None are in the catalog.
 - Home is now the first screen. To open on For fun instead, set `DEFAULT_VIEW = "explore"` in `js/state.js`.
 - Shopping prices are estimates. About 40 hobbies’ starter prices were checked against Irish and EU shops (23 Dec 2026); most other items were not. No usable price found: freediving, timber framing, ski touring, ice climbing, trail riding, windsurfing, RC crawler. Not looked at yet: pinball machine, project car, tractor, PC parts, shed timber, projector, used camera, iPad, road bike.
 
@@ -31,7 +30,7 @@ Decided (23 Dec 2026): no repository rename for now; the aim is making the app v
 - **Quiz answers are dealbreakers, not hints, but nothing is hidden** (set 20 Dec 2026): a hobby that breaks a budget, Solo/group or setting answer drops far down the list instead of losing a few points (see A1).
 
 ## Current Snapshot
-- **Explore** (`data/hobbies.json`): 949 hobbies across 13 domains (281 Free, 261 Low, 321 Moderate, 86 High; Logic, Math & Computing 38, Puzzles & Games 59, Sport & Fitness 107, Dance & Circus 46, Outdoors & Nature 134, Science 26, History, Language & Collecting 47, Making, Fixing & Craft 170, Art, Photo & Writing 82, Music & Performance 76, Watching & Reading 25, Food & Drink 68, Home, Garden & Pets 71). 476 have `location` metadata (360 venues, 154 required, 206 optional, 93 with separate `supplies` shop searches; 116 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 59 carry a curated `popularity` tier (1–3; 9 tier-3, 30 tier-2, 20 tier-1) for the fresh Explore first screen. 949 have all three guide levels (all 13 domains finished); 235 non-Reddit/Wikipedia tool and site links carry `level: "tool"` (1,477 `start`, 1,589 `further`, 1,319 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 34 carry Ireland `ageLegal` notes (17 with `minAge`, 17 `Legal note` only). All 365 outdoor and hybrid hobbies (228 outdoors, 137 hybrid) have `weather` (201 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (235 false, 130 true).
+- **Explore** (`data/hobbies.json`): 953 hobbies across 13 domains (281 Free, 261 Low, 325 Moderate, 86 High; Logic, Math & Computing 38, Puzzles & Games 59, Sport & Fitness 111, Dance & Circus 46, Outdoors & Nature 134, Science 26, History, Language & Collecting 47, Making, Fixing & Craft 170, Art, Photo & Writing 82, Music & Performance 76, Watching & Reading 25, Food & Drink 68, Home, Garden & Pets 71). 480 have `location` metadata (364 venues, 158 required, 206 optional, 93 with separate `supplies` shop searches; 116 shop-only). None link only to Reddit or Wikipedia. 70 are labelled Daily-life skill. 61 carry a curated `popularity` tier (1–3; 9 tier-3, 32 tier-2, 20 tier-1) for the fresh Explore first screen. 953 have all three guide levels (all 13 domains finished); 235 non-Reddit/Wikipedia tool and site links carry `level: "tool"` (1,485 `start`, 1,597 `further`, 1,323 `advanced`, 235 `tool`, and 1,199 Reddit/Wikipedia extras). 34 carry Ireland `ageLegal` notes (17 with `minAge`, 17 `Legal note` only). All 369 outdoor and hybrid hobbies (231 outdoors, 138 hybrid) have `weather` (205 all-weather, 108 fair-weather, 56 seasonal) and `needsCar` (239 false, 130 true).
 - **Interests** (`data/interests.json`): 76 topics across 7 themes, 749 starter picks: 713 sources (197 of them books) plus 36 Wikipedia or Reddit extras.
 
 ## Milestones
@@ -198,9 +197,9 @@ Done 20 Dec 2026: interests audit, UI review from screenshots, domain placement,
 
 ## Planned features (all built 23 Dec 2026)
 Chosen by Charlie, 22 Dec 2026.
-- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 949 hobbies (595 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged). Later that day about 40 hobbies’ starter prices were updated from Irish and EU shop pages; most other prices have not been looked up. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. CAD modeling became free (no printer needed).
+- **Starter shopping list**: one list for the shortlisted hobbies, with a total and shared items counted once. **Done** (23 Dec 2026): `data/shopping.json` covers all 953 hobbies (599 with items, 354 with nothing to buy). Items and prices are split by judgement from `costBreakdown` startup figures. Reviewed 23 Dec 2026 (7 duplicate items merged). Later that day about 40 hobbies’ starter prices were updated from Irish and EU shop pages; most other prices have not been looked up. Startup figures for backpacking, camping, pressure canning, cosplay and graffiti were raised on 23 Dec 2026 (estimates; no confirmed Irish retail prices), and cycling-exploration's starter list now mentions the bike. CAD modeling became free (no printer needed).
 - **Exact budget**: an "I have €__ to start" box on Explore that shows hobbies whose lowest startup cost fits, with that cost on each card and monthly fees labelled (option to hide them). Uses the numbers already in `costBreakdown`. **Done** (23 Dec 2026).
-- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 937 of 949 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
+- **Pairs well with**: a hobby page suggests a second hobby that combines with it (photography with hiking) and says what you would do with both. Unlike Find Similar, it is about teaming up. **Done** (23 Dec 2026): 941 of 953 hobbies have a pair in `data/pairs.json`; the rest were skipped where nothing convincing fitted or are Useful only. All sentences were reviewed on 23 Dec 2026 (19 rewritten, 8 removed); only doubtful claims were checked against outside sources.
 
 ## Tag filters (23 Dec 2026)
 - **I already own this**, **What you end up with** and **On the go** are built (filter drawer, **Gear & Results**). Each hobby has `needs` (`null` if something must be bought, else lists of acceptable items from `data/own_items.json`, 27 items), `yields` and optionally `onTheGo`; `make validate` enforces them.
@@ -213,8 +212,8 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 
 | Section | For | Holds |
 |---|---|---|
-| **For fun** | Enjoying yourself | 944 hobbies |
-| **Useful** | Learning something you will need | 76 entries: 69 Daily-life skills and 7 Useful-only ones |
+| **For fun** | Enjoying yourself | 948 hobbies |
+| **Useful** | Learning something you will need | 77 entries: 69 Daily-life skills and 8 Useful-only ones |
 | **Curious** | Getting into a topic | 76 interests |
 
 - Decided by Charlie (23 Dec 2026): First Aid, Personal Budgeting, Laundry & Clothes Care, Home Haircutting and Everyday Negotiation are Useful only; other Daily-life skills show in both. A Useful page is a checklist plus guides, with no cost, commitment or quiz matching.
@@ -238,6 +237,14 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 - **23 Dec 2026**: PC Building unlabelled at Charlie's request (it stays in For fun), 69 in total.
 
 ## Session log
+
+### 24 Dec 2026: fixes from a 1–10 review
+Charlie asked for every weak point in a review of the live site to be fixed (this approved the four sports and the exam page).
+- **Search**: a sentence is read for what it asks (free, cheap, outside, at home, with friends, relaxing, creative, get fit, easy, quiet); leftover words are still searched.
+- **Added**: Football (Soccer), Gaelic Football, Hurling, Camogie, and the Useful skill Coping with Exam Stress. Their links load and video channels were checked; pages and videos were not read or watched through. Prices are estimates.
+- **Plain English**: about 1,560 edits to taglines, summaries, first steps, milestones and next steps, written by Gemini and Claude and filtered by a script that rejects changed numbers and lost safety labels. Only samples and flagged edits were read by hand.
+- **Quiz**: the three at-home questions (space, noise, mess) moved to Fine-tune, so it is 6–8 questions. For fun cards say “Good/Great quiz match” instead of a percentage.
+- **Less clutter, phones**: “Stop any time” chip removed (still in Filters), “No monthly fees” shows once a budget is typed; bigger buttons on touch screens; My Bench text wraps.
 
 ### 23 Dec 2026: free-time app and checks
 Run with Claude subagents only (Charlie's choice). Commits `06f881c`, `6a9eeb7`.

@@ -124,6 +124,21 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    field: "intensity",
+    type: "single",
+    shortLabel: "Effort",
+    when: (draft) => draft?.vibe === "active-body",
+    question: "How hard do you want to work?",
+    subtitle: "Physically.",
+    options: [
+      { val: "low", label: "Gently", sub: "No sweat needed", icon: "wind" },
+      { val: "medium", label: "Get warm", sub: "Some effort", icon: "activity" },
+      { val: "high", label: "Properly tired", sub: "Out of breath", icon: "flame" },
+      { val: "any", label: "Don’t mind", sub: "", icon: "globe" },
+    ],
+  },
+  {
+    extra: true,
     field: "space",
     type: "single",
     shortLabel: "Space",
@@ -136,6 +151,7 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    extra: true,
     field: "noise",
     type: "single",
     shortLabel: "Noise",
@@ -149,6 +165,7 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    extra: true,
     field: "mess",
     type: "single",
     shortLabel: "Mess",
@@ -159,20 +176,6 @@ export const QUIZ_STEPS = [
       { val: "clean", label: "Keep it clean", sub: "Nothing to scrub", icon: "sparkles" },
       { val: "some", label: "A bit is fine", sub: "A quick tidy after", icon: "droplet" },
       { val: "any", label: "Bring on the mess", sub: "I have somewhere for it", icon: "brush" },
-    ],
-  },
-  {
-    field: "intensity",
-    type: "single",
-    shortLabel: "Effort",
-    when: (draft) => draft?.vibe === "active-body",
-    question: "How hard do you want to work?",
-    subtitle: "Physically.",
-    options: [
-      { val: "low", label: "Gently", sub: "No sweat needed", icon: "wind" },
-      { val: "medium", label: "Get warm", sub: "Some effort", icon: "activity" },
-      { val: "high", label: "Properly tired", sub: "Out of breath", icon: "flame" },
-      { val: "any", label: "Don’t mind", sub: "", icon: "globe" },
     ],
   },
   {
@@ -893,7 +896,7 @@ function renderResultsView(draft, result, state, ui = {}, data = {}) {
 
       <div class="quiz-pref-chips" role="group" aria-label="Quiz answers">
         ${prefChipsHtml}
-        ${shared ? "" : `<button type="button" class="quiz-pref-chip" data-quiz-goto-step="${CORE_STEPS}"><span class="quiz-pref-val">+ Fine-tune</span></button>`}
+        ${shared ? "" : `<button type="button" class="quiz-pref-chip" data-quiz-goto-step="${QUIZ_STEPS.findIndex((s, i) => i >= CORE_STEPS && isShown(s, draft))}"><span class="quiz-pref-val">+ Fine-tune</span></button>`}
       </div>
 
       ${feedbackBannerHtml}

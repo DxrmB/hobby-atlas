@@ -267,6 +267,7 @@ const HOME_SEARCH_SHOWN = { hobbies: 4, skills: 3, topics: 3 };
 const HOME_SEARCH_EXAMPLES = ["cooking", "music", "space"];
 const HOME_CURVE_RANK = { easy: 0, moderate: 1, steep: 2 };
 let homeWords = null;
+const homeHurdles = (h) => (splitSafety(h.summary).note ? 2 : 0) + (h.location?.required ? 1 : 0);
 
 // True when each word typed begins a word of the text, so "art" does not find "start".
 function homeStartsWords(text, terms) {
@@ -349,6 +350,8 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
     .sort((a, b) => gone.has(a.item.id) - gone.has(b.item.id) || b.score - a.score
       || (b.item.popularity || 0) - (a.item.popularity || 0)
       || (HOME_CURVE_RANK[a.item.learningCurve] ?? 3) - (HOME_CURVE_RANK[b.item.learningCurve] ?? 3)
+      // Among equals, ones with no safety warning and no club to find come first.
+      || homeHurdles(a.item) - homeHurdles(b.item)
       || a.item.name.localeCompare(b.item.name));
   const hobbyRows = hobbyHits.slice(0, HOME_SEARCH_SHOWN.hobbies).map(({ item, score }) => ({
     id: item.id, item, score, name: item.name, line: gone.has(item.id) ? "You hid this" : item.tagline,
