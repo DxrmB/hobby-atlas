@@ -31,6 +31,12 @@ const HOME_ASK_MORNING = /^((what (can|could|should) i do|something( fun)? (to d
 // Leaving home is a list of skills, not a hobby to search for.
 const HOME_ASK_MOVING_OUT = /^((i am|im) )?(moving out|moving into (my )?(own |first |new )?(place|flat|apartment|house)|living (on my own|alone) for the first time|(my )?first (flat|apartment))( of home)?( soon| next (week|month|year))?$/;
 const MOVING_OUT_SKILLS = ["home-cooking", "personal-budgeting", "laundry-care", "home-cleaning", "bills-and-tax", "household-diy-fixes"];
+// "What should I learn before moving out" asks for the same list.
+const HOME_ASK_MOVING_LEARN = /^(what|which|things|skills)( [a-z]+){0,6}? (move|moving|moves) out( of home)?( soon| next (week|month|year))?$/;
+// Money worries are answered with skills, not hobbies.
+const HOME_ASK_MONEY = /\b((stress(ed)?|worr(y|ied|ying)|anxious|struggling)( (out|sick))?( (about|with|over))? (money|bills|rent|debt)|(money|debt) (worries|problems|stress|troubles?)|in debt)\b/;
+const MONEY_SKILLS = ["personal-budgeting", "bills-and-tax", "food-shopping-meal-planning"];
+const CHILD_QUERY = /\b(kids?|child|children|toddlers?|grand(son|daughter|children|kids?)|\d{1,2} ?(year|yr)s? ?old)\b/i;
 // Someone who wants to do something gets hobbies and skills before things to read about it.
 const HOME_DOING = /^(how (do|can) i |how to |i want to |id like to )?(learn|cook|make|fix|grow|build|play|join)\b|\b(near (me|us)|nearby)\b/i;
 const HOME_ASK_TIMES = [
@@ -70,6 +76,8 @@ export function readHomeAsk(typed) {
   if (HOME_ASK_AT.test(plain)) return { type: "words", words: plain.replace(HOME_ASK_AT, "") };
   if (HOME_ASK_DAY.test(plain)) return { type: "bored", time: "long" };
   if (HOME_ASK_MORNING.test(plain)) return { type: "bored", time: "any" };
+  if (HOME_ASK_MONEY.test(plain)) return { type: "money" };
+  if (HOME_ASK_MOVING_LEARN.test(plain)) return { type: "movingOut" };
   if (HOME_ASK_MOVING_OUT.test(plain)) return { type: "movingOut" };
   if (HOME_ASK_SPARE.test(plain) || /\b(bored|boredom)\b/.test(plain)) {
     return { type: "bored", time: HOME_ASK_TIMES.find(([, re]) => re.test(plain))?.[0] || "any" };
@@ -386,11 +394,12 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
   if (ask?.type === "bored" || (!ask && HOME_BORED.test(typed))) {
     return { query: typed, corrected: null, bored: true, time: ask?.time || "any", sections: [] };
   }
-  if (ask?.type === "movingOut") {
-    const rows = MOVING_OUT_SKILLS.map((id) => usefulItems.find((x) => x.id === id)).filter(Boolean)
+  if (ask?.type === "movingOut" || ask?.type === "money") {
+    const money = ask.type === "money";
+    const rows = (money ? MONEY_SKILLS : MOVING_OUT_SKILLS).map((id) => usefulItems.find((x) => x.id === id)).filter(Boolean)
       .map((item) => ({ id: item.id, item: item.hobby || item, score: 0, name: item.name, line: item.tagline }));
-    return { query: typed, corrected: null, ask, sections: rows.length
-      ? [{ id: "skills", label: "Worth knowing before you move", place: "Useful", go: "useful", rows, total: rows.length, more: false, all: { query: "", count: rows.length } }]
+    return { query: typed, corrected: null, support, ask, sections: rows.length
+      ? [{ id: "skills", label: money ? "Worth knowing when money is tight" : "Worth knowing before you move", place: "Useful", go: "useful", rows, total: rows.length, more: false, all: { query: "", count: rows.length } }]
       : [] };
   }
   if (ask?.type === "words") return { ...searchEverything({ query: ask.words, hobbies, usefulItems, interests, state, day }), query: typed };
@@ -449,7 +458,9 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
   const holding = new Set(filterInterests(interests, { ...createInterestFilters(), query: terms.join(" ") }, state)
     .filter((t) => homeStartsWords(homeTopicText(t), terms)).map((t) => t.id));
   const hiddenTopics = new Set(getInterestState(state).dismissed);
-  const topicHits = topics.filter((t) => !hiddenTopics.has(t.id))
+  // Something to do with a child should not turn up horror topics.
+  const forChild = CHILD_QUERY.test(typed);
+  const topicHits = topics.filter((t) => !hiddenTopics.has(t.id) && !(forChild && t.theme === "horror"))
     .map((item) => ({ item, score: rate(item) }))
     .filter((x) => x.score > 0 || (!search.wish && holding.has(x.item.id)))
     .sort((a, b) => b.score - a.score || leads(b.item) - leads(a.item));

@@ -238,6 +238,13 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 
 ## Session log
 
+### 24 Dec 2026: sixth review
+- **Search**: a child’s age is read and horror topics are left out of those searches; “donegal” and “naps” are no longer “corrected” into other words; “broke my leg” no longer means “no money”. Busy hands in front of the TV, study breaks, desk jobs, scrolling, games off a screen, youth groups, quiet instruments, a broken phone, grandchildren, a Friday night alone and county names now find fitting things. Money worries list three Useful skills.
+- **Home Cooking**: the first step picks a dinner, and the second covers hand washing, raw meat and pan fires.
+- **Quiz**: the results button now says “Start another quiz”, since it also leads to the Useful and Curious quizzes.
+- **Links**: 170 sampled, none missing; the failures were bot blocks and Open Library refusing this machine.
+- **Not done**: a seated or accessibility field (passed on 20 Dec 2026); real phone and screen reader still untried.
+
 ### 24 Dec 2026: fifth review
 - **Search**: about 40 everyday phrases now find fitting things (getting out of the house, bad knees, little brother, date night, party games, sleepover, long train journey, late at night, moving out, writing a book, learning Japanese). “no wifi” and “sleepover” are no longer “corrected” into other words. Wheelchair, blind, deaf, autistic, pregnant and similar now say the app does not record this, instead of showing unrelated hobbies.
 - **Fixes**: the quiz match badge no longer cuts off the kind name on cards; For fun and Useful say they are loading; a link to something missing says so.
