@@ -2564,6 +2564,12 @@ select { max-width: 100%; min-width: 0; }
   .card-top .card-domain, .list-col-domain { white-space: normal; overflow-wrap: anywhere; }
   .drawer-header .hobby-icon-tile { display: none; }
 }
+/* Phones: without the icon the buttons fit on one line, so the pinned header stays short. */
+@media (max-width: 480px) {
+  .drawer-header .hobby-icon-tile { display: none; }
+  .drawer-head-actions { flex-wrap: wrap; column-gap: 4px; }
+  .drawer-head-actions .btn { padding-inline: 10px; }
+}
 /* Short screens (zoomed in, or a phone on its side): give the content the room. */
 @media (max-height: 34em) {
   .topbar { position: relative; }

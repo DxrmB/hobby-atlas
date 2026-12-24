@@ -1,6 +1,7 @@
 // Search: reading what someone typed (names, everyday words, typos and whole
 // sentences) and scoring each hobby against it.
 import { splitSafety } from "./utils.js";
+import { COMMON_WORDS } from "./common-words.js";
 
 function splitSearchWords(text) {
   return String(text || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -72,6 +73,8 @@ const SEARCH_SYNONYMS = {
   aeropress: ["filter coffee"], v60: ["filter coffee"], pkm: ["personal note"], cssbattle: ["css art"],
   wayback: ["old web"], antichess: ["chess variants"], leetcode: ["coding puzzles"], codeforces: ["coding puzzles"],
   drawabox: ["perspective drawing"], openstreetmap: ["armchair mapping"],
+  french: ["conversational language"], spanish: ["conversational language"],
+  german: ["conversational language"], italian: ["conversational language"],
 };
 
 // Words that say nothing about which hobby is wanted: "learn to sew" means "sew".
@@ -80,7 +83,7 @@ const SEARCH_FILLER = new Set([
   "learn", "learning", "start", "get", "into", "try", "do", "doing", "go", "going", "play", "playing",
   "make", "making", "lessons", "class", "classes", "club", "kit", "kits", "set", "sets", "hobby", "hobbies",
   "anything", "things", "thing", "today", "tonight", "now", "like", "love", "enjoy", "best", "idea", "ideas",
-  "own", "better", "help", "me", "with", "on", "about", "beginner", "beginners", "kind", "sort",
+  "own", "better", "help", "me", "with", "on", "about", "beginner", "beginners", "kind", "sort", "teach",
 ]);
 
 // Hobbies suited to an aim no name or tag spells out.
@@ -96,6 +99,17 @@ const forHelping = oneOf("volunteering", "befriending", "repair-cafe-fixing", "a
 const forMeditating = oneOf("breathwork-meditation", "yoga", "tai-chi", "qigong");
 const forChristmas = oneOf("card-making", "wreath-making", "home-baking", "candle-making", "chocolate-making", "knitting", "calligraphy-handlettering", "soap-and-skincare", "holiday-light-displays", "community-choir");
 const forNoGarden = oneOf("herb-windowsill-gardening", "houseplants", "microgreens", "terrarium-jar", "mushroom-growing", "bonsai");
+// Somewhere to put anger or spare energy.
+const forLettingOff = oneOf("boxing", "kickboxing", "muay-thai", "running-c25k", "trail-running", "drums-and-percussion", "taiko-drumming", "strength-training", "swimming", "squash", "skateboarding");
+const forSeaside = oneOf("surfing", "bodyboarding", "sea-fishing", "coasteering", "open-water-swimming", "snorkelling", "beachcombing", "kayaking-and-canoeing", "paddleboarding", "sailing", "sand-sculpting", "kitesurfing", "lighthouse-hunting", "tide-pool-exploring");
+const forHalloween = oneOf("face-painting", "cosplay", "home-baking", "sewing", "candle-making", "holiday-light-displays");
+const forTalking = oneOf("public-speaking", "improv-comedy", "debating", "volunteering", "befriending", "book-clubs", "community-choir", "pub-quizzes", "board-games");
+const forSelfDefence = (h) => h.subdomain === "Martial Arts & Combat" && !/fencing|kendo|shadowbox/.test(h.id);
+const isWithoutDrawing = (h) => !/draw|paint|sketch|illustrat|comic|calligraph/i.test(h.name);
+const isLongSession = (h) => h.session === "half-day" || h.session === "full-day";
+const isOffScreen = (h) => h.setting !== "on-screen";
+// Coffee is no help to someone who is stressed or cannot settle.
+const isRelaxing = (h) => h.energy === "low" && h.mentalLoad === "low" && !/coffee|espresso/.test(h.id);
 // Something made by hand that can be given away, without a big outlay or a licence.
 const isGift = (h) => Boolean(h.yields?.includes("give")) && h.learningCurve !== "steep" && h.cost !== "high" && !h.ageLegal
   && ["Making, Fixing & Craft", "Art, Photo & Writing", "Food & Drink", "Home, Garden & Pets"].includes(h.domain);
@@ -123,10 +137,21 @@ const SEARCH_WISHES = {
   friends: (h) => h.social === "group",
   alone: (h) => h.social === "solo",
   solo: (h) => h.social === "solo",
-  relax: (h) => h.energy === "low" && h.mentalLoad === "low",
-  relaxing: (h) => h.energy === "low" && h.mentalLoad === "low",
-  calm: (h) => h.energy === "low" && h.mentalLoad === "low",
-  chill: (h) => h.energy === "low" && h.mentalLoad === "low",
+  relax: isRelaxing,
+  relaxing: isRelaxing,
+  calm: isRelaxing,
+  chill: isRelaxing,
+  tired: isRelaxing,
+  knackered: isRelaxing,
+  exhausted: isRelaxing,
+  angry: forLettingOff,
+  anger: forLettingOff,
+  frustrated: forLettingOff,
+  hyper: forLettingOff,
+  halloween: forHalloween,
+  seaside: forSeaside,
+  offline: isOffScreen,
+  weekend: isLongSession,
   easy: (h) => h.learningCurve === "easy",
   music: (h) => h.subdomain === "Music",
   quiet: (h) => h.noise === "quiet",
@@ -148,9 +173,9 @@ const SEARCH_WISHES = {
   sports: (h) => h.domain === "Sport & Fitness",
   craft: (h) => h.domain === "Making, Fixing & Craft",
   crafts: (h) => h.domain === "Making, Fixing & Craft",
-  stressed: (h) => h.energy === "low" && h.mentalLoad === "low",
-  anxious: (h) => h.energy === "low" && h.mentalLoad === "low",
-  anxiety: (h) => h.energy === "low" && h.mentalLoad === "low",
+  stressed: isRelaxing,
+  anxious: isRelaxing,
+  anxiety: isRelaxing,
   retired: (h) => isLaterLife(h),
   retirement: (h) => isLaterLife(h),
   pensioner: (h) => isLaterLife(h),
@@ -172,7 +197,6 @@ const SEARCH_WISHES = {
 // Phrases inside a longer search that describe what is wanted ("free to do outside").
 // Each is checked against a hobby's own fields; the words left over are searched as usual.
 const isHome = (h) => !h.location?.required && h.setting !== "outdoors";
-const isRelaxing = (h) => h.energy === "low" && h.mentalLoad === "low";
 // Small, cheap, easy things for a low day.
 const isGentle = (h) => h.learningCurve === "easy" && h.energy !== "high" && (h.cost === "free" || h.cost === "low");
 const isSociable = (h) => h.social === "group" && h.learningCurve !== "steep" && h.cost !== "high";
@@ -180,10 +204,26 @@ const isSociable = (h) => h.social === "group" && h.learningCurve !== "steep" &&
 const isWindDown = (h) => isRelaxing(h) && isHome(h) && h.setting !== "on-screen" && h.noise === "quiet" && h.mess !== "messy"
   && h.domain !== "Food & Drink" && h.domain !== "Home, Garden & Pets";
 const isCompany = (h) => h.social !== "solo" && h.learningCurve !== "steep" && h.setting !== "on-screen";
-const isForChildren = (h) => h.learningCurve === "easy" && !h.ageLegal?.minAge && h.cost !== "high" && !splitSafety(h.summary).note;
+const isForChildren = (h) => h.learningCurve === "easy" && !h.ageLegal?.minAge && h.cost !== "high" && !splitSafety(h.summary).note
+  && !/coffee|espresso/.test(h.id);
 const isActive = (h) => ["Sport & Fitness", "Dance & Circus", "Outdoors & Nature"].includes(h.domain)
   && (h.energy === "high" || (h.energy === "medium" && h.domain !== "Outdoors & Nature"));
 const PHRASE_WISHES = [
+  // Weather first, so "a wet weekend" is about the rain and not the weekend.
+  [/\b((wet|rainy|miserable) (day|weekend|afternoon|evening|sunday|saturday)s?|(when )?(its |it is )?raining|when (its|it is) wet)\b/, (h) => h.setting === "indoors"],
+  [/\b((for|on|at) (the |a )?weekends?|this weekend|weekend hobby)\b/, isLongSession],
+  [/\b(screen ?free|offline|(with )?(no|without) (the )?(internet|wifi|wi fi|data|signal))\b/, isOffScreen],
+  [/\b((near|by|at|beside|next to) the (sea|beach|coast)|(at )?the seaside|seaside)\b/, forSeaside],
+  [/\bself ?defen[cs]e\b/, forSelfDefence],
+  [/\b(but (i )?(cant|cannot) (draw|paint)( well)?|(cant|cannot) (draw|paint)( well)? but|(bad|rubbish|useless) at (drawing|painting|art))\b/, isWithoutDrawing],
+  [/\b(get(ting)? better at (talking|speaking)( to (people|others|strangers))?|talking to (people|strangers)|social skills|small talk|(more )?confiden(t|ce))\b/, forTalking],
+  [/\b(angry|anger|frustrated|annoyed|raging|let(ting)? off steam|hyper|(too much|burn(ing)? off|loads of) energy)\b/, forLettingOff],
+  [/\b((no|low) energy|tired( out)?|knackered|exhausted|shattered|wrecked)\b/, isRelaxing],
+  [/\bhalloween\b/, forHalloween],
+  [/\b(waiting room|(while )?waiting( around)?|in a queue|lunch ?break)\b/, (h) => Boolean(h.onTheGo)],
+  [/\bfor (my |a |the )?(mum|mom|mam|dad|gran(dad|pa|ma|mother|father)?|granny|nan|boyfriend|girlfriend|partner|wife|husband|brother|sister|friend|teacher)s? (birthday|bday)\b/, isGift],
+  // Who it is for by sex narrows nothing, and "men" must not match "mending".
+  [/\bfor (men|women|guys|girls|boys|lads|blokes|him|her|a (man|woman|guy|girl|boy|lad))\b/, () => true],
   // Checked first: "no space" and "without a garden" say where you live, not what to leave out.
   [/\b((small|tiny|shared|little) (flat|apartment|room|house|space|bedroom)|(no|not much|little) (space|room)( at home)?|apartment|bedsit|dorm)\b/, isSmallSpace],
   [/\b(garden(ing)? (without|with no|no) (a |any )?garden|(without|with no|no|dont have( a)?) garden)\b/, forNoGarden],
@@ -265,7 +305,7 @@ const SENTENCE_WISHES = [
   [/\b(depress(ed|ion)|feeling (low|down|sad)|low mood)\b/, isGentle],
   [/\b((with|for) (my |a )?(dad|mum|mom|mam|parents?|girlfriend|boyfriend|partner|wife|husband|brother|sister|family|grand(ad|pa|ma|mother|father|parents)|granny|nan|son|daughter)|(first )?date( night| ideas?)|first date|as a couple)\b/, isCompany],
   [/\b(for|with) (my |a |the )?(kids?|children|child|toddlers?)\b/, isForChildren],
-  [/\b(at night( ?time)?|(for |in the )?night ?time|for night|in the evenings?|evenings?|after (work|school))\b/, (h) => (isHome(h) && h.session !== "half-day" && h.session !== "full-day") || /night|star/i.test(h.name)],
+  [/\b(at night( ?time)?|(for |in the )?night ?time|for night|in the evenings?|evenings?|after (work|school|dark)|when (its|it is) dark)\b/, (h) => (isHome(h) && h.session !== "half-day" && h.session !== "full-day") || /night|star/i.test(h.name)],
   [/\b(in (the )?|for (the )?)?winter\b/, (h) => h.setting !== "outdoors" && h.weather !== "fair-weather"],
   [/\b(outside|outdoors?|(in the )?fresh air)\b/, (h) => h.setting === "outdoors"],
   [/\b(indoors?|inside|(on a )?rainy days?)\b/, (h) => h.setting === "indoors"],
@@ -297,6 +337,7 @@ const SENTENCE_FILLER = new Set([
   "more", "bit", "really", "very", "also", "way", "ways", "what", "where", "which", "out", "when", "am", "be", "it", "its",
   "dont", "have", "got", "just", "not", "too", "spend", "spending", "money", "pastime", "pastimes", "beginner", "feel",
   "girl", "boy", "lad", "guy", "woman", "man", "person", "night", "time", "student", "students",
+  "who", "likes", "loves", "hes", "shes", "he", "she", "they", "them", "lot", "lots",
 ]);
 
 // What a sentence asks for, or null when it is one word or names no wish.
@@ -445,9 +486,18 @@ const PLAIN_WORDS = new Set((
   + "bedsit nearby couple"
 ).split(" "));
 
+// "likes" and "dragons" are a known word with an ending, not misspellings.
+const ENDINGS = [["s", [""]], ["es", [""]], ["ies", ["y"]], ["ed", ["", "e"]], ["d", [""]], ["ing", ["", "e"]], ["ly", [""]], ["er", ["", "e"]], ["ers", ["", "e"]]];
+function hasKnownStem(term, vocab) {
+  return ENDINGS.some(([end, adds]) => term.endsWith(end) && term.length - end.length >= 3
+    && adds.some((add) => vocab.has(term.slice(0, -end.length) + add)));
+}
+
 // A word the catalog has never heard of becomes the closest one it has.
 function fixTypo(term, vocab) {
-  if (term.length < 4 || /\d/.test(term) || SENTENCE_FILLER.has(term) || PLAIN_WORDS.has(term.replace(/[^\p{L}]/gu, ""))
+  const bare = term.replace(/[^\p{L}]/gu, "");
+  if (term.length < 4 || /\d/.test(term) || SENTENCE_FILLER.has(term) || PLAIN_WORDS.has(bare)
+    || COMMON_WORDS.has(bare) || hasKnownStem(bare, vocab)
     || Object.hasOwn(SEARCH_WISHES, term) || [...PHRASE_WISHES, ...SENTENCE_WISHES].some(([re]) => re.test(term))) return term;
   for (const word of vocab.keys()) if (word.startsWith(term)) return term;
   const max = term.length < 7 ? 1 : 2;
@@ -469,7 +519,7 @@ function fixTypo(term, vocab) {
 }
 
 const CRISIS_WORDS = /\b(suicid\w*|self[- ]?harm\w*|(kill|hurt)(ing)? myself|want to die|end my life)\b/i;
-const LOW_WORDS = /\b(depress(ed|ion)|lonely|loneliness|feeling (low|down)|low mood)\b/i;
+const LOW_WORDS = /\b(depress(ed|ion)|lonely|loneliness|feeling (low|down)|low mood|anxiety|anxious|panic attacks?)\b/i;
 const HELP_LINES = "Samaritans are free on 116 123, day or night. Under 18, ring Childline on 1800 66 66 66. In an emergency, ring 112 or 999.";
 
 // Help lines for a search that sounds like someone is struggling. `only` means show nothing else.
@@ -487,7 +537,12 @@ export function searchSupport(query) {
  */
 export function prepareSearch(hobbies, query) {
   const asked = String(query || "").toLowerCase()
-    .replace(/\bd\s*(&|and|n)\s*d\b/g, "dnd")
+    .replace(/\b(d\s*(&|and|n)\s*d|dungeons (&|and|n) dragons)\b/g, "dnd")
+    .replace(/\bcook(ing)? for (one|myself)\b/g, "home cooking")
+    .replace(/\b(tie|tying) (a |my )?tie\b/g, "personal style")
+    .replace(/\b(leak(ing|y)|dripping) taps?\b|\bblocked (sink|drain|toilet)\b/g, "home tool basics")
+    .replace(/\b(car|bike) (wont|won't|won’t|will not|doesnt|doesn't) (start|go|work)\b/g,
+      (_, what) => (what === "car" ? "car maintenance" : "bicycle mechanics"))
     // Looking for work is the CVs and interviews skill, whatever kind of job it is.
     .replace(/\b(((a )?(part[- ]?time|summer|weekend|first) (job|work))|find(ing)? (a )?(job|work))\b/g, "job interviews")
     .replace(/\b(gaeilge|irish language|(learn|speak|practise|study)(ing)?( to speak)? irish)\b(?! (dance|dancing|music))/g, "conversational language");
