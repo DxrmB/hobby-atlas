@@ -472,11 +472,9 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.card-top .badge-match {
-  flex-shrink: 0;
-  padding: 2px 7px;
-  font-size: max(12px, 0.68rem);
-}
+/* On its own line: beside the kind it cut the name off ("Watch & R"). */
+.card-match { display: flex; }
+.card-match .badge-match { padding: 2px 7px; font-size: max(12px, 0.68rem); }
 .card-primary-btn {
   background: none;
   border: none;
@@ -2327,9 +2325,9 @@ a.btn-solid { color: var(--on-accent); }
   .hobby-grid .card-top .hobby-icon-tile { grid-column: 1; grid-row: 1 / span 4; align-self: start; width: 36px; height: 36px; }
   /* The first line is as tall as the match badge and star, so a long name starts below them. */
   .hobby-grid .card-top .card-domain { grid-column: 2; grid-row: 1; justify-self: start; max-width: 100%; padding-right: 40px; line-height: 22px; }
-  .hobby-grid .card-body:has(.badge-match, .badge-active) .card-domain { padding-right: 130px; }
+  .hobby-grid .card-body:has(.badge-active) .card-domain { padding-right: 100px; }
   .hobby-grid .card-top-right { position: absolute; top: 0; right: 4px; z-index: 1; }
-  .hobby-grid .card-heading, .hobby-grid .card-reason, .hobby-grid .card-bottom { grid-column: 2; }
+  .hobby-grid .card-heading, .hobby-grid .card-reason, .hobby-grid .card-match, .hobby-grid .card-bottom { grid-column: 2; }
   .hobby-grid .card-reason { justify-self: start; }
   .hobby-grid .card-bottom { padding-top: 4px; }
 }
@@ -2611,3 +2609,6 @@ body:has([data-drawer-more-toggle][aria-expanded="true"]) .toast { bottom: 250px
   .bench-row .hairline-title, .bench-row .hairline-sub { white-space: normal; overflow-wrap: anywhere; }
 }
 .chip[hidden] { display: none; }
+
+/* Shown until the first data arrives. */
+.view-loading { grid-column: 1 / -1; margin: 24px 0; color: var(--muted); }

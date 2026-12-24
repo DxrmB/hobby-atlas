@@ -103,7 +103,7 @@ const forNoGarden = oneOf("herb-windowsill-gardening", "houseplants", "microgree
 const forLettingOff = oneOf("boxing", "kickboxing", "muay-thai", "running-c25k", "trail-running", "drums-and-percussion", "taiko-drumming", "strength-training", "swimming", "squash", "skateboarding");
 const forSeaside = oneOf("surfing", "bodyboarding", "sea-fishing", "coasteering", "open-water-swimming", "snorkelling", "beachcombing", "kayaking-and-canoeing", "paddleboarding", "sailing", "sand-sculpting", "kitesurfing", "lighthouse-hunting", "tide-pool-exploring");
 const forHalloween = oneOf("face-painting", "cosplay", "home-baking", "sewing", "candle-making", "holiday-light-displays");
-const forTalking = oneOf("public-speaking", "improv-comedy", "debating", "volunteering", "befriending", "book-clubs", "community-choir", "pub-quizzes", "board-games");
+const forTalking = oneOf("public-speaking", "improv-comedy", "debating", "volunteering", "befriending", "book-clubs", "community-choir", "pub-quizzes-trivia", "board-games");
 const forSelfDefence = (h) => h.subdomain === "Martial Arts & Combat" && !/fencing|kendo|shadowbox/.test(h.id);
 const isWithoutDrawing = (h) => !/draw|paint|sketch|illustrat|comic|calligraph/i.test(h.name);
 const isLongSession = (h) => h.session === "half-day" || h.session === "full-day";
@@ -120,9 +120,23 @@ const isSummer = (h) => h.setting === "outdoors" && h.learningCurve === "easy" &
 const isSickbed = (h) => isSmallSpace(h) && h.energy === "low" && h.noise === "quiet" && h.mess === "clean";
 const withAnimals = (h) => h.subdomain === "Animals & Pets" || h.subdomain === "Animals Outdoors";
 const isCreative = (h) => ["Art, Photo & Writing", "Making, Fixing & Craft", "Music & Performance"].includes(h.domain);
+// Away from the house: outside, or somewhere to go.
+const isOut = (h) => (h.setting === "outdoors" || Boolean(h.location?.required)) && h.learningCurve !== "steep" && h.cost !== "high";
+const forDates = oneOf("home-cooking", "pottery", "salsa-dancing", "swing-and-lindy-hop", "board-games", "hiking", "sushi-making", "astronomy-telescope", "ten-pin-bowling", "geocaching", "bouldering");
+const forParties = oneOf("board-games", "game-night-hosting", "pub-quizzes-trivia", "quiz-setting", "tabletop-role-playing", "cornhole", "classic-card-games");
+const forSleepovers = oneOf("board-games", "classic-card-games", "home-baking", "face-painting", "nail-art", "diy-skincare", "origami-modular", "karaoke");
+const forPlayingTogether = oneOf("playing-in-a-band", "community-choir", "hand-drums", "ukulele-guitar", "taiko-drumming", "musical-theatre", "drums-and-percussion", "bass-guitar");
+const forShowingOff = oneOf("magic-and-cardistry", "juggling", "yoyo-modern", "kendama", "diabolo", "coin-rolling", "pen-spinning", "card-sleights", "speedcubing");
+const forUnusual = oneOf("beachcombing", "magnet-fishing", "mudlarking", "lockpicking-locksport", "lighthouse-hunting", "moss-lichen-spotting", "worm-farming", "urban-exploration", "geocaching", "kendama");
+const forHelpingAnimals = oneOf("animal-rescue", "volunteering", "wildlife-gardening", "bee-hotels");
+const forReflexes = oneOf("juggling", "table-tennis", "badminton-casual", "kendama", "diabolo", "yoyo-modern", "pen-spinning", "archery");
+const forPuzzling = oneOf("lichess", "crosswords", "logic-puzzles", "variant-sudoku", "nonograms", "logic-grid-puzzles", "daily-word-puzzles", "mechanical-puzzles", "puzzle-hunts");
+const isForHurtArm = (h) => h.energy === "low" && (h.setting === "on-screen" || h.domain === "Watching & Reading");
 
 // Whole searches that describe a wish rather than a name.
 const SEARCH_WISHES = {
+  sleepover: forSleepovers,
+  sleepovers: forSleepovers,
   free: (h) => h.cost === "free",
   "for free": (h) => h.cost === "free",
   "no money": (h) => h.cost === "free",
@@ -209,6 +223,27 @@ const isForChildren = (h) => h.learningCurve === "easy" && !h.ageLegal?.minAge &
 const isActive = (h) => ["Sport & Fitness", "Dance & Circus", "Outdoors & Nature"].includes(h.domain)
   && (h.energy === "high" || (h.energy === "medium" && h.domain !== "Outdoors & Nature"));
 const PHRASE_WISHES = [
+  [/\b((make|making)( (something|stuff|a present|a gift))? for (my |a )?(girlfriend|boyfriend|partner|wife|husband|mum|mom|mam|dad|parents?|friends?|gran(dad|pa|ma|mother|father)?|granny|nan|brother|sister|teacher))\b/, isGift],
+  [/\b(((first )?date( night)?( ideas?)?)|for (a )?date)\b/, forDates],
+  [/\b((party|group) games?|games? (for|with) (a )?(party|group)|group of (friends|people|mates)|games? night)\b/, forParties],
+  [/\b(for (two|2)( people)?|(two|2) people)\b/, (h) => isCompany(h)],
+  [/\b(sleepovers?)( ideas?)?\b/, forSleepovers],
+  [/\b(play(ing)? music (with (other )?(people|others|friends)|together)|(join|start)(ing)? a band)\b/, forPlayingTogether],
+  [/\b((get(ting)? )?out of (the |my )?house|get(ting)? out( and about| more)|leave the house)\b/, isOut],
+  [/\b(sunny (day|weekend|afternoon|evening)s?|when (its|it is) sunny)\b/, isSummer],
+  [/\b(power ?cut|(no|without) (electricity|power))\b/, (h) => isSmallSpace(h) && h.setting !== "on-screen" && h.domain !== "Food & Drink"],
+  [/\b(road ?trip|(long )?(car|train|bus|plane) (journey|ride|trip)s?)( with (the |my )?(kids|children))?\b/, (h) => Boolean(h.onTheGo)],
+  [/\b((little|younger|small|baby) (brother|sister|cousin|sibling)s?)\b/, isForChildren],
+  [/\b((bad|sore|dodgy|weak) (knees?|back|hips?|joints?|shoulders?|ankles?)|arthritis)\b/, (h) => h.energy === "low"],
+  [/\b(broken? (my )?(arm|wrist|hand|finger)|(arm|wrist|hand) in a (cast|sling))\b/, isForHurtArm],
+  [/\b((in|at) (the )?hospital|(after|recovering from)( an?| my)? (surgery|operation)|recovering)\b/, isSickbed],
+  [/\b(help(ing)?( the)? animals|work(ing)? with animals|animal (charity|welfare))\b/, forHelpingAnimals],
+  [/\b(hand[- ]?eye( coordination| co ordination)?|reflexes)\b/, forReflexes],
+  [/\b(brain (training|teasers?|games?)|(keep|train)(ing)? (my )?(brain|mind)( (sharp|busy|active))?)\b/, forPuzzling],
+  [/\b(impress(ive)?( (people|friends|my friends))?|party tricks?|show(ing)? off)\b/, forShowingOff],
+  [/\b((unusual|weird|unique|odd|niche) (hobby|hobbies)|something (unusual|weird|unique))\b/, forUnusual],
+  [/\b(popular|trending|common)( (hobby|hobbies))?\b/, (h) => (h.popularity || 0) >= 1],
+  [/\bin my (bed)?room\b/, (h) => isSmallSpace(h)],
   // Weather first, so "a wet weekend" is about the rain and not the weekend.
   [/\b((wet|rainy|miserable) (day|weekend|afternoon|evening|sunday|saturday)s?|(when )?(its |it is )?raining|when (its|it is) wet)\b/, (h) => h.setting === "indoors"],
   [/\b((for|on|at) (the |a )?weekends?|this weekend|weekend hobby)\b/, isLongSession],
@@ -217,7 +252,7 @@ const PHRASE_WISHES = [
   [/\bself ?defen[cs]e\b/, forSelfDefence],
   [/\b(but (i )?(cant|cannot) (draw|paint)( well)?|(cant|cannot) (draw|paint)( well)? but|(bad|rubbish|useless) at (drawing|painting|art))\b/, isWithoutDrawing],
   [/\b(get(ting)? better at (talking|speaking)( to (people|others|strangers))?|talking to (people|strangers)|social skills|small talk|(more )?confiden(t|ce))\b/, forTalking],
-  [/\b(angry|anger|frustrated|annoyed|raging|let(ting)? off steam|hyper|(too much|burn(ing)? off|loads of) energy)\b/, forLettingOff],
+  [/\b(anger( management)?|angry|frustrated|annoyed|raging|let(ting)? off steam|hyper|(too much|burn(ing)? off|loads of) energy)\b/, forLettingOff],
   [/\b((no|low) energy|tired( out)?|knackered|exhausted|shattered|wrecked)\b/, isRelaxing],
   [/\bhalloween\b/, forHalloween],
   [/\b(waiting room|(while )?waiting( around)?|in a queue|lunch ?break)\b/, (h) => Boolean(h.onTheGo)],
@@ -244,7 +279,7 @@ const PHRASE_WISHES = [
   [/\b(no car|without a car|(dont|cant) drive)\b/, (h) => h.needsCar !== true],
   [/\b(less|off|away from|cut down on|limit)( my| the)?( time)?( on)?( my| the)? (phone|screens?|computer)( time)?\b/, (h) => h.setting !== "on-screen"],
   [/\b(adhd|(cant|help( me)?( to)?) (concentrate|focus)|concentrate|concentration|focus(ing)?)\b/, forFocus],
-  [/\b(shy|introvert(ed)?|socially (anxious|awkward))\b/, forShy],
+  [/\b(shy|introvert(ed)?|social(ly)? (anxious|anxiety|awkward))\b/, forShy],
   [/\b(adrenaline( rush)?|thrill(s|ing)?|adventur(e|ous))\b/, forThrills],
   [/\b((get(ting)?|be|become|becoming) stronger|build(ing)? (some )?muscles?)\b/, forStrength],
   [/\b(help(ing)? (other )?(people|others)|giv(e|ing) back|good cause|charity)\b/, forHelping],
@@ -261,7 +296,7 @@ const NOT_WISHES = [
   [/^(screens?|computers?|phones?|online)$/, (h) => h.setting !== "on-screen"],
   [/^(messy|mess)$/, (h) => h.mess === "clean"],
   [/^(loud|noisy|noise)$/, (h) => h.noise !== "loud"],
-  [/^(people|groups?|others|teams?|crowds?|social|socialising)$/, (h) => h.social !== "group"],
+  [/^(people|groups?|others|teams?|crowds?|social|socialising|talking|speaking|chatting)$/, (h) => h.social !== "group"],
   [/^(expensive|pricey|dear)$/, (h) => h.cost === "free" || h.cost === "low"],
   [/^(hard|difficult|complicated)$/, (h) => h.learningCurve !== "steep"],
   [/^(exercise|sweating|sweat|physical|strenuous|active|tiring)$/, (h) => h.energy === "low"],
@@ -302,18 +337,19 @@ function readRuledOut(input) {
 }
 
 const SENTENCE_WISHES = [
+  [/\b(grand(ad|pa|ma|mother|father|parents?)|gran|granny|nan)\b/, isLaterLife],
   [/\b(depress(ed|ion)|feeling (low|down|sad)|low mood)\b/, isGentle],
-  [/\b((with|for) (my |a )?(dad|mum|mom|mam|parents?|girlfriend|boyfriend|partner|wife|husband|brother|sister|family|grand(ad|pa|ma|mother|father|parents)|granny|nan|son|daughter)|(first )?date( night| ideas?)|first date|as a couple)\b/, isCompany],
+  [/\b((with|for) (my |a )?(dad|mum|mom|mam|parents?|girlfriend|boyfriend|partner|wife|husband|brother|sister|family|gran|grand(ad|pa|ma|mother|father|parents)|granny|nan|son|daughter)|as a couple)\b/, isCompany],
   [/\b(for|with) (my |a |the )?(kids?|children|child|toddlers?)\b/, isForChildren],
-  [/\b(at night( ?time)?|(for |in the )?night ?time|for night|in the evenings?|evenings?|after (work|school|dark)|when (its|it is) dark)\b/, (h) => (isHome(h) && h.session !== "half-day" && h.session !== "full-day") || /night|star/i.test(h.name)],
+  [/\b(at night( ?time)?|(for |in the )?night ?time|for night|late( at night)?|in the evenings?|evenings?|after (work|school|dark|dinner|tea)|when (its|it is) dark)\b/, (h) => (isHome(h) && h.session !== "half-day" && h.session !== "full-day") || /night|star/i.test(h.name)],
   [/\b(in (the )?|for (the )?)?winter\b/, (h) => h.setting !== "outdoors" && h.weather !== "fair-weather"],
   [/\b(outside|outdoors?|(in the )?fresh air)\b/, (h) => h.setting === "outdoors"],
   [/\b(indoors?|inside|(on a )?rainy days?)\b/, (h) => h.setting === "indoors"],
-  [/\b(at home|in my (bed)?room)\b/, isHome],
+  [/\bat home\b/, isHome],
   [/\b(with (my )?(friends|mates)|with (other )?people|with others|meet(ing)? (new )?people|mak(e|ing) (new )?friends)\b/, (h) => h.social === "group"],
   [/\b(on my own|by myself|alone|solo)\b/, (h) => h.social === "solo"],
   [/\b(relax(ing)?|calm(ing)?|chill(ing)?|unwind|de ?stress|(?<!exams? )stress(ed)?( out| relief)?|anxious|anxiety)\b/, isRelaxing],
-  [/\b(creative|artistic|mak(e|ing) (things|stuff)|with my hands)\b/, isCreative],
+  [/\b(creative|artistic|mak(e|ing) (things|stuff)|with my hands|hands[- ]on)\b/, isCreative],
   [/\b(get(ting)? (fit(ter)?|in shape)|keep(ing)? fit|fit|fitness|active|exercise|lose weight)\b/, isActive],
   [/\b(easy|simple)\b/, (h) => h.learningCurve === "easy"],
   [/\bquiet\b/, (h) => h.noise === "quiet"],
@@ -483,8 +519,9 @@ const PLAIN_WORDS = new Set((
   + "waiter weary wicked widow wink wise worship senior seniors pregnant unemployed campus vacation burnout "
   + "productive fiance colleague coworker windy stormy allergic drinking quitting breakup tourist hostel sporty "
   + "nerdy geeky outdoorsy trending christmas xmas holiday holidays birthday pensioner retirement apartment dorm "
-  + "bedsit nearby couple"
-).split(" "));
+  + "bedsit nearby couple wifi sleepover sleepovers grandma grandpa deaf blind dyslexic autistic wheelchair "
+  + "pregnant youtube trending japanese arthritis hobby hobbies reflexes "
+).trim().split(" "));
 
 // "likes" and "dragons" are a known word with an ending, not misspellings.
 const ENDINGS = [["s", [""]], ["es", [""]], ["ies", ["y"]], ["ed", ["", "e"]], ["d", [""]], ["ing", ["", "e"]], ["ly", [""]], ["er", ["", "e"]], ["ers", ["", "e"]]];
@@ -520,6 +557,9 @@ function fixTypo(term, vocab) {
 
 const CRISIS_WORDS = /\b(suicid\w*|self[- ]?harm\w*|(kill|hurt)(ing)? myself|want to die|end my life)\b/i;
 const LOW_WORDS = /\b(depress(ed|ion)|lonely|loneliness|feeling (low|down)|low mood|anxiety|anxious|panic attacks?)\b/i;
+// The catalog does not record who a hobby suits, so it says so instead of guessing from a stray word.
+const ACCESS_WORDS = /\b(wheel ?chair|hearing (loss|impaired)|visually impaired|partially sighted|disab(led|ility)|pregnan(t|cy)|one[- ]handed|dyslexi[ac]|autis(m|tic))\b|^\s*((i am|i'm|im|for( the| a)?) )?(deaf|blind)( people| person)?\s*$|\b(i am|i'm|im) (deaf|blind)\b/i;
+const ACCESS_NOTE = "Otium does not record which hobbies suit a disability or health condition, so it cannot filter for that. Search for what you enjoy instead, such as music, animals or making things.";
 const HELP_LINES = "Samaritans are free on 116 123, day or night. Under 18, ring Childline on 1800 66 66 66. In an emergency, ring 112 or 999.";
 
 // Help lines for a search that sounds like someone is struggling. `only` means show nothing else.
@@ -527,6 +567,7 @@ export function searchSupport(query) {
   const text = String(query || "");
   if (CRISIS_WORDS.test(text)) return { only: true, text: `Please talk to someone now. ${HELP_LINES}` };
   if (LOW_WORDS.test(text)) return { only: false, text: `If it all feels heavy, you can talk to someone. ${HELP_LINES}` };
+  if (ACCESS_WORDS.test(text)) return { only: true, text: ACCESS_NOTE };
   return null;
 }
 
@@ -545,6 +586,10 @@ export function prepareSearch(hobbies, query) {
       (_, what) => (what === "car" ? "car maintenance" : "bicycle mechanics"))
     // Looking for work is the CVs and interviews skill, whatever kind of job it is.
     .replace(/\b(((a )?(part[- ]?time|summer|weekend|first) (job|work))|find(ing)? (a )?(job|work))\b/g, "job interviews")
+    .replace(/\bcamping (trip|holiday)s?\b/g, "camping")
+    .replace(/\bwrit(e|ing) (a |my )?(book|novel|story|stories)\b/g, "fiction writing")
+    .replace(/\b((start(ing)?|make|making|run(ning)?)( a| my)? youtube( channel| videos?)?|youtube channel|youtuber)\b/g, "making videos")
+    .replace(/\b(learn|speak|practise|study)(ing)?( to speak)? (japanese|chinese|mandarin|korean|polish|portuguese|arabic)\b/g, "conversational language")
     .replace(/\b(gaeilge|irish language|(learn|speak|practise|study)(ing)?( to speak)? irish)\b(?! (dance|dancing|music))/g, "conversational language");
   const typed = cleanSearchTerms(asked.split(/\s+/));
   if (!typed.length) return { terms: [], core: [], wish: false, corrected: null, score: () => 0 };

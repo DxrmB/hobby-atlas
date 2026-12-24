@@ -448,6 +448,19 @@ function getEffectiveRatings(state) {
   return effective;
 }
 
+// Any hobby can come up, but easy, cheap and well-known ones come up far more often.
+export function pickWeight(h) {
+  const ease = h.learningCurve === "easy" ? 4 : h.learningCurve === "steep" ? 0.3 : 1;
+  const money = h.cost === "free" ? 3 : h.cost === "low" ? 2 : h.cost === "high" ? 0.3 : 1;
+  const fee = h.costBreakdown?.monthlyEurMin ? 0.5 : 1;
+  return ease * money * fee * (1 + 3 * (h.popularity || 0));
+}
+
+function weightedPick(pool) {
+  let left = Math.random() * pool.reduce((sum, h) => sum + pickWeight(h), 0);
+  return pool.find((h) => (left -= pickWeight(h)) < 0) || pool[pool.length - 1];
+}
+
 export function pickContextHobby(allHobbies, state, filters, opts = {}) {
   const maxSessionRank = maxSessionRankFromOpt(opts.maxTime);
   const energy = opts.energy || "all";
@@ -524,7 +537,7 @@ export function pickContextHobby(allHobbies, state, filters, opts = {}) {
   const fresh = pool.filter((h) => !recentSet.has(h.id));
   let choice;
   if (fresh.length > 0) {
-    choice = fresh[Math.floor(Math.random() * fresh.length)];
+    choice = weightedPick(fresh);
   } else if (pool.length > 1) {
     let bestIdx = -1;
     let leastRecent = [];

@@ -170,7 +170,6 @@ export function renderCardHtml(item, state, showStartup = false) {
           </div>
           <div class="card-top-right">
             ${activeBadge}
-            ${matchBadge}
             <div class="card-actions">
               <button class="icon-btn ${isCompared ? "compared" : ""}" data-action="compare" title="Compare side-by-side" aria-label="Compare ${escapeHtml(h.name)}" aria-pressed="${isCompared}">⇄</button>
               <button class="icon-btn ${isTried ? "tried" : ""}" data-action="tried" title="I’ve tried this before" aria-label="Mark ${escapeHtml(h.name)} tried" aria-pressed="${isTried}">✓</button>
@@ -184,6 +183,7 @@ export function renderCardHtml(item, state, showStartup = false) {
           <p class="card-tagline">${escapeHtml(h.tagline)}</p>
         </div>
         ${reasonBanner}
+        ${matchBadge ? `<div class="card-match">${matchBadge}</div>` : ""}
         <div class="card-bottom">
           <div class="card-meta">
             ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
