@@ -1,5 +1,5 @@
 import {
-  escapeHtml, safeUrl, formatShortDate, COST_LABELS, SETUP_SHORT, SESSION_SHORT,
+  escapeHtml, safeUrl, formatShortDate, costLabel, SETUP_SHORT, SESSION_SHORT,
   LEARNING_CURVE_LABELS,
 } from "../utils.js";
 import { renderHobbyIconTile } from "../icons.js";
@@ -256,7 +256,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
       const rating = state.ratings[h.id] || 0;
       const sessCount = state.sessions.filter((s) => s.hobbyId === h.id).length;
       // Something you are doing needs no price or setup time beside it.
-      const meta = section === "doing" ? [] : [COST_LABELS[h.cost] || h.cost];
+      const meta = section === "doing" ? [] : [costLabel(h)];
       if (section !== "doing") {
         if (h.location?.required) meta.push("Venue");
         else if (h.setup === "prep" || h.setup === "heavy") meta.push(SETUP_SHORT[h.setup] || h.setup);
@@ -337,7 +337,7 @@ export function renderBenchView(container, allHobbies, state, sessionFilter = "a
             <span class="hairline-sub">${escapeHtml(h.tagline)}</span>
           </div>
           <div class="hairline-right">
-            <span class="hairline-meta tabular">${escapeHtml(COST_LABELS[h.cost] || h.cost)}${h.location?.required ? " · Venue" : (h.learningCurve ? ` · ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start` : "")}</span>
+            <span class="hairline-meta tabular">${escapeHtml(costLabel(h))}${h.location?.required ? " · Venue" : (h.learningCurve ? ` · ${escapeHtml(LEARNING_CURVE_LABELS[h.learningCurve] || h.learningCurve)} start` : "")}</span>
           </div>
         </div>`).join("")}</div>`
     : "";

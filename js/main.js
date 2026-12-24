@@ -1,5 +1,5 @@
 import {
-  DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
+  DOMAIN_META, costLabel, SETTING_LABELS, SETUP_SHORT, SESSION_SHORT,
   QUIZ_REJECTION_REASONS, escapeHtml, safeUrl,
   todayIso, showToast, triggerToastUndo, downloadTextFile, DAILY_LIFE_BADGE, SUBDOMAINS,
   focusKey, restoreFocusKey, trapTarget, shareLink,
@@ -13,7 +13,7 @@ import {
   saveState, UndoStack, applyUrlToFilters, sanitizeBudget, readUrlContext, syncFiltersToUrl, isBackup, MAX_RECENT_PICKS,
   MAX_SHARED_HOBBIES,
 } from "./state.js";
-import { filterAndSortHobbies, pickContextHobby, prepareSearch, suggestFilterDrops } from "./engine.js";
+import { filterAndSortHobbies, pickContextHobby, prepareSearch, searchSupport, suggestFilterDrops } from "./engine.js";
 import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
   renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody, renderEmptyState,
@@ -1175,12 +1175,12 @@ function showInterestStatus(root, status, focusSelector) {
   (root.querySelector(focusSelector) || root.querySelector("[data-int-kind]"))?.focus({ preventScroll: true });
 }
 
-// Says so when a misspelt search was answered with the closest word.
+// Says so when a misspelt search was answered with the closest word, and gives help lines if it sounds needed.
 function renderSearchNote(catalog, count) {
   const note = document.getElementById("search-note");
   if (!note) return;
   const corrected = filters.query.trim() && count ? prepareSearch(catalog, filters.query).corrected : null;
-  const text = corrected ? `Showing results for “${corrected}”.` : "";
+  const text = [searchSupport(filters.query)?.text, corrected && `Showing results for “${corrected}”.`].filter(Boolean).join(" ");
   // Rewriting a live region with the same text would announce it again.
   if (note.textContent !== text) note.textContent = text;
 }
@@ -1499,7 +1499,7 @@ function renderPickerResult() {
       <span class="badge">${escapeHtml(sourceLabel)}</span>
     </div>
     <div class="pill-group">
-      <span class="badge ${h.cost === "free" ? "badge-free" : ""}">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>
+      <span class="badge ${h.cost === "free" ? "badge-free" : ""}">${escapeHtml(costLabel(h))}</span>
       <span class="badge">${escapeHtml(SETTING_LABELS[h.setting] || h.setting)}</span>
       ${h.location?.required ? `<span class="badge badge-venue">Venue</span>` : ""}
       ${h.dailyLife ? DAILY_LIFE_BADGE : ""}
@@ -1578,7 +1578,7 @@ function getCommandItems(query) {
     .filter((x) => !q || x.rel > 0)
     .sort((a, b) => b.rel - a.rel)
     .slice(0, q ? 10 : 5)
-    .map(({ h }) => ({ type: "hobby", id: h.id, label: h.name, sub: usefulOnly.has(h.id) ? "Useful" : `${h.domain} · ${COST_LABELS[h.cost] || h.cost}${h.location?.required ? " · Venue" : ""}` }));
+    .map(({ h }) => ({ type: "hobby", id: h.id, label: h.name, sub: usefulOnly.has(h.id) ? "Useful" : `${h.domain} · ${costLabel(h)}${h.location?.required ? " · Venue" : ""}` }));
   const interestMatches = (interestsData?.interests || [])
     .filter((it) => q && `${it.name} ${it.tagline} ${(it.rabbitHoles || []).join(" ")}`.toLowerCase().includes(q))
     .slice(0, 6)

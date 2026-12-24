@@ -1,6 +1,5 @@
 import {
-  COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, SETTING_LABELS, LEARNING_CURVE_ORDER, DOMAIN_META, domainOfSubdomain,
-} from "./utils.js";
+  COST_ORDER, SETUP_ORDER, SESSION_ORDER, SESSION_SHORT, SETTING_LABELS, LEARNING_CURVE_ORDER, DOMAIN_META, domainOfSubdomain, splitSafety } from "./utils.js";
 import { matchesLocationFilter } from "./location.js";
 
 const COMMITMENT_ORDER = { zero: 0, light: 1, ongoing: 2 };
@@ -771,6 +770,10 @@ const SEARCH_SYNONYMS = {
   robot: ["robotics"], robots: ["robotics"],
   gardening: ["garden"], plants: ["houseplants", "gardening"],
   fix: ["repair", "mechanics", "maintenance"], exam: ["study"], exams: ["study"],
+  // Apps and brands the hobby names leave out.
+  aeropress: ["filter coffee"], v60: ["filter coffee"], pkm: ["personal note"], cssbattle: ["css art"],
+  wayback: ["old web"], antichess: ["chess variants"], leetcode: ["coding puzzles"], codeforces: ["coding puzzles"],
+  drawabox: ["perspective drawing"], openstreetmap: ["armchair mapping"],
 };
 
 // Words that say nothing about which hobby is wanted: "learn to sew" means "sew".
@@ -807,17 +810,95 @@ const SEARCH_WISHES = {
   sports: (h) => h.domain === "Sport & Fitness",
   craft: (h) => h.domain === "Making, Fixing & Craft",
   crafts: (h) => h.domain === "Making, Fixing & Craft",
+  stressed: (h) => h.energy === "low" && h.mentalLoad === "low",
+  anxious: (h) => h.energy === "low" && h.mentalLoad === "low",
+  anxiety: (h) => h.energy === "low" && h.mentalLoad === "low",
+  depressed: (h) => isGentle(h),
+  depression: (h) => isGentle(h),
+  lonely: (h) => isSociable(h),
+  loneliness: (h) => isSociable(h),
+  insomnia: (h) => isWindDown(h),
+  teenager: (h) => !h.ageLegal?.minAge && h.learningCurve !== "steep",
+  teenagers: (h) => !h.ageLegal?.minAge && h.learningCurve !== "steep",
 };
 
 // Phrases inside a longer search that describe what is wanted ("free to do outside").
 // Each is checked against a hobby's own fields; the words left over are searched as usual.
 const isHome = (h) => !h.location?.required && h.setting !== "outdoors";
 const isRelaxing = (h) => h.energy === "low" && h.mentalLoad === "low";
+// Small, cheap, easy things for a low day.
+const isGentle = (h) => h.learningCurve === "easy" && h.energy !== "high" && (h.cost === "free" || h.cost === "low");
+const isSociable = (h) => h.social === "group" && h.learningCurve !== "steep" && h.cost !== "high";
+// Not food or drink (coffee) and not garden jobs: things to do sitting down before bed.
+const isWindDown = (h) => isRelaxing(h) && isHome(h) && h.setting !== "on-screen" && h.noise === "quiet" && h.mess !== "messy"
+  && h.domain !== "Food & Drink" && h.domain !== "Home, Garden & Pets";
+const isCompany = (h) => h.social !== "solo" && h.learningCurve !== "steep" && h.setting !== "on-screen";
+const isForChildren = (h) => h.learningCurve === "easy" && !h.ageLegal?.minAge && h.cost !== "high" && !splitSafety(h.summary).note;
 const isActive = (h) => ["Sport & Fitness", "Dance & Circus", "Outdoors & Nature"].includes(h.domain)
   && (h.energy === "high" || (h.energy === "medium" && h.domain !== "Outdoors & Nature"));
-const SENTENCE_WISHES = [
+const PHRASE_WISHES = [
   [/\b(for free|free|(with )?no money|without (spending|money)( any)?( money)?|costs? nothing|broke|skint)\b/, (h) => h.cost === "free"],
   [/\b(cheap|inexpensive|low cost|not (too )?expensive|on a budget)\b/, (h) => h.cost === "free" || h.cost === "low"],
+  [/\b(no car|without a car|(dont|cant) drive)\b/, (h) => h.needsCar !== true],
+  [/\b(no friends|lonely|loneliness)\b/, isSociable],
+  [/\b((cant|cannot|can not|trouble|help( me)?( to)?) (get to |fall )?(a)?sleep(ing)?|fall(ing)? asleep|insomnia|before bed(time)?|wind(ing)? down)\b/, isWindDown],
+  [/\b((mak|earn)(e|ing)( some| extra| a bit of)? (money|cash)|sell(ing)?( (things|stuff|what))?( (i|you) (can )?(make|made))?|side hustle)\b/, (h) => Boolean(h.yields?.includes("give"))],
+];
+
+// What "not ...", "no ...", "I hate ..." and the like can rule out.
+const NOT_WISHES = [
+  [/^(outside|outdoors?)$/, (h) => h.setting !== "outdoors"],
+  [/^(inside|indoors?)$/, (h) => h.setting !== "indoors"],
+  [/^(sports?|sporty)$/, (h) => h.domain !== "Sport & Fitness"],
+  [/^(screens?|computers?|phones?|online)$/, (h) => h.setting !== "on-screen"],
+  [/^(messy|mess)$/, (h) => h.mess === "clean"],
+  [/^(loud|noisy|noise)$/, (h) => h.noise !== "loud"],
+  [/^(people|groups?|others|teams?|crowds?|social|socialising)$/, (h) => h.social !== "group"],
+  [/^(expensive|pricey|dear)$/, (h) => h.cost === "free" || h.cost === "low"],
+  [/^(hard|difficult|complicated)$/, (h) => h.learningCurve !== "steep"],
+  [/^(exercise|sweating|sweat|physical|strenuous|active|tiring)$/, (h) => h.energy === "low"],
+  [/^(driving|car)$/, (h) => h.needsCar !== true],
+];
+// "no idea what to do" rules nothing out.
+const NOT_IGNORED = new Set(["sure", "idea", "clue", "know", "one", "point", "problem", "matter", "much", "really", "fun", "bored", "what", "how"]);
+const NOT_PHRASE = /\b(?:not|no|without|never|isnt|hate|hates|hating|dislike|avoid(?:ing)?|away from|sick of|rather not|cant stand|(?:dont|do not) (?:like|want|enjoy))(?: (?:a|an|the|any|too|so|very|much|to|be|being|into|doing|do|go|going|playing|play|involve|involves|involving|with|on|in|of))* ([\p{L}\p{N}]+)(?![\p{L}\p{N}])/u;
+const NOT_ALSO = /^ (?:or|nor) (?:(?:a|an|the|any|too) )?([\p{L}\p{N}]+)(?![\p{L}\p{N}])/u;
+
+function ruleOut(word) {
+  const known = NOT_WISHES.find(([re]) => re.test(word));
+  if (known) return known[1];
+  const forms = searchWordForms(word);
+  return (h) => {
+    const f = extractHobbySearchFields(h);
+    return !hasForm(f.nameWords, forms) && !hasForm(f.tagWords, forms);
+  };
+}
+
+// Takes every "not ..." out of the sentence, with what each one rules out.
+function readRuledOut(input) {
+  let text = input;
+  const tests = [];
+  for (let found = NOT_PHRASE.exec(text); found; found = NOT_PHRASE.exec(text)) {
+    let end = found.index + found[0].length;
+    const word = found[1];
+    if (!NOT_IGNORED.has(word)) {
+      tests.push(ruleOut(word));
+      for (let more = NOT_ALSO.exec(text.slice(end)); more && NOT_WISHES.some(([re]) => re.test(more[1])); more = NOT_ALSO.exec(text.slice(end))) {
+        tests.push(ruleOut(more[1]));
+        end += more[0].length;
+      }
+    }
+    text = `${text.slice(0, found.index)} ${text.slice(end)}`;
+  }
+  return { text, tests };
+}
+
+const SENTENCE_WISHES = [
+  [/\b(depress(ed|ion)|feeling (low|down|sad)|low mood)\b/, isGentle],
+  [/\b((with|for) (my |a )?(dad|mum|mom|mam|parents?|girlfriend|boyfriend|partner|wife|husband|brother|sister|family|grand(ad|pa|ma|mother|father|parents)|granny|nan|son|daughter)|date night|as a couple)\b/, isCompany],
+  [/\b(for|with) (my |a |the )?(kids?|children|child|toddlers?)\b/, isForChildren],
+  [/\b(at night|in the evenings?|evenings?|after (work|school))\b/, (h) => (isHome(h) && h.session !== "half-day" && h.session !== "full-day") || /night|star/i.test(h.name)],
+  [/\b(in (the )?|for (the )?)?winter\b/, (h) => h.setting !== "outdoors" && h.weather !== "fair-weather"],
   [/\b(outside|outdoors?|(in the )?fresh air)\b/, (h) => h.setting === "outdoors"],
   [/\b(indoors?|inside|(on a )?rainy days?)\b/, (h) => h.setting === "indoors"],
   [/\b(at home|in my (bed)?room)\b/, isHome],
@@ -830,6 +911,14 @@ const SENTENCE_WISHES = [
   [/\bquiet\b/, (h) => h.noise === "quiet"],
 ];
 
+// "20 euro", "under 50" and "15 year old" carry a number that sets the test.
+const NUMBER_WISHES = [
+  [/\b(?:(?:under|less than|up to|only) (?:euro )?(\d{1,4})(?: euros?| eur)?|euro (\d{1,4})|(\d{1,4}) (?:euros?|eur))(?![\p{L}\p{N}])/u,
+    (most) => (h) => h.costBreakdown?.startupEurMin <= most && (h.costBreakdown?.monthlyEurMin || 0) <= most],
+  [/\b(?:(\d{1,2}) (?:year|yr)s? ?old|(?:im|i am|aged) (1[0-7])|teen(?:ager)?s?()) ?\b/,
+    (age) => (h) => (h.ageLegal?.minAge || 0) <= (age || 15) && h.learningCurve !== "steep"],
+];
+
 // Words that only hold a sentence together.
 const SENTENCE_FILLER = new Set([
   ...SEARCH_FILLER, "that", "thats", "is", "are", "im", "me", "we", "us", "need", "would", "like", "love", "can", "could",
@@ -839,17 +928,26 @@ const SENTENCE_FILLER = new Set([
 ]);
 
 // What a sentence asks for, or null when it is one word or names no wish.
+// `never` holds what was ruled out ("not outdoors"), which always applies.
 function readSentence(q) {
-  let text = ` ${q.replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
-  if (text.trim().split(" ").length < 2) return null;
+  const plain = q.replace(/€/g, " euro ").replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ");
+  let text = ` ${plain} `;
+  if (plain.split(" ").length < 2) return null;
   const wishes = [];
-  for (const [re, test] of SENTENCE_WISHES) {
-    if (!re.test(text)) continue;
+  const take = (re, test) => {
     wishes.push(test);
-    text = text.replace(new RegExp(re.source, "g"), " ");
+    text = text.replace(new RegExp(re.source, `g${re.unicode ? "u" : ""}`), " ");
+  };
+  for (const [re, make] of NUMBER_WISHES) {
+    const found = re.exec(text);
+    if (found) take(re, make(Number(found.slice(1).find(Boolean)) || 0));
   }
-  if (!wishes.length) return null;
-  return { wishes, rest: text.split(" ").filter((w) => w && !SENTENCE_FILLER.has(w)) };
+  for (const [re, test] of PHRASE_WISHES) if (re.test(text)) take(re, test);
+  const ruled = readRuledOut(text);
+  text = ruled.text;
+  for (const [re, test] of SENTENCE_WISHES) if (re.test(text)) take(re, test);
+  if (!wishes.length && !ruled.tests.length) return null;
+  return { wishes, never: ruled.tests, rest: text.split(" ").filter((w) => w && !SENTENCE_FILLER.has(w)) };
 }
 
 // The word itself and its everyday endings: run/running, bake/baking, hobby/hobbies.
@@ -955,16 +1053,28 @@ function searchVocabulary(hobbies) {
   return vocab;
 }
 
+// Everyday words the catalog may not use, which are not typos.
+const PLAIN_WORDS = new Set((
+  "hate hates hating dislike avoid stand sick rather never nothing away isnt cant cannot dont lonely loneliness sleep "
+  + "asleep insomnia depressed depression feeling feel down anxious anxiety stress stressed tired girlfriend boyfriend "
+  + "partner wife husband parents father mother brother sister daughter family grandad granny children child teen "
+  + "teenager year years euro euros night evening winter summer weekend school work earn cash sell hurt harm myself "
+  + "kill suicide suicidal dying death drive sure idea clue know"
+).split(" "));
+
 // A word the catalog has never heard of becomes the closest one it has.
 function fixTypo(term, vocab) {
-  if (term.length < 4 || /\d/.test(term) || SENTENCE_FILLER.has(term) || Object.hasOwn(SEARCH_WISHES, term)
-    || SENTENCE_WISHES.some(([re]) => re.test(term))) return term;
+  if (term.length < 4 || /\d/.test(term) || SENTENCE_FILLER.has(term) || PLAIN_WORDS.has(term.replace(/[^\p{L}]/gu, ""))
+    || Object.hasOwn(SEARCH_WISHES, term) || [...PHRASE_WISHES, ...SENTENCE_WISHES].some(([re]) => re.test(term))) return term;
   for (const word of vocab.keys()) if (word.startsWith(term)) return term;
   const max = term.length < 7 ? 1 : 2;
   let best = term;
   let bestDistance = max + 1;
   let bestWeight = 0;
   for (const [word, weight] of vocab) {
+    // People rarely get the first letter wrong, and a short word rarely has one too many.
+    if (word[0] !== term[0] && !(word[0] === term[1] && word[1] === term[0])) continue;
+    if (term.length <= 4 && word.length < term.length) continue;
     const distance = typoDistance(term, word, max);
     if (distance < bestDistance || (distance === bestDistance && weight > bestWeight)) {
       best = word;
@@ -975,13 +1085,28 @@ function fixTypo(term, vocab) {
   return bestDistance <= max ? best : term;
 }
 
+const CRISIS_WORDS = /\b(suicid\w*|self[- ]?harm\w*|(kill|hurt)(ing)? myself|want to die|end my life)\b/i;
+const LOW_WORDS = /\b(depress(ed|ion)|lonely|loneliness|feeling (low|down)|low mood)\b/i;
+const HELP_LINES = "Samaritans are free on 116 123, day or night. Under 18, ring Childline on 1800 66 66 66. In an emergency, ring 112 or 999.";
+
+// Help lines for a search that sounds like someone is struggling. `only` means show nothing else.
+export function searchSupport(query) {
+  const text = String(query || "");
+  if (CRISIS_WORDS.test(text)) return { only: true, text: `Please talk to someone now. ${HELP_LINES}` };
+  if (LOW_WORDS.test(text)) return { only: false, text: `If it all feels heavy, you can talk to someone. ${HELP_LINES}` };
+  return null;
+}
+
 /**
  * Everything one search needs: a scorer for each hobby, and `corrected` when a
  * misspelt word was swapped for a known one. `core` is the words without filler
  * like "how to"; `wish` says the whole search describes a wish, not a name.
  */
 export function prepareSearch(hobbies, query) {
-  const typed = cleanSearchTerms(String(query || "").toLowerCase().replace(/\bd\s*(&|and|n)\s*d\b/g, "dnd").split(/\s+/));
+  const asked = String(query || "").toLowerCase()
+    .replace(/\bd\s*(&|and|n)\s*d\b/g, "dnd")
+    .replace(/\b(gaeilge|irish language|(learn|speak|practise|study)(ing)?( to speak)? irish)\b(?! (dance|dancing|music))/g, "conversational language");
+  const typed = cleanSearchTerms(asked.split(/\s+/));
   if (!typed.length) return { terms: [], core: [], wish: false, corrected: null, score: () => 0 };
   const vocab = searchVocabulary(hobbies);
   // "star gazing" and "bird watching" are also tried as one word.
@@ -1020,10 +1145,11 @@ export function prepareSearch(hobbies, query) {
 
 // A sentence: the hobby must fit every wish and match whatever words are left.
 // A name that starts with the whole sentence ("dance fitness", "solo card games") still wins.
-function sentenceSearch(hobbies, q, slots, { wishes, rest }) {
+function sentenceSearch(hobbies, q, slots, { wishes, never, rest }) {
   const restSlots = searchSlots(rest);
   const restText = rest.join(" ");
   const fits = (h) => wishes.every((test) => test(h));
+  const allowed = (h) => never.every((test) => test(h));
   const words = (h) => (rest.length ? searchScoreSlots(h, restText, restSlots) : 5.25);
   // If nothing is named or tagged with the leftover words and also fits ("cheap guitar"),
   // the words matter more than the wish.
@@ -1034,7 +1160,7 @@ function sentenceSearch(hobbies, q, slots, { wishes, rest }) {
       : extractHobbySearchFields(h).nameRaw.startsWith(q) ? 6 : 0;
     // Skills and topics with no hobby fields are matched on the leftover words alone.
     const wished = h.cost === undefined ? (rest.length ? words(h) : 0)
-      : !useWishes || fits(h) ? words(h) : 0;
+      : allowed(h) && (!useWishes || fits(h)) ? words(h) : 0;
     return Math.max(named >= 4.5 ? named : 0, wished);
   };
   return { core: rest.length ? rest : wordsOf(q), wish: !rest.length, score };

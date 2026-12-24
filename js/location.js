@@ -195,24 +195,50 @@ export function requestBrowserLocation() {
   });
 }
 
-async function fetchOverpass(query, lat, lon) {
-  for (const endpoint of overpassEndpoints(lat, lon)) {
-    try {
-      const res = await fetchWithTimeout(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: `data=${encodeURIComponent(query)}`,
-      }, 13000);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      // Overpass reports server-side timeouts as a 200 with a remark and no results.
-      if (json.remark && !json.elements?.length) throw new Error(json.remark);
-      return Array.isArray(json.elements) ? json.elements : [];
-    } catch {
-      // try the next server
-    }
-  }
-  return null;
+// A server this slow gets company: the next one is asked too, and the first answer wins.
+const OVERPASS_BACKUP_AFTER_MS = 4000;
+
+async function askOverpass(endpoint, query) {
+  const res = await fetchWithTimeout(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: `data=${encodeURIComponent(query)}`,
+  }, 13000);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const json = await res.json();
+  // Overpass reports server-side timeouts as a 200 with a remark and no results.
+  if (json.remark && !json.elements?.length) throw new Error(json.remark);
+  return Array.isArray(json.elements) ? json.elements : [];
+}
+
+// Null when every server failed.
+function fetchOverpass(query, lat, lon) {
+  const endpoints = overpassEndpoints(lat, lon);
+  return new Promise((resolve) => {
+    let next = 0;
+    let waiting = 0;
+    let done = false;
+    let backup = null;
+    const finish = (value) => {
+      done = true;
+      clearTimeout(backup);
+      resolve(value);
+    };
+    const start = () => {
+      clearTimeout(backup);
+      if (done || next >= endpoints.length) return;
+      const endpoint = endpoints[next++];
+      waiting += 1;
+      backup = setTimeout(start, OVERPASS_BACKUP_AFTER_MS);
+      askOverpass(endpoint, query).then(finish, () => {
+        waiting -= 1;
+        if (done) return;
+        if (next < endpoints.length) start();
+        else if (!waiting) finish(null);
+      });
+    };
+    start();
+  });
 }
 
 export async function findNearbyVenues(hobbyLocation, userLoc, radiusKm = 25, { indoorOnly = false } = {}) {

@@ -1181,7 +1181,7 @@
   },
   {
     "id": "competitive-programming",
-    "name": "Algorithmic Puzzles (Codeforces / LeetCode)",
+    "name": "Coding Puzzles",
     "tagline": "Timed data-structure and algorithm problem solving",
     "domain": "Logic, Math & Computing",
     "icon": "code",
@@ -1977,7 +1977,7 @@
   },
   {
     "id": "forecasting-metaculus",
-    "name": "Superforecasting (Metaculus)",
+    "name": "Forecasting",
     "tagline": "Predict real-world events using percentages",
     "domain": "Logic, Math & Computing",
     "icon": "activity",
@@ -2219,7 +2219,7 @@
   },
   {
     "id": "stenography-plover",
-    "name": "Chorded Stenography (Plover)",
+    "name": "Stenography",
     "tagline": "Learn to type whole words in single chords",
     "domain": "Logic, Math & Computing",
     "icon": "keyboard",
@@ -2788,7 +2788,7 @@
   },
   {
     "id": "lichess",
-    "name": "Chess & Tactics Puzzles (Lichess)",
+    "name": "Chess",
     "tagline": "Solve free chess puzzles and play quick matches",
     "domain": "Puzzles & Games",
     "subdomain": "Logic & Word Puzzles",
@@ -3895,7 +3895,7 @@
   },
   {
     "id": "tetris-modern",
-    "name": "Modern Competitive Tetris (TETR.IO)",
+    "name": "Competitive Tetris",
     "tagline": "Play fast modern Tetris and clear 40-line sprints",
     "domain": "Puzzles & Games",
     "subdomain": "Video Games",
@@ -3998,7 +3998,7 @@
   },
   {
     "id": "logic-grid-puzzles",
-    "name": "Logic Grid Puzzles (Einstein Riddles)",
+    "name": "Logic Grid Puzzles",
     "tagline": "Solve logic riddles by crossing off clues on a grid",
     "domain": "Puzzles & Games",
     "subdomain": "Logic & Word Puzzles",
@@ -4450,7 +4450,7 @@
   },
   {
     "id": "abstract-strategy-bga",
-    "name": "Abstract Board Games (Board Game Arena)",
+    "name": "Abstract Board Games",
     "tagline": "Play Azul, Hive, and 800+ board games online",
     "domain": "Puzzles & Games",
     "subdomain": "Board, Card & Tile",
@@ -4560,7 +4560,7 @@
   },
   {
     "id": "speedcubing",
-    "name": "Speedcubing (3x3 & Beyond)",
+    "name": "Speedcubing",
     "tagline": "Learn intuitive cube solving, then chase sub-20s times",
     "domain": "Puzzles & Games",
     "subdomain": "Logic & Word Puzzles",
@@ -4791,7 +4791,7 @@
   },
   {
     "id": "poker-game-theory",
-    "name": "Poker Math & Game Theory (No-Money)",
+    "name": "Poker Maths",
     "tagline": "Study poker maths and odds with no real money",
     "domain": "Puzzles & Games",
     "subdomain": "Board, Card & Tile",
@@ -5028,7 +5028,7 @@
   },
   {
     "id": "speedrunning",
-    "name": "Game Speedrunning (Individual Levels)",
+    "name": "Game Speedrunning",
     "tagline": "Beat game levels as fast as possible",
     "domain": "Puzzles & Games",
     "subdomain": "Video Games",
@@ -7181,7 +7181,7 @@
   },
   {
     "id": "cycling-exploration",
-    "name": "Map-Grid Cycling (Wandrer)",
+    "name": "Exploring by Bike",
     "tagline": "Explore every unvisited road in your region by bike",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
@@ -7377,7 +7377,7 @@
   },
   {
     "id": "streetcomplete",
-    "name": "StreetComplete (OSM Mapping)",
+    "name": "StreetComplete",
     "tagline": "Answer quick map questions on walks to improve OpenStreetMap",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
@@ -7491,7 +7491,7 @@
   },
   {
     "id": "merlin-bird-id",
-    "name": "Merlin Bird ID (Sound Birding)",
+    "name": "Birdsong Identification",
     "tagline": "Use a phone app to name birds by their song",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
@@ -7622,7 +7622,7 @@
   },
   {
     "id": "inaturalist",
-    "name": "iNaturalist / Seek (Bio-Dex)",
+    "name": "Nature Spotting Apps",
     "tagline": "Build a real-life Pokédex of plants, fungi, and insects",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
@@ -7744,7 +7744,7 @@
   },
   {
     "id": "geocaching",
-    "name": "Geocaching (Free Tier)",
+    "name": "Geocaching",
     "tagline": "Use GPS to find hidden containers and sign their logbooks",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
@@ -8192,7 +8192,7 @@
   },
   {
     "id": "walking-micro-routes",
-    "name": "Fog-of-War Walking (Every Street)",
+    "name": "Walking Every Street",
     "tagline": "Systematically walk every street in your town",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
@@ -8406,7 +8406,7 @@
   },
   {
     "id": "foraging-id",
-    "name": "Wild Plant & Tree Identification (Look-Only)",
+    "name": "Wild Plant & Tree Spotting",
     "tagline": "Learn edible, medicinal, and toxic local flora",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
@@ -8908,7 +8908,7 @@
       "mapping",
       "practical"
     ],
-    "summary": "Learn to read hill shapes from contour lines (ridges, dips and slopes) and allow for the gap between map north and compass north, turning a flat paper map into a 3D picture of hills and valleys.",
+    "summary": "Learn to read hills, dips and slopes from the contour lines on a map. Then allow for the gap between map north and compass north, so a flat paper map makes sense on the ground.",
     "firstTenMinutes": [
       "Open opentopomap.org and study the contour lines around a local hill you know.",
       "Identify the steepest slope (tightest lines) and a valley stream.",
@@ -9339,7 +9339,7 @@
   },
   {
     "id": "zooniverse",
-    "name": "Citizen Science (Zooniverse)",
+    "name": "Citizen Science",
     "tagline": "Help scientists sort galaxies, wildlife photos, and old logs",
     "domain": "Science",
     "subdomain": "Experiments & Tech",
@@ -9449,7 +9449,7 @@
   },
   {
     "id": "foldit-eterna",
-    "name": "Scientific Puzzle Games (Foldit & Eterna)",
+    "name": "Science Puzzle Games",
     "tagline": "Fold real proteins and design RNA molecules",
     "domain": "Science",
     "subdomain": "Experiments & Tech",
@@ -9568,7 +9568,7 @@
   },
   {
     "id": "openstreetmap-armchair",
-    "name": "Armchair Mapping (HOT / OpenStreetMap)",
+    "name": "Armchair Mapping",
     "tagline": "Trace buildings and roads from satellite imagery",
     "domain": "History, Language & Collecting",
     "subdomain": "Learning & Trivia",
@@ -12717,7 +12717,7 @@
   },
   {
     "id": "3d-printing-cad",
-    "name": "Parametric CAD Modeling (FreeCAD / Onshape)",
+    "name": "3D Design (CAD)",
     "tagline": "Design exact 3D mechanical parts for free",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Electronics & Tech",
@@ -13953,7 +13953,7 @@
   },
   {
     "id": "generative-music-strudel",
-    "name": "Live-Coding Music (Strudel / Sonic Pi)",
+    "name": "Live-Coding Music",
     "tagline": "Compose beats and ambient tracks using short lines of code",
     "domain": "Music & Performance",
     "subdomain": "Music",
@@ -14075,7 +14075,7 @@
   },
   {
     "id": "synth-sound-design",
-    "name": "Synthesizer & Sound Design (Browser / VCV Rack)",
+    "name": "Synth Sound Design",
     "tagline": "Wire virtual synths, filters, and effects from scratch",
     "domain": "Music & Performance",
     "subdomain": "Music",
@@ -14546,7 +14546,7 @@
   },
   {
     "id": "pixel-art",
-    "name": "Constrained Pixel Art (8x8 / 16x16)",
+    "name": "Pixel Art",
     "tagline": "Design crisp game icons on tiny grids with 4 colours",
     "domain": "Art, Photo & Writing",
     "subdomain": "Art & Design",
@@ -14785,7 +14785,7 @@
   },
   {
     "id": "drawabox-perspective",
-    "name": "Technical Perspective Drawing (Drawabox)",
+    "name": "Perspective Drawing",
     "tagline": "Learn structured 3D box construction—zero 'talent' needed",
     "domain": "Art, Photo & Writing",
     "subdomain": "Art & Design",
@@ -17041,7 +17041,7 @@
   },
   {
     "id": "coffee-pour-over",
-    "name": "Precision Filter Coffee (V60 / AeroPress)",
+    "name": "Filter Coffee",
     "tagline": "Brew cleaner filter coffee with grind and ratio checks",
     "domain": "Food & Drink",
     "subdomain": "Drinks & Tasting",
@@ -17277,7 +17277,7 @@
       "science",
       "practical"
     ],
-    "summary": "Heat milk to 82°C, cool to 43°C, stir in two spoons of live store yogurt, hold steadily warm (38–43°C) for 4–8 hours until set, then chill and strain through a clean cloth for ultra-thick, high-protein Greek yogurt at half the cost.",
+    "summary": "Heat milk to 82°C, cool it to 43°C and stir in two spoons of live shop yogurt. Keep it warm (38–43°C) for 4–8 hours until it sets. Chill it, then strain it through a clean cloth for thick, high-protein Greek yogurt at half the cost.",
     "firstTenMinutes": [
       "Heat 1L milk gently to 82°C in a clean pot, then let it cool down to warm bath temperature (~43°C).",
       "Whisk in 2 tablespoons of plain live-culture yogurt and keep it steadily warm (38–43°C) in a well-insulated spot for 4–8 hours until set (discard if it cools tepid without setting or smells off).",
@@ -17357,7 +17357,7 @@
   },
   {
     "id": "personal-knowledge-vault",
-    "name": "Local-First Knowledge Vaults (PKM)",
+    "name": "Personal Note Systems",
     "tagline": "Build a linked Markdown library of ideas and notes",
     "domain": "Home, Garden & Pets",
     "subdomain": "Home & Life Skills",
@@ -17604,7 +17604,7 @@
       "practical",
       "hands-on"
     ],
-    "summary": "Learn to tell when a stainless-steel pan is hot enough by how water drops skate across it, and how heating thin coats of oil gives cast iron a natural non-stick surface, so food releases cleanly without fragile coatings.",
+    "summary": "Learn how water drops skate across a stainless-steel pan when it is hot enough. Learn how thin coats of heated oil give cast iron a natural non-stick surface, so food comes away cleanly.",
     "firstTenMinutes": [
       "Heat a dry stainless pan over medium until a drop of water skates around in a ball instead of just sizzling away.",
       "Turn the heat down a little, add a thin film of oil and fry an egg, or a thin piece of chicken until cooked right through (no pink), leaving it alone until it lifts easily.",
@@ -18319,7 +18319,7 @@
   },
   {
     "id": "css-battle",
-    "name": "CSSBattle (Visual Code Golf)",
+    "name": "CSS Art Puzzles",
     "tagline": "Replicate geometric targets using tiny CSS snippets",
     "domain": "Logic, Math & Computing",
     "icon": "layout-grid",
@@ -18434,7 +18434,7 @@
   },
   {
     "id": "math-proofs-lean",
-    "name": "Interactive Theorem Proving (Natural Number Game)",
+    "name": "Computer Maths Proofs",
     "tagline": "Prove maths theorems as video-game levels in Lean",
     "domain": "Logic, Math & Computing",
     "icon": "book-open",
@@ -18684,7 +18684,7 @@
       "math",
       "competitive"
     ],
-    "summary": "Assemble four sets and a pair while reading opponents' discards to avoid throwing a tile an opponent needs to win—playable free on Mahjong Soul (English UI and built-in tutorial) or Tenhou (Japanese-only UI with no built-in tutorial).",
+    "summary": "Build four sets and a pair, while watching what your opponents throw away so you don't hand them the winning tile. Play free on Mahjong Soul (English, with a tutorial) or Tenhou (Japanese only, no tutorial).",
     "firstTenMinutes": [
       "Complete the 10-minute interactive tutorial on Mahjong Soul (browser).",
       "Memorize just two basic winning hands first: Tanyao (all simples 2–8) and Yakuhai (dragon triplet).",
@@ -19143,7 +19143,7 @@
   },
   {
     "id": "chess-variants",
-    "name": "Wild Chess Variants (Fog of War, Antichess, 960)",
+    "name": "Chess Variants",
     "tagline": "Play wild chess variants with fresh board rules",
     "domain": "Puzzles & Games",
     "subdomain": "Board, Card & Tile",
@@ -20328,7 +20328,7 @@
       "observation",
       "nature"
     ],
-    "summary": "Watch for sunbeams fanning through cloud, the pink 'Belt of Venus' at twilight, bright 'sun dogs' beside the sun, and how far the sunset point moves through the year, from a favourite local hill or viewpoint.",
+    "summary": "Pick a local hill or viewpoint and watch the sky. Look for sunbeams through cloud, the pink band at twilight and bright 'sun dogs' beside the sun. Notice how far the sunset point moves through the year.",
     "firstTenMinutes": [
       "Check exact sunset time and step outside 15 minutes before.",
       "Look OPPOSITE the setting sun to spot the pinkish 'Belt of Venus' over Earth's dark blue shadow.",
@@ -20520,7 +20520,7 @@
   },
   {
     "id": "trivia-quizbowl",
-    "name": "Structured Trivia & Quizbowl (Protobowl)",
+    "name": "Quizbowl Trivia",
     "tagline": "Buzz in fast on layered general-knowledge clues",
     "domain": "History, Language & Collecting",
     "subdomain": "Learning & Trivia",
@@ -20737,7 +20737,7 @@
   },
   {
     "id": "archive-internet-archaeology",
-    "name": "Digital Archaeology (Wayback & Old Web)",
+    "name": "Old Web Exploring",
     "tagline": "Explore 1990s web rings, vintage magazines, and public archives",
     "domain": "History, Language & Collecting",
     "subdomain": "History & Heritage",
@@ -20838,7 +20838,7 @@
   },
   {
     "id": "economics-game-theory-sims",
-    "name": "Interactive Systems Explainers (Nicky Case)",
+    "name": "Playable Explanations",
     "tagline": "Play interactive online simulations of trust and crowds",
     "domain": "Science",
     "subdomain": "Experiments & Tech",
@@ -21046,7 +21046,7 @@
   },
   {
     "id": "crochet-amigurumi",
-    "name": "Functional Crochet (Beanies & Pouches)",
+    "name": "Practical Crochet",
     "tagline": "Hook simple yarn loops while you listen to podcasts",
     "domain": "Making, Fixing & Craft",
     "subdomain": "Textiles & Fibre",
@@ -25619,7 +25619,7 @@
       "language",
       "puzzles"
     ],
-    "summary": "From classic tile battles (Scrabble, Boggle, Bananagrams) to crisp team association games (Codenames, Just One, Taboo) and daily phone puzzles, word games pack quick bursts of lateral thinking and hilarious near-misses into 5 to 30 minutes with zero prep.",
+    "summary": "Play tile games (Scrabble, Boggle, Bananagrams), team games (Codenames, Just One, Taboo) or a daily phone puzzle. Most take 5 to 30 minutes, need no preparation and end in funny near-misses.",
     "firstTenMinutes": [
       "Open a free web word game (like a daily anagram/grid or Codenames Online with friends).",
       "Practice spotting common 2-letter connectors and high-value endings (-ING, -ER, -ED, -S).",
@@ -25955,7 +25955,7 @@
       "photography",
       "science"
     ],
-    "summary": "Go beyond smartphone snaps by shooting dozens of manual RAW frames on a DSLR or mirrorless camera, then stacking them in free software like Siril or DeepSkyStacker to pull faint Milky Way dust lanes and deep-sky targets out of noise.",
+    "summary": "Go beyond phone snaps by taking dozens of RAW photos with a DSLR or mirrorless camera. Free software like Siril or DeepSkyStacker combines them, bringing out the Milky Way and faint objects in deep space.",
     "firstTenMinutes": [
       "In daylight, put your camera on the tripod and find manual mode (M), RAW image format and manual focus in its menus.",
       "Set your camera to manual focus on a bright star, wide aperture, and use the 500 rule to pick a sharp shutter speed.",
@@ -26062,7 +26062,7 @@
       "weather",
       "observation"
     ],
-    "summary": "Check free live readings of the solar wind and aurora strength forecasts to see a storm coming, then head toward the poleward dark horizon (north in the Northern Hemisphere, south in the Southern Hemisphere) when activity flares up. Even faint displays pop vividly on a 3–8 second phone exposure.",
+    "summary": "Check free live solar wind readings and aurora forecasts to see a display coming. When activity rises, find a dark view towards the pole (north in the Northern Hemisphere, south in the Southern). Even faint displays show up on a 3–8 second phone photo.",
     "firstTenMinutes": [
       "Open NOAA's Space Weather Prediction Center or SpaceWeatherLive to check current Kp index and the 3-day aurora forecast.",
       "Learn what a negative Bz value means (southward magnetic field lets solar wind hit Earth's magnetic field and trigger auroras).",
@@ -26397,7 +26397,7 @@
       "craft",
       "patience"
     ],
-    "summary": "Dissolve safe household salts like potassium alum, sugar, or Epsom salt into hot water, filter out specks, and suspend a tiny seed crystal so geometry slowly builds sharp octahedral or prism faces over days to weeks.",
+    "summary": "Dissolve a safe household salt (potassium alum, sugar or Epsom salt) in hot water and filter out any specks. Hang a tiny seed crystal in it, and sharp flat faces build up over days to weeks.",
     "firstTenMinutes": [
       "Pick potassium alum (clear octahedrons) or Epsom salt (needle clusters) as your first beginner compound.",
       "Read the safety sheet for your salt and dedicate one clean glass jar strictly to crystal growing (never food).",
@@ -27296,7 +27296,7 @@
       "history",
       "design"
     ],
-    "summary": "Learn the compact Norman-French grammar of blazonry so a single sentence uniquely specifies a coat of arms, apply the rule of tincture for high contrast, and spot civic or historic shields hiding on town halls and bridges.",
+    "summary": "Learn the short, Norman-French wording (blazon) that describes a coat of arms in one sentence. Use the colour rules that keep designs easy to read, and spot old shields on town halls and bridges.",
     "firstTenMinutes": [
       "Memorise the two metals (Or = gold/yellow, Argent = silver/white) and five core colours (Gules, Azure, Sable, Vert, Purpure).",
       "Learn the rule of tincture: never put metal on metal or colour on colour.",
@@ -27409,7 +27409,7 @@
       "weather",
       "science"
     ],
-    "summary": "Start completely free as a ground tracker: watch live weather balloons (radiosondes) and amateur near-space balloons on SondeHub, run burst-and-drift predictions from wind models, and listen to radio tracking beacons (APRS) before ever joining a local club launch.",
+    "summary": "Start free as a ground tracker. Watch live weather balloons and amateur balloons on SondeHub, predict where they will burst and land, and listen for their radio signals. Later you can join a club launch.",
     "firstTenMinutes": [
       "Open SondeHub Live and watch real weather balloons climbing above 25 km in real time.",
       "Click any live balloon to check its altitude, climb rate, temperature, and predicted landing zone.",
@@ -27997,7 +27997,7 @@
       "geology",
       "science"
     ],
-    "summary": "Learn to tell real melted-crust space rocks from everyday industrial slag ('meteorwrongs'), or start right at home by sweeping a strong magnet through dried grit from the bottom of a downpipe (never climb onto a roof for it) to recover tiny micrometeorites (typically 0.2–0.4 mm) for inspection under a microscope.",
+    "summary": "Learn to tell real space rocks from factory slag that only looks like them. Or start at home: run a strong magnet through dried grit from the bottom of a downpipe (never climb onto a roof for it). You may find tiny micrometeorites (usually 0.2–0.4 mm) to look at under a microscope.",
     "firstTenMinutes": [
       "Read the quick 'meteorwrong' checklist (vesicles/bubbles usually mean volcanic rock or industrial slag, not meteorite).",
       "Wearing gloves, collect grit from where a gutter downpipe drains (never climb onto a roof), let it dry, then sweep a magnet in a plastic bag through it over a white tray.",
@@ -28675,7 +28675,7 @@
       "electronics",
       "science"
     ],
-    "summary": "Use a low-cost software-defined radio (SDR) receiver and a simple wire dipole or small dish antenna to detect invisible sky signals—from meteor-scatter pings bouncing off charged meteor trails to the 1420 MHz hydrogen line sweeping across the Milky Way.",
+    "summary": "Use a cheap software-defined radio (SDR) with a wire or small dish antenna to pick up signals from the sky. You can hear radio echoes off meteor trails, or detect hydrogen in the Milky Way at 1420 MHz.",
     "firstTenMinutes": [
       "Listen to recordings of Jupiter and Sun radio bursts on NASA's Radio JOVE website.",
       "Pick a first project: meteor pings (easiest) or the Milky Way's hydrogen signal.",
@@ -29244,7 +29244,7 @@
       "craft",
       "space"
     ],
-    "summary": "Use your exact latitude and one simple trigonometry formula to cut a paper, cardboard, or wooden horizontal sundial aligned to true north—then compare its shadow against your wristwatch to see how sun time differs from clock time (the Equation of Time).",
+    "summary": "Use your latitude and one simple formula to make a flat sundial from paper, cardboard or wood, and point it at true north. Compare its shadow with your watch to see how sun time differs from clock time.",
     "firstTenMinutes": [
       "Look up your exact latitude—that number is the tilt angle for your horizontal sundial's shadow pointer (gnomon).",
       "Cut a right-triangle pointer (gnomon) out of scrap cardboard matched to your latitude angle and tape it vertically on a flat board.",
@@ -33447,7 +33447,7 @@
       "seasonal",
       "cooking"
     ],
-    "summary": "Turn grocery runs into a weekly outdoor treasure hunt—walking stalls early, spotting peak-season varieties you never see in supermarkets, talking to growers about how to cook unfamiliar veg, and building dinner backwards from what looked freshest.",
+    "summary": "Make grocery shopping a weekly outing. Walk the stalls early, spot seasonal food you never see in supermarkets, ask growers how to cook it, and plan dinner around whatever looks freshest.",
     "firstTenMinutes": [
       "Look up 2 local weekend or midweek farmers markets and check opening hours.",
       "Do a full silent scout lap before buying anything so you compare quality and peak stalls.",
@@ -33566,7 +33566,7 @@
       "chemistry",
       "safety"
     ],
-    "summary": "Start with lacto-fermentation (vegetables, 2% salt by weight, and a jar) for tangy quick pickles, sauerkraut and kimchi, then build out the home larder with salted preserved lemons, spiced chutneys, vinegar shrubs, and water-bath pickled beets, turning seasonal gluts into bright jars that last months. SAFETY: Fermenting jars build up gas and can burst, so loosen lids daily, keep vegetables under the brine and throw out anything with fuzzy mould.",
+    "summary": "Start with vegetables, salt (2% by weight) and a jar to make pickles, sauerkraut and kimchi. Later try preserved lemons, chutneys, vinegar syrups and pickled beetroot, so a glut of produce lasts for months. SAFETY: Fermenting jars build up gas and can burst, so loosen lids daily, keep vegetables under the brine and throw out anything with fuzzy mould.",
     "firstTenMinutes": [
       "Inventory 3 clean glass jars with tight lids and inspect your fridge for produce nearing its peak.",
       "Salt 1kg quartered lemons with ~100g salt in a jar and press them down until their own juice covers them (add lemon juice if it doesn't) for easy Moroccan preserved lemons.",
@@ -33665,7 +33665,7 @@
       "cooking",
       "hosting"
     ],
-    "summary": "Forget rigid 'fish = white' rules and run real mouthfeel experiments instead—tasting how salty cheese softens tannin, how acid cuts rich cream, and how sweet or spicy food can make a very dry wine taste harsh. A few deliberate bite-and-sip tests teach more than memorizing charts.",
+    "summary": "Forget strict 'fish means white wine' rules and taste for yourself. Notice how salty cheese softens a harsh red, how acid cuts rich cream, and how sweet or spicy food can make a dry wine taste sharp. A few bites and sips teach more than memorising charts.",
     "firstTenMinutes": [
       "Set a lemon wedge, a pinch of salt, a slice of cheddar, and a square of sweet chocolate on one plate.",
       "Sip a crisp dry white wine after each bite and notice how acidity and fruit jump or flatten.",
@@ -36672,7 +36672,7 @@
       "social",
       "community"
     ],
-    "summary": "Go one step beyond casual dinner parties by running a recurring monthly themed table—a regional cuisine night, a 3-course seasonal menu, or a 'bring a friend-of-a-friend' rule that builds a tiny warm community around food and conversation.",
+    "summary": "Run a themed dinner every month: food from one region, a 3-course seasonal menu, or a 'bring someone new' rule. It builds a small, friendly group around food and talk.",
     "firstTenMinutes": [
       "Pick a crisp theme for Edition #1 (e.g., 'One-Region Italian', 'Late-Summer Tomatoes', or 'Dumplings & Tea').",
       "Set a firm seat count (6–8 seats feels lively without overwhelming your kitchen), ask each guest to bring 1 plus-one or bottle, and collect any food allergies or dietary restrictions upfront.",
@@ -40142,7 +40142,7 @@
       "audio",
       "music"
     ],
-    "summary": "Treat listening as a skill by setting speaker angles and room placement, using headphone amps (devices that power headphones) and lossless (full-quality) music files—comparing different versions (masterings) and reference tracks instead of treating music as background noise.",
+    "summary": "Treat listening as a skill. Try different speaker positions, a headphone amp (which powers headphones) and full-quality (lossless) music files. Compare versions of the same album instead of using music as background noise.",
     "firstTenMinutes": [
       "With speakers, set them and your seat in an equal-sided triangle with the tweeters at ear height; with headphones, check left and right are on the correct ears.",
       "Pick three well-recorded reference tracks you know intimately (acoustic vocal, upright bass, crisp drums).",
@@ -42473,7 +42473,7 @@
       "theatre",
       "performance"
     ],
-    "summary": "Make theatre a regular habit by going to fringe venues, matinees, and day-of rush tickets (cheap last-minute seats)—watching how lighting, blocking (where actors move), and sound design change a script, and keeping brief post-show notes comparing productions.",
+    "summary": "Make theatre a habit with small venues, afternoon shows and cheap last-minute tickets. Notice how lighting, movement and sound change a script, and jot a few notes after each show.",
     "firstTenMinutes": [
       "List two independent, repertory, or university fringe theatres near you alongside any major venue.",
       "Sign up for day-of rush, lottery, or under-30/preview ticket alerts to keep prices low.",
@@ -47050,7 +47050,7 @@
       "mindful",
       "craft"
     ],
-    "summary": "Mend cracked bowls and mugs by joining the shards cleanly and highlighting the seam in gold powder—start with modern epoxy/mica kits (decorative only) before traditional urushi tree-sap lacquer (note: raw urushi causes severe poison-ivy-like rashes and requires gloves/ventilation).",
+    "summary": "Mend cracked bowls and mugs and pick out the join in gold powder. Start with a modern epoxy kit (for decoration only) before trying traditional urushi tree lacquer (note: raw urushi causes severe rashes like poison ivy and needs gloves and fresh air).",
     "firstTenMinutes": [
       "Pick a cheap thrift ceramic bowl, wrap it in a towel, and tap gently with a mallet to create 2–4 clean pieces. Handle them carefully: broken edges are razor sharp.",
       "Dry-fit the shards first and use masking tape across the back to confirm exact alignment.",
@@ -48726,7 +48726,7 @@
       "visual",
       "craft"
     ],
-    "summary": "Drop floating inks or acrylics onto a shallow tray of water (plain for Japanese Suminagashi, thickened with carrageenan for Turkish Ebru), drag combs through into feathery waves, and lay prepared paper gently across the surface for instant one-of-a-kind prints.",
+    "summary": "Drop ink or acrylic paint onto a shallow tray of water, comb it into swirls, and lay paper gently on top to print the pattern. Plain water gives Japanese marbling; thickened water (with carrageenan) gives Turkish marbling.",
     "firstTenMinutes": [
       "Try zero-prep Suminagashi first using plain water in a shallow baking tray and cheap sumi/marbling inks.",
       "Touch the surface alternately with ink and a soapy brush tip to form delicate concentric rings.",
@@ -48848,7 +48848,7 @@
       "traditional",
       "craft"
     ],
-    "summary": "Blend torn scrap paper into watery pulp, dip a mesh frame (a mould and deckle) in to catch an even layer, flip it onto damp felt (called couching), and press it dry to make textured stationery with soft, uneven edges.",
+    "summary": "Blend torn scrap paper into a watery pulp. Dip a mesh frame into it to catch an even layer, flip that onto damp felt, and press it dry. You get textured writing paper with soft, uneven edges.",
     "firstTenMinutes": [
       "Tear junk mail, egg cartons, or used printer paper into postage-stamp scraps and soak in warm water (skip till receipts, which are chemically coated).",
       "Blitz scraps with plenty of water in a charity-shop blender (never reuse for food) until smooth pulp.",
@@ -51409,7 +51409,7 @@
       "decor",
       "craft"
     ],
-    "summary": "Unlike functional paracord knotting, textile weaving stretches tight lengthwise threads (warp) across a wooden frame or table loom and passes colourful yarn, wool roving, or fabric strips back and forth to make wall tapestries, coasters, and scarves.",
+    "summary": "Stretch threads across a wooden frame or small loom, then pass yarn, wool or fabric strips over and under them. Make wall hangings, coasters and scarves.",
     "firstTenMinutes": [
       "Cut simple notches along top and bottom edges of a sturdy cardboard box—or clamp a small wooden frame loom.",
       "Wind smooth non-stretchy cotton warp string vertically back and forth with snug, even tension.",
@@ -57387,7 +57387,7 @@
       "electronics",
       "open-source"
     ],
-    "summary": "Unlike bare-metal microcontrollers (Pico/Arduino) or rack-style homelab servers, Raspberry Pi projects combine a pocket Linux computer with GPIO pins, HDMI displays, and camera modules—perfect for e-ink weather frames, retro arcade cabinets, bird-cam detectors, and time-lapse rigs.",
+    "summary": "A Raspberry Pi is a pocket-sized Linux computer that connects to screens, cameras and sensors. Use it to build a weather display, a retro games cabinet, a bird camera or a time-lapse rig.",
     "firstTenMinutes": [
       "Flash Raspberry Pi OS onto a spare microSD card using the official Raspberry Pi Imager (pre-set Wi-Fi and SSH!).",
       "List one physical desk object you'd enjoy augmenting: an e-ink calendar, kitchen timer, or ADS-B plane radar.",
@@ -57735,7 +57735,7 @@
       "precision",
       "safety"
     ],
-    "summary": "Fly micro or collective-pitch radio-controlled helicopters (blades that change angle to climb and descend)—widely considered the most demanding and rewarding RC stick skill—progressing from hovering with the tail towards you to smooth forward circuits and inverted flight. SAFETY: spinning rotor blades can cause serious cuts; start in a simulator, use a throttle-hold switch religiously, maintain wide clearance, and follow LiPo battery safety.",
+    "summary": "Fly small radio-controlled helicopters, often seen as the hardest and most rewarding kind of RC flying. Start by hovering with the tail towards you, then work up to smooth circuits and upside-down flight. SAFETY: spinning rotor blades can cause serious cuts; start in a simulator, use a throttle-hold switch religiously, maintain wide clearance, and follow LiPo battery safety.",
     "firstTenMinutes": [
       "Download a free or budget RC heli simulator and practice keeping the tail pointed toward you during a steady hover.",
       "Learn where the 'throttle hold' safety switch lives—hit it immediately during any bobble or crash.",
@@ -58650,7 +58650,7 @@
       "miniatures",
       "competitive"
     ],
-    "summary": "Forget holding the trigger flat out—real 1/32 or 1/24 slot car racing is all about braking cleanly into hairpins, reading tyre grip, tuning braided wire pickups, and matching consistent lap times against friends or club tracks.",
+    "summary": "Holding the trigger flat out won't win. Good slot car racing means braking cleanly into tight bends, judging tyre grip, tuning the pickups under the car and keeping lap times steady against friends or a club.",
     "firstTenMinutes": [
       "Click the track pieces into an oval or figure-8 on a flat floor and plug in the controllers.",
       "Set each car in its slot and check the metal braids under the guide touch the rails.",
@@ -59177,7 +59177,7 @@
       "electronics",
       "audio"
     ],
-    "summary": "Unlike software-only synth sound design, Synth DIY puts a soldering iron in your hands to build real analogue sound-makers (oscillators), filters, slow modulators (LFOs), and passive mixers—from €10 solderless breadboard Atari Punk Consoles up to custom Eurorack modules. SAFETY: Solder with ventilation/fume extraction and ALWAYS verify ±12 V Eurorack power-rail polarity before flipping power on.",
+    "summary": "Solder your own analogue sound-makers, filters and mixers. Start with a €10 solderless circuit on a breadboard and work up to modular synth units. SAFETY: Solder with ventilation/fume extraction and ALWAYS verify ±12 V Eurorack power-rail polarity before flipping power on.",
     "firstTenMinutes": [
       "Browse classic beginner breadboard noise-makers (like the 555-timer Atari Punk Console or simple NAND drone).",
       "Watch one short Moritz Klein or Look Mum No Computer build overview to see how analogue sound circuits (VCOs) feel approachable.",
@@ -60440,7 +60440,7 @@
       "terrarium",
       "observation"
     ],
-    "summary": "Catch a newly mated local queen after a summer mating flight (or buy a native starter colony), start her in a test tube, then move the colony into an ant nest with a small foraging area. Keep only local native species and never release non-native colonies into the wild.",
+    "summary": "Catch a mated local queen after a summer mating flight, or buy a native starter colony. Start her in a test tube, then move the colony to an ant nest with a small feeding area. Keep only local native species and never release others into the wild.",
     "firstTenMinutes": [
       "Read a beginner care guide for common local species like Lasius niger (black garden ant) or Tetramorium.",
       "Learn how a test tube with water behind a cotton plug gives a new queen moisture for months.",
@@ -60760,7 +60760,7 @@
       "audio",
       "citizen-science"
     ],
-    "summary": "Head out near rivers, hedgerows, or park ponds just after sunset to spot hunting bats and join free local bat-group walks using bat detectors (heterodyne detectors) that turn calls too high for us to hear into sounds we can hear. Ethics: never shine bright lights directly at roost entrances or disturb sleeping colonies.",
+    "summary": "Head to a river, hedgerow or park pond just after sunset to watch bats hunting. A bat detector turns their calls, too high for us to hear, into sounds you can hear, and local bat groups run free walks. Never shine bright lights at roosts or disturb sleeping colonies.",
     "firstTenMinutes": [
       "Check tonight's sunset time and find a local park lake, canal towpath, or mature tree line.",
       "Search for a free local bat group or Bat Conservation Trust walk near you — leaders lend detectors.",
@@ -63568,7 +63568,7 @@
       "birds",
       "sustainability"
     ],
-    "summary": "The ancient art of partnering with a trained raptor (like a Harris's hawk or red-tailed hawk) to fly free in open country. Legal & welfare note: falconry rules vary by country (for example, the US mandates exams, mews inspections, and a 2-year apprenticeship, while the UK does not require a falconry license for common captive-bred species like Harris's hawks) — check your national laws, follow welfare codes, and seek experienced mentorship before ever keeping a bird.",
+    "summary": "Train a bird of prey, such as a Harris's hawk or red-tailed hawk, to fly free and return to you. Legal & welfare note: rules differ by country (the US requires exams, inspected housing and a 2-year apprenticeship; the UK needs no licence for common captive-bred birds like Harris's hawks). Check your national laws and find an experienced mentor before ever keeping a bird.",
     "firstTenMinutes": [
       "Look up your country/state's official falconry association rules, exam syllabus, and sponsorship process.",
       "Book a half-day taster session at a reputable, welfare-accredited falconry center.",
@@ -65327,7 +65327,7 @@
       "pets",
       "animals"
     ],
-    "summary": "Care for expressive, chatty guinea pigs ('cavies') — who are strictly social herd animals and must live in bonded pairs or groups with wide flat floor space (C&C grid cages), unlimited timothy hay, and daily fresh vitamin-C veggies. Check exotic-vet availability before adopting.",
+    "summary": "Care for chatty, expressive guinea pigs. They are herd animals and must live in bonded pairs or groups, with wide flat floor space, unlimited hay and fresh vegetables rich in vitamin C every day. Check that a vet nearby treats them before you get any.",
     "firstTenMinutes": [
       "Check minimum floor sizes: two guinea pigs need at least ~0.9–1.0 m² (tiny pet-store cages are far too small).",
       "Learn their big three daily essentials: unlimited grass hay, fresh bell pepper/greens (vitamin C), and clean water.",
@@ -65769,7 +65769,7 @@
       "decor",
       "mindful"
     ],
-    "summary": "Bring living greenery into any flat or room by matching forgiving plants to real window light — pothos and snake plants for lower corners, monstera and jade for bright windows — and watering only when soil actually dries. Pet note: check toxicity (e.g., lilies and some aroids are toxic to cats and dogs).",
+    "summary": "Match easy plants to the light your windows really get: pothos and snake plants for darker corners, monstera and jade for bright ones. Water only when the soil has dried. Pet note: some plants, such as lilies, are toxic to cats and dogs.",
     "firstTenMinutes": [
       "Check which direction your windows face (south = bright all day; east/west = gentle; north = indirect).",
       "Pick one unkillable starter: golden pothos, ZZ plant, spider plant, or snake plant (check pet-safety if needed).",
@@ -67519,7 +67519,7 @@
       "mindful",
       "nature"
     ],
-    "summary": "Far more scientific than pretty art: combine quick leaf/feather diagrams, weather notes, counts, and John Muir Laws' three prompts ('I notice… I wonder… It reminds me of…') to slow down and truly see your local patch change week by week.",
+    "summary": "This is about noticing more than making art. Draw leaves and feathers, note the weather and count what you see. Three prompts help: 'I notice… I wonder… It reminds me of…'. Over weeks you see your local patch change.",
     "firstTenMinutes": [
       "Pick one natural object nearby (a leaf, pinecone, feather, or snail shell) and date the top of a blank page.",
       "Write 'I notice…' (5 concrete facts), 'I wonder…' (3 genuine questions), and 'It reminds me of…' (1 analogy).",
@@ -67985,7 +67985,7 @@
       "sustainability",
       "gardening"
     ],
-    "summary": "Design a garden that works like nature does: layers of fruit trees, berry bushes, herbs and mulch, the beds you visit most nearest the door, and rainwater saved, so nature does the heavy lifting instead of constant digging and spraying.",
+    "summary": "Design a garden that works like nature does, with layers of fruit trees, berry bushes, herbs and mulch. Put the beds you visit most nearest the door and save rainwater, so there is far less digging and spraying.",
     "firstTenMinutes": [
       "Learn the 5-zone rule: Zone 1 (herbs/greens) right outside your kitchen door; Zone 5 left completely wild.",
       "Observe one sunny yard/balcony for sun arc, wind direction, wet puddles, and foot-traffic shortcuts.",
@@ -68100,7 +68100,7 @@
       "birds",
       "community"
     ],
-    "summary": "Explore one of the world's oldest endurance sports by connecting with a local racing-pigeon club — watching the birds being loaded into baskets before a race, learning how they find their way home across hundreds of kilometres using the Earth's magnetic field and the sun, and learning how pigeon lofts are looked after before ever building your own.",
+    "summary": "Join a local racing-pigeon club for one of the oldest endurance sports. Watch birds loaded into baskets before a race, learn how they find home from hundreds of kilometres away, and see how lofts are cared for before building your own.",
     "firstTenMinutes": [
       "Search for a regional homing-pigeon club or federation — experienced pigeon keepers welcome curious visitors.",
       "Watch a 3-minute overview explaining how electronic timing rings measure average speed fairly.",
@@ -68438,7 +68438,7 @@
       "nature",
       "safety"
     ],
-    "summary": "Build even a tiny sunken tub mini-pond or lined garden pond with oxygenating plants (they add oxygen to the water), plants for the pond edge, and water lilies — drawing dragonflies, frogs, and bathing birds almost overnight. Safety: always include a gentle pebble ramp so hedgehogs and frogs can climb out, use child-safe fencing/grids near toddlers, and keep wild ponds fish-free if you want amphibians to thrive.",
+    "summary": "Even a sunken tub can be a pond. Add plants that put oxygen in the water, plants around the edge and a water lily, and dragonflies, frogs and bathing birds soon arrive. Safety: always include a gentle pebble ramp so hedgehogs and frogs can climb out, use child-safe fencing/grids near toddlers, and keep wild ponds fish-free if you want amphibians to thrive.",
     "firstTenMinutes": [
       "Pick a flat sunny/semi-shaded spot away from overhanging autumn-leaf trees (falling leaves foul water).",
       "Decide your size: even a €20 sunken half-barrel mini-pond creates instant dragonfly habitat!",
@@ -70152,7 +70152,7 @@
       "community",
       "teamwork"
     ],
-    "summary": "Give back directly to the trails you hike or ride by joining organized trail crews clearing fallen trees, digging water-bars (small channels that drain water off the path) to stop muddy erosion, trimming back plants that block the view ahead, and repairing boardwalks. Safety: stick to crew briefings, wear sturdy boots, gloves, eye protection, and hardhats if supplied — leave chainsaw work strictly to certified crew leaders.",
+    "summary": "Give back to the trails you walk or ride by joining a trail crew. Clear fallen trees, dig small channels to drain water off the path, trim plants and repair boardwalks. Safety: stick to crew briefings, wear sturdy boots, gloves, eye protection, and hardhats if supplied — leave chainsaw work strictly to certified crew leaders.",
     "firstTenMinutes": [
       "Search for your local trail club, MTB alliance, ramblers' path team, or park service volunteer calendar.",
       "Pick one beginner 'trail day' — tools, training, and often post-work coffee/snacks are supplied free.",
@@ -70500,7 +70500,7 @@
       "gardening",
       "seasonal"
     ],
-    "summary": "Dedicate a sunny raised bed, patio container row, or allotment strip strictly to high-reward edible crops — radishes, cut-and-come-again salads, runner beans, courgettes, and sweet cherry tomatoes that taste wildly better picked warm from the vine.",
+    "summary": "Use a sunny bed, some patio pots or part of an allotment to grow food worth the effort: radishes, salad leaves you can cut again, runner beans, courgettes and cherry tomatoes. They taste far better picked fresh.",
     "firstTenMinutes": [
       "Count the sunlight hours on your best spot: leafy greens need 4h, fruiting crops (tomatoes/peppers) need 6–8h+.",
       "Pick just 4 foolproof high-yield starters: radishes, loose-leaf lettuce, bush beans, and 1 cherry tomato plant.",
@@ -71063,7 +71063,7 @@
       "insects",
       "sustainability"
     ],
-    "summary": "Turn even a modest patio or back garden into a small wildlife haven by planting native nectar flowers, leaving a messy log pile for beetles and hedgehogs, adding a tiny water dish, stopping pesticides, and linking garden fences with hedgehog highways.",
+    "summary": "Turn a small patio or back garden into a home for wildlife. Plant native flowers, leave a log pile for beetles and hedgehogs, add a water dish, stop using pesticides and leave hedgehog-sized gaps in fences.",
     "firstTenMinutes": [
       "Walk your outdoor space and pick ONE corner you'll stop over-tidying (leaves, twigs, and wild stems = winter homes!).",
       "Check if a small 13×13cm gap at the base of your fence would let hedgehogs/wildlife roam safely between gardens.",
@@ -71186,7 +71186,7 @@
       "patience",
       "observation"
     ],
-    "summary": "Head out at quiet dawn and dusk hours to sit with the wind blowing from the animals toward you near woodland edges, riverbanks, or moorlands — watching wild deer, foxes, otters, seals, or beavers behave completely naturally. Ethics & safety: always stay quiet and keep a respectful distance (if an animal stares, freezes, or alters course, you're too close!), never feed wild mammals, and keep dogs firmly on leads.",
+    "summary": "Go out at dawn or dusk and sit quietly near a wood, river or moor, with the wind blowing from the animals towards you. Watch deer, foxes, otters, seals or beavers behaving naturally. Ethics & safety: always stay quiet and keep a respectful distance (if an animal stares, freezes, or alters course, you're too close!), never feed wild mammals, and keep dogs firmly on leads.",
     "firstTenMinutes": [
       "Check tomorrow's sunrise time — the golden hour around dawn is ten times quieter and livelier than noon.",
       "Pick one natural corridor (river bend, meadow treeline, or park marsh) and notice the prevailing wind direction.",
@@ -71301,7 +71301,7 @@
       "gardening",
       "sustainability"
     ],
-    "summary": "Keep hungry red wiggler worms (Eisenia fetida) in stacked ventilated trays under a sink, balcony, or garage — odorlessly recycling coffee grounds, fruit peels, and damp shredded cardboard into ultra-rich vermicompost castings for houseplants and gardens. Wear gloves/wash hands afterward, avoid citrus/onions/meat in heavy doses, and never dump invasive worms in wild forests.",
+    "summary": "Keep red wiggler worms in stacked, ventilated trays under a sink, on a balcony or in a garage. They turn coffee grounds, fruit peel and damp shredded cardboard into rich compost without smell. Wear gloves or wash your hands afterwards, go easy on citrus, onions and meat, and never release the worms into wild woodland.",
     "firstTenMinutes": [
       "Pick a cool, shaded indoor spot (15–25°C) away from harsh summer heat or freezing frost.",
       "Learn the classic bedding recipe: damp shredded brown cardboard (wrung-out sponge dampness!) plus a pinch of crushed eggshell grit.",
@@ -73896,7 +73896,7 @@
       "tactile",
       "mixed-media"
     ],
-    "summary": "Roll thin acrylic paint onto a squishy reusable gel plate, press leaves, bubble wrap, or laser-printed magazine pages onto it, and burnish paper by hand to pull magical layered monoprints in seconds—zero press, zero carving, endlessly addictive.",
+    "summary": "Roll thin acrylic paint onto a soft, reusable gel plate. Press in leaves, bubble wrap or laser-printed magazine pages, then rub paper on top by hand to pull a layered print in seconds. No press or carving needed.",
     "firstTenMinutes": [
       "Squeeze two pea-sized drops of acrylic paint onto a gel plate and roll it flat with a soft rubber roller (a brayer) until smooth.",
       "Press a flat leaf or piece of lace into the wet paint, lay copy paper on top, rub gently with your palm, and peel.",
@@ -74556,7 +74556,7 @@
       "painting",
       "minimalism"
     ],
-    "summary": "Inspired by East Asian sumi-e and shan shui traditions, express entire mountain ranges, bamboo stalks, and cranes with one brush loaded in diluted black ink—embracing breath, empty white space, and decisive single strokes that cannot be erased.",
+    "summary": "Paint mountains, bamboo and birds with one brush and watered-down black ink, in the East Asian tradition. Leave empty space and make bold single strokes that cannot be erased.",
     "firstTenMinutes": [
       "Pour a capful of bottled sumi ink into a dish and prepare two adjacent puddles: medium grey wash and pure clear water.",
       "Dip a pointed soft brush into water, then touch only the tip into black ink to load a living gradient inside the bristles.",
@@ -75516,7 +75516,7 @@
       "video",
       "storytelling"
     ],
-    "summary": "Document a project, review a book, teach a neat trick, or film a cosy day-in-the-life using the phone in your pocket and free editors like DaVinci Resolve or CapCut—distinct from narrative cinema filmmaking or scripted long-form video essays.",
+    "summary": "Film a project, a book review, a neat trick or a day in your life using your phone and a free editor like DaVinci Resolve or CapCut. It is more casual than filmmaking or long video essays.",
     "firstTenMinutes": [
       "Choose one simple idea you could film inside your own home today (e.g., 'how I brew my morning coffee' or 'my desk reset').",
       "Film five steady 5-second clips (B-roll) plus one quick 15-second spoken intro facing a sunny window.",
@@ -77947,7 +77947,7 @@
       "drawing",
       "relaxing"
     ],
-    "summary": "Hunt smooth flat river pebbles (ethically, never from protected parks or fragile dunes), wash them clean, and paint tiny geometric mandalas, cosy cottages, bugs, or encouraging messages with acrylic paint pens—to line a windowsill or brighten a neighbour's walk.",
+    "summary": "Collect smooth pebbles (never from protected parks or fragile dunes), wash them, and paint patterns, little houses, bugs or kind messages with acrylic paint pens. Line a windowsill with them or leave one to brighten a neighbour's walk.",
     "firstTenMinutes": [
       "Wash and completely dry 3 smooth palm-sized garden stones in warm soapy water.",
       "Base-coat one stone flat matte white or dark charcoal so bright marker colours pop vividly.",
@@ -78149,7 +78149,7 @@
       "drawing",
       "illustration"
     ],
-    "summary": "Flip drawing upside down: start with a smooth white clay board (kaolin) coated in black India ink and gently scratch away pure white highlights with fine nibs and craft blades—creating crisp animal fur, feathers, and dramatic lighting. SAFETY: hold craft blades away from resting fingers; avoid dry-sweeping or blowing fine kaolin clay dust (wipe with a damp cloth instead, wear safety glasses, and use a particulate dust mask such as N95/FFP2 if generating dust).",
+    "summary": "This is drawing in reverse. Start with a board coated in black ink and scratch away white highlights with fine nibs and blades to make fur, feathers and dramatic light. SAFETY: hold craft blades away from resting fingers; avoid dry-sweeping or blowing fine kaolin clay dust (wipe with a damp cloth instead, wear safety glasses, and use a particulate dust mask such as N95/FFP2 if generating dust).",
     "firstTenMinutes": [
       "Tape a scrap black scratchboard sheet flat and test three tools gently: a sewing needle, flat #11 craft blade tip, and fine wire brush.",
       "Think in pure light: leave dark shadows completely untouched and scratch ONLY where sunlight hits.",
@@ -78481,7 +78481,7 @@
       "miniatures",
       "tactile"
     ],
-    "summary": "Learn real sculpture by building shapes up (air-dry or plasticine clay over a wire frame, or plaster) and by carving them away (plaster blocks, soft soap, foam), from small figures and reliefs on the kitchen table to forms that look good from every side (360 degrees). No kiln needed. SAFETY: wear eye protection and a P100 dust mask whenever sanding dry plaster or carving brittle materials.",
+    "summary": "Learn to build shapes up (air-dry clay or plasticine over a wire frame, or plaster) and to carve them away (plaster blocks, soap or foam). Start with small figures on the kitchen table and work towards pieces that look good from every side. No kiln needed. SAFETY: wear eye protection and a P100 dust mask whenever sanding dry plaster or carving brittle materials.",
     "firstTenMinutes": [
       "Mount a small wooden base block with a short twisted loop of aluminium wire (an armature).",
       "Pack crumpled aluminum foil tightly inside the core to lock balance and keep clay weight light.",
@@ -79127,7 +79127,7 @@
       "audio",
       "film"
     ],
-    "summary": "Distinct from pure synthesiser patch building, homemade sound effects (foley) and narrative sound design capture everyday kitchen noises—snapping celery, crinkling foil, rattling keys—and layer, pitch, and reverb them into footsteps, dragon wings, sci-fi doors, and cinematic atmospheres using free Audacity or Reaper.",
+    "summary": "Record everyday kitchen noises, such as snapping celery, crinkling foil or rattling keys. Layer them and change their pitch in free Audacity or Reaper to make footsteps, dragon wings or sci-fi doors.",
     "firstTenMinutes": [
       "Grab your phone voice recorder and capture 3 crisp household sounds up close: a heavy book slam, crinkling foil, and pouring fizzy water.",
       "Drop those clips into free Audacity or BandLab, pitch the book slam DOWN 12 semitones, and add subtle reverb.",
@@ -79571,7 +79571,7 @@
       "analog",
       "vintage"
     ],
-    "summary": "Load an iconic drop-in Kodak Super 8 cartridge (~3 minutes per roll at 18 fps!) into a vintage clockwork/motorized camera, shoot dreamy sun-drenched holiday reels or music videos, and send it to a lab for true organic celluloid flicker and warm grain.",
+    "summary": "Load a Kodak Super 8 cartridge (about 3 minutes of film at 18 frames a second) into an old camera and shoot holiday reels or music videos. A lab develops it, giving the warm grain and flicker of real film.",
     "firstTenMinutes": [
       "Put fresh batteries in the camera and, with no film inside, squeeze the trigger to check the motor runs smoothly.",
       "Plan three short shots (wide, medium, close-up): one cartridge lasts only about three minutes.",
@@ -89388,7 +89388,7 @@
       "folk",
       "water"
     ],
-    "summary": "Zero sheet music, zero perfectionism, just loud group singing: gather round a pub table or campfire to trade historic sailing work songs and sea songs (Wellerman, Leave Her Johnny, Bully in the Alley) with raw stomping call-and-response harmonies.",
+    "summary": "No sheet music and no need to be good, just loud group singing. Gather round a table or campfire and swap old sailors' work songs (Wellerman, Leave Her Johnny) with stomping call-and-response choruses.",
     "firstTenMinutes": [
       "Search '[your city/region] shanty night' or 'folk song session'—ports, inland pubs, and breweries host regular open sings.",
       "Listen once to 'Leave Her Johnny' or 'Randy Dandy-O' and sing along boldly on the repeating group chorus.",
@@ -90064,7 +90064,7 @@
       "writing",
       "performance"
     ],
-    "summary": "The pure laboratory of tight writing and fearless honesty: write premises daily, sculpt Setup → Punchline economy, take the stage for 3–5 minutes at local open mics, listen ruthlessly to silence and laughs, and refine until material kills.",
+    "summary": "Write jokes daily, then work on each setup and punchline until nothing is wasted. Try a 3–5 minute set at a local open mic, listen for laughs and silences, and rewrite until it works.",
     "firstTenMinutes": [
       "Write 5 honest irritations or weird observations from your actual week—skip generic news takes.",
       "Turn one observation into a tight two-sentence joke putting the surprising twist word at the very end.",

@@ -46,6 +46,14 @@ export const DAILY_LIFE_LABEL = "Daily-life skill";
 export const DAILY_LIFE_BADGE = `<span class="badge badge-daily">${DAILY_LIFE_LABEL}</span>`;
 
 export const COST_LABELS = { free: "Free", low: "Under €30", moderate: "€30–150", high: "€150+" };
+// What it really costs to start, never just the band: "€0–120 + monthly".
+export function costLabel(h) {
+  if (h.cost === "free") return "Free";
+  const c = h.costBreakdown;
+  if (!c?.startup) return COST_LABELS[h.cost] || h.cost;
+  if (!c.startupEurMax && c.monthlyEurMax) return `${c.monthly} a month`;
+  return c.monthlyEurMin > 0 ? `${c.startup} + monthly` : c.startup;
+}
 export const COST_ORDER = { free: 0, low: 1, moderate: 2, high: 3 };
 export const SETUP_LABELS = { quick: "Quick (<10m)", prep: "Some prep (10–30m)", heavy: "Heavy setup (30m+)" };
 export const SETUP_SHORT = { quick: "Quick", prep: "Some setup", heavy: "Heavy setup" };
