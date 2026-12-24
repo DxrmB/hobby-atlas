@@ -1315,9 +1315,8 @@ function renderAll() {
       if (resultCountEl.textContent !== shown) resultCountEl.textContent = shown;
     }
     const freeBtn = document.querySelector("[data-quick-free]");
-    const fastBtn = document.querySelector("[data-quick-fast]");
     const anyBtn = document.querySelector("[data-quick-anywhere]");
-    for (const [btn, on] of [[freeBtn, filters.cost === "free"], [fastBtn, filters.session === "flexible"], [anyBtn, filters.location === "anywhere"]]) {
+    for (const [btn, on] of [[freeBtn, filters.cost === "free"], [anyBtn, filters.location === "anywhere"]]) {
       btn?.classList.toggle("active", on);
       btn?.setAttribute("aria-pressed", String(on));
     }
@@ -1328,6 +1327,7 @@ function renderAll() {
       dailyBtn.querySelector("[data-daily-count]").textContent = String(catalog.filter((h) => h.dailyLife).length);
     }
     const noFeesBtn = document.querySelector("[data-quick-nofees]");
+    if (noFeesBtn) noFeesBtn.hidden = !filters.noMonthly && !filters.budget;
     noFeesBtn?.classList.toggle("active", filters.noMonthly);
     noFeesBtn?.setAttribute("aria-pressed", String(filters.noMonthly));
     for (const btn of document.querySelectorAll("[data-toggle-filter]")) {
@@ -1773,13 +1773,6 @@ function wireEvents() {
     }
     if (e.target.closest("[data-quick-free]")) {
       filters.cost = filters.cost === "free" ? "all" : "free";
-     
-      exploreLimit = EXPLORE_PAGE_SIZE;
-      renderAll();
-      return;
-    }
-    if (e.target.closest("[data-quick-fast]")) {
-      filters.session = filters.session === "flexible" ? "all" : "flexible";
      
       exploreLimit = EXPLORE_PAGE_SIZE;
       renderAll();

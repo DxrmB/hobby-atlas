@@ -809,6 +809,49 @@ const SEARCH_WISHES = {
   crafts: (h) => h.domain === "Making, Fixing & Craft",
 };
 
+// Phrases inside a longer search that describe what is wanted ("free to do outside").
+// Each is checked against a hobby's own fields; the words left over are searched as usual.
+const isHome = (h) => !h.location?.required && h.setting !== "outdoors";
+const isRelaxing = (h) => h.energy === "low" && h.mentalLoad === "low";
+const isActive = (h) => ["Sport & Fitness", "Dance & Circus", "Outdoors & Nature"].includes(h.domain)
+  && (h.energy === "high" || (h.energy === "medium" && h.domain !== "Outdoors & Nature"));
+const SENTENCE_WISHES = [
+  [/\b(for free|free|(with )?no money|without (spending|money)( any)?( money)?|costs? nothing|broke|skint)\b/, (h) => h.cost === "free"],
+  [/\b(cheap|inexpensive|low cost|not (too )?expensive|on a budget)\b/, (h) => h.cost === "free" || h.cost === "low"],
+  [/\b(outside|outdoors?|(in the )?fresh air)\b/, (h) => h.setting === "outdoors"],
+  [/\b(indoors?|inside|(on a )?rainy days?)\b/, (h) => h.setting === "indoors"],
+  [/\b(at home|in my (bed)?room)\b/, isHome],
+  [/\b(with (my )?(friends|mates)|with (other )?people|with others|meet(ing)? (new )?people|mak(e|ing) (new )?friends)\b/, (h) => h.social === "group"],
+  [/\b(on my own|by myself|alone|solo)\b/, (h) => h.social === "solo"],
+  [/\b(relax(ing)?|calm(ing)?|chill(ing)?|unwind|de ?stress|(?<!exams? )stress(ed)?( out| relief)?|anxious|anxiety)\b/, isRelaxing],
+  [/\b(creative|artistic|mak(e|ing) (things|stuff)|with my hands)\b/, (h) => ["Art, Photo & Writing", "Making, Fixing & Craft", "Music & Performance"].includes(h.domain)],
+  [/\b(get(ting)? (fit(ter)?|in shape)|keep(ing)? fit|fit|fitness|active|exercise|lose weight)\b/, isActive],
+  [/\b(easy|simple)\b/, (h) => h.learningCurve === "easy"],
+  [/\bquiet\b/, (h) => h.noise === "quiet"],
+];
+
+// Words that only hold a sentence together.
+const SENTENCE_FILLER = new Set([
+  ...SEARCH_FILLER, "that", "thats", "is", "are", "im", "me", "we", "us", "need", "would", "like", "love", "can", "could",
+  "should", "with", "on", "in", "at", "but", "or", "new", "good", "nice", "fun", "activity", "activities", "find", "looking",
+  "more", "bit", "really", "very", "also", "way", "ways", "what", "where", "which", "out", "when", "am", "be", "it", "its",
+  "dont", "have", "got", "just", "not", "too", "spend", "spending", "money", "pastime", "pastimes", "beginner", "feel",
+]);
+
+// What a sentence asks for, or null when it is one word or names no wish.
+function readSentence(q) {
+  let text = ` ${q.replace(/['’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+  if (text.trim().split(" ").length < 2) return null;
+  const wishes = [];
+  for (const [re, test] of SENTENCE_WISHES) {
+    if (!re.test(text)) continue;
+    wishes.push(test);
+    text = text.replace(new RegExp(re.source, "g"), " ");
+  }
+  if (!wishes.length) return null;
+  return { wishes, rest: text.split(" ").filter((w) => w && !SENTENCE_FILLER.has(w)) };
+}
+
 // The word itself and its everyday endings: run/running, bake/baking, hobby/hobbies.
 function searchWordForms(word) {
   const stems = [word];
@@ -912,12 +955,10 @@ function searchVocabulary(hobbies) {
   return vocab;
 }
 
-// Real activities the catalog does not have: an empty result beats "curling" for "hurling".
-const NOT_IN_CATALOG = new Set(["hurling", "camogie"]);
-
 // A word the catalog has never heard of becomes the closest one it has.
 function fixTypo(term, vocab) {
-  if (term.length < 4 || /\d/.test(term) || SEARCH_FILLER.has(term) || NOT_IN_CATALOG.has(term) || Object.hasOwn(SEARCH_WISHES, term)) return term;
+  if (term.length < 4 || /\d/.test(term) || SENTENCE_FILLER.has(term) || Object.hasOwn(SEARCH_WISHES, term)
+    || SENTENCE_WISHES.some(([re]) => re.test(term))) return term;
   for (const word of vocab.keys()) if (word.startsWith(term)) return term;
   const max = term.length < 7 ? 1 : 2;
   let best = term;
@@ -965,6 +1006,8 @@ export function prepareSearch(hobbies, query) {
   const wishKey = Object.hasOwn(SEARCH_WISHES, q) ? q : core.join(" ");
   const wish = Object.hasOwn(SEARCH_WISHES, wishKey) ? SEARCH_WISHES[wishKey] : null;
   const joined = oneWord ? searchSlots([oneWord]) : null;
+  const sentence = wish ? null : readSentence(q);
+  if (sentence) return { terms, ...sentenceSearch(hobbies, q, slots, sentence), corrected };
   const score = (h) => {
     let best = searchScoreSlots(h, q, slots);
     if (joined) best = Math.max(best, searchScoreSlots(h, oneWord, joined) - 0.25);
@@ -974,6 +1017,30 @@ export function prepareSearch(hobbies, query) {
   };
   return { terms, core: core.length ? core : terms, wish: Boolean(wish), corrected, score };
 }
+
+// A sentence: the hobby must fit every wish and match whatever words are left.
+// A name that starts with the whole sentence ("dance fitness", "solo card games") still wins.
+function sentenceSearch(hobbies, q, slots, { wishes, rest }) {
+  const restSlots = searchSlots(rest);
+  const restText = rest.join(" ");
+  const fits = (h) => wishes.every((test) => test(h));
+  const words = (h) => (rest.length ? searchScoreSlots(h, restText, restSlots) : 5.25);
+  // If nothing is named or tagged with the leftover words and also fits ("cheap guitar"),
+  // the words matter more than the wish.
+  const useWishes = !rest.length || hobbies.some((h) => h.cost !== undefined && fits(h) && words(h) >= 3);
+  const score = (h) => {
+    const named = rest.length
+      ? searchScoreSlots(h, q, slots)
+      : extractHobbySearchFields(h).nameRaw.startsWith(q) ? 6 : 0;
+    // Skills and topics with no hobby fields are matched on the leftover words alone.
+    const wished = h.cost === undefined ? (rest.length ? words(h) : 0)
+      : !useWishes || fits(h) ? words(h) : 0;
+    return Math.max(named >= 4.5 ? named : 0, wished);
+  };
+  return { core: rest.length ? rest : wordsOf(q), wish: !rest.length, score };
+}
+
+const wordsOf = (q) => q.split(" ").filter(Boolean);
 
 /**
  * For an empty result: which single filter (or the search) to drop to see

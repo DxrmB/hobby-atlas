@@ -1,4 +1,8 @@
 {
+  "soccer": [{"id": "strength-training", "idea": "Add short leg and core sessions between matches to run stronger late on."}],
+  "gaelic-football": [{"id": "running-c25k", "idea": "Build running fitness on off days so you last the whole match."}],
+  "hurling": [{"id": "woodworking", "idea": "Learn to sand and tape a hurley so you can look after your own stick."}],
+  "camogie": [{"id": "strength-training", "idea": "Build shoulder and leg strength to strike the ball further."}],
   "nandgame": [{"id": "electronics-microcontrollers", "idea": "Build a logic gate in NandGame, then wire the same gate from chips on a breadboard and check its truth table."}],
   "project-euler": [{"id": "recreational-maths", "idea": "Solve a Project Euler puzzle with code, then look for the pencil-and-paper pattern that explains why the answer works."}],
   "bandit-overthewire": [{"id": "self-hosting-homelab", "idea": "Practise the SSH and permission tricks from Bandit while locking down logins on your own home server."}],

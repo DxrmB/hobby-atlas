@@ -135,6 +135,12 @@ export function renderOwnItems(container, items, owned = []) {
   ).join("");
 }
 
+// Said in words: a bare "82%" does not say what it is a percentage of.
+function quizMatchBadge(match) {
+  const label = !match || match.score < 60 ? "" : match.score < 75 ? "Good quiz match" : "Great quiz match";
+  return label ? `<span class="badge badge-match" title="${escapeHtml((match.reasons || []).join(" · "))}">${label}</span>` : "";
+}
+
 export function renderCardHtml(item, state, showStartup = false) {
   const { hobby: h, quizMatch, affinity } = item;
   const isStarred = state.shortlisted.includes(h.id);
@@ -144,7 +150,7 @@ export function renderCardHtml(item, state, showStartup = false) {
   const rating = state.ratings[h.id] || 0;
   const domShort = DOMAIN_META[h.domain]?.short || h.domain;
 
-  const matchBadge = quizMatch ? `<span class="badge badge-match" title="${escapeHtml(quizMatch.reasons.join(" · "))}">${quizMatch.score}%</span>` : "";
+  const matchBadge = quizMatchBadge(quizMatch);
   const activeBadge = isActive ? `<span class="badge badge-active">Doing</span>` : "";
   const startup = showStartup ? startupCostParts(h) : null;
   const costBadge = startup
@@ -214,9 +220,8 @@ export function renderListHtml(items, state, showStartup = false) {
     if (h.location?.required) statusChips.push(`<span class="list-tag" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Venue</span>`);
     if (h.ageLegal) statusChips.push(`<span class="list-tag is-legal" title="${escapeHtml(h.ageLegal.note)}">${escapeHtml(formatAgeLegalBadge(h.ageLegal))}</span>`);
     if (rating) statusChips.push(`<span class="list-tag is-rating tabular">★ ${rating}/5</span>`);
-    if (showMatch && quizMatch) {
-      statusChips.push(`<span class="badge badge-match tabular" title="${escapeHtml((quizMatch.reasons || []).join(" · "))}">${quizMatch.score}%</span>`);
-    }
+    const match = showMatch ? quizMatchBadge(quizMatch) : "";
+    if (match) statusChips.push(match);
 
     const secondaryParts = [
       ...effortNotes.map((t) => `<span class="list-tag">${escapeHtml(t)}</span>`),

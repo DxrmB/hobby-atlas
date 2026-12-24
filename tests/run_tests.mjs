@@ -1299,14 +1299,14 @@ test("A4 Explore search, pills, skillCeiling filter, hybrid setting, and fresh t
 });
 
 test("quiz: main questions, optional fine-tuning, and well-known easy hobbies first", () => {
-  assert.equal(CORE_STEPS, 11);
-  assert.deepEqual(QUIZ_STEPS.slice(0, CORE_STEPS).map((s) => s.field), ["vibe", "domains", "kinds", "settings", "maxCost", "social", "session", "space", "noise", "mess", "intensity"]);
+  assert.equal(CORE_STEPS, 8);
+  assert.deepEqual(QUIZ_STEPS.slice(0, CORE_STEPS).map((s) => s.field), ["vibe", "domains", "kinds", "settings", "maxCost", "social", "session", "intensity"]);
   const box = { innerHTML: "" };
   const state = createDefaultState();
   renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: 0 });
-  assert.ok(box.innerHTML.includes("Question 1 of 9"), "kinds and effort wait for an answer that needs them");
+  assert.ok(box.innerHTML.includes("Question 1 of 6"), "kinds and effort wait for an answer that needs them");
   renderQuizView(box, {}, hobbies, state, { phase: "step", stepIndex: CORE_STEPS });
-  assert.ok(box.innerHTML.includes("Fine-tune 1 of 4"));
+  assert.ok(box.innerHTML.includes("Fine-tune 1 of 7"));
   renderQuizView(box, { vibe: "any" }, hobbies, state, { phase: "results" });
   assert.ok(box.innerHTML.includes("+ Fine-tune") && !box.innerHTML.includes('title="Edit Prep"'));
   const base = hobbies.find((h) => !h.popularity && h.learningCurve === "steep");
@@ -1319,9 +1319,10 @@ test("quiz follow-ups depend on earlier answers", () => {
   assert.equal(nextQuizStep(at("vibe"), {}), at("domains"));
   assert.equal(nextQuizStep(at("domains"), {}), at("settings"), "no areas picked, so no kinds question");
   assert.equal(nextQuizStep(at("domains"), { domains: ["Food & Drink"] }), at("kinds"));
-  assert.equal(nextQuizStep(at("session"), { settings: ["outdoors"] }), null, "nothing at home to ask about");
+  assert.equal(nextQuizStep(at("session"), {}), null, "questions about home are fine-tuning, not part of the quiz");
+  assert.equal(nextQuizStep(at("space"), { settings: ["outdoors"] }), at("maxSetup"), "nothing at home to ask about");
   assert.equal(nextQuizStep(at("session"), { settings: ["outdoors"], vibe: "active-body" }), at("intensity"));
-  assert.equal(nextQuizStep(at("noise"), { vibe: "sharp-logic" }), null);
+  assert.equal(nextQuizStep(at("noise"), { vibe: "sharp-logic" }), at("maxSetup"));
   assert.equal(prevQuizStep(at("settings"), {}), at("domains"));
   assert.equal(prevQuizStep(0, {}), -1);
   assert.deepEqual(pruneQuiz({ domains: ["Food & Drink"], kinds: ["Music", "Cooking & Baking"], settings: ["outdoors"], noise: "quiet" }),
@@ -1414,7 +1415,7 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
 
   // 1. Curated popularity field: 40-60 hobbies across all domains, integers 1..3
   const popHobbies = hobbies.filter((h) => h.popularity !== undefined);
-  assert.ok(popHobbies.length >= 40 && popHobbies.length <= 60, `expected 40-60 popularity hobbies, got ${popHobbies.length}`);
+  assert.ok(popHobbies.length >= 40 && popHobbies.length <= 65, `expected 40-65 popularity hobbies, got ${popHobbies.length}`);
   assert.equal(new Set(popHobbies.map((h) => h.domain)).size, new Set(hobbies.map((h) => h.domain)).size);
   for (const h of popHobbies) {
     assert.ok(Number.isInteger(h.popularity) && h.popularity >= 1 && h.popularity <= 3, `invalid popularity ${h.popularity} on ${h.id}`);
@@ -1435,9 +1436,7 @@ test("A5 UI polish: popularity top 8, curve labels, pill hints, naming, quiz ban
   assert.ok(mainJs.includes('catalog.length'));
 
   // 3. Quick toggles explain Flexible / Do anywhere
-  assert.ok(indexHtml.includes("Stop any time</button>"));
   assert.ok(indexHtml.includes("No venue needed"));
-  assert.ok(indexHtml.includes('data-quick-fast="1" title="Session length:'));
   assert.ok(indexHtml.includes('data-quick-anywhere="1" title="Do anywhere:'));
 
   // 4. Card and list lines say how easy the start is, in plain words

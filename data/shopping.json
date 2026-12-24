@@ -1,5 +1,9 @@
 {
   "items": {
+    "football-boots": "Football boots",
+    "shin-guards": "Shin guards",
+    "hurley": "Hurley",
+    "hurling-helmet": "Helmet with faceguard (hurling and camogie)",
     "10-m-hank-of-550-paracord-and-lighter": "10 m hank of 550 paracord and lighter",
     "10-m-long-line": "10 m long line",
     "10-m-tape-measure": "10 m tape measure",
@@ -1084,6 +1088,10 @@
     "zouk-beginner-lesson": "Zouk beginner lesson"
   },
   "hobbies": {
+    "soccer": [{"item": "football-boots", "eur": 30}, {"item": "shin-guards", "eur": 10}],
+    "gaelic-football": [{"item": "football-boots", "eur": 30}, {"item": "boil-and-bite-mouthguard", "eur": 10}],
+    "hurling": [{"item": "hurley", "eur": 25}, {"item": "hurling-helmet", "eur": 50}],
+    "camogie": [{"item": "hurley", "eur": 25}, {"item": "hurling-helmet", "eur": 50}],
     "nandgame": [],
     "project-euler": [],
     "bandit-overthewire": [],

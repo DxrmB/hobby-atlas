@@ -229,7 +229,7 @@ def validate_shopping(shopping, hobbies: list) -> list[str]:
 
 USEFUL_ENTRY_IDS = {
     "driving", "home-cleaning", "online-safety", "study-skills",
-    "job-applications", "bills-and-tax", "food-shopping-meal-planning",
+    "job-applications", "bills-and-tax", "food-shopping-meal-planning", "exam-stress",
 }
 
 

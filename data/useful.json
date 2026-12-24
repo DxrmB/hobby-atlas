@@ -10,7 +10,7 @@
     "food": ["home-cooking", "knife-skills", "food-shopping-meal-planning", "home-baking", "knife-sharpening", "meal-optimization", "herb-windowsill-gardening", "cast-iron-seasoning", "cast-iron-cooking", "fermenting-preserving", "hosting-dinner-parties"],
     "home": ["household-diy-fixes", "home-cleaning", "laundry-care", "clothing-mending", "shoe-care-polishing", "decluttering-organising", "sewing", "electronics-repair", "soldering-diy-kits", "repair-cafe-fixing", "woodworking", "knot-tying", "leathercraft", "lawn-care", "houseplants", "gardening", "vegetable-gardening", "composting"],
     "money": ["personal-budgeting", "bills-and-tax", "job-applications", "investing", "thrift-value-hunting", "everyday-negotiation"],
-    "mind": ["study-skills", "clear-writing", "public-speaking", "language-learning", "debating", "shorthand", "memory-palace", "note-systems", "personal-knowledge-vault", "bullet-journaling", "fermi-estimation", "zetamac", "calligraphy-handlettering", "sign-language-basics"],
+    "mind": ["study-skills", "exam-stress", "clear-writing", "public-speaking", "language-learning", "debating", "shorthand", "memory-palace", "note-systems", "personal-knowledge-vault", "bullet-journaling", "fermi-estimation", "zetamac", "calligraphy-handlettering", "sign-language-basics"],
     "travel": ["driving", "bicycle-maintenance", "car-maintenance", "orient-map-compass", "car-detailing", "motorcycle-maintenance", "small-engine-repair", "camping", "bushcraft"],
     "body": ["first-aid", "swimming", "daily-walking", "strength-training", "home-workouts", "mobility-stretching", "boxing", "brazilian-jiu-jitsu", "judo", "krav-maga"],
     "tech": ["online-safety", "monkeytype", "photography", "self-hosting-homelab"],
@@ -2713,6 +2713,71 @@
           "label": "FSAI: Healthy eating, food safety and food legislation (guide to the Food Pyramid)",
           "url": "https://www.fsai.ie/getmedia/be0e5ec0-c1ce-40b9-8f66-51bb834bac44/10507_fsai_healthy-eating-guidelines-accessible-fa1.pdf",
           "level": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "exam-stress",
+      "learningCurve": "easy",
+      "setting": "indoors",
+      "name": "Coping with Exam Stress",
+      "icon": "brain",
+      "tagline": "Stay steady before and during exams",
+      "summary": "Some stress around exams is normal and can help you focus. These steps help stop it taking over. SAFETY: if you feel unable to cope or think about hurting yourself, tell an adult you trust now. Ring 112 or 999 in an emergency, Childline on 1800 66 66 66 (under 18) or Samaritans on 116 123.",
+      "checklist": [
+        {
+          "id": "exam-stress-routine",
+          "text": "Make a revision timetable that has breaks and time off in it."
+        },
+        {
+          "id": "exam-stress-move",
+          "text": "Move most days: a walk, a run or a game helps clear your head."
+        },
+        {
+          "id": "exam-stress-sleep",
+          "text": "Protect your sleep and skip cramming late into the night."
+        },
+        {
+          "id": "exam-stress-caffeine",
+          "text": "Go easy on coffee and energy drinks."
+        },
+        {
+          "id": "exam-stress-talk",
+          "text": "Tell someone at home, a teacher or a school counsellor how you are feeling."
+        },
+        {
+          "id": "exam-stress-breathe",
+          "text": "Try a slow breathing or mindfulness exercise before you need it in the exam hall."
+        },
+        {
+          "id": "exam-stress-paper",
+          "text": "In the exam, look through the paper, watch the time and start with questions you can do."
+        },
+        {
+          "id": "exam-stress-help",
+          "text": "Know who to contact if it gets too much: Childline (under 18) or Samaritans (any age)."
+        }
+      ],
+      "resources": [
+        {
+          "label": "HSE: Exam stress",
+          "url": "https://www2.hse.ie/mental-health/life-situations-events/exam-stress/",
+          "level": "start"
+        },
+        {
+          "label": "Jigsaw: Leaving Cert exam stress",
+          "url": "https://jigsaw.ie/leaving-cert-exam-stress/",
+          "level": "start"
+        },
+        {
+          "label": "Jigsaw: Exam stress articles",
+          "url": "https://jigsaw.ie/category/info-resources/exam-stress/",
+          "level": "further"
+        },
+        {
+          "label": "Childline: Talk to someone",
+          "url": "https://www.childline.ie/",
+          "level": "further"
         }
       ]
     }
