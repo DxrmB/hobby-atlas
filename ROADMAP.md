@@ -238,6 +238,14 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 
 ## Session log
 
+### 24 Dec 2026: polish from a 1–10 review
+- **Search**: ordinary phrases (“cooking for beginners”, “i am shy”, “drawing dogs”, “less time on my phone”) find the obvious thing; when nothing has every word the closest are shown and said to be so.
+- **Plain English**: hobby text rewritten shorter and less salesy by Claude Haiku workers, with a script rejecting any change to safety sentences or numbers.
+- **New visitors**: For fun starts with 12 easy hobbies.
+- **Coming back**: Home has “This week, try…” with an optional calendar reminder. No streaks and no new saved data.
+- **Fixes**: the quiz tab no longer looks selected, the location box closes once a place is found, no text is under 12px, fonts are self-hosted.
+- **Code**: `js/main.js` split into modules.
+
 ### 24 Dec 2026: fixes from a second review
 Charlie asked for every problem found by testing the live site to be fixed.
 - **Search**: “not”, “no”, “without” and “I hate” rule things out; company, age, amounts of money, sleep, evenings, winter, money-making and Irish (Gaeilge) are understood; everyday words are no longer “corrected” into other words. Depression, loneliness and crisis searches show the Samaritans and Childline numbers.
