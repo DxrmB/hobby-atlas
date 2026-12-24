@@ -242,7 +242,7 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 Charlie asked for every weak point in a review of the live site to be fixed (this approved the four sports and the exam page).
 - **Search**: a sentence is read for what it asks (free, cheap, outside, at home, with friends, relaxing, creative, get fit, easy, quiet); leftover words are still searched.
 - **Added**: Football (Soccer), Gaelic Football, Hurling, Camogie, and the Useful skill Coping with Exam Stress. Their links load and video channels were checked; pages and videos were not read or watched through. Prices are estimates.
-- **Plain English**: about 1,560 edits to taglines, summaries, first steps, milestones and next steps, written by Gemini and Claude and filtered by a script that rejects changed numbers and lost safety labels. Only samples and flagged edits were read by hand.
+- **Plain English**: about 1,700 edits to taglines, summaries, first steps, milestones and next steps, written by Gemini and Claude and filtered by a script that rejects changed numbers and lost safety labels. Only samples and flagged edits were read by hand.
 - **Quiz**: the three at-home questions (space, noise, mess) moved to Fine-tune, so it is 6–8 questions. For fun cards say “Good/Great quiz match” instead of a percentage.
 - **Less clutter, phones**: “Stop any time” chip removed (still in Filters), “No monthly fees” shows once a budget is typed; bigger buttons on touch screens; My Bench text wraps.
 

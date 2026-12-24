@@ -7492,7 +7492,7 @@
   {
     "id": "merlin-bird-id",
     "name": "Merlin Bird ID (Sound Birding)",
-    "tagline": "Shazam for birdsong on everyday walks",
+    "tagline": "Use a phone app to name birds by their song",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
     "icon": "bird",
@@ -7515,7 +7515,7 @@
       "audio",
       "logging"
     ],
-    "summary": "Free Cornell Lab app that listens to your surroundings and highlights each singing bird species in real time—building your personal life list effortlessly.",
+    "summary": "A free Cornell Lab app that listens around you and highlights each bird species as it sings. It helps you easily build your life list (every bird species you have found).",
     "firstTenMinutes": [
       "Install Merlin Bird ID and download your regional bird pack (works offline!).",
       "Open 'Sound ID' near any hedge, park, or garden for 2 minutes.",
@@ -7592,11 +7592,11 @@
       ]
     },
     "typicalWeek": "3× 10m morning coffee/walk listening",
-    "firstMilestone": "Log 10 distinct local bird species on Sound ID and reliably recognize 3 of them (e.g., robin, blackbird, wren) by ear alone.",
+    "firstMilestone": "Record 10 different local bird species on Sound ID and reliably recognise 3 of them (e.g., robin, blackbird, wren) by ear alone.",
     "nextSteps": [
-      "Week 2: Study the spectrogram ribbon inside Sound ID recordings to see how high, fast whistles differ from buzzing or descending notes.",
-      "Week 3: Visit one contrasting habitat (coastal edge, woodland, or river canal) to push your regional Life List past 20 species.",
-      "Week 4: Pair ear clues with a calm visual scan—track call vs. song variants (sharp alarm ticks vs. territorial melody) for 3 regular garden birds."
+      "Week 2: Study the spectrogram (a moving picture of the sound) in Sound ID recordings to see how high, fast whistles look different from buzzing or falling notes.",
+      "Week 3: Visit one different kind of place (coast, woodland, or river canal) to push your local Life List past 20 species.",
+      "Week 4: Listen, then look calmly for the bird. For 3 regular garden birds, note how calls (like sharp alarm ticks) differ from songs (tunes that claim territory)."
     ],
     "location": {
       "kind": "venue",
@@ -7646,9 +7646,9 @@
       "logging",
       "citizen-science"
     ],
-    "summary": "Snap photos of wildflowers, mushrooms, moss, lichens, or beetles—computer vision + community scientists identify them and feed biodiversity research.",
+    "summary": "Take photos of wildflowers, mushrooms, moss, lichens or beetles. Image recognition and volunteer experts help name them, and your records help research into wildlife.",
     "firstTenMinutes": [
-      "Install Seek (zero account) or iNaturalist on your phone.",
+      "Install Seek (zero sign-up needed) or iNaturalist on your phone.",
       "Point your camera at 3 plants or lichens on your next walk.",
       "Log your first observation and see how many local species live within 1 km of you."
     ],
@@ -7713,11 +7713,11 @@
       ]
     },
     "typicalWeek": "2× 20–30m slow park/hedgerow wanders",
-    "firstMilestone": "Upload 10 varied wild observations (plants, fungi, insects) with clear multi-angle photos and get 5 confirmed to Research Grade.",
+    "firstMilestone": "Upload 10 varied wild sightings (plants, fungi, insects) with clear multi-angle photos and get 5 confirmed to Research Grade.",
     "nextSteps": [
-      "Week 2: Take 3-shot sets per plant—whole habit, close-up leaf/stem attachment, and flower or fruit underside—so human reviewers can verify fast.",
+      "Week 2: Take 3 photos of each plant: the whole plant, a close-up of where a leaf joins the stem, and the flower or underside of a fruit. This helps people check it fast.",
       "Week 3: Join a local county/park project in iNaturalist and hunt specifically for one overlooked group like lichens, ferns, or beetles.",
-      "Week 4: Practice the Identify tab on the web interface by helping confirm 10 easy, unmistakable species posted by nearby beginners."
+      "Week 4: Practise using the Identify tab on the website by helping confirm 10 easy, unmistakable species posted by nearby beginners."
     ],
     "location": {
       "kind": "venue",
@@ -7745,7 +7745,7 @@
   {
     "id": "geocaching",
     "name": "Geocaching (Free Tier)",
-    "tagline": "GPS treasure hunts hidden in plain sight",
+    "tagline": "Use GPS to find hidden containers and sign their logbooks",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
     "icon": "map-pin",
@@ -7767,11 +7767,11 @@
       "exploration",
       "gaming"
     ],
-    "summary": "Millions of weatherproof containers are hidden in parks, stone walls, and trailheads worldwide—track GPS coordinates, sign the paper log, and replace it unseen.",
+    "summary": "Millions of weatherproof containers are hidden in parks, stone walls, and trail starts worldwide. Track GPS coordinates, sign the paper log, and put the container back unseen.",
     "firstTenMinutes": [
       "Install the free Geocaching app (or c:geo on Android) and look at green icons near you.",
-      "Pick a Difficulty 1–1.5 cache with recent 'Found it' logs.",
-      "Bring a pen, follow the compass to 5m, then search with your eyes."
+      "Pick a cache (hidden container) rated Difficulty 1–1.5 with recent 'Found it' logs.",
+      "Bring a pen, follow the app's compass until you are 5m away, then search with your eyes."
     ],
     "resources": [
       {
@@ -7834,11 +7834,11 @@
       ]
     },
     "typicalWeek": "1× 45–60m weekend treasure hunt",
-    "firstMilestone": "Find, sign, and cleanly re-hide 3 Difficulty 1–1.5 traditional caches without being spotted by passersby.",
+    "firstMilestone": "Find, sign and carefully re-hide 3 simple ('traditional') caches rated Difficulty 1–1.5, without passers-by spotting you.",
     "nextSteps": [
-      "Week 2: Decode your first 'Hint' encryption (ROT13) only after searching 5 minutes, and read the 3 most recent logs to spot container size clues.",
-      "Week 3: Attempt a short Multi-Cache where Stage 1 gives plaque numbers that compute Stage 2's final GPS coordinates.",
-      "Week 4: Solve one Mystery/Puzzle cache from your desk before heading out—and keep an eye out for Trackable tags moving toward a goal."
+      "Week 2: Decode your first 'Hint' (written in a simple letter-swap code, ROT13) only after searching 5 minutes. Read the 3 most recent logs for clues about the container's size.",
+      "Week 3: Try a short Multi-Cache (a cache in stages), where numbers on a plaque at Stage 1 let you work out Stage 2's final GPS coordinates.",
+      "Week 4: Solve one Mystery/Puzzle cache at your desk before heading out. Look out too for Trackables (tagged items that travel between caches towards a goal)."
     ],
     "weather": "all-weather",
     "needsCar": false,
@@ -9099,11 +9099,11 @@
       ]
     },
     "typicalWeek": "1× 45m weekend park riddle walk",
-    "firstMilestone": "Solve a full written Atlas Quest clue set and locate the hidden stamp box using landmarks and pace counts rather than GPS.",
+    "firstMilestone": "Solve a full written Atlas Quest clue set and locate the hidden stamp box using landmarks and step counts rather than GPS.",
     "nextSteps": [
-      "Week 2: Calibrate your personal pace count (steps per 10 meters) along a straight footpath so classic 'walk 35 paces east' clues hit dead-on.",
-      "Week 3: Sketch your own tiny signature symbol (3–5 cm) and try carving a starter eraser stamp with a craft blade or linocut gouge.",
-      "Week 4: Write a clever draft 4-line riddle for a familiar landmark walk and test it with a friend to refine sightline ambiguity."
+      "Week 2: Work out how many steps you take per 10 metres along a straight footpath, so classic 'walk 35 paces east' clues are spot on.",
+      "Week 3: Sketch your own tiny signature symbol (3–5 cm) and try carving a first stamp from an eraser with a craft blade or linocut gouge (a small carving tool).",
+      "Week 4: Write a draft 4-line riddle for a familiar landmark walk and test it with a friend to fix any unclear directions."
     ],
     "weather": "all-weather",
     "needsCar": false,
@@ -13840,7 +13840,7 @@
   {
     "id": "metal-detecting",
     "name": "Beach & Field Metal Detecting",
-    "tagline": "Sweep coastal sands for coins, relics, and history",
+    "tagline": "Search for coins and old objects with a metal detector",
     "domain": "Outdoors & Nature",
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "magnet",
@@ -13862,10 +13862,10 @@
       "history",
       "collecting"
     ],
-    "summary": "Check local laws first (heavily restricted in some countries like Ireland without a license—always verify regulations!), then hunt beaches or permitted fields.",
+    "summary": "Check local laws first (heavily restricted in some countries like Ireland without a licence—always check the rules!), then hunt beaches or fields where you have permission.",
     "firstTenMinutes": [
       "Check national/local heritage & metal detecting laws before buying anything.",
-      "Learn target conductivity ID numbers (iron vs. foil vs. copper/silver).",
+      "Learn target ID numbers for metals (iron vs. foil vs. copper/silver).",
       "Always carry a pouch to remove trash and leave zero holes behind."
     ],
     "resources": [
@@ -13925,9 +13925,9 @@
       ]
     },
     "typicalWeek": "1× 60–90m beach or field walk",
-    "firstMilestone": "Identify coin vs. pull-tab tones in a buried backyard test garden",
+    "firstMilestone": "Tell coin from pull-tab beeps in a buried back-garden test patch",
     "nextSteps": [
-      "Week 2: Dig clean horseshoe plugs and leave zero trace on turf.",
+      "Week 2: Dig neat horseshoe-shaped flaps of turf, put them back, and leave zero trace.",
       "Week 3: Map out legally permitted beaches/parks in your region.",
       "Week 4: Start a small finds pouch/jar sorted by date and location."
     ],
@@ -19983,7 +19983,7 @@
   {
     "id": "kite-flying-stunt",
     "name": "Dual-Line Stunt Kite Flying",
-    "tagline": "Carve precision loops and figure-eights in coastal wind",
+    "tagline": "Steer a stunt kite into loops and figure-eights in the wind",
     "domain": "Outdoors & Nature",
     "subdomain": "Flying & Remote Control",
     "icon": "wind",
@@ -20005,7 +20005,7 @@
       "coordination",
       "tactile"
     ],
-    "summary": "Unlike single-string kids' kites, a two-line parafoil stunt kite packs into a coat pocket and responds like a nimble RC glider to tiny wrist pulls.",
+    "summary": "Unlike single-string kids' kites, a two-line parafoil (soft, frameless) stunt kite packs into a coat pocket. It answers tiny wrist pulls like a nimble radio-controlled glider.",
     "firstTenMinutes": [
       "Unwind both lines to equal length in an open field well away from power lines, roads and people, and never fly when thunder is about.",
       "Stand with your back directly to the wind and pull smoothly to launch.",
@@ -20070,9 +20070,9 @@
     "typicalWeek": "1× 30m breezy weekend walk",
     "firstMilestone": "Launch, fly controlled figure-8s, and land upright softly",
     "nextSteps": [
-      "Week 2: Practice holding the kite motionless at the edge of the wind window.",
+      "Week 2: Practise holding the kite still at the edge of its flying area (wind window).",
       "Week 3: Fly crisp square corners and horizontal passes low across the field.",
-      "Week 4: Learn tip-dragging turns and wind-range awareness."
+      "Week 4: Learn wingtip-dragging turns and your kite's wind range."
     ],
     "location": {
       "kind": "venue",
@@ -20096,7 +20096,7 @@
   {
     "id": "moss-lichen-spotting",
     "name": "Bryology & Lichen Hunting",
-    "tagline": "Explore miniature rainforests on stone walls and tree bark",
+    "tagline": "Look closely at mosses and lichens on walls and tree bark",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
     "icon": "leaf",
@@ -20121,9 +20121,9 @@
     ],
     "summary": "Damp climates are home to a surprising range of mosses and lichens (crusty, leafy and bushy kinds) on every stone wall. Lichens hint at air quality: some cope with or even thrive on nitrogen pollution, while others need clean air.",
     "firstTenMinutes": [
-      "Stop by one damp stone wall or old tree trunk and count how many distinct moss/lichen textures grow within 30cm.",
+      "Stop by one damp stone wall or old tree trunk and count how many different kinds of moss/lichen grow within 30cm.",
       "Notice leafy ('foliose') vs. crusty ('crustose') vs. shrubby ('fruticose') forms.",
-      "Zoom in with your phone camera or a €5 jeweler's loupe to see spore capsules."
+      "Zoom in with your phone camera or a €5 jeweller's magnifier to see spore capsules."
     ],
     "resources": [
       {
@@ -20191,9 +20191,9 @@
     "typicalWeek": "2× 15–20m slow neighborhood stone-wall scans",
     "firstMilestone": "Spot and photograph all three lichen growth forms — crustose (painted flat), foliose (leafy), and fruticose (bushy) — on a single walk",
     "nextSteps": [
-      "Week 2: Mist a dry tuft of wall moss with a tiny drop of water and watch it unfurl green within seconds.",
-      "Week 3: Compare sunny south-facing walls against shady north-facing walls and count which hosts thicker moss cushions.",
-      "Week 4: Learn five hyper-common species in your region (such as orange Xanthoria lichen or silver-tipped Bryum moss) so you recognize them at a glance."
+      "Week 2: Drip a tiny drop of water onto a dry tuft of wall moss and watch it open out and turn green within seconds.",
+      "Week 3: Compare sunny south-facing walls with shady north-facing walls and count which has thicker cushions of moss.",
+      "Week 4: Learn five very common species in your region (such as orange Xanthoria lichen or silver-tipped Bryum moss) so you recognise them at a glance."
     ],
     "weather": "all-weather",
     "needsCar": false,
@@ -26957,11 +26957,11 @@
       "observation",
       "safety"
     ],
-    "summary": "Check local geological maps for sedimentary limestone, shale, or coastal shingle beds, then scan loose stones on public beaches and legal exposures for ammonites, crinoids, brachiopods, or plant impressions—leaving cliff faces untouched. SAFETY: falling rock and the rising tide are the real dangers, so keep well away from the foot of cliffs and check the tide times.",
+    "summary": "Check local geological (rock) maps for limestone, shale (a layered mud rock) or beach pebbles. Then search loose stones on public beaches and other places where it is legal. Look for ammonites (coiled shells), crinoids (sea lilies), brachiopods (shellfish) or plant prints, and leave cliff faces untouched. SAFETY: falling rock and the rising tide are the real dangers, so keep well away from the foot of cliffs and check the tide times.",
     "firstTenMinutes": [
-      "Look up a local geological map to see which rock age (Jurassic, Carboniferous, etc.) outcrops near your coast or river.",
-      "Check access rules, any ban on taking beach stones, and tide times, stay well back from the foot of cliffs (rocks fall without warning), and never hammer cliffs or protected sites.",
-      "Study photos of the 3 most common fossils in your region so your eyes know what curved ribs or rings to scan for."
+      "Look up a local geological (rock) map to see which age of rock (Jurassic, Carboniferous, etc.) shows at the surface near your coast or river.",
+      "Check access rules, tide times and any ban on taking beach stones. Stay well back from the foot of cliffs (rocks fall without warning), and never hammer cliffs or protected sites.",
+      "Study photos of the 3 most common fossils in your region so you know what curved ribs or rings to look for."
     ],
     "resources": [
       {
@@ -27027,9 +27027,9 @@
     "typicalWeek": "1× weekend coastal low-tide or loose-scree walk (weather permitting)",
     "firstMilestone": "Find, photograph, and accurately identify your first marine or plant fossil",
     "nextSteps": [
-      "Week 2: Check tide tables and scan freshly turned shingle at one legal fossil beach.",
+      "Week 2: Check tide tables and search freshly turned beach pebbles at one legal fossil beach.",
       "Week 3: Label finds with exact location, date, and rock layer in a simple index notebook.",
-      "Week 4: Post an uncleaned mystery find to r/fossilid with a coin for scale to confirm ID."
+      "Week 4: Post a photo of an uncleaned mystery find to r/fossilid with a coin for scale to confirm ID."
     ],
     "location": {
       "kind": "venue",
@@ -27152,7 +27152,7 @@
   {
     "id": "graveyard-exploring",
     "name": "Graveyard Exploring",
-    "tagline": "Read epitaphs, symbols, and carved stonework",
+    "tagline": "Read the words and symbols carved on old gravestones",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
     "icon": "eye",
@@ -27174,11 +27174,11 @@
       "walking",
       "observation"
     ],
-    "summary": "Walk historic churchyards and municipal cemeteries respectfully to decode Victorian iconography (weeping willows, broken columns, urns), spot local stone-carving styles, and transcribe fading epitaphs through gentle angled light—never rubbing fragile stones.",
+    "summary": "Walk old churchyards and town cemeteries respectfully. Work out what Victorian symbols mean (weeping willows, broken columns, urns), spot local styles of stone carving, and use light from a low angle to copy down fading epitaphs (the words on graves). Never rub fragile stones.",
     "firstTenMinutes": [
       "Pick an older local churchyard or Victorian cemetery open to the public during daylight hours.",
-      "Look up three classic gravestone motifs (winged hourglass, willow, clasped hands) before stepping inside.",
-      "Photograph one weathered stone at a low side-angle to make carved lettering pop without touching the stone."
+      "Look up three classic gravestone symbols (winged hourglass, willow, clasped hands) before stepping inside.",
+      "Photograph one worn stone from a low side angle so the carved letters stand out, without touching the stone."
     ],
     "resources": [
       {
@@ -27241,11 +27241,11 @@
       ]
     },
     "typicalWeek": "1× 30–60m weekend churchyard stroll during bright low-angle daylight",
-    "firstMilestone": "Photograph 6 weathered stones across different decades and decode at least three symbolic motifs (such as inverted torch, weeping willow, anchor, or clasped hands).",
+    "firstMilestone": "Photograph 6 worn stones from different decades and work out at least three symbols (such as an upside-down torch, weeping willow, anchor, or clasped hands).",
     "nextSteps": [
-      "Week 2: Compare lettering styles across a single graveyard—from 18th-century hand-cut serifs and long 's' to crisp Victorian lead-inlaid marble.",
-      "Week 3: Practice raking-light photography on one illegible epitaph, transcribe it at home, and verify the surname and date against a local parish index.",
-      "Week 4: Map out two neighboring burial grounds' stone types (slate, limestone, sandstone, granite) and note which minerals survived weathering best."
+      "Week 2: Compare lettering in a single graveyard, from 18th-century hand-cut letters and the long 's' to crisp Victorian lead-filled marble.",
+      "Week 3: Photograph one unreadable epitaph with low, sideways light. Copy it out at home, then check the surname and date against a local parish index.",
+      "Week 4: Map the types of stone (slate, limestone, sandstone, granite) in two neighbouring burial grounds and note which have worn the least."
     ],
     "location": {
       "kind": "venue",
@@ -27492,7 +27492,7 @@
   {
     "id": "industrial-archaeology",
     "name": "Industrial Archaeology",
-    "tagline": "Document historic mills, canals, and rail ruins",
+    "tagline": "Find and photograph old mills, canals and railway ruins",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
     "icon": "settings",
@@ -27514,11 +27514,11 @@
       "architecture",
       "observation"
     ],
-    "summary": "Trace the engineering remains of the Industrial Revolution—canal locks, limekilns, railway viaducts, waterwheel channels, and cast-iron mileposts—strictly from public rights of way, photographing clues before pairing them with old maps.",
+    "summary": "Track down what engineers left from the Industrial Revolution: canal locks, limekilns (ovens for making lime), railway viaducts (long, tall bridges), waterwheel channels and cast-iron mileposts. Stay strictly on public rights of way. Photograph clues, then match them with old maps.",
     "firstTenMinutes": [
-      "Open an old 19th-century map layer and look for abandoned tramways, quarries, or mill races near your town.",
+      "Open a 19th-century map online and look for disused tramways, quarries or mill races (water channels to a mill) near your town.",
       "Walk the public path beside one surviving feature (lock gate, stone bridge, chimney base, or iron bollard).",
-      "Photograph maker's marks or brick bond patterns and note how water or rail power moved through the site."
+      "Photograph maker's marks or the patterns bricks are laid in, and note how water or rail power moved through the site."
     ],
     "resources": [
       {
@@ -27586,11 +27586,11 @@
       ]
     },
     "typicalWeek": "1× 20m old-map scouting, plus 1× 45–90m towpath or footpath survey",
-    "firstMilestone": "Overlay a 19th-century map onto your neighborhood, walk a public path past one surviving mill, lock, or rail remnant, and photograph three clues to how it operated.",
+    "firstMilestone": "Compare a 19th-century map with your neighbourhood, walk a public path past one surviving mill, lock or bit of old railway, and photograph three clues to how it worked.",
     "nextSteps": [
-      "Week 2: Learn to distinguish English bond, Flemish bond, and engineering blue-brick masonry on bridges, culverts, and factory walls.",
-      "Week 3: Trace the full energy chain of one site—where water, coal, or steam entered, drove machinery, and drained or exited via tailrace or siding.",
-      "Week 4: Catalog 5 surviving ironwork details (mileposts, tie-rod anchor plates, foundry stamps) with dates and GPS pins in a personal field notebook."
+      "Week 2: Learn to tell English bond, Flemish bond (brick patterns), and hard blue engineering bricks apart on bridges, drain tunnels, and factory walls.",
+      "Week 3: Trace how power moved through one site: where water, coal or steam came in, how it drove machines, and how it left by a tailrace (outflow channel) or siding (side track).",
+      "Week 4: List 5 surviving iron details (mileposts, plates holding wall-bracing rods, foundry stamps) with dates and GPS pins in your own field notebook."
     ],
     "location": {
       "kind": "venue",
@@ -40020,7 +40020,7 @@
       "logging",
       "community"
     ],
-    "summary": "Travel to watch matches at as many distinct stadiums and grassroots grounds as possible—collecting matchday notes, floodlight photos, programmes, and stories from local clubs far below the top flight.",
+    "summary": "Travel to watch matches at as many different stadiums and small local grounds as you can. Collect match-day notes, floodlight photos, programmes and stories from clubs far below the top leagues.",
     "firstTenMinutes": [
       "Find two non-league or lower-division clubs within a short bus or train ride that play on opposite weekends.",
       "Download Futbology (or create a simple spreadsheet) to track grounds visited, scorelines, attendance, and stands.",
@@ -40098,11 +40098,11 @@
       ]
     },
     "typicalWeek": "One Saturday afternoon lower-league match every 2–4 weeks plus fixture planning",
-    "firstMilestone": "Visit three grounds you have never been to before and log stand architecture, crowd atmosphere, and pitch sightlines",
+    "firstMilestone": "Visit three grounds you have never been to before and note what the stands are like, the mood of the crowd and how well you can see the pitch",
     "nextSteps": [
       "Week 2: Try a 'double-header' day pairing an early youth or morning kickoff with a standard afternoon match.",
       "Week 3: Buy a paper matchday programme at the gate and keep notes on the club's founding year and local rivalry.",
-      "Week 4: Plot a custom map of every ground within your county or metro region to tick off seasonally."
+      "Week 4: Make your own map of every ground in your county or city area and tick them off season by season."
     ],
     "location": {
       "kind": "venue",
@@ -40234,7 +40234,7 @@
   {
     "id": "magnet-fishing",
     "name": "Magnet Fishing",
-    "tagline": "Sweep waterways for scrap iron—safely and legally",
+    "tagline": "Pull scrap iron out of water with a magnet, safely and legally",
     "domain": "Outdoors & Nature",
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "magnet",
@@ -40256,11 +40256,11 @@
       "water",
       "safety"
     ],
-    "summary": "Cast a high-strength neodymium magnet tied to braided rope into canals, docks, or bridges to pull up lost tools and historic iron—strictly obeying local waterway laws and strict unexploded-ordnance safety rules. SAFETY: deep water and crushing magnets are the real dangers, so wear gloves, never go alone and never tie the rope to yourself.",
+    "summary": "Throw a very strong (neodymium) magnet on a braided rope into canals or docks, or off bridges, to pull up lost tools and old iron. Strictly obey local waterway laws and strict safety rules for unexploded bombs and ammunition. SAFETY: deep water and crushing magnets are the real dangers, so wear gloves, never go alone and never tie the rope to yourself.",
     "firstTenMinutes": [
-      "Check local municipal, canal, and heritage laws—magnet fishing is banned in some waterways and countries.",
-      "Review UXO safety rules: if you ever pull up ammunition, grenades, or unexploded ordnance, do not touch it or bring it ashore. Leave it where it is, move well back and ring 999 or 112.",
-      "Tie the magnet on with a bowline or Palomar knot, never loop the rope round your wrist or body, and keep fingers clear: these magnets can crush, and must stay away from pacemakers."
+      "Check local council, canal and heritage laws. Magnet fishing is banned in some waterways and countries.",
+      "Review UXO (unexploded bombs and ammunition) safety rules: if you ever pull up ammunition, grenades, or unexploded ordnance, do not touch it or bring it ashore. Leave it where it is, move well back and ring 999 or 112.",
+      "Tie the magnet on with a bowline or Palomar knot. Never loop the rope round your wrist or body. Keep fingers clear: these magnets can crush, and must stay away from pacemakers."
     ],
     "resources": [
       {
@@ -40334,11 +40334,11 @@
       ]
     },
     "typicalWeek": "One 1–2h canal or dock sweep on a quiet weekend morning, properly disposing of scrap",
-    "firstMilestone": "Research one legal local spot, lock your eyebolt with threadlocker, and complete a safe sweep removing every bit of scrap pulled up",
+    "firstMilestone": "Research one legal local spot, glue your eyebolt tight with threadlocker, and complete a safe sweep removing every bit of scrap pulled up",
     "nextSteps": [
-      "Week 2: Test old bridges, ferry landings, and fishing piers where items realistically dropped.",
+      "Week 2: Try old bridges, ferry landings and fishing piers, where things are likely to have been dropped.",
       "Week 3: Keep strong magnets strictly away from phones, pacemakers, bank cards, and watches.",
-      "Week 4: Always dispose of rusted scrap safely rather than leaving hazards on the towpath."
+      "Week 4: Always get rid of rusty scrap safely rather than leaving hazards on the towpath (canal-side path)."
     ],
     "weather": "all-weather",
     "needsCar": true,
@@ -40919,7 +40919,7 @@
   {
     "id": "mudlarking",
     "name": "Mudlarking",
-    "tagline": "Scour tidal foreshores safely with legal permits",
+    "tagline": "Search riverbanks at low tide for old objects, with permits",
     "domain": "Outdoors & Nature",
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "waves",
@@ -40943,11 +40943,11 @@
       "water",
       "safety"
     ],
-    "summary": "Walk exposed tidal riverbanks and foreshores at low tide to spot clay pipes, pottery sherds, and lost coins by eye—strictly following tide charts, local permits (such as the Port of London Authority Thames Foreshore permit), and heritage reporting rules. SAFETY: the tide and soft mud can trap you, so check the tide times, stay off soft mud and never go alone.",
+    "summary": "At low tide, walk the riverbanks and shores that the water has uncovered. Look for clay pipes, broken bits of pottery and lost coins, using only your eyes. Strictly follow tide charts, local permits (such as the Port of London Authority Thames Foreshore permit) and rules for reporting historic finds. SAFETY: the tide and soft mud can trap you, so check the tide times, stay off soft mud and never go alone.",
     "firstTenMinutes": [
-      "Check legal access and permit requirements first: the Thames requires an official Port of London Authority permit, and many historic foreshores restrict digging or collecting.",
-      "Read a live tide chart for your chosen stretch and plan to exit at least 45 minutes before the incoming tide turns risky.",
-      "Practice 'eyes-only' spotting rules—never disturb scheduled heritage monuments, unstable mudbanks, or active wildlife nests."
+      "Check legal access and permit requirements first: the Thames requires an official Port of London Authority permit, and many historic foreshores (shores uncovered at low tide) restrict digging or collecting.",
+      "Read a live tide chart for your chosen stretch and plan to leave at least 45 minutes before the incoming tide turns risky.",
+      "Practise the 'eyes-only' rule: look, don't dig. Never disturb legally protected historic monuments, unstable mudbanks, or active wildlife nests."
     ],
     "resources": [
       {
@@ -41017,11 +41017,11 @@
       ]
     },
     "typicalWeek": "One timed low-tide foreshore walk when tides align, followed by gentle fresh-water rinsing and ID",
-    "firstMilestone": "Complete a safe, permitted surface-only walk timed strictly to the tide table and identify three eras of pottery or glass",
+    "firstMilestone": "Do a safe, permitted surface-only walk timed strictly to the tide table and identify pottery or glass from three periods",
     "nextSteps": [
       "Week 2: Learn where to report historic finds: the National Museum in Ireland, the Portable Antiquities Scheme in England and Wales.",
       "Week 3: Treat river water cautiously—keep cuts covered and wash hands thoroughly before eating.",
-      "Week 4: Keep a tide-and-stretch journal noting how winter storms uncover new shingle patches."
+      "Week 4: Keep a journal of tides and river stretches, noting how winter storms uncover new patches of pebbles."
     ],
     "ageLegal": {
       "note": "In Ireland, digging or using a detector to look for archaeological objects needs a licence. Report anything that may be archaeological to the National Museum of Ireland within 96 hours."
@@ -54148,7 +54148,7 @@
   {
     "id": "fpv-drones",
     "name": "FPV Drones",
-    "tagline": "Pilot agile acrobatic quads through goggles in real time",
+    "tagline": "Fly small, fast drones while watching live video through goggles",
     "domain": "Outdoors & Nature",
     "subdomain": "Flying & Remote Control",
     "icon": "plane",
@@ -54170,7 +54170,7 @@
       "motorsport",
       "safety"
     ],
-    "summary": "Fly tiny ducted 'whoops' indoors or fast freestyle quads outdoors wearing live-video goggles in full manual acro mode. SAFETY: props off during bench work, charge/store LiPo batteries carefully in fire-safe bags, use a visual spotter when wearing goggles, and follow local radio/aviation rules.",
+    "summary": "Wearing goggles with live video (first-person view), fly tiny ringed-propeller 'whoops' indoors or fast quads outdoors in fully manual acro mode. SAFETY: props off during bench work, charge/store LiPo batteries carefully in fire-safe bags, use a spotter to watch the drone when wearing goggles, and follow local radio/aviation rules.",
     "firstTenMinutes": [
       "Download an FPV flight simulator (Liftoff, TRYP FPV or Uncrashed, about €13–20 on Steam) before buying any drone.",
       "Plug in an FPV radio controller (a games pad will do for a first try) and find which stick does power, turning and tilting.",
@@ -54243,11 +54243,11 @@
       ]
     },
     "typicalWeek": "2–3× 25m simulator drills or park/living-room pack sessions",
-    "firstMilestone": "Fly a controlled figure-eight in acro mode inside a simulator without losing altitude",
+    "firstMilestone": "Fly a controlled figure-eight in acro (fully manual) mode in a simulator without losing height",
     "nextSteps": [
-      "Week 2: Hover smoothly through doorways with a ducted Tiny Whoop.",
-      "Week 3: Learn Betaflight basics (always remove propellers while plugged into USB!).",
-      "Week 4: Replace a bent prop or motor plug and log your first outdoor park flight with a spotter."
+      "Week 2: Hover smoothly through doorways with a Tiny Whoop (a tiny ringed drone).",
+      "Week 3: Learn basics of Betaflight, the setup software (always remove propellers while plugged into USB!).",
+      "Week 4: Replace a bent propeller or motor plug and log your first outdoor park flight with a spotter."
     ],
     "ageLegal": {
       "note": "In Ireland, register with the IAA before flying outdoors any drone of 250 g or more, or with a camera. You must be 16 to register; under 16, a parent or guardian registers and supervises you."
@@ -56551,7 +56551,7 @@
   {
     "id": "model-rocketry",
     "name": "Model Rocketry",
-    "tagline": "Build, launch, and recover Estes-style solid rockets",
+    "tagline": "Build, launch and get back small Estes-style rockets",
     "domain": "Outdoors & Nature",
     "subdomain": "Flying & Remote Control",
     "icon": "rocket",
@@ -56573,9 +56573,9 @@
       "science",
       "safety"
     ],
-    "summary": "Assemble lightweight cardboard-and-balsa rockets powered by certified commercial solid-propellant motors, calculate stability and apogee, and recover them safely on parachutes or streamers. SAFETY: strictly follow the NAR/local Model Rocketry Safety Code—wide open field clear of power lines/trees, dry grass check, water/extinguisher handy, and NEVER manufacture homemade rocket motors.",
+    "summary": "Build light rockets from cardboard and balsa wood, powered by certified shop-bought solid-fuel motors. Work out whether they will fly straight (stability) and how high they will go (apogee), and bring them down safely on parachutes or streamers. SAFETY: strictly follow the NAR/local Model Rocketry Safety Code—wide open field clear of power lines/trees, dry grass check, water/extinguisher handy, and NEVER manufacture homemade rocket motors.",
     "firstTenMinutes": [
-      "Read the NAR Model Rocketry Safety Code (takes 3 minutes) covering minimum field sizes and launch standoffs.",
+      "Read the NAR Model Rocketry Safety Code (takes 3 minutes) covering the smallest field sizes and how far back to stand at launch.",
       "Install OpenRocket (free), open one of its example rockets and run a simulation to see how high it would fly.",
       "Check local parks or rocketry clubs to confirm legal open-field launch permission."
     ],
@@ -56650,9 +56650,9 @@
     "typicalWeek": "1× build evening + 1× monthly calm-wind launch morning",
     "firstMilestone": "Assemble, launch, and recover your first rocket cleanly with a working parachute",
     "nextSteps": [
-      "Week 2: Check wind drift on A-size motors first before stepping up to higher-altitude B/C motors.",
-      "Week 3: Measure peak altitude with a simple paper protractor inclinometer and trig.",
-      "Week 4: Design your own custom fin shape in OpenRocket and check stability margin (1–2 calibers)."
+      "Week 2: First see how far the wind carries your rocket on A-size motors, before moving up to B/C motors that fly higher.",
+      "Week 3: Measure peak height with a simple paper protractor angle tool and trig.",
+      "Week 4: Design your own fin shape in OpenRocket and check the stability margin (1–2 calibres, meaning body-tube widths)."
     ],
     "location": {
       "kind": "shop",
@@ -56813,11 +56813,11 @@
       "water",
       "weather"
     ],
-    "summary": "Trim real miniature sails, read wind shifts across a park pond, and tack gracefully around buoys with free-sailing or radio-controlled yachts. Start at zero cost by visiting a local pond club (skippers happily lend spare boats!) or building a simple scrap-foam wind toy.",
+    "summary": "Adjust real miniature sails, watch how the wind changes across a park pond, and zig-zag (tack) around buoys with free-sailing or radio-controlled yachts. Start at zero cost by visiting a local pond club (skippers happily lend spare boats!) or building a simple scrap-foam wind toy.",
     "firstTenMinutes": [
       "Search for a nearby model yacht club and check their weekend pond sailing morning.",
-      "Watch how sailboats zig-zag ('tack') upwind—understanding telltales works identically at 1 m scale.",
-      "Check wind forecasts for steady 5–12 knot breeze on an open pond without gust-blocking trees."
+      "Watch how sailboats zig-zag ('tack') upwind—reading telltales (wind ribbons) works the same at 1 m scale.",
+      "Check wind forecasts for a steady 5–12 knot breeze on an open pond without trees that block the wind."
     ],
     "resources": [
       {
@@ -56886,11 +56886,11 @@
       ]
     },
     "typicalWeek": "1× weekend 90m pond regatta or casual wind-trim session",
-    "firstMilestone": "Sail a clean upwind tack-and-gybe triangle around pond buoys using real wind shifts",
+    "firstMilestone": "Sail a clean triangle round pond buoys, tacking and gybing (turning) with real wind shifts",
     "nextSteps": [
-      "Week 2: Learn sail-trim basics: sheet in tightly upwind, ease out gently running downwind.",
-      "Week 3: Read surface ripples on the pond to spot approaching puffs 5 seconds early.",
-      "Week 4: Always keep receiver electronics dry and double-check hatch tape before launch."
+      "Week 2: Learn sail basics: pull in tight sailing into the wind, ease out sailing with it.",
+      "Week 3: Watch ripples on the pond to spot gusts coming 5 seconds early.",
+      "Week 4: Always keep the radio receiver dry and double-check the tape sealing the hatch before launch."
     ],
     "weather": "fair-weather",
     "needsCar": true,
@@ -64496,7 +64496,7 @@
   {
     "id": "game-hunting",
     "name": "Game Hunting",
-    "tagline": "Licensed, ethical fieldcraft and sustainable wild meat harvest",
+    "tagline": "Hunt wild animals for meat, legally and humanely",
     "domain": "Outdoors & Nature",
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "crosshair",
@@ -64519,11 +64519,11 @@
       "cooking",
       "safety"
     ],
-    "summary": "Learn wildlife ecology, scent/wind reading, ethical shot placement, and nose-to-tail butchery through licensed conservation-based hunting. Safety & legal: take a hunter safety course, get a firearm certificate, any hunting licence and the landowner's permission, and treat every firearm as loaded. Be sure of your target and what is behind it, and wear high-visibility orange.",
+    "summary": "Through licensed hunting that supports conservation, learn how wildlife lives, how the wind carries your scent, where to aim so an animal dies humanely, and how to butcher it so little is wasted. Safety & legal: take a hunter safety course, get a firearm certificate, any hunting licence and the landowner's permission, and treat every firearm as loaded. Be sure of your target and what is behind it, and wear high-visibility orange.",
     "firstTenMinutes": [
-      "Look up your region's mandatory hunter-safety education course and licensing requirements.",
-      "Research mentored newcomer programs run by wildlife agencies or conservation groups.",
-      "Learn core muzzle/range safety rules and local season/species regulations before looking at gear."
+      "Look up the required hunter-safety course and licence rules where you live.",
+      "Look for beginner programmes with experienced guides, run by wildlife agencies or conservation groups.",
+      "Learn basic gun-pointing and range safety rules, and local season/species rules, before looking at gear."
     ],
     "resources": [
       {
@@ -64582,11 +64582,11 @@
       ]
     },
     "typicalWeek": "Off-season: scouting & range practice; season: dawn/dusk field sits",
-    "firstMilestone": "Complete official hunter-safety certification and shadow an experienced ethical mentor",
+    "firstMilestone": "Pass an official hunter-safety course and follow an experienced, responsible hunter who teaches you",
     "nextSteps": [
-      "Week 2: Practice quiet walking, wind checking, and judging distances accurately outdoors.",
-      "Week 3: Study target-animal anatomy for clean, humane vital-zone shot placement.",
-      "Week 4: Learn field-dressing cooling hygiene and simple wild-game recipes."
+      "Week 2: Practise quiet walking, wind checking, and judging distances accurately outdoors.",
+      "Week 3: Study animal anatomy so you aim at vital organs for a clean, humane shot.",
+      "Week 4: Learn to gut, cool and keep game clean, and try simple wild-game recipes."
     ],
     "ageLegal": {
       "minAge": 16,
@@ -64603,7 +64603,7 @@
   {
     "id": "garden-bird-feeding",
     "name": "Garden Bird Feeding",
-    "tagline": "Turn your balcony or yard into a busy birdwatching hub",
+    "tagline": "Put out food and water, and watch the birds that visit",
     "domain": "Outdoors & Nature",
     "subdomain": "Gardening & Conservation",
     "icon": "bird",
@@ -64626,10 +64626,10 @@
       "animals",
       "observation"
     ],
-    "summary": "Attract finches, tits, robins, nuthatches, and woodpeckers right outside your window with quality sunflower hearts, suet, fresh water, and smart placement. Hygiene & safety: scrub feeders weekly with mild disinfectant to prevent trichomonosis/disease, move stations slightly to avoid dropping buildup, and keep clear of ambush spots for cats or glass-strike hazards.",
+    "summary": "Attract finches, tits, robins, nuthatches and woodpeckers right outside your window with good sunflower hearts (shelled seeds), suet (hard fat), fresh water and careful placing. Hygiene & safety: scrub feeders weekly with mild disinfectant to prevent trichomonosis/disease, move feeders a little now and then so droppings don't build up, and keep them away from places where cats can pounce or birds can hit glass.",
     "firstTenMinutes": [
-      "Pick a spot you can see, about 2 m from shrubs so birds can dart to cover, and either within 1 m of a window or well away from it, to prevent window strikes.",
-      "Buy a small bag of husk-free sunflower hearts (the universal favorite with zero messy shells).",
+      "Pick a spot you can see, about 2 m from shrubs so birds can dart to cover. Make it either within 1 m of a window or well away from it, so birds don't fly into the glass.",
+      "Buy a small bag of sunflower hearts with no husks (a bird favourite, with zero messy shells).",
       "Put out a shallow dish of clean drinking/bathing water at eye level."
     ],
     "resources": [
@@ -64700,11 +64700,11 @@
       ]
     },
     "typicalWeek": "5m refilling every few days + 15m weekly hot-soapy scrub & dry",
-    "firstMilestone": "Log 10 distinct wild bird species visiting your feeder station",
+    "firstMilestone": "Record 10 different wild bird species visiting your feeders",
     "nextSteps": [
-      "Week 2: Keep a tiny notebook tally by your kettle to spot seasonal arrival patterns.",
+      "Week 2: Keep a tiny notebook tally by your kettle to see which birds arrive in which season.",
       "Week 3: Add a suet block or unsalted peanuts to pull in woodpeckers, nuthatches, and wrens.",
-      "Week 4: If you notice any fluffed-up lethargic birds, take feeders down and disinfect for 2 weeks."
+      "Week 4: If you see any birds looking puffed up and sluggish, take feeders down and disinfect for 2 weeks."
     ],
     "weather": "all-weather",
     "needsCar": false,
@@ -64714,7 +64714,7 @@
   {
     "id": "garden-design",
     "name": "Garden Design",
-    "tagline": "Plan outdoor rooms, paths, light, and year-round planting",
+    "tagline": "Plan a garden: where to sit, where to walk and what to plant",
     "domain": "Outdoors & Nature",
     "subdomain": "Gardening & Conservation",
     "icon": "layout-grid",
@@ -64737,11 +64737,11 @@
       "drawing",
       "home"
     ],
-    "summary": "Think like a landscape architect — mapping sun/shade paths, sightlines, privacy screens, seating zones, and structural winter evergreens before digging a single hole. You can practice on your own courtyard, a friend's patio, or purely on paper.",
+    "summary": "Think like a garden designer. Before digging a single hole, map where sun and shade fall, what you can see from where, screens for privacy, places to sit, and evergreen plants that give shape in winter. You can practise on your own courtyard, a friend's patio, or purely on paper.",
     "firstTenMinutes": [
-      "Sketch your outdoor space (or a dream balcony) roughly to scale on graph paper with north arrow.",
+      "Sketch your outdoor space (or a dream balcony) on graph paper, roughly to scale, with an arrow showing north.",
       "Note which parts are in sun and which in shade right now (check again later in the day), plus the view from your favourite window.",
-      "Circle one practical desire (morning coffee spot, herb reach, hidden bin screen) as the anchor."
+      "Circle one practical wish (morning coffee spot, herbs in reach, hidden bins) to plan around."
     ],
     "resources": [
       {
@@ -64806,10 +64806,10 @@
       ]
     },
     "typicalWeek": "1–2× 45m sketch/site-observation sessions as seasons shift",
-    "firstMilestone": "Complete a scaled site survey and planting concept plan for one real bed or patio",
+    "firstMilestone": "Measure one real bed or patio, draw it to scale and plan what to plant there",
     "nextSteps": [
-      "Week 2: Test the '70/30 structure rule' — evergreens/hardscape form bones while flowers add seasonal pops.",
-      "Week 3: Layer three heights (canopy, mid-shrub, groundcover) for depth even in narrow spaces.",
+      "Week 2: Try the '70/30 structure rule': evergreens and paving or walls give the shape, while flowers add seasonal colour.",
+      "Week 3: Use three plant heights (small tree, shrub, ground cover) for depth even in narrow spaces.",
       "Week 4: Lay out shapes with a garden hose or string in real life before cutting turf or buying pots."
     ],
     "location": {
@@ -64838,7 +64838,7 @@
   {
     "id": "gardening",
     "name": "Gardening",
-    "tagline": "Tend outdoor beds, soil, shrubs, and seasonal backyard life",
+    "tagline": "Look after flower beds, soil and shrubs through the seasons",
     "domain": "Outdoors & Nature",
     "subdomain": "Gardening & Conservation",
     "icon": "sprout",
@@ -64861,11 +64861,11 @@
       "gardening",
       "plants"
     ],
-    "summary": "General hands-on outdoor gardening — caring for mixed beds, pruning shrubs, enriching living soil, and growing a mix of ornamentals, herbs, and edibles. Distinct from indoor windowsill herbs or dedicated veg-only plots: it's the calm rhythm of tending an entire outdoor patch across all four seasons.",
+    "summary": "Hands-on outdoor gardening: caring for mixed beds, pruning (trimming) shrubs, feeding the soil, and growing a mix of decorative plants, herbs and food. It is not the same as herbs on an indoor windowsill or a plot just for veg. It is the calm rhythm of looking after a whole outdoor patch through all four seasons.",
     "firstTenMinutes": [
-      "Walk your yard or patio and pick just ONE small corner (1×1m bed or 3 big pots) as your starter zone.",
-      "Squeeze a damp handful of soil: sandy falls apart, clay forms a sticky ribbon, loam crumbles softly.",
-      "Pull five weeds, clear debris, and look up your local hardiness/frost-free planting dates."
+      "Walk round your garden or patio and pick just ONE small corner (1×1m bed or 3 big pots) as your starting area.",
+      "Squeeze a damp handful of soil: sandy soil falls apart, clay forms a sticky ribbon, and loam (a good mix) crumbles softly.",
+      "Pull five weeds, clear litter and dead bits, and look up when frosts end and planting starts where you live."
     ],
     "resources": [
       {
@@ -64929,11 +64929,11 @@
       ]
     },
     "typicalWeek": "2–3× 20m watering/weeding checks + 1 weekend hour planting or tidying",
-    "firstMilestone": "Clear, mulch, and establish one self-sustaining mixed bed through an entire growing season",
+    "firstMilestone": "Clear one mixed bed, cover the soil with mulch and keep it growing well for a whole growing season",
     "nextSteps": [
-      "Week 2: Lay a 3cm mulch layer over bare soil to slash watering and suppress weeds.",
-      "Week 3: Try dividing a crowded perennial or taking softwood lavender/rosemary cuttings for free.",
-      "Week 4: Start a simple seasonal garden log noting bloom dates, frosts, and favorite performers."
+      "Week 2: Lay 3cm of mulch (e.g. bark) over bare soil to save watering and stop weeds.",
+      "Week 3: Try splitting a crowded perennial (a yearly-returning plant) or taking soft lavender/rosemary cuttings for free.",
+      "Week 4: Start a simple garden diary noting when things flower, frosts, and which plants do best."
     ],
     "location": {
       "kind": "venue",
@@ -64963,7 +64963,7 @@
   {
     "id": "gold-panning",
     "name": "Gold Panning",
-    "tagline": "Swirl river gravels to separate heavy flakes of natural gold",
+    "tagline": "Swirl river gravel in a pan to find flakes of gold",
     "domain": "Outdoors & Nature",
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "gem",
@@ -64985,11 +64985,11 @@
       "water",
       "exploration"
     ],
-    "summary": "Use density and gentle swirling motion in a riffled pan to separate heavy black-sand magnetite and gleaming gold specks from stream gravel. Legal & safety: always check local prospecting laws and active mining claims (pan only on public/permitted streams), guard against cold-water hypothermia, and fill in any holes left in the bank.",
+    "summary": "Gently swirl stream gravel in a ridged pan. Heavy bits, such as black sand (magnetite, an iron mineral) and specks of gold, sink and stay behind. Legal & safety: always check local prospecting laws and active mining claims (pan only on public/permitted streams), guard against cold-water hypothermia, and fill in any holes left in the bank.",
     "firstTenMinutes": [
-      "Research historic placer-gold streams near you and verify public recreational panning permissions.",
-      "Watch a 2-minute demo of the three moves: stratify (shake), wash (tilt forward), and swirl down to black sand.",
-      "Practice panning with gravel and a couple of flattened copper BBs or lead-free sinkers in a tub at home."
+      "Find streams near you with a history of gold in the gravel, and check that the public is allowed to pan there for fun.",
+      "Watch a 2-minute demo of the three moves: shake (so heavy bits sink), wash (tilt forward), and swirl down to black sand.",
+      "Practise panning at home in a tub, with gravel and a couple of flattened copper BBs (tiny pellets) or lead-free fishing weights."
     ],
     "resources": [
       {
@@ -65053,11 +65053,11 @@
       ]
     },
     "typicalWeek": "1 occasional sunny weekend half-day creek session",
-    "firstMilestone": "Spot your first genuine heavy black-sand line and tiny gleaming gold flake ('color')",
+    "firstMilestone": "Spot your first line of heavy black sand and a tiny flake of gold (called 'color')",
     "nextSteps": [
-      "Week 2: Learn to read inside bends, behind big boulders, and bedrock cracks where heavy gold drops.",
-      "Week 3: Distinguish real gold (malleable, stays golden in shade) from shiny fool's pyrite/mica.",
-      "Week 4: Keep an index card inside each vial logging river, bend, and conditions."
+      "Week 2: Learn where heavy gold drops: inside bends, behind big boulders, and cracks in bedrock.",
+      "Week 3: Tell real gold (bendable, stays golden in shade) from shiny fool's pyrite/mica.",
+      "Week 4: Keep an index card inside each vial (small tube) noting the river, bend and conditions."
     ],
     "weather": "fair-weather",
     "needsCar": true,
@@ -65069,7 +65069,7 @@
   {
     "id": "grafting",
     "name": "Grafting",
-    "tagline": "Fuse heirloom scion twigs onto hardy rootstocks to clone trees",
+    "tagline": "Join a twig from a prized tree onto new roots to copy the tree",
     "domain": "Outdoors & Nature",
     "subdomain": "Gardening & Conservation",
     "icon": "scissors",
@@ -65091,11 +65091,11 @@
       "botany",
       "plants"
     ],
-    "summary": "Join a dormant twig (scion) from a treasured apple, pear, or rose onto a vigorous rootstock so their living cambium layers knit together — letting you save rare heirloom varieties or grow multiple fruit types on one tree. Safety: keep the razor-sharp grafting knife moving smoothly away from your thumb and fingers.",
+    "summary": "Join a resting winter twig (the scion) from a treasured apple, pear or rose onto a strong rooted young plant (the rootstock), so the living layers under their bark (the cambium) grow together. This lets you save rare old varieties or grow several types of fruit on one tree. Safety: keep the razor-sharp grafting knife moving smoothly away from your thumb and fingers.",
     "firstTenMinutes": [
-      "Watch a clear cross-section diagram of the thin green cambium ring just beneath bark.",
-      "Practice clean, flat angled cuts on spare willow, hazel, or apple prunings (zero pressure!).",
-      "Check if a local orchard group hosts a winter scion-exchange or grafting workshop."
+      "Look at a clear cut-through diagram of the thin green layer (cambium) just beneath bark.",
+      "Practise clean, flat angled cuts on spare willow, hazel, or apple twigs (zero pressure, just practice!).",
+      "Check if a local orchard group hosts a winter twig (scion) swap or grafting workshop."
     ],
     "resources": [
       {
@@ -65160,11 +65160,11 @@
       ]
     },
     "typicalWeek": "Seasonal craft: 1–2 winter bench sessions + quick spring bud checks",
-    "firstMilestone": "Watch green leaves push out of a dormant twig you personally grafted",
+    "firstMilestone": "Watch green leaves push out of a resting twig you grafted yourself",
     "nextSteps": [
-      "Week 2: Master the whip-and-tongue graft on straight pencil-thick practice twigs.",
-      "Week 3: Label every single union with aluminum tags (sharpie fades outdoors in one summer!).",
-      "Week 4: Gently remove any lower suckers sprouting below the graft union."
+      "Week 2: Practise the whip-and-tongue (slanted, interlocking) graft on pencil-thick twigs.",
+      "Week 3: Label every single join with aluminium tags (sharpie fades outdoors in one summer!).",
+      "Week 4: Gently remove any suckers (new shoots) growing below the join."
     ],
     "location": {
       "kind": "venue",
@@ -65427,7 +65427,7 @@
       "observation",
       "safety"
     ],
-    "summary": "Field observation of amphibians and reptiles — checking sunlit stone walls for basking lizards, listening to pond choruses on mild rainy spring nights, and gently peeking beneath cover boards. Safety & ethics: NEVER handle venomous snakes or disturb hibernacula, always leave rocks/logs exactly as found, clean boots between ponds (prevents chytrid fungus!), and follow wildlife-protection laws.",
+    "summary": "Watching amphibians and reptiles in the wild: sunlit stone walls for basking lizards, pond choruses on mild rainy spring nights, and gentle peeks under cover boards. Safety & ethics: NEVER handle venomous snakes or disturb hibernacula (winter sleeping spots), always leave rocks/logs exactly as found, clean boots between ponds (prevents deadly chytrid fungus!), and follow wildlife-protection laws.",
     "firstTenMinutes": [
       "Look up which native reptiles and amphibians live in your region (and whether any are venomous or protected).",
       "Check tonight's forecast: warm humid evenings after spring rain bring frogs, toads, and newts out.",
@@ -65493,11 +65493,11 @@
       ]
     },
     "typicalWeek": "1× 45–90m sunny wall walk or mild rainy dusk pond check",
-    "firstMilestone": "Research your region's native amphibians and reptiles, complete a quiet field walk checking sun-warmed edges or damp ponds, and log one photo or audio call cleanly.",
+    "firstMilestone": "Find out which amphibians and reptiles are native to your region, take a quiet walk checking sunny edges or damp ponds, and record one clear photo or sound clip of a call.",
     "nextSteps": [
-      "Week 2: Practice 'biosecurity boot cleaning' between wetlands and distinguish frogspawn clumps from toadspawn ribbons and newt egg-wrapped leaves.",
-      "Week 3: Compare diurnal basking spots (south-facing stone walls, bramble margins at 10–11 AM) against damp road verges after dark (go with someone and wear hi-vis).",
-      "Week 4: Submit sightings to a regional herp atlas or iNaturalist with sensitive locations obscured so rare hibernacula and breeding ponds stay protected."
+      "Week 2: Practise 'biosecurity boot cleaning' (washing off germs) between wetlands. Learn to tell frogspawn (clumps) from toadspawn (ribbons) and newt eggs (wrapped in leaves).",
+      "Week 3: Compare daytime sunbathing spots (south-facing stone walls, bramble edges at 10–11 AM) with damp roadside grass after dark (go with someone and wear hi-vis).",
+      "Week 4: Send sightings to a regional herp (reptile and amphibian) atlas or iNaturalist. Hide exact sensitive locations so rare hibernacula and breeding ponds stay protected."
     ],
     "location": {
       "kind": "venue",
@@ -65550,11 +65550,11 @@
       "fitness",
       "nature"
     ],
-    "summary": "General day hiking across woodland loops, rolling ridges, and scenic coastal paths — distinct from all-weather micro-walks or overnight backpacking. Tip: check out forest preserves for free trails! Channels to follow: Darwin on the Trail, Homemade Wanderlust, and Outdoor Boys. Pack water, weather layers, offline maps, and share your route plan.",
+    "summary": "Day walks on woodland loops, rolling ridges and coastal paths. This is different from short walks in any weather or overnight trips with a backpack. Tip: check out forest preserves (protected forests) for free trails! Channels to follow: Darwin on the Trail, Homemade Wanderlust, and Outdoor Boys. Pack water, layers for the weather, offline maps, and share your route plan.",
     "firstTenMinutes": [
-      "Check out regional forest preserves, county parks, or national trails near you for free marked loops.",
-      "Pick a 5–8km starter loop with modest elevation and check sunrise/sunset and wind forecasts.",
-      "Download an offline trail map and watch one short video from Darwin on the Trail or Homemade Wanderlust on layering basics."
+      "Look for free signposted loop walks in forest preserves, county parks or national trails near you.",
+      "Pick a 5–8km starter loop without much climbing, and check sunrise/sunset and wind forecasts.",
+      "Download an offline trail map and watch one short video from Darwin on the Trail or Homemade Wanderlust on how to dress in layers."
     ],
     "resources": [
       {
@@ -65618,11 +65618,11 @@
       ]
     },
     "typicalWeek": "1× 2–4h weekend trail loop (plus optional midweek leg-stretcher)",
-    "firstMilestone": "Complete a scenic 10–15km day hike comfortably with dialed layers and zero blisters",
+    "firstMilestone": "Complete a 10–15km day hike comfortably, with clothing layers that work and zero blisters",
     "nextSteps": [
-      "Week 2: Check out Darwin on the Trail / Homemade Wanderlust / Outdoor Boys clips for smart comfort hacks.",
-      "Week 3: Practice switching to a slightly earlier departure to catch quiet trails and morning light.",
-      "Week 4: Tackle a new trailhead with 300–500m of elevation gain using a steady rhythmic pace."
+      "Week 2: Check out Darwin on the Trail / Homemade Wanderlust / Outdoor Boys clips for smart tips on staying comfortable.",
+      "Week 3: Try setting off a bit earlier to catch quiet trails and morning light.",
+      "Week 4: Try a new trail with 300–500m of climbing, keeping a steady pace."
     ],
     "location": {
       "kind": "venue",
@@ -65943,7 +65943,7 @@
   {
     "id": "ice-fishing",
     "name": "Ice Fishing",
-    "tagline": "Drill a clean winter hole and jig calmly on frozen lakes",
+    "tagline": "Cut a hole in a frozen lake and fish through it",
     "domain": "Outdoors & Nature",
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "anchor",
@@ -65966,11 +65966,11 @@
       "water",
       "safety"
     ],
-    "summary": "Head onto safely frozen northern lakes with a short stubby jigging rod, hand auger, and warm insulated boots to target perch, walleye, and trout. CRITICAL SAFETY: never go alone, carry neck-worn ice picks/claws, verify at least 10cm (4 in) of clear solid blue ice with local reports, avoid moving currents/springs/docks, and dress for windchill. Irish lakes and canals are not safe to walk on when frozen: do this only somewhere with reliable winter ice.",
+    "summary": "Head onto safely frozen northern lakes with a short stubby rod for jigging (bobbing the bait up and down), a hand auger (ice drill) and warm insulated boots to catch perch, walleye and trout. CRITICAL SAFETY: never go alone, carry neck-worn ice picks/claws, verify at least 10cm (4 in) of clear solid blue ice with local reports, avoid moving currents/springs/docks, and dress for windchill. Irish lakes and canals are not safe to walk on when frozen: do this only somewhere with reliable winter ice.",
     "firstTenMinutes": [
-      "Check official regional ice-thickness advisories and fishing licenses before packing anything.",
-      "Review the buddy rule + self-rescue ice-pick drill (turn back toward the thicker ice you came from).",
-      "Learn the classic starter setup: short medium-light rod + tiny vertical jig tipped with a waxworm or minnow."
+      "Check official regional advice on ice thickness, and fishing licence rules, before packing anything.",
+      "Go over the buddy rule and how to rescue yourself with ice picks (turn back toward the thicker ice you came from).",
+      "Learn the classic starter setup: a short medium-light rod and a tiny jig (small weighted lure) with a waxworm or minnow on it."
     ],
     "resources": [
       {
@@ -66024,11 +66024,11 @@
       ]
     },
     "typicalWeek": "1× 3–5h bright winter morning outing during verified safe-ice months",
-    "firstMilestone": "Drill a clean hole safely with a buddy and jig up your first winter perch or panfish",
+    "firstMilestone": "Drill a clean hole safely with a buddy and catch your first winter perch or other small fish",
     "nextSteps": [
-      "Week 2: Check hole depth right away — keep lures hovering 15–45cm off the bottom.",
-      "Week 3: Try gentle lift-drop-pause jigging cadences; cold fish often strike right on the dead pause.",
-      "Week 4: Pack a thermos of hot broth and spare dry wool gloves inside a ziplock bag."
+      "Week 2: Check how deep the water is right away, and keep lures hovering 15–45cm off the bottom.",
+      "Week 3: Try a gentle lift, drop and pause rhythm. Cold fish often bite just when the bait stops.",
+      "Week 4: Pack a flask of hot broth and spare dry wool gloves inside a ziplock bag."
     ],
     "weather": "seasonal",
     "needsCar": true,
@@ -66466,7 +66466,7 @@
   {
     "id": "lighthouse-hunting",
     "name": "Lighthouse Hunting",
-    "tagline": "Seek out coastal beacons, foghorns, and maritime architecture",
+    "tagline": "Visit lighthouses and learn how to tell them apart",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
     "icon": "sunrise",
@@ -66489,10 +66489,10 @@
       "travel",
       "logging"
     ],
-    "summary": "Turn breezy coastal walks and road trips into treasure hunts for historic lighthouses — learning Fresnel lens optics, unique daymark stripe patterns, and characteristic light-flash rhythms. Safety: respect cliff edges, wet breakwater waves, and high-tide causeway crossings during coastal swell.",
+    "summary": "Turn coastal walks and road trips into treasure hunts for historic lighthouses — learning their Fresnel lenses, daytime stripe patterns (daymarks), and flash rhythms. Safety: respect cliff edges, wet breakwater (sea wall) waves, and high-tide causeway (sea road) crossings during coastal swell.",
     "firstTenMinutes": [
       "Open a coastal map or Wikipedia's list of lighthouses in your region and pin the nearest 3 beacons.",
-      "Look up one beacon's 'light characteristic' (e.g., Fl(2) W 10s = two white flashes every 10 seconds).",
+      "Look up one beacon's 'light characteristic' (flash pattern, e.g., Fl(2) W 10s = two white flashes every 10 seconds).",
       "Check tide and wind forecasts before walking any pier or tidal headland path."
     ],
     "resources": [
@@ -66565,11 +66565,11 @@
       ]
     },
     "typicalWeek": "1× 20m route/tide lookup, plus 1× half-day coastal outing every 1–2 weeks",
-    "firstMilestone": "Visit one accessible coastal beacon safely above the swell line, identify its daymark pattern and light characteristic (e.g., Fl(2) W 10s), and sketch or photograph the tower.",
+    "firstMilestone": "Visit one lighthouse you can reach safely, staying above where the waves reach. Identify its daymark (daytime pattern) and light characteristic (e.g., Fl(2) W 10s), and sketch or photograph the tower.",
     "nextSteps": [
-      "Week 2: Learn the difference between flashing (Fl), occulting (Oc), and isophase (Iso) rhythms—plus red/white sector lights—by decoding 5 beacons on OpenSeaMap.",
-      "Week 3: Study Fresnel lens orders (1st-order massive harbor optics down to 6th-order pier lights) and trace how your local beacons overlap along one shipping lane.",
-      "Week 4: Time a safe dusk viewing from shore to watch a lighthouse's actual beam rotation with a stopwatch and confirm its published flash period."
+      "Week 2: Learn flashing (Fl, mostly dark), occulting (Oc, mostly lit), and isophase (Iso, equal) rhythms—plus red/white sector lights—by decoding 5 beacons on OpenSeaMap.",
+      "Week 3: Study Fresnel lens sizes, called orders (huge 1st-order harbour lenses down to 6th-order pier lights), and trace how your local lights overlap along one shipping route.",
+      "Week 4: From a safe spot on shore at dusk, watch a lighthouse beam turn and use a stopwatch to check its published flash timing."
     ],
     "location": {
       "kind": "venue",
@@ -66599,7 +66599,7 @@
   {
     "id": "litter-picking",
     "name": "Litter Picking",
-    "tagline": "Clear local parks, trails, and waterways on peaceful walks",
+    "tagline": "Pick up litter in local parks, on trails and by water",
     "domain": "Outdoors & Nature",
     "subdomain": "Gardening & Conservation",
     "icon": "check",
@@ -66621,7 +66621,7 @@
       "walking",
       "sustainability"
     ],
-    "summary": "Turn a daily stroll or beach visit into visible neighborhood impact with a lightweight grabber stick and tough bag — leaving trails, hedges, and streams measurably cleaner. Safety: never pick up sharps/needles, unknown chemical containers, or broken glass bare-handed; use heavy gloves and report hazards to the council.",
+    "summary": "Take a light grabber stick and a tough bag on a daily stroll or beach visit. You can see the difference you make: cleaner trails, hedges and streams. Safety: never pick up sharps/needles, unknown chemical containers, or broken glass bare-handed; use heavy gloves and report hazards to the council.",
     "firstTenMinutes": [
       "Pick one 15-minute loop (your street, nearest canal, or park gate) that collects blown wrappers.",
       "Check if your local council or community group lends free high-vis vests, grabbers, and bags.",
@@ -66684,11 +66684,11 @@
       ]
     },
     "typicalWeek": "1× 30m weekend loop or 10m add-on to existing dog/coffee walks",
-    "firstMilestone": "Adopt one block or park corner and keep it visibly spotless across a full month",
+    "firstMilestone": "Take charge of one street or park corner and keep it visibly spotless across a full month",
     "nextSteps": [
-      "Week 2: Sort clean aluminum cans and glass bottles separately where curbside recycling allows.",
-      "Week 3: Invite a friend or join one monthly neighborhood clean-up morning.",
-      "Week 4: Log weird or bulky fly-tipped hazards to your local council reporting app."
+      "Week 2: Sort clean aluminium cans and glass bottles separately where kerbside recycling allows.",
+      "Week 3: Invite a friend or join one monthly neighbourhood clean-up morning.",
+      "Week 4: Report strange or bulky dumped (fly-tipped) hazards on your local council's reporting app."
     ],
     "weather": "all-weather",
     "needsCar": false,
@@ -66698,7 +66698,7 @@
   {
     "id": "lure-fishing",
     "name": "Lure Fishing",
-    "tagline": "Walk banks actively casting artificial jigs, cranks, and spinners",
+    "tagline": "Walk the water's edge, casting fake bait to catch fish",
     "domain": "Outdoors & Nature",
     "subdomain": "Fishing, Foraging & Searching",
     "icon": "target",
@@ -66719,11 +66719,11 @@
       "fishing",
       "water"
     ],
-    "summary": "Fast, mobile predator angling (perch, pike, bass, trout) using lightweight rods, braided line, and tiny pockets of artificial soft-plastics, spinners, or crankbaits — no messy bait bucket! Carry a fishing license, wire trace for toothy pike, barbless singles for gentle unhooking, and long-nose forceps.",
+    "summary": "Fishing on the move for perch, pike, bass, and trout with light rods, braided line, and a few lures (soft plastics, spinners, or crankbaits) — no messy bait bucket! Carry a fishing licence, wire trace for toothy pike, barbless single hooks for gentle unhooking, and long-nose forceps.",
     "firstTenMinutes": [
-      "Check local predator closed seasons and licensing rules for your nearest canal or river.",
-      "Pack down to one pocket box: 2 small soft shads, 1 inline spinner, and 1 small floating crankbait.",
-      "Learn the classic 'fan cast' — sweeping casts left-to-right near weeds/bridges before stepping 15m onward."
+      "Check closed seasons for these fish and the licence rules for your nearest canal or river.",
+      "Pack just one pocket box: 2 small soft shads (rubber fish), 1 inline spinner, and 1 small floating crankbait.",
+      "Learn the classic 'fan cast': cast in a spread from left to right near weeds or bridges, then move 15m on."
     ],
     "resources": [
       {
@@ -66787,11 +66787,11 @@
       ]
     },
     "typicalWeek": "1–2× 90m mobile 'street-fishing' evening canal or river loops",
-    "firstMilestone": "Feel a crisp electric strike directly through braided line and land your first lure-caught fish",
+    "firstMilestone": "Feel a fish bite sharply through the line and land your first fish caught on a lure",
     "nextSteps": [
-      "Week 2: Master the slow lift-and-drop bounce with soft rubber jigs along stone edges.",
-      "Week 3: Swap treble hooks for barbless singles on favorite spinners to cut snags and protect fish.",
-      "Week 4: Watch water clarity — bright chartreuse/silver in murky flow, natural translucent patterns in clear water."
+      "Week 2: Practise slowly lifting and dropping soft rubber jigs (weighted lures) along stone edges.",
+      "Week 3: On your favourite spinners, swap treble (triple) hooks for barbless single ones, to snag less and protect fish.",
+      "Week 4: Check how clear the water is: bright yellow-green or silver lures in murky water, natural see-through patterns in clear water."
     ],
     "location": {
       "kind": "venue",
@@ -66925,7 +66925,7 @@
   {
     "id": "moth-trapping",
     "name": "Moth Trapping",
-    "tagline": "Discover hundreds of stunning nocturnal moths on a lit sheet",
+    "tagline": "Attract moths to a lit sheet at night, then let them go",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
     "icon": "moon",
@@ -66947,11 +66947,11 @@
       "citizen-science",
       "nature"
     ],
-    "summary": "Live-trap (catch-and-release!) nocturnal moths by hanging a white bedsheet beside an outdoor lamp or joining free local moth-group evenings — revealing dazzling emerald, pink-striped hawkmoths and geometric beauties most people never know live in their yard. Ethics: release moths gently in shady hedgerows after dawn so birds don't swoop them, and shield neighbors from glare.",
+    "summary": "Catch night-flying moths alive (and let them go!) by hanging a white bedsheet beside an outdoor lamp or joining free local moth-group evenings. You may see emerald moths, pink-striped hawkmoths and patterned beauties most people never know live in their garden. Ethics: release moths gently in shady hedgerows after dawn so birds don't swoop them, and shield neighbours from glare.",
     "firstTenMinutes": [
       "Check tonight's conditions: warm, overcast, humid, low-wind nights produce ten times more moths.",
       "Drape a plain white sheet over a garden chair or washing line beside an existing bright porch bulb.",
-      "Check local moth-recording groups for free morning 'trap-opening' meetups where experts lend UV traps."
+      "Check local moth-recording groups for free morning 'trap-opening' meetups where experts lend UV (ultraviolet light) traps."
     ],
     "resources": [
       {
@@ -67021,9 +67021,9 @@
     "typicalWeek": "1× 30–45m calm, overcast evening check (plus 10m gentle dawn release)",
     "firstMilestone": "Run one warm, cloudy porch-sheet evening (or join a free local trap-opening meetup), photograph 5 distinct moths clearly, and release all safely into shaded undergrowth.",
     "nextSteps": [
-      "Week 2: Track minimum overnight temperature, wind, and moon phase in a quick notebook to see why overcast humid nights out-produce bright clear full-moon evenings.",
-      "Week 3: Separate 3 core moth families by resting silhouette—geometrids (flat triangles), noctuids (steep roofs), and hawkmoths or micros.",
-      "Week 4: Verify tricky worn specimens via iNaturalist or a local county moth recorder, noting exact flight dates and shielding lights politely from neighbors' windows."
+      "Week 2: Note the lowest night temperature, wind and moon phase in a quick notebook to see why cloudy, humid nights bring more moths than bright, clear full-moon ones.",
+      "Week 3: Tell 3 main moth groups apart by their shape at rest: geometrids (flat triangles), noctuids (steep roofs), and hawkmoths or micros (tiny moths).",
+      "Week 4: Check tricky worn moths with iNaturalist or a local county moth recorder. Note exact flight dates and politely shield lights from neighbours' windows."
     ],
     "location": {
       "kind": "venue",
@@ -67050,7 +67050,7 @@
   {
     "id": "motorcycle-touring",
     "name": "Motorcycle Touring",
-    "tagline": "Link scenic mountain passes and backroads over multi-day rides",
+    "tagline": "Ride a motorbike on scenic back roads over several days",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
     "icon": "compass",
@@ -67073,11 +67073,11 @@
       "mechanical",
       "safety"
     ],
-    "summary": "Long-distance two-wheeled travel along quiet regional twisties, alpine passes, and coastal highways — combining machine prep, minimalist luggage, and full sensory immersion in weather and terrain. Safety: hold proper motorcycle licensing, always wear full armored gear (helmet, jacket, gloves, boots — ATGATT), watch fatigue windows, and leave huge margins on blind corners and gravel.",
+    "summary": "Long two-wheeled trips on quiet twisty roads, mountain passes, and coast roads — getting the bike ready, packing light, and soaking up weather and terrain. Safety: hold proper motorcycle licensing, always wear full armoured gear (helmet, jacket, gloves, boots — ATGATT: all the gear, all the time), watch for tiredness, and leave huge margins on blind corners and gravel.",
     "firstTenMinutes": [
-      "Inspect your existing riding license/permit status and check local licensing progression courses.",
-      "Sketch a dreamy 1-day 200km backroad loop near home avoiding motorways entirely.",
-      "List your core T-CLOCS pre-ride checks (Tires, Controls, Lights, Oil, Chassis, Stands)."
+      "Check which motorbike licence or permit you have, and what local courses you need to move up.",
+      "Sketch a dream 1-day 200km loop on back roads near home, avoiding motorways entirely.",
+      "List your main T-CLOCS checks to do before riding (Tyres, Controls, Lights, Oil, Chassis (frame), Stands)."
     ],
     "resources": [
       {
@@ -67141,11 +67141,11 @@
       ]
     },
     "typicalWeek": "1× weekend 200–350km scenic backroad loop + quick chain/tire check",
-    "firstMilestone": "Complete a smooth, fatigue-free 2-day backroad overnighter with lightweight soft luggage",
+    "firstMilestone": "Complete a smooth 2-day back-road trip with a night away, light soft bags and no exhaustion",
     "nextSteps": [
-      "Week 2: Pack a flat tire plug kit + mini 12V compressor and practice finding your chain tension spec.",
-      "Week 3: Build a habit of 10-minute hydration/stretch pauses every 90 minutes before fatigue creeps in.",
-      "Week 4: Load a curated GPX twisty route onto OsmAnd or Calimoto for offline navigation."
+      "Week 2: Pack a puncture plug kit and mini 12V air pump, and practise finding the right chain tightness for your bike.",
+      "Week 3: Get into the habit of a 10-minute break to drink and stretch every 90 minutes, before tiredness creeps in.",
+      "Week 4: Load a chosen twisty route (a GPX map file) onto OsmAnd or Calimoto so you can navigate offline."
     ],
     "ageLegal": {
       "minAge": 16,
@@ -67253,7 +67253,7 @@
   {
     "id": "mushroom-identification",
     "name": "Mushroom Identification",
-    "tagline": "Identify wild mushrooms using spore prints, gills, and field guides",
+    "tagline": "Work out which wild mushrooms are which, using field guides",
     "domain": "Outdoors & Nature",
     "subdomain": "Wildlife & Nature Watching",
     "icon": "microscope",
@@ -67276,10 +67276,10 @@
       "science",
       "safety"
     ],
-    "summary": "Going far deeper than photo apps: you check the gills, the whole stem and its base, nearby trees, colour changes when bruised, smell, and the spore print left overnight. CRITICAL SAFETY: treat this strictly as look-and-learn science until trained by an expert — NEVER consume any wild mushroom without 100% absolute certainty across multiple verified traits (deadly Amanita/Galerina lookalikes kill).",
+    "summary": "This goes far deeper than photo apps. You check the gills (thin blades under the cap), the whole stem and its base, nearby trees, colour changes when bruised, smell, and the spore print (the dusty mark left overnight). CRITICAL SAFETY: treat this strictly as look-and-learn science until trained by an expert — NEVER consume any wild mushroom without 100% absolute certainty across multiple verified traits (deadly Amanita/Galerina lookalikes kill).",
     "firstTenMinutes": [
-      "Pick a damp autumn woodland walk (after rain is magic) and bring your phone solely for *underneath* photos.",
-      "Learn the 4 essential ID shots: cap top, underside gills/pores, full stem base (ring/volva!), and nearby trees.",
+      "Go for a damp autumn walk in the woods (just after rain is best) and bring your phone just for photos of the *underneath*.",
+      "Learn the 4 essential ID shots: cap top, underside gills/pores, full stem base (ring/cup!), and nearby trees.",
       "Make a free spore print at home tonight: set one fallen cap gill-down on white or black paper under a bowl, out of reach of children and pets, and wash your hands afterwards."
     ],
     "resources": [
@@ -67349,11 +67349,11 @@
       ]
     },
     "typicalWeek": "1× 60–90m autumn woodland foray + 15m overnight spore-print check",
-    "firstMilestone": "Take your first crisp white vs brown spore print and key out 5 distinct fungal genera",
+    "firstMilestone": "Take your first clear spore print, noting white or brown, and work out 5 different genera (groups) of fungi",
     "nextSteps": [
       "Week 2: Separate mushrooms strictly by underside first: gills, pores (boletes), teeth, or ridges (chanterelles).",
-      "Week 3: Note exact host tree (oak, birch, pine) — many fungi are locked into single tree partnerships.",
-      "Week 4: Join a guided local mycological society walk to cross-check tricky lookalikes in person."
+      "Week 3: Note the exact tree it grows with (oak, birch, pine), as many fungi only partner with a single kind of tree.",
+      "Week 4: Join a guided walk with a local mushroom (mycological) society to check tricky lookalikes in person."
     ],
     "location": {
       "kind": "venue",
@@ -67375,7 +67375,7 @@
   {
     "id": "national-park-bagging",
     "name": "National Park Bagging",
-    "tagline": "Collect passport stamps and deep visits across protected parks",
+    "tagline": "Visit national parks properly and collect a stamp for each",
     "domain": "Outdoors & Nature",
     "subdomain": "Exploring & Places",
     "icon": "map-pin",
@@ -67397,7 +67397,7 @@
       "nature",
       "logging"
     ],
-    "summary": "Keep a lifelong quest to explore your country's national parks, state reserves, or protected landscapes — going deeper than a quick car-park photo by hiking at least one signature trail, talking to a ranger, and stamping a pocket park logbook.",
+    "summary": "A lifelong goal of exploring your country's national parks, state reserves or protected landscapes. Do more than take a quick car-park photo: hike at least one of the park's best-known trails, talk to a ranger and stamp a pocket park logbook.",
     "firstTenMinutes": [
       "Pull up the official list of national parks or nature reserves in your country and mark ones you've genuinely explored.",
       "Set one personal 'counts as visited' rule (e.g., hike 3km+ or attend a ranger talk, not just driving through).",
@@ -67463,11 +67463,11 @@
       ]
     },
     "typicalWeek": "1× 20m map/trail planning, plus 1× full-day park trip per month or weekend",
-    "firstMilestone": "Audit the parks you have already meaningfully explored against your personal rule, then plan and complete one unhurried trail + visitor-center stamp at the nearest new park.",
+    "firstMilestone": "Check which parks you have already explored properly, by your own rule. Then plan a visit to the nearest new park: walk one trail without rushing and get a visitor-centre stamp.",
     "nextSteps": [
-      "Week 2: Study the flagship biome, geology, and keystone species of your next target park before you go so the hike reads like a story.",
-      "Week 3: Check shuttle schedules, seasonal road closures, and quiet trailhead alternatives to avoid peak car-park congestion.",
-      "Week 4: Add a quick reflective entry in your logbook recording weather, trail distance, wildlife spotted, and one quiet overlook worth returning to in another season."
+      "Week 2: Before you go, read about your next park's main type of landscape, rocks and most important species, so the hike reads like a story.",
+      "Week 3: Check shuttle bus times, seasonal road closures and quieter places to start, to avoid packed car parks.",
+      "Week 4: Add a short logbook note: weather, trail distance, wildlife spotted, and one quiet viewpoint worth returning to in another season."
     ],
     "location": {
       "kind": "venue",
@@ -95558,7 +95558,7 @@
   {
     "id": "freediving",
     "name": "Freediving",
-    "tagline": "Calm breath-hold dives underwater with total relaxation",
+    "tagline": "Dive underwater while holding your breath, calm and relaxed",
     "domain": "Outdoors & Nature",
     "subdomain": "Water, Snow & Mountain",
     "icon": "waves",
@@ -95581,11 +95581,11 @@
       "focus",
       "safety"
     ],
-    "summary": "Descending underwater on a single relaxed breath—half mental stillness, half efficient hydrodynamics. Critical safety reminder: NEVER freedive or practice breath-holds in water alone (even in a bathtub or pool!), NEVER hyperventilate before diving, and take an accredited Level 1 course covering shallow-water blackout and one-up/one-down buddy rescue.",
+    "summary": "Diving underwater on a single relaxed breath. It is half keeping your mind calm and half moving smoothly through the water. Critical safety reminder: NEVER freedive or practise breath-holds in water alone (even in a bathtub or pool!), NEVER hyperventilate (breathe fast and deep) before diving, and take an accredited Level 1 course covering shallow-water blackout (passing out near the surface) and one-up/one-down buddy rescue.",
     "firstTenMinutes": [
-      "Enroll in an accredited beginner freediving course (AIDA 1/2, SSI, or PADI) with a certified instructor.",
-      "Practice slow diaphragmatic belly breathing and gentle relaxation on dry land—never in water unsupervised.",
-      "Learn gentle Frenzel ear equalization on land before your first shallow descent."
+      "Enrol in an accredited beginner freediving course (AIDA 1/2, SSI, or PADI) with a certified instructor.",
+      "Practise slow belly breathing and gentle relaxation on dry land—never in water unsupervised.",
+      "Learn the gentle Frenzel way of clearing your ears on land before your first shallow dive."
     ],
     "resources": [
       {
@@ -95649,11 +95649,11 @@
       ]
     },
     "typicalWeek": "1× buddy-supervised pool apnea session or guided line dive",
-    "firstMilestone": "Complete Level 1 certification with safe buddy rescue and a relaxed 10–15 m dive",
+    "firstMilestone": "Get your Level 1 certificate, with a safe buddy rescue and a relaxed 10–15 m dive",
     "nextSteps": [
-      "Week 2: Master dry-land Frenzel equalization so ear clearing feels effortless.",
-      "Week 3: Join a local freediving club for supervised one-up/one-down pool lane sessions.",
-      "Week 4: Always review dive plan, buddy signal checks, and surface recovery breaths before every drop."
+      "Week 2: Practise Frenzel ear clearing on dry land until it feels easy.",
+      "Week 3: Join a local freediving club for supervised one-up/one-down (taking turns) pool lane sessions.",
+      "Week 4: Before every dive, always go over the dive plan, buddy signal checks and recovery breathing at the surface."
     ],
     "location": {
       "kind": "venue",
@@ -95676,7 +95676,7 @@
   {
     "id": "gliding",
     "name": "Gliding",
-    "tagline": "Silent engineless flight riding invisible rising thermals",
+    "tagline": "Fly a plane with no engine, riding rising warm air",
     "domain": "Outdoors & Nature",
     "subdomain": "Flying & Remote Control",
     "icon": "plane",
@@ -95699,11 +95699,11 @@
       "focus",
       "safety"
     ],
-    "summary": "Pilot sleek fixed-wing sailplanes launched by winch or tow plane, reading clouds and ridge winds to stay aloft for hours without an engine. Safety reminder: train strictly through licensed gliding clubs under certified instructors, respect pre-flight inspections, airspace rules, and weather limits.",
+    "summary": "Fly sailplanes (gliders) launched by a winch or towed up by a plane. Read the clouds and the wind rising over hills to stay up for hours without an engine. Safety reminder: train strictly through licensed gliding clubs under certified instructors, respect pre-flight inspections, airspace rules, and weather limits.",
     "firstTenMinutes": [
       "Book an introductory trial flight with a local volunteer gliding club (far cheaper than powered flying).",
-      "Watch the ground crew run pre-flight control checks and wingtip running on launch.",
-      "Once safely airborne, feel how light stick and rudder inputs keep the yaw string centered on the canopy."
+      "Watch the ground crew check the controls and run holding the wingtip on launch.",
+      "Once safely up, feel how light stick and pedal moves keep the yaw string (a thread on the canopy) centred."
     ],
     "resources": [
       {
@@ -95762,11 +95762,11 @@
       ]
     },
     "typicalWeek": "1× full weekend day helping launch and taking 2–3 dual flights",
-    "firstMilestone": "Complete your first instructor-supervised smooth takeoff, thermal turn, and circuit landing",
+    "firstMilestone": "With an instructor, do your first smooth takeoff, turn in rising warm air, and landing circuit",
     "nextSteps": [
-      "Week 2: Learn how cumulus clouds mark rising warm air columns (thermals).",
-      "Week 3: Practice coordinated rudder-and-aileron turns watching the canopy yaw string.",
-      "Week 4: Study local airspace charts and club ground-crew winch safety routines."
+      "Week 2: Learn how cumulus (puffy white) clouds mark rising columns of warm air (thermals).",
+      "Week 3: Practise turning with rudder and ailerons (wing flaps) together, watching the yaw string.",
+      "Week 4: Study local airspace maps and the club's ground-crew safety routines for the winch."
     ],
     "location": {
       "kind": "venue",
@@ -96426,7 +96426,7 @@
   {
     "id": "horse-riding",
     "name": "Horse Riding",
-    "tagline": "Quiet balance, cues, and partnership astride a living animal",
+    "tagline": "Ride a horse, learning balance and how to guide it",
     "domain": "Outdoors & Nature",
     "subdomain": "Animals Outdoors",
     "icon": "compass",
@@ -96449,11 +96449,11 @@
       "patience",
       "safety"
     ],
-    "summary": "Communicating direction, rhythm, and trust with a horse through posture, weight shifts, legs, and gentle reins—spanning calm arena lessons, dressage, jumping, and scenic trail hacks. Safety reminder: always wear a certified riding helmet and sturdy heeled boots, learn around horses with an instructor, and respect horse body language.",
+    "summary": "You tell a horse where to go and how fast using how you sit, your weight, your legs and gentle reins. It ranges from calm lessons in an arena to dressage (precise trained movements), jumping and countryside rides called hacks. Safety reminder: always wear a certified riding helmet and sturdy heeled boots, learn around horses with an instructor, and respect horse body language.",
     "firstTenMinutes": [
       "Book a beginner group or private lesson at a licensed riding school (helmet and school horse included).",
-      "Wear long flexible pants and boots with a small distinct heel so feet cannot slip through stirrups.",
-      "Sit tall and relaxed in the saddle, letting your hips absorb the walk rhythm with soft quiet hands."
+      "Wear long stretchy trousers and boots with a small distinct heel so feet cannot slip through stirrups.",
+      "Sit tall and relaxed in the saddle, letting your hips move with the horse's walk, with soft, still hands."
     ],
     "resources": [
       {
@@ -96512,11 +96512,11 @@
       ]
     },
     "typicalWeek": "1× 45–60m riding-school lesson (plus grooming/tacking)",
-    "firstMilestone": "Control walk, halt, and rising trot smoothly around the arena without pulling the reins",
+    "firstMilestone": "Walk, stop and do a rising trot (rising and sitting in time) smoothly around the arena without pulling the reins",
     "nextSteps": [
-      "Week 2: Ask to learn grooming and tacking up—it builds calm confidence on the ground.",
-      "Week 3: Practice steady diagonals in the rising trot using your core instead of gripping knees.",
-      "Week 4: Enjoy a calm guided countryside trail hack once steering and halt feel solid."
+      "Week 2: Ask to learn grooming and tacking up (saddling)—it builds calm confidence on the ground.",
+      "Week 3: Practise rising with the correct leg pair (diagonal) in trot, using your core, not gripping knees.",
+      "Week 4: Enjoy a calm guided countryside ride (hack) once steering and stopping feel solid."
     ],
     "location": {
       "kind": "venue",
@@ -96538,7 +96538,7 @@
   {
     "id": "hot-air-ballooning",
     "name": "Hot-Air Ballooning",
-    "tagline": "Drifting silently at dawn above landscapes with the wind",
+    "tagline": "Help crew hot-air balloons and drift with the wind",
     "domain": "Outdoors & Nature",
     "subdomain": "Flying & Remote Control",
     "icon": "cloud",
@@ -96561,11 +96561,11 @@
       "nature",
       "safety"
     ],
-    "summary": "Lighter-than-air flight steered by altitude and wind layers—most enthusiasts start by volunteering on ground chase crews for local balloonists before ever paying for passenger flights or pilot ratings. Safety reminder: flights happen strictly under certified pilots in calm dawn/dusk wind windows; wear natural fibers and listen closely to landing briefings.",
+    "summary": "Flying in a balloon of hot air, which is lighter than the air around it. Pilots steer by going up or down into different winds. Most people start by volunteering on the ground crew that follows local balloons, before ever paying for passenger flights or pilot training. Safety reminder: flights happen strictly under certified pilots when the wind is calm at dawn/dusk; wear natural fibres and listen closely to landing briefings.",
     "firstTenMinutes": [
-      "Look up a regional balloon club and offer to help as a morning ground-crew volunteer (often earns free hops).",
-      "Dress in sturdy closed shoes, cotton layers (no flimsy synthetics near burners), and a cap.",
-      "Watch how the pilot tests surface wind direction before unpacking the envelope and inflating cold."
+      "Look up a regional balloon club and offer to help as a morning ground-crew volunteer (often earns free short flights).",
+      "Dress in sturdy closed shoes, cotton layers (no flimsy man-made fabrics near burners), and a cap.",
+      "Watch how the pilot tests ground wind direction before unpacking the balloon and filling it with cold air."
     ],
     "resources": [
       {
@@ -96625,11 +96625,11 @@
       ]
     },
     "typicalWeek": "Seasonal early-dawn launch or regional balloon fiesta weekend",
-    "firstMilestone": "Crew one full inflation, chase, and basket pack-up safely with a local pilot",
+    "firstMilestone": "Safely crew one whole flight with a local pilot: inflating, following and packing up",
     "nextSteps": [
-      "Week 2: Learn how morning ground inversions and gentle wind shear steer flight direction.",
-      "Week 3: Practice reading local METAR and low-level wind forecasts before sunrise.",
-      "Week 4: Volunteer at a regional balloon festival to meet pilots and see varied envelopes."
+      "Week 2: Learn how trapped cool morning air and winds changing with height steer your flight.",
+      "Week 3: Practise reading METAR (airport weather) and low wind forecasts before sunrise.",
+      "Week 4: Volunteer at a regional balloon festival to meet pilots and see different balloons."
     ],
     "location": {
       "kind": "venue",
@@ -96650,7 +96650,7 @@
   {
     "id": "ice-climbing",
     "name": "Ice Climbing",
-    "tagline": "Ascending frozen waterfalls with ice axes and crampons",
+    "tagline": "Climb frozen waterfalls with ice axes and spiked boots",
     "domain": "Outdoors & Nature",
     "subdomain": "Water, Snow & Mountain",
     "icon": "mountain",
@@ -96673,11 +96673,11 @@
       "mountains",
       "safety"
     ],
-    "summary": "Climbing frozen waterfalls, gullies, and alpine ice faces using sharp steel front-point crampons and twin curved ice tools. Safety reminder: strictly learn top-roped through certified mountain guides or experienced alpine clubs—ice quality, falling chunks, avalanche terrain, hypothermia, and tool placement demand formal training.",
+    "summary": "Climbing frozen waterfalls, gullies, and icy mountain faces using sharp steel crampons (boot spikes) and twin curved ice axes. Safety reminder: strictly learn top-roped (rope held from above) through certified mountain guides or experienced alpine clubs—ice quality, falling chunks, avalanche terrain, hypothermia, and tool placement demand formal training.",
     "firstTenMinutes": [
       "Book an introductory top-rope ice climbing day with a certified guide (boots, crampons, and tools rented).",
-      "Listen carefully to safe zone positioning so you stay completely clear of falling dinner-plate ice.",
-      "Tap gently swinging from the wrist and kick crampon front points flat into the ice with heels dropped."
+      "Listen carefully to where it is safe to stand, so you stay completely clear of falling 'dinner-plate' slabs of ice.",
+      "Swing the axe gently from the wrist, and kick the front spikes of your crampons straight into the ice with your heels dropped."
     ],
     "resources": [
       {
@@ -96741,11 +96741,11 @@
       ]
     },
     "typicalWeek": "Seasonal weekend guided or club top-rope outing",
-    "firstMilestone": "Climb a 20 m vertical frozen cascade cleanly on top-rope without over-gripping the tools",
+    "firstMilestone": "Climb a 20 m upright frozen waterfall smoothly on a top-rope without gripping the axes too hard",
     "nextSteps": [
-      "Week 2: Build endurance forearms and calm belay habits on indoor roped walls.",
-      "Week 3: Take an avalanche-awareness workshop if your winter ice venues sit below snow slopes.",
-      "Week 4: Practice fast knot-tying and layering adjustments while wearing thick insulated gloves."
+      "Week 2: Build forearm stamina and calm belaying (rope holding) on indoor walls.",
+      "Week 3: Take an avalanche-awareness workshop if your winter climbing spots sit below snow slopes.",
+      "Week 4: Practise tying knots fast and adding or removing layers while wearing thick insulated gloves."
     ],
     "location": {
       "kind": "venue",
@@ -97565,11 +97565,11 @@
       "nature",
       "safety"
     ],
-    "summary": "Explore lakes, rivers, canals, estuaries, and sheltered coves, either in a nimble sit-on-top or sit-in kayak with a double-blade paddle or in an open-deck canoe with a single blade, which suits multi-day camping trips. Safety reminder: always wear a properly fitted PFD (buoyancy aid), check wind, tide, river flow and water temperature, never paddle alone in cold or moving water, and practise capsize recovery first.",
+    "summary": "Explore lakes, rivers, canals, estuaries (river mouths) and sheltered coves. Use a nimble sit-on-top or sit-in kayak with a double-blade paddle, or an open canoe with a single blade, which suits camping trips over several days. Safety reminder: always wear a properly fitted PFD (buoyancy aid), check wind, tide, river flow and water temperature, never paddle alone in cold or moving water, and practise capsize recovery first.",
     "firstTenMinutes": [
-      "Rent a stable sit-on-top kayak or join a club beginner session with PFD and paddle included.",
-      "Hold the double-blade paddle slightly wider than shoulders and push with your top hand while rotating your torso.",
-      "Keep your strokes close to the hull for easy straight tracking instead of zigzagging."
+      "Rent a stable sit-on-top kayak or join a club beginner session with PFD (buoyancy aid) and paddle included.",
+      "Hold the double-blade paddle with hands slightly wider apart than your shoulders, and push with your top hand as you turn your upper body.",
+      "Keep your strokes close to the side of the boat so it goes straight instead of zigzagging."
     ],
     "resources": [
       {
@@ -97642,11 +97642,11 @@
       ]
     },
     "typicalWeek": "1× weekend 2-hour sheltered canal, lake, or estuary paddle",
-    "firstMilestone": "Paddle a calm 3 km out-and-back route cleanly with confident wide turning sweeps",
+    "firstMilestone": "Paddle a calm 3 km there-and-back route, turning confidently with wide sweeping strokes",
     "nextSteps": [
-      "Week 2: Practice reverse strokes and a smooth controlled stop without losing balance.",
-      "Week 3: Take a supervised pool/shallow-water wet-exit and self-rescue drill.",
-      "Week 4: Learn how offshore winds and tide times reshape coastal kayak routes."
+      "Week 2: Practise reverse strokes and a smooth controlled stop without losing balance.",
+      "Week 3: Do a supervised shallow-water drill: exit a capsized boat and self-rescue.",
+      "Week 4: Learn how offshore winds (blowing out to sea) and tide times change coastal kayak routes."
     ],
     "location": {
       "kind": "venue",
@@ -97882,7 +97882,7 @@
   {
     "id": "kitesurfing",
     "name": "Kitesurfing",
-    "tagline": "Harnessing ocean winds on a twin-tip board for soaring speed",
+    "tagline": "Ride a board across the water, pulled along by a big kite",
     "domain": "Outdoors & Nature",
     "subdomain": "Water, Snow & Mountain",
     "icon": "wind",
@@ -97905,10 +97905,10 @@
       "adventure",
       "safety"
     ],
-    "summary": "Standing on a compact wakeboard-style twin-tip pulled across flat lagoons or waves by a large inflatable power kite. Critical safety reminder: NEVER buy or launch a kitesurfing kite without formal IKO/BKSA-certified lessons—always check wind direction (avoid offshore winds!), rig clear of powerlines/people, and know your quick-release safety leash inside out.",
+    "summary": "You stand on a small board shaped the same at both ends (a twin-tip) while a large inflatable kite pulls you across flat lagoons or waves. Critical safety reminder: NEVER buy or launch a kitesurfing kite without formal IKO/BKSA-certified lessons—always check wind direction (avoid offshore winds!), rig clear of powerlines/people, and know your quick-release safety leash inside out.",
     "firstTenMinutes": [
       "Book a beginner Day-1 beach lesson with a certified kitesurf school (all gear included).",
-      "Start on sand with a tiny trainer kite learning the wind window (neutral zenith vs. power zone).",
+      "Start on sand with a tiny trainer kite, learning where it pulls gently (overhead) or hard.",
       "Drill your quick-release safety pull twice on dry land before touching any larger inflatable kite."
     ],
     "resources": [
@@ -97973,11 +97973,11 @@
       ]
     },
     "typicalWeek": "Seasonal windy weekend lagoon sessions once independent",
-    "firstMilestone": "Complete body-dragging upwind and your first controlled 20 m waterstart ride",
+    "firstMilestone": "Body-drag (kite pulls you through water) upwind and do your first controlled 20 m ride",
     "nextSteps": [
-      "Week 2: Practice flying a small 2-line foil trainer kite effortlessly with your eyes off the bar.",
-      "Week 3: Learn safe self-rescue pack-down steps in deep water with your instructor.",
-      "Week 4: Always read wind direction, gusts, tide, and beach launch hazards before rigging."
+      "Week 2: Practise flying a small 2-line foil trainer kite easily without looking at the bar.",
+      "Week 3: Learn with your instructor how to pack down the kite and rescue yourself safely in deep water.",
+      "Week 4: Always check wind direction, gusts, tide and dangers on the beach before setting up your kite."
     ],
     "location": {
       "kind": "venue",
@@ -98762,7 +98762,7 @@
   {
     "id": "mountaineering",
     "name": "Mountaineering",
-    "tagline": "Multi-terrain alpine summits across rock, snow, and glacier",
+    "tagline": "Climb mountains over rock, snow and ice",
     "domain": "Outdoors & Nature",
     "subdomain": "Water, Snow & Mountain",
     "icon": "mountain",
@@ -98786,11 +98786,11 @@
       "mapping",
       "safety"
     ],
-    "summary": "Reaching high-altitude peaks by combining hiking, scrambling, navigation, rope travel, crampons, and weather judgment. Critical safety reminder: never venture onto glaciers, snow slopes, or roped ridges untrained—take accredited alpine courses covering avalanche safety, crevasse rescue, navigation, and turnaround discipline.",
+    "summary": "Reaching high peaks by combining hiking, scrambling (using hands), navigation, rope travel, crampons, and weather judgment. Critical safety reminder: never venture onto glaciers, snow slopes, or roped ridges untrained—take accredited alpine courses covering avalanche safety, crevasse rescue, navigation, and knowing when to turn back.",
     "firstTenMinutes": [
       "Put a few kilos in a daypack and walk a hilly route near home at a steady pace to see how it feels.",
-      "Join a national alpine club (AAC, BMC, DAV, CAF) to access beginner skills courses and gear libraries.",
-      "Read a mountain weather forecast comparing valley temps, freezing level, and summit wind gusts."
+      "Join a national alpine club (AAC, BMC, DAV, CAF) for beginner skills courses and gear you can borrow.",
+      "Read a mountain weather forecast comparing valley temperatures, the height where it freezes, and wind gusts at the top."
     ],
     "resources": [
       {
@@ -98849,11 +98849,11 @@
       ]
     },
     "typicalWeek": "1× weekend long hill hike + 2× weekday cardio/rucking builds",
-    "firstMilestone": "Complete a guided non-technical alpine peak with proper layering, pacing, and ice-axe arrest drill",
+    "firstMilestone": "Climb an easy alpine peak with a guide, using good layers, pacing, and ice-axe slide-stopping practice",
     "nextSteps": [
-      "Week 2: Master map-and-compass bearing checks in low-visibility fog conditions.",
-      "Week 3: Practice essential alpine knots (figure-eight, clove hitch, Prusik) with cold gloves on.",
-      "Week 4: Always set a firm weather/turnaround time before leaving the trailhead."
+      "Week 2: Practise checking your direction with map and compass in thick fog.",
+      "Week 3: Practise key climbing knots (figure-eight, clove hitch, Prusik) with cold gloves on.",
+      "Week 4: Always set a firm weather limit and turn-back time before leaving the start of the trail."
     ],
     "location": {
       "kind": "venue",
