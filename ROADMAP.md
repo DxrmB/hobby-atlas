@@ -238,6 +238,14 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 
 ## Session log
 
+### 24 Dec 2026: fixes from a second review
+Charlie asked for every problem found by testing the live site to be fixed.
+- **Search**: “not”, “no”, “without” and “I hate” rule things out; company, age, amounts of money, sleep, evenings, winter, money-making and Irish (Gaeilge) are understood; everyday words are no longer “corrected” into other words. Depression, loneliness and crisis searches show the Samaritans and Childline numbers.
+- **Prices**: cards show the real starting cost, with “+ monthly” where there is an unavoidable fee, instead of a band based on the lowest figure. Cost filters say “Starts under €30”.
+- **Plain English**: 52 descriptions with very long sentences rewritten; app and brand names dropped from most hobby names (old names still searchable).
+- **Quiz**: picks that share reasons now each add something of their own.
+- **Find Nearby**: a second map server is asked if the first has not answered in 4 seconds.
+
 ### 24 Dec 2026: fixes from a 1–10 review
 Charlie asked for every weak point in a review of the live site to be fixed (this approved the four sports and the exam page).
 - **Search**: a sentence is read for what it asks (free, cheap, outside, at home, with friends, relaxing, creative, get fit, easy, quiet); leftover words are still searched.

@@ -314,9 +314,38 @@ function vibeWhy(hobby, vibe, intensity) {
 }
 
 // Why this pick suits these answers, in plain words: at most three lines.
-export function quizWhy(hobby, quiz = {}) {
+const YIELD_WHY = [
+  ["wear", "You can wear what you make"],
+  ["eat", "You can eat or drink what you make"],
+  ["give", "Makes things you can give or sell"],
+  ["display", "You end up with something to show"],
+];
+
+// Things about the hobby itself, to tell similar picks apart.
+function ownTraits(hobby) {
+  return [
+    YIELD_WHY.find(([id]) => hobby.yields?.includes(id))?.[1],
+    Array.isArray(hobby.needs) && !hobby.needs.length && "Nothing to buy",
+    hobby.onTheGo && "Works on a bus or a break",
+    hobby.session === "flexible" && "Stop any time you like",
+    hobby.skillCeiling === "infinite" && "You can keep improving for years",
+    hobby.skillCeiling === "casual" && hobby.learningCurve === "easy" && "Quick to get the hang of",
+    hobby.noise === "quiet" && hobby.mess === "clean" && "Quiet and tidy",
+  ].filter(Boolean);
+}
+
+// The reasons most of these picks have in common, which say little about any one of them.
+export function quizSharedWhy(hobbies, quiz) {
+  if (hobbies.length < 2) return new Set();
+  const counts = new Map();
+  for (const hobby of hobbies) for (const line of whyLines(hobby, quiz)) counts.set(line, (counts.get(line) || 0) + 1);
+  return new Set([...counts].filter(([, n]) => n > hobbies.length / 2).map(([line]) => line));
+}
+
+// Every reason a pick matches the answers, strongest first.
+function whyLines(hobby, quiz) {
   const lines = [];
-  const add = (text) => { if (text && !lines.includes(text) && lines.length < 3) lines.push(text); };
+  const add = (text) => { if (text && !lines.includes(text)) lines.push(text); };
   const eur = startEur(hobby);
   const money = hobby.cost === "free" ? "Free to start" : eur ? `About €${eur} to start` : "";
   if (quiz.kinds?.includes(hobby.subdomain)) add(`${hobby.subdomain}, which you picked`);
@@ -344,4 +373,13 @@ export function quizWhy(hobby, quiz = {}) {
   if (lines.length < 2) add(hobby.setup === "quick" ? "Ready in minutes" : "");
   if (lines.length < 2 && hobby.popularity >= 2) add("A popular first hobby");
   return lines;
+}
+
+export function quizWhy(hobby, quiz = {}, shared = new Set()) {
+  const lines = whyLines(hobby, quiz);
+  if (!shared.size) return lines.slice(0, 3);
+  const eur = startEur(hobby);
+  // The strongest answer stays first; after it, what sets this pick apart. The price is already on the card.
+  const apart = [lines[0], ...lines.slice(1).filter((l) => !shared.has(l) && !(eur && l.startsWith("About €"))), ...ownTraits(hobby), ...lines.slice(1)];
+  return [...new Set(apart.filter(Boolean))].slice(0, 3);
 }

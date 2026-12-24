@@ -1,5 +1,5 @@
 import {
-  DOMAIN_META, SUBDOMAINS, COST_LABELS, COST_ORDER, SETTING_LABELS,
+  DOMAIN_META, SUBDOMAINS, COST_ORDER, costLabel, SETTING_LABELS,
   SETUP_SHORT, SETUP_ORDER, SESSION_SHORT,
   CEILING_LABELS, EASE_LABELS, DAILY_LIFE_LABEL, DAILY_LIFE_BADGE,
   WEATHER_LABELS, ACCESS_LABELS, formatAgeLegalBadge,
@@ -32,7 +32,7 @@ export function renderSubdomainStrip(container, allHobbies, activeDomain, active
     + groups.map((name) => chip(name, name, inDomain.filter((h) => h.subdomain === name).length)).join("");
 }
 
-const COST_FILTER_LABELS = { free: "Free", "low-or-free": "Under €30", "moderate-or-less": "Under €150", low: "€10–30", moderate: "€30–150", high: "€150+" };
+const COST_FILTER_LABELS = { free: "Free", "low-or-free": "Starts under €30", "moderate-or-less": "Starts under €150", low: "Starts under €30, not free", moderate: "Starts at €30–150", high: "Starts at €150+" };
 const SOCIAL_FILTER_LABELS = { solo: "Fine on your own", group: "With others" };
 const COMMITMENT_FILTER_LABELS = { zero: "Whenever", light: "Now and then", ongoing: "Regularly" };
 const PLACE_FILTER_LABELS = { anywhere: "Do anywhere", venue: "Needs a special place", "has-nearby": "Can search nearby" };
@@ -155,7 +155,7 @@ export function renderCardHtml(item, state, showStartup = false) {
   const startup = showStartup ? startupCostParts(h) : null;
   const costBadge = startup
     ? `<span class="badge tabular">${escapeHtml(startup.start)}</span>${startup.fee ? `<span class="badge tabular">${escapeHtml(startup.fee)}</span>` : ""}`
-    : h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
+    : h.cost === "free" ? `<span class="badge badge-free">Free</span>` : `<span class="badge tabular">${escapeHtml(costLabel(h))}</span>`;
   const venueBadge = h.location?.required ? `<span class="badge badge-venue" title="${escapeHtml(`Needs: ${h.location.venue}`)}">Needs a venue</span>` : "";
   const legalBadge = h.ageLegal ? `<span class="badge badge-legal" title="${escapeHtml(h.ageLegal.note)}">${escapeHtml(formatAgeLegalBadge(h.ageLegal))}</span>` : "";
   const reasonBanner = affinity && !isStarred && !isActive ? `<div class="card-reason">${escapeHtml(affinity.reason)}</div>` : "";
@@ -231,7 +231,7 @@ export function renderListHtml(items, state, showStartup = false) {
     const startup = showStartup ? startupCostParts(h) : null;
     const costCell = startup
       ? `<div class="list-cost-line tabular">${escapeHtml(startup.start)}</div>${startup.fee ? `<div class="list-cost-line tabular">${escapeHtml(startup.fee)}</div>` : ""}`
-      : h.cost === "free" ? '<span class="list-cost-free">Free</span>' : escapeHtml(COST_LABELS[h.cost] || h.cost);
+      : h.cost === "free" ? '<span class="list-cost-free">Free</span>' : escapeHtml(costLabel(h));
 
     const rowClasses = ["hobby-list-row"];
     if (isStarred) rowClasses.push("shortlisted");
@@ -521,7 +521,7 @@ export function renderDetailDrawer(hobby, allHobbies, state, nearbyState = null,
   const relatedHobbies = (hobby.related || []).map((id) => hobbyById.get(id)).filter(Boolean);
   const relatedHtml = relatedHobbies.length
     ? relatedHobbies.map((rh) => {
-        const metaParts = [COST_LABELS[rh.cost] || rh.cost];
+        const metaParts = [costLabel(rh)];
         if (rh.location?.required) metaParts.push("Venue");
         else if (rh.setup === "prep" || rh.setup === "heavy") metaParts.push(SETUP_SHORT[rh.setup] || rh.setup);
         else if (rh.session && rh.session !== "flexible") metaParts.push(SESSION_SHORT[rh.session] || rh.session);
@@ -660,7 +660,7 @@ export function renderCompareModalBody(container, hobbies, state) {
         <tbody>
           ${row("Cost", (h) => {
             const best = (COST_ORDER[h.cost] ?? 9) === minCost && hobbies.length > 1;
-            return `<td class="${best ? "compare-best" : ""}">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</td>`;
+            return `<td class="${best ? "compare-best" : ""}">${escapeHtml(costLabel(h))}</td>`;
           })}
           ${row("Startup Cost", (h) => `<td class="tabular">${escapeHtml(getHobbyCostBreakdown(h).startup)}</td>`)}
           ${row("Venue", (h) => `<td>${h.location ? (h.location.kind === "shop" ? `Supplies (${escapeHtml(h.location.venue)})` : h.location.required ? `Required (${escapeHtml(h.location.venue)})` : `Optional (${escapeHtml(h.location.venue)})`) : "Anywhere"}</td>`)}

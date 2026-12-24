@@ -3,7 +3,7 @@ import { escapeHtml, safeUrl, splitSafety } from "../utils.js";
 import { renderIcon, renderHobbyIconTile } from "../icons.js";
 import { getStartedUseful, getNextUsefulStep, getUsefulProgress, searchUsefulItems } from "./useful.js";
 import { getInterestState, savedTopicIds, interestPickKind, INTEREST_FORMAT_LABELS, filterInterests, createInterestFilters } from "./interests.js";
-import { prepareSearch } from "../engine.js";
+import { prepareSearch, searchSupport } from "../engine.js";
 
 export const HOME_TIMES = [
   { id: "any", label: "Any time" },
@@ -12,7 +12,7 @@ export const HOME_TIMES = [
   { id: "long", label: "An afternoon" },
 ];
 
-const HOME_BORED = /\b(bored|boredom)\b|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$/i;
+const HOME_BORED = /\b(bored|boredom)\b|^(nothing to do|(something|anything|things)( fun)? to do( today| tonight| now)?|what now|what (can|should) i do( today| tonight| now)?)[\s?!.]*$|^(i am |im |i'm )?(not sure|no idea) what (to do|i want( to do)?)[\s?!.]*$|^i (dont|don't|do not) know what (to do|i want( to do)?)[\s?!.]*$/i;
 const HOME_LEISURE = /\b(something|anything|stuff|things)\s+to\s+(watch|read|listen)\b|\b(watch|read|listen)\b.*\b(tonight|today)\b/i;
 
 // Sentences that say what someone is after instead of naming it.
@@ -314,6 +314,8 @@ function homeTopicLine(topic, terms) {
 export function searchEverything({ query, hobbies = [], usefulItems = [], interests = null, state, day = "" }) {
   const typed = String(query || "").trim();
   if (typed.length < HOME_SEARCH_MIN) return null;
+  const support = searchSupport(typed);
+  if (support?.only) return { query: typed, corrected: null, support, sections: [] };
   const ask = readHomeAsk(typed);
   // "I'm bored" names nothing to look up; it gets a few ideas and the three ways in.
   if (ask?.type === "bored" || (!ask && HOME_BORED.test(typed))) {
@@ -405,7 +407,7 @@ export function searchEverything({ query, hobbies = [], usefulItems = [], intere
   if (ask?.type === "kind") {
     return { query: typed, corrected: null, ask, ready: homeReadyPicks(interests, state, ask.kind, day), sections: sections.filter((s) => s.id === "topics") };
   }
-  return { query: typed, corrected: search.corrected, sections };
+  return { query: typed, corrected: search.corrected, support, sections };
 }
 
 const HOME_SEARCH_NOUNS = {
@@ -417,6 +419,7 @@ const HOME_SEARCH_NOUNS = {
 // What a screen reader is told after typing.
 export function describeHomeSearch(found) {
   if (!found) return "";
+  if (found.support?.only) return found.support.text;
   if (found.bored) return "A few ideas, then three places to start";
   if (found.ready?.length) return `${found.ready.length} things to ${HOME_KIND_WORDS[found.ask.kind]}`;
   if (found.ask?.type === "deep" && found.sections.length) return `${found.sections[0].rows.length} hobbies worth getting good at`;
@@ -577,6 +580,8 @@ function renderHomeResults(found, loading, ideas) {
       </section>
       ${renderDoors()}`;
   }
+  const support = found?.support ? `<p class="home-support">${escapeHtml(found.support.text)}</p>` : "";
+  if (support && !found.sections.length) return support;
   if (!found?.sections.length && !found?.ready?.length) {
     if (loading.interests) return `<p class="home-wait">Still looking…</p>`;
     const examples = HOME_SEARCH_EXAMPLES.map((word) => `<button type="button" class="chip" data-home-try="${escapeHtml(word)}">${escapeHtml(word)}</button>`).join("");
@@ -592,7 +597,7 @@ function renderHomeResults(found, loading, ideas) {
       </button>`;
   }
   const corrected = found.corrected ? `<p class="home-wait">Showing results for “${escapeHtml(found.corrected)}”.</p>` : "";
-  return corrected + renderReady(found) + found.sections.map((section) => {
+  return support + corrected + renderReady(found) + found.sections.map((section) => {
     const rows = section.rows.map((row) => renderCarryRow(
       `${HOME_SEARCH_OPEN[section.id]}="${escapeHtml(row.id)}"`,
       section.id === "topics" ? `<span class="hobby-icon-tile icon-tile-sm">${renderIcon("compass")}</span>` : renderHobbyIconTile(row.item, "icon-tile-sm"),

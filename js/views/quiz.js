@@ -1,10 +1,10 @@
 import {
-  DOMAIN_META, COST_LABELS, SETTING_LABELS, SETUP_SHORT, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, SUBDOMAINS,
+  DOMAIN_META, costLabel, SETTING_LABELS, SETUP_SHORT, QUIZ_REJECTION_REASONS, DAILY_LIFE_BADGE, SUBDOMAINS,
   escapeHtml, formatAgeLegalBadge,
 } from "../utils.js";
 import { sanitizeQuiz } from "../state.js";
 import { spreadByDomain } from "../engine.js";
-import { rankForQuiz, pickWildcard, pickQuizTopic, pickQuizSkill, quizWhy, quizShuffle } from "../quiz-rank.js";
+import { rankForQuiz, pickWildcard, pickQuizTopic, pickQuizSkill, quizWhy, quizSharedWhy, quizShuffle } from "../quiz-rank.js";
 import { renderIcon, renderHobbyIconTile, renderDomainIcon } from "../icons.js";
 
 export const TEASER_MIN_ANSWERS = 3;
@@ -719,14 +719,14 @@ function renderStepView(step, stepIndex, draft, result, answeredCount) {
 }
 
 // One result: a pick, a near miss, or the wildcard.
-function resultCard({ hobby: h, misses = [] }, { badge, isTop = false, note = "", whyLabel = "Why it fits you", draft, shortlisted, rejectingId }) {
+function resultCard({ hobby: h, misses = [] }, { badge, isTop = false, note = "", whyLabel = "Why it fits you", draft, shortlisted, rejectingId, shared }) {
   const isStarred = shortlisted.has(h.id);
   const isRejecting = rejectingId === h.id;
-  const why = quizWhy(h, draft).map((line) => `<li>${escapeHtml(line)}</li>`).join("");
+  const why = quizWhy(h, draft, shared).map((line) => `<li>${escapeHtml(line)}</li>`).join("");
   const against = misses.map((m) => `<li class="is-miss">${escapeHtml(m.text)}</li>`).join("");
   const costBadge = h.cost === "free"
     ? `<span class="badge badge-free">Free</span>`
-    : `<span class="badge">${escapeHtml(COST_LABELS[h.cost] || h.cost)}</span>`;
+    : `<span class="badge">${escapeHtml(costLabel(h))}</span>`;
   const legal = formatAgeLegalBadge(h.ageLegal);
   const firstStep = Array.isArray(h.firstTenMinutes) && h.firstTenMinutes[0]
     ? `
@@ -809,7 +809,7 @@ function renderResultExtras(draft, result, state, data, cardOptions) {
     <section class="quiz-extra" aria-labelledby="quiz-wildcard-heading">
       <h2 id="quiz-wildcard-heading" class="quiz-section-title">Something different</h2>
       <div class="quiz-results-grid">
-        ${resultCard({ hobby: wildcard }, { ...cardOptions, badge: "Wildcard", note: "From outside your usual areas, if you fancy a change.", whyLabel: "Still works for you" })}
+        ${resultCard({ hobby: wildcard }, { ...cardOptions, shared: undefined, badge: "Wildcard", note: "From outside your usual areas, if you fancy a change.", whyLabel: "Still works for you" })}
       </div>
     </section>` : "";
   const also = [
@@ -852,7 +852,7 @@ function renderResultsView(draft, result, state, ui = {}, data = {}) {
       <span class="quiz-pref-val">${escapeHtml(formatStepSummary(step, draft))}</span>
     </${shared ? "span" : "button"}>`)).join("");
 
-  const cardOptions = { draft, shortlisted, rejectingId: ui.rejectingId || null };
+  const cardOptions = { draft, shortlisted, rejectingId: ui.rejectingId || null, shared: quizSharedWhy(picks.map((e) => e.hobby), draft) };
   const picksHtml = picks.map((entry, idx) => resultCard(entry, { ...cardOptions, isTop: idx === 0, badge: idx === 0 ? "#1 Best fit" : `#${idx + 1}` })).join("");
   const nearHtml = near.map((entry) => resultCard(entry, { ...cardOptions, badge: "Close" })).join("");
   const summary = !picks.length && !near.length ? "" : fitCount === 0
