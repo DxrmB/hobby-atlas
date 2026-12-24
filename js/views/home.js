@@ -233,6 +233,60 @@ export function chooseHomeIdeas({ hobbies, usefulItems, interests, state, day, t
   };
 }
 
+// The Monday of the week a day falls in, as YYYY-MM-DD.
+export function weekStart(day) {
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+}
+
+// One thing to try this week. It holds for the whole week, including after it is done.
+export function chooseWeeklyTry({ hobbies, state, day }) {
+  const monday = weekStart(day);
+  const thisWeek = new Set((state.sessions || []).filter((s) => s.date >= monday).map((s) => s.hobbyId));
+  const tried = new Set(state.tried || []);
+  const pool = homeHobbyPool(hobbies, { dismissed: state.dismissed })
+    .filter((h) => !tried.has(h.id) || thisWeek.has(h.id));
+  const [hobby] = orderForDay(pool, `week-${monday}`, (h) => h.id, (h) => (HOME_FRIENDLY_HOBBIES.has(h.id) ? 0 : 1));
+  return hobby ? { hobby, done: thisWeek.has(hobby.id), tried: tried.size } : null;
+}
+
+function renderWeekly(weekly) {
+  if (!weekly) return "";
+  const { hobby, done, tried } = weekly;
+  const id = escapeHtml(hobby.id);
+  const name = escapeHtml(hobby.name);
+  const body = done
+    ? `<p class="home-weekly-line">Done. That is ${tried} ${tried === 1 ? "thing" : "things"} you have tried. A new one arrives on Monday.</p>`
+    : `<p class="home-weekly-line">${escapeHtml(hobby.firstTenMinutes?.[0] || hobby.tagline)}</p>`;
+  const actions = done ? "" : `
+        <button type="button" class="btn btn-sm btn-primary" data-open-hobby="${id}" aria-label="How to start: ${name}">How to start</button>
+        <button type="button" class="btn btn-sm" data-weekly-done="${id}">I tried it</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-weekly-skip="${id}">Not for me</button>`;
+  return `
+      <section class="home-block home-weekly" aria-labelledby="home-weekly-title">
+        <div class="home-weekly-head">
+          ${renderHobbyIconTile(hobby, "icon-tile-sm")}
+          <div><p class="home-idea-kind">This week, try</p><h2 id="home-weekly-title">${name}</h2></div>
+        </div>
+        ${body}
+        <div class="home-idea-actions">${actions}
+          <button type="button" class="btn btn-sm btn-ghost" data-weekly-remind>Remind me on Mondays</button>
+        </div>
+      </section>`;
+}
+
+// A weekly calendar entry, so a reminder needs no account or notifications.
+export function weeklyReminderFile(day, url) {
+  const next = new Date(`${weekStart(day)}T12:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 7);
+  const date = next.toISOString().slice(0, 10).replaceAll("-", "");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Otium//EN", "BEGIN:VEVENT", `UID:weekly-try-${date}@otium`,
+    `DTSTAMP:${date}T000000Z`, `DTSTART:${date}T180000`, "DURATION:PT15M", "RRULE:FREQ=WEEKLY;BYDAY=MO",
+    "SUMMARY:Try something new (Otium)", ...(url ? [`URL:${url}`, `DESCRIPTION:This week's idea is waiting at ${url}`] : []),
+    "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+}
+
 // What the person already has on the go: their hobbies, part-done checklists,
 // saved skills, saved links and saved topics.
 export function getHomeCarryOn({ hobbies, usefulItems, state, interests = null }) {
@@ -622,7 +676,7 @@ function renderHomeResults(found, loading, ideas) {
 
 export function renderHomeView(root, {
   state, hobbies = [], usefulItems = [], interests = null, time = "any", ideas = null, loading = {},
-  query = "", found = null,
+  query = "", found = null, weekly = null,
 }) {
   if (!root) return;
   const searching = query.trim().length >= HOME_SEARCH_MIN;
@@ -636,6 +690,7 @@ export function renderHomeView(root, {
         <span class="home-chevron" aria-hidden="true">→</span>
       </button>
       ${renderCarryOn(carry, state, interests)}
+      ${renderWeekly(weekly)}
       <section class="home-block" aria-labelledby="home-ideas-title">
         <div class="home-block-head">
           <h2 id="home-ideas-title">Ideas for today</h2>

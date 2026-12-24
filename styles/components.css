@@ -2432,6 +2432,11 @@ button.brand:hover { background: var(--surface-2); }
 .home-idea-meta { margin: 0; font-size: max(12px, 0.76rem); color: var(--muted); }
 .home-idea-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
 .home-idea-wait { align-items: center; justify-content: center; min-height: 140px; font-size: 0.85rem; color: var(--muted); box-shadow: none; }
+.home-weekly { padding: 14px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
+.home-weekly-head { display: flex; align-items: center; gap: 10px; }
+.home-weekly h2 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; line-height: 1.2; }
+.home-weekly-line { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
+.starter-note { margin: 0 0 12px; font-size: 0.9rem; color: var(--text-secondary); }
 .home-wait { margin: 0; font-size: 0.86rem; color: var(--muted); }
 .home-support { margin: 0; padding: 10px 12px; border-left: 3px solid var(--warn); border-radius: var(--radius-md); background: var(--warn-soft); font-size: 0.9rem; line-height: 1.5; color: var(--text); }
 

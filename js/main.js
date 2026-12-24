@@ -16,7 +16,7 @@ import {
 import { filterAndSortHobbies, pickContextHobby, prepareSearch, searchSupport, suggestFilterDrops } from "./engine.js";
 import {
   EXPLORE_PAGE_SIZE, renderDomainStrip, renderSubdomainStrip, renderActiveFilterPills, renderOwnItems,
-  renderCatalog, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody, renderEmptyState,
+  renderCatalog, pickStarters, renderDetailDrawer, renderNearbyResultsHtml, renderCompareModalBody, renderEmptyState,
 } from "./views/catalog.js";
 import {
   QUIZ_STEPS, MINI_QUIZZES, nextQuizStep, prevQuizStep, pruneQuiz, getQuizDraft, countAnsweredQuizSteps, renderQuizView,
@@ -24,7 +24,7 @@ import {
 } from "./views/quiz.js";
 import { renderBenchView } from "./views/bench.js";
 import {
-  renderHomeView, chooseHomeIdeas, searchEverything, describeHomeSearch, HOME_SEARCH_MIN,
+  renderHomeView, chooseHomeIdeas, chooseWeeklyTry, weeklyReminderFile, searchEverything, describeHomeSearch, HOME_SEARCH_MIN,
 } from "./views/home.js";
 import {
   createInterestFilters, filterInterests, renderInterestsResults,
@@ -61,6 +61,7 @@ let activeView = initialUrlCtx.view;
 usefulArea = initialUrlCtx.usefulArea;
 let openHobbyId = null;
 let exploreLimit = EXPLORE_PAGE_SIZE;
+let showWholeCatalog = false;
 // The order For fun is showing, so saving a hobby does not move it.
 let heldOrder = null;
 let pickerMode = "surprise";
@@ -642,7 +643,18 @@ function renderHome() {
     state, hobbies: dataReady ? allHobbies() : [], usefulItems: items, interests: interestsData, time: homeTime, ideas,
     loading: { data: !dataReady, interests: !interestsData && !interestsFailed },
     query: homeQuery, found,
+    weekly: dataReady && !searching ? chooseWeeklyTry({ hobbies: funHobbies(), state, day: todayIso() }) : null,
   });
+}
+
+function downloadReminder() {
+  const url = location.protocol.startsWith("http") ? `${location.origin}${location.pathname}` : "";
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([weeklyReminderFile(todayIso(), url)], { type: "text/calendar" }));
+  link.download = "otium-weekly.ics";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  showToast("Open the downloaded file to add it to your calendar.");
 }
 
 // Read out once typing pauses, not on every letter.
@@ -1342,16 +1354,24 @@ function renderAll() {
     renderDomainStrip(document.getElementById("domain-strip"), catalog, state, filters.domain);
     renderSubdomainStrip(document.getElementById("subdomain-strip"), catalog, filters.domain, filters.subdomain);
     renderActiveFilterPills(document.getElementById("active-filters-bar"), filters, catalog);
+    const starters = isNewcomer() ? pickStarters(filtered) : [];
+    const short = starters.length > 0;
+    document.getElementById("starter-note").classList.toggle("hidden", !short);
     renderCatalog(
       document.getElementById("hobby-grid"),
       document.getElementById("empty-state"),
-      filtered,
+      short ? starters : filtered,
       state,
       catalog,
-      exploreLimit,
+      short ? null : exploreLimit,
       document.getElementById("explore-more-wrap"),
       filters.budget !== ""
     );
+    if (short) {
+      const more = document.getElementById("explore-more-wrap");
+      more.innerHTML = `<button type="button" class="btn" data-explore-everything>See all ${filtered.length} hobbies</button>`;
+      more.classList.remove("hidden");
+    }
     renderSearchNote(catalog, filtered.length);
     if (!filtered.length) renderNoResults(catalog);
   } else if (activeView === "quiz") {
@@ -1379,6 +1399,12 @@ function renderAll() {
   restoreLostFocus(focusBefore);
   syncPickerStar();
   if (hadFocus && focusIsLost()) rescueFocus();
+}
+
+// Nothing saved, no quiz and nothing narrowed down yet.
+function isNewcomer() {
+  return !showWholeCatalog && !state.quiz && !state.shortlisted.length && !(state.active || []).length && !state.tried.length
+    && JSON.stringify(filters) === JSON.stringify(createDefaultFilters());
 }
 
 function ensureInterestsLoaded() {
@@ -1889,6 +1915,12 @@ function wireEvents() {
   });
 
   document.getElementById("explore-more-wrap")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-explore-everything]")) {
+      showWholeCatalog = true;
+      renderAll();
+      document.querySelector("#hobby-grid [data-hobby-id]")?.focus({ preventScroll: true });
+      return;
+    }
     if (e.target.closest("[data-explore-more]")) {
       exploreLimit += EXPLORE_PAGE_SIZE;
       renderAll();
@@ -2326,6 +2358,18 @@ function wireEvents() {
       announceHomeIdeas();
       return;
     }
+    const tried = e.target.closest("[data-weekly-done]");
+    if (tried) {
+      const hobbyId = tried.dataset.weeklyDone;
+      mutateState(`note that you did ${getSavedName(hobbyId)}`, (s) => {
+        s.sessions.unshift({ id: `sess-${Date.now()}`, hobbyId, date: todayIso(), minutes: 10, rating: 0, note: "" });
+        if (!s.tried.includes(hobbyId)) s.tried.push(hobbyId);
+      }, { toast: `Noted: you did ${getSavedName(hobbyId)}` });
+      return;
+    }
+    const skipped = e.target.closest("[data-weekly-skip]");
+    if (skipped) { dismissHobby(skipped.dataset.weeklySkip); return; }
+    if (e.target.closest("[data-weekly-remind]")) { downloadReminder(); return; }
     if (e.target.closest("[data-home-shuffle]")) {
       homeOffset += 1;
       renderAll();

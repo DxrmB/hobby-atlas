@@ -44,3 +44,27 @@ test("a partial match says so, and nonsense still finds nothing", () => {
   assert.ok(!search("home cooking").partial);
   assert.equal(search("zzqx blorp").sections.length, 0);
 });
+
+test("the weekly idea holds for the week, stays after it is done, then moves on", async () => {
+  const { chooseWeeklyTry, weekStart, weeklyReminderFile } = await import("../js/views/home.js");
+  assert.equal(weekStart("2026-12-24"), "2026-12-21");
+  assert.equal(weekStart("2026-12-27"), "2026-12-21");
+  assert.equal(weekStart("2026-12-28"), "2026-12-28");
+  const first = chooseWeeklyTry({ hobbies, state: {}, day: "2026-12-22" });
+  const done = { tried: [first.hobby.id], sessions: [{ hobbyId: first.hobby.id, date: "2026-12-23" }] };
+  const later = chooseWeeklyTry({ hobbies, state: done, day: "2026-12-26" });
+  assert.equal(later.hobby.id, first.hobby.id);
+  assert.equal(later.done, true);
+  assert.notEqual(chooseWeeklyTry({ hobbies, state: done, day: "2027-01-05" }).hobby.id, first.hobby.id);
+  assert.match(weeklyReminderFile("2026-12-24", "https://example.org/"), /DTSTART:20261228T180000\r\n/);
+});
+
+test("a newcomer's starters are easy, cheap, safe and need no venue", async () => {
+  const { pickStarters } = await import("../js/views/catalog.js");
+  const { filterAndSortHobbies } = await import("../js/engine.js");
+  const { createDefaultState, createDefaultFilters } = await import("../js/state.js");
+  const items = filterAndSortHobbies(hobbies, createDefaultState(), createDefaultFilters(), interests);
+  const starters = pickStarters(items).map((item) => item.hobby || item);
+  assert.equal(starters.length, 12);
+  assert.ok(starters.every((h) => h.learningCurve === "easy" && !h.location?.required && ["free", "low"].includes(h.cost)));
+});
