@@ -23,6 +23,8 @@ make serve     # python3 -m http.server 8000
 - `js/engine.js` — Filtering, gear classification, quiz scoring, similarity/affinity maps.
 - `js/quiz-rank.js` — Orders quiz results: ties, variety, near-misses and the wildcard.
 - `js/location.js` — Find Nearby: venue search (OpenStreetMap Overpass + Nominatim) and map links, driven by the optional `location` field in `data/hobbies.json`.
+- `js/main.js` — Start-up and page-wide wiring (menus, keys, pop-ups).
+- `js/app/` — The rest of the app: drawing the views, the side panel and history, pop-ups and each area’s event wiring. Values the modules share and change live on `app` in `js/app/context.js`.
 - `js/views/` — One ES module per view (`home.js`, `catalog.js`, `quiz.js`, `bench.js`, `interests.js`, `useful.js`). A bare URL opens `DEFAULT_VIEW` (in `js/state.js`).
 - `styles/tokens.css` — Single source of truth for CSS custom properties (Terracotta light/dark themes).
 - `sw.js` — Offline service worker asset list and cache version.

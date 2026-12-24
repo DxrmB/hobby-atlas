@@ -6,6 +6,8 @@ const ASSETS = [
   "./fonts/dm-serif-display-latin-ext.woff2", "./fonts/dm-serif-display-latin.woff2", "./fonts/inter-latin-ext.woff2", "./fonts/inter-latin.woff2", "./fonts/jetbrains-mono-latin-ext.woff2", "./fonts/jetbrains-mono-latin.woff2",
   "./js/main.js", "./js/utils.js", "./js/icons.js", "./js/location.js", "./js/state.js", "./js/engine.js", "./js/quiz-rank.js",
   "./js/views/catalog.js", "./js/views/quiz.js", "./js/views/bench.js", "./js/views/interests.js", "./js/views/useful.js", "./js/views/home.js",
+  "./js/app/context.js", "./js/app/chrome.js", "./js/app/actions.js", "./js/app/render.js", "./js/app/navigation.js", "./js/app/nearby.js", "./js/app/compare.js", "./js/app/session-dialogs.js", "./js/app/picker.js",
+  "./js/app/backup-dialog.js", "./js/app/command-palette.js", "./js/app/quiz-actions.js", "./js/app/home-events.js", "./js/app/bench-events.js", "./js/app/interest-events.js", "./js/app/explore-events.js", "./js/app/drawer-events.js", "./js/app/useful-events.js",
   "./data/hobbies.json", "./data/own_items.json", "./data/interests.json", "./data/pairs.json", "./data/shopping.json", "./data/useful.json",
 ];
 
