@@ -238,6 +238,10 @@ The app becomes "things to do in your free time", not only hobbies. Three sectio
 
 ## Session log
 
+### 24 Dec 2026: fourth review
+- **Search**: ordinary English words are no longer “corrected” into other words (“mates” became “maths”, “wont” became “want”); a word list in `js/common-words.js` covers them. Wet weekends, weekends, being tired or angry, no screens, the seaside, self defence, Halloween, birthdays, small talk, flat bikes and cars, leaking taps and “I can’t draw” now find fitting hobbies. Coffee is no longer offered for stress or to children. Anxiety shows the help lines.
+- **Phone**: the hobby page’s pinned header is shorter; Back closes the filter panel where the browser supports it (not tried on a real phone).
+
 ### 24 Dec 2026: third review
 - **Search**: 100 or so ordinary words are no longer “corrected” into other words (“boring” became “boxing”, “present” became “prevent”). Gifts, small homes, gardening with no garden, summer, Christmas, being retired or ill, holidays, moving town, couples, job hunting and weekends are understood; “near me” and ages are no longer searched as words.
 - **Fixes**: My Bench rows on a phone put price and button under the name; the “Sort by my quiz” button has enough contrast; “Skip to matches” appears only once something is answered.

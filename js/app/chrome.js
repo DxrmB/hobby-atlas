@@ -11,6 +11,9 @@ export function focusQuizHeading() {
   heading.focus({ preventScroll: true });
 }
 
+// Android's Back closes the filter sheet instead of leaving the page (where supported).
+let filterBack = null;
+
 export function setFilterDrawerOpen(open, { returnFocus = true } = {}) {
   const rail = document.getElementById("filter-rail");
   const backdrop = document.getElementById("filter-backdrop");
@@ -23,6 +26,13 @@ export function setFilterDrawerOpen(open, { returnFocus = true } = {}) {
   else { rail.removeAttribute("role"); rail.removeAttribute("aria-modal"); }
   backdrop?.classList.toggle("open", open);
   btn?.setAttribute("aria-expanded", String(open));
+  if (open && !wasOpen && window.CloseWatcher) {
+    filterBack = new window.CloseWatcher();
+    filterBack.onclose = () => { filterBack = null; setFilterDrawerOpen(false); };
+  } else if (!open) {
+    filterBack?.destroy();
+    filterBack = null;
+  }
   if (open && !wasOpen) {
     const target = document.getElementById("filter-close-btn") || rail.querySelector("button, select, input, a[href]");
     target?.focus({ preventScroll: true });
